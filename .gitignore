@@ -6,3 +6,7 @@ android/.gradle/
 android/local.properties
 android/app/.cxx/
 android/app/src/main/assets/catalog.dat
+
+# Python bytecode — never useful in the repo.
+__pycache__/
+*.pyc
