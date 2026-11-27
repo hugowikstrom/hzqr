@@ -245,7 +245,7 @@ async function avkoda(payload) {
     (r.dictVersion ? `, ${t("dec.dictionary")} v${r.dictVersion}` : "") +
     (r.linkId ? ` — ${t("dec.record")} ${r.linkId}` : "") +
     (r.legacyFormat ? ` — ${t("dec.legacy")}` : "") +
-    ` — ${t(r.type === "link" ? "dec.fromServer" : "dec.localOnly")}`;
+    ` — ${t(r.type === "link" ? "dec.fromServer" : "dec.selfContained")}`;
   $("avkoda-typ").hidden = false;
   $("json-ut").textContent = r.json ?? r.text;
   $("json-ut").hidden = false;

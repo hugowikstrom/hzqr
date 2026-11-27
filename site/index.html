@@ -77,9 +77,9 @@
   what they actually save on documents they were never trained on — not by what
   the documents are called. The encoder measures every one against your data and
   takes the best; at this size that takes under a second.</p>
-  <p><strong>A compact header.</strong> One byte names the dictionary. Four
-  escape values introduce privately registered dictionaries, up to 2<sup>32</sup>
-  of them.</p>
+  <p><strong>A compact header.</strong> A flat 24-bit identifier naming a
+  <em>combination</em> — a dictionary, a transform, a codec — carried as bits in
+  a pure bitstream whose conversion to the QR alphabet happens last.</p>
   <p><strong>A tight alphabet.</strong> Header and payload are converted together
   into the QR alphanumeric alphabet in one pass, wasting 2.9 % less of the symbol
   than the usual Base45.</p>
@@ -107,6 +107,41 @@
   against 105, which is the difference between a code that scans across a room
   and one that does not.</p>
 
+  <h2>What the measurements say to build</h2>
+  <p>Four dimensions, each measured with the others at their best — and they are
+  <strong>not additive</strong>.</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Dimension</th><th>Worth</th><th>Note</th></tr></thead>
+    <tbody>
+      <tr class="hero"><td>Dictionary</td><td>67.5 %</td><td>more than the other three combined</td></tr>
+      <tr><td>Structure layer</td><td>6.7 %</td><td>on top of a dictionary; 18.3 % alone</td></tr>
+      <tr><td>Codec</td><td>1.0 %</td><td>brotli over zlib; 6.9 % over zstd</td></tr>
+      <tr><td>Alphabet</td><td>3.0 %</td><td>Base45 → packed base-44</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>The better a structure layer performs alone, the more of its work the
+  dictionary has already done. An elaborate typed encoding beats simply omitting
+  field names by ten points with no dictionary — and <strong>loses to it by four
+  points with one</strong>. So the engineering conclusion inverts: with a
+  dictionary present, build the simplest structure layer, not the cleverest.</p>
+
+  <h2>Three times we were wrong, in the same direction</h2>
+  <p>Each was a measurement that flattered the layer under test. The size of the
+  correction is the finding.</p>
+  <ul>
+    <li><strong>The structure layer: 35 % → 18.3 % → 8.3 %.</strong> First
+    measured without the dictionary it competes with, then with a proxy that
+    never pays for the shape a real decoder must send.</li>
+    <li><strong>The corpus: 31.0 % → 24.8 %.</strong> It was never
+    deduplicated. Bicycle-share feeds fell from 90.7 % to 8.3 %; weather went
+    from 55.8 % to not measurable at all.</li>
+    <li><strong>zlib: &ldquo;10 % behind brotli&rdquo; → 1.0 %.</strong> That
+    compared brotli <em>with</em> a dictionary against zlib <em>without</em>
+    one.</li>
+  </ul>
+
   <h2>Honest limits</h2>
   <ul>
     <li>The corpus is what is freely available, not a sample of what people
@@ -120,11 +155,12 @@
   </ul>
 
   <h2>Reading further</h2>
-  <p>The <a href="../paper/hzqr-paper.md">paper</a> states the method, the
-  measurements and the negative results — including a proposed hexadecimal
-  pre-transform that enlarged every one of 2,560 documents tested, and hZqr's
-  own schema layer, which contributes nothing on FHIR and is the largest
-  unclaimed gain in the system.</p>
+  <p>The <a href="../REPORT.md">working report</a> is the short version: what
+  was measured, what is broken, what comes next. The
+  <a href="../paper/hzqr-paper.md">paper</a> is the argued one, with threats to
+  validity — including a proposed hexadecimal pre-transform that enlarged every
+  one of 2,560 documents tested, and a schema-inference layer that succeeds for
+  0 of 32 FHIR resource types.</p>
   <p>The <code>research/</code> directory holds every experiment: the claim
   tested, the corpus and its provenance, what the experiment does <strong>not</strong>
   show, and the commands that reproduce it.</p>

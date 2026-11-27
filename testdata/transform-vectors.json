@@ -1,0 +1,242 @@
+[
+ {
+  "kind": "none",
+  "inputHex": "7b2261223a312e302c2262223a312c2263223a316532312c2264223a2d302c2265223a313135323932313530343630363834363937367d",
+  "encodedHex": "7b2261223a312e302c2262223a312c2263223a316532312c2264223a2d302c2265223a313135323932313530343630363834363937367d",
+  "exact": true
+ },
+ {
+  "kind": "json-shape-v2",
+  "inputHex": "7b2261223a312e302c2262223a312c2263223a316532312c2264223a2d302c2265223a313135323932313530343630363834363937367d",
+  "encodedHex": "4f351f611f621f631f641f651f531f531f531f531f531d6e312e301f6e311f6e316532311f6e2d301f6e31313532393231353034363036383436393736",
+  "exact": false
+ },
+ {
+  "kind": "none",
+  "inputHex": "7b226e223a22313233222c226d223a22316535227d",
+  "encodedHex": "7b226e223a22313233222c226d223a22316535227d",
+  "exact": true
+ },
+ {
+  "kind": "json-shape-v2",
+  "inputHex": "7b226e223a22313233222c226d223a22316535227d",
+  "encodedHex": "4f321f6d1f6e1f531f531d733165351f73313233",
+  "exact": false
+ },
+ {
+  "kind": "none",
+  "inputHex": "7b226d69786564223a5b312c2231222c312e302c22312e30222c747275652c2274727565222c6e756c6c2c226e756c6c225d7d",
+  "encodedHex": "7b226d69786564223a5b312c2231222c312e302c22312e30222c747275652c2274727565222c6e756c6c2c226e756c6c225d7d",
+  "exact": true
+ },
+ {
+  "kind": "json-shape-v2",
+  "inputHex": "7b226d69786564223a5b312c2231222c312e302c22312e30222c747275652c2274727565222c6e756c6c2c226e756c6c225d7d",
+  "encodedHex": "4f311f6d697865641f41381f531f531f531f531f531f531f531f531d6e311f73311f6e312e301f73312e301f011f73747275651f001f736e756c6c",
+  "exact": false
+ },
+ {
+  "kind": "none",
+  "inputHex": "7b227a223a5b312c322c7b2279223a6e756c6c7d5d2c2261223a2273222c2274223a747275657d",
+  "encodedHex": "7b227a223a5b312c322c7b2279223a6e756c6c7d5d2c2261223a2273222c2274223a747275657d",
+  "exact": true
+ },
+ {
+  "kind": "json-shape-v2",
+  "inputHex": "7b227a223a5b312c322c7b2279223a6e756c6c7d5d2c2261223a2273222c2274223a747275657d",
+  "encodedHex": "4f331f611f741f7a1f531f531f41331f531f531f4f311f791f531d73731f011f6e311f6e321f00",
+  "exact": false
+ },
+ {
+  "kind": "none",
+  "inputHex": "7b22efbc80223a312c22f09f9880223a322c2261223a337d",
+  "encodedHex": "7b22efbc80223a312c22f09f9880223a322c2261223a337d",
+  "exact": true
+ },
+ {
+  "kind": "json-shape-v2",
+  "inputHex": "7b22efbc80223a312c22f09f9880223a322c2261223a337d",
+  "encodedHex": "4f331f611fefbc801ff09f98801f531f531f531d6e331f6e311f6e32",
+  "exact": false
+ },
+ {
+  "kind": "none",
+  "inputHex": "7b22657363223a226c696e655c6e627265616b5c74746162205c2271756f74655c22206261636b5c5c736c617368227d",
+  "encodedHex": "7b22657363223a226c696e655c6e627265616b5c74746162205c2271756f74655c22206261636b5c5c736c617368227d",
+  "exact": true
+ },
+ {
+  "kind": "json-shape-v2",
+  "inputHex": "7b22657363223a226c696e655c6e627265616b5c74746162205c2271756f74655c22206261636b5c5c736c617368227d",
+  "encodedHex": "4f311f6573631f531d736c696e650a627265616b09746162202271756f746522206261636b5c736c617368",
+  "exact": false
+ },
+ {
+  "kind": "none",
+  "inputHex": "7b2264656570223a7b2261223a7b2262223a7b2263223a5b5b5b7b2264223a317d5d5d5d7d7d7d7d",
+  "encodedHex": "7b2264656570223a7b2261223a7b2262223a7b2263223a5b5b5b7b2264223a317d5d5d5d7d7d7d7d",
+  "exact": true
+ },
+ {
+  "kind": "json-shape-v2",
+  "inputHex": "7b2264656570223a7b2261223a7b2262223a7b2263223a5b5b5b7b2264223a317d5d5d5d7d7d7d7d",
+  "encodedHex": "4f311f646565701f4f311f611f4f311f621f4f311f631f41311f41311f41311f4f311f641f531d6e31",
+  "exact": false
+ },
+ {
+  "kind": "none",
+  "inputHex": "5b5d",
+  "encodedHex": "5b5d",
+  "exact": true
+ },
+ {
+  "kind": "json-shape-v2",
+  "inputHex": "5b5d",
+  "encodedHex": "41301d",
+  "exact": false
+ },
+ {
+  "kind": "none",
+  "inputHex": "7b7d",
+  "encodedHex": "7b7d",
+  "exact": true
+ },
+ {
+  "kind": "json-shape-v2",
+  "inputHex": "7b7d",
+  "encodedHex": "4f301d",
+  "exact": false
+ },
+ {
+  "kind": "none",
+  "inputHex": "22706c61696e22",
+  "encodedHex": "22706c61696e22",
+  "exact": true
+ },
+ {
+  "kind": "json-shape-v2",
+  "inputHex": "22706c61696e22",
+  "encodedHex": "531d73706c61696e",
+  "exact": false
+ },
+ {
+  "kind": "none",
+  "inputHex": "3432",
+  "encodedHex": "3432",
+  "exact": true
+ },
+ {
+  "kind": "json-shape-v2",
+  "inputHex": "3432",
+  "encodedHex": "531d6e3432",
+  "exact": false
+ },
+ {
+  "kind": "none",
+  "inputHex": "6e756c6c",
+  "encodedHex": "6e756c6c",
+  "exact": true
+ },
+ {
+  "kind": "json-shape-v2",
+  "inputHex": "6e756c6c",
+  "encodedHex": "531d00",
+  "exact": false
+ },
+ {
+  "kind": "none",
+  "inputHex": "7b22626967223a2d31323334353637383930313233343536373839302c22736d616c6c223a31652d3330307d",
+  "encodedHex": "7b22626967223a2d31323334353637383930313233343536373839302c22736d616c6c223a31652d3330307d",
+  "exact": true
+ },
+ {
+  "kind": "json-shape-v2",
+  "inputHex": "7b22626967223a2d31323334353637383930313233343536373839302c22736d616c6c223a31652d3330307d",
+  "encodedHex": "4f321f6269671f736d616c6c1f531f531d6e2d31323334353637383930313233343536373839301f6e31652d333030",
+  "exact": false
+ },
+ {
+  "kind": "none",
+  "inputHex": "3c6120687265663d22783e79223e743c2f613e",
+  "encodedHex": "3c6120687265663d22783e79223e743c2f613e",
+  "exact": true
+ },
+ {
+  "kind": "markup-split-v1",
+  "inputHex": "3c6120687265663d22783e79223e743c2f613e",
+  "encodedHex": "331d3130311d3c6120687265663d22783e1e3c2f613e1d79223e74",
+  "exact": true
+ },
+ {
+  "kind": "none",
+  "inputHex": "3c3f786d6c2076657273696f6e3d22312e30223f3e3c723e3c63206b3d2231223e746578743c2f633e3c632f3e3c2f723e",
+  "encodedHex": "3c3f786d6c2076657273696f6e3d22312e30223f3e3c723e3c63206b3d2231223e746578743c2f633e3c632f3e3c2f723e",
+  "exact": true
+ },
+ {
+  "kind": "markup-split-v1",
+  "inputHex": "3c3f786d6c2076657273696f6e3d22312e30223f3e3c723e3c63206b3d2231223e746578743c2f633e3c632f3e3c2f723e",
+  "encodedHex": "371d313131303131311d3c3f786d6c2076657273696f6e3d22312e30223f3e1e3c723e1e3c63206b3d2231223e1e3c2f633e1e3c632f3e1e3c2f723e1d74657874",
+  "exact": true
+ },
+ {
+  "kind": "none",
+  "inputHex": "3c73766720786d6c6e733d22687474703a2f2f7777772e77332e6f72672f323030302f737667223e3c7061746820643d224d3020304c312031222f3e3c2f7376673e",
+  "encodedHex": "3c73766720786d6c6e733d22687474703a2f2f7777772e77332e6f72672f323030302f737667223e3c7061746820643d224d3020304c312031222f3e3c2f7376673e",
+  "exact": true
+ },
+ {
+  "kind": "markup-split-v1",
+  "inputHex": "3c73766720786d6c6e733d22687474703a2f2f7777772e77332e6f72672f323030302f737667223e3c7061746820643d224d3020304c312031222f3e3c2f7376673e",
+  "encodedHex": "331d3131311d3c73766720786d6c6e733d22687474703a2f2f7777772e77332e6f72672f323030302f737667223e1e3c7061746820643d224d3020304c312031222f3e1e3c2f7376673e1d",
+  "exact": true
+ },
+ {
+  "kind": "none",
+  "inputHex": "3c703e756e7465726d696e61746564",
+  "encodedHex": "3c703e756e7465726d696e61746564",
+  "exact": true
+ },
+ {
+  "kind": "markup-split-v1",
+  "inputHex": "3c703e756e7465726d696e61746564",
+  "encodedHex": "321d31301d3c703e1d756e7465726d696e61746564",
+  "exact": true
+ },
+ {
+  "kind": "none",
+  "inputHex": "612c622c630a312c322c330a342c352c360a372c382c390a",
+  "encodedHex": "612c622c630a312c322c330a342c352c360a372c382c390a",
+  "exact": true
+ },
+ {
+  "kind": "csv-transpose-v1",
+  "inputHex": "612c622c630a312c322c330a342c352c360a372c382c390a",
+  "encodedHex": "342c331d4e1f4e1f4e1f4e1d611f311f341f371e621f321f351f381e631f331f361f39",
+  "exact": true
+ },
+ {
+  "kind": "none",
+  "inputHex": "612c622c630d0a312c322c330d0a342c352c360d0a372c382c39",
+  "encodedHex": "612c622c630d0a312c322c330d0a342c352c360d0a372c382c39",
+  "exact": true
+ },
+ {
+  "kind": "csv-transpose-v1",
+  "inputHex": "612c622c630d0a312c322c330d0a342c352c360d0a372c382c39",
+  "encodedHex": "342c331d524e1f524e1f524e1f1d611f311f341f371e621f321f351f381e631f331f361f39",
+  "exact": true
+ },
+ {
+  "kind": "none",
+  "inputHex": "782c790a312c320a332c340a352c360a372c380a392c31300a",
+  "encodedHex": "782c790a312c320a332c340a352c360a372c380a392c31300a",
+  "exact": true
+ },
+ {
+  "kind": "csv-transpose-v1",
+  "inputHex": "782c790a312c320a332c340a352c360a372c380a392c31300a",
+  "encodedHex": "362c321d4e1f4e1f4e1f4e1f4e1f4e1d781f311f331f351f371f391e791f321f341f361f381f3130",
+  "exact": true
+ }
+]

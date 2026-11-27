@@ -244,7 +244,7 @@ async function traff(text) {
     (r.profileName ? ` — ${t("dec.profileWord")} ${r.profileName} (${r.profile})` : "") +
     (r.dictVersion ? `, ${t("dec.dictionary")} v${r.dictVersion}` : "") +
     (r.legacyFormat ? ` — ${t("dec.legacy")}` : "") +
-    ` — ${t(r.type === "link" ? "dec.fromServer" : "dec.localOnly")}`;
+    ` — ${t(r.type === "link" ? "dec.fromServer" : "dec.selfContained")}`;
   $("traff-json").textContent = r.json ?? r.text;
   $("traff").hidden = false;
   $("traff").scrollIntoView({ behavior: "smooth", block: "start" });

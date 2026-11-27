@@ -18,14 +18,22 @@ against those designs on 136 held-out documents drawn from seven payload
 families. hZqr produces a median of 746 QR characters where HC1 produces 1,450
 and SHC 2,541 — factors of 1.94 and 3.41 — and fits 132 of 136 documents into a
 single symbol against 128 and 126. On FHIR JSON the full stack reaches QR
-version 9 where both deployed designs reach version 22. We further report four
-negative or self-critical results: a proposed hexadecimal pre-transform
-enlarges every one of 2,560 documents tested; CBOR confers no benefit over
-minified JSON once either is compressed; hZqr's own schema-inference layer
-succeeds for 0 of 32 FHIR resource types; and utility-maximising dictionary
-allocation starves narrow, homogeneous payload families, one of which gained
-57.2 percentage points from a guaranteed dictionary of its own. All figures are
-measured on held-out data with the selection and evaluation sets disjoint.
+version 9 where both deployed designs reach version 22.
+
+The larger contribution is methodological, and most of it is negative. A
+proposed hexadecimal pre-transform enlarges every one of 2,560 documents
+tested. CBOR confers no benefit over minified JSON once either is compressed.
+Dictionary selection by measured saving beats selection by document type even
+on the types the names were chosen for. Crossing the design dimensions rather
+than measuring them one at a time shows they are not additive: the better a
+structure layer performs alone, the more of its work the dictionary has already
+done, so an elaborate typed encoding loses to simply omitting field names. And
+three of our own published figures were wrong in the same direction — a
+structure layer measured at 35 % without a dictionary is worth 8.3 % with one
+and a working decoder; an overall saving of 31 % was 24.8 % after
+deduplication. We report the corrections and their sizes, because the size of
+the correction is the finding. All figures are measured on held-out data with
+the selection and evaluation sets disjoint.
 
 **Keywords** — QR codes, dictionary compression, Brotli, HL7 FHIR, constrained
 channels, protocol compression
@@ -161,11 +169,18 @@ more than 5 %. §7.4 reports what this is worth.
 
 ## 4. The dictionary library
 
-The shipped library is **77 dictionaries, 2.40 MB**, reducing the median
-payload on the validation half from 906 B to 681 B (24.8 %) and reaching 84.3 %
-of what all 401 candidates could attain. These figures are after the
-deduplication described in §7.5; before it the same pipeline reported 31.0 %,
-and the difference is leakage, not improvement.
+The shipped library is **81 dictionaries, 2.53 MB**, reducing the median
+payload on the validation half from 920 B to 728 B (20.8 %) and reaching 88.6 %
+of what all 401 candidates could attain, across 33 payload families. 30 of the
+81 carry a structure transform chosen by measurement; 50 carry none; one
+carries `markup-split-v1`.
+
+Two cautions attach to that headline. It is **after** the deduplication of
+§7.5, where the same pipeline previously reported 31.0 % — the difference is
+leakage, not regression. And it is **not comparable** to the 24.8 % reported
+before the weather corpus was split across eight providers: the median is taken
+over families, and the number of families changed. Per family almost everything
+improved; the aggregate did not, and the two should not be read as a trend.
 
 Against 299 held-out documents, a library of 71 content-clustered dictionaries
 reduced the median payload to 330 B where a pre-existing library of 1,000
@@ -238,6 +253,72 @@ raises the largest payload that fits a single version-40-L symbol from 2,855 to
 2,930 bytes.
 
 ---
+
+### 5.4 A flat profile identifier, and what fixed width buys
+
+The header described above carries a dictionary slot in a variable-width field
+with escape tiers for privately registered dictionaries. That design has a
+defect we found only by implementing it. Header widths of 8, 32 and 40 bits are
+all congruent to 0 modulo 8, so for any given total bit length several are
+arithmetically plausible, and a decoder that infers the width from the length
+must additionally verify that the tag agrees with the width it is trying.
+Without that check a reserved payload decodes as a dictionary that does not
+exist — silently, with no error.
+
+Replacing the variable field with a **flat 24-bit identifier** removes the
+ambiguity rather than guarding it: one width, one modulo check, no tags to
+cross-check. The identifier denotes a *combination* — a dictionary, a transform
+and a codec — so the codec and the dictionary version leave the wire entirely,
+the latter because a new dictionary becomes a new identifier rather than a
+version bump of an old one.
+
+Measured on the 64 held-out documents of §6:
+
+| form | median characters | documents dropping ≥1 QR version | documents made worse |
+|---|--:|--:|--:|
+| `HZ1:R<K><ID>:` + Base45 | 326 | — | — |
+| 8-bit slot, packed | 310 | 22/64 | 0 |
+| **24-bit flat, packed** | **314** | **18/64** | **0** |
+
+The wider identifier costs 2.9 characters and gives back 4 of the 22 version
+improvements. Nothing gets worse, and the single-symbol ceiling still rises
+from 2,855 to 2,926 bytes. We judge an entire class of silent misdecode, in
+what will eventually be four independent implementations, worth more than four
+documents' worth of version improvement — but the trade should be stated
+rather than assumed.
+
+### 5.5 Two implementations must agree byte for byte
+
+A dictionary is trained on the bytes one implementation emits and matched
+against the bytes another emits. When the two disagree the dictionary does not
+fail; it quietly stops matching, and the symptom presents as "compression got
+worse" rather than as a bug. This failure mode has no analogue in ordinary
+serialisation work, where a disagreement surfaces as a parse error.
+
+Writing a second implementation of the transform layer and asserting it against
+the first over generated vectors found three divergences, none of which would
+have raised an exception:
+
+1. **The number tag was not portable.** The original transform tagged integers
+   and floats separately, but `json.loads("1.0")` is a float in Python while
+   `JSON.parse("1.0")` is the number 1 in JavaScript with no float-ness left to
+   detect. The two could not agree. The resolution carries each number's
+   *source text* verbatim — both runtimes can produce it exactly — which
+   removes number formatting from the format altogether and, as a side effect,
+   fixes silent precision loss above 2⁵³ in any JavaScript decoder.
+2. **Key ordering.** Python's `sorted()` is code-point order; JavaScript's
+   default comparator is UTF-16 code-unit order. They differ above the Basic
+   Multilingual Plane, so `{"＀":1,"😀":2}` sorts one way in one language and
+   the other way in the other.
+3. **Segment boundaries.** The markup transform used a capture-group regular
+   expression split in Python, which emits empty segments at the boundaries,
+   and a scanning loop in JavaScript, which does not. Both round-tripped
+   correctly on their own; their outputs differed.
+
+Each was found by a vector file and a trap case chosen for it, not by use. A
+conformance vector set that omits the cases where implementations plausibly
+differ proves nothing, and the three above are offered as a starting list for
+anyone specifying a comparable format.
 
 ## 6. Evaluation
 
@@ -322,15 +403,29 @@ document omitted, which is FHIR's near-universal optionality. Neither is
 recoverable from samples at any sample count; both are stated in the resource's
 StructureDefinition.
 
-The prize behind the fix is smaller than we first reported. §7.1 measured that
-not transmitting field names is worth 35 % — **without a dictionary**. Training
-one dictionary per arrangement on documents in that same arrangement, which is
-what the pipeline actually does, the structure layer is worth **18.3 %** on top
-of the dictionary rather than 35 %: the dictionary already encodes the field
-names as shared prior knowledge, so about half of the structural saving has
-been collected before the layer runs. Grouping values by field path buys
+The prize behind the fix is smaller than we first reported, and it shrank
+twice.
+
+§7.1 measured that not transmitting field names is worth 35 % — **without a
+dictionary**. Training one dictionary per arrangement on documents in that same
+arrangement, which is what the pipeline actually does, the structure layer is
+worth **18.3 %** on top of the dictionary: the dictionary already encodes the
+field names as shared prior knowledge, so about half of the structural saving
+has been collected before the layer runs. Grouping values by field path buys
 nothing further on FHIR — 189 B against 188 B — because each document is one
 deeply nested record with no rows to transpose.
+
+Both of those were measured with **one-way proxies**. A proxy emits the values
+and assumes the receiver already knows the shape, which is true only if the
+shape never varies; in FHIR it varies constantly through optional elements,
+choice types and arrays of differing length. Implementing a codec that actually
+decodes — 84 of 84 held-out documents round-tripping — the structure layer is
+worth **8.3 %**, and the difference is the shape stream, 46 bytes of a 211-byte
+payload, which a proxy never pays for.
+
+So the figure fell 35 % → 18.3 % → 8.3 %, and at no point did the code get
+worse. Each step was a measurement becoming honest: first the dictionary
+entered the comparison, then the decoder did.
 
 ### 7.4 Utility allocation starves narrow families
 
@@ -420,6 +515,32 @@ nothing removes exactly the byte sequences the dictionary was built from.
 The engineering consequence is the opposite of the intuitive one: with a
 dictionary present, the right structure layer is the simplest one.
 
+**The codec, as the fourth dimension.** On the same documents, with each
+arrangement given a dictionary trained on itself:
+
+| codec | plain, no dict | plain + dict | shape, no dict | shape + dict |
+|---|--:|--:|--:|--:|
+| brotli -q11 | 739 | **240** | 604 | **224** |
+| zstd -19 | 884 | 256 | 759 | 236 |
+| zlib -9 | 867 | **242** | 734 | 228 |
+
+A hypothesis failed here that is worth recording. Brotli's lead is widely
+attributed to its mandatory 120 kB static dictionary of natural-language and
+web vocabulary, of which a shape stream and a value stream contain far less. If
+that were the explanation the gap should collapse under the transform. It
+narrowed from +6.9 % to +5.4 % — 1.5 points, the right direction and nowhere
+near enough.
+
+More usefully: **zlib is 1.0 % behind brotli once a dictionary is present.**
+That corrects a figure we quoted earlier, which compared brotli *with* a
+dictionary against zlib *without* one. At a third of the decoder footprint, and
+with `DICTID` giving it the in-stream dictionary identity check brotli lacks,
+zlib is a live option for an embedded reader rather than a concession.
+
+All four dimensions, each measured with the others at their best: the
+dictionary 67.5 %, the structure layer 18.3 % alone and 6.7 % on top of a
+dictionary, the codec 1.0 %, the alphabet 3.0 %. They are not additive.
+
 ## 8. Threats to validity
 
 The corpus is not a sample of what is placed behind QR codes; it is a sample of
@@ -470,14 +591,21 @@ forever by everyone.
 ## 10. Conclusion
 
 Compression for constrained symbolic channels is dominated by the dictionary,
-and the dictionary is dominated by how it is chosen. Selecting by measured
+and the dictionary is dominated by how it is chosen. That is the engineering
+result. The methodological one is that we were wrong three times in the same
+direction, and each time the error was a measurement that flattered the layer
+under test: a structure layer measured without the dictionary it would compete
+with, a corpus measured without deduplication, a transform measured with a
+proxy that never paid for what a decoder must send. Selecting by measured
 saving on held-out data outperforms selecting by document type even on the
 types the names were chosen for, and the deployed health-QR designs — which
 select no dictionary at all — leave a factor of three to four unclaimed.
 
 Framing is worth pursuing and is second-order: the complete header and alphabet
 work recovers 3.7 %, against the dictionary's factor of 3.7 on matching
-content. The largest unclaimed item remains the schema layer of §7.3,
+content. Its value is not only in bytes — the flat identifier of §5.4 removes
+a silent-misdecode class from every future implementation, which is worth more
+than the characters it costs. The largest unclaimed item remains the schema layer of §7.3,
 generated from specification rather than inferred from examples — but measured
 fairly, against a dictionary trained on the same arrangement, it is worth about
 18 %, not the 35 % a dictionary-free measurement suggests, and the elaborate

@@ -55,7 +55,12 @@ const STRINGS = {
     "dec.type": "Type", "dec.codec": "codec", "dec.profileWord": "profile",
     "dec.dictionary": "dictionary", "dec.record": "record",
     "dec.legacy": "legacy bare Base45 format",
-    "dec.localOnly": "decoded here, nothing sent",
+    // This page has no decoder of its own: the payload is POSTed to /api/decode
+    // and decompressed there. The server keeps nothing — apiDecode writes no
+    // file and logs no body — but it is sent, so do not say it is not. The
+    // Android app and the CLIs do decode locally and may say so; this page
+    // may not.
+    "dec.selfContained": "self-contained — this server decoded it and stored nothing",
     "dec.fromServer": "fetched from the server, which holds this data and saw the request",
     "type.standard": "Plain text", "type.packed": "Packed",
     "type.profile": "Profile", "type.link": "Link",
@@ -83,6 +88,7 @@ const STRINGS = {
     "scan.tagline": "Point the camera at an hzQR code — the JSON unpacks right here. Works with profile, packed, link and plain codes.",
     "scan.start": "Start camera", "scan.orPhoto": "Or decode a photo of a code:",
     "scan.pick": "Decode a photo", "scan.again": "Scan again", "scan.copy": "Copy result",
+    "scan.word": "scanner", "nav.tool": "Encoder & decoder",
     "scan.scanning": "Scanning…", "scan.native": "Scanning… (native detector)",
     "scan.decoding": "Decoding…", "scan.reading": "Reading image…",
     "scan.noCamera": "Camera unavailable ({0}). You can still decode a photo with the image picker.",
@@ -168,7 +174,7 @@ const STRINGS = {
     "dec.type": "Typ", "dec.codec": "kodek", "dec.profileWord": "profilen",
     "dec.dictionary": "ordbok", "dec.record": "posten",
     "dec.legacy": "äldre naket Base45-format",
-    "dec.localOnly": "avkodat här, inget skickat",
+    "dec.selfContained": "självbärande — den här servern avkodade det och sparade inget",
     "dec.fromServer": "hämtat från servern, som lagrar datat och såg förfrågan",
     "type.standard": "Klartext", "type.packed": "Packad",
     "type.profile": "Profil", "type.link": "Länk",
@@ -196,6 +202,7 @@ const STRINGS = {
     "scan.tagline": "Rikta kameran mot en hzQR-kod — JSON:en packas upp direkt här. Fungerar med profil-, packade, länk- och klartextkoder.",
     "scan.start": "Starta kameran", "scan.orPhoto": "Eller avkoda ett foto av en kod:",
     "scan.pick": "Avkoda ett foto", "scan.again": "Skanna igen", "scan.copy": "Kopiera resultatet",
+    "scan.word": "skanner", "nav.tool": "Kodare & avkodare",
     "scan.scanning": "Skannar…", "scan.native": "Skannar… (inbyggd avläsare)",
     "scan.decoding": "Avkodar…", "scan.reading": "Läser bilden…",
     "scan.noCamera": "Kameran är inte tillgänglig ({0}). Du kan fortfarande avkoda ett foto med bildväljaren.",

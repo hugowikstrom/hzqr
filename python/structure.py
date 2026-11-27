@@ -107,6 +107,90 @@ def _dec(s):
     if s == "\x02": return False
     return int(s[1:]) if s[0] == "i" else float(s[1:]) if s[0] == "f" else s[1:]
 
+@transform("json-shape-v2")
+class JsonShapeV2:
+    """Separate the shape from the scalars. Portable across languages.
+
+        shape   O<n> k1..kn | A<n> | S      depth-first, keys in CODE POINT order
+        values  the scalars, type-tagged, in the same order
+
+    This supersedes json-shape-v1, which could not be ported. v1 tagged
+    integers "i" and floats "f", but Python's json.loads("1.0") is a float
+    while JavaScript's JSON.parse("1.0") is the number 1 with no float-ness
+    left to detect: Python emitted f1.0 where Node could only emit i1, and no
+    implementation could agree. v1 also silently lost precision on integers
+    above 2**53 in any JavaScript decoder.
+
+    v2 carries each number's SOURCE TEXT verbatim instead, which both runtimes
+    can produce exactly — Python via json.loads(parse_int=str, parse_float=str),
+    Node via the JSON.parse reviver's context.source. No number formatting
+    rules exist anywhere in the format, so there is nothing left to diverge on,
+    and 1152921504606846976 survives as itself.
+
+    Round-trip is semantic: the decoded document equals the input document.
+    Key order and whitespace are not preserved, which is hZqr's existing
+    contract for its schema layer. Numbers, however, are byte-faithful.
+    """
+    exact = False
+    def applicable(self, b):
+        try: json.loads(b); return True
+        except Exception: return False
+    def encode(self, b):
+        doc = json.loads(b, parse_int=_Num, parse_float=_Num)
+        shape, values = [], []
+        def walk(o):
+            if isinstance(o, dict):
+                ks = sorted(o)                      # str comparison is code point order
+                shape.append("O" + str(len(ks))); shape.extend(ks)
+                for k in ks: walk(o[k])
+            elif isinstance(o, list):
+                shape.append("A" + str(len(o)))
+                for v in o: walk(v)
+            else:
+                shape.append("S"); values.append(_enc2(o))
+        walk(doc)
+        return (SEP.join(shape) + SEC + SEP.join(values)).encode("utf-8")
+    def decode(self, b):
+        s, _, v = b.decode("utf-8").partition(SEC)
+        shape = s.split(SEP) if s else []
+        values = v.split(SEP) if v else []
+        i = j = 0
+        def walk():
+            nonlocal i, j
+            t = shape[i]; i += 1
+            if t[0] == "O":
+                n = int(t[1:]); ks = shape[i:i+n]; i += n
+                return "{" + ",".join(json.dumps(k, ensure_ascii=False) + ":" + walk()
+                                      for k in ks) + "}"
+            if t[0] == "A":
+                return "[" + ",".join(walk() for _ in range(int(t[1:]))) + "]"
+            x = values[j]; j += 1
+            return _dec2(x)
+        return (walk() if shape else "null").encode("utf-8")
+
+class _Num(str):
+    """A number's source text, tagged so it cannot be confused with a string.
+
+    json.loads hands parse_int/parse_float the raw token, so both numbers and
+    strings would otherwise arrive as plain str and {"n": "123"} would decode
+    as {"n": 123}. The test caught exactly that. In JavaScript the reviver
+    distinguishes them with typeof, so no marker is needed there.
+    """
+    __slots__ = ()
+
+def _enc2(v):
+    if v is None: return "\x00"
+    if v is True: return "\x01"
+    if v is False: return "\x02"
+    return ("n" if isinstance(v, _Num) else "s") + v
+
+def _dec2(s):
+    """-> a JSON text fragment, so numbers keep their exact source form."""
+    if s == "\x00": return "null"
+    if s == "\x01": return "true"
+    if s == "\x02": return "false"
+    return json.dumps(s[1:], ensure_ascii=False) if s[0] == "s" else s[1:]
+
 # ------------------------------------------------------------------ markup
 @transform("markup-split-v1")
 class MarkupSplit:
@@ -123,7 +207,19 @@ class MarkupSplit:
         h = b.lstrip()[:200]
         return h.startswith(b"<") and b">" in b
     def encode(self, b):
-        parts = re.split(rb"(<[^>]*>)", b)
+        # Scan rather than re.split: a capture-group split emits empty segments
+        # at the boundaries, and the JavaScript port does not. Two
+        # implementations that both round-trip but emit different bytes break
+        # the dictionary silently, so the specification is "no empty segments"
+        # and both scan the same way. The test vectors enforce it.
+        parts, i = [], 0
+        while i < len(b):
+            lt = b.find(b"<", i)
+            if lt < 0: parts.append(b[i:]); break
+            if lt > i: parts.append(b[i:lt])
+            gt = b.find(b">", lt)
+            if gt < 0: parts.append(b[lt:]); break
+            parts.append(b[lt:gt + 1]); i = gt + 1
         tags = [p for p in parts if p[:1] == b"<"]
         text = [p for p in parts if p[:1] != b"<"]
         head = str(len(parts)).encode() + b"\x1d" + b"".join(
@@ -230,8 +326,55 @@ def choose(train_docs, held_docs, build_dict, measure):
         if best is None or total < best[1]: best = (kind, total, dp)
     return best
 
+VECTOR_DOCS = [
+    # json — the cases where two implementations actually diverge
+    ("json", b'{"a":1.0,"b":1,"c":1e21,"d":-0,"e":1152921504606846976}'),
+    ("json", b'{"n":"123","m":"1e5"}'),
+    ("json", b'{"mixed":[1,"1",1.0,"1.0",true,"true",null,"null"]}'),
+    ("json", b'{"z":[1,2,{"y":null}],"a":"s","t":true}'),
+    ("json", '{"\uFF00":1,"\U0001F600":2,"a":3}'.encode()),   # code point vs code unit order
+    ("json", b'{"esc":"line\\nbreak\\ttab \\"quote\\" back\\\\slash"}'),
+    ("json", b'{"deep":{"a":{"b":{"c":[[[{"d":1}]]]}}}}'),
+    ("json", b'[]'), ("json", b'{}'), ("json", b'"plain"'), ("json", b'42'), ("json", b'null'),
+    ("json", b'{"big":-12345678901234567890,"small":1e-300}'),
+    # markup
+    ("markup", b'<a href="x>y">t</a>'),                        # > inside an attribute value
+    ("markup", b'<?xml version="1.0"?><r><c k="1">text</c><c/></r>'),
+    ("markup", b'<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0L1 1"/></svg>'),
+    ("markup", b'<p>unterminated'),
+    # csv
+    ("csv", b'a,b,c\n1,2,3\n4,5,6\n7,8,9\n'),
+    ("csv", b'a,b,c\r\n1,2,3\r\n4,5,6\r\n7,8,9'),          # CRLF, and no final terminator
+    ("csv", b'x,y\n1,2\n3,4\n5,6\n7,8\n9,10\n'),
+]
+
+def emit_vectors(path):
+    out = []
+    for _, doc in VECTOR_DOCS:
+        for kind in applicable(doc):
+            if kind == "json-shape-v1":          # legacy, not portable; see JsonShapeV2
+                continue
+            if not verify(kind, doc):
+                out.append({"kind": kind, "inputHex": doc.hex(), "refuses": True})
+                continue
+            out.append({"kind": kind, "inputHex": doc.hex(),
+                        "encodedHex": REGISTRY[kind].encode(doc).hex(),
+                        "exact": REGISTRY[kind].exact})
+    with open(path, "w") as fh: json.dump(out, fh, indent=1)
+    return out
+
 if __name__ == "__main__":
     import collections, glob, os, sys
+    if "--emit-vectors" in sys.argv:
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        path = os.path.join(root, "testdata", "transform-vectors.json")
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        v = emit_vectors(path)
+        by = collections.Counter(x["kind"] for x in v)
+        print(f"wrote {len(v)} vectors to {path}")
+        for k, n in sorted(by.items()): print(f"  {k:<22}{n}")
+        sys.exit(0)
+
     stats = collections.defaultdict(lambda: [0, 0])
     files = []
     for root in sys.argv[1:]:
