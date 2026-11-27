@@ -188,69 +188,66 @@ byte mode.
 
 ## The catalogue
 
-Rather than make everyone train their own, a thousand profiles ship ready to
-use: **25 families × 8 subtypes × 5 languages**.
-
-Menus, payment instructions, product descriptions, receipts, tickets,
-certificates, timetables, manuals, warranties, inventories, invoices, shipping
-manifests, prescriptions, credentials, forms, contracts, recipes, catalogues,
-reports, logs, telemetry, routes, contacts, event programmes and checklists.
+Rather than make everyone train their own, **81 dictionaries ship ready to
+use**, together **2.5 MB**. They are not named after document types. They were
+found by clustering documents on what they actually contain, and then kept or
+discarded by how much each one measurably saved on documents it had never
+seen.
 
 | | |
 |---|---|
-| Types | 1,000 |
-| Languages | Swedish, English, German, French, Spanish |
-| With an inferred schema | 837 |
-| Dictionary size | median **8.3 kB**, from 3.2 kB to 19.5 kB |
-| All dictionaries together | **9.3 MB** |
-| What one decoder downloads | one profile — **never more than 20 kB** |
+| Dictionaries | 81 |
+| All of them together | **2.5 MB** |
+| What one decoder downloads | one dictionary — **never more than 32 kB** |
+| Carrying a structure transform | 30, each chosen by measurement |
+| Payload families covered | 33 |
+| Median payload, held-out | 920 B → **728 B** |
 
-### Language is a dimension; size is not
+### Why they are not named after types
 
-Both were measured before deciding, and the size answer is subtler than it
-first looks.
+An earlier catalogue was: 1,000 profiles, 25 families × 8 subtypes × 5
+languages, 9.3 MB. It was replaced because naming lost to measuring.
 
-Size does matter. Train a dictionary on only the two smallest variants of a
-type and test it on the largest, and it lands at 85.3 % of plain; train on the
-two largest instead and it lands at 79.7 %. That is 5.7 points for getting the
-size regime right — not nothing.
+Against the same held-out documents, 71 content-clustered dictionaries reached
+a median payload of **330 bytes where the 1,000 type-named ones reached 662**,
+at a quarter of the storage. More tellingly, they still won on the type-named
+catalogue's own ground — the documents whose types those names were chosen for
+— **486 bytes against 590**.
 
-But it buys nothing to make a dimension of, because one dictionary trained
-across the whole size range captures it anyway. The catalogue's actual
-dictionaries, built from five variants spanning extra-small to large, score
-**79.8 %** on that same target — statistically indistinguishable from the
-size-matched 79.7 %, and far better than the size-mismatched 85.3 %. A
-dictionary that has seen every size is already the size-matched one.
+The reason is that a type name is a guess about which documents resemble each
+other, and the guess is often wrong in both directions. "JSON" is not one
+thing: a FHIR resource, a weather forecast and a package manifest share only
+the braces. Meanwhile documents from unrelated families sometimes share a great
+deal. Clustering finds the real neighbourhoods; naming imposes imagined ones.
 
-So size is handled inside each dictionary. A size dimension would mean five
-times as many profiles to buy a tenth of a point.
+### What a dictionary is worth, and when it is worth nothing
 
-**Language** is the opposite, and the effect is large enough to be
-self-selecting. Take all 26 hand-written test documents, and compress each one
-against its own type in all five languages. **The matching language wins 26
-times out of 26** — not once does a foreign-language dictionary of the same
-type come out smaller.
+Not every kind of document can use one. The gain tracks how much of a document
+is shared structure rather than unique content:
 
-Payload characters, lower is better:
+| | saving |
+|---|---:|
+| FHIR clinical JSON | 69 % |
+| Wikipedia summaries | 41 % |
+| OpenAPI descriptions | 29 % |
+| XML, both flavours | 18–42 % |
+| Markdown documentation | 8–11 % |
+| Plain prose | ~0 % |
 
-| Document | Own language | Best other language | No dictionary |
-|---|---:|---:|---:|
-| `ticket-train-en` | **267** | 291 (sv) | 457 |
-| `contact-emergency-es` | **280** | 354 (sv) | 453 |
-| `receipt-retail-sv` | **412** | 444 (de) | 646 |
-| `payment-iban-de` | **568** | 628 (en) | 804 |
-| `program-conference-fr` | **565** | 627 (de) | 790 |
+Prose is where it stops. A document that is mostly unique sentences has no
+shared vocabulary to point at, and no amount of training invents any.
 
-Splitting the total saving across those 26 documents says where it comes from:
-**79 % is structure** — the keys and shape, which a wrong-language dictionary
-of the right type already gives you — and **21 % is vocabulary**, which only
-the matching language gives.
+### Two things we got wrong here, and corrected
 
-So language is the smaller half of the story by some way. It still earns a
-dimension, for two reasons: the 21 % is free, because a dictionary is per-type
-regardless and you merely pick which one; and picking correctly is reliable,
-as the 26-out-of-26 above shows. Size earns no dimension because, as above,
-each dictionary already handles size on its own.
+The first catalogue measurements were **six points too good**, because the
+harvested corpus was never deduplicated: documents that were near-copies of
+their own training data appeared on both sides of the split. One family fell
+from 90.7 % to 8.3 % once that was fixed, and another could no longer be
+measured at all. The current figures are after the correction.
+
+And a dictionary must be *general*. One that is the best choice for a single
+document has memorised it, not learned anything, so a candidate now has to
+serve many unrelated documents before it earns a place.
 
 ---
 
@@ -373,7 +370,7 @@ someone else's 10,000 lines and is not counted here.
 ### On the phone
 
 The Android app carries the **whole catalogue inside the installation** —
-all 1,000 profiles, unpacked from the APK on first launch. Scanning a
+all 81 dictionaries, unpacked from the APK on first launch. Scanning a
 catalogue code makes no network call at all; verified in airplane mode. Only a
 Link code reaches out, and the app says which happened on every result.
 
@@ -419,6 +416,22 @@ could not be read by anything.
 - **Numbers come back numerically equal, not textually equal.** A schema-typed
   `88.0` decodes as `88`. If a trailing zero carries meaning in your data,
   it belongs in a string.
+
+---
+
+## Where the numbers come from
+
+Every figure on this page is measured on documents the dictionaries were never
+trained on, with the set used to *choose* what to ship kept apart from the set
+used to *score* it.
+
+- **[What we measured](/results)** — hZqr against the EU Digital COVID
+  Certificate and SMART Health Cards, the four design dimensions and why they
+  do not add up, and the things that sound right and are not.
+- **[Working report](/report)** — what was measured, what is broken right now,
+  and what comes next.
+- **[The paper](/paper)** — the argued version, with threats to validity and
+  the negative results in full.
 
 ---
 

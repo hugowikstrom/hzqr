@@ -192,3 +192,15 @@ body.dokument { max-width: 44rem; padding: 1.6rem 1.2rem 3rem; }
 .dokument td[style*="right"] { font-variant-numeric: tabular-nums; }
 .dokumentnav { display: block; border: 0; color: var(--dampad);
                font-size: .9rem; margin-bottom: 1.4rem; }
+
+/* The write-up button sits under the tagline on every page, so the long
+   explanation is always one obvious click away rather than a link in prose. */
+.knapprad-topp { margin: .2rem 0 1rem; }
+
+/* The language button rides along as you read — on a page this long, having
+   to scroll back to the top to switch would be the whole objection to it. */
+.sprakknapp { position: fixed; top: 1rem; right: 1rem; z-index: 10;
+              background: var(--bg); box-shadow: 0 1px 6px rgba(0,0,0,.18); }
+@media (max-width: 52rem) {
+  .sprakknapp { position: static; display: block; margin: 0 0 1rem auto; }
+}
