@@ -389,6 +389,37 @@ of the correction is itself the finding: a compression result measured on a
 harvested corpus without deduplication should be assumed inflated until shown
 otherwise.
 
+### 7.6 The dimensions do not add up
+
+Crossing the structure layer, the dictionary and the alphabet on 84 held-out
+documents across 28 resource types, with every arrangement given a dictionary
+trained on itself:
+
+| structure | no dictionary | with dictionary |
+|---|--:|--:|
+| plain | 1084 | 339 |
+| keys-dropped | 695 | **278** |
+| typed by inferred schema | 588 | 292 |
+
+Main effects, each with the others at their best: the dictionary is worth
+68.7 %, the structure layer 45.7 %, the alphabet 3.0 %.
+
+The interaction is the result. Typing the values beats merely dropping the
+field names by ten points when there is no dictionary — 45.7 % against 35.9 % —
+and **loses to it by four points when there is one**, 14.0 % against 18.1 %.
+Sixty-nine per cent of what the typed layer achieves has already been collected
+by the dictionary before it runs, against forty-nine per cent for the simpler
+layer.
+
+A dictionary is shared prior knowledge about bytes and a schema is shared prior
+knowledge about structure; in a document whose structure *is* repeated bytes,
+they describe the same redundancy. The typed layer additionally damages the
+dictionary, because replacing enum strings with indices and constants with
+nothing removes exactly the byte sequences the dictionary was built from.
+
+The engineering consequence is the opposite of the intuitive one: with a
+dictionary present, the right structure layer is the simplest one.
+
 ## 8. Threats to validity
 
 The corpus is not a sample of what is placed behind QR codes; it is a sample of
@@ -448,10 +479,14 @@ Framing is worth pursuing and is second-order: the complete header and alphabet
 work recovers 3.7 %, against the dictionary's factor of 3.7 on matching
 content. The largest unclaimed item remains the schema layer of §7.3,
 generated from specification rather than inferred from examples — but measured
-fairly, against a dictionary trained on the same arrangement, it is worth
-18.3 %, not the 35 % a dictionary-free measurement suggests. The difference is
-the dictionary doing the structure layer's work before it runs, and it is the
-kind of error that only appears when the two are measured together.
+fairly, against a dictionary trained on the same arrangement, it is worth about
+18 %, not the 35 % a dictionary-free measurement suggests, and the elaborate
+typed encoding it was designed to enable is measurably *worse* in combination
+than simply not transmitting the field names (§7.6). The difference is the
+dictionary doing the structure layer's work before it runs. It is the kind of
+error that only appears when the dimensions are crossed rather than measured
+one at a time, and it is why this paper reports a factorial rather than a list
+of improvements.
 
 ---
 
