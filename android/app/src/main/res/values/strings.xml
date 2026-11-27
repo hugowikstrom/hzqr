@@ -15,8 +15,10 @@
     <string name="unpacking_n">Unpacking the catalogue… %1$d profiles</string>
     <string name="unpack_failed">Could not unpack the catalogue: %1$s</string>
     <string name="ready">%1$d profiles installed, ready offline</string>
-    <string name="packed">Packed payload (no profile needed)</string>
-    <string name="profile_hit">%1$s (%2$s), dictionary v%3$d</string>
+    <string name="packed">Packed payload — decoded here, nothing sent</string>
+    <string name="link_hit">Link — fetched from %1$s. That server holds this data and saw the request.</string>
+    <string name="link_failed">The server answered %1$d</string>
+    <string name="profile_hit">%1$s (%2$s), dictionary v%3$d — decoded here, nothing sent</string>
     <string name="no_profile">Profile %1$s is not in this installation</string>
     <string name="no_dict">Dictionary v%1$d for profile %2$s is missing</string>
     <string name="failed">Could not decode: %1$s</string>

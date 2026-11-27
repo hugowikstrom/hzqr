@@ -11,10 +11,22 @@ Scan a code, see what it carried. Everything happens on the device.
 | Codecs | brotli and zstd, built from source for arm64-v8a and x86_64 |
 | APK | about 20 MB |
 
-The manifest asks for **no INTERNET permission**. Decoding a catalogue code
-never touches the network, and the manifest is the honest place to say so.
-Verified on a phone in airplane mode: a train ticket payload decoded to
-`ticket-train-en (NS3ZNP), dictionary v1` and the full JSON.
+## Network, and when it is used
+
+Catalogue and packed codes decode with **no network call at all** — the
+profiles and the format core are inside the APK. Verified on a phone in
+airplane mode: a train ticket payload decoded to `ticket-train-en (NS3ZNP),
+dictionary v1` with the full JSON.
+
+The **Link** type is the exception, and the reason the app declares the
+INTERNET permission. Such a code carries an address rather than data, so the
+only way to read one is to fetch it — which means the server holding it has
+your content and sees every scan. The app says which of the two happened on
+every result, in those words, because the difference is the whole privacy
+story of the format:
+
+    ticket-train-en (NS3ZNP), dictionary v1 — decoded here, nothing sent
+    Link — fetched from hzqr.nattviken.com. That server holds this data and saw the request.
 
 ## Building
 

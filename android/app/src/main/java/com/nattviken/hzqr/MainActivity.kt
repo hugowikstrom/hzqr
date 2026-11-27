@@ -41,6 +41,12 @@ import java.util.concurrent.Executors
  */
 class MainActivity : AppCompatActivity() {
 
+    private companion object {
+        // HTTPS://HOST/R/<id> — the Link type. Uppercase in the QR because
+        // that is what the alphanumeric mode encodes most cheaply.
+        val LINK = Regex("(?i)https?://([\\w.-]+)/r/([A-Za-z0-9]{8})/?")
+    }
+
     private lateinit var preview: PreviewView
     private lateinit var status: TextView
     private lateinit var result: TextView
@@ -229,6 +235,14 @@ class MainActivity : AppCompatActivity() {
 
     /** Returns a label for the status line and the decoded JSON. */
     private fun decode(payload: String): Pair<String, String> {
+        // A link carries an address, not data. Following it is the only way to
+        // read one — and it means the server holding it sees the request and
+        // owns the content, which no other payload type does. Say so each time.
+        LINK.matchEntire(payload.trim())?.let { m ->
+            val url = "https://${m.groupValues[1].lowercase()}/r/${m.groupValues[2].uppercase()}"
+            return getString(R.string.link_hit, m.groupValues[1].lowercase()) to fetch(url)
+        }
+
         val id = Native.profileId(payload)
         if (id.isEmpty()) return getString(R.string.packed) to Native.decode(payload, "", null)
 
@@ -247,6 +261,27 @@ class MainActivity : AppCompatActivity() {
         val cm = getSystemService(CLIPBOARD_SERVICE) as android.content.ClipboardManager
         cm.setPrimaryClip(android.content.ClipData.newPlainText("hzQR", text))
         say(getString(R.string.copied))
+    }
+
+    /** A plain HTTPS GET: one request, one body, explicit timeouts. */
+    private fun fetch(url: String): String {
+        val c = (java.net.URL(url).openConnection() as java.net.HttpURLConnection).apply {
+            connectTimeout = 10_000
+            readTimeout = 15_000
+            requestMethod = "GET"
+            setRequestProperty("Accept", "application/json")
+        }
+        try {
+            if (c.responseCode != 200)
+                throw RuntimeException(getString(R.string.link_failed, c.responseCode))
+            val body = c.inputStream.bufferedReader().readText()
+            // Pretty-print so a link result reads like every other result.
+            return runCatching { org.json.JSONObject(body).toString(2) }
+                .recoverCatching { org.json.JSONArray(body).toString(2) }
+                .getOrDefault(body)
+        } finally {
+            c.disconnect()
+        }
     }
 
     private fun say(msg: String) = Toast.makeText(this, msg, Toast.LENGTH_LONG).show()

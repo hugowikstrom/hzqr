@@ -6,10 +6,14 @@
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
 
-    <!-- No INTERNET permission. Everything this app needs ships inside it:
-         the thousand catalogue profiles and the format core. Decoding a code
-         never touches the network, and the manifest is the honest place to
-         say so. -->
+    <!-- Catalogue and packed codes decode with no network at all: the
+         thousand profiles and the format core ship inside the APK, and
+         nothing is sent anywhere. The Link type is the exception and the
+         reason this permission exists - such a code carries only an address,
+         so the data must be fetched from the server holding it. The app says
+         which of the two happened every time, because the difference
+         matters: with a link, someone else has your content. -->
+    <uses-permission android:name="android.permission.INTERNET" />
 
     <application
         android:allowBackup="true"

@@ -238,7 +238,8 @@ async function avkoda(payload) {
     (r.profileName ? ` — ${t("dec.profileWord")} ${r.profileName} (${r.profil})` : "") +
     (r.dictVersion ? `, ${t("dec.dictionary")} v${r.dictVersion}` : "") +
     (r.linkId ? ` — ${t("dec.record")} ${r.linkId}` : "") +
-    (r.legacyFormat ? ` — ${t("dec.legacy")}` : "");
+    (r.legacyFormat ? ` — ${t("dec.legacy")}` : "") +
+    ` — ${t(r.type === "link" ? "dec.fromServer" : "dec.localOnly")}`;
   $("avkoda-typ").hidden = false;
   $("json-ut").textContent = r.json ?? r.text;
   $("json-ut").hidden = false;
