@@ -19,6 +19,7 @@ is not "I remember measuring that".
 | [E06](E06-header/) | The HZ1 header is 25 % efficient; a 4-character compact form (`HZ` + 11 packed bits) drops a QR version on 14/64 documents |
 | [E08](E08-packed-base45/) | Header as bits in the payload, profile id as a 44-ary tree — expected header 1.05 characters, 27/64 documents drop a QR version |
 | [E09](E09-multiformat/) | hzQR against HC1, SMART Health Cards, the hex proposal and plain deflate, across seven payload families — 1.9× to 4.1× fewer QR characters |
+| [E10](E10-structure-values/) | Does the structure layer stack with the dictionary? — worth 18.3 %, not the 35 % reported earlier; columnar grouping adds nothing on FHIR |
 | E03 | Per-field-class binary encoding of FHIR (base64, UUID, system URI, timestamp) — not started; hypothesis stated in E02 |
 | E07 | Does clustering beat type-naming, or is it just bigger dictionaries? — the confound E05 could not separate |
 | E04 | Schema generated from StructureDefinition instead of inferred from samples — not started; E02 showed inference succeeds for 0/32 resource types |

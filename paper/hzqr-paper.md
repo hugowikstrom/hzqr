@@ -63,6 +63,9 @@ the 3 % alphabet overhead described in §5.
 
 **Contributions.**
 
+0. A measurement showing that a dictionary and a structure-encoding layer
+   overlap: measured separately they appear to sum to more than they deliver
+   together (§7.3).
 1. A method for selecting a dictionary library by measured saving on held-out
    data rather than by document type, and the measured demonstration that this
    beats type-named allocation even on the types the names were chosen for
@@ -315,9 +318,17 @@ failure modes — 17 cases of mixed types, which are FHIR's choice elements and
 union references, and 15 cases of a field inferred as required that a real
 document omitted, which is FHIR's near-universal optionality. Neither is
 recoverable from samples at any sample count; both are stated in the resource's
-StructureDefinition. The measured 35 % behind this layer is unclaimed, and
-claiming it requires generating the schema from the specification rather than
-inferring it from examples.
+StructureDefinition.
+
+The prize behind the fix is smaller than we first reported. §7.1 measured that
+not transmitting field names is worth 35 % — **without a dictionary**. Training
+one dictionary per arrangement on documents in that same arrangement, which is
+what the pipeline actually does, the structure layer is worth **18.3 %** on top
+of the dictionary rather than 35 %: the dictionary already encodes the field
+names as shared prior knowledge, so about half of the structural saving has
+been collected before the layer runs. Grouping values by field path buys
+nothing further on FHIR — 189 B against 188 B — because each document is one
+deeply nested record with no rows to transpose.
 
 ### 7.4 Utility allocation starves narrow families
 
@@ -396,9 +407,12 @@ select no dictionary at all — leave a factor of three to four unclaimed.
 
 Framing is worth pursuing and is second-order: the complete header and alphabet
 work recovers 3.7 %, against the dictionary's factor of 3.7 on matching
-content. The largest unclaimed item is not in this paper. It is the schema
-layer of §7.3, generated from specification rather than inferred from examples,
-and measured at 35 %.
+content. The largest unclaimed item remains the schema layer of §7.3,
+generated from specification rather than inferred from examples — but measured
+fairly, against a dictionary trained on the same arrangement, it is worth
+18.3 %, not the 35 % a dictionary-free measurement suggests. The difference is
+the dictionary doing the structure layer's work before it runs, and it is the
+kind of error that only appears when the two are measured together.
 
 ---
 
