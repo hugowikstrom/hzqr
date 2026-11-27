@@ -61,6 +61,30 @@ button.primar { background: var(--hz); color: #fff; border: none; }
 
 .fel { background: var(--fel-bg); color: var(--fel-fg); border-radius: 6px;
        padding: .7rem 1rem; margin-top: 1rem; }
+.okruta { background: color-mix(in srgb, var(--ok) 12%, var(--bg));
+          color: var(--ok); border-radius: 6px; padding: .7rem 1rem; margin-top: 1rem; }
+
+#kort-lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+              gap: .8rem; margin-top: .6rem; }
+.kort { border: 1px solid var(--ram); border-radius: 8px; padding: .8rem 1rem;
+        display: flex; flex-direction: column; gap: .4rem; }
+.kort h3 { margin: 0; font-size: 1rem; }
+.kort.vald { border-color: var(--hz); box-shadow: 0 0 0 2px var(--hz); }
+.kort.ryms-ej { opacity: .75; }
+.kort-matt { margin: 0; font-size: .9rem; }
+.kort-text { margin: 0; font-size: .85rem; color: var(--dampad); flex: 1; }
+.rek { background: var(--hz); color: #fff; font-size: .7rem; font-weight: 600;
+       padding: .15rem .5rem; border-radius: 999px; vertical-align: middle; }
+.knappa.farlig { color: var(--fel-fg); border-color: var(--fel-fg); }
+.knappa:disabled { opacity: .4; cursor: default; }
+input[type="text"], input:not([type]) {
+  font: inherit; border: 1px solid var(--ram); border-radius: 6px;
+  background: var(--bg); color: var(--fg); padding: .45rem .6rem; display: block; margin-top: .3rem; }
+input[type="file"] { display: block; margin-top: .3rem; font: inherit; color: var(--fg); }
+details { margin-top: .8rem; }
+details summary { cursor: pointer; font-weight: 600; }
+h3 { font-size: 1rem; margin: 1.2rem 0 .4rem; }
+code { font-family: ui-monospace, monospace; }
 
 h2 { font-size: 1.1rem; margin: 1.4rem 0 .5rem; }
 table { border-collapse: collapse; width: 100%; }

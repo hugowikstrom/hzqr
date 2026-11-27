@@ -1,78 +1,45 @@
 // hzQR — packa JSON i en enda QR-kod.
 //
-// Kedjan: JSON → minifiering → zstd (Nodes inbyggda, nivå 19) → Base45
-// (RFC 9285) → QR i alfanumeriskt läge. Samma pipeline som EU:s covidbevis
-// (CBOR+zlib+Base45) fast med zstd, som packar märkbart hårdare.
+// Fyra QR-typer (väljs i UI:t efter analys, se analys.mjs):
+//   standard — texten rakt av, ingen kompression, funkar i varenda skanner
+//   packad   — HZ1:P<K>:<Base45>, självbärande (minifiering → kodek → Base45)
+//   profil   — HZ1:R<K><ID>:<Base45>, ordbok/schema/JS-kodek publicerad på
+//              servern under profil-id:t (profiler.mjs)
+//   lank     — HTTPS://HZQR.NATTVIKEN.COM/R/<ID>, servern returnerar datat
+//              rakt av från data/lankar/
+// <K> är kodeken: B = brotli -q 11 (standard, uppmätt 5–9 % bättre), Z = zstd.
 //
-// Två payloadlägen:
-//   ren    — bara Base45. Maximal kapacitet (~2 860 byte i en version 40/L).
-//            Skanna → kopiera texten → klistra in på /d.
-//   lank   — HTTPS://HZQR.NATTVIKEN.COM/D#<base64url>. Mobilen öppnar
-//            avkodaren direkt, men base64url tvingar QR:ens byteläge och
-//            taket sjunker till ~2 160 byte payload.
+// Bakåtkompatibelt: naken Base45 avkodas som packad-zstd (formatet före
+// typsystemet), och #<base64url>-fragment utan kodekbokstav är zstd.
 //
-// QR-versionen bestäms inte ur någon tabell utan empiriskt: qrencode får
-// själv säga ja eller nej, och versionen läses ur PNG-bredden (-s 1 -m 0
-// ger bredd = 17 + 4·version). qrencodes automatiska versionsval misslyckas
-// ibland nära taket (segmentuppdelningen kostar extra headers), så vid nej
-// provas en gång till med version 40 tvingad.
+// QR-versionen bestäms empiriskt: qrencode får säga ja eller nej och
+// versionen läses ur PNG-bredden (-s 1 -m 0 ger bredd = 17 + 4·version).
+// Autovalet misslyckas ibland nära kapacitetstaket (segmentuppdelningen
+// kostar extra headers), så vid nej provas en gång till med version 40.
 
 import http from "node:http";
-import zlib from "node:zlib";
 import { spawn } from "node:child_process";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { base45Koda, base45Avkoda, serUtSomBase45 } from "./base45.mjs";
+import { packa, packaUpp, KODEKAR } from "./kodek.mjs";
+import { matData, matAlternativ } from "./analys.mjs";
+import {
+  FelMedStatus, fårSkriva, LANKBAS,
+  listaProfiler, lasProfil, skapaProfil, taBortProfil,
+  skapaLank, lasLank, listaLankar, taBortLank,
+  transformera, transformeraTillbaka,
+} from "./profiler.mjs";
+
 const ROT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const PUBLIK = path.join(ROT, "public");
 const PORT = Number(process.env.HZQR_PORT || 8221);
 const VARD = process.env.HZQR_VARD || "0.0.0.0";
-const LANKBAS = "HTTPS://HZQR.NATTVIKEN.COM/D#";
-const MAX_KROPP = 2 * 1024 * 1024;
-
-// ---------------------------------------------------------------- Base45
-const B45 = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";
-const B45REV = new Map([...B45].map((c, i) => [c, i]));
-
-function base45Koda(buf) {
-  const ut = [];
-  for (let i = 0; i + 1 < buf.length; i += 2) {
-    const v = buf[i] * 256 + buf[i + 1];
-    ut.push(B45[v % 45], B45[Math.floor(v / 45) % 45], B45[Math.floor(v / 2025)]);
-  }
-  if (buf.length % 2) {
-    const v = buf[buf.length - 1];
-    ut.push(B45[v % 45], B45[Math.floor(v / 45)]);
-  }
-  return ut.join("");
-}
-
-function base45Avkoda(s) {
-  if (s.length % 3 === 1) throw new Error("Base45: ogiltig längd (jämnt 3 eller 3k+2 krävs)");
-  const ut = [];
-  for (let i = 0; i + 3 <= s.length; i += 3) {
-    const [a, b, c] = [B45REV.get(s[i]), B45REV.get(s[i + 1]), B45REV.get(s[i + 2])];
-    if (a === undefined || b === undefined || c === undefined)
-      throw new Error(`Base45: otillåtet tecken nära position ${i}`);
-    const v = a + b * 45 + c * 2025;
-    if (v > 0xffff) throw new Error(`Base45: ogiltig triplett vid position ${i}`);
-    ut.push(v >> 8, v & 255);
-  }
-  if (s.length % 3 === 2) {
-    const [a, b] = [B45REV.get(s[s.length - 2]), B45REV.get(s[s.length - 1])];
-    if (a === undefined || b === undefined) throw new Error("Base45: otillåtet tecken i svansen");
-    const v = a + b * 45;
-    if (v > 0xff) throw new Error("Base45: ogiltig svans");
-    ut.push(v);
-  }
-  return Buffer.from(ut);
-}
-
-// ------------------------------------------------------------------ zstd
-const ZPARAM = { params: { [zlib.constants.ZSTD_c_compressionLevel]: 19 } };
-const packa = (buf) => zlib.zstdCompressSync(buf, ZPARAM);
-const packaUpp = (buf) => zlib.zstdDecompressSync(buf, { maxOutputLength: 32 * 1024 * 1024 });
+const FRAGMENTBAS = "HTTPS://HZQR.NATTVIKEN.COM/D#";
+const MAX_KROPP = 3 * 1024 * 1024;
+const ZSTD_MAGI = Buffer.from([0x28, 0xb5, 0x2f, 0xfd]);
 
 // -------------------------------------------------------------- qrencode
 function korQrencode(payload, argv) {
@@ -82,11 +49,11 @@ function korQrencode(payload, argv) {
     p.stdout.on("data", (d) => bitar.push(d));
     p.on("close", (kod) => los(kod === 0 ? Buffer.concat(bitar) : null));
     p.on("error", () => los(null));
+    p.stdin.on("error", () => {});
     p.stdin.end(payload);
   });
 }
 
-// Prova automatiskt versionsval först; tvinga version 40 som reserv.
 async function gorQr(payload, ecc, extraArgv) {
   const bas = ["-l", ecc, ...extraArgv];
   return (await korQrencode(payload, bas)) ?? (await korQrencode(payload, ["-v", "40", ...bas]));
@@ -94,7 +61,6 @@ async function gorQr(payload, ecc, extraArgv) {
 
 const pngBredd = (png) => png.readUInt32BE(16);
 
-// Vilken version krävs vid given felkorrigering? null = får inte plats.
 async function provaEcc(payload, ecc) {
   const png = await gorQr(payload, ecc, ["-s", "1", "-m", "0"]);
   return png ? (pngBredd(png) - 17) / 4 : null;
@@ -107,7 +73,7 @@ function lasKropp(req) {
     let n = 0;
     req.on("data", (d) => {
       n += d.length;
-      if (n > MAX_KROPP) { fall(new Error("För stor förfrågan (max 2 MB)")); req.destroy(); }
+      if (n > MAX_KROPP) { fall(new FelMedStatus(413, "För stor förfrågan (max 3 MB)")); req.destroy(); }
       else bitar.push(d);
     });
     req.on("end", () => los(Buffer.concat(bitar)));
@@ -115,97 +81,188 @@ function lasKropp(req) {
   });
 }
 
+async function lasJsonKropp(req) {
+  const kropp = await lasKropp(req);
+  try { return JSON.parse(kropp.toString("utf8")); }
+  catch { throw new FelMedStatus(400, "Kroppen är inte giltig JSON"); }
+}
+
 function svaraJson(res, status, obj) {
-  const kropp = JSON.stringify(obj);
   res.writeHead(status, { "Content-Type": "application/json; charset=utf-8" });
-  res.end(kropp);
+  res.end(JSON.stringify(obj));
+}
+
+function klientIp(req) {
+  const xff = req.headers["x-forwarded-for"];
+  return (xff ? String(xff).split(",")[0].trim() : "") || req.socket.remoteAddress || "?";
+}
+
+function kravSkrivbroms(req) {
+  if (!fårSkriva(klientIp(req)))
+    throw new FelMedStatus(429, "För många skrivningar — max 30 per timme och IP");
+}
+
+// ------------------------------------------------------------- payloadbygge
+async function byggPayload({ typ, objekt, text, kodek, profilId, lage }) {
+  switch (typ) {
+    case "standard":
+      return { payload: text };
+    case "packad": {
+      const pressad = await packa(Buffer.from(JSON.stringify(objekt)), kodek);
+      if (lage === "lank")
+        return { payload: FRAGMENTBAS + kodek + pressad.toString("base64url"), zstdByte: pressad.length };
+      return { payload: `HZ1:P${kodek}:${base45Koda(pressad)}`, pressadByte: pressad.length };
+    }
+    case "profil": {
+      const { id, meta, ordbokVag, jsKod } = lasProfil(profilId);
+      const buf = await transformera(objekt, meta, jsKod);
+      const pressad = await packa(buf, meta.kodek, ordbokVag);
+      return { payload: `HZ1:R${meta.kodek}${id}:${base45Koda(pressad)}`,
+               pressadByte: pressad.length, profil: id };
+    }
+    case "lank": {
+      const { id, url } = skapaLank(JSON.stringify(objekt));
+      return { payload: url, lankId: id };
+    }
+    default:
+      throw new FelMedStatus(400, `Okänd typ: ${typ} (standard, packad, profil eller lank)`);
+  }
+}
+
+// ------------------------------------------------------------ payloadtolkning
+async function tolkaPayload(ratt) {
+  // Radbrytningar bort men ALDRIG mellanslag — blanksteg är giltigt Base45.
+  const s = String(ratt).replace(/[\r\n\t]+/g, "");
+  if (!s) throw new FelMedStatus(400, "Tom payload");
+
+  // HZ1-headern: P<K>: eller R<K><ID>:
+  if (s.startsWith("HZ1:")) {
+    const rest = s.slice(4);
+    let m;
+    if ((m = rest.match(/^P([BZ]):(.+)$/s))) {
+      const buf = await packaUpp(base45Avkoda(m[2]), m[1]);
+      return { typ: "packad", kodek: m[1], json: JSON.parse(buf.toString("utf8")) };
+    }
+    if ((m = rest.match(/^R([BZ])([A-Z2-9]{6}):(.+)$/s))) {
+      const { meta, ordbokVag, jsKod } = lasProfil(m[2]);
+      const buf = await packaUpp(base45Avkoda(m[3]), m[1], ordbokVag);
+      return { typ: "profil", profil: m[2], profilNamn: meta.namn,
+               json: await transformeraTillbaka(buf, meta, jsKod) };
+    }
+    throw new FelMedStatus(400, "HZ1-payload med okänt typtecken");
+  }
+
+  // Länk till /R/<ID> — slå upp lokalt.
+  let m = s.match(/^HTTPS?:\/\/[^\/]+\/R\/([A-Z2-9]{8})\/?$/i);
+  if (m) return { typ: "lank", lankId: m[1].toUpperCase(), json: lasLank(m[1]) };
+
+  // Fragment: #<K><base64url> (nytt) eller #<base64url> (gammalt = zstd).
+  // Utan uttryckligt # är gemener bara en LEDTRÅD — klartext som råkar se
+  // base64url-aktig ut ska falla igenom till standard, inte ge fel.
+  const brunn = s.indexOf("#");
+  if (brunn !== -1 || /[a-z_]/.test(s)) {
+    const frag = brunn !== -1 ? s.slice(brunn + 1) : s;
+    try {
+      const hel = Buffer.from(frag, "base64url");
+      if (hel.length >= 4 && hel.subarray(0, 4).equals(ZSTD_MAGI))
+        return { typ: "packad", kodek: "Z",
+                 json: JSON.parse((await packaUpp(hel, "Z")).toString("utf8")) };
+      if (KODEKAR.includes(frag[0])) {
+        const buf = Buffer.from(frag.slice(1), "base64url");
+        return { typ: "packad", kodek: frag[0],
+                 json: JSON.parse((await packaUpp(buf, frag[0])).toString("utf8")) };
+      }
+      throw new Error("okänt fragmentformat");
+    } catch (e) {
+      if (brunn !== -1) throw new FelMedStatus(400, `Fragmentet gick inte att avkoda: ${e.message}`);
+      // ingen # → troligen vanlig text, fall igenom
+    }
+  }
+
+  // Naken Base45 = formatet före typsystemet (zstd). Brotli som andrahand.
+  if (serUtSomBase45(s)) {
+    const buf = base45Avkoda(s);
+    for (const k of ["Z", "B"]) {
+      try { return { typ: "packad", kodek: k, aldreFormat: true,
+                     json: JSON.parse((await packaUpp(buf, k)).toString("utf8")) }; }
+      catch {}
+    }
+  }
+
+  // Ingenting bet — behandla som standardtext.
+  return { typ: "standard", text: ratt };
 }
 
 // ------------------------------------------------------------------- API
-async function apiKoda(req, res) {
-  const kropp = await lasKropp(req);
-  let inkommande;
-  try { inkommande = JSON.parse(kropp.toString("utf8")); }
-  catch { return svaraJson(res, 400, { fel: "Kroppen är inte giltig JSON" }); }
-
-  const { json, ecc = "L", lage = "ren" } = inkommande;
+async function apiAnalys(req, res) {
+  const { json } = await lasJsonKropp(req);
   if (typeof json !== "string" || !json.trim())
-    return svaraJson(res, 400, { fel: "Fältet json saknas eller är tomt" });
+    throw new FelMedStatus(400, "Fältet json saknas eller är tomt");
+  let objekt;
+  try { objekt = JSON.parse(json); }
+  catch (e) { throw new FelMedStatus(400, `Din indata är inte giltig JSON: ${e.message}`); }
+
+  const [matt, alternativ] = [matData(objekt, json), await matAlternativ(objekt, json, provaEcc)];
+  svaraJson(res, 200, { matt, alternativ });
+}
+
+async function apiKoda(req, res) {
+  const { json, typ = "packad", ecc = "L", kodek = "B", profil = null, lage = "ren" }
+    = await lasJsonKropp(req);
+  if (typeof json !== "string" || !json.trim())
+    throw new FelMedStatus(400, "Fältet json saknas eller är tomt");
   if (!["L", "M", "Q", "H"].includes(ecc))
-    return svaraJson(res, 400, { fel: "ecc måste vara L, M, Q eller H" });
+    throw new FelMedStatus(400, "ecc måste vara L, M, Q eller H");
+  if (!KODEKAR.includes(kodek))
+    throw new FelMedStatus(400, "kodek måste vara B (brotli) eller Z (zstd)");
 
-  let tolkad;
-  try { tolkad = JSON.parse(json); }
-  catch (e) { return svaraJson(res, 400, { fel: `Din indata är inte giltig JSON: ${e.message}` }); }
-
-  const original = Buffer.byteLength(json, "utf8");
-  const minifierad = Buffer.from(JSON.stringify(tolkad), "utf8");
-  const pressad = packa(minifierad);
-
-  let payload;
-  if (lage === "lank") {
-    payload = LANKBAS + pressad.toString("base64url");
-  } else {
-    payload = base45Koda(pressad);
+  let objekt = null;
+  if (typ !== "standard") {
+    try { objekt = JSON.parse(json); }
+    catch (e) { throw new FelMedStatus(400, `Din indata är inte giltig JSON: ${e.message}`); }
   }
+  if (typ === "lank") kravSkrivbroms(req);
 
-  // Version per felkorrigeringsnivå — körs parallellt, qrencode är billig.
+  const bygge = await byggPayload({ typ, objekt, text: json, kodek, profilId: profil, lage });
+  const payload = bygge.payload;
+
   const niver = ["L", "M", "Q", "H"];
   const versioner = await Promise.all(niver.map((n) => provaEcc(payload, n)));
   const passar = Object.fromEntries(niver.map((n, i) => [n, versioner[i]]));
 
   let png = null;
-  if (passar[ecc] !== null) {
-    png = await gorQr(payload, ecc, ["-s", "4", "-m", "4"]);
-  }
+  if (passar[ecc] !== null) png = await gorQr(payload, ecc, ["-s", "4", "-m", "4"]);
 
   svaraJson(res, 200, {
-    lage,
+    typ,
     storlekar: {
-      original,
-      minifierad: minifierad.length,
-      zstd: pressad.length,
+      original: Buffer.byteLength(json, "utf8"),
+      minifierad: objekt ? Buffer.byteLength(JSON.stringify(objekt), "utf8") : null,
+      pressad: bygge.pressadByte ?? bygge.zstdByte ?? null,
       payloadTecken: payload.length,
     },
     passar,
     qrPng: png ? png.toString("base64") : null,
     payload,
+    lankId: bygge.lankId ?? null,
   });
 }
 
 async function apiAvkoda(req, res) {
-  const kropp = await lasKropp(req);
-  let inkommande;
-  try { inkommande = JSON.parse(kropp.toString("utf8")); }
-  catch { return svaraJson(res, 400, { fel: "Kroppen är inte giltig JSON" }); }
-
-  // Trimma radbrytningar men ALDRIG mellanslag: blanksteg är ett giltigt
-  // Base45-tecken och kan stå sist i en payload.
-  let s = String(inkommande.payload ?? "").replace(/[\r\n\t]+/g, "");
-  if (!s) return svaraJson(res, 400, { fel: "Fältet payload saknas" });
-
-  // Länkläge: allt fram till # är adress, resten är base64url.
-  const brunn = s.indexOf("#");
-  let pressad;
-  try {
-    // Gemener och _ finns aldrig i Base45 men nästan alltid i base64url;
-    // bindestreck finns i BÅDA alfabeten och får inte avgöra.
-    if (brunn !== -1 || /[a-z_]/.test(s)) {
-      const frag = brunn !== -1 ? s.slice(brunn + 1) : s;
-      pressad = Buffer.from(frag, "base64url");
-      if (!pressad.length) throw new Error("tom base64url-payload");
-    } else {
-      pressad = base45Avkoda(s);
-    }
-    const minifierad = packaUpp(pressad);
-    const tolkad = JSON.parse(minifierad.toString("utf8"));
-    svaraJson(res, 200, { json: JSON.stringify(tolkad, null, 2) });
-  } catch (e) {
-    svaraJson(res, 400, { fel: `Kunde inte avkoda: ${e.message}` });
+  const { payload } = await lasJsonKropp(req);
+  if (typeof payload !== "string" || !payload)
+    throw new FelMedStatus(400, "Fältet payload saknas");
+  let svar;
+  try { svar = await tolkaPayload(payload); }
+  catch (e) {
+    if (e instanceof FelMedStatus) throw e;
+    throw new FelMedStatus(400, `Kunde inte avkoda: ${e.message}`);
   }
+  if (svar.json !== undefined) svar.json = JSON.stringify(svar.json, null, 2);
+  svaraJson(res, 200, svar);
 }
 
-// ---------------------------------------------------------------- server
+// ---------------------------------------------------------------- routing
 const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8",
                ".css": "text/css; charset=utf-8", ".png": "image/png", ".svg": "image/svg+xml" };
 
@@ -215,13 +272,46 @@ const server = http.createServer(async (req, res) => {
     "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'");
   try {
     const url = new URL(req.url, "http://x");
-    if (req.method === "POST" && url.pathname === "/api/encode") return await apiKoda(req, res);
-    if (req.method === "POST" && url.pathname === "/api/decode") return await apiAvkoda(req, res);
-    if (req.method === "GET" && url.pathname === "/api/halsa")
-      return svaraJson(res, 200, { status: "ok" });
+    const vag = url.pathname;
+
+    if (req.method === "POST") {
+      if (vag === "/api/analys") return await apiAnalys(req, res);
+      if (vag === "/api/encode") return await apiKoda(req, res);
+      if (vag === "/api/decode") return await apiAvkoda(req, res);
+      if (vag === "/api/profiler") {
+        kravSkrivbroms(req);
+        return svaraJson(res, 201, await skapaProfil(await lasJsonKropp(req)));
+      }
+      if (vag === "/api/lankar") {
+        kravSkrivbroms(req);
+        const { json } = await lasJsonKropp(req);
+        return svaraJson(res, 201, skapaLank(json));
+      }
+    }
+
+    if (req.method === "GET") {
+      if (vag === "/api/halsa") return svaraJson(res, 200, { status: "ok" });
+      if (vag === "/api/profiler") return svaraJson(res, 200, listaProfiler());
+      let m = vag.match(/^\/api\/profiler\/([A-Z2-9]{6})$/);
+      if (m) {
+        const { id, meta } = lasProfil(m[1]);
+        return svaraJson(res, 200, { id, ...meta });
+      }
+      if (vag === "/api/lankar") return svaraJson(res, 200, listaLankar());
+      // Länk-typen: returnera datat rakt av.
+      m = vag.match(/^\/[rR]\/([A-Za-z0-9]{8})\/?$/);
+      if (m) return svaraJson(res, 200, lasLank(m[1]));
+    }
+
+    if (req.method === "DELETE") {
+      let m = vag.match(/^\/api\/profiler\/([A-Z2-9]{6})$/);
+      if (m) { kravSkrivbroms(req); taBortProfil(m[1]); return svaraJson(res, 200, { borttagen: m[1] }); }
+      m = vag.match(/^\/api\/lankar\/([A-Za-z0-9]{8})$/);
+      if (m) { kravSkrivbroms(req); taBortLank(m[1]); return svaraJson(res, 200, { borttagen: m[1].toUpperCase() }); }
+    }
 
     if (req.method === "GET" || req.method === "HEAD") {
-      let fil = url.pathname;
+      let fil = vag;
       if (fil === "/" || fil.toLowerCase() === "/d") fil = "/index.html";
       if (!/^\/[a-z0-9._-]+$/i.test(fil)) { res.writeHead(404); return res.end("finns inte"); }
       try {
@@ -234,7 +324,9 @@ const server = http.createServer(async (req, res) => {
     }
     res.writeHead(405); res.end();
   } catch (e) {
-    svaraJson(res, 500, { fel: e.message });
+    const status = e instanceof FelMedStatus ? e.status : 500;
+    if (status === 500) console.error(e);
+    svaraJson(res, status, { fel: e.message });
   }
 });
 

@@ -9,20 +9,37 @@
 <body>
 <header>
   <h1><span class="hz">hz</span>QR</h1>
-  <p class="under">Packa JSON i en enda QR-kod: minifiering → zstd → Base45 → QR.</p>
+  <p class="under">Packa JSON i en enda QR-kod — analysera datat, välj typ, skanna.</p>
 </header>
 
 <nav>
-  <button id="flik-koda" class="flik aktiv">Koda</button>
-  <button id="flik-avkoda" class="flik">Avkoda</button>
+  <button id="flik-koda" class="flik aktiv" data-flik="koda">Koda</button>
+  <button id="flik-avkoda" class="flik" data-flik="avkoda">Avkoda</button>
+  <button id="flik-hantera" class="flik" data-flik="hantera">Hantera</button>
 </nav>
 
 <main>
-  <section id="vy-koda">
-    <label for="json-in">JSON att packa</label>
-    <textarea id="json-in" rows="12" spellcheck="false"
-      placeholder='{"exempel": "klistra in din JSON här"}'></textarea>
+<!-- ======================================================== KODA -->
+<section id="vy-koda">
+  <label for="json-in">Data att packa (JSON — eller valfri text för typen Standard)</label>
+  <textarea id="json-in" rows="10" spellcheck="false"
+    placeholder='{"exempel": "klistra in din JSON här"}'></textarea>
+  <div class="rad">
+    <button id="analys-knapp" class="primar">Analysera</button>
+  </div>
+  <div id="koda-fel" class="fel" hidden></div>
 
+  <div id="analys-resultat" hidden>
+    <h2>Datamått</h2>
+    <p id="matt-rad" class="not"></p>
+    <h2>Välj typ</h2>
+    <p class="not">Varje alternativ är uppmätt på just ditt data. Grönt ryms i en
+    enda QR-kod; det snålaste självbärande alternativet rekommenderas.</p>
+    <div id="kort-lista"></div>
+  </div>
+
+  <div id="koda-val" hidden>
+    <h2>Skapa QR-koden</h2>
     <div class="rad">
       <label>Felkorrigering
         <select id="ecc">
@@ -32,64 +49,123 @@
           <option value="H">H — 30 %</option>
         </select>
       </label>
-      <label>Payload
+      <label id="lage-ruta" hidden>Payload
         <select id="lage">
-          <option value="ren" selected>Ren Base45 (max kapacitet)</option>
-          <option value="lank">Länk — mobilen öppnar avkodaren</option>
+          <option value="ren" selected>Ren (max kapacitet)</option>
+          <option value="lank">Länk-fragment — mobilen öppnar avkodaren</option>
         </select>
       </label>
-      <button id="koda-knapp" class="primar">Packa till QR</button>
+      <button id="koda-knapp" class="primar">Skapa QR</button>
     </div>
+  </div>
 
-    <div id="koda-fel" class="fel" hidden></div>
-
-    <div id="resultat" hidden>
-      <h2>Kedjan</h2>
-      <table id="steg-tabell">
-        <tbody>
-          <tr><td>Original</td><td id="st-orig"></td><td></td></tr>
-          <tr><td>Minifierad</td><td id="st-min"></td><td id="pc-min"></td></tr>
-          <tr><td>zstd&nbsp;-19</td><td id="st-zstd"></td><td id="pc-zstd"></td></tr>
-          <tr><td>Payload (tecken)</td><td id="st-b45"></td><td id="pc-b45"></td></tr>
-        </tbody>
-      </table>
-
-      <h2>Får den plats?</h2>
-      <table id="passar-tabell">
-        <thead><tr><th>ECC</th><th>Kräver QR-version</th><th></th></tr></thead>
-        <tbody></tbody>
-      </table>
-      <p class="not">Version 40 är tät (177×177 moduler) — funkar på skärm, men för
-      tryck på papper sikta på version ≤ 25 med ECC M.</p>
-
-      <div id="qr-ruta" hidden>
-        <h2>QR-koden</h2>
-        <img id="qr-bild" alt="Genererad QR-kod">
-        <div class="rad">
-          <a id="qr-ladda" class="knappa" download="hzqr.png">Ladda ner PNG</a>
-          <button id="kopiera-payload" class="knappa">Kopiera payload</button>
-        </div>
+  <div id="resultat" hidden>
+    <h2>Kedjan</h2>
+    <table>
+      <tbody>
+        <tr><td>Original</td><td id="st-orig"></td></tr>
+        <tr id="rad-min"><td>Minifierad</td><td id="st-min"></td></tr>
+        <tr id="rad-pressad"><td>Komprimerad</td><td id="st-pressad"></td></tr>
+        <tr><td>Payload</td><td id="st-payload"></td></tr>
+      </tbody>
+    </table>
+    <h2>Får den plats?</h2>
+    <table id="passar-tabell">
+      <thead><tr><th>ECC</th><th>Kräver QR-version</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="not">Version 40 är tät (177×177 moduler) — funkar på skärm, men för
+    tryck på papper sikta på version ≤ 25 med ECC M.</p>
+    <div id="qr-ruta" hidden>
+      <h2>QR-koden</h2>
+      <img id="qr-bild" alt="Genererad QR-kod">
+      <div class="rad">
+        <a id="qr-ladda" class="knappa" download="hzqr.png">Ladda ner PNG</a>
+        <button id="kopiera-payload" class="knappa">Kopiera payload</button>
       </div>
-      <div id="qr-saknas" class="fel" hidden></div>
     </div>
-  </section>
+    <div id="qr-saknas" class="fel" hidden></div>
+  </div>
+</section>
 
-  <section id="vy-avkoda" hidden>
-    <label for="payload-in">Payload (Base45 från skannern, eller hela länken)</label>
-    <textarea id="payload-in" rows="8" spellcheck="false"
-      placeholder="Klistra in texten som QR-skannern gav dig"></textarea>
-    <div class="rad">
-      <button id="avkoda-knapp" class="primar">Packa upp</button>
-    </div>
-    <div id="avkoda-fel" class="fel" hidden></div>
-    <pre id="json-ut" hidden></pre>
-  </section>
+<!-- ====================================================== AVKODA -->
+<section id="vy-avkoda" hidden>
+  <label for="payload-in">Payload — texten från skannern, en HZ1-sträng, en länk
+  eller gammal naken Base45</label>
+  <textarea id="payload-in" rows="8" spellcheck="false"
+    placeholder="Klistra in det QR-skannern gav dig"></textarea>
+  <div class="rad">
+    <button id="avkoda-knapp" class="primar">Packa upp</button>
+  </div>
+  <div id="avkoda-fel" class="fel" hidden></div>
+  <p id="avkoda-typ" class="not" hidden></p>
+  <pre id="json-ut" hidden></pre>
+</section>
+
+<!-- ====================================================== HANTERA -->
+<section id="vy-hantera" hidden>
+  <h2>Profiler</h2>
+  <p class="not">En profil är en kodning och avkodning publicerad på servern:
+  ordbok byggd av dina exempel, eventuellt schema eller egen JS-kodek, och
+  kodekval. QR-koden bär bara profil-id:t och det hoppackade datat.</p>
+  <table id="profil-tabell">
+    <thead><tr><th>Id</th><th>Namn</th><th>Kodek</th><th>Prover</th>
+      <th>Snittpayload</th><th>Schema</th><th></th></tr></thead>
+    <tbody></tbody>
+  </table>
+
+  <h3>Skapa profil</h3>
+  <div class="rad">
+    <label>Namn <input id="p-namn" maxlength="80"></label>
+    <label>Kodek
+      <select id="p-kodek">
+        <option value="B" selected>Brotli (packar hårdast)</option>
+        <option value="Z">zstd (snabbare)</option>
+      </select>
+    </label>
+    <label>Schemakodning
+      <select id="p-schema">
+        <option value="auto" selected>Föreslå automatiskt ur proverna</option>
+        <option value="av">Av — bara ordbok</option>
+        <option value="egen">Eget schema (JSON nedan)</option>
+      </select>
+    </label>
+  </div>
+  <label>Exempelfiler (2–32 st JSON — ju fler desto bättre ordbok)
+    <input type="file" id="p-filer" multiple accept=".json,application/json"></label>
+  <p id="p-filinfo" class="not"></p>
+  <details id="p-schema-ruta" hidden>
+    <summary>Eget schema</summary>
+    <textarea id="p-schemajson" rows="8" spellcheck="false"
+      placeholder='{"falt":[{"namn":"status","typ":"enum","tabell":["a","b"]}]}'></textarea>
+  </details>
+  <details>
+    <summary>Egen JS-kodek (avancerat — ersätter schemat)</summary>
+    <p class="not">Definiera <code>koda(obj)</code> som returnerar Uint8Array
+    eller sträng, och <code>avkoda(buf)</code> som returnerar objektet. Körs i
+    sandlåda utan filsystem, nät och moduler; 2 sekunders tidsgräns. Rundturen
+    provkörs mot alla exempel innan profilen godkänns.</p>
+    <textarea id="p-jskodek" rows="8" spellcheck="false"
+      placeholder="function koda(obj) { ... }&#10;function avkoda(buf) { ... }"></textarea>
+  </details>
+  <div class="rad"><button id="p-skapa" class="primar">Skapa profil</button></div>
+  <div id="p-fel" class="fel" hidden></div>
+  <div id="p-ok" class="okruta" hidden></div>
+
+  <h2>Länkar</h2>
+  <p class="not">Länk-poster skapas från Koda-fliken (typen Länk). De ligger kvar
+  tills du tar bort dem här — en tryckt QR-kod ska inte dö.</p>
+  <table id="lank-tabell">
+    <thead><tr><th>Id</th><th>Skapad</th><th>Storlek</th><th>Träffar</th><th></th></tr></thead>
+    <tbody></tbody>
+  </table>
+</section>
 </main>
 
 <footer>
-  <p>Samma recept som EU:s covidbevis (Base45, RFC 9285) fast med zstd.
-  En QR version 40/L rymmer ~2,9 KB komprimerat — hur mycket JSON det
-  motsvarar beror helt på hur repetitiv din data är.</p>
+  <p>Kedjan: minifiering → brotli/zstd (ev. med profilordbok och schemakodning)
+  → Base45 (RFC 9285, samma som EU:s covidbevis) → QR. En version 40/L rymmer
+  ~2,9 KB komprimerat.</p>
 </footer>
 
 <script src="app.js"></script>
