@@ -738,9 +738,9 @@ def _(r):
 # ===================================================================== main
 def main():
     argv = sys.argv[1:]
-    # --variants N DIR: skriv N varianter av varje typ till DIR/<typ>/ i stället.
-    # Varianter delar struktur men inte innehåll, vilket är precis vad en
-    # ordbok ska tränas på.
+    # --variants N DIR: write N variants of each type into DIR/<type>/ instead.
+    # Variants share structure but not content, which is exactly what a
+    # dictionary should be trained on.
     if argv and argv[0] == "--variants":
         antal, mal = int(argv[1]), Path(argv[2])
         for namn in sorted(BUILDERS):

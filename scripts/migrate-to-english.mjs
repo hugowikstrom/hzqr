@@ -14,7 +14,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const ROT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const TORR = process.argv.includes("--dry");
 
 // -------------------------------------------------------------- vocabulary
@@ -25,7 +25,7 @@ const SCHEMA_NYCKEL = {
 const SCHEMA_TYP = {
   konst: "const", int: "int", tal: "number", str: "string", bool: "bool",
   enum: "enum", datumMin: "datetimeMin", decimal2: "decimal2",
-  monster: "pattern", objekt: "object", lista: "array",
+  monster: "pattern", obj: "object", lista: "array",
 };
 const PROFIL_NYCKEL = {
   bas: "base", typ: "type", namn: "name", beskrivning: "description",
@@ -53,7 +53,7 @@ const SIG_NYCKEL = { nycklar: "keys", ord: "words" };
 const byt = (o, karta) =>
   Object.fromEntries(Object.entries(o).map(([k, v]) => [karta[k] ?? k, v]));
 
-// Ett schemafält rekursivt: nycklar, typnamn och mönstrets platshållare.
+// One schema field, recursively: keys, type names and the pattern placeholder.
 function migreraFalt(f) {
   const ut = byt(f, SCHEMA_NYCKEL);
   if (ut.type && SCHEMA_TYP[ut.type]) ut.type = SCHEMA_TYP[ut.type];
@@ -83,10 +83,10 @@ function migreraProfil(p) {
   return ut;
 }
 
-// ------------------------------------------------------------------ körning
-// Engångskörd 2026-11-27. Vakten finns för att modulen exporterar
-// migreraSchema() — utan den migrerade en ren `import` datat på riktigt,
-// vilket är precis vad som hände första gången.
+// ------------------------------------------------------------------- running
+// Run once on 2026-11-27. The guard exists because the module exports
+// migreraSchema() — without it a plain `import` migrated the data for real,
+// which is exactly what happened the first time.
 let filer = 0, ordbocker = 0;
 
 function skrivJson(vag, obj) {
@@ -107,7 +107,7 @@ function dopOmOrdbocker(dir) {
 
 if (import.meta.url === `file://${process.argv[1]}`) {
 // Katalogen
-const katDir = path.join(ROT, "catalog", "profiles");
+const katDir = path.join(ROOT, "catalog", "profiles");
 if (fs.existsSync(katDir)) {
   for (const id of fs.readdirSync(katDir)) {
     const dir = path.join(katDir, id);
@@ -133,8 +133,8 @@ if (fs.existsSync(katDir)) {
   }
 }
 
-// Användarprofiler: meta.json har samma vokabulär
-const anvDir = path.join(ROT, "data", "profiler");
+// User profiles: meta.json uses the same vocabulary
+const anvDir = path.join(ROOT, "data", "profiler");
 if (fs.existsSync(anvDir)) {
   for (const id of fs.readdirSync(anvDir)) {
     const dir = path.join(anvDir, id);

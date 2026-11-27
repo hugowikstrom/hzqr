@@ -1,16 +1,17 @@
-// Bygg matchningssignaturer för katalogen.
+// Build matching signatures for the catalogue.
 //
-// Automatiskt profilval kan inte prova alla 1000 profiler — det vore 1000
-// brotli-körningar per anrop. I stället får varje profil en liten signatur,
-// och vid packning poängsätts alla signaturer (mikrosekunder) för att ta fram
-// en kortlista som sedan mäts på riktigt.
+// Automatic profile selection cannot try all 1000 profiles — that would be
+// 1000 brotli runs per request. Instead each profile gets a small signature,
+// and at packing time every signature is scored (microseconds) to produce a
+// shortlist that is then measured for real.
 //
-// Signaturen är två mängder:
-//   nycklar — alla distinkta nyckelnamn i dokumentet. Avgör om STRUKTUREN
-//             passar, vilket är en förutsättning för att schemat ska gå att
-//             använda alls. Väger därför tyngst.
-//   ord     — de vanligaste strängtokens. Fångar språk och ämnesordförråd,
-//             och skiljer menu-lunch-sv från menu-lunch-de där nycklarna är
+// The signature is two sets:
+//   keys  — every distinct key name in the document. Decides whether the
+//           STRUCTURE fits, which is a precondition for the schema being
+//           usable at all, and therefore weighs most.
+//   words — the most frequent string tokens. Captures language and subject
+//           vocabulary, and separates menu-lunch-sv from menu-lunch-de where
+//           the keys are
 //             identiska.
 //
 //     node scripts/build-signatures.mjs
@@ -19,13 +20,13 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const ROT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-const DOK = path.join(ROT, "catalog", "documents");
-const UT = path.join(ROT, "catalog", "profiles", "index.json");
+const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+const DOK = path.join(ROOT, "catalog", "documents");
+const UT = path.join(ROOT, "catalog", "profiles", "index.json");
 
 const MAX_ORD = 24;
 
-export function signatur(doc) {
+export function signature(doc) {
   const nycklar = new Set();
   const frekvens = new Map();
   (function ga(v) {
@@ -43,8 +44,8 @@ export function signatur(doc) {
   return { keys: [...nycklar].sort(), words: ord.sort() };
 }
 
-// Jaccard-likhet mellan två sorterade strängmängder.
-function likhet(a, b) {
+// Jaccard similarity between two sorted string sets.
+function similarity(a, b) {
   if (!a.length || !b.length) return 0;
   const sb = new Set(b);
   let snitt = 0;
@@ -52,10 +53,10 @@ function likhet(a, b) {
   return snitt / (a.length + b.length - snitt);
 }
 
-// Nycklarna väger dubbelt: utan strukturell träff är schemat oanvändbart och
-// ordboken till begränsad nytta, medan orden bara avgör språk och nyans.
-export function poang(sig, kandidat) {
-  return 2 * likhet(sig.keys, kandidat.keys) + likhet(sig.words, kandidat.words);
+// Keys count double: without a structural match the schema is unusable and
+// the dictionary of limited help, while the words only settle language and nuance.
+export function score(sig, kandidat) {
+  return 2 * similarity(sig.keys, kandidat.keys) + similarity(sig.words, kandidat.words);
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
@@ -63,7 +64,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   let n = 0;
   for (const p of idx.profiles) {
     const doc = JSON.parse(fs.readFileSync(path.join(DOK, `${p.type}.json`), "utf8"));
-    p.sig = signatur(doc);
+    p.sig = signature(doc);
     n++;
   }
   idx.hasSignatures = true;

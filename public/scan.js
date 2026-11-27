@@ -20,14 +20,14 @@ function status(text) {
   $("skan-status").textContent = text || "";
   $("skan-status").hidden = !text;
 }
-function fel(e) {
-  $("skan-fel").textContent = String(e.message || e);
-  $("skan-fel").hidden = false;
+function error(e) {
+  $("skan-error").textContent = String(e.message || e);
+  $("skan-error").hidden = false;
 }
 
 // ------------------------------------------------------------------ camera
 async function startaKamera() {
-  $("skan-fel").hidden = true;
+  $("skan-error").hidden = true;
   $("traff").hidden = true;
   try {
     stream = await navigator.mediaDevices.getUserMedia({
@@ -35,7 +35,7 @@ async function startaKamera() {
       audio: false,
     });
   } catch (e) {
-    return fel(new Error(t("scan.noCamera", e.name || e.message)));
+    return error(new Error(t("scan.noCamera", e.name || e.message)));
   }
   video.srcObject = stream;
   video.hidden = false;
@@ -86,7 +86,7 @@ async function lasEnRuta() {
 
 // ------------------------------------------------------------- photo fallback
 $("fil-in").addEventListener("change", async () => {
-  $("skan-fel").hidden = true;
+  $("skan-error").hidden = true;
   const fil = $("fil-in").files[0];
   if (!fil) return;
   status(t("scan.reading"));
@@ -103,8 +103,8 @@ $("fil-in").addEventListener("change", async () => {
       if (kod) { traff(kod.data); return; }
     }
     status("");
-    fel(new Error(t("scan.notFound")));
-  } catch (e) { status(""); fel(e); }
+    error(new Error(t("scan.notFound")));
+  } catch (e) { status(""); error(e); }
   $("fil-in").value = "";
 });
 
@@ -112,7 +112,7 @@ $("fil-in").addEventListener("change", async () => {
 async function traff(text) {
   stoppaKamera();
   $("start-ruta").hidden = false;
-  $("skan-fel").hidden = true;
+  $("skan-error").hidden = true;
   if (navigator.vibrate) navigator.vibrate(80);
   status(t("scan.decoding"));
   let r;
@@ -123,10 +123,10 @@ async function traff(text) {
       body: JSON.stringify({ payload: text }),
     });
     r = await svar.json();
-    if (!svar.ok) throw new Error(r.fel || `HTTP ${svar.status}`);
+    if (!svar.ok) throw new Error(r.error || `HTTP ${svar.status}`);
   } catch (e) {
     status("");
-    fel(new Error(t("scan.decodeFailed", e.message)));
+    error(new Error(t("scan.decodeFailed", e.message)));
     $("traff-typ").textContent = t("scan.rawText");
     $("traff-json").textContent = text;
     $("traff").hidden = false;
@@ -134,11 +134,11 @@ async function traff(text) {
   }
   status("");
   $("traff-typ").textContent =
-    `✓ ${t("type." + r.typ) !== "type." + r.typ ? t("type." + r.typ) : r.typ}` +
+    `✓ ${t("type." + r.type) !== "type." + r.type ? t("type." + r.type) : r.type}` +
     (r.kodek ? ` (${r.kodek === "B" ? "brotli" : "zstd"})` : "") +
-    (r.profilNamn ? ` — ${t("dec.profileWord")} ${r.profilNamn} (${r.profil})` : "") +
-    (r.ordbokVersion ? `, ${t("dec.dictionary")} v${r.ordbokVersion}` : "") +
-    (r.aldreFormat ? ` — ${t("dec.legacy")}` : "");
+    (r.profileName ? ` — ${t("dec.profileWord")} ${r.profileName} (${r.profil})` : "") +
+    (r.dictVersion ? `, ${t("dec.dictionary")} v${r.dictVersion}` : "") +
+    (r.legacyFormat ? ` — ${t("dec.legacy")}` : "");
   $("traff-json").textContent = r.json ?? r.text;
   $("traff").hidden = false;
   $("traff").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -158,15 +158,15 @@ $("stopp-knapp").addEventListener("click", () => {
   status("");
 });
 
-// Inklistring är en likvärdig väg in, inte en nödutgång: ofta har man redan
-// texten från en annan skanner och vill bara packa upp den.
+// Pasting is an equal way in, not an emergency exit: often you already have
+// the text from another scanner and just want it unpacked.
 $("klistra-knapp").addEventListener("click", () => {
   const v = $("payload-in").value.trim();
   if (v) traff(v);
 });
 
-// Dela finns bara där webbläsaren stöder det — på mobil är det den naturliga
-// vägen vidare till en annan app.
+// Share only appears where the browser supports it — on mobile it is the
+// natural way onward into another app.
 if (navigator.share) {
   $("dela-knapp").hidden = false;
   $("dela-knapp").addEventListener("click", () =>

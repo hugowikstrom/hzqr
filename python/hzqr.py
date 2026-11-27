@@ -383,7 +383,7 @@ class Profile:
         # API route. Tell them apart by shape rather than by configuration.
         if "/catalog/profiles" in base or base.endswith("/profiles"):
             return f"{base}/{self.id}/dict-v{version}.bin"
-        return f"{base}/api/profiler/{self.id}/dict/{version}"
+        return f"{base}/api/profiles/{self.id}/dict/{version}"
 
 
 def _get(url: str) -> bytes:
@@ -399,14 +399,14 @@ def fetch(profile_id: str, base: str, out_dir: str | Path) -> Path:
     out.mkdir(parents=True, exist_ok=True)
     catalogue = "/catalog/profiles" in base or base.endswith("/profiles")
     cfg_url = (f"{base}/{profile_id}/profile.json" if catalogue
-               else f"{base}/api/profiler/{profile_id}/export")
+               else f"{base}/api/profiles/{profile_id}/export")
     cfg = json.loads(_get(cfg_url))
     cfg["base"] = base          # remember where it actually came from
     target = out / f"profile-{profile_id}.json"
     target.write_text(json.dumps(cfg, indent=2, ensure_ascii=False), encoding="utf8")
     for v in range(1, cfg.get("dictVersion", 1) + 1):
         url = (f"{base}/{profile_id}/dict-v{v}.bin" if catalogue
-               else f"{base}/api/profiler/{profile_id}/dict/{v}")
+               else f"{base}/api/profiles/{profile_id}/dict/{v}")
         (out / f"dict-v{v}.bin").write_bytes(_get(url))
     return target
 
@@ -431,8 +431,8 @@ def decode(payload: str, profile: Profile | None = None):
     m = _HZ1_R.match(s)
     if m:
         if profile is None:
-            # Ingen --config: leta i den lokala katalogen innan vi ger upp.
-            # Det är det normala fallet när bundlen är installerad.
+            # No --config: look in the local catalogue before giving up. That
+            # is the normal case once the bundle is installed.
             local = local_profile(m[2])
             if local:
                 profile = Profile(local)
@@ -517,8 +517,8 @@ def main(argv=None):
         if a.cmd == "fetch":
             print(fetch(a.id, a.base, a.dir))
             return 0
-        # --id låser till en profil ur den lokala katalogen; --config pekar ut
-        # en fil. Id:t är det bekväma när bundlen är installerad.
+        # --id locks to a profile from the local catalogue; --config points at
+        # a file. The id is the convenient one once the bundle is installed.
         config = a.config
         if not config and getattr(a, "id", None):
             config = local_profile(a.id)

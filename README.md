@@ -92,17 +92,19 @@ are web-only (the CLI refuses them explicitly).
 
 ## Server API
 
-The server (Node, zero dependencies, [`server/`](server/)) exposes:
+The server (Node, zero dependencies, [`server/`](server/)) exposes. Request
+and response bodies use English field names throughout — `type`, `codec`,
+`profile`, `samples`, `sizes`, `options`, `metrics`, `fits`, `error`:
 
 | Endpoint | Purpose |
 |---|---|
-| `POST /api/analys` | measure the data and every type/profile option, with a recommendation |
+| `POST /api/analyze` | measure the data and every type/profile option, with a recommendation |
 | `POST /api/encode`, `POST /api/decode` | the pipeline itself |
-| `GET /api/profiler` · `POST /api/profiler` | list / create profiles (samples → dictionary + auto-suggested schema) |
-| `GET /api/profiler/<ID>/export` | downloadable profile configuration (what the CLI consumes) |
-| `GET /api/profiler/<ID>/ordbok/<V>` | dictionary version `<V>` (`dict-v<V>.bin`), immutable, cacheable forever |
-| `POST /api/profiler/<ID>/utoka` | extend with new samples → new dictionary version |
-| `POST /api/lankar` · `GET /r/<id>` | store data / have the QR return it directly |
+| `GET /api/profiles` · `POST /api/profiles` | list / create profiles (samples → dictionary + auto-suggested schema) |
+| `GET /api/profiles/<ID>/export` | downloadable profile configuration (what the CLI consumes) |
+| `GET /api/profiles/<ID>/dict/<V>` | dictionary version `<V>` (`dict-v<V>.bin`), immutable, cacheable forever |
+| `POST /api/profiles/<ID>/extend` | extend with new samples → new dictionary version |
+| `POST /api/links` · `GET /r/<id>` | store data / have the QR return it directly |
 | `GET /api/examples` · `GET /api/examples/<name>` | the bundled example documents, offered as a picker in the UI |
 
 Profile schemas are declarative JSON — `{"fields": [{"name": …, "type": …}]}`
@@ -115,7 +117,7 @@ memory cap, kill timer).
 ## Repository layout
 
 ```
-server/    Node server: pipeline, profiles, analysis, sandbox (Swedish comments)
+server/    Node server: pipeline, profiles, analysis, sandbox
 public/    web UI, guided demo, mobile scanner
 cpp/       standalone C++ CLI (hzqr-cli)
 python/    single-file Python implementation

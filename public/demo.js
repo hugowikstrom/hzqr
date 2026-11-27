@@ -10,8 +10,8 @@ async function api(vag, kropp) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(kropp),
   });
-  const data = await svar.json().catch(() => ({ fel: "Unreadable response" }));
-  if (!svar.ok) throw new Error(data.fel || `HTTP ${svar.status}`);
+  const data = await svar.json().catch(() => ({ error: "Unreadable response" }));
+  if (!svar.ok) throw new Error(data.error || `HTTP ${svar.status}`);
   return data;
 }
 
@@ -24,7 +24,7 @@ async function visaSteg(n) {
 }
 
 async function korDemo() {
-  $("demo-fel").hidden = true;
+  $("demo-error").hidden = true;
   $("kor-knapp").disabled = true;
   for (let n = 1; n <= 5; n++) {
     const el = $(`steg-${n}`);
@@ -41,29 +41,29 @@ async function korDemo() {
     await paus(1400);
 
     // --------------------------------------------------- step 2: analysis
-    const analys = await api("/api/analys", { json: js });
-    const m = analys.matt;
-    $("s2-matt").textContent =
-      `${m.unikaNycklar} unique keys repeat ${m.nyckelforekomster} times and make ` +
-      `up ~${m.nyckelandel} % of the data. ${m.uppraknbara.length} fields are ` +
-      `enumerable (e.g. ${m.uppraknbara[0]?.falt ?? "status"}). That redundancy ` +
+    const analys = await api("/api/analyze", { json: js });
+    const m = analys.metrics;
+    $("s2-metrics").textContent =
+      `${m.uniqueKeys} unique keys repeat ${m.keyOccurrences} times and make ` +
+      `up ~${m.keyShare} % of the data. ${m.enumerable.length} fields are ` +
+      `enumerable (e.g. ${m.enumerable[0]?.field ?? "status"}). That redundancy ` +
       `is what can be conjured away.`;
     const kropp = $("s2-tabell").querySelector("tbody");
     kropp.innerHTML = "";
-    for (const a of analys.alternativ) {
+    for (const a of analys.options) {
       const rad = document.createElement("tr");
       rad.innerHTML =
-        `<td>${a.etikett}${a.rekommenderad ? ' <span class="rek">Recommended</span>' : ""}</td>` +
-        `<td>${a.payloadTecken ? a.payloadTecken.toLocaleString("en-GB") + " chars" : "—"}</td>` +
-        `<td class="${a.farPlats ? "ok" : "nej"}">${a.farPlats ? `✓ version ${a.versionL}/L` : "✗ too large"}</td>`;
+        `<td>${a.label}${a.recommended ? ' <span class="rek">Recommended</span>' : ""}</td>` +
+        `<td>${a.payloadChars ? a.payloadChars.toLocaleString("en-GB") + " chars" : "—"}</td>` +
+        `<td class="${a.fits ? "ok" : "nej"}">${a.fits ? `✓ version ${a.versionL}/L` : "✗ too large"}</td>`;
       kropp.appendChild(rad);
-      if (a.rekommenderad) rad.classList.add("vald-rad");
+      if (a.recommended) rad.classList.add("vald-rad");
     }
-    const rek = analys.alternativ.find((x) => x.rekommenderad);
-    const packadB = analys.alternativ.find((x) => x.typ === "packad" && x.kodek === "B");
+    const rek = analys.options.find((x) => x.recommended);
+    const packadB = analys.options.find((x) => x.type === "packed" && x.kodek === "B");
     $("s2-slutsats").textContent =
-      rek.typ === "profil"
-        ? (packadB?.farPlats
+      rek.type === "profile"
+        ? (packadB?.fits
             ? `Plain compression squeaks in — but the profile wins big: its ` +
               `dictionary and schema were built from files in the same format, so ` +
               `the QR code only has to carry what is unique to this particular ` +
@@ -71,26 +71,26 @@ async function korDemo() {
             : `Compressed raw, the list is still too large — but the profile wins: ` +
               `its dictionary and schema were built from files in the same format, ` +
               `so the QR code only has to carry what is unique to this list.`)
-        : `The recommendation is ${rek.etikett}.`;
+        : `The recommendation is ${rek.label}.`;
     await visaSteg(2);
     await paus(2200);
 
     // -------------------------------------------------- step 3: the QR code
     const enc = await api("/api/encode", {
-      json: js, typ: rek.typ, ecc: "L",
-      kodek: rek.kodek || "B", profil: rek.profil || null,
+      json: js, typ: rek.type, ecc: "L",
+      kodek: rek.codec || "B", profil: rek.profile || null,
     });
-    const s = enc.storlekar;
+    const s = enc.sizes;
     $("s3-berattelse").textContent =
-      rek.typ === "profil"
+      rek.type === "profile"
         ? `The encoding: minify, schema-encode (the keys vanish), compress with ` +
           `brotli against the profile's dictionary (version ` +
-          `${enc.ordbokVersion || 1}), Base45-encode. Left of ${fmtB(s.original)}:`
+          `${enc.dictVersion || 1}), Base45-encode. Left of ${fmtB(s.original)}:`
         : `The encoding: minify, compress, Base45-encode. Left of ${fmtB(s.original)}:`;
     const kedja = [
       ["Original", s.original],
-      ["Minified", s.minifierad],
-      ["Compressed", s.pressad],
+      ["Minified", s.minified],
+      ["Compressed", s.compressed],
     ].filter(([, v]) => v !== null);
     $("s3-kedja").innerHTML = kedja
       .map(([namn, v], i) =>
@@ -109,8 +109,8 @@ async function korDemo() {
       JSON.stringify(JSON.parse(dec.json)) === JSON.stringify(JSON.parse(js));
     $("s4-resultat").innerHTML = identisk
       ? `<span class="ok">✓ Bit-for-bit identical</span> — all ${JSON.parse(js).records.length} ` +
-        `orders back, decoded as <em>${dec.profilNamn ? `profile ${dec.profilNamn}` : dec.typ}</em>` +
-        (dec.ordbokVersion ? ` with dictionary v${dec.ordbokVersion}` : "") + `.`
+        `orders back, decoded as <em>${dec.profileName ? `profile ${dec.profileName}` : dec.type}</em>` +
+        (dec.dictVersion ? ` with dictionary v${dec.dictVersion}` : "") + `.`
       : `<span class="nej">✗ Differs — this should never happen.</span>`;
     $("s4-utdrag").textContent = dec.json.split("\n").slice(0, 14).join("\n") + "\n…";
     await visaSteg(4);
@@ -118,8 +118,8 @@ async function korDemo() {
 
     await visaSteg(5);
   } catch (e) {
-    $("demo-fel").textContent = String(e.message || e);
-    $("demo-fel").hidden = false;
+    $("demo-error").textContent = String(e.message || e);
+    $("demo-error").hidden = false;
   } finally {
     $("kor-knapp").disabled = false;
   }

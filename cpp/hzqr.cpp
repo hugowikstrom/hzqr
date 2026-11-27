@@ -454,13 +454,13 @@ static bool is_catalogue(const std::string& base) {
 
 static std::string config_url(const std::string& base, const std::string& id) {
   return is_catalogue(base) ? base + "/" + id + "/profile.json"
-                            : base + "/api/profiler/" + id + "/export";
+                            : base + "/api/profiles/" + id + "/export";
 }
 
 static std::string dict_url(const std::string& base, const std::string& id, int v) {
   return is_catalogue(base)
       ? base + "/" + id + "/dict-v" + std::to_string(v) + ".bin"
-      : base + "/api/profiler/" + id + "/dict/" + std::to_string(v);
+      : base + "/api/profiles/" + id + "/dict/" + std::to_string(v);
 }
 
 static void fetch_url(const std::string& url, const std::string& dest) {
@@ -492,8 +492,9 @@ static bytes load_dictionary(Profile& p, int version) {
 static const char* BUNDLE_URL =
     "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/catalog.tar.gz";
 
-// Hela katalogen i ett anrop: 2,8 MB, 1000 profiler. Tar och curl gör jobbet —
-// att länka in ett arkivbibliotek för en engångsinstallation vore oproportionerligt.
+// The whole catalogue in one request: 2.8 MB, 1000 profiles. tar and curl do
+// the work — linking an archive library for a one-off install would be
+// disproportionate.
 static int cmd_bundle(const std::string& dir) {
   std::string mal = dir;
   if (mal.empty()) {
@@ -552,8 +553,8 @@ static int cmd_decode(Profile* profile, std::string payload) {
       return 0;
     }
     if (std::regex_match(s, m, rx_r)) {
-      // Ingen -c: leta i den lokala katalogen först. Det är normalfallet när
-      // bundlen är installerad.
+      // No -c: look in the local catalogue first. That is the normal case
+      // once the bundle is installed.
       std::optional<Profile> lokal;
       if (!profile) {
         std::string p = local_profile(m[2].str());
@@ -672,7 +673,7 @@ int main(int argc, char** argv) {
       if (id.empty()) die("fetch needs -i <PROFILE-ID>");
       return cmd_fetch(id, bas, dir);
     }
-    // -i låser till en profil ur den lokala katalogen, -c pekar ut en fil.
+    // -i locks to a profile from the local catalogue, -c points at a file.
     std::optional<Profile> profile;
     if (config_path.empty() && !id.empty() && cmd != "fetch") {
       config_path = local_profile(id);

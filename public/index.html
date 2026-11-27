@@ -36,11 +36,11 @@
   <div class="rad">
     <button id="analys-knapp" class="primar" data-i18n="enc.analyze"></button>
   </div>
-  <div id="koda-fel" class="fel" hidden></div>
+  <div id="koda-error" class="fel" hidden></div>
 
   <div id="analys-resultat" hidden>
     <h2 data-i18n="enc.profile"></h2>
-    <p id="matt-rad" class="not"></p>
+    <p id="metrics-rad" class="not"></p>
     <h2 data-i18n="enc.pick"></h2>
     <p class="not" data-i18n="enc.pickHelp"></p>
     <div id="kort-lista"></div>
@@ -76,12 +76,12 @@
       <tbody>
         <tr><td data-i18n="enc.original"></td><td id="st-orig"></td></tr>
         <tr id="rad-min"><td data-i18n="enc.minified"></td><td id="st-min"></td></tr>
-        <tr id="rad-pressad"><td data-i18n="enc.compressed"></td><td id="st-pressad"></td></tr>
+        <tr id="rad-compressed"><td data-i18n="enc.compressed"></td><td id="st-compressed"></td></tr>
         <tr><td data-i18n="enc.payloadRow"></td><td id="st-payload"></td></tr>
       </tbody>
     </table>
     <h2 data-i18n="enc.fits"></h2>
-    <table id="passar-tabell">
+    <table id="fits-tabell">
       <thead><tr><th data-i18n="enc.eccCol"></th><th data-i18n="enc.versionCol"></th><th></th></tr></thead>
       <tbody></tbody>
     </table>
@@ -106,7 +106,7 @@
   <div class="rad">
     <button id="avkoda-knapp" class="primar" data-i18n="dec.unpack"></button>
   </div>
-  <div id="avkoda-fel" class="fel" hidden></div>
+  <div id="avkoda-error" class="fel" hidden></div>
   <p id="avkoda-typ" class="not" hidden></p>
   <pre id="json-ut" hidden></pre>
 </section>
@@ -159,7 +159,7 @@
   <h3 data-i18n="man.extend"></h3>
   <p class="not" data-i18n="man.extendHelp"></p>
   <div class="rad">
-    <label><span data-i18n="type.profil"></span>
+    <label><span data-i18n="type.profile"></span>
       <select id="u-profil"></select>
     </label>
     <label><span data-i18n="man.newSamples"></span>
@@ -168,7 +168,7 @@
   </div>
   <p id="u-filinfo" class="not"></p>
 
-  <div id="p-fel" class="fel" hidden></div>
+  <div id="p-error" class="fel" hidden></div>
   <div id="p-ok" class="okruta" hidden></div>
 
   <h2 data-i18n="man.links"></h2>

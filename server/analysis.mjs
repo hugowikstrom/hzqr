@@ -1,0 +1,125 @@
+// Deep statistical intake: measure the data, measure every type/profile/codec
+// option for real (no estimates — the payload is built and qrencode is asked),
+// and rank them.
+
+import { compress } from "./codec.mjs";
+import { base45Encode } from "./base45.mjs";
+import { listProfiles, readProfile, transform, LINK_BASE } from "./profiles.mjs";
+import { shortlist } from "./catalog.mjs";
+
+// ------------------------------------------------------------- data metrics
+export function measureData(obj, originalText) {
+  const nycklar = new Map(); // namn → antal förekomster
+  const strangfalt = new Map(); // nyckel → Set av värden + antal
+  let antalStr = 0, antalTal = 0, antalBool = 0, antalNull = 0;
+  let strangMassa = "";
+
+  (function ga(v, nyckel) {
+    if (v === null) { antalNull++; return; }
+    if (Array.isArray(v)) { for (const x of v) ga(x, nyckel); return; }
+    if (typeof v === "object") {
+      for (const [k, x] of Object.entries(v)) {
+        nycklar.set(k, (nycklar.get(k) || 0) + 1);
+        ga(x, k);
+      }
+      return;
+    }
+    if (typeof v === "string") {
+      antalStr++; strangMassa += v;
+      let s = strangfalt.get(nyckel);
+      if (!s) strangfalt.set(nyckel, s = { values: new Set(), antal: 0 });
+      s.values.add(v); s.antal++;
+    } else if (typeof v === "number") antalTal++;
+    else if (typeof v === "boolean") antalBool++;
+  })(obj, "");
+
+  // Shannon entropy per character across the string mass.
+  const frekvens = new Map();
+  for (const c of strangMassa) frekvens.set(c, (frekvens.get(c) || 0) + 1);
+  let H = 0;
+  for (const n of frekvens.values()) {
+    const p = n / strangMassa.length;
+    H -= p * Math.log2(p);
+  }
+
+  // Enumerable string fields: few unique values across many occurrences.
+  const enumerable = [...strangfalt.entries()]
+    .filter(([, s]) => s.values.size <= 24 && s.antal >= s.values.size * 3)
+    .map(([k, s]) => ({ field: k, unique: s.values.size, occurrences: s.antal }));
+
+  const totalNyckelforekomster = [...nycklar.values()].reduce((a, b) => a + b, 0);
+  const nyckelbyte = [...nycklar.entries()]
+    .reduce((a, [k, n]) => a + (k.length + 3) * n, 0); // "k": per förekomst
+
+  return {
+    originalBytes: Buffer.byteLength(originalText, "utf8"),
+    minifiedBytes: Buffer.byteLength(JSON.stringify(obj), "utf8"),
+    uniqueKeys: nycklar.size,
+    keyOccurrences: totalNyckelforekomster,
+    keyShare: Math.round((nyckelbyte / Buffer.byteLength(JSON.stringify(obj))) * 100),
+    values: { strings: antalStr, tal: antalTal, booleans: antalBool, nulls: antalNull },
+    enumerable,
+    stringEntropyBitsPerChar: strangMassa.length ? Math.round(H * 100) / 100 : null,
+    stringMassChars: strangMassa.length,
+  };
+}
+
+// ------------------------------------------------------- measuring options
+// tryEcc is passed in from index.mjs, which owns the qrencode logic.
+export async function measureOptions(obj, originalText, tryEcc) {
+  const minified = Buffer.from(JSON.stringify(obj));
+  const options = [];
+
+  async function lagg(type, label, payload, extra = {}) {
+    const [vL, vM] = await Promise.all([tryEcc(payload, "L"), tryEcc(payload, "M")]);
+    options.push({ type, label, payloadChars: payload.length,
+                      versionL: vL, versionM: vM, fits: vL !== null, ...extra });
+  }
+
+  await lagg("standard", "Standard (text as-is)", JSON.stringify(obj));
+
+  for (const k of ["B", "Z"]) {
+    const compressed = await compress(minified, k);
+    await lagg("packed", `Packed — ${k === "B" ? "brotli" : "zstd"}`,
+               `HZ1:P${k}:${base45Encode(compressed)}`, { codec: k, zstdByte: compressed.length });
+  }
+
+  // Every one of the user's own profiles is tried (there are few). Of the
+  // catalogue's 1000, only those the signature points at — measuring all of
+  // them would be 1000 brotli runs per analysis.
+  const kandidater = [
+    ...listProfiles().map((p) => ({ id: p.id, name: p.name, own: true })),
+    ...shortlist(obj, 4).map((k) => ({ id: k.id, name: k.typ, own: false })),
+  ];
+  for (const p of kandidater) {
+    try {
+      const { meta, dictPath, jsCode } = readProfile(p.id);
+      const buf = await transform(obj, meta, jsCode);
+      const compressed = await compress(buf, meta.codec, dictPath);
+      const ver = meta.dictVersion > 1 ? `.${meta.dictVersion}` : "";
+      await lagg("profile", `Profile ${p.name} (${p.id})`,
+                 `HZ1:R${meta.codec}${p.id}${ver}:${base45Encode(compressed)}`,
+                 { profile: p.id, profileName: p.name, katalog: !p.egen,
+                   codec: meta.codec, dictVersion: meta.dictVersion });
+    } catch {
+      // A candidate that does not fit the data is dropped silently — it came
+      // from a signature guess, not from a choice the user made.
+      if (p.own)
+        options.push({ type: "profile", label: `Profile ${p.name} (${p.id})`,
+                          profile: p.id, profileName: p.name,
+                          error: "Does not fit this data", fits: false });
+    }
+  }
+
+  await lagg("link", "Link (data served by the server)", LINK_BASE + "XXXXXXXX");
+
+  // Rank: the smallest payload that fits wins; the link only wins when no
+  // self-contained option fits, since it depends on the network and server.
+  const sjalvbarande = options.filter((a) => a.fits && a.type !== "link");
+  const recommended = sjalvbarande.length
+    ? sjalvbarande.reduce((b, a) => (a.payloadChars < b.payloadChars ? a : b))
+    : options.find((a) => a.type === "link");
+  if (recommended) recommended.recommended = true;
+
+  return options;
+}

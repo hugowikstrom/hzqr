@@ -1,21 +1,23 @@
 // hzQR — packa JSON i en enda QR-kod.
 //
-// Fyra QR-typer (väljs i UI:t efter analys, se analys.mjs):
-//   standard — texten rakt av, ingen kompression, funkar i varenda skanner
-//   packad   — HZ1:P<K>:<Base45>, självbärande (minifiering → kodek → Base45)
-//   profil   — HZ1:R<K><ID>:<Base45>, ordbok/schema/JS-kodek publicerad på
+// Four QR types (picked in the UI after analysis, see analysis.mjs):
+//   standard — the text as-is, no compression, works in every scanner
+//   packed   — HZ1:P<K>:<Base45>, self-contained (minify -> codec -> Base45)
+//   profile  — HZ1:R<K><ID>:<Base45>, dictionary/schema/JS codec published on
 //              servern under profil-id:t (profiler.mjs)
 //   lank     — HTTPS://HZQR.NATTVIKEN.COM/R/<ID>, servern returnerar datat
-//              rakt av från data/lankar/
-// <K> är kodeken: B = brotli -q 11 (standard, uppmätt 5–9 % bättre), Z = zstd.
+//              directly from data/lankar/
+// <K> is the codec: B = brotli -q 11 (default, measured 5–9 % better), Z = zstd.
 //
-// Bakåtkompatibelt: naken Base45 avkodas som packad-zstd (formatet före
-// typsystemet), och #<base64url>-fragment utan kodekbokstav är zstd.
+// Backward compatible: bare Base45 decodes as packed-zstd (the format that
+// predates the type system), and #<base64url> fragments without a codec
+// letter are zstd.
 //
-// QR-versionen bestäms empiriskt: qrencode får säga ja eller nej och
-// versionen läses ur PNG-bredden (-s 1 -m 0 ger bredd = 17 + 4·version).
-// Autovalet misslyckas ibland nära kapacitetstaket (segmentuppdelningen
-// kostar extra headers), så vid nej provas en gång till med version 40.
+// The QR version is determined empirically: qrencode gets to say yes or no,
+// and the version is read from the PNG width (-s 1 -m 0 gives width =
+// 17 + 4*version). Its automatic choice sometimes fails near the capacity
+// ceiling (segment splitting costs extra headers), so on a no we try once
+// more with version 40 forced.
 
 import http from "node:http";
 import { spawn } from "node:child_process";
@@ -23,60 +25,60 @@ import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { base45Koda, base45Avkoda, serUtSomBase45 } from "./base45.mjs";
-import { packa, packaUpp, KODEKAR } from "./kodek.mjs";
-import { matData, matAlternativ } from "./analys.mjs";
-import { kortlista, antalKatalogProfiler } from "./katalog.mjs";
+import { base45Encode, base45Decode, looksLikeBase45 } from "./base45.mjs";
+import { compress, decompress, CODECS } from "./codec.mjs";
+import { measureData, measureOptions } from "./analysis.mjs";
+import { shortlist, catalogProfileCount } from "./catalog.mjs";
 import {
-  FelMedStatus, fårSkriva, LANKBAS,
-  listaProfiler, lasProfil, skapaProfil, taBortProfil,
-  utokaProfil, exportProfil, ordbokVagForVersion,
-  skapaLank, lasLank, listaLankar, taBortLank,
-  transformera, transformeraTillbaka,
-} from "./profiler.mjs";
+  HttpError, mayWrite, LINK_BASE,
+  listProfiles, readProfile, createProfile, deleteProfile,
+  extendProfile, exportProfile, dictionaryPathForVersion,
+  createLink, readLink, listLinks, deleteLink,
+  transform, untransform,
+} from "./profiles.mjs";
 
-const ROT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-const PUBLIK = path.join(ROT, "public");
+const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+const PUBLIC_DIR = path.join(ROOT, "public");
 const PORT = Number(process.env.HZQR_PORT || 8221);
-const VARD = process.env.HZQR_VARD || "0.0.0.0";
-const FRAGMENTBAS = "HTTPS://HZQR.NATTVIKEN.COM/D#";
-const MAX_KROPP = 3 * 1024 * 1024;
-const ZSTD_MAGI = Buffer.from([0x28, 0xb5, 0x2f, 0xfd]);
+const HOST = process.env.HZQR_VARD || "0.0.0.0";
+const FRAGMENT_BASE = "HTTPS://HZQR.NATTVIKEN.COM/D#";
+const MAX_BODY = 3 * 1024 * 1024;
+const ZSTD_MAGIC = Buffer.from([0x28, 0xb5, 0x2f, 0xfd]);
 
 // ------------------------------------------------------------------ exempel
-// Tre uppsättningar: handskrivna testdokument som matchar katalogtyper, rå
-// verklighet hämtad från öppna API:er, och den kurerade exempelsamlingen.
-const EXEMPELKATALOGER = [
-  ["testdata", path.join(ROT, "testdata", "catalogue")],
-  ["real", path.join(ROT, "testdata", "wild")],
-  ["examples", path.join(ROT, "examples")],
+// Three sets: hand-written test documents matching catalogue types, raw
+// reality fetched from open APIs, and the curated example collection.
+const EXAMPLE_DIRS = [
+  ["testdata", path.join(ROOT, "testdata", "catalogue")],
+  ["real", path.join(ROOT, "testdata", "wild")],
+  ["examples", path.join(ROOT, "examples")],
 ];
 
-function listaExempel() {
+function listExamples() {
   const ut = [];
-  for (const [grupp, dir] of EXEMPELKATALOGER) {
+  for (const [group, dir] of EXAMPLE_DIRS) {
     let filer = [];
     try { filer = readdirSync(dir).filter((f) => f.endsWith(".json")).sort(); } catch { continue; }
     for (const f of filer) {
       try {
-        ut.push({ grupp, namn: f.replace(/\.json$/, ""),
-                  byte: statSync(path.join(dir, f)).size });
+        ut.push({ group, name: f.replace(/\.json$/, ""),
+                  bytes: statSync(path.join(dir, f)).size });
       } catch {}
     }
   }
   return ut;
 }
 
-function hittaExempel(namn) {
-  for (const [, dir] of EXEMPELKATALOGER) {
-    const f = path.join(dir, `${namn}.json`);
+function findExample(name) {
+  for (const [, dir] of EXAMPLE_DIRS) {
+    const f = path.join(dir, `${name}.json`);
     if (existsSync(f)) return f;
   }
   return null;
 }
 
 // -------------------------------------------------------------- qrencode
-function korQrencode(payload, argv) {
+function runQrencode(payload, argv) {
   return new Promise((los) => {
     const p = spawn("qrencode", [...argv, "-o", "-"], { stdio: ["pipe", "pipe", "pipe"] });
     const bitar = [];
@@ -88,26 +90,26 @@ function korQrencode(payload, argv) {
   });
 }
 
-async function gorQr(payload, ecc, extraArgv) {
+async function makeQr(payload, ecc, extraArgv) {
   const bas = ["-l", ecc, ...extraArgv];
-  return (await korQrencode(payload, bas)) ?? (await korQrencode(payload, ["-v", "40", ...bas]));
+  return (await runQrencode(payload, bas)) ?? (await runQrencode(payload, ["-v", "40", ...bas]));
 }
 
-const pngBredd = (png) => png.readUInt32BE(16);
+const pngWidth = (png) => png.readUInt32BE(16);
 
-async function provaEcc(payload, ecc) {
-  const png = await gorQr(payload, ecc, ["-s", "1", "-m", "0"]);
-  return png ? (pngBredd(png) - 17) / 4 : null;
+async function tryEcc(payload, ecc) {
+  const png = await makeQr(payload, ecc, ["-s", "1", "-m", "0"]);
+  return png ? (pngWidth(png) - 17) / 4 : null;
 }
 
-// ----------------------------------------------------------------- hjälp
-function lasKropp(req) {
+// ---------------------------------------------------------------- helpers
+function readBody(req) {
   return new Promise((los, fall) => {
     const bitar = [];
     let n = 0;
     req.on("data", (d) => {
       n += d.length;
-      if (n > MAX_KROPP) { fall(new FelMedStatus(413, "Request too large (max 3 MB)")); req.destroy(); }
+      if (n > MAX_BODY) { fall(new HttpError(413, "Request too large (max 3 MB)")); req.destroy(); }
       else bitar.push(d);
     });
     req.on("end", () => los(Buffer.concat(bitar)));
@@ -115,234 +117,237 @@ function lasKropp(req) {
   });
 }
 
-async function lasJsonKropp(req) {
-  const kropp = await lasKropp(req);
+async function readJsonBody(req) {
+  const kropp = await readBody(req);
   try { return JSON.parse(kropp.toString("utf8")); }
-  catch { throw new FelMedStatus(400, "Request body is not valid JSON"); }
+  catch { throw new HttpError(400, "Request body is not valid JSON"); }
 }
 
-function svaraJson(res, status, obj) {
+function sendJson(res, status, obj) {
   res.writeHead(status, { "Content-Type": "application/json; charset=utf-8" });
   res.end(JSON.stringify(obj));
 }
 
-function klientIp(req) {
+function clientIp(req) {
   const xff = req.headers["x-forwarded-for"];
   return (xff ? String(xff).split(",")[0].trim() : "") || req.socket.remoteAddress || "?";
 }
 
-function kravSkrivbroms(req) {
-  if (!fårSkriva(klientIp(req)))
-    throw new FelMedStatus(429, "Too many writes — max 30 per hour per IP");
+function requireWriteBudget(req) {
+  if (!mayWrite(clientIp(req)))
+    throw new HttpError(429, "Too many writes — max 30 per hour per IP");
 }
 
 // ------------------------------------------------------- automatiskt profilval
 //
-// "auto" betyder: låt servern hitta bästa profil. Signaturerna ger en
-// kortlista på några få kandidater, och först DE mäts på riktigt — en
-// uppskattning räcker inte, för den verkliga vinsten beror på hur ordboken
-// och datat möts. Användarens egna profiler provas alltid, de är få.
+// "auto" means: let the server find the best profile. Signatures produce a
+// shortlist of a few candidates, and only THOSE are measured for real — an
+// estimate will not do, because the actual gain depends on how the
+// dictionary and the data meet. The user's own profiles are always tried;
+// there are few of them.
 //
-// Returnerar {id, pressadByte} eller null om ingen profil slår ren packning.
-async function valjBastaProfil(objekt) {
+// Returns {id, compressedBytes} or null when no profile beats plain packing.
+async function pickBestProfile(obj) {
   const kandidater = [
-    ...listaProfiler().map((p) => p.id),
-    ...kortlista(objekt).map((k) => k.id),
+    ...listProfiles().map((p) => p.id),
+    ...shortlist(obj).map((k) => k.id),
   ];
   if (!kandidater.length) return null;
 
-  // Referens: vad kostar det utan profil alls? En profil som inte slår det
-  // är inte värd att peka ut.
-  const utan = (await packa(Buffer.from(JSON.stringify(objekt)), "B")).length;
+  // Baseline: what does it cost with no profile at all? A profile that does
+  // not beat that is not worth naming.
+  const withoutProfile = (await compress(Buffer.from(JSON.stringify(obj)), "B")).length;
 
-  let bast = null;
+  let best = null;
   for (const id of kandidater) {
     try {
-      const { meta, ordbokVag, jsKod } = lasProfil(id);
-      const buf = await transformera(objekt, meta, jsKod);
-      const n = (await packa(buf, meta.codec, ordbokVag)).length;
-      if (!bast || n < bast.pressadByte) bast = { id, pressadByte: n, namn: meta.name };
-    } catch { /* profilen passar inte datat — nästa */ }
+      const { meta, dictPath, jsCode } = readProfile(id);
+      const buf = await transform(obj, meta, jsCode);
+      const n = (await compress(buf, meta.codec, dictPath)).length;
+      if (!best || n < best.compressedBytes) best = { id, compressedBytes: n, name: meta.name };
+    } catch { /* profilen fits inte datat — nästa */ }
   }
-  return bast && bast.pressadByte < utan ? bast : null;
+  return best && best.compressedBytes < withoutProfile ? best : null;
 }
 
 // ------------------------------------------------------------- payloadbygge
-async function byggPayload({ typ, objekt, text, kodek, profilId, lage }) {
-  switch (typ) {
+async function buildPayload({ type, obj, text, codec, profilId, mode }) {
+  switch (type) {
     case "standard":
       return { payload: text };
-    case "packad": {
-      const pressad = await packa(Buffer.from(JSON.stringify(objekt)), kodek);
-      if (lage === "lank")
-        return { payload: FRAGMENTBAS + kodek + pressad.toString("base64url"), zstdByte: pressad.length };
-      return { payload: `HZ1:P${kodek}:${base45Koda(pressad)}`, pressadByte: pressad.length };
+    case "packed": {
+      const compressed = await compress(Buffer.from(JSON.stringify(obj)), codec);
+      if (mode === "link")
+        return { payload: FRAGMENT_BASE + codec + compressed.toString("base64url"), packedBytes: compressed.length };
+      return { payload: `HZ1:P${codec}:${base45Encode(compressed)}`, compressedBytes: compressed.length };
     }
-    case "profil": {
+    case "profile": {
       if (profilId === "auto") {
-        const b = await valjBastaProfil(objekt);
-        if (!b) throw new FelMedStatus(400,
+        const b = await pickBestProfile(obj);
+        if (!b) throw new HttpError(400,
           "No profile beats plain compression for this data — use typ \"packad\"");
         profilId = b.id;
       }
-      const { id, meta, ordbokVag, jsKod } = lasProfil(profilId);
-      const buf = await transformera(objekt, meta, jsKod).catch((e) => {
-        throw new FelMedStatus(400, `Profile ${id} does not fit this data: ${e.message}`);
+      const { id, meta, dictPath, jsCode } = readProfile(profilId);
+      const buf = await transform(obj, meta, jsCode).catch((e) => {
+        throw new HttpError(400, `Profile ${id} does not fit this data: ${e.message}`);
       });
-      const pressad = await packa(buf, meta.codec, ordbokVag);
-      // Ordboksversionen bäddas in som .{V} — men bara när V > 1, så att
-      // payloads mot ouppgraderade profiler ser ut exakt som före versioneringen.
+      const compressed = await compress(buf, meta.codec, dictPath);
+      // The dictionary version goes in as .{V} — but only when V > 1, so that
+      // payloads against un-extended profiles look exactly as they did before
+      // versioning existed.
       const ver = meta.dictVersion > 1 ? `.${meta.dictVersion}` : "";
-      return { payload: `HZ1:R${meta.codec}${id}${ver}:${base45Koda(pressad)}`,
-               pressadByte: pressad.length, profil: id,
-               ordbokVersion: meta.dictVersion };
+      return { payload: `HZ1:R${meta.codec}${id}${ver}:${base45Encode(compressed)}`,
+               compressedBytes: compressed.length, profile: id,
+               dictVersion: meta.dictVersion };
     }
-    case "lank": {
-      const { id, url } = skapaLank(JSON.stringify(objekt));
-      return { payload: url, lankId: id };
+    case "link": {
+      const { id, url } = createLink(JSON.stringify(obj));
+      return { payload: url, linkId: id };
     }
     default:
-      throw new FelMedStatus(400, `Unknown type: ${typ} (standard, packad, profil or lank)`);
+      throw new HttpError(400, `Unknown type: ${type} (standard, packed, profile or link)`);
   }
 }
 
 // ------------------------------------------------------------ payloadtolkning
-async function tolkaPayload(ratt) {
-  // Radbrytningar bort men ALDRIG mellanslag — blanksteg är giltigt Base45.
+async function parsePayload(ratt) {
+  // Strip line breaks but NEVER spaces — space is a valid Base45 character.
   const s = String(ratt).replace(/[\r\n\t]+/g, "");
-  if (!s) throw new FelMedStatus(400, "Empty payload");
+  if (!s) throw new HttpError(400, "Empty payload");
 
-  // HZ1-headern: P<K>: eller R<K><ID>:
+  // The HZ1 header: P<K>: or R<K><ID>:
   if (s.startsWith("HZ1:")) {
     const rest = s.slice(4);
     let m;
     if ((m = rest.match(/^P([BZ]):(.+)$/s))) {
-      const buf = await packaUpp(base45Avkoda(m[2]), m[1]);
-      return { typ: "packad", kodek: m[1], json: JSON.parse(buf.toString("utf8")) };
+      const buf = await decompress(base45Decode(m[2]), m[1]);
+      return { type: "packed", codec: m[1], json: JSON.parse(buf.toString("utf8")) };
     }
     if ((m = rest.match(/^R([BZ])([A-Z2-9]{6})(?:\.(\d+))?:(.+)$/s))) {
-      const { meta, jsKod } = lasProfil(m[2]);
-      // Utan .{V} är payloaden från version 1 — ordböcker är oföränderliga,
-      // så en gammal kod avkodas alltid med exakt den ordbok den packades mot.
+      const { meta, jsCode } = readProfile(m[2]);
+      // Without .{V} the payload is from version 1 — dictionaries are
+      // immutable, so an old code always decodes against exactly the
+      // dictionary it was packed with.
       const ver = m[3] ? Number(m[3]) : 1;
-      const ordbokVag = ordbokVagForVersion(m[2], ver);
-      const buf = await packaUpp(base45Avkoda(m[4]), m[1], ordbokVag);
-      return { typ: "profil", profil: m[2], profilNamn: meta.name, ordbokVersion: ver,
-               json: await transformeraTillbaka(buf, meta, jsKod) };
+      const dictPath = dictionaryPathForVersion(m[2], ver);
+      const buf = await decompress(base45Decode(m[4]), m[1], dictPath);
+      return { type: "profile", profile: m[2], profileName: meta.name, dictVersion: ver,
+               json: await untransform(buf, meta, jsCode) };
     }
-    throw new FelMedStatus(400, "HZ1 payload with unknown type marker");
+    throw new HttpError(400, "HZ1 payload with unknown type marker");
   }
 
-  // Länk till /R/<ID> — slå upp lokalt.
+  // A link to /R/<ID> — look it up locally.
   let m = s.match(/^HTTPS?:\/\/[^\/]+\/R\/([A-Z2-9]{8})\/?$/i);
-  if (m) return { typ: "lank", lankId: m[1].toUpperCase(), json: lasLank(m[1]) };
+  if (m) return { type: "link", linkId: m[1].toUpperCase(), json: readLink(m[1]) };
 
-  // Fragment: #<K><base64url> (nytt) eller #<base64url> (gammalt = zstd).
-  // Utan uttryckligt # är gemener bara en LEDTRÅD — klartext som råkar se
-  // base64url-aktig ut ska falla igenom till standard, inte ge fel.
+  // Fragment: #<K><base64url> (new) or #<base64url> (old = zstd). Without an
+  // explicit #, lowercase is only a HINT — plain text that happens to look
+  // base64url-ish must fall through to standard rather than error.
   const brunn = s.indexOf("#");
   if (brunn !== -1 || /[a-z_]/.test(s)) {
     const frag = brunn !== -1 ? s.slice(brunn + 1) : s;
     try {
       const hel = Buffer.from(frag, "base64url");
-      if (hel.length >= 4 && hel.subarray(0, 4).equals(ZSTD_MAGI))
-        return { typ: "packad", kodek: "Z",
-                 json: JSON.parse((await packaUpp(hel, "Z")).toString("utf8")) };
-      if (KODEKAR.includes(frag[0])) {
+      if (hel.length >= 4 && hel.subarray(0, 4).equals(ZSTD_MAGIC))
+        return { type: "packed", codec: "Z",
+                 json: JSON.parse((await decompress(hel, "Z")).toString("utf8")) };
+      if (CODECS.includes(frag[0])) {
         const buf = Buffer.from(frag.slice(1), "base64url");
-        return { typ: "packad", kodek: frag[0],
-                 json: JSON.parse((await packaUpp(buf, frag[0])).toString("utf8")) };
+        return { type: "packed", codec: frag[0],
+                 json: JSON.parse((await decompress(buf, frag[0])).toString("utf8")) };
       }
       throw new Error("okänt fragmentformat");
     } catch (e) {
-      if (brunn !== -1) throw new FelMedStatus(400, `Could not decode the fragment: ${e.message}`);
+      if (brunn !== -1) throw new HttpError(400, `Could not decode the fragment: ${e.message}`);
       // ingen # → troligen vanlig text, fall igenom
     }
   }
 
-  // Naken Base45 = formatet före typsystemet (zstd). Brotli som andrahand.
-  if (serUtSomBase45(s)) {
-    const buf = base45Avkoda(s);
+  // Bare Base45 = the pre-type-system format (zstd). Brotli as the fallback.
+  if (looksLikeBase45(s)) {
+    const buf = base45Decode(s);
     for (const k of ["Z", "B"]) {
-      try { return { typ: "packad", kodek: k, aldreFormat: true,
-                     json: JSON.parse((await packaUpp(buf, k)).toString("utf8")) }; }
+      try { return { type: "packed", codec: k, legacyFormat: true,
+                     json: JSON.parse((await decompress(buf, k)).toString("utf8")) }; }
       catch {}
     }
   }
 
-  // Ingenting bet — behandla som standardtext.
-  return { typ: "standard", text: ratt };
+  // Nothing matched — treat it as plain text.
+  return { type: "standard", text: ratt };
 }
 
 // ------------------------------------------------------------------- API
-async function apiAnalys(req, res) {
-  const { json } = await lasJsonKropp(req);
+async function apiAnalyze(req, res) {
+  const { json } = await readJsonBody(req);
   if (typeof json !== "string" || !json.trim())
-    throw new FelMedStatus(400, "The json field is missing or empty");
-  let objekt;
-  try { objekt = JSON.parse(json); }
-  catch (e) { throw new FelMedStatus(400, `Your input is not valid JSON: ${e.message}`); }
+    throw new HttpError(400, "The json field is missing or empty");
+  let obj;
+  try { obj = JSON.parse(json); }
+  catch (e) { throw new HttpError(400, `Your input is not valid JSON: ${e.message}`); }
 
-  const [matt, alternativ] = [matData(objekt, json), await matAlternativ(objekt, json, provaEcc)];
-  svaraJson(res, 200, { matt, alternativ });
+  const [metrics, options] = [measureData(obj, json), await measureOptions(obj, json, tryEcc)];
+  sendJson(res, 200, { metrics, options });
 }
 
-async function apiKoda(req, res) {
-  const { json, typ = "packad", ecc = "L", kodek = "B", profil = null, lage = "ren" }
-    = await lasJsonKropp(req);
+async function apiEncode(req, res) {
+  const { json, type = "packed", ecc = "L", codec = "B", profile = null, mode = "plain" }
+    = await readJsonBody(req);
   if (typeof json !== "string" || !json.trim())
-    throw new FelMedStatus(400, "The json field is missing or empty");
+    throw new HttpError(400, "The json field is missing or empty");
   if (!["L", "M", "Q", "H"].includes(ecc))
-    throw new FelMedStatus(400, "ecc must be L, M, Q or H");
-  if (!KODEKAR.includes(kodek))
-    throw new FelMedStatus(400, "kodek must be B (brotli) or Z (zstd)");
-  if (profil !== null && profil !== "auto" && !/^[A-Z2-9]{6}$/.test(profil))
-    throw new FelMedStatus(400, 'profil must be a 6-character id or "auto"');
+    throw new HttpError(400, "ecc must be L, M, Q or H");
+  if (!CODECS.includes(codec))
+    throw new HttpError(400, "kodek must be B (brotli) or Z (zstd)");
+  if (profile !== null && profile !== "auto" && !/^[A-Z2-9]{6}$/.test(profile))
+    throw new HttpError(400, 'profil must be a 6-character id or "auto"');
 
-  let objekt = null;
-  if (typ !== "standard") {
-    try { objekt = JSON.parse(json); }
-    catch (e) { throw new FelMedStatus(400, `Your input is not valid JSON: ${e.message}`); }
+  let obj = null;
+  if (type !== "standard") {
+    try { obj = JSON.parse(json); }
+    catch (e) { throw new HttpError(400, `Your input is not valid JSON: ${e.message}`); }
   }
-  if (typ === "lank") kravSkrivbroms(req);
+  if (type === "link") requireWriteBudget(req);
 
-  const bygge = await byggPayload({ typ, objekt, text: json, kodek, profilId: profil, lage });
-  const payload = bygge.payload;
+  const build = await buildPayload({ type, obj, text: json, codec, profilId: profile, mode });
+  const payload = build.payload;
 
   const niver = ["L", "M", "Q", "H"];
-  const versioner = await Promise.all(niver.map((n) => provaEcc(payload, n)));
-  const passar = Object.fromEntries(niver.map((n, i) => [n, versioner[i]]));
+  const versioner = await Promise.all(niver.map((n) => tryEcc(payload, n)));
+  const fits = Object.fromEntries(niver.map((n, i) => [n, versioner[i]]));
 
   let png = null;
-  if (passar[ecc] !== null) png = await gorQr(payload, ecc, ["-s", "4", "-m", "4"]);
+  if (fits[ecc] !== null) png = await makeQr(payload, ecc, ["-s", "4", "-m", "4"]);
 
-  svaraJson(res, 200, {
-    typ,
-    storlekar: {
+  sendJson(res, 200, {
+    type,
+    sizes: {
       original: Buffer.byteLength(json, "utf8"),
-      minifierad: objekt ? Buffer.byteLength(JSON.stringify(objekt), "utf8") : null,
-      pressad: bygge.pressadByte ?? bygge.zstdByte ?? null,
-      payloadTecken: payload.length,
+      minified: obj ? Buffer.byteLength(JSON.stringify(obj), "utf8") : null,
+      compressed: build.compressedBytes ?? build.packedBytes ?? null,
+      payloadChars: payload.length,
     },
-    passar,
+    fits,
     qrPng: png ? png.toString("base64") : null,
     payload,
-    lankId: bygge.lankId ?? null,
+    linkId: build.linkId ?? null,
   });
 }
 
-async function apiAvkoda(req, res) {
-  const { payload } = await lasJsonKropp(req);
+async function apiDecode(req, res) {
+  const { payload } = await readJsonBody(req);
   if (typeof payload !== "string" || !payload)
-    throw new FelMedStatus(400, "The payload field is missing");
+    throw new HttpError(400, "The payload field is missing");
   let svar;
-  try { svar = await tolkaPayload(payload); }
+  try { svar = await parsePayload(payload); }
   catch (e) {
-    if (e instanceof FelMedStatus) throw e;
-    throw new FelMedStatus(400, `Could not decode: ${e.message}`);
+    if (e instanceof HttpError) throw e;
+    throw new HttpError(400, `Could not decode: ${e.message}`);
   }
   if (svar.json !== undefined) svar.json = JSON.stringify(svar.json, null, 2);
-  svaraJson(res, 200, svar);
+  sendJson(res, 200, svar);
 }
 
 // ---------------------------------------------------------------- routing
@@ -352,10 +357,10 @@ const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; cha
 
 const server = http.createServer(async (req, res) => {
   res.setHeader("X-Content-Type-Options", "nosniff");
-  // media-src/blob: krävs av skannersidan: kamerabilden går visserligen via
-  // srcObject (ingen hämtning), men canvas/ImageBitmap-vägen i fotoläget
-  // faller tillbaka på blob:. Ingen Permissions-Policy sätts någonstans för
-  // hzqr — en sådan rubrik i Caddy hade tyst dödat getUserMedia.
+  // media-src/blob: is needed by the scanner page. The camera feed goes
+  // through srcObject (no fetch), but the canvas/ImageBitmap path in photo
+  // mode falls back to blob:. No Permissions-Policy is set anywhere for hzqr
+  // — such a header in Caddy would silently kill getUserMedia.
   res.setHeader("Content-Security-Policy",
     "default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; " +
     "style-src 'self'; script-src 'self'; connect-src 'self'");
@@ -364,59 +369,59 @@ const server = http.createServer(async (req, res) => {
     const vag = url.pathname;
 
     if (req.method === "POST") {
-      if (vag === "/api/analys") return await apiAnalys(req, res);
-      if (vag === "/api/encode") return await apiKoda(req, res);
-      if (vag === "/api/decode") return await apiAvkoda(req, res);
-      if (vag === "/api/profiler") {
-        kravSkrivbroms(req);
-        return svaraJson(res, 201, await skapaProfil(await lasJsonKropp(req)));
+      if (vag === "/api/analyze") return await apiAnalyze(req, res);
+      if (vag === "/api/encode") return await apiEncode(req, res);
+      if (vag === "/api/decode") return await apiDecode(req, res);
+      if (vag === "/api/profiles") {
+        requireWriteBudget(req);
+        return sendJson(res, 201, await createProfile(await readJsonBody(req)));
       }
-      if (vag === "/api/lankar") {
-        kravSkrivbroms(req);
-        const { json } = await lasJsonKropp(req);
-        return svaraJson(res, 201, skapaLank(json));
+      if (vag === "/api/links") {
+        requireWriteBudget(req);
+        const { json } = await readJsonBody(req);
+        return sendJson(res, 201, createLink(json));
       }
-      let m = vag.match(/^\/api\/profiler\/([A-Z2-9]{6})\/utoka$/);
+      let m = vag.match(/^\/api\/profiles\/([A-Z2-9]{6})\/extend$/);
       if (m) {
-        kravSkrivbroms(req);
-        const { prover } = await lasJsonKropp(req);
-        return svaraJson(res, 200, await utokaProfil(m[1], prover));
+        requireWriteBudget(req);
+        const { samples } = await readJsonBody(req);
+        return sendJson(res, 200, await extendProfile(m[1], samples));
       }
     }
 
     if (req.method === "GET") {
-      if (vag === "/api/halsa") return svaraJson(res, 200, { status: "ok" });
-      // Exempelfiler att prova med direkt i gränssnittet. Listan byggs ur
-      // katalogerna vid varje anrop — den är liten, och då slipper man en
-      // genererad manifestfil som glider isär från verkligheten.
-      if (vag === "/api/examples") return svaraJson(res, 200, listaExempel());
+      if (vag === "/api/health") return sendJson(res, 200, { status: "ok" });
+      // Example files to try straight from the UI. The list is built from the
+      // directories on every request — it is small, and that avoids a
+      // generated manifest drifting out of step with reality.
+      if (vag === "/api/examples") return sendJson(res, 200, listExamples());
       let me = vag.match(/^\/api\/examples\/([a-z0-9][\w.-]{0,80})$/i);
       if (me) {
-        const fil = hittaExempel(me[1]);
-        if (!fil) throw new FelMedStatus(404, `No example named ${me[1]}`);
+        const fil = findExample(me[1]);
+        if (!fil) throw new HttpError(404, `No example named ${me[1]}`);
         res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
         return res.end(readFileSync(fil));
       }
-      if (vag === "/api/profiler") return svaraJson(res, 200, listaProfiler());
-      let m = vag.match(/^\/api\/profiler\/([A-Z2-9]{6})$/);
+      if (vag === "/api/profiles") return sendJson(res, 200, listProfiles());
+      let m = vag.match(/^\/api\/profiles\/([A-Z2-9]{6})$/);
       if (m) {
-        const { id, meta } = lasProfil(m[1]);
-        return svaraJson(res, 200, { id, ...meta });
+        const { id, meta } = readProfile(m[1]);
+        return sendJson(res, 200, { id, ...meta });
       }
-      // Konfigurationsfilen en fristående avläsare laddar ner.
-      m = vag.match(/^\/api\/profiler\/([A-Z2-9]{6})\/export$/);
+      // The configuration file a standalone decoder downloads.
+      m = vag.match(/^\/api\/profiles\/([A-Z2-9]{6})\/export$/);
       if (m) {
-        const paket = exportProfil(m[1]);
+        const paket = exportProfile(m[1]);
         res.writeHead(200, {
           "Content-Type": "application/json; charset=utf-8",
           "Content-Disposition": `attachment; filename="profile-${m[1]}.json"`,
         });
         return res.end(JSON.stringify(paket, null, 2));
       }
-      // Ordboksversionerna binärt. Versioner är oföränderliga — cacha hårt.
-      m = vag.match(/^\/api\/profiler\/([A-Z2-9]{6})\/ordbok\/(\d{1,4})$/);
+      // Dictionary versions, binary. Versions are immutable — cache hard.
+      m = vag.match(/^\/api\/profiles\/([A-Z2-9]{6})\/dict\/(\d{1,4})$/);
       if (m) {
-        const data = readFileSync(ordbokVagForVersion(m[1], Number(m[2])));
+        const data = readFileSync(dictionaryPathForVersion(m[1], Number(m[2])));
         res.writeHead(200, {
           "Content-Type": "application/octet-stream",
           "Content-Disposition": `attachment; filename="dict-v${Number(m[2])}.bin"`,
@@ -424,17 +429,17 @@ const server = http.createServer(async (req, res) => {
         });
         return res.end(data);
       }
-      if (vag === "/api/lankar") return svaraJson(res, 200, listaLankar());
-      // Länk-typen: returnera datat rakt av.
+      if (vag === "/api/links") return sendJson(res, 200, listLinks());
+      // The link type: return the data directly.
       m = vag.match(/^\/[rR]\/([A-Za-z0-9]{8})\/?$/);
-      if (m) return svaraJson(res, 200, lasLank(m[1]));
+      if (m) return sendJson(res, 200, readLink(m[1]));
     }
 
     if (req.method === "DELETE") {
-      let m = vag.match(/^\/api\/profiler\/([A-Z2-9]{6})$/);
-      if (m) { kravSkrivbroms(req); taBortProfil(m[1]); return svaraJson(res, 200, { borttagen: m[1] }); }
-      m = vag.match(/^\/api\/lankar\/([A-Za-z0-9]{8})$/);
-      if (m) { kravSkrivbroms(req); taBortLank(m[1]); return svaraJson(res, 200, { borttagen: m[1].toUpperCase() }); }
+      let m = vag.match(/^\/api\/profiles\/([A-Z2-9]{6})$/);
+      if (m) { requireWriteBudget(req); deleteProfile(m[1]); return sendJson(res, 200, { deleted: m[1] }); }
+      m = vag.match(/^\/api\/links\/([A-Za-z0-9]{8})$/);
+      if (m) { requireWriteBudget(req); deleteLink(m[1]); return sendJson(res, 200, { deleted: m[1].toUpperCase() }); }
     }
 
     if (req.method === "GET" || req.method === "HEAD") {
@@ -444,7 +449,7 @@ const server = http.createServer(async (req, res) => {
       if (fil.toLowerCase() === "/scan") fil = "/scan.html";
       if (!/^\/[a-z0-9._-]+$/i.test(fil)) { res.writeHead(404); return res.end("not found"); }
       try {
-        const data = readFileSync(path.join(PUBLIK, fil));
+        const data = readFileSync(path.join(PUBLIC_DIR, fil));
         res.writeHead(200, { "Content-Type": MIME[path.extname(fil)] ?? "application/octet-stream" });
         return res.end(req.method === "HEAD" ? undefined : data);
       } catch {
@@ -453,10 +458,10 @@ const server = http.createServer(async (req, res) => {
     }
     res.writeHead(405); res.end();
   } catch (e) {
-    const status = e instanceof FelMedStatus ? e.status : 500;
+    const status = e instanceof HttpError ? e.status : 500;
     if (status === 500) console.error(e);
-    svaraJson(res, status, { fel: e.message });
+    sendJson(res, status, { error: e.message });
   }
 });
 
-server.listen(PORT, VARD, () => console.log(`hzqr lyssnar på ${VARD}:${PORT}`));
+server.listen(PORT, HOST, () => console.log(`hzqr lyssnar på ${HOST}:${PORT}`));

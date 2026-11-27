@@ -1,15 +1,15 @@
-// Träna katalogens 1000 typprofiler.
+// Train the catalogue's 1000 type profiles.
 //
-// Katalogen är ett separat, skrivskyddat profilbibliotek som ligger i repot —
-// inte i data/profiler/ (som är användarnas egna profiler och har diskkvot).
-// Varje typ får en ordbok tränad på fem varianter, och en sjätte hållen
-// variant används för att mäta ärligt.
+// The catalogue is a separate, read-only profile library kept in the
+// repository — not in data/profiler/, which holds the user's own profiles and
+// has a disk quota. Each type gets a dictionary trained on five variants, and
+// a sixth held-out variant is used to measure honestly.
 //
-// Ordbokstaket är 32 kB, inte brotlis fulla 110 kB. Det är ett mätt beslut:
-// i svepet 110/32/16/8 kB låg 110 och 32 kB praktiskt taget lika (65,0 mot
-// 65,5 % av obearbetad storlek) medan 16 kB kostade 2,5 procentenheter. 32 kB
-// ger alltså nästan hela vinsten till en tredjedel av lagringen — och en
-// mindre ordbok generaliserar dessutom bättre till data utanför träningen.
+// The dictionary cap is 32 kB, not brotli's full 110 kB. That is a measured
+// decision: sweeping 110/32/16/8 kB, 110 and 32 kB came out practically equal
+// (65.0 against 65.5 % of raw size) while 16 kB cost 2.5 percentage points.
+// So 32 kB gives nearly the whole gain at a third of the storage — and a
+// smaller dictionary generalises better to data outside the training set.
 //
 //     node scripts/train-catalog.mjs [--limit N]
 
@@ -17,24 +17,25 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
-import { packa } from "../server/kodek.mjs";
+import { compress } from "../server/codec.mjs";
 import { suggestSchema, schemaEncode, validate } from "../server/schema.mjs";
 
-const ROT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-const TRAN = path.join(ROT, ".traning", "catalog");
-const DOK = path.join(ROT, "catalog", "documents");
-const UT = path.join(ROT, "catalog", "profiles");
-// Koden ligger i ett privat repo, men katalogens artefakter är publicerade
-// för sig i hzqr-catalog. Det är den adressen profilerna ska peka på: en
-// tryckt kod måste gå att avkoda utan konto och utan att just den här
+const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+const TRAN = path.join(ROOT, ".traning", "catalog");
+const DOK = path.join(ROOT, "catalog", "documents");
+const UT = path.join(ROOT, "catalog", "profiles");
+// The code lives in a private repository, but the catalogue's artifacts are
+// published separately as hzqr-catalog. That is the address the profiles must
+// name: a printed code has to be decodable without an account and without this
 // servern lever.
 const GITHUB_BAS = "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles";
 const TAK = 32 * 1024;
 const ALFABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 
-// Deterministiskt 6-teckens id ur typnamnet. Payloadformatet HZ1:R<K><ID> är
-// redan ute i tryckta koder och får inte ändras — katalogtyperna måste alltså
-// klämmas in i samma sex tecken. Kollisioner upptäcks och löses med suffix.
+// A deterministic 6-character id from the type name. The payload format
+// HZ1:R<K><ID> is already out in printed codes and cannot change, so catalogue
+// types have to fit the same six characters. Collisions are detected and
+// resolved by re-salting.
 function idFor(namn, salt = 0) {
   const h = crypto.createHash("sha256").update(salt ? `${namn}#${salt}` : namn).digest();
   return Array.from({ length: 6 }, (_, i) => ALFABET[h[i] % ALFABET.length]).join("");
@@ -53,22 +54,22 @@ const index = [];
 let utanSchema = 0, totalOrdbok = 0, n = 0;
 
 for (const typ of typer) {
-  // Varianterna heter NN-<storlek>.json och spänner över hela storleksspannet,
-  // för en ordbok ska betjäna alla storlekar av sin typ (uppmätt: tvärs över
-  // storlekar tappar man bara 1–4 procentenheter mot en storleksegen ordbok).
+  // Variants are named NN-<size>.json and span the whole size range, because
+  // one dictionary should serve every size of its type (measured: across
+  // sizes you lose only 1–4 percentage points against a size-specific one).
   const filer = fs.readdirSync(path.join(TRAN, typ)).sort();
   const prov = filer.map((f) => las(path.join(TRAN, typ, f)));
   const tran = prov.slice(0, 5);
   const hall = prov[5] ?? prov[prov.length - 1];
 
-  // Schema föreslås ur träningsproven och måste klara rundturen på dem alla.
+  // The schema is inferred from the training samples and must round-trip on all of them.
   let spec = null;
   try {
-    // Katalogprofiler ska passa ALL data av sin typ, aldrig bara
-    // träningsproven — därför inga konstanter alls här.
+    // A catalogue profile must fit ALL data of its type, never just the
+    // training samples — hence no inferred constants at all here.
     const kandidat = suggestSchema(tran, { allowConst: false });
-    // Validera mot alla prov OCH mot katalogdokumentet (annan seed) — ett
-    // schema som inte klarar det är överanpassat och kasseras.
+    // Validate against every sample AND against the catalogue document (a
+    // different seed) — a schema that fails that is overfitted and discarded.
     const kanonProv = las(path.join(DOK, `${typ}.json`));
     if (!validate(kandidat, [...prov, kanonProv])) spec = kandidat;
   } catch { spec = null; }
@@ -78,7 +79,7 @@ for (const typ of typer) {
   let ordbok = Buffer.concat(tran.map(tf));
   if (ordbok.length > TAK) ordbok = ordbok.subarray(ordbok.length - TAK);
 
-  // Id: hantera kollisioner genom att salta om.
+  // Id: resolve collisions by re-salting.
   let id = idFor(typ), salt = 0;
   while (tagna.has(id)) id = idFor(typ, ++salt);
   tagna.set(id, typ);
@@ -87,12 +88,13 @@ for (const typ of typer) {
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, "ordbok-v1.bin"), ordbok);
 
-  // Ärlig mätning: hållet prov + katalogdokumentet, samt utan ordbok.
+  // Honest measurement: the held-out sample and the catalogue document, plus
+  // the same document with no dictionary at all.
   const ovag = path.join(dir, "ordbok-v1.bin");
   const kanon = las(path.join(DOK, `${typ}.json`));
-  const medOrdbok = (await packa(tf(kanon), "B", ovag)).length;
-  const utanOrdbok = (await packa(Buffer.from(JSON.stringify(kanon)), "B")).length;
-  const halletByte = (await packa(tf(hall), "B", ovag)).length;
+  const medOrdbok = (await compress(tf(kanon), "B", ovag)).length;
+  const utanOrdbok = (await compress(Buffer.from(JSON.stringify(kanon)), "B")).length;
+  const halletByte = (await compress(tf(hall), "B", ovag)).length;
 
   const profil = {
     format: "hzqr-profil-1",
@@ -106,8 +108,8 @@ for (const typ of typer) {
     jsKodek: null,
     ordbokVersion: 1,
     ordbocker: [{ version: 1, fil: "ordbok-v1.bin", byte: ordbok.length }],
-    matt: { halletByte, kanonByte: medOrdbok, utanOrdbokByte: utanOrdbok,
-            originalByte: Buffer.byteLength(JSON.stringify(kanon)) },
+    metrics: { halletByte, kanonByte: medOrdbok, utanOrdbokByte: utanOrdbok,
+            originalBytes: Buffer.byteLength(JSON.stringify(kanon)) },
     skapad: "2026-11-27",
   };
   fs.writeFileSync(path.join(dir, "profile.json"), JSON.stringify(profil, null, 2));

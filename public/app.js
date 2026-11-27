@@ -8,8 +8,8 @@ async function api(vag, metod = "GET", kropp = null) {
     headers: kropp ? { "Content-Type": "application/json" } : {},
     body: kropp ? JSON.stringify(kropp) : null,
   });
-  const data = await svar.json().catch(() => ({ fel: t("err.unreadable") }));
-  if (!svar.ok) throw new Error(data.fel || `HTTP ${svar.status}`);
+  const data = await svar.json().catch(() => ({ error: t("err.unreadable") }));
+  if (!svar.ok) throw new Error(data.error || `HTTP ${svar.status}`);
   return data;
 }
 
@@ -21,26 +21,27 @@ function visaFlik(namn) {
     $(`vy-${v}`).hidden = v !== namn;
     $(`flik-${v}`).classList.toggle("aktiv", v === namn);
   }
-  if (namn === "hantera") laddaHantera().catch((e) => visaFel("p-fel", e));
+  if (namn === "hantera") laddaHantera().catch((e) => visaFel("p-error", e));
 }
 for (const b of document.querySelectorAll(".flik"))
   b.addEventListener("click", () => visaFlik(b.dataset.flik));
 
 
-// Alternativens rubriker byggs här, inte på servern — UI-text hör hemma i
-// klienten där språkvalet bor. Servern skickar typ, kodek och profil-id.
-function etikett(a) {
-  const namn = t("type." + a.typ);
-  if (a.typ === "packad") return `${namn} — ${a.kodek === "B" ? "brotli" : "zstd"}`;
-  if (a.typ === "profil") return `${namn} ${a.etikett.replace(/^Profile /, "")}`;
+// Option headings are built here, not on the server — UI copy belongs in the
+// client where the language choice lives. The server sends type, codec and
+// profile id.
+function label(a) {
+  const namn = t("type." + a.type);
+  if (a.type === "packed") return `${namn} — ${a.codec === "B" ? "brotli" : "zstd"}`;
+  if (a.type === "profile") return `${namn} ${a.label.replace(/^Profile /, "")}`;
   return namn;
 }
 
-// Exempelväljare: ladda ett färdigt dokument i stället för att klistra in.
-// Grupperna är avsiktligt åtskilda — testdokumenten matchar katalogtyper och
-// visar profilvinsten, "real" är orörda API-svar som visar hur vanlig data
-// beter sig, och examples är den kurerade uppsättningen.
-const GRUPPNAMN = { testdata: "exGroup.testdata", real: "exGroup.real", examples: "exGroup.examples" };
+// Example picker: load a ready-made document instead of pasting one. The
+// groups are kept apart on purpose — the test documents match catalogue types
+// and show what a profile buys, "real" are untouched API responses showing how
+// ordinary data behaves, and examples is the curated set.
+const GROUP_NAMES = { testdata: "exGroup.testdata", real: "exGroup.real", examples: "exGroup.examples" };
 
 async function fyllExempel() {
   let lista;
@@ -49,17 +50,17 @@ async function fyllExempel() {
   const forst = v.firstElementChild;
   v.innerHTML = "";
   v.appendChild(forst);
-  let grupp = null, og = null;
+  let group = null, og = null;
   for (const e of lista) {
-    if (e.grupp !== grupp) {
-      grupp = e.grupp;
+    if (e.group !== group) {
+      group = e.group;
       og = document.createElement("optgroup");
-      og.label = t(GRUPPNAMN[grupp] ?? grupp);
+      og.label = t(GROUP_NAMES[group] ?? group);
       v.appendChild(og);
     }
     const o = document.createElement("option");
-    o.value = e.namn;
-    o.textContent = `${e.namn} — ${fmtB(e.byte)}`;
+    o.value = e.name;
+    o.textContent = `${e.name} — ${fmtB(e.bytes)}`;
     og.appendChild(o);
   }
   v.onchange = async () => {
@@ -68,7 +69,7 @@ async function fyllExempel() {
       const svar = await fetch(`/api/examples/${encodeURIComponent(v.value)}`);
       $("json-in").value = JSON.stringify(await svar.json(), null, 2);
       $("analys-knapp").click();
-    } catch (e) { visaFel("koda-fel", e); }
+    } catch (e) { visaFel("koda-error", e); }
   };
 }
 fyllExempel();
@@ -79,55 +80,55 @@ let valt = null; // {typ, kodek?, profil?}
 let senasteAnalys = null;
 
 $("analys-knapp").addEventListener("click", async () => {
-  $("koda-fel").hidden = true;
+  $("koda-error").hidden = true;
   $("analys-resultat").hidden = true;
   $("koda-val").hidden = true;
   $("resultat").hidden = true;
   valt = null;
-  try { senasteAnalys = await api("/api/analys", "POST", { json: $("json-in").value }); }
-  catch (e) { return visaFel("koda-fel", e); }
+  try { senasteAnalys = await api("/api/analyze", "POST", { json: $("json-in").value }); }
+  catch (e) { return visaFel("koda-error", e); }
   ritaAnalys();
 });
 
 function ritaAnalys() {
   const r = senasteAnalys;
   if (!r) return;
-  const m = r.matt;
-  $("matt-rad").textContent =
-    t("matt.sizes", fmtB(m.originalByte), fmtB(m.minifieradByte)) + " " +
-    t("matt.keys", m.unikaNycklar, m.nyckelforekomster, m.nyckelandel) + " " +
-    t("matt.values", m.varden.strangar, m.varden.tal, m.varden.boolska) +
-    (m.strangEntropiBitPerTecken !== null
-      ? " " + t("matt.entropy", m.strangEntropiBitPerTecken) : "") +
-    (m.uppraknbara.length
-      ? " " + t("matt.enums", m.uppraknbara.length, m.uppraknbara[0].falt,
-                m.uppraknbara[0].unika, m.uppraknbara[0].forekomster) : "");
+  const m = r.metrics;
+  $("metrics-rad").textContent =
+    t("metrics.sizes", fmtB(m.originalBytes), fmtB(m.minifiedBytes)) + " " +
+    t("metrics.keys", m.uniqueKeys, m.keyOccurrences, m.keyShare) + " " +
+    t("metrics.values", m.values.strings, m.values.tal, m.values.booleans) +
+    (m.stringEntropyBitsPerChar !== null
+      ? " " + t("metrics.entropy", m.stringEntropyBitsPerChar) : "") +
+    (m.enumerable.length
+      ? " " + t("metrics.enums", m.enumerable.length, m.enumerable[0].field,
+                m.enumerable[0].unique, m.enumerable[0].occurrences) : "");
 
   const lista = $("kort-lista");
   lista.innerHTML = "";
-  for (const a of r.alternativ) {
+  for (const a of r.options) {
     const kort = document.createElement("div");
-    kort.className = "kort" + (a.farPlats ? " ryms" : " ryms-ej");
-    const matt = a.fel
-      ? `<span class="nej">${a.fel}</span>`
-      : `${a.payloadTecken.toLocaleString(locale())} ${t("unit.chars")} — ` +
-        (a.farPlats
+    kort.className = "kort" + (a.fits ? " ryms" : " ryms-ej");
+    const metrics = a.error
+      ? `<span class="nej">${a.error}</span>`
+      : `${a.payloadChars.toLocaleString(locale())} ${t("unit.chars")} — ` +
+        (a.fits
           ? `<span class="ok">${t("msg.fitsVersion", a.versionL, a.versionM ? `, ${a.versionM}/M` : "")}</span>`
           : `<span class="nej">${t("msg.noFit")}</span>`);
     kort.innerHTML =
-      `<h3>${etikett(a)}${a.rekommenderad ? ` <span class="rek">${t("enc.recommended")}</span>` : ""}</h3>` +
-      `<p class="kort-matt">${matt}</p><p class="kort-text">${t("explain." + a.typ)}</p>`;
+      `<h3>${label(a)}${a.recommended ? ` <span class="rek">${t("enc.recommended")}</span>` : ""}</h3>` +
+      `<p class="kort-metrics">${metrics}</p><p class="kort-text">${t("explain." + a.type)}</p>`;
     const knapp = document.createElement("button");
     knapp.className = "knappa";
     knapp.textContent = t("enc.select");
-    knapp.disabled = !!a.fel;
+    knapp.disabled = !!a.error;
     knapp.addEventListener("click", () => {
-      valt = { typ: a.typ, kodek: a.kodek || "B", profil: a.profil || null };
+      valt = { type: a.type, kodek: a.codec || "B", profil: a.profile || null };
       for (const k of lista.querySelectorAll(".kort")) k.classList.remove("vald");
       kort.classList.add("vald");
-      $("lage-ruta").hidden = a.typ !== "packad";
-      $("profil-ruta").hidden = a.typ !== "profil";
-      if (a.typ === "profil") fyllProfilval(a.profil);
+      $("lage-ruta").hidden = a.type !== "packed";
+      $("profil-ruta").hidden = a.type !== "profile";
+      if (a.type === "profile") fyllProfilval(a.profile);
       $("koda-val").hidden = false;
       $("koda-val").scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
@@ -137,10 +138,11 @@ function ritaAnalys() {
   $("analys-resultat").hidden = false;
 }
 
-// Profilval: automatiskt eller låst till ett id. Automatiskt låter servern
-// mäta en kortlista ur katalogens tusen profiler och ta den minsta; låst är
-// till för när man vet vilken typ datat har och vill ha förutsägbara koder
-// (samma profil-id i varje tryckt kod, oavsett hur innehållet varierar).
+// Profile choice: automatic, or locked to an id. Automatic lets the server
+// measure a shortlist from the catalogue's thousand profiles and take the
+// smallest; locked is for when you know what type the data is and want
+// predictable codes — the same profile id in every printed code, however the
+// content varies.
 function fyllProfilval(forvalt) {
   const v = $("profil-val");
   v.innerHTML = "";
@@ -148,16 +150,16 @@ function fyllProfilval(forvalt) {
   auto.value = "auto";
   auto.textContent = t("enc.profileAuto");
   v.appendChild(auto);
-  for (const a of (senasteAnalys?.alternativ ?? []).filter((x) => x.typ === "profil" && !x.fel)) {
+  for (const a of (senasteAnalys?.options ?? []).filter((x) => x.type === "profile" && !x.error)) {
     const o = document.createElement("option");
-    o.value = a.profil;
-    o.textContent = `${a.profilNamn ?? a.profil} (${a.profil})` +
-      (a.payloadTecken ? ` — ${a.payloadTecken} ${t("unit.chars")}` : "");
-    o.selected = a.profil === forvalt;
+    o.value = a.profile;
+    o.textContent = `${a.profileeName ?? a.profile} (${a.profile})` +
+      (a.payloadChars ? ` — ${a.payloadChars} ${t("unit.chars")}` : "");
+    o.selected = a.profile === forvalt;
     v.appendChild(o);
   }
-  v.onchange = () => { valt.profil = v.value; };
-  valt.profil = v.value;
+  v.onchange = () => { valt.profile = v.value; };
+  valt.profile = v.value;
 }
 
 // ----------------------------------------------------------- encode: build QR
@@ -165,28 +167,28 @@ const fmtB = (n) => n.toLocaleString(locale()) + " " + t("unit.bytes");
 
 $("koda-knapp").addEventListener("click", async () => {
   if (!valt) return;
-  $("koda-fel").hidden = true;
+  $("koda-error").hidden = true;
   $("resultat").hidden = true;
   let r;
   try {
     r = await api("/api/encode", "POST", {
-      json: $("json-in").value, typ: valt.typ, ecc: $("ecc").value,
-      kodek: valt.kodek, profil: valt.profil,
-      lage: valt.typ === "packad" ? $("lage").value : "ren",
+      json: $("json-in").value, type: valt.type, ecc: $("ecc").value,
+      codec: valt.codec, profile: valt.profilee,
+      mode: valt.type === "packed" ? $("lage").value : "plain",
     });
-  } catch (e) { return visaFel("koda-fel", e); }
+  } catch (e) { return visaFel("koda-error", e); }
 
-  const s = r.storlekar;
+  const s = r.sizes;
   $("st-orig").textContent = fmtB(s.original);
-  $("rad-min").hidden = s.minifierad === null;
-  if (s.minifierad !== null) $("st-min").textContent = fmtB(s.minifierad);
-  $("rad-pressad").hidden = s.pressad === null;
-  if (s.pressad !== null) $("st-pressad").textContent = fmtB(s.pressad);
-  $("st-payload").textContent = s.payloadTecken.toLocaleString(locale()) + " " + t("unit.chars");
+  $("rad-min").hidden = s.minified === null;
+  if (s.minified !== null) $("st-min").textContent = fmtB(s.minified);
+  $("rad-compressed").hidden = s.compressed === null;
+  if (s.compressed !== null) $("st-compressed").textContent = fmtB(s.compressed);
+  $("st-payload").textContent = s.payloadChars.toLocaleString(locale()) + " " + t("unit.chars");
 
-  const kropp = $("passar-tabell").querySelector("tbody");
+  const kropp = $("fits-tabell").querySelector("tbody");
   kropp.innerHTML = "";
-  for (const [ecc, version] of Object.entries(r.passar)) {
+  for (const [ecc, version] of Object.entries(r.fits)) {
     const rad = document.createElement("tr");
     const far = version !== null;
     rad.innerHTML = `<td>${ecc}</td><td>${far ? "version " + version : "—"}</td>` +
@@ -211,19 +213,19 @@ $("koda-knapp").addEventListener("click", async () => {
 
 // ------------------------------------------------------------------ decode
 async function avkoda(payload) {
-  $("avkoda-fel").hidden = true;
+  $("avkoda-error").hidden = true;
   $("json-ut").hidden = true;
   $("avkoda-typ").hidden = true;
   let r;
   try { r = await api("/api/decode", "POST", { payload }); }
-  catch (e) { return visaFel("avkoda-fel", e); }
+  catch (e) { return visaFel("avkoda-error", e); }
   $("avkoda-typ").textContent =
-    `${t("dec.type")}: ${t("type." + r.typ) !== "type." + r.typ ? t("type." + r.typ) : r.typ}` +
+    `${t("dec.typee")}: ${t("type." + r.type) !== "type." + r.type ? t("type." + r.type) : r.type}` +
     (r.kodek ? ` (${t("dec.codec")} ${r.kodek === "B" ? "brotli" : "zstd"})` : "") +
-    (r.profilNamn ? ` — ${t("dec.profileWord")} ${r.profilNamn} (${r.profil})` : "") +
-    (r.ordbokVersion ? `, ${t("dec.dictionary")} v${r.ordbokVersion}` : "") +
-    (r.lankId ? ` — ${t("dec.record")} ${r.lankId}` : "") +
-    (r.aldreFormat ? ` — ${t("dec.legacy")}` : "");
+    (r.profileName ? ` — ${t("dec.profileWord")} ${r.profileName} (${r.profil})` : "") +
+    (r.dictVersion ? `, ${t("dec.dictionary")} v${r.dictVersion}` : "") +
+    (r.linkId ? ` — ${t("dec.record")} ${r.linkId}` : "") +
+    (r.legacyFormat ? ` — ${t("dec.legacy")}` : "");
   $("avkoda-typ").hidden = false;
   $("json-ut").textContent = r.json ?? r.text;
   $("json-ut").hidden = false;
@@ -266,51 +268,51 @@ $("p-schema").addEventListener("change", () => {
 });
 
 $("p-skapa").addEventListener("click", async () => {
-  $("p-fel").hidden = true;
+  $("p-error").hidden = true;
   $("p-ok").hidden = true;
   const schemaVal = $("p-schema").value;
   let schema = "auto";
   if (schemaVal === "av") schema = null;
   if (schemaVal === "egen") {
     try { schema = JSON.parse($("p-schemajson").value); }
-    catch (e) { return visaFel("p-fel", new Error(`The schema is not valid JSON: ${e.message}`)); }
+    catch (e) { return visaFel("p-error", new Error(`The schema is not valid JSON: ${e.message}`)); }
   }
   try {
-    const r = await api("/api/profiler", "POST", {
-      namn: $("p-namn").value, kodek: $("p-kodek").value,
-      prover: provFiler, schema,
-      jsKodek: $("p-jskodek").value.trim() || null,
+    const r = await api("/api/profiles", "POST", {
+      name: $("p-namn").value, codec: $("p-kodek").value,
+      samples: provFiler, schema,
+      jsCodec: $("p-jskodek").value.trim() || null,
     });
-    $("p-ok").textContent = `Profile ${r.namn} created with id ${r.id} — ` +
-      `average payload ${fmtB(r.snittPayload)} on its own samples` +
+    $("p-ok").textContent = `Profile ${r.name} created with id ${r.id} — ` +
+      `average payload ${fmtB(r.estimatedPayload)} on its own samples` +
       (r.schema ? ", schema suggested and validated" : "") +
-      (r.harJsKodek ? ", JS codec test-run" : "") + ".";
+      (r.hasJsCodec ? ", JS codec test-run" : "") + ".";
     $("p-ok").hidden = false;
     await laddaHantera();
-  } catch (e) { visaFel("p-fel", e); }
+  } catch (e) { visaFel("p-error", e); }
 });
 
 $("u-utoka").addEventListener("click", async () => {
-  $("p-fel").hidden = true;
+  $("p-error").hidden = true;
   $("p-ok").hidden = true;
   const id = $("u-profil").value;
-  if (!id) return visaFel("p-fel", new Error("No profile selected"));
-  if (!utokaFiler.length) return visaFel("p-fel", new Error("Pick at least one new sample file"));
+  if (!id) return visaFel("p-error", new Error("No profile selected"));
+  if (!utokaFiler.length) return visaFel("p-error", new Error("Pick at least one new sample file"));
   try {
-    const r = await api(`/api/profiler/${id}/utoka`, "POST", { prover: utokaFiler });
-    $("p-ok").textContent = `Profile ${r.namn} extended to dictionary version ` +
-      `${r.ordbokVersion} (${r.antalProver} samples total, average payload ` +
-      `${fmtB(r.snittPayload)}). Older versions are kept — printed codes keep working.`;
+    const r = await api(`/api/profiles/${id}/extend`, "POST", { samples: utokaFiler });
+    $("p-ok").textContent = `Profile ${r.name} extended to dictionary version ` +
+      `${r.dictVersion} (${r.sampleCount} samples total, average payload ` +
+      `${fmtB(r.estimatedPayload)}). Older versions are kept — printed codes keep working.`;
     $("p-ok").hidden = false;
     $("u-filer").value = "";
     utokaFiler = [];
     $("u-filinfo").textContent = "";
     await laddaHantera();
-  } catch (e) { visaFel("p-fel", e); }
+  } catch (e) { visaFel("p-error", e); }
 });
 
 async function laddaHantera() {
-  const [profiler, lankar] = await Promise.all([api("/api/profiler"), api("/api/lankar")]);
+  const [profiler, lankar] = await Promise.all([api("/api/profiles"), api("/api/links")]);
 
   const pt = $("profil-tabell").querySelector("tbody");
   pt.innerHTML = "";
@@ -319,24 +321,24 @@ async function laddaHantera() {
   for (const p of profiler) {
     const rad = document.createElement("tr");
     rad.innerHTML =
-      `<td><code>${p.id}</code></td><td>${p.namn}</td>` +
-      `<td>${p.kodek === "B" ? "brotli" : "zstd"}</td><td>${p.antalProver}</td>` +
-      `<td>${p.snittPayload ? fmtB(p.snittPayload) : "—"}</td>` +
-      `<td>${p.harJsKodek ? t("man.jsCodec") : p.harSchema ? t("man.declarative") : "—"}</td>` +
-      `<td>v${p.ordbokVersion || 1}</td>`;
+      `<td><code>${p.id}</code></td><td>${p.name}</td>` +
+      `<td>${p.codec === "B" ? "brotli" : "zstd"}</td><td>${p.sampleCount}</td>` +
+      `<td>${p.estimatedPayload ? fmtB(p.estimatedPayload) : "—"}</td>` +
+      `<td>${p.hasJsCodec ? t("man.jsCodec") : p.hasSchema ? t("man.declarative") : "—"}</td>` +
+      `<td>v${p.dictVersion || 1}</td>`;
     const c = document.createElement("td");
     const exp = document.createElement("a");
     exp.className = "knappa";
     exp.textContent = t("man.config");
-    exp.href = `/api/profiler/${p.id}/export`;
+    exp.href = `/api/profiles/${p.id}/export`;
     exp.download = `profile-${p.id}.json`;
     exp.title = "Download the profile configuration (for the C++ CLI)";
     const bort = document.createElement("button");
     bort.className = "knappa farlig";
     bort.textContent = t("man.delete");
     bort.addEventListener("click", async () => {
-      try { await api(`/api/profiler/${p.id}`, "DELETE"); await laddaHantera(); }
-      catch (e) { visaFel("p-fel", e); }
+      try { await api(`/api/profiles/${p.id}`, "DELETE"); await laddaHantera(); }
+      catch (e) { visaFel("p-error", e); }
     });
     c.append(exp, " ", bort);
     rad.appendChild(c);
@@ -344,7 +346,7 @@ async function laddaHantera() {
 
     const o = document.createElement("option");
     o.value = p.id;
-    o.textContent = `${p.namn} (${p.id}, v${p.ordbokVersion || 1})`;
+    o.textContent = `${p.name} (${p.id}, v${p.dictVersion || 1})`;
     val.appendChild(o);
   }
   if (!profiler.length) {
@@ -358,15 +360,15 @@ async function laddaHantera() {
     const rad = document.createElement("tr");
     rad.innerHTML =
       `<td><a href="/r/${l.id}" target="_blank"><code>${l.id}</code></a></td>` +
-      `<td>${(l.skapad || "").slice(0, 16).replace("T", " ")}</td>` +
-      `<td>${fmtB(l.byte)}</td><td>${l.traffar}</td>`;
+      `<td>${(l.created || "").slice(0, 16).replace("T", " ")}</td>` +
+      `<td>${fmtB(l.bytes)}</td><td>${l.hits}</td>`;
     const c = document.createElement("td");
     const bort = document.createElement("button");
     bort.className = "knappa farlig";
     bort.textContent = t("man.delete");
     bort.addEventListener("click", async () => {
-      try { await api(`/api/lankar/${l.id}`, "DELETE"); await laddaHantera(); }
-      catch (e) { visaFel("p-fel", e); }
+      try { await api(`/api/links/${l.id}`, "DELETE"); await laddaHantera(); }
+      catch (e) { visaFel("p-error", e); }
     });
     c.appendChild(bort);
     rad.appendChild(c);
@@ -375,7 +377,7 @@ async function laddaHantera() {
   if (!lankar.length) lt.innerHTML = `<tr><td colspan="5" class="not">${t("man.noLinks")}</td></tr>`;
 }
 
-// Byt språk → rita om det som redan ritats av skript.
+// Language changed -> redraw whatever the scripts have already rendered.
 document.addEventListener("i18n", () => {
   if (!$("analys-resultat").hidden) ritaAnalys();
   if (!$("vy-hantera").hidden) laddaHantera().catch(() => {});
