@@ -105,9 +105,14 @@ function ritaAnalys() {
       ? " " + t("metrics.enums", m.enumerable.length, m.enumerable[0].field,
                 m.enumerable[0].unique, m.enumerable[0].occurrences) : "");
 
+  // Bara det som faktiskt fungerar visas. Ett alternativ som inte ryms, eller
+  // en profil som inte passar datat, är inte ett val — det är brus mellan de
+  // val som finns. Räknas i stället upp i en rad under korten.
   const lista = $("kort-lista");
   lista.innerHTML = "";
-  for (const a of r.options) {
+  const fungerar = r.options.filter((a) => a.fits && !a.error);
+  const bortvalda = r.options.length - fungerar.length;
+  for (const a of fungerar) {
     const kort = document.createElement("div");
     kort.className = "kort" + (a.fits ? " ryms" : " ryms-ej");
     const metrics = a.error
@@ -136,6 +141,13 @@ function ritaAnalys() {
     kort.appendChild(knapp);
     lista.appendChild(kort);
   }
+  if (!fungerar.length) {
+    const p = document.createElement("p");
+    p.className = "fel";
+    p.textContent = t("enc.noneFit");
+    lista.appendChild(p);
+  }
+  $("bortvalda").textContent = bortvalda ? t("enc.hidden", bortvalda) : "";
   $("analys-resultat").hidden = false;
 }
 

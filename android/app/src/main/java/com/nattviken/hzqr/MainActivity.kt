@@ -1,0 +1,263 @@
+package com.nattviken.hzqr
+
+import android.Manifest
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Bundle
+import android.util.Log
+import android.view.View
+import android.widget.Button
+import android.widget.EditText
+import android.widget.TextView
+import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AppCompatActivity
+import androidx.camera.core.CameraSelector
+import androidx.camera.core.ImageAnalysis
+import androidx.camera.core.ImageProxy
+import androidx.camera.core.Preview
+import androidx.camera.lifecycle.ProcessCameraProvider
+import androidx.camera.view.PreviewView
+import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
+import androidx.lifecycle.lifecycleScope
+import com.google.zxing.BinaryBitmap
+import com.google.zxing.DecodeHintType
+import com.google.zxing.MultiFormatReader
+import com.google.zxing.PlanarYUVLuminanceSource
+import com.google.zxing.BarcodeFormat
+import com.google.zxing.common.HybridBinarizer
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.util.concurrent.Executors
+
+/**
+ * Scan a code, show the JSON. Everything after the camera happens on this
+ * device: the catalogue is unpacked out of the APK on first launch, and the
+ * format core is the same C++ the command line tool runs.
+ */
+class MainActivity : AppCompatActivity() {
+
+    private lateinit var preview: PreviewView
+    private lateinit var status: TextView
+    private lateinit var result: TextView
+    private lateinit var payloadBox: EditText
+    private lateinit var startBtn: Button
+    private lateinit var stopBtn: Button
+
+    private val analysisExecutor = Executors.newSingleThreadExecutor()
+    private var provider: ProcessCameraProvider? = null
+    private var scanning = false
+    private var lastJson: String? = null
+
+    private val reader = MultiFormatReader().apply {
+        setHints(mapOf(DecodeHintType.POSSIBLE_FORMATS to listOf(BarcodeFormat.QR_CODE)))
+    }
+
+    private val askCamera = registerForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { granted -> if (granted) startCamera() else say(getString(R.string.need_camera)) }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+
+        // targetSdk 36 draws edge to edge: without this the title sits under
+        // the clock in the status bar.
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.root)) { v, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.updatePadding(bars.left, bars.top, bars.right, bars.bottom)
+            insets
+        }
+
+        // hz is blue, QR is black — the wordmark, same as the launcher icon.
+        findViewById<TextView>(R.id.title).text =
+            androidx.core.text.HtmlCompat.fromHtml(
+                getString(R.string.title), androidx.core.text.HtmlCompat.FROM_HTML_MODE_LEGACY)
+
+        preview = findViewById(R.id.preview)
+        status = findViewById(R.id.status)
+        result = findViewById(R.id.result)
+        payloadBox = findViewById(R.id.payload)
+        startBtn = findViewById(R.id.start)
+        stopBtn = findViewById(R.id.stop)
+
+        startBtn.setOnClickListener { requestCamera() }
+        stopBtn.setOnClickListener { stopCamera() }
+        findViewById<Button>(R.id.unpack).setOnClickListener {
+            val text = payloadBox.text.toString().trim()
+            if (text.isNotEmpty()) handlePayload(text)
+        }
+        findViewById<Button>(R.id.copy).setOnClickListener { copyResult() }
+        findViewById<Button>(R.id.profiles).setOnClickListener {
+            startActivity(Intent(this, ProfilesActivity::class.java))
+        }
+
+        installCatalogue()
+        handleIntent(intent)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handleIntent(intent)
+    }
+
+    /**
+     * A payload can also arrive from another app: shared text, or an extra
+     * named "payload". Useful on its own — any scanner can hand its result
+     * here — and it is the only way to drive the app from a script, since
+     * typing a 267-character payload through the soft keyboard is hopeless.
+     */
+    private fun handleIntent(intent: Intent?) {
+        val text = when {
+            intent?.hasExtra("payload") == true -> intent.getStringExtra("payload")
+            intent?.action == Intent.ACTION_SEND -> intent.getStringExtra(Intent.EXTRA_TEXT)
+            else -> null
+        }?.trim().orEmpty()
+        if (text.isEmpty()) return
+        payloadBox.setText(text)
+        // The catalogue may still be unpacking on first launch; wait for it.
+        lifecycleScope.launch {
+            runCatching { Catalog.install(this@MainActivity) }
+            handlePayload(text)
+        }
+    }
+
+    /** Unpack the bundled catalogue once, before anything else can need it. */
+    private fun installCatalogue() = lifecycleScope.launch {
+        if (Catalog.isReady(this@MainActivity)) {
+            status.text = getString(R.string.ready, Catalog.count(this@MainActivity))
+            return@launch
+        }
+        status.text = getString(R.string.unpacking)
+        startBtn.isEnabled = false
+        runCatching {
+            Catalog.install(this@MainActivity) { n ->
+                lifecycleScope.launch { status.text = getString(R.string.unpacking_n, n) }
+            }
+        }.onFailure {
+            status.text = getString(R.string.unpack_failed, it.message ?: "")
+            Log.e("hzqr", "catalogue install failed", it)
+        }.onSuccess {
+            status.text = getString(R.string.ready, Catalog.count(this@MainActivity))
+        }
+        startBtn.isEnabled = true
+    }
+
+    // ------------------------------------------------------------- camera
+    private fun requestCamera() {
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)
+            == PackageManager.PERMISSION_GRANTED) startCamera()
+        else askCamera.launch(Manifest.permission.CAMERA)
+    }
+
+    private fun startCamera() {
+        val future = ProcessCameraProvider.getInstance(this)
+        future.addListener({
+            provider = future.get()
+            val p = Preview.Builder().build().also { it.surfaceProvider = preview.surfaceProvider }
+            val analysis = ImageAnalysis.Builder()
+                .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
+                .build()
+            analysis.setAnalyzer(analysisExecutor, ::analyse)
+            runCatching {
+                provider?.unbindAll()
+                provider?.bindToLifecycle(this, CameraSelector.DEFAULT_BACK_CAMERA, p, analysis)
+                scanning = true
+                showScanning(true)
+            }.onFailure { say(it.message ?: "camera failed") }
+        }, ContextCompat.getMainExecutor(this))
+    }
+
+    private fun stopCamera() {
+        scanning = false
+        provider?.unbindAll()
+        showScanning(false)
+    }
+
+    private fun showScanning(on: Boolean) {
+        preview.visibility = if (on) View.VISIBLE else View.GONE
+        stopBtn.visibility = if (on) View.VISIBLE else View.GONE
+        startBtn.visibility = if (on) View.GONE else View.VISIBLE
+        if (on) status.setText(R.string.scanning)
+    }
+
+    /** One frame. ZXing reads the Y plane directly — no bitmap, no copy. */
+    private fun analyse(image: ImageProxy) {
+        if (!scanning) { image.close(); return }
+        try {
+            val plane = image.planes[0]
+            val data = ByteArray(plane.buffer.remaining()).also { plane.buffer.get(it) }
+            val source = PlanarYUVLuminanceSource(
+                data, plane.rowStride, image.height,
+                0, 0, minOf(plane.rowStride, image.width), image.height, false
+            )
+            val text = runCatching {
+                reader.decodeWithState(BinaryBitmap(HybridBinarizer(source))).text
+            }.getOrNull()
+            reader.reset()
+            if (text != null) runOnUiThread {
+                stopCamera()
+                handlePayload(text)
+            }
+        } catch (_: Exception) {
+            // A frame that will not read is not news.
+        } finally {
+            image.close()
+        }
+    }
+
+    // ------------------------------------------------------------ decoding
+    private fun handlePayload(payload: String) = lifecycleScope.launch {
+        status.setText(R.string.decoding)
+        result.text = ""
+        val out = withContext(Dispatchers.Default) { runCatching { decode(payload) } }
+        out.onSuccess { (label, json) ->
+            status.text = label
+            result.text = json
+            lastJson = json
+        }.onFailure {
+            status.text = getString(R.string.failed, it.message ?: "")
+            result.text = payload
+            lastJson = payload
+        }
+    }
+
+    /** Returns a label for the status line and the decoded JSON. */
+    private fun decode(payload: String): Pair<String, String> {
+        val id = Native.profileId(payload)
+        if (id.isEmpty()) return getString(R.string.packed) to Native.decode(payload, "", null)
+
+        val config = Catalog.config(this, id)
+            ?: throw RuntimeException(getString(R.string.no_profile, id))
+        val version = Native.dictVersion(payload).coerceAtLeast(1)
+        val dict = Catalog.dictionary(this, id, version)
+            ?: throw RuntimeException(getString(R.string.no_dict, version, id))
+        val json = Native.decode(payload, config, dict)
+        val type = Catalog.typeOf(this, id) ?: id
+        return getString(R.string.profile_hit, type, id, version) to json
+    }
+
+    private fun copyResult() {
+        val text = lastJson ?: return
+        val cm = getSystemService(CLIPBOARD_SERVICE) as android.content.ClipboardManager
+        cm.setPrimaryClip(android.content.ClipData.newPlainText("hzQR", text))
+        say(getString(R.string.copied))
+    }
+
+    private fun say(msg: String) = Toast.makeText(this, msg, Toast.LENGTH_LONG).show()
+
+    override fun onPause() {
+        super.onPause()
+        if (scanning) stopCamera()
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        analysisExecutor.shutdown()
+    }
+}

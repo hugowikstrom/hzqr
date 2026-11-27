@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">hzQR</string>
+    <string name="title"><![CDATA[<font color="#0785a9">hz</font><font color="#111111">QR</font>]]></string>
+    <string name="tagline">Scan a code — it unpacks on this device, offline. A thousand dictionaries ship inside this app.</string>
+    <string name="start_camera">Start camera</string>
+    <string name="stop_camera">Stop camera</string>
+    <string name="paste_hint">…or paste a payload</string>
+    <string name="unpack">Unpack</string>
+    <string name="copy_json">Copy JSON</string>
+    <string name="profiles">Profiles</string>
+    <string name="scanning">Scanning…</string>
+    <string name="decoding">Decoding…</string>
+    <string name="unpacking">Unpacking the catalogue…</string>
+    <string name="unpacking_n">Unpacking the catalogue… %1$d profiles</string>
+    <string name="unpack_failed">Could not unpack the catalogue: %1$s</string>
+    <string name="ready">%1$d profiles installed, ready offline</string>
+    <string name="packed">Packed payload (no profile needed)</string>
+    <string name="profile_hit">%1$s (%2$s), dictionary v%3$d</string>
+    <string name="no_profile">Profile %1$s is not in this installation</string>
+    <string name="no_dict">Dictionary v%1$d for profile %2$s is missing</string>
+    <string name="failed">Could not decode: %1$s</string>
+    <string name="need_camera">Camera permission is needed to scan. Pasting still works.</string>
+    <string name="copied">Copied</string>
+    <string name="reading">Reading…</string>
+    <string name="nothing_installed">No catalogue installed.</string>
+    <string name="installed_count">%1$d profiles installed, %2$.1f MB on device</string>
+    <string name="by_language">By language</string>
+    <string name="by_family">By family</string>
+    <string name="first_few">First few</string>
+</resources>

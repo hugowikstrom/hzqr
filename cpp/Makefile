@@ -7,8 +7,8 @@ PKGS      = libbrotlienc libbrotlidec libzstd
 CFLAGS_PK = $(shell pkg-config --cflags $(PKGS))
 LIBS_PK   = $(shell pkg-config --libs $(PKGS))
 
-hzqr-cli: hzqr.cpp vendor/json.hpp
-	$(CXX) $(CXXFLAGS) $(CFLAGS_PK) -o $@ hzqr.cpp $(LIBS_PK)
+hzqr-cli: hzqr.cpp hzqr_core.cpp hzqr_core.h vendor/json.hpp
+	$(CXX) $(CXXFLAGS) $(CFLAGS_PK) -o $@ hzqr.cpp hzqr_core.cpp $(LIBS_PK)
 
 clean:
 	rm -f hzqr-cli

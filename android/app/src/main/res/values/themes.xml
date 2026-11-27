@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Material3's default primary is purple and its colorOnPrimary makes
+         text on our own blue unreadable. Both must be set explicitly; this is
+         the lesson from hyperZip. -->
+    <style name="Theme.Hzqr" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/hz</item>
+        <item name="colorOnPrimary">@color/on_hz</item>
+        <item name="colorSecondary">@color/hz</item>
+        <item name="colorOnSecondary">@color/on_hz</item>
+    </style>
+</resources>
