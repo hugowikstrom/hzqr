@@ -1,0 +1,53 @@
+{
+  "checklistId": "CHK-2271",
+  "kind": "safety",
+  "performedBy": "Reinhold Stauffer",
+  "performedAt": "2027-01-29T06:30:00Z",
+  "site": "Montagehalle Nord",
+  "type": "checklist-safety-de",
+  "lang": "de",
+  "checks": [
+    {
+      "no": 1,
+      "item": "Fluchtwege frei von Material und deutlich gekennzeichnet",
+      "status": "ok",
+      "comment": null,
+      "photoRequired": false
+    },
+    {
+      "no": 2,
+      "item": "Feuerlöscher geprüft, Prüfplakette nicht älter als zwei Jahre",
+      "status": "Anmerkung",
+      "comment": "Löscher an Tor 3 läuft im April ab, Austausch beauftragt.",
+      "photoRequired": true
+    },
+    {
+      "no": 3,
+      "item": "Persönliche Schutzausrüstung vollständig und einsatzbereit",
+      "status": "ok",
+      "comment": null,
+      "photoRequired": false
+    },
+    {
+      "no": 4,
+      "item": "Hallenkran: Sichtprüfung der Seile und Lasthaken durchgeführt",
+      "status": "ok",
+      "comment": null,
+      "photoRequired": true
+    },
+    {
+      "no": 5,
+      "item": "Gefahrstoffschrank verschlossen, Sicherheitsdatenblätter vorhanden",
+      "status": "Anmerkung",
+      "comment": "Datenblatt für Reiniger fehlt, beim Lieferanten angefordert.",
+      "photoRequired": false
+    },
+    {
+      "no": 6,
+      "item": "Erste-Hilfe-Kasten vollständig, Verbandbuch aktuell geführt",
+      "status": "ok",
+      "comment": null,
+      "photoRequired": false
+    }
+  ]
+}

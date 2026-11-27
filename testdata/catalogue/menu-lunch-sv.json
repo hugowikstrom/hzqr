@@ -1,0 +1,80 @@
+{
+  "venue": "Bryggarkrogen",
+  "menu": "lunch",
+  "validFrom": "2027-01-12",
+  "currency": "SEK",
+  "address": {
+    "street": "Hamngatan 14",
+    "city": "Sundsvall"
+  },
+  "type": "menu-lunch-sv",
+  "lang": "sv",
+  "items": [
+    {
+      "no": 1,
+      "name": "Kålpudding med lingon",
+      "description": "Långbakad kålpudding på högrev, serveras med gräddsås, kokt potatis och rårörda lingon.",
+      "priceSek": 139.0,
+      "allergens": [
+        "laktos",
+        "gluten"
+      ],
+      "vegetarian": false
+    },
+    {
+      "no": 2,
+      "name": "Stekt strömming",
+      "description": "Panerad i rågmjöl och stekt i smör. Potatismos, skirat smör och inlagd gurka.",
+      "priceSek": 145.0,
+      "allergens": [
+        "fisk",
+        "gluten",
+        "laktos"
+      ],
+      "vegetarian": false
+    },
+    {
+      "no": 3,
+      "name": "Rotfruktsbiff",
+      "description": "Biff på palsternacka, morot och rotselleri med örtdressing och picklad rödlök.",
+      "priceSek": 129.0,
+      "allergens": [
+        "selleri",
+        "ägg"
+      ],
+      "vegetarian": true
+    },
+    {
+      "no": 4,
+      "name": "Ärtsoppa och pannkakor",
+      "description": "Torsdagsklassikern. Ärtsoppa med fläsk, senap, och pannkakor med sylt och grädde.",
+      "priceSek": 119.0,
+      "allergens": [
+        "gluten",
+        "laktos",
+        "ägg"
+      ],
+      "vegetarian": false
+    },
+    {
+      "no": 5,
+      "name": "Dagens fisk",
+      "description": "Fråga personalen om dagens fångst från Bottenhavet. Serveras med säsongens tillbehör.",
+      "priceSek": 165.0,
+      "allergens": [
+        "fisk"
+      ],
+      "vegetarian": false
+    },
+    {
+      "no": 6,
+      "name": "Soppa och bröd",
+      "description": "Dagens soppa med nybakat surdegsbröd och smör. Finns alltid i vegetarisk variant.",
+      "priceSek": 95.0,
+      "allergens": [
+        "gluten"
+      ],
+      "vegetarian": true
+    }
+  ]
+}

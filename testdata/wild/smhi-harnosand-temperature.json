@@ -1,0 +1,1379 @@
+{
+  "updated": 1795737600000,
+  "parameter": {
+    "key": "1",
+    "name": "Lufttemperatur",
+    "summary": "momentanvärde, 1 gång/tim",
+    "unit": "celsius"
+  },
+  "station": {
+    "key": "127380",
+    "name": "Härnösand",
+    "owner": "SMHI",
+    "ownerCategory": "CLIMATE",
+    "measuringStations": "CORE",
+    "height": 2.0
+  },
+  "period": {
+    "key": "latest-months",
+    "from": 1784505601000,
+    "to": 1795762800000,
+    "summary": "Data från senaste fyra månaderna",
+    "sampling": "Ej angivet"
+  },
+  "position": [
+    {
+      "from": -3508099200000,
+      "to": 865123199000,
+      "height": 8.0,
+      "latitude": 62.628,
+      "longitude": 17.9471
+    },
+    {
+      "from": 865123200000,
+      "to": 1795764015000,
+      "height": 17.655,
+      "latitude": 62.6364,
+      "longitude": 17.9214
+    }
+  ],
+  "link": [
+    {
+      "href": "https://opendata-download-metobs.smhi.se/api/version/1.0/parameter/1/station/127380/period/latest-months/data.json",
+      "rel": "data",
+      "type": "application/json"
+    },
+    {
+      "href": "https://opendata-download-metobs.smhi.se/api/version/1.0/parameter/1/station/127380/period/latest-months/data.xml",
+      "rel": "data",
+      "type": "application/xml"
+    },
+    {
+      "href": "https://opendata-download-metobs.smhi.se/api/version/1.0/parameter/1/station/127380/period/latest-months/data.csv",
+      "rel": "data",
+      "type": "text/plain"
+    },
+    {
+      "href": "https://opendata-download-metobs.smhi.se/api/version/1.0/parameter/1/station/127380/period/latest-months.atom",
+      "rel": "period",
+      "type": "application/atom+xml"
+    },
+    {
+      "href": "https://opendata-catalog.smhi.se/md/25080190-38ba-4279-a65d-d9ef8d0bf949",
+      "rel": "iso19139",
+      "type": "application/vnd.iso.19139+xml"
+    },
+    {
+      "href": "https://opendata-catalog.smhi.se/md/c6ae10b6-6a18-4e15-9444-fbd746f4609d",
+      "rel": "iso19139",
+      "type": "application/vnd.iso.19139+xml"
+    }
+  ],
+  "value": [
+    {
+      "date": 1784527200000,
+      "value": "16.0",
+      "quality": "G"
+    },
+    {
+      "date": 1784570400000,
+      "value": "17.0",
+      "quality": "G"
+    },
+    {
+      "date": 1784613600000,
+      "value": "15.5",
+      "quality": "G"
+    },
+    {
+      "date": 1784656800000,
+      "value": "17.7",
+      "quality": "G"
+    },
+    {
+      "date": 1784700000000,
+      "value": "15.1",
+      "quality": "G"
+    },
+    {
+      "date": 1784743200000,
+      "value": "17.7",
+      "quality": "G"
+    },
+    {
+      "date": 1784786400000,
+      "value": "13.2",
+      "quality": "G"
+    },
+    {
+      "date": 1784829600000,
+      "value": "17.4",
+      "quality": "G"
+    },
+    {
+      "date": 1784872800000,
+      "value": "16.5",
+      "quality": "G"
+    },
+    {
+      "date": 1784916000000,
+      "value": "14.9",
+      "quality": "G"
+    },
+    {
+      "date": 1784959200000,
+      "value": "13.6",
+      "quality": "G"
+    },
+    {
+      "date": 1785002400000,
+      "value": "16.4",
+      "quality": "G"
+    },
+    {
+      "date": 1785045600000,
+      "value": "15.2",
+      "quality": "G"
+    },
+    {
+      "date": 1785088800000,
+      "value": "17.0",
+      "quality": "G"
+    },
+    {
+      "date": 1785132000000,
+      "value": "16.5",
+      "quality": "G"
+    },
+    {
+      "date": 1785175200000,
+      "value": "16.4",
+      "quality": "G"
+    },
+    {
+      "date": 1785218400000,
+      "value": "14.9",
+      "quality": "G"
+    },
+    {
+      "date": 1785261600000,
+      "value": "18.4",
+      "quality": "G"
+    },
+    {
+      "date": 1785304800000,
+      "value": "15.4",
+      "quality": "G"
+    },
+    {
+      "date": 1785348000000,
+      "value": "16.6",
+      "quality": "G"
+    },
+    {
+      "date": 1785391200000,
+      "value": "18.8",
+      "quality": "G"
+    },
+    {
+      "date": 1785434400000,
+      "value": "18.6",
+      "quality": "G"
+    },
+    {
+      "date": 1785477600000,
+      "value": "17.0",
+      "quality": "G"
+    },
+    {
+      "date": 1785520800000,
+      "value": "19.4",
+      "quality": "G"
+    },
+    {
+      "date": 1785564000000,
+      "value": "15.6",
+      "quality": "G"
+    },
+    {
+      "date": 1785607200000,
+      "value": "17.0",
+      "quality": "G"
+    },
+    {
+      "date": 1785650400000,
+      "value": "15.6",
+      "quality": "G"
+    },
+    {
+      "date": 1785693600000,
+      "value": "13.9",
+      "quality": "G"
+    },
+    {
+      "date": 1785736800000,
+      "value": "14.3",
+      "quality": "G"
+    },
+    {
+      "date": 1785780000000,
+      "value": "16.8",
+      "quality": "G"
+    },
+    {
+      "date": 1785823200000,
+      "value": "11.9",
+      "quality": "G"
+    },
+    {
+      "date": 1785866400000,
+      "value": "15.6",
+      "quality": "G"
+    },
+    {
+      "date": 1785909600000,
+      "value": "7.9",
+      "quality": "G"
+    },
+    {
+      "date": 1785952800000,
+      "value": "14.2",
+      "quality": "G"
+    },
+    {
+      "date": 1785996000000,
+      "value": "15.0",
+      "quality": "G"
+    },
+    {
+      "date": 1786039200000,
+      "value": "16.8",
+      "quality": "G"
+    },
+    {
+      "date": 1786082400000,
+      "value": "14.8",
+      "quality": "G"
+    },
+    {
+      "date": 1786125600000,
+      "value": "14.6",
+      "quality": "G"
+    },
+    {
+      "date": 1786168800000,
+      "value": "13.2",
+      "quality": "G"
+    },
+    {
+      "date": 1786212000000,
+      "value": "16.7",
+      "quality": "G"
+    },
+    {
+      "date": 1786255200000,
+      "value": "16.1",
+      "quality": "G"
+    },
+    {
+      "date": 1786298400000,
+      "value": "20.0",
+      "quality": "G"
+    },
+    {
+      "date": 1786341600000,
+      "value": "15.0",
+      "quality": "G"
+    },
+    {
+      "date": 1786384800000,
+      "value": "13.9",
+      "quality": "G"
+    },
+    {
+      "date": 1786428000000,
+      "value": "12.3",
+      "quality": "G"
+    },
+    {
+      "date": 1786471200000,
+      "value": "15.0",
+      "quality": "G"
+    },
+    {
+      "date": 1786514400000,
+      "value": "13.9",
+      "quality": "G"
+    },
+    {
+      "date": 1786557600000,
+      "value": "13.0",
+      "quality": "G"
+    },
+    {
+      "date": 1786600800000,
+      "value": "12.3",
+      "quality": "G"
+    },
+    {
+      "date": 1786644000000,
+      "value": "16.9",
+      "quality": "G"
+    },
+    {
+      "date": 1786687200000,
+      "value": "16.6",
+      "quality": "G"
+    },
+    {
+      "date": 1786730400000,
+      "value": "20.8",
+      "quality": "G"
+    },
+    {
+      "date": 1786773600000,
+      "value": "17.1",
+      "quality": "G"
+    },
+    {
+      "date": 1786816800000,
+      "value": "16.3",
+      "quality": "G"
+    },
+    {
+      "date": 1786860000000,
+      "value": "14.2",
+      "quality": "G"
+    },
+    {
+      "date": 1786903200000,
+      "value": "17.6",
+      "quality": "G"
+    },
+    {
+      "date": 1786946400000,
+      "value": "14.4",
+      "quality": "G"
+    },
+    {
+      "date": 1786989600000,
+      "value": "16.3",
+      "quality": "G"
+    },
+    {
+      "date": 1787032800000,
+      "value": "13.4",
+      "quality": "G"
+    },
+    {
+      "date": 1787076000000,
+      "value": "14.8",
+      "quality": "G"
+    },
+    {
+      "date": 1787119200000,
+      "value": "12.0",
+      "quality": "G"
+    },
+    {
+      "date": 1787162400000,
+      "value": "13.6",
+      "quality": "G"
+    },
+    {
+      "date": 1787205600000,
+      "value": "10.0",
+      "quality": "G"
+    },
+    {
+      "date": 1787248800000,
+      "value": "14.9",
+      "quality": "G"
+    },
+    {
+      "date": 1787292000000,
+      "value": "11.0",
+      "quality": "G"
+    },
+    {
+      "date": 1787335200000,
+      "value": "14.2",
+      "quality": "G"
+    },
+    {
+      "date": 1787378400000,
+      "value": "10.4",
+      "quality": "G"
+    },
+    {
+      "date": 1787421600000,
+      "value": "14.4",
+      "quality": "G"
+    },
+    {
+      "date": 1787464800000,
+      "value": "14.9",
+      "quality": "G"
+    },
+    {
+      "date": 1787508000000,
+      "value": "16.5",
+      "quality": "G"
+    },
+    {
+      "date": 1787551200000,
+      "value": "12.7",
+      "quality": "G"
+    },
+    {
+      "date": 1787594400000,
+      "value": "17.1",
+      "quality": "G"
+    },
+    {
+      "date": 1787637600000,
+      "value": "14.0",
+      "quality": "G"
+    },
+    {
+      "date": 1787680800000,
+      "value": "15.9",
+      "quality": "G"
+    },
+    {
+      "date": 1787724000000,
+      "value": "13.4",
+      "quality": "G"
+    },
+    {
+      "date": 1787767200000,
+      "value": "16.0",
+      "quality": "G"
+    },
+    {
+      "date": 1787810400000,
+      "value": "12.3",
+      "quality": "G"
+    },
+    {
+      "date": 1787853600000,
+      "value": "11.8",
+      "quality": "G"
+    },
+    {
+      "date": 1787896800000,
+      "value": "13.4",
+      "quality": "G"
+    },
+    {
+      "date": 1787940000000,
+      "value": "16.3",
+      "quality": "G"
+    },
+    {
+      "date": 1787983200000,
+      "value": "16.0",
+      "quality": "G"
+    },
+    {
+      "date": 1788026400000,
+      "value": "15.2",
+      "quality": "G"
+    },
+    {
+      "date": 1788069600000,
+      "value": "15.1",
+      "quality": "G"
+    },
+    {
+      "date": 1788112800000,
+      "value": "16.5",
+      "quality": "G"
+    },
+    {
+      "date": 1788156000000,
+      "value": "14.2",
+      "quality": "G"
+    },
+    {
+      "date": 1788199200000,
+      "value": "16.0",
+      "quality": "G"
+    },
+    {
+      "date": 1788242400000,
+      "value": "11.2",
+      "quality": "G"
+    },
+    {
+      "date": 1788285600000,
+      "value": "11.6",
+      "quality": "G"
+    },
+    {
+      "date": 1788328800000,
+      "value": "10.1",
+      "quality": "G"
+    },
+    {
+      "date": 1788372000000,
+      "value": "15.0",
+      "quality": "G"
+    },
+    {
+      "date": 1788415200000,
+      "value": "12.0",
+      "quality": "G"
+    },
+    {
+      "date": 1788458400000,
+      "value": "10.4",
+      "quality": "G"
+    },
+    {
+      "date": 1788501600000,
+      "value": "8.8",
+      "quality": "G"
+    },
+    {
+      "date": 1788544800000,
+      "value": "11.8",
+      "quality": "G"
+    },
+    {
+      "date": 1788588000000,
+      "value": "12.5",
+      "quality": "G"
+    },
+    {
+      "date": 1788631200000,
+      "value": "12.6",
+      "quality": "G"
+    },
+    {
+      "date": 1788674400000,
+      "value": "10.8",
+      "quality": "G"
+    },
+    {
+      "date": 1788717600000,
+      "value": "11.6",
+      "quality": "G"
+    },
+    {
+      "date": 1788760800000,
+      "value": "9.4",
+      "quality": "G"
+    },
+    {
+      "date": 1788804000000,
+      "value": "14.9",
+      "quality": "G"
+    },
+    {
+      "date": 1788847200000,
+      "value": "14.3",
+      "quality": "G"
+    },
+    {
+      "date": 1788890400000,
+      "value": "12.5",
+      "quality": "G"
+    },
+    {
+      "date": 1788933600000,
+      "value": "9.5",
+      "quality": "G"
+    },
+    {
+      "date": 1788976800000,
+      "value": "12.1",
+      "quality": "G"
+    },
+    {
+      "date": 1789020000000,
+      "value": "10.6",
+      "quality": "G"
+    },
+    {
+      "date": 1789063200000,
+      "value": "9.7",
+      "quality": "G"
+    },
+    {
+      "date": 1789106400000,
+      "value": "7.4",
+      "quality": "G"
+    },
+    {
+      "date": 1789149600000,
+      "value": "11.4",
+      "quality": "G"
+    },
+    {
+      "date": 1789192800000,
+      "value": "11.5",
+      "quality": "G"
+    },
+    {
+      "date": 1789236000000,
+      "value": "13.3",
+      "quality": "G"
+    },
+    {
+      "date": 1789279200000,
+      "value": "12.3",
+      "quality": "G"
+    },
+    {
+      "date": 1789322400000,
+      "value": "8.9",
+      "quality": "G"
+    },
+    {
+      "date": 1789365600000,
+      "value": "8.3",
+      "quality": "G"
+    },
+    {
+      "date": 1789408800000,
+      "value": "12.9",
+      "quality": "G"
+    },
+    {
+      "date": 1789452000000,
+      "value": "13.1",
+      "quality": "G"
+    },
+    {
+      "date": 1789495200000,
+      "value": "13.9",
+      "quality": "G"
+    },
+    {
+      "date": 1789538400000,
+      "value": "14.4",
+      "quality": "G"
+    },
+    {
+      "date": 1789581600000,
+      "value": "12.7",
+      "quality": "G"
+    },
+    {
+      "date": 1789624800000,
+      "value": "10.8",
+      "quality": "G"
+    },
+    {
+      "date": 1789668000000,
+      "value": "9.5",
+      "quality": "G"
+    },
+    {
+      "date": 1789711200000,
+      "value": "7.1",
+      "quality": "G"
+    },
+    {
+      "date": 1789754400000,
+      "value": "12.4",
+      "quality": "G"
+    },
+    {
+      "date": 1789797600000,
+      "value": "10.4",
+      "quality": "G"
+    },
+    {
+      "date": 1789840800000,
+      "value": "13.9",
+      "quality": "G"
+    },
+    {
+      "date": 1789884000000,
+      "value": "9.9",
+      "quality": "G"
+    },
+    {
+      "date": 1789927200000,
+      "value": "9.3",
+      "quality": "G"
+    },
+    {
+      "date": 1789970400000,
+      "value": "7.0",
+      "quality": "G"
+    },
+    {
+      "date": 1790013600000,
+      "value": "11.1",
+      "quality": "G"
+    },
+    {
+      "date": 1790056800000,
+      "value": "7.4",
+      "quality": "G"
+    },
+    {
+      "date": 1790100000000,
+      "value": "8.1",
+      "quality": "G"
+    },
+    {
+      "date": 1790143200000,
+      "value": "6.4",
+      "quality": "G"
+    },
+    {
+      "date": 1790186400000,
+      "value": "10.5",
+      "quality": "G"
+    },
+    {
+      "date": 1790229600000,
+      "value": "9.4",
+      "quality": "G"
+    },
+    {
+      "date": 1790272800000,
+      "value": "10.4",
+      "quality": "G"
+    },
+    {
+      "date": 1790316000000,
+      "value": "8.3",
+      "quality": "G"
+    },
+    {
+      "date": 1790359200000,
+      "value": "9.5",
+      "quality": "G"
+    },
+    {
+      "date": 1790402400000,
+      "value": "9.7",
+      "quality": "G"
+    },
+    {
+      "date": 1790445600000,
+      "value": "8.9",
+      "quality": "G"
+    },
+    {
+      "date": 1790488800000,
+      "value": "3.7",
+      "quality": "G"
+    },
+    {
+      "date": 1790532000000,
+      "value": "7.0",
+      "quality": "G"
+    },
+    {
+      "date": 1790575200000,
+      "value": "12.0",
+      "quality": "G"
+    },
+    {
+      "date": 1790618400000,
+      "value": "13.0",
+      "quality": "G"
+    },
+    {
+      "date": 1790661600000,
+      "value": "8.6",
+      "quality": "G"
+    },
+    {
+      "date": 1790704800000,
+      "value": "8.9",
+      "quality": "G"
+    },
+    {
+      "date": 1790748000000,
+      "value": "3.5",
+      "quality": "G"
+    },
+    {
+      "date": 1790791200000,
+      "value": "6.6",
+      "quality": "G"
+    },
+    {
+      "date": 1790834400000,
+      "value": "11.6",
+      "quality": "G"
+    },
+    {
+      "date": 1790877600000,
+      "value": "12.4",
+      "quality": "G"
+    },
+    {
+      "date": 1790920800000,
+      "value": "11.7",
+      "quality": "G"
+    },
+    {
+      "date": 1790964000000,
+      "value": "12.0",
+      "quality": "G"
+    },
+    {
+      "date": 1791007200000,
+      "value": "11.3",
+      "quality": "G"
+    },
+    {
+      "date": 1791050400000,
+      "value": "13.8",
+      "quality": "G"
+    },
+    {
+      "date": 1791093600000,
+      "value": "8.0",
+      "quality": "G"
+    },
+    {
+      "date": 1791136800000,
+      "value": "11.1",
+      "quality": "G"
+    },
+    {
+      "date": 1791180000000,
+      "value": "7.3",
+      "quality": "G"
+    },
+    {
+      "date": 1791223200000,
+      "value": "13.5",
+      "quality": "G"
+    },
+    {
+      "date": 1791266400000,
+      "value": "11.8",
+      "quality": "G"
+    },
+    {
+      "date": 1791309600000,
+      "value": "11.5",
+      "quality": "G"
+    },
+    {
+      "date": 1791352800000,
+      "value": "7.0",
+      "quality": "G"
+    },
+    {
+      "date": 1791396000000,
+      "value": "4.7",
+      "quality": "G"
+    },
+    {
+      "date": 1791439200000,
+      "value": "4.2",
+      "quality": "G"
+    },
+    {
+      "date": 1791482400000,
+      "value": "5.5",
+      "quality": "G"
+    },
+    {
+      "date": 1791525600000,
+      "value": "5.7",
+      "quality": "G"
+    },
+    {
+      "date": 1791568800000,
+      "value": "6.1",
+      "quality": "G"
+    },
+    {
+      "date": 1791612000000,
+      "value": "1.6",
+      "quality": "G"
+    },
+    {
+      "date": 1791655200000,
+      "value": "4.3",
+      "quality": "G"
+    },
+    {
+      "date": 1791698400000,
+      "value": "0.7",
+      "quality": "G"
+    },
+    {
+      "date": 1791741600000,
+      "value": "2.4",
+      "quality": "G"
+    },
+    {
+      "date": 1791784800000,
+      "value": "3.0",
+      "quality": "G"
+    },
+    {
+      "date": 1791828000000,
+      "value": "2.6",
+      "quality": "G"
+    },
+    {
+      "date": 1791871200000,
+      "value": "2.1",
+      "quality": "G"
+    },
+    {
+      "date": 1791914400000,
+      "value": "6.2",
+      "quality": "G"
+    },
+    {
+      "date": 1791957600000,
+      "value": "5.6",
+      "quality": "G"
+    },
+    {
+      "date": 1792000800000,
+      "value": "4.8",
+      "quality": "G"
+    },
+    {
+      "date": 1792044000000,
+      "value": "7.8",
+      "quality": "G"
+    },
+    {
+      "date": 1792087200000,
+      "value": "10.0",
+      "quality": "G"
+    },
+    {
+      "date": 1792130400000,
+      "value": "5.2",
+      "quality": "G"
+    },
+    {
+      "date": 1792173600000,
+      "value": "7.5",
+      "quality": "G"
+    },
+    {
+      "date": 1792216800000,
+      "value": "3.7",
+      "quality": "G"
+    },
+    {
+      "date": 1792260000000,
+      "value": "3.5",
+      "quality": "G"
+    },
+    {
+      "date": 1792303200000,
+      "value": "2.0",
+      "quality": "G"
+    },
+    {
+      "date": 1792346400000,
+      "value": "1.9",
+      "quality": "G"
+    },
+    {
+      "date": 1792389600000,
+      "value": "1.9",
+      "quality": "G"
+    },
+    {
+      "date": 1792432800000,
+      "value": "4.4",
+      "quality": "G"
+    },
+    {
+      "date": 1792476000000,
+      "value": "-1.9",
+      "quality": "G"
+    },
+    {
+      "date": 1792519200000,
+      "value": "2.6",
+      "quality": "G"
+    },
+    {
+      "date": 1792562400000,
+      "value": "2.2",
+      "quality": "G"
+    },
+    {
+      "date": 1792605600000,
+      "value": "9.7",
+      "quality": "G"
+    },
+    {
+      "date": 1792648800000,
+      "value": "9.4",
+      "quality": "G"
+    },
+    {
+      "date": 1792692000000,
+      "value": "9.2",
+      "quality": "G"
+    },
+    {
+      "date": 1792735200000,
+      "value": "9.8",
+      "quality": "G"
+    },
+    {
+      "date": 1792778400000,
+      "value": "8.6",
+      "quality": "G"
+    },
+    {
+      "date": 1792821600000,
+      "value": "6.3",
+      "quality": "G"
+    },
+    {
+      "date": 1792864800000,
+      "value": "8.4",
+      "quality": "G"
+    },
+    {
+      "date": 1792908000000,
+      "value": "9.5",
+      "quality": "G"
+    },
+    {
+      "date": 1792951200000,
+      "value": "9.0",
+      "quality": "G"
+    },
+    {
+      "date": 1792994400000,
+      "value": "9.0",
+      "quality": "G"
+    },
+    {
+      "date": 1793037600000,
+      "value": "8.9",
+      "quality": "G"
+    },
+    {
+      "date": 1793080800000,
+      "value": "1.6",
+      "quality": "G"
+    },
+    {
+      "date": 1793124000000,
+      "value": "9.3",
+      "quality": "G"
+    },
+    {
+      "date": 1793167200000,
+      "value": "9.8",
+      "quality": "G"
+    },
+    {
+      "date": 1793210400000,
+      "value": "6.9",
+      "quality": "G"
+    },
+    {
+      "date": 1793253600000,
+      "value": "6.5",
+      "quality": "G"
+    },
+    {
+      "date": 1793296800000,
+      "value": "7.7",
+      "quality": "G"
+    },
+    {
+      "date": 1793340000000,
+      "value": "8.6",
+      "quality": "G"
+    },
+    {
+      "date": 1793383200000,
+      "value": "7.6",
+      "quality": "G"
+    },
+    {
+      "date": 1793426400000,
+      "value": "0.7",
+      "quality": "G"
+    },
+    {
+      "date": 1793469600000,
+      "value": "3.8",
+      "quality": "G"
+    },
+    {
+      "date": 1793512800000,
+      "value": "3.7",
+      "quality": "G"
+    },
+    {
+      "date": 1793556000000,
+      "value": "5.9",
+      "quality": "G"
+    },
+    {
+      "date": 1793599200000,
+      "value": "2.7",
+      "quality": "G"
+    },
+    {
+      "date": 1793642400000,
+      "value": "5.5",
+      "quality": "G"
+    },
+    {
+      "date": 1793685600000,
+      "value": "7.6",
+      "quality": "G"
+    },
+    {
+      "date": 1793728800000,
+      "value": "7.1",
+      "quality": "G"
+    },
+    {
+      "date": 1793772000000,
+      "value": "9.6",
+      "quality": "G"
+    },
+    {
+      "date": 1793815200000,
+      "value": "11.4",
+      "quality": "G"
+    },
+    {
+      "date": 1793858400000,
+      "value": "6.4",
+      "quality": "G"
+    },
+    {
+      "date": 1793901600000,
+      "value": "6.2",
+      "quality": "G"
+    },
+    {
+      "date": 1793944800000,
+      "value": "-0.6",
+      "quality": "G"
+    },
+    {
+      "date": 1793988000000,
+      "value": "0.4",
+      "quality": "G"
+    },
+    {
+      "date": 1794031200000,
+      "value": "1.7",
+      "quality": "G"
+    },
+    {
+      "date": 1794074400000,
+      "value": "6.6",
+      "quality": "G"
+    },
+    {
+      "date": 1794117600000,
+      "value": "5.6",
+      "quality": "G"
+    },
+    {
+      "date": 1794160800000,
+      "value": "2.1",
+      "quality": "G"
+    },
+    {
+      "date": 1794204000000,
+      "value": "2.7",
+      "quality": "G"
+    },
+    {
+      "date": 1794247200000,
+      "value": "0.4",
+      "quality": "G"
+    },
+    {
+      "date": 1794290400000,
+      "value": "-1.6",
+      "quality": "G"
+    },
+    {
+      "date": 1794333600000,
+      "value": "-1.0",
+      "quality": "G"
+    },
+    {
+      "date": 1794376800000,
+      "value": "-2.3",
+      "quality": "G"
+    },
+    {
+      "date": 1794420000000,
+      "value": "0.3",
+      "quality": "G"
+    },
+    {
+      "date": 1794463200000,
+      "value": "1.2",
+      "quality": "G"
+    },
+    {
+      "date": 1794506400000,
+      "value": "1.5",
+      "quality": "G"
+    },
+    {
+      "date": 1794549600000,
+      "value": "0.6",
+      "quality": "G"
+    },
+    {
+      "date": 1794592800000,
+      "value": "-1.1",
+      "quality": "G"
+    },
+    {
+      "date": 1794636000000,
+      "value": "-1.9",
+      "quality": "G"
+    },
+    {
+      "date": 1794679200000,
+      "value": "-3.4",
+      "quality": "G"
+    },
+    {
+      "date": 1794722400000,
+      "value": "-1.0",
+      "quality": "G"
+    },
+    {
+      "date": 1794765600000,
+      "value": "5.1",
+      "quality": "G"
+    },
+    {
+      "date": 1794808800000,
+      "value": "3.6",
+      "quality": "G"
+    },
+    {
+      "date": 1794852000000,
+      "value": "-2.0",
+      "quality": "G"
+    },
+    {
+      "date": 1794895200000,
+      "value": "-2.5",
+      "quality": "G"
+    },
+    {
+      "date": 1794938400000,
+      "value": "-1.2",
+      "quality": "G"
+    },
+    {
+      "date": 1794981600000,
+      "value": "-3.0",
+      "quality": "G"
+    },
+    {
+      "date": 1795024800000,
+      "value": "-0.7",
+      "quality": "G"
+    },
+    {
+      "date": 1795068000000,
+      "value": "-0.1",
+      "quality": "G"
+    },
+    {
+      "date": 1795111200000,
+      "value": "0.6",
+      "quality": "G"
+    },
+    {
+      "date": 1795154400000,
+      "value": "0.3",
+      "quality": "G"
+    },
+    {
+      "date": 1795197600000,
+      "value": "0.7",
+      "quality": "G"
+    },
+    {
+      "date": 1795240800000,
+      "value": "-0.1",
+      "quality": "G"
+    },
+    {
+      "date": 1795284000000,
+      "value": "0.6",
+      "quality": "G"
+    },
+    {
+      "date": 1795327200000,
+      "value": "-1.6",
+      "quality": "G"
+    },
+    {
+      "date": 1795370400000,
+      "value": "-1.6",
+      "quality": "G"
+    },
+    {
+      "date": 1795413600000,
+      "value": "-2.5",
+      "quality": "G"
+    },
+    {
+      "date": 1795456800000,
+      "value": "-1.2",
+      "quality": "G"
+    },
+    {
+      "date": 1795500000000,
+      "value": "-4.0",
+      "quality": "G"
+    },
+    {
+      "date": 1795543200000,
+      "value": "-2.8",
+      "quality": "G"
+    },
+    {
+      "date": 1795586400000,
+      "value": "-1.2",
+      "quality": "G"
+    },
+    {
+      "date": 1795629600000,
+      "value": "-7.4",
+      "quality": "G"
+    },
+    {
+      "date": 1795672800000,
+      "value": "-3.8",
+      "quality": "G"
+    },
+    {
+      "date": 1795716000000,
+      "value": "-5.1",
+      "quality": "G"
+    },
+    {
+      "date": 1795759200000,
+      "value": "-4.3",
+      "quality": "G"
+    }
+  ]
+}

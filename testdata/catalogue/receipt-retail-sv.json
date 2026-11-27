@@ -1,0 +1,81 @@
+{
+  "receiptNumber": "KV-409188",
+  "type": "receipt-retail-sv",
+  "merchant": {
+    "name": "Hemköp Storgatan",
+    "orgNumber": "556914-3302",
+    "address": "Storgatan 31",
+    "city": "Härnösand"
+  },
+  "soldAt": "2027-01-18T17:42:00Z",
+  "cashier": "Kassa 4",
+  "vatSummary": [
+    {
+      "rate": 25,
+      "vatSek": 12.4
+    },
+    {
+      "rate": 12,
+      "vatSek": 31.08
+    }
+  ],
+  "lang": "sv",
+  "lines": [
+    {
+      "line": 1,
+      "article": "Arla Mellanmjölk 1,5 l",
+      "quantity": 2,
+      "unitPriceSek": 18.9,
+      "vatRate": 12,
+      "discountSek": 0.0
+    },
+    {
+      "line": 2,
+      "article": "Pågen Levain surdegsbröd",
+      "quantity": 1,
+      "unitPriceSek": 34.5,
+      "vatRate": 12,
+      "discountSek": 5.0
+    },
+    {
+      "line": 3,
+      "article": "Svenskt smör normalsaltat 500 g",
+      "quantity": 1,
+      "unitPriceSek": 62.0,
+      "vatRate": 12,
+      "discountSek": 0.0
+    },
+    {
+      "line": 4,
+      "article": "Bananer lösvikt, 1,2 kg",
+      "quantity": 1,
+      "unitPriceSek": 26.28,
+      "vatRate": 12,
+      "discountSek": 0.0
+    },
+    {
+      "line": 5,
+      "article": "Diskmedel citron 500 ml",
+      "quantity": 1,
+      "unitPriceSek": 24.9,
+      "vatRate": 25,
+      "discountSek": 0.0
+    },
+    {
+      "line": 6,
+      "article": "Kaffe mellanrost 450 g",
+      "quantity": 1,
+      "unitPriceSek": 59.9,
+      "vatRate": 12,
+      "discountSek": 10.0
+    },
+    {
+      "line": 7,
+      "article": "Pantburk retur",
+      "quantity": 4,
+      "unitPriceSek": -2.0,
+      "vatRate": 12,
+      "discountSek": 0.0
+    }
+  ]
+}

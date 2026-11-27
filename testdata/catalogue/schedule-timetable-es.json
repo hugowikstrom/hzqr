@@ -1,0 +1,58 @@
+{
+  "scheduleFor": "timetable",
+  "timezone": "Europe/Madrid",
+  "week": 9,
+  "published": "2027-02-22",
+  "type": "schedule-timetable-es",
+  "lang": "es",
+  "slots": [
+    {
+      "day": 1,
+      "start": "06:45",
+      "end": "07:50",
+      "title": "Salida a Zaragoza",
+      "resource": "Andén 2",
+      "staff": "Lucía Bermejo"
+    },
+    {
+      "day": 1,
+      "start": "09:15",
+      "end": "11:40",
+      "title": "Salida a Valencia",
+      "resource": "Andén 5",
+      "staff": "Tomás Olivares"
+    },
+    {
+      "day": 2,
+      "start": "06:45",
+      "end": "07:50",
+      "title": "Salida a Zaragoza",
+      "resource": "Andén 2",
+      "staff": "Lucía Bermejo"
+    },
+    {
+      "day": 3,
+      "start": "14:20",
+      "end": "17:05",
+      "title": "Salida a Barcelona Sants",
+      "resource": "Andén 1",
+      "staff": null
+    },
+    {
+      "day": 5,
+      "start": "18:30",
+      "end": "21:15",
+      "title": "Salida nocturna a Sevilla",
+      "resource": "Andén 7",
+      "staff": "Nuria Calatayud"
+    },
+    {
+      "day": 6,
+      "start": "08:00",
+      "end": "08:00",
+      "title": "Mantenimiento de vía, sin servicio",
+      "resource": "Taller",
+      "staff": null
+    }
+  ]
+}

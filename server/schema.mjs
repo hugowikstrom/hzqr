@@ -40,9 +40,13 @@ function kodaVarde(v, f) {
     }
     case "decimal2": return Math.round(v * 100);
     case "monster": {
+      // Matchar värdet mönstret skickas bara talet; annars hela strängen.
+      // Samma reservutgång som enum har, och av samma skäl: ett mönster som
+      // härletts ur några få prov får ALDRIG göra profilen oanvändbar för
+      // äkta data som ser lite annorlunda ut. Avkodaren skiljer tal från
+      // sträng och vet därmed vilket fall det är.
       const m = String(v).match(monsterRegex(f.monster));
-      if (!m) throw new Error(`${f.namn}: "${v}" does not match the pattern ${f.monster}`);
-      return Number(m[1]);
+      return m ? Number(m[1]) : String(v);
     }
     case "objekt": return kodaObjekt(v, f.falt);
     case "lista": return v.map((p) => kodaObjekt(p, f.falt));
@@ -72,7 +76,7 @@ function avkodaVarde(v, f) {
       return d.toISOString().replace(/\.\d{3}Z$/, "Z");
     }
     case "decimal2": return v / 100;
-    case "monster": return f.monster.replace("{tal}", String(v));
+    case "monster": return typeof v === "number" ? f.monster.replace("{tal}", String(v)) : v;
     case "objekt": return avkodaObjekt(v, f.falt);
     case "lista": return v.map((p) => avkodaObjekt(p, f.falt));
     default: throw new Error(`Unknown field type: ${f.typ}`);

@@ -1,0 +1,36 @@
+{
+  "ticketId": "TKT-884201",
+  "kind": "train",
+  "holder": {
+    "name": "Margaret Whitfield",
+    "birthYear": 1981
+  },
+  "issued": "2027-03-04T07:12:00Z",
+  "validUntil": "2027-03-05T23:59:00Z",
+  "priceSek": 894.0,
+  "transferable": false,
+  "type": "ticket-train-en",
+  "lang": "en",
+  "segments": [
+    {
+      "leg": 1,
+      "from": "Sundsvall Central",
+      "to": "Stockholm Central",
+      "departure": "2027-03-04T09:41:00Z",
+      "arrival": "2027-03-04T13:18:00Z",
+      "seat": "14A",
+      "label": "Window seat, quiet carriage",
+      "gate": "3"
+    },
+    {
+      "leg": 2,
+      "from": "Stockholm Central",
+      "to": "Copenhagen Central",
+      "departure": "2027-03-04T14:05:00Z",
+      "arrival": "2027-03-04T19:32:00Z",
+      "seat": "7F",
+      "label": "Table seat, facing forward",
+      "gate": "16"
+    }
+  ]
+}

@@ -309,11 +309,15 @@ static json encode_value(const json& v, const json& f) {
     auto brace = pat.find("{tal}");
     std::string pre = pat.substr(0, brace), suf = pat.substr(brace + 5);
     const std::string s = v.get<std::string>();
+    // No match: transmit the whole string. A pattern inferred from a few
+    // samples must never make a profile unusable for real data.
     if (s.size() < pre.size() + suf.size() ||
         s.compare(0, pre.size(), pre) != 0 ||
-        s.compare(s.size() - suf.size(), suf.size(), suf) != 0)
-      throw std::runtime_error(std::string(f.at("namn")) + ": \"" + s + "\" does not match " + pat);
-    return (int64_t)std::stoll(s.substr(pre.size(), s.size() - pre.size() - suf.size()));
+        (suf.size() && s.compare(s.size() - suf.size(), suf.size(), suf) != 0))
+      return s;
+    const std::string mid = s.substr(pre.size(), s.size() - pre.size() - suf.size());
+    if (mid.empty() || mid.find_first_not_of("0123456789") != std::string::npos) return s;
+    return (int64_t)std::stoll(mid);
   }
   if (typ == "objekt") return encode_object(v, f.at("falt"));
   if (typ == "lista") {
@@ -356,6 +360,7 @@ static json decode_value(const json& v, const json& f) {
     return (double)n / 100.0;
   }
   if (typ == "monster") {
+    if (!v.is_number()) return v;
     const std::string pat = f.at("monster");
     auto brace = pat.find("{tal}");
     return pat.substr(0, brace) + std::to_string(v.get<int64_t>()) + pat.substr(brace + 5);

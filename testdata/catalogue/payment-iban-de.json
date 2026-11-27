@@ -1,0 +1,46 @@
+{
+  "documentType": "payment-instruction",
+  "method": "iban",
+  "payee": {
+    "name": "Nordlicht Werkzeuge GmbH",
+    "orgNumber": "HRB 48217",
+    "vatNumber": "DE287461930"
+  },
+  "reference": "RE-2027-004812",
+  "currency": "SEK",
+  "issued": "2027-01-20",
+  "dueDate": "2027-02-19",
+  "totalSek": 18450.0,
+  "type": "payment-iban-de",
+  "lang": "de",
+  "instructions": [
+    {
+      "step": 1,
+      "instruction": "Überweisen Sie den Rechnungsbetrag bis zum Fälligkeitsdatum auf das unten genannte Konto.",
+      "field": "Betrag",
+      "value": "18 450,00 SEK",
+      "mandatory": true
+    },
+    {
+      "step": 2,
+      "instruction": "Verwenden Sie ausschließlich die angegebene IBAN. Abweichende Konten werden nicht akzeptiert.",
+      "field": "IBAN",
+      "value": "DE89 3704 0044 0532 0130 00",
+      "mandatory": true
+    },
+    {
+      "step": 3,
+      "instruction": "Geben Sie die Rechnungsnummer als Verwendungszweck an, damit die Zahlung zugeordnet werden kann.",
+      "field": "Verwendungszweck",
+      "value": "RE-2027-004812",
+      "mandatory": true
+    },
+    {
+      "step": 4,
+      "instruction": "Bei Fragen zur Rechnung wenden Sie sich bitte innerhalb von zehn Tagen an die Buchhaltung.",
+      "field": "Empfänger",
+      "value": "Nordlicht Werkzeuge GmbH",
+      "mandatory": false
+    }
+  ]
+}

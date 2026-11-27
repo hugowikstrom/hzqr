@@ -1,0 +1,66 @@
+{
+  "venue": "Le Comptoir du Port",
+  "menu": "winelist",
+  "validFrom": "2027-02-01",
+  "currency": "SEK",
+  "address": {
+    "street": "Quai des Marchands 7",
+    "city": "Göteborg"
+  },
+  "type": "menu-winelist-fr",
+  "lang": "fr",
+  "items": [
+    {
+      "no": 1,
+      "name": "Chablis Premier Cru, Montée de Tonnerre",
+      "description": "Un blanc tendu et minéral, aux notes d'agrumes et de silex. Parfait avec les huîtres.",
+      "priceSek": 780.0,
+      "allergens": [
+        "soja"
+      ],
+      "vegetarian": true,
+      "glass": 165.0,
+      "vintage": 2021
+    },
+    {
+      "no": 2,
+      "name": "Sancerre, Domaine des Vieilles Pierres",
+      "description": "Sauvignon blanc vif, groseille à maquereau et buis, finale saline et longue.",
+      "priceSek": 640.0,
+      "allergens": [],
+      "vegetarian": true,
+      "glass": 140.0,
+      "vintage": 2022
+    },
+    {
+      "no": 3,
+      "name": "Gevrey-Chambertin, Vieilles Vignes",
+      "description": "Pinot noir de garde, cerise noire, sous-bois et épices douces. Tanins fins.",
+      "priceSek": 1290.0,
+      "allergens": [],
+      "vegetarian": true,
+      "glass": 265.0,
+      "vintage": 2019
+    },
+    {
+      "no": 4,
+      "name": "Côtes du Rhône Villages",
+      "description": "Grenache et syrah, fruits rouges mûrs, garrigue et poivre. Un vin de bistrot généreux.",
+      "priceSek": 420.0,
+      "allergens": [],
+      "vegetarian": true,
+      "glass": 95.0,
+      "vintage": 2022
+    },
+    {
+      "no": 5,
+      "name": "Champagne brut nature, blanc de blancs",
+      "description": "Sans dosage, chardonnay pur. Bulle fine, pomme verte, craie et brioche.",
+      "priceSek": 980.0,
+      "allergens": [],
+      "vegetarian": true,
+      "glass": 210.0,
+      "vintage": 2018
+    }
+  ]
+}

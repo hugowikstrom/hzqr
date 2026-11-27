@@ -1,0 +1,41 @@
+{
+  "recordId": "RX-772913",
+  "kind": "medicine",
+  "patient": {
+    "reference": "PAT-55218",
+    "birthYear": 1964
+  },
+  "prescriber": "Dr. Helen Quarrie",
+  "issued": "2027-02-11",
+  "type": "prescription-medicine-en",
+  "lang": "en",
+  "entries": [
+    {
+      "item": 1,
+      "substance": "Amlodipine",
+      "strength": "5 mg",
+      "form": "tablet",
+      "dosage": "One tablet each morning with water. Do not stop abruptly without advice.",
+      "quantity": 98,
+      "icd10": "I10"
+    },
+    {
+      "item": 2,
+      "substance": "Atorvastatin",
+      "strength": "20 mg",
+      "form": "tablet",
+      "dosage": "One tablet at night. Report any unexplained muscle pain promptly.",
+      "quantity": 98,
+      "icd10": "E78.5"
+    },
+    {
+      "item": 3,
+      "substance": "Metformin",
+      "strength": "500 mg",
+      "form": "tablet",
+      "dosage": "One tablet twice daily with meals, increasing to three if tolerated.",
+      "quantity": 196,
+      "icd10": "E11.9"
+    }
+  ]
+}

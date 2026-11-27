@@ -98,12 +98,20 @@ public/    web UI, guided demo, mobile scanner
 cpp/       standalone C++ CLI (hzqr-cli)
 python/    single-file Python implementation
 examples/  50 curated example documents, measured
+testdata/  independent test set: hand-written + real open data
 catalog/   1000 trained document types in five languages
 scripts/   catalogue training
 ```
 
 [`examples/`](examples/) holds 50 fictional documents from 250 B to 90 kB,
 chosen for structural variety, each measured against the live server.
+
+[`testdata/`](testdata/) is the independent check: documents that share the
+catalogue's *types* but none of its training data — ten written by hand plus
+real API responses from SMHI, Oslo Bysykkel and Open Food Facts. Against real
+content a catalogue profile saves about **25 %**, not the 44 % the catalogue's
+own synthetic figures suggest. The gap is documented rather than hidden, and
+two real overfitting bugs were caught this way.
 
 [`catalog/`](catalog/) is a standard library of **1000 document types in five
 languages** — menus, payment instructions, tickets, prescriptions, contracts

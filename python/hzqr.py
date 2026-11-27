@@ -206,11 +206,15 @@ def _encode_value(v, f):
     if t == "decimal2":
         return round(v * 100)
     if t == "monster":
+        # No match: send the whole string instead of failing. A pattern
+        # inferred from a few samples must never make a profile unusable for
+        # real data that looks slightly different.
         pre, suf = _pattern_parts(f["monster"])
         s = str(v)
-        if not (s.startswith(pre) and s.endswith(suf)):
-            raise ValueError(f'{f["namn"]}: "{s}" does not match {f["monster"]}')
-        return int(s[len(pre):len(s) - len(suf)] if suf else s[len(pre):])
+        mid = s[len(pre):len(s) - len(suf)] if suf else s[len(pre):]
+        if not (s.startswith(pre) and s.endswith(suf) and mid.isdigit()):
+            return s
+        return int(mid)
     if t == "objekt":
         return _encode_object(v, f["falt"])
     if t == "lista":
@@ -244,6 +248,8 @@ def _decode_value(v, f):
     if t == "decimal2":
         return v // 100 if v % 100 == 0 else v / 100
     if t == "monster":
+        if not isinstance(v, int):
+            return v
         pre, suf = _pattern_parts(f["monster"])
         return f"{pre}{v}{suf}"
     if t == "objekt":
