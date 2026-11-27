@@ -1,168 +1,144 @@
-# The hzQR type catalogue
+# The hzQR dictionary standard library
 
-A standard library of **1000 document types** in **five languages** — the
-kinds of things people actually put behind a QR code: menus, payment
-instructions, product descriptions, receipts, tickets, certificates,
-timetables, manuals, prescriptions, contracts, checklists and more. Each type
-ships with a trained dictionary, so a sender can pick a catalogue profile
-instead of training one, and a decoder can fetch it from this repository.
+**63 clustered dictionaries, 2.06 MB** — 50 for JSON, 13 for content that is not. This replaces the previous catalogue of
+1000 type-named profiles (9.3 MB). The reasoning and the measurements are in
+[`research/E05-dictionary-set/`](../research/E05-dictionary-set/); the header
+that addresses them is in [`research/E06-header/`](../research/E06-header/).
 
-    25 families x 8 subtypes x 5 languages = 1000 types
+> **Breaking change.** Every printed code naming an old six-character catalogue
+> id is undecodable against this catalogue. hzQR's own rule is that dictionaries
+> are immutable and old versions are kept forever, and this replacement breaks
+> it deliberately, on request. The old 1000 are in git history
+> (`git checkout <commit> -- catalog/`) and in the published
+> [hzqr-catalog](https://github.com/hugowikstrom/hzqr-catalog) repository. If
+> any code has been printed in the wild, the old profiles must be restored
+> alongside these rather than replaced by them.
 
-Names read `<family>-<subtype>-<lang>`, e.g. `menu-winelist-de`,
-`payment-swish-sv`, `manual-safety-fr`. Languages: `sv` Swedish, `en` English, `de` German, `fr` French, `es` Spanish.
+## Why 50
 
-## Why language is a dimension and size is not
+E05 measured every held-out document against every candidate dictionary and
+built the gain curve by greedy facility location. It saturates early:
 
-Both choices were measured rather than assumed.
+| fraction of the achievable gain | dictionaries needed |
+|---:|---:|
+| 90 % | 23 |
+| 95 % | 31 |
+| 99 % | 49 |
+| 100 % | 52 |
 
-**Size does not need its own dictionary.** A dictionary trained on one size
-class lands within 1–4 percentage points of one trained on the target size,
-because a short menu and a long menu share every word. So the catalogue trains
-each dictionary on a *spread* of sizes (xs through xl) and serves the whole
-range from one profile. Verified end-to-end: round-trips are byte-identical at
-both extremes, including sizes no training sample used.
+50 buys 99 % of everything available. Measured against the 1000 that were here
+before, on the same 299 held-out documents: **median payload 330 B against
+662 B, at a quarter of the storage** — and on the old catalogue's own
+`catalog/documents` types, where the comparison is fair, 486 B against 590 B.
 
-**Language does.** A Swedish-trained dictionary gives a 50 % discount on
-Swedish text but only 20 % on English — more than half the benefit is
-language-specific vocabulary, and only the JSON scaffolding survives the
-switch. Spending the catalogue's slots on languages instead of sizes therefore
-buys real capacity.
+The dictionaries are not named after document types. They are clusters found by
+farthest-first traversal over key names and frequent vocabulary, then selected
+by how much each actually saves. Slot 0 is the dictionary that helps most.
 
-The effect is clean enough to be self-selecting. Compressing the same document
-against all five language profiles, the matching language always wins, usually
-by 40 % or more:
+## Two addresses per dictionary
 
-| Document | Right language | Best wrong language | No dictionary |
+Every profile carries both, and both work:
+
+| | written | characters |
+|---|---|---:|
+| long form | `HZ1:RB<ID>:<Base45>` | 13 |
+| compact form | `HZ<2 chars><Base45>` | 4 |
+
+`id` is six characters `[A-Z2-9]`, derived from the dictionary's SHA-256 so it
+is reproducible from the bytes. `slot` is 0..49 and `compact` is the two
+characters the compact form uses, both recorded in `profile.json` and
+`index.json`.
+
+The two characters after `HZ` carry 45² = 2025 values — 10.98 bits — and cost
+11.0 QR bits whatever goes in them, so the layout spends all eleven:
+
+```
+4 bits  format version    1 here; 16 available
+1 bit   private flag      0 = fixed slot, 1 = a serial follows
+6 bits  dictionary slot   0..63; 50 used, 13 spare, 63 = no dictionary (packed)
+```
+
+The codec is **not** a field: the compact form is brotli-only. E02 measured
+brotli 30 % smaller than zstd on FHIR and E06 found zstd carries a redundant
+4-byte magic number, so a bit spent on reaching the worse codec could never pay
+for itself. zstd payloads keep using the long form.
+
+Value 89 is **reserved**: it renders as `1:`, which after the `HZ` marker would
+reproduce the literal prefix `HZ1:` and be misread as the long form. The slots
+occupy values 128–177, so the reservation costs nothing.
+
+## Private dictionaries
+
+A 32-bit serial number, written as a base-45 varint rather than at fixed width,
+so early serials are short and the space is still 2³²:
+
+| header | serial range | characters |
+|---|---|---:|
+| standard | slot 0–49 | **3** |
+| private | 45 – 2,069 | 5 |
+| private | 2,070 – 93,194 | 6 |
+| private | 93,195 – 4,193,819 | 7 |
+| private | up to 8.5 billion | 9 |
+
+Fixed-width 32 bits costs 9 characters always; the varint costs 5 for the first
+two thousand private dictionaries and never more than 9. Both beat today's 13.
+
+## Slots 50–62: not JSON
+
+The 6-bit slot field holds 64 values; 63 is the escape. The thirteen that
+remain are spent rather than reserved, on a pooled corpus of **1991 real
+documents** — 861 FHIR XML instances, 1083 system XML files from
+`/usr/share`, plus the repository's own Markdown, plain text, JavaScript and
+HTML. Nothing synthesised.
+
+Held out every fifth document, 399 in total: **747 B → 575 B, 23.0 %**.
+
+| kind | n | no dictionary | best of 13 |
 |---|---:|---:|---:|
-| `menu-lunch-sv` | **476** (sv) | 707 (es) | 840 |
-| `menu-lunch-de` | **481** (de) | 746 (fr) | 894 |
-| `payment-iban-de` | **412** (de) | 636 (sv) | 817 |
-| `ticket-train-sv` | **276** (sv) | 360 (es) | 718 |
+| FHIR XML | 173 | 806 B | 602 B (−25.3 %) |
+| system XML | 216 | 731 B | 567 B (−22.4 %) |
+| Markdown | 3 | 1936 B | 1701 B (−12.1 %) |
+
+The corpus is 97 % XML, so the XML rows are the only ones that mean anything —
+Markdown at n=3 and JavaScript at n=4 are not findings. **To fill these slots
+properly I need real corpora for the formats you actually want behind a QR
+code** (CSV, iCalendar, vCard, HL7 v2, plain text at volume). I will not
+synthesise them: E01 measured what a dictionary trained on its own generator
+reports, and it was 14 bytes against an honest 881.
+
+Candidates were selected by greedy facility location, as in E05, not taken
+straight from the clustering. Taking the clusters directly gave four slots that
+were the best choice for zero held-out documents and a 17.1 % gain; greedy
+selection gave 23.0 % and every slot earns its place.
 
 ## Layout
 
-    catalog/lang.py                 vocabularies for the five languages
-    catalog/generate.py             the generator (deterministic)
-    catalog/documents/<type>.json   one canonical m-sized document per type
-    catalog/profiles/index.json     id, type, measurements for all 1000
+    catalog/documents/<type>.json   the 1000 source documents, unchanged
+    catalog/profiles/index.json     id, slot, compact code, signature, measurements
     catalog/profiles/<ID>/profile.json
-    catalog/profiles/<ID>/ordbok-v1.bin
+    catalog/profiles/<ID>/dict-v1.bin
 
-`<ID>` is a six-character identifier derived from the type name, because the
-payload header `HZ1:R<K><ID>` is already out in printed codes and could not be
-widened. `index.json` maps names to ids both ways.
+Signatures are still written, so the existing shortlist path in
+`server/catalog.mjs` keeps working untouched. It is no longer necessary:
+measuring all 50 for real takes **715 ms single-threaded, measured**, and
+returns the true best rather than the best of a shortlist. On the CoSPIRIT
+ResearchStudy document the signature ranked `cluster-02` first; the actual best
+was `cluster-23`, which the top five did not contain.
 
-## Results
+## Rebuilding
 
-Every figure compresses a document the dictionary has **never seen**.
+```sh
+curl -sSLO https://hl7.org/fhir/R4/examples-json.zip
+mkdir -p fhir && (cd fhir && unzip -oq ../examples-json.zip)
+python3 research/E05-dictionary-set/build.py ./fhir /tmp/e05   # candidates + matrix
+python3 scripts/build-catalog50.py ./fhir /tmp/e05             # this catalogue
+```
 
-| | |
-|---|---|
-| Types | 1000 across 5 languages |
-| With an inferred schema | 837 (84 %) |
-| Dictionary size | median 8 kB, capped at 32 kB |
-| Total dictionary storage | 8.9 MB |
-| Payload vs no dictionary | median **55 %**, best 34 %, worst 75 % |
+Deterministic throughout — no RNG, no timestamps read at run time.
 
-Per language (median ratio — they land within a couple of points of each other,
-which is what you want from vocabularies of comparable richness):
+## No schemas
 
-| German | English | Spanish | French | Swedish |
-|---:|---:|---:|---:|---:|
-| 53 % | 60 % | 57 % | 55 % | 54 % |
-
-### Where it helps most, and least
-
-| Type | Id | Plain | With profile | Ratio |
-|---|---|---:|---:|---:|
-| `shipping-cold-fr` | `RPDHSF` | 671 | 228 | 34 % |
-| `shipping-pickup-fr` | `T8EZNG` | 651 | 229 | 35 % |
-| `shipping-waybill-fr` | `QQRN72` | 648 | 229 | 35 % |
-| `shipping-customs-es` | `NNBRNA` | 637 | 226 | 35 % |
-| `shipping-waybill-de` | `NXEAVF` | 634 | 226 | 36 % |
-| `report-annual-en` | `A43297` | 829 | 608 | 73 % |
-| `report-progress-en` | `D3DRNF` | 855 | 628 | 73 % |
-| `report-incident-en` | `J3VS7B` | 864 | 636 | 74 % |
-| `report-environmental-en` | `C6K359` | 855 | 640 | 75 % |
-| `report-audit-en` | `7E6DGV` | 845 | 634 | 75 % |
-
-Small, boilerplate-heavy documents gain the most — a short timetable is almost
-entirely structure the dictionary already knows. Long prose documents gain the
-least: contracts and reports are mostly unique sentences, and no dictionary can
-invent redundancy that is not there.
-
-## Guarding against overfitted dictionaries
-
-A dictionary that merely memorises its training data looks spectacular and is
-worthless. Four measures prevent that, each prompted by a real failure:
-
-1. **Never measure a sample against a dictionary built from it.** Doing so
-   reported 14 bytes where the honest figure was 881 — brotli simply points
-   into the dictionary. Every figure here uses held-out data, and the server's
-   own estimate builds a temporary dictionary from all samples but the last.
-2. **No inferred constants in catalogue profiles.** Schema inference can decide
-   a field is constant and stop transmitting it; five samples that happened to
-   share `signedOff: true` made the profile reject a real document with
-   `false`. Constants now need eight consistent observations, are never
-   inferred for booleans, and are disabled entirely here.
-3. **A 32 kB dictionary cap rather than brotli's full 110 kB.** Measured: 110 kB
-   and 32 kB performed within half a percentage point, while 16 kB cost 2.5
-   points. The smaller cap gives away almost nothing and generalises better.
-4. **Training spread across sizes**, so a profile is not quietly tuned to the
-   one size it saw.
-
-Cross-checks back this up: a dictionary trained on one subtype still helps a
-different subtype in the same family (18 % saved instead of 35 %), so it has
-learnt family vocabulary rather than memorised samples — and no profile in the
-catalogue produces an implausibly small payload on held-out data.
-
-**The honest caveat**: these documents come from one generator with a bounded
-vocabulary, so real-world data of the same kind will do somewhat worse. Treat
-the ratios as an upper bound, and train your own profile on real samples when
-it matters.
-
-## Families
-
-- **catalog** — bundle, clearance, digital, rental, retail, seasonal, spareparts, wholesale
-- **certificate** — calibration, insurance, membership, origin, quality, safety, training, vaccination
-- **checklist** — audit, cleaning, closing, handover, install, opening, preflight, safety
-- **contact** — association, business, customer, emergency, personal, staff, supplier, support
-- **contract** — amendment, employment, lease, nda, purchase, service, sla, termination
-- **credential** — accesskey, badge, idcard, licence, permit, staffcard, studentid, visitor
-- **form** — application, booking, consent, feedback, incident, order, registration, survey
-- **inventory** — batch, count, location, movement, reorder, serial, shrinkage, stock
-- **invoice** — credit, export, partial, proforma, recurring, reminder, selfbilling, standard
-- **log** — access, application, audit, driver, maintenance, security, temperature, transaction
-- **manual** — assembly, cleaning, disposal, firmware, firstuse, safety, troubleshooting, wiring
-- **menu** — allergen, buffet, dinner, drinks, lunch, takeaway, tasting, winelist
-- **payment** — autogiro, bankgiro, card, crypto, iban, installment, invoice, swish
-- **prescription** — allergy, discharge, dosage, labresult, medicine, referral, renewal, vaccination
-- **product** — accessories, care, comparison, compliance, description, pricing, specs, variants
-- **program** — church, conference, exhibition, festival, school, sports, theatre, workshop
-- **receipt** — donation, fuel, online, parking, pharmacy, refund, restaurant, retail
-- **recipe** — baking, bulk, dessert, drink, glutenfree, main, preserving, vegan
-- **report** — annual, audit, environmental, financial, incident, inspection, progress, research
-- **route** — boating, cycling, delivery, driving, hiking, patrol, ski, survey
-- **schedule** — broadcast, class, delivery, maintenance, opening, shift, timetable, tournament
-- **shipping** — cold, customs, dangerous, pallet, pickup, returns, tracking, waybill
-- **telemetry** — airquality, battery, energy, flow, gps, vibration, water, weather
-- **ticket** — bus, cinema, concert, conference, ferry, museum, season, train
-- **warranty** — claim, commercial, consumer, exclusions, extended, labour, parts, transfer
-
-## Published separately
-
-These artifacts are mirrored to the public repository
-[hugowikstrom/hzqr-catalog](https://github.com/hugowikstrom/hzqr-catalog) under CC0 — profiles and
-dictionaries only, no documents and no code. That is the address the profiles
-name in their `bas` field and the one decoders use by default. Re-run
-`scripts/train-catalog.mjs` and the mirror needs updating too.
-
-## Regenerating
-
-    python3 catalog/generate.py --canonical catalog/documents
-    python3 catalog/generate.py --variants 6 .traning/catalog
-    node scripts/train-catalog.mjs
-
-Deterministic — this reproduces the catalogue byte for byte. Adding a language
-means adding a vocabulary to `catalog/lang.py`; the type count grows by 200.
+These profiles carry `"schema": null`. The dictionary does all the work.
+E02 measured hzQR's schema inference succeeding for **0 of 32** FHIR resource
+types, and E01 measured roughly 35 % still waiting behind a schema layer that
+is generated rather than inferred. That is E04, and it is unclaimed.

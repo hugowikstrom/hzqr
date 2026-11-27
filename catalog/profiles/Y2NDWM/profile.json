@@ -1,0 +1,26 @@
+{
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "id": "Y2NDWM",
+  "slot": 51,
+  "type": "d051-web-markdown-web",
+  "name": "d051-web-markdown-web",
+  "description": "Slot 51: 13 training documents, mostly web-markdown-web; serves 0 held-out kind(s): none",
+  "codec": "B",
+  "schema": null,
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "trainingKinds": {
+    "web-markdown-web": 13
+  },
+  "servesKinds": [],
+  "dictionaries": [
+    {
+      "version": 1,
+      "file": "dict-v1.bin",
+      "bytes": 32768
+    }
+  ],
+  "created": "2026-11-27"
+}

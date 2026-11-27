@@ -1,0 +1,28 @@
+{
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "id": "EMU3FM",
+  "slot": 6,
+  "type": "d006-web-openapi",
+  "name": "d006-web-openapi",
+  "description": "Slot 6: 55 training documents, mostly web-openapi; serves 1 held-out kind(s): web-openapi",
+  "codec": "B",
+  "schema": null,
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "trainingKinds": {
+    "web-openapi": 55
+  },
+  "servesKinds": [
+    "web-openapi"
+  ],
+  "dictionaries": [
+    {
+      "version": 1,
+      "file": "dict-v1.bin",
+      "bytes": 32768
+    }
+  ],
+  "created": "2026-11-27"
+}

@@ -1,0 +1,744 @@
+// Declarative schema encoding: sender and receiver share the schema (it lives
+// in the profile on the server), so keys are never transmitted. Every object
+// becomes a positional tuple, enumerable values become table indices, dates
+// become epoch minutes and two-decimal numbers become integers. This is the
+// step that took the reference data from 3.1 kB to 2.7 kB compressed, and it
+// pays more the chattier the JSON format is.
+//
+// Field types:
+//   const        fixed value; never transmitted, restored on decode
+//   int, number  the number as-is (int exists for readability in the schema)
+//   string       the string as-is
+//   bool         1/0
+//   enum         index into `table`; a value outside the table is sent as a
+//                string instead (JSON distinguishes number from string, so
+//                the decoder knows which it got)
+//   datetimeMin  ISO timestamp -> minutes since the epoch (seconds assumed :00)
+//   decimal2     number with at most 2 decimals -> integer x 100
+//   pattern      "PREFIX{n}SUFFIX" -> only the number is sent; a value that
+//                does not match is sent whole, like enum
+//   object       nested object with its own `fields`
+//   array        array of objects, each encoded with `fields`
+//
+// A missing field encodes as null and decodes to null. Creating a profile
+// requires an identical round-trip on every sample, so a schema that loses
+// information on real data is rejected before it is ever stored.
+
+// ----------------------------------------------------------------- encoding
+function encodeValue(v, f) {
+  if (v === undefined || v === null) return null;
+  switch (f.type) {
+    case "const": return undefined;            // omitted entirely
+    case "int": case "number": case "string": return v;
+    case "bool": return v ? 1 : 0;
+    case "enum": {
+      const i = f.table.indexOf(v);
+      return i === -1 ? String(v) : i;
+    }
+    case "datetimeMin": {
+      const t = Date.parse(v);
+      if (Number.isNaN(t)) throw new Error(`${f.name}: cannot parse "${v}" as a date`);
+      return Math.round(t / 60000);
+    }
+    case "decimal2": return Math.round(v * 100);
+    case "pattern": {
+      // Matches the pattern? Send just the number. Otherwise send the whole
+      // string. Same escape hatch as enum, for the same reason: a pattern
+      // inferred from a handful of samples must NEVER make the profile
+      // unusable for real data that looks slightly different. The decoder
+      // tells number from string and knows which case it is.
+      const m = String(v).match(patternRegex(f.pattern));
+      return m ? Number(m[1]) : String(v);
+    }
+    case "object": return encodeObject(v, f.fields);
+    case "array": return v.map((p) => encodeObject(p, f.fields));
+    default: throw new Error(`Unknown field type: ${f.type}`);
+  }
+}
+
+function encodeObject(obj, fields) {
+  if (typeof obj !== "object" || obj === null) throw new Error("Expected an object");
+  // The schema is a contract, not a filter. Encoding reads the SCHEMA's fields
+  // out of the object, so a key the schema does not know about would be
+  // silently dropped and a key it expects but the object lacks would come back
+  // as an explicit null. Either way the document that comes out is not the one
+  // that went in. Refuse instead: a document that does not match this schema
+  // belongs to a different profile.
+  //
+  // Found 2026-11-27 by a 41 kB ticket list "compressing" to 16 bytes — the
+  // profile had thrown away everything it did not recognise, and automatic
+  // selection then preferred it precisely because the result was so small.
+  const known = new Set(fields.map((f) => f.name));
+  for (const k of Object.keys(obj))
+    if (!known.has(k))
+      throw new Error(`${k}: not described by this schema`);
+  for (const f of fields)
+    if (!(f.name in obj))
+      throw new Error(`${f.name}: missing, but the schema requires it`);
+  for (const f of fields)
+    if (f.type === "const" && JSON.stringify(obj[f.name]) !== JSON.stringify(f.value))
+      throw new Error(`${f.name}: value ${JSON.stringify(obj[f.name])} differs from ` +
+        `the schema constant ${JSON.stringify(f.value)}`);
+  return fields.filter((f) => f.type !== "const").map((f) => encodeValue(obj[f.name], f));
+}
+
+// ----------------------------------------------------------------- decoding
+function decodeValue(v, f) {
+  if (v === null) return null;
+  switch (f.type) {
+    case "int": case "number": case "string": return v;
+    case "bool": return v === 1;
+    case "enum": return typeof v === "number" ? f.table[v] : v;
+    case "datetimeMin": {
+      const d = new Date(v * 60000);
+      return d.toISOString().replace(/\.\d{3}Z$/, "Z");
+    }
+    case "decimal2": return v / 100;
+    case "pattern":
+      return typeof v === "number" ? f.pattern.replace("{n}", String(v)) : v;
+    case "object": return decodeObject(v, f.fields);
+    case "array": return v.map((p) => decodeObject(p, f.fields));
+    default: throw new Error(`Unknown field type: ${f.type}`);
+  }
+}
+
+function decodeObject(tuple, fields) {
+  const out = {};
+  let i = 0;
+  for (const f of fields) {
+    if (f.type === "const") { out[f.name] = f.value; continue; }
+    out[f.name] = decodeValue(tuple[i++], f);
+  }
+  return out;
+}
+
+const patternRegex = (m) =>
+  new RegExp("^" + m.split("{n}").map((d) => d.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("(\\d+)") + "$");
+
+export function schemaEncode(doc, spec) { return encodeObject(doc, spec.fields); }
+export function schemaDecode(tuple, spec) { return decodeObject(tuple, spec.fields); }
+
+// Validate a schema against samples: the round-trip must be identical.
+export function validate(spec, samples) {
+  for (let i = 0; i < samples.length; i++) {
+    let back;
+    try { back = schemaDecode(JSON.parse(JSON.stringify(schemaEncode(samples[i], spec))), spec); }
+    catch (e) { return `Sample ${i + 1}: ${e.message}`; }
+    const diff = firstDifference(samples[i], back, "");
+    if (diff) return `Sample ${i + 1} does not survive the round-trip: ${diff}`;
+  }
+  return null;
+}
+
+function firstDifference(a, b, path) {
+  if (a === b) return null;
+  if (typeof a !== typeof b || a === null || b === null)
+    return `${path || "root"}: ${JSON.stringify(a)} ≠ ${JSON.stringify(b)}`;
+  if (Array.isArray(a)) {
+    if (!Array.isArray(b) || a.length !== b.length) return `${path}: different array length`;
+    for (let i = 0; i < a.length; i++) {
+      const d = firstDifference(a[i], b[i], `${path}[${i}]`);
+      if (d) return d;
+    }
+    return null;
+  }
+  if (typeof a === "object") {
+    const ka = Object.keys(a), kb = Object.keys(b);
+    if (ka.length !== kb.length || ka.some((k) => !kb.includes(k)))
+      return `${path || "root"}: different key sets (${ka.join(",")}) ≠ (${kb.join(",")})`;
+    for (const k of ka) {
+      const d = firstDifference(a[k], b[k], path ? `${path}.${k}` : k);
+      if (d) return d;
+    }
+    return null;
+  }
+  return `${path}: ${JSON.stringify(a)} ≠ ${JSON.stringify(b)}`;
+}
+
+// -------------------------------------------------------- automatic proposal
+// Guess a schema from samples: the same value everywhere -> const; few unique
+// string values with many occurrences -> enum; ISO dates -> datetimeMin; at
+// most 2 decimals -> decimal2; "PREFIX123SUFFIX" with a stable frame ->
+// pattern. The proposal is always round-trip validated before it is used.
+
+const ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?(\.\d+)?(Z|[+-]\d{2}:?\d{2})$/;
+
+function guessField(name, values, allowConst = true) {
+  const set = values.filter((v) => v !== null && v !== undefined);
+  if (!set.length) return { name, type: "string" };
+
+  const unique = [...new Set(set.map((v) => JSON.stringify(v)))];
+  // const saves space but LOCKS the value: data that differs is refused at
+  // encode time. The bar is therefore high, and booleans are excluded
+  // entirely — five samples happening to be true means nothing (it occurs
+  // once in sixteen, and across a thousand catalogue types it occurs
+  // constantly).
+  if (allowConst && unique.length === 1 && values.length >= 8 &&
+      set.length === values.length && typeof set[0] !== "boolean")
+    return { name, type: "const", value: set[0] };
+
+  if (set.every((v) => typeof v === "boolean")) return { name, type: "bool" };
+
+  if (set.every((v) => typeof v === "number")) {
+    if (set.every(Number.isInteger)) return { name, type: "int" };
+    if (set.every((v) => Math.abs(v * 100 - Math.round(v * 100)) < 1e-6))
+      return { name, type: "decimal2" };
+    return { name, type: "number" };
+  }
+
+  if (set.every((v) => typeof v === "string")) {
+    if (set.every((v) => ISO.test(v) && Date.parse(v) % 60000 === 0))
+      return { name, type: "datetimeMin" };
+    if (unique.length <= 24 && set.length >= unique.length * 3)
+      return { name, type: "enum", table: [...new Set(set)].sort() };
+    // Pattern: the same non-digit frame around exactly one group of digits?
+    const parts = set.map((v) => v.match(/^(\D*)(\d+)(\D*)$/));
+    if (parts.every(Boolean)) {
+      const [pre, suf] = [parts[0][1], parts[0][3]];
+      if ((pre || suf) && parts.every((d) => d[1] === pre && d[3] === suf) &&
+          parts.every((d) => String(Number(d[2])) === d[2]))
+        return { name, type: "pattern", pattern: `${pre}{n}${suf}` };
+    }
+    return { name, type: "string" };
+  }
+
+  const one = set[0];
+  if (Array.isArray(one) && set.every(Array.isArray) &&
+      set.flat().every((p) => typeof p === "object" && p !== null && !Array.isArray(p)))
+    return { name, type: "array", fields: guessFields(set.flat(), allowConst) };
+
+  if (typeof one === "object" && !Array.isArray(one) &&
+      set.every((v) => typeof v === "object" && !Array.isArray(v)))
+    return { name, type: "object", fields: guessFields(set, allowConst) };
+
+  return null; // mixed types — no declarative route
+}
+
+function guessFields(objects, allowConst = true) {
+  const keys = [...new Set(objects.flatMap(Object.keys))];
+  const fields = [];
+  for (const k of keys) {
+    const f = guessField(k, objects.map((o) => o[k]), allowConst);
+    if (!f) throw new Error(`Field "${k}" has mixed types — cannot suggest a schema`);
+    fields.push(f);
+  }
+  return fields;
+}
+
+export function suggestSchema(samples, { allowConst = true } = {}) {
+  const spec = { fields: guessFields(samples, allowConst) };
+  // const on the top level needs more than one sample to be credible
+  if (samples.length < 2)
+    for (const f of spec.fields)
+      if (f.type === "const") {
+        f.type = typeof f.value === "number" ? "number" : "string";
+        delete f.value;
+      }
+  const err = validate(spec, samples);
+  if (err) throw new Error(`Suggested schema failed validation: ${err}`);
+  return spec;
+}
+
+// The profile and link layer: storage under ~/hzqr/data/, dictionary building
+// with immutable versions, sample validation, sandboxed execution of JS
+// codecs, and the abuse brakes (a token bucket per IP and a total disk quota).
+// The site is deliberately wide open — the brakes are brakes, not security.
+
+import { spawn } from "node:child_process";
+import crypto from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { compress, runProcess, CODECS } from "./codec.mjs";
+import { schemaEncode, schemaDecode, validate, suggestSchema } from "./schema.mjs";
+import { readCatalogProfile, catalogDictionaryPath, isCatalogProfile } from "./catalog.mjs";
+
+const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+const DATA = path.join(ROOT, "data");
+const PROFILE_DIR = path.join(DATA, "profiler");
+const LINK_DIR = path.join(DATA, "lankar");
+const RUNNER = path.join(ROOT, "server", "codec-runner.mjs");
+
+export const LINK_BASE = "HTTPS://HZQR.NATTVIKEN.COM/R/";
+export const SERVER_BASE = "https://hzqr.nattviken.com";
+const MAX_SAMPLES_CREATE = 32;
+const MAX_SAMPLES_TOTAL = 128;
+const MAX_SAMPLE_BYTES = 2 * 1024 * 1024;
+const MAX_LINK_BYTES = 64 * 1024;
+const MAX_DICT_BYTES = 110 * 1024;      // brotlis LZ-fönster
+const QUOTA_BYTES = 100 * 1024 * 1024;
+
+for (const d of [PROFILE_DIR, LINK_DIR]) fs.mkdirSync(d, { recursive: true });
+
+// ------------------------------------------------------------ missbruksbroms
+const buckets = new Map(); // ip → {kvar, start}
+const WRITES_PER_HOUR = 30;
+
+export function mayWrite(ip) {
+  const nu = Date.now();
+  let h = buckets.get(ip);
+  if (!h) { h = { kvar: WRITES_PER_HOUR, start: nu }; buckets.set(ip, h); }
+  if (nu - h.start > 3600_000) { h.kvar = WRITES_PER_HOUR; h.start = nu; }
+  if (h.kvar <= 0) return false;
+  h.kvar--;
+  if (buckets.size > 10_000) buckets.clear(); // minnesvakt; nollställning är ofarlig
+  return true;
+}
+
+let sizeCache = { tid: 0, byte: 0 };
+
+function directorySize(dir) {
+  const nu = Date.now();
+  if (nu - sizeCache.tid < 60_000) return sizeCache.byte;
+  let n = 0;
+  for (const e of fs.readdirSync(dir, { withFileTypes: true, recursive: true }))
+    if (e.isFile()) { try { n += fs.statSync(path.join(e.parentPath, e.name)).size; } catch {} }
+  sizeCache = { tid: nu, byte: n };
+  return n;
+}
+
+function requireQuota(tillkommande) {
+  if (directorySize(DATA) + tillkommande > QUOTA_BYTES)
+    throw new HttpError(507, "Storage quota (100 MB) is full — delete profiles or links first");
+}
+
+export class HttpError extends Error {
+  constructor(status, medd) { super(medd); this.status = status; }
+}
+
+const newId = (langd, alfabet) =>
+  Array.from(crypto.randomBytes(langd), (b) => alfabet[b % alfabet.length]).join("");
+const ID_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; // utan I/L/O/0/1
+
+// ------------------------------------------------------------------ sandbox
+export function runJsCodec(kod, riktning, dataBuf, timeoutMs = 2000) {
+  return new Promise((los, fall) => {
+    const p = spawn(process.execPath,
+      ["--permission", `--allow-fs-read=${RUNNER}`, "--max-old-space-size=128", RUNNER],
+      { stdio: ["pipe", "pipe", "ignore"] });
+    const ut = [];
+    const timer = setTimeout(() => { p.kill("SIGKILL"); }, timeoutMs);
+    p.stdout.on("data", (d) => ut.push(d));
+    p.on("error", (e) => { clearTimeout(timer); fall(e); });
+    p.on("close", (kod_, signal) => {
+      clearTimeout(timer);
+      if (signal === "SIGKILL") return fall(new Error("Codec timed out (2 s) and was killed"));
+      let svar;
+      try { svar = JSON.parse(Buffer.concat(ut).toString("utf8")); }
+      catch { return fall(new Error(`Codec crashed (exit code ${kod_})`)); }
+      if (svar.error) return fall(new Error(`Codec error: ${svar.error}`));
+      los(Buffer.from(svar.okB64, "base64"));
+    });
+    p.stdin.on("error", () => {});
+    p.stdin.end(JSON.stringify({ code: kod, direction: riktning, dataB64: dataBuf.toString("base64") }));
+  });
+}
+
+// --------------------------------------------------- transformsteget (gemensamt)
+// Before compression: a JS codec wins over a declarative schema, otherwise
+// plain minified JSON. Returns a Buffer.
+export async function transform(obj, meta, jsCode) {
+  if (jsCode) return runJsCodec(jsCode, "koda", Buffer.from(JSON.stringify(obj)));
+  if (meta?.schema) return Buffer.from(JSON.stringify(schemaEncode(obj, meta.schema)));
+  return Buffer.from(JSON.stringify(obj));
+}
+
+export async function untransform(buf, meta, jsCode) {
+  if (jsCode) return JSON.parse((await runJsCodec(jsCode, "avkoda", buf)).toString("utf8"));
+  if (meta?.schema) return schemaDecode(JSON.parse(buf.toString("utf8")), meta.schema);
+  return JSON.parse(buf.toString("utf8"));
+}
+
+// -------------------------------------------------------------- helpers
+function parseSamples(samples, minst, hogst) {
+  if (!Array.isArray(samples) || samples.length < minst || samples.length > hogst)
+    throw new HttpError(400, `${minst}–${hogst} sample files required`);
+  return samples.map((p, i) => {
+    if (typeof p !== "string" || Buffer.byteLength(p) > MAX_SAMPLE_BYTES)
+      throw new HttpError(400, `Sample ${i + 1}: too large (max 2 MB)`);
+    try { return JSON.parse(p); }
+    catch (e) { throw new HttpError(400, `Sample ${i + 1} is not valid JSON: ${e.message}`); }
+  });
+}
+
+// The round-trip requirement: every sample must survive the JS codec intact.
+async function requireJsRoundTrip(tolkade, jsCodec) {
+  for (let i = 0; i < tolkade.length; i++) {
+    const fram = await runJsCodec(jsCodec, "koda", Buffer.from(JSON.stringify(tolkade[i])))
+      .catch((e) => { throw new HttpError(400, `JS codec failed on sample ${i + 1} (encode): ${e.message}`); });
+    const ater = await runJsCodec(jsCodec, "avkoda", fram)
+      .catch((e) => { throw new HttpError(400, `JS codec failed on sample ${i + 1} (decode): ${e.message}`); });
+    if (JSON.stringify(JSON.parse(ater.toString("utf8"))) !== JSON.stringify(tolkade[i]))
+      throw new HttpError(400, `JS codec: sample ${i + 1} does not survive the round-trip`);
+  }
+}
+
+// Build and write dictionary version <version> from transformed samples.
+// Brotli: a raw prefix (the last 110 kB). zstd: --train, raw prefix as fallback.
+async function buildDictionary(dir, kodek, transformerade, version) {
+  const malFil = `dict-v${version}.bin`;
+  return buildDictionaryAt(path.join(dir, malFil), kodek, transformerade);
+}
+
+async function buildDictionaryAt(mal, kodek, transformerade) {
+  const dir = path.dirname(mal);
+  if (kodek === "Z") {
+    const tDir = path.join(dir, "ttmp");
+    fs.mkdirSync(tDir, { recursive: true });
+    try {
+      transformerade.forEach((b, i) => fs.writeFileSync(path.join(tDir, `t${i}`), b));
+      await runProcess("zstd", ["--train", ...transformerade.map((_, i) => path.join(tDir, `t${i}`)),
+                                "-o", mal, "--maxdict=65536", "-q", "-f"]);
+    } catch {
+      let prefix = Buffer.concat(transformerade);
+      if (prefix.length > MAX_DICT_BYTES) prefix = prefix.subarray(prefix.length - MAX_DICT_BYTES);
+      fs.writeFileSync(mal, prefix);
+    } finally {
+      fs.rmSync(tDir, { recursive: true, force: true });
+    }
+  } else {
+    let prefix = Buffer.concat(transformerade);
+    if (prefix.length > MAX_DICT_BYTES) prefix = prefix.subarray(prefix.length - MAX_DICT_BYTES);
+    fs.writeFileSync(mal, prefix);
+  }
+  return mal;
+}
+
+// Estimated payload size — measured on a HELD-OUT sample.
+//
+// Measuring a sample against a dictionary that contains that sample verbatim
+// gives meaningless numbers (measured: 14 bytes against 881 for the same
+// profile), because brotli only has to point into the dictionary. So a
+// temporary dictionary is built from every sample but the last, and the last
+// is measured against it. That is what a user can actually expect from new
+// data in the same format.
+async function estimateHeldOutPayload(dir, transformerade, kodek) {
+  if (transformerade.length < 2) return null;
+  const tmp = path.join(dir, `.holdout-${process.pid}`);
+  try {
+    await buildDictionaryAt(tmp, kodek, transformerade.slice(0, -1));
+    return (await compress(transformerade[transformerade.length - 1], kodek, tmp)).length;
+  } catch {
+    return null;
+  } finally {
+    fs.rmSync(tmp, { force: true });
+  }
+}
+
+// ------------------------------------------------------------------- profiler
+export function listProfiles() {
+  return fs.readdirSync(PROFILE_DIR).sort().map((id) => {
+    try {
+      const m = JSON.parse(fs.readFileSync(path.join(PROFILE_DIR, id, "meta.json"), "utf8"));
+      return { id, name: m.name, description: m.description, codec: m.codec,
+               created: m.created, sampleCount: m.sampleCount, hasSchema: !!m.schema,
+               hasJsCodec: m.hasJsCodec, estimatedPayload: m.estimatedPayload,
+               dictVersion: m.dictVersion || 1 };
+    } catch { return null; }
+  }).filter(Boolean);
+}
+
+export function deleteProfile(id) {
+  if (!/^[A-Z2-9]{6}$/.test(id)) throw new HttpError(400, "Invalid profile id");
+  const dir = path.join(PROFILE_DIR, id);
+  if (!fs.existsSync(dir)) throw new HttpError(404, `Profile ${id} does not exist`);
+  fs.rmSync(dir, { recursive: true });
+}
+
+export async function createProfile({ name, description = "", codec = "B", samples, schema = "auto", jsCodec = null }) {
+  if (!name || typeof name !== "string" || name.length > 80)
+    throw new HttpError(400, "name is required, max 80 characters");
+  if (!CODECS.includes(codec)) throw new HttpError(400, "codec must be B (brotli) or Z (zstd)");
+  const tolkade = parseSamples(samples, 2, MAX_SAMPLES_CREATE);
+
+  // Schema: "auto" infers from the samples, null/false disables it, an object
+  // is validated as given.
+  let spec = null;
+  if (jsCodec) {
+    if (typeof jsCodec !== "string" || jsCodec.length > 64 * 1024)
+      throw new HttpError(400, "JS codec: max 64 KB of source");
+    await requireJsRoundTrip(tolkade, jsCodec);
+  } else if (schema === "auto") {
+    try { spec = suggestSchema(tolkade); }
+    catch { spec = null; } // ingen deklarativ väg — kör ren JSON, ordboken gör jobbet
+  } else if (schema && typeof schema === "object") {
+    const error = validate(schema, tolkade);
+    if (error) throw new HttpError(400, `Schema rejected: ${error}`);
+    spec = schema;
+  }
+
+  const metaStub = { schema: spec };
+  const transformerade = [];
+  for (const t of tolkade) transformerade.push(await transform(t, metaStub, jsCodec));
+
+  const id = newId(6, ID_ALPHABET);
+  const dir = path.join(PROFILE_DIR, id);
+  const provDir = path.join(dir, "samples");
+
+  requireQuota(transformerade.reduce((s, b) => s + b.length, 0) * 2);
+  fs.mkdirSync(provDir, { recursive: true });
+  try {
+    tolkade.forEach((t, i) =>
+      fs.writeFileSync(path.join(provDir, `prov-${i + 1}.json`), JSON.stringify(t)));
+    const dictPath = await buildDictionary(dir, codec, transformerade, 1);
+    if (jsCodec) fs.writeFileSync(path.join(dir, "codec.mjs"), jsCodec);
+
+    const meta = {
+      name, description, codec, schema: spec,
+      hasJsCodec: !!jsCodec, created: new Date().toISOString(),
+      sampleCount: tolkade.length, dictVersion: 1,
+      estimatedPayload: await estimateHeldOutPayload(dir, transformerade, codec),
+    };
+    fs.writeFileSync(path.join(dir, "meta.json"), JSON.stringify(meta, null, 2));
+    return { id, ...meta };
+  } catch (e) {
+    fs.rmSync(dir, { recursive: true, force: true });
+    throw e;
+  }
+}
+
+// Extend a profile with new samples -> a NEW dictionary version. Old versions
+// are immutable and never deleted; the schema is frozen (a changed schema
+// would break already-printed codes exactly as a mutated dictionary would).
+export async function extendProfile(id, samples) {
+  if (!/^[A-Z2-9]{6}$/.test(id)) throw new HttpError(400, "Invalid profile id");
+  const dir = path.join(PROFILE_DIR, id);
+  let meta;
+  try { meta = JSON.parse(fs.readFileSync(path.join(dir, "meta.json"), "utf8")); }
+  catch { throw new HttpError(404, `Profile ${id} does not exist`); }
+  meta.dictVersion = meta.dictVersion || 1;
+
+  const provDir = path.join(dir, "samples");
+  const gamlaFiler = fs.readdirSync(provDir).filter((f) => f.endsWith(".json")).sort(
+    (a, b) => Number(a.match(/\d+/)) - Number(b.match(/\d+/)));
+  const nya = parseSamples(samples, 1, MAX_SAMPLES_TOTAL - gamlaFiler.length);
+
+  // The frozen contract: every new sample must survive the existing schema or codec.
+  const jsVag = path.join(dir, "codec.mjs");
+  const jsCode = fs.existsSync(jsVag) ? fs.readFileSync(jsVag, "utf8") : null;
+  if (jsCode) await requireJsRoundTrip(nya, jsCode);
+  else if (meta.schema) {
+    const error = validate(meta.schema, nya);
+    if (error) throw new HttpError(400,
+      `New samples do not fit the frozen schema (extending must not break already-printed codes): ${error}`);
+  }
+
+  const allaTolkade = [
+    ...gamlaFiler.map((f) => JSON.parse(fs.readFileSync(path.join(provDir, f), "utf8"))),
+    ...nya,
+  ];
+  const transformerade = [];
+  for (const t of allaTolkade) transformerade.push(await transform(t, meta, jsCode));
+
+  requireQuota(transformerade.reduce((s, b) => s + b.length, 0));
+  nya.forEach((t, i) =>
+    fs.writeFileSync(path.join(provDir, `prov-${gamlaFiler.length + i + 1}.json`), JSON.stringify(t)));
+
+  const nyVersion = meta.dictVersion + 1;
+  const dictPath = await buildDictionary(dir, meta.codec, transformerade, nyVersion);
+
+  meta.dictVersion = nyVersion;
+  meta.sampleCount = allaTolkade.length;
+  meta.estimatedPayload = await estimateHeldOutPayload(dir, transformerade, meta.codec);
+  fs.writeFileSync(path.join(dir, "meta.json"), JSON.stringify(meta, null, 2));
+  return { id, ...meta };
+}
+
+// Ordboksversion 1 heter ordbok.bin (ursprungsformatet, befintliga profiler
+// Dictionaries are named dict-v<N>.bin and are IMMUTABLE — brotli's back
+// references are measured from the start of the data, so a growing dictionary
+// would shift every distance and break every QR code already in print.
+export function dictionaryPathForVersion(id, version) {
+  const fil = `dict-v${version}.bin`;
+  const vag = path.join(PROFILE_DIR, id, fil);
+  if (fs.existsSync(vag)) return vag;
+  const kat = catalogDictionaryPath(id, version);   // katalogprofil?
+  if (kat) return kat;
+  throw new HttpError(404, `Profile ${id} has no dictionary version ${version}`);
+}
+
+export function readProfile(id) {
+  if (!/^[A-Z2-9]{6}$/.test(id)) throw new HttpError(400, `Invalid profile id: ${id}`);
+  const dir = path.join(PROFILE_DIR, id);
+  let meta;
+  try { meta = JSON.parse(fs.readFileSync(path.join(dir, "meta.json"), "utf8")); }
+  catch {
+    // User profiles first, then the catalogue. The id space is shared and the
+    // collision risk negligible (6 characters from 31), but the order means a
+    // user's own profile always wins over a catalogue profile with the same id.
+    const k = readCatalogProfile(id);
+    if (k) return k;
+    throw new HttpError(404, `Profile ${id} does not exist`);
+  }
+  meta.dictVersion = meta.dictVersion || 1;
+  const dictPath = fs.existsSync(path.join(dir, "dict-v1.bin"))
+    ? dictionaryPathForVersion(id, meta.dictVersion) : null;
+  const jsVag = path.join(dir, "codec.mjs");
+  const jsCode = fs.existsSync(jsVag) ? fs.readFileSync(jsVag, "utf8") : null;
+  return { id, meta, dictPath, jsCode };
+}
+
+// The export bundle: the configuration JSON a standalone decoder downloads.
+export function exportProfile(id) {
+  const { meta } = readProfile(id);
+  const dir = path.join(PROFILE_DIR, id);
+  const ordbocker = [];
+  for (let v = 1; v <= meta.dictVersion; v++) {
+    const fil = `dict-v${v}.bin`;
+    const vag = path.join(dir, fil);
+    if (fs.existsSync(vag))
+      ordbocker.push({ version: v, file: `dict-v${v}.bin`, bytes: fs.statSync(vag).size });
+  }
+  const jsVag = path.join(dir, "codec.mjs");
+  return {
+    format: "hzqr-profile-1",
+    base: SERVER_BASE,
+    id,
+    name: meta.name,
+    description: meta.description,
+    codec: meta.codec,
+    schema: meta.schema ?? null,
+    hasJsCodec: !!meta.hasJsCodec,
+    jsCodec: fs.existsSync(jsVag) ? fs.readFileSync(jsVag, "utf8") : null,
+    dictVersion: meta.dictVersion,
+    dictionaries: ordbocker,
+    created: meta.created,
+  };
+}
+
+// ---------------------------------------------------------------------- links
+// A link may hold JSON or plain text. JSON is stored parsed, under "data",
+// which is also the shape every link written before text was allowed has;
+// text is stored verbatim under "text". The two are kept apart on disk so a
+// JSON document is still served as JSON rather than as a quoted string.
+export function createLink(bodyText) {
+  if (typeof bodyText !== "string" || Buffer.byteLength(bodyText) > MAX_LINK_BYTES)
+    throw new HttpError(400, "Link data: max 64 KB");
+  if (!bodyText.length) throw new HttpError(400, "Link data is empty");
+  let post;
+  try { post = { data: JSON.parse(bodyText) }; }
+  catch { post = { text: bodyText }; }
+  requireQuota(Buffer.byteLength(bodyText));
+  const id = newId(8, ID_ALPHABET);
+  fs.writeFileSync(path.join(LINK_DIR, `${id}.json`),
+    JSON.stringify({ ...post, created: new Date().toISOString(), hits: 0 }));
+  return { id, url: LINK_BASE + id };
+}
+
+// Returns { kind: "json" | "text", value }. The caller decides how to serve
+// it, because a text link must not come back wrapped in JSON quotes.
+export function readLink(id) {
+  const ren = String(id).toUpperCase();
+  if (!/^[A-Z2-9]{8}$/.test(ren)) throw new HttpError(404, "Invalid link id");
+  const vag = path.join(LINK_DIR, `${ren}.json`);
+  let post;
+  try { post = JSON.parse(fs.readFileSync(vag, "utf8")); }
+  catch { throw new HttpError(404, `Link ${ren} does not exist`); }
+  post.hits = (post.hits || 0) + 1;
+  try { fs.writeFileSync(vag, JSON.stringify(post)); } catch {}
+  return typeof post.text === "string"
+    ? { kind: "text", value: post.text }
+    : { kind: "json", value: post.data };
+}
+
+export function listLinks() {
+  return fs.readdirSync(LINK_DIR).filter((f) => f.endsWith(".json")).sort().map((f) => {
+    try {
+      const p = JSON.parse(fs.readFileSync(path.join(LINK_DIR, f), "utf8"));
+      const text = typeof p.text === "string";
+      return { id: f.slice(0, -5), created: p.created, hits: p.hits || 0,
+               kind: text ? "text" : "json",
+               bytes: Buffer.byteLength(text ? p.text : JSON.stringify(p.data)) };
+    } catch { return null; }
+  }).filter(Boolean);
+}
+
+export function deleteLink(id) {
+  const ren = String(id).toUpperCase();
+  if (!/^[A-Z2-9]{8}$/.test(ren)) throw new HttpError(400, "Invalid link id");
+  const vag = path.join(LINK_DIR, `${ren}.json`);
+  if (!fs.existsSync(vag)) throw new HttpError(404, `Link ${ren} does not exist`);
+  fs.rmSync(vag);
+}
+
+// hzQR — packa JSON i en enda QR-kod.
+//
+// Four QR types (picked in the UI after analysis, see analysis.mjs):
+//   standard — the text as-is, no compression, works in every scanner
+//   packed   — HZ1:P<K>:<Base45>, self-contained (minify -> codec -> Base45)
+//   profile  — HZ1:R<K><ID>:<Base45>, dictionary/schema/JS codec published on
+//              servern under profil-id:t (profiler.mjs)
+//   lank     — HTTPS://HZQR.NATTVIKEN.COM/R/<ID>, servern returnerar datat
+//              directly from data/lankar/
+// <K> is the codec: B = brotli -q 11 (default, measured 5–9 % better), Z = zstd.
+//
+// Backward compatible: bare Base45 decodes as packed-zstd (the format that
+// predates the type system), and #<base64url> fragments without a codec
+// letter are zstd.
+//
+// The QR version is determined empirically: qrencode gets to say yes or no,
+// and the version is read from the PNG width (-s 1 -m 0 gives width =
+// 17 + 4*version). Its automatic choice sometimes fails near the capacity
+// ceiling (segment splitting costs extra headers), so on a no we try once
+// more with version 40 forced.
+
+import http from "node:http";
+import { spawn } from "node:child_process";
+import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+import { base45Encode, base45Decode, looksLikeBase45 } from "./base45.mjs";
+import { compress, decompress, CODECS } from "./codec.mjs";
+import { measureData, measureText, measureOptions } from "./analysis.mjs";
+import { shortlist, catalogProfileCount } from "./catalog.mjs";
+import {
+  HttpError, mayWrite, LINK_BASE,
+  listProfiles, readProfile, createProfile, deleteProfile,
+  extendProfile, exportProfile, dictionaryPathForVersion,
+  createLink, readLink, listLinks, deleteLink,
+  transform, untransform,
+} from "./profiles.mjs";
+
+const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+const PUBLIC_DIR = path.join(ROOT, "public");
+const PORT = Number(process.env.HZQR_PORT || 8221);
+const HOST = process.env.HZQR_VARD || "0.0.0.0";
+const FRAGMENT_BASE = "HTTPS://HZQR.NATTVIKEN.COM/D#";
+const MAX_BODY = 3 * 1024 * 1024;
+const ZSTD_MAGIC = Buffer.from([0x28, 0xb5, 0x2f, 0xfd]);
+
+// ------------------------------------------------------------------ exempel
+// Three sets: hand-written test documents matching catalogue types, raw
+// reality fetched from open APIs, and the curated example collection.
+const EXAMPLE_DIRS = [
+  ["testdata", path.join(ROOT, "testdata", "catalogue")],
+  ["holdout", path.join(ROOT, "testdata", "holdout")],
+  ["real", path.join(ROOT, "testdata", "wild")],
+  ["examples", path.join(ROOT, "examples")],
+];
+
+function listExamples() {
+  const ut = [];
+  for (const [group, dir] of EXAMPLE_DIRS) {
+    let filer = [];
+    try { filer = readdirSync(dir).filter((f) => f.endsWith(".json")).sort(); } catch { continue; }
+    for (const f of filer) {
+      try {
+        ut.push({ group, name: f.replace(/\.json$/, ""),
+                  bytes: statSync(path.join(dir, f)).size });
+      } catch {}
+    }
+  }
+  return ut;
+}
+
+function findExample(name) {
+  for (const [, dir] of EXAMPLE_DIRS) {
+    const f = path.join(dir, `${name}.json`);
+    if (existsSync(f)) return f;
+  }
+  return null;
+}
+
+// -----------------------------------

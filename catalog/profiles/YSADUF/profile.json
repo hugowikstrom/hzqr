@@ -1,0 +1,27 @@
+{
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "id": "YSADUF",
+  "slot": 76,
+  "type": "d076-fhir-json",
+  "name": "d076-fhir-json",
+  "description": "Slot 76: 12 training documents, mostly fhir-json; serves 0 held-out kind(s): none",
+  "codec": "B",
+  "schema": null,
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "trainingKinds": {
+    "fhir-json": 7,
+    "fhir-xml": 5
+  },
+  "servesKinds": [],
+  "dictionaries": [
+    {
+      "version": 1,
+      "file": "dict-v1.bin",
+      "bytes": 32768
+    }
+  ],
+  "created": "2026-11-27"
+}

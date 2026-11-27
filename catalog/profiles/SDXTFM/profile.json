@@ -1,0 +1,31 @@
+{
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "id": "SDXTFM",
+  "slot": 64,
+  "type": "d064-catalog-docs",
+  "name": "d064-catalog-docs",
+  "description": "Slot 64: 58 training documents, mostly catalog-docs; serves 2 held-out kind(s): catalog-docs, repo-testdata",
+  "codec": "B",
+  "schema": null,
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "trainingKinds": {
+    "catalog-docs": 39,
+    "web-weather": 14,
+    "repo-examples": 5
+  },
+  "servesKinds": [
+    "catalog-docs",
+    "repo-testdata"
+  ],
+  "dictionaries": [
+    {
+      "version": 1,
+      "file": "dict-v1.bin",
+      "bytes": 32768
+    }
+  ],
+  "created": "2026-11-27"
+}

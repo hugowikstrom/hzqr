@@ -1,0 +1,1036 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://json.schemastore.org/bootstraprc.json",
+  "allOf": [
+    {
+      "$ref": "#/definitions/coreProperties"
+    },
+    {
+      "anyOf": [
+        {
+          "properties": {
+            "env": {
+              "description": "Sets the extractStyles property based on the value of NODE_ENV",
+              "type": "object",
+              "properties": {
+                "development": {
+                  "$ref": "#/definitions/extractStyling"
+                },
+                "production": {
+                  "$ref": "#/definitions/extractStyling"
+                }
+              }
+            }
+          },
+          "not": {
+            "properties": {
+              "extractStyles": {}
+            },
+            "required": ["extractStyles"]
+          }
+        },
+        {
+          "properties": {
+            "extractStyles": {
+              "$ref": "#/definitions/extractStyling/properties/extractStyles"
+            }
+          },
+          "not": {
+            "properties": {
+              "env": {}
+            },
+            "required": ["env"]
+          }
+        }
+      ]
+    },
+    {
+      "required": ["bootstrapVersion", "styleLoaders"]
+    }
+  ],
+  "definitions": {
+    "extractStyling": {
+      "type": "object",
+      "properties": {
+        "extractStyles": {
+          "default": false,
+          "description": "Enables/disables extraction of styles to a standalone CSS file using extract-text-webpack-plugin",
+          "type": "boolean"
+        }
+      }
+    },
+    "coreProperties": {
+      "type": "object",
+      "properties": {
+        "appStyles": {
+          "description": "Import your custom styles here. Usually this endpoint file contains a list of @imports of your application styles.",
+          "type": "string"
+        },
+        "bootstrapCustomizations": {
+          "description": "The .scss file path to be loaded after Bootstrap's _variables.scss file",
+          "type": "string"
+        },
+        "bootstrapVersion": {
+          "default": 3,
+          "description": "The major version of Bootstrap being used",
+          "enum": [3, 4],
+          "type": "integer"
+        },
+        "loglevel": {
+          "description": "The verbosity of logging. Exclude this property to disable.",
+          "const": "debug",
+          "type": "string"
+        },
+        "preBootstrapCustomizations": {
+          "description": "The .scss file path to be loaded before Bootstrap's _variables.scss file",
+          "type": "string"
+        },
+        "scripts": {
+          "description": "Excludes/includes Bootstrap's JavaScript modules",
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "object"
+            }
+          ]
+        },
+        "styleLoaders": {
+          "default": ["style", "css", "sass"],
+          "description": "An array of Webpack loader names. Order matters, and sass-loader is required.",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "styles": {
+          "description": "Excludes/includes Bootstrap's CSS modules",
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "object"
+            }
+          ]
+        },
+        "useCustomIconFontPath": {
+          "default": false,
+          "description": "Set to true if using a custom icon font and you need to specify its path in your Sass files",
+          "type": "boolean"
+        },
+        "useFlexbox": {
+          "default": true,
+          "description": "Enables/disables the flexbox model available in Bootstrap 4",
+          "type": "boolean"
+        }
+      }
+    }
+  },
+  "title": "JSON schema for Webpack's bootstrap-loader configuration file",
+  "type": "object"
+}
+
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://json.schemastore.org/attw.json",
+  "$comment": "Sources: https://github.com/arethetypeswrong/arethetypeswrong.github.io/blob/main/packages/cli/README.md, https://github.com/arethetypeswrong/arethetypeswrong.github.io/blob/main/packages/cli/src/index.ts, and https://github.com/arethetypeswrong/arethetypeswrong.github.io/blob/main/packages/cli/src/render/index.ts",
+  "title": "attw configuration",
+  "description": "Configuration for the Are The Types Wrong? CLI.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "pack": {
+      "description": "Run npm pack in the specified directory and delete the resulting tarball afterwards.",
+      "type": "boolean"
+    },
+    "fromNpm": {
+      "description": "Read from the npm registry instead of a local file.",
+      "type": "boolean"
+    },
+    "definitelyTyped": {
+      "description": "Whether to include DefinitelyTyped types, or the version/range/path of the @types package to use.",
+      "oneOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "string",
+          "minLength": 1
+        }
+      ],
+      "default": true
+    },
+    "format": {
+      "description": "Output format.",
+      "enum": ["auto", "table", "table-flipped", "ascii", "json"],
+      "default": "auto"
+    },
+    "quiet": {
+      "description": "Do not print anything to STDOUT.",
+      "type": "boolean"
+    },
+    "entrypoints": {
+      "$ref": "#/definitions/stringArray",
+      "description": "Exhaustive list of entrypoints to check. Specifying this disables automatic entrypoint discovery and overrides includeEntrypoints and excludeEntrypoints."
+    },
+    "includeEntrypoints": {
+      "$ref": "#/definitions/stringArray",
+      "description": "Entrypoints to check in addition to automatically discovered ones."
+    },
+    "excludeEntrypoints": {
+      "$ref": "#/definitions/stringArray",
+      "description": "Entrypoints to exclude from checking."
+    },
+    "entrypointsLegacy": {
+      "description": "In packages without exports, consider every published code file as an entrypoint when no entrypoints are otherwise detected or configured.",
+      "type": "boolean"
+    },
+    "ignoreRules": {
+      "description": "Rules or problems to ignore.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "no-resolution",
+          "untyped-resolution",
+          "false-cjs",
+          "false-esm",
+          "cjs-resolves-to-esm",
+          "fallback-condition",
+          "cjs-only-exports-default",
+          "named-exports",
+          "false-export-default",
+          "missing-export-equals",
+          "unexpected-module-syntax",
+          "internal-resolution-error"
+        ]
+      },
+      "default": []
+    },
+    "ignoreResolutions": {
+      "description": "UNDOCUMENTED. Legacy config-only list of module resolution modes to ignore. These values are combined with the modes ignored by the selected profile.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["node10", "node16-cjs", "node16-esm", "bundler"]
+      },
+      "default": []
+    },
+    "profile": {
+      "description": "Analysis profile.",
+      "enum": ["strict", "node16", "esm-only"],
+      "default": "strict"
+    },
+    "summary": {
+      "description": "Print summary information about the different errors.",
+      "type": "boolean"
+    },
+    "emoji": {
+      "description": "Print information with emojis.",
+      "type": "boolean"
+    },
+    "color": {
+      "description": "Print output with colors.",
+      "type": "boolean"
+    }
+  },
+  "not": {
+    "required": ["pack", "fromNpm"],
+    "properties": {
+      "pack": {
+        "const": true
+      },
+      "fromNpm": {
+        "const": true
+      }
+    }
+  },
+  "definitions": {
+    "stringArray": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}
+
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://json.schemastore.org/asconfig-schema.json",
+  "additionalProperties": false,
+  "definitions": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1
+    },
+    "arrayOfNonEmptyStrings": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/definitions/nonEmptyString"
+      }
+    },
+    "nonEmptyStringOrArrayOfNonEmptyStrings": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/nonEmptyString"
+        },
+        {
+          "$ref": "#/definitions/arrayOfNonEmptyStrings"
+        }
+      ]
+    },
+    "webAssemblyFeatures": {
+      "enum": [
+        "sign-extension",
+        "mutable-globals",
+        "nontrapping-f2i",
+        "bulk-memory",
+        "simd",
+        "threads",
+        "exception-handling",
+        "tail-calls",
+        "reference-types",
+        "multi-value",
+        "gc",
+        "memory64"
+      ]
+    },
+    "compilerOptions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "optimize": {
+          "description": "Optimizes the module",
+          "type": "boolean"
+        },
+        "optimizeLevel": {
+          "description": "How much to focus on optimizing code",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "shrinkLevel": {
+          "description": "How much to focus on shrinking code size",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "converge": {
+          "description": "Re-optimizes until no further improvements can be made",
+          "type": "boolean"
+        },
+        "baseDir": {
+          "$ref": "#/definitions/nonEmptyString",
+          "description": "Specifies the base directory of input and output files"
+        },
+        "outFile": {
+          "$ref": "#/definitions/nonEmptyString",
+          "description": "Specifies the WebAssembly output file (.wasm)"
+        },
+        "textFile": {
+          "$ref": "#/definitions/nonEmptyString",
+          "description": "Specifies the WebAssembly text output file (.wat)"
+        },
+        "bindings": {
+          "description": "Specified the bindings to generate",
+          "definitions": {
+            "bindings": {
+              "enum": ["esm", "raw"]
+            }
+          },
+          "anyOf": [
+            {
+              "$ref": "#/definitions/compilerOptions/properties/bindings/definitions/bindings"
+            },
+            {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/definitions/compilerOptions/properties/bindings/definitions/bindings"
+              }
+            }
+          ]
+        },
+        "sourceMap": {
+          "description": "Enables source map generation. Optionally takes the URL",
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "$ref": "#/definitions/nonEmptyString"
+            }
+          ]
+        },
+        "runtime": {
+          "description": "Specifies the runtime variant to include in the program",
+          "anyOf": [
+            {
+              "enum": ["incremental", "minimal", "stub"]
+            },
+            {
+              "$ref": "#/definitions/nonEmptyString"
+            }
+          ]
+        },
+        "noUnsafe": {
+          "description": "Disallows the use of unsafe features in user code",
+          "type": "boolean"
+        },
+        "debug": {
+          "description": "Enables debug information in emitted binaries",
+          "type": "boolean"
+        },
+        "noAssert": {
+          "description": "Replaces assertions with just their value without trapping",
+          "type": "boolean"
+        },
+        "noEmit": {
+          "description": "Performs compilation as usual but does not emit code",
+          "type": "boolean"
+        },
+        "importMemory": {
+          "description": "Imports the memory provided as 'env.memory'",
+          "type": "boolean"
+        },
+        "noExportMemory": {
+          "description": "Does not export the memory as 'memory'",
+          "type": "boolean"
+        },
+        "initialMemory": {
+          "description": "Sets the initial memory size in pages",
+          "type": "number"
+        },
+        "maximumMemory": {
+          "description": "Sets the maximum memory size in pages",
+          "type": "number"
+        },
+        "sharedMemory": {
+          "description": "Declare memory as shared. Requires maximumMemory",
+          "type": "number"
+        },
+        "zeroFilledMemory": {
+          "description": "Assume that imported memory is zero filled. Requires importMemory",
+          "type": "boolean"
+        },
+        "memoryBase": {
+          "description": "Sets the start offset of compiler-generated static memory",
+          "type": "number"
+        },
+        "importTable": {
+          "description": "Imports the function table provided as 'env.table'",
+          "type": "boolean"
+        },
+        "exportTable": {
+          "description": "Exports the function table as 'table'",
+          "type": "boolean"
+        },
+        "exportStart": {
+          "$ref": "#/definitions/nonEmptyString",
+          "description": "Exports the start function instead of calling it implicitly"
+        },
+        "lib": {
+          "$ref": "#/definitions/nonEmptyStringOrArrayOfNonEmptyStrings",
+          "description": "Adds one or multiple paths to custom library components"
+        },
+        "path": {
+          "$ref": "#/definitions/nonEmptyStringOrArrayOfNonEmptyStrings",
+          "description": "Adds one or multiple paths to package resolution"
+        },
+        "use": {
+          "$ref": "#/definitions/nonEmptyStringOrArrayOfNonEmptyStrings",
+          "description": "Aliases a global object under another name"
+        },
+        "trapMode": {
+          "description": "Sets the trap mode to use",
+          "enum": ["allow", "clamp", "js"]
+        },
+        "runPasses": {
+          "$ref": "#/definitions/nonEmptyStringOrArrayOfNonEmptyStrings",
+          "description": "Specifies additional Binaryen passes to run"
+        },
+        "noValidate": {
+          "description": "Skips validating the module using Binaryen",
+          "type": "boolean"
+        },
+        "enable": {
+          "description": "Enables WebAssembly features that are disabled by default",
+          "anyOf": [
+            {
+              "$ref": "#/definitions/webAssemblyFeatures"
+            },
+            {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/definitions/webAssemblyFeatures"
+              }
+            }
+          ]
+        },
+        "disable": {
+          "description": "Disables WebAssembly features that are enabled by default",
+          "anyOf": [
+            {
+              "$ref": "#/definitions/webAssemblyFeatures"
+            },
+            {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/definitions/webAssemblyFeatures"
+              }
+            }
+          ]
+        },
+        "transform": {
+          "$ref": "#/definitions/nonEmptyStringOrArrayOfNonEmptyStrings",
+          "description": "Specifies the path to a custom transform to 'require'"
+        },
+        "pedantic": {
+          "description": "Make yourself sad for no good reason",
+          "type": "boolean"
+        },
+        "stats": {
+          "description": "Prints measuring information on I/O and compile times",
+          "type": "boolean"
+        },
+        "noColors": {
+          "description": "Disables terminal colors",
+          "type": "boolean"
+        },
+        "exportRuntime": {
+          "description": "Exports the runtime helpers (__new, __collect etc.)",
+          "type": "boolean"
+        },
+        "stackSize": {
+          "description": "Exports the runtime helpers (__new, __collect etc.)",
+          "type": "number",
+          "minimum": 0
+        },
+        "lowMemoryLimit": {
+          "description": "Enforces very low (<64k) memory constraints",
+          "type": "number",
+          "minimum": 0
+        },
+        "tableBase": {
+          "description": "Sets the start offset of emitted table elements",
+          "type": "number",
+          "minimum": 0
+        },
+        "wasm": {
+          "$ref": "#/definitions/nonEmptyString",
+          "description": "Uses the specified Wasm binary of the compiler"
+        }
+      }
+    }
+  },
+  "properties": {
+    "extends": {
+      "$ref": "#/definitions/nonEmptyString"
+    },
+    "entries": {
+      "$ref": "#/definitions/arrayOfNonEmptyStrings"
+    },
+    "options": {
+      "$ref": "#/definitions/compilerOptions"
+    },
+    "targets": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/definitions/compilerOptions"
+      }
+    }
+  },
+  "title": "JSON schema for asconfig.json",
+  "type": "object"
+}
+
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://json.schemastore.org/babelrc.json",
+  "allOf": [
+    {
+      "$ref": "#/definitions/Options"
+    },
+    {
+      "properties": {
+        "env": {
+          "description": "This is an object of keys that represent different environments. For example, you may have: `{ env: { production: { /* specific options */ } } }` which will use those options when the environment variable BABEL_ENV is set to \"production\". If BABEL_ENV isn't set then NODE_ENV will be used, if it's not set then it defaults to \"development\"",
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/Options"
+          },
+          "default": {}
+        }
+      }
+    }
+  ],
+  "definitions": {
+    "Options": {
+      "type": "object",
+      "properties": {
+        "assumptions": {
+          "description": "Assumptions that Babel can make in order to produce smaller output\nhttps://babeljs.io/docs/options#assumptions",
+          "type": "object",
+          "properties": {
+            "arrayLikeIsIterable": {
+              "type": "boolean"
+            },
+            "constantReexports": {
+              "type": "boolean"
+            },
+            "constantSuper": {
+              "type": "boolean"
+            },
+            "enumerableModuleMeta": {
+              "type": "boolean"
+            },
+            "ignoreFunctionLength": {
+              "type": "boolean"
+            },
+            "ignoreToPrimitiveHint": {
+              "type": "boolean"
+            },
+            "iterableIsArray": {
+              "type": "boolean"
+            },
+            "mutableTemplateObject": {
+              "type": "boolean"
+            },
+            "noClassCalls": {
+              "type": "boolean"
+            },
+            "noClassPrototypeAssign": {
+              "type": "boolean"
+            },
+            "noConstructorPrimitiveReturn": {
+              "type": "boolean"
+            },
+            "noDocumentAll": {
+              "type": "boolean"
+            },
+            "noIncompleteNsImportDetection": {
+              "type": "boolean"
+            },
+            "noNewArrows": {
+              "type": "boolean"
+            },
+            "noUninitializedPrivateFieldAccess": {
+              "type": "boolean"
+            },
+            "noUninitializedThis": {
+              "type": "boolean"
+            },
+            "objectRestNoSymbols": {
+              "type": "boolean"
+            },
+            "privateFieldsAsSymbols": {
+              "type": "boolean"
+            },
+            "privateFieldsAsProperties": {
+              "type": "boolean"
+            },
+            "pureGetters": {
+              "type": "boolean"
+            },
+            "setClassMethods": {
+              "type": "boolean"
+            },
+            "setComputedProperties": {
+              "type": "boolean"
+            },
+            "setPublicClassFields": {
+              "type": "boolean"
+            },
+            "setSpreadProperties": {
+              "type": "boolean"
+            },
+            "skipForOfIteratorClosing": {
+              "type": "boolean"
+            },
+            "superIsCallableConstructor": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": {
+            "type": "boolean"
+          }
+        },
+        "ast": {
+          "description": "Include the AST in the returned object",
+          "type": "boolean",
+          "default": true
+        },
+        "auxiliaryCommentAfter": {
+          "description": "Attach a comment after all non-user injected code.",
+          "type": "string"
+        },
+        "auxiliaryCommentBefore": {
+          "description": "Attach a comment before all non-user injected code.",
+          "type": "string"
+        },
+        "babelrc": {
+          "description": "Whether to search for .babelrc.json files relative to the file being compiled. Only allowed in the root config file\nhttps://babeljs.io/docs/options#babelrc",
+          "type": "boolean"
+        },
+        "babelrcRoots": {
+          "description": "Packages that should be considered root packages when deciding whether to load their .babelrc.json files. Only allowed in the root config file\nhttps://babeljs.io/docs/options#babelrcroots",
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "browserslistConfigFile": {
+          "description": "Whether to use browserslist config sources, or the path of a browserslist configuration file\nhttps://babeljs.io/docs/options#browserslistconfigfile",
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "browserslistEnv": {
+          "description": "The Browserslist environment to use\nhttps://babeljs.io/docs/options#browserslistenv",
+          "type": "string"
+        },
+        "code": {
+          "description": "Enable code generation",
+          "type": "boolean",
+          "default": true
+        },
+        "comments": {
+          "description": "Output comments in generated output.",
+          "type": "boolean",
+          "default": true
+        },
+        "compact": {
+          "description": "Do not include superfluous whitespace characters and line terminators. When set to \"auto\" compact is set to true on input sizes of >500KB.",
+          "anyOf": [
+            {
+              "const": "auto",
+              "type": "string"
+            },
+            {
+              "type": "boolean"
+            }
+          ],
+          "default": "auto"
+        },
+        "exclude": {
+          "description": "If any of these patterns match, the current configuration object is ignored\nhttps://babeljs.io/docs/options#exclude",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "extends": {
+          "description": "A path to a .babelrc file to extend",
+          "type": "string"
+        },
+        "filename": {
+          "description": "Filename for use in errors etc.",
+          "type": "string",
+          "default": "unknown"
+        },
+        "filenameRelative": {
+          "description": "Filename relative to sourceRoot (defaults to \"filename\")",
+          "type": "string"
+        },
+        "generatorOpts": {
+          "description": "An object containing the options to be passed down to the Babel code generator\nhttps://babeljs.io/docs/options#generatoropts",
+          "type": "object"
+        },
+        "highlightCode": {
+          "description": "ANSI highlight syntax error code frames",
+          "type": "boolean"
+        },
+        "ignore": {
+          "description": "Opposite of the \"only\" option",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          ]
+        },
+        "include": {
+          "description": "A synonym for \"test\"\nhttps://babeljs.io/docs/options#include",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "inputSourceMap": {
+          "description": "If true, attempt to load an input sourcemap from the file itself. If an object is provided, it will be treated as the source map object itself.",
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "object"
+            }
+          ],
+          "default": true
+        },
+        "keepModuleIdExtensions": {
+          "description": "Keep extensions in module ids",
+          "type": "boolean",
+          "default": false
+        },
+        "minified": {
+          "description": "Like compact, but also omits block-end semicolons, () from new Foo() when possible, and may output shorter versions of literals\nhttps://babeljs.io/docs/options#minified",
+          "type": "boolean"
+        },
+        "moduleId": {
+          "description": "Specify a custom name for module ids.",
+          "type": "string"
+        },
+        "moduleIds": {
+          "description": "If truthy, insert an explicit id for modules. By default, all modules are anonymous. (Not available for common modules)",
+          "type": "string",
+          "default": false
+        },
+        "moduleRoot": {
+          "description": "Optional prefix for the AMD module formatter that will be prepend to the filename on module definitions. (defaults to \"sourceRoot\")",
+          "type": "string"
+        },
+        "only": {
+          "description": "A glob, regex, or mixed array of both, matching paths to only compile. Can also be an array of arrays containing paths to explicitly match. When attempting to compile a non-matching file it's returned verbatim.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          ]
+        },
+        "overrides": {
+          "description": "An array of options that are merged into the current configuration one at a time, usually combined with test, include and exclude\nhttps://babeljs.io/docs/options#overrides",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Options"
+          }
+        },
+        "parserOpts": {
+          "description": "An object containing the options to be passed down to the Babel parser\nhttps://babeljs.io/docs/options#parseropts",
+          "type": "object"
+        },
+        "passPerPreset": {
+          "description": "Instructs Babel to run each of the presets in the presets array as an independent pass\nhttps://babeljs.io/docs/options#passperpreset",
+          "type": "boolean"
+        },
+        "plugins": {
+          "description": "List of plugins to load and use",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "items": [
+                  {
+                    "description": "The name of the plugin.",
+                    "type": "string"
+                  },
+                  {
+                    "description": "The options of the plugin.",
+                    "type": "object"
+                  }
+                ],
+                "type": "array",
+                "minItems": 2,
+                "additionalItems": false
+              }
+            ]
+          }
+        },
+        "presets": {
+          "description": "List of presets (a set of plugins) to load and use",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": [
+                  {
+                    "description": "The name of the preset.",
+                    "type": "string"
+                  },
+                  {
+                    "description": "The options of the preset.",
+                    "type": "object"
+                  }
+                ],
+                "minItems": 2,
+                "additionalItems": false
+              }
+            ]
+          }
+        },
+        "retainLines": {
+          "default": false,
+          "description": "Retain line numbers. This will lead to wacky code but is handy for scenarios where you can't use source maps. NOTE: This will obviously not retain the columns.",
+          "type": "boolean"
+        },
+        "sourceFileName": {
+          "description": "Set sources[0] on returned source map. (defaults to \"filenameRelative\")",
+          "type": "string"
+        },
+        "sourceMaps": {
+          "default": false,
+          "description": "If truthy, adds a map property to returned output. If set to \"inline\", a comment with a sourceMappingURL directive is added to the bottom of the returned code. If set to \"both\" then a map property is returned as well as a source map comment appended.",
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": ["both", "inline"]
+            },
+            {
+              "type": "boolean"
+            }
+          ]
+        },
+        "sourceMapTarget": {
+          "description": "Set file on returned source map. (defaults to \"filenameRelative\")",
+          "type": "string"
+        },
+        "sourceRoot": {
+          "description": "The root from which all sources are relative. (defaults to \"moduleRoot\")",
+          "type": "string"
+        },
+        "sourceType": {
+          "description": "Whether files are parsed as scripts, ES modules or CommonJS, or detected from their import/export statements\nhttps://babeljs.io/docs/options#sourcetype",
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": ["module", "script", "commonjs", "unambiguous"]
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "targets": {
+          "description": "The environments you support, as a browserslist query, a list of queries, or an object of minimum versions\nhttps://babeljs.io/docs/options#targets",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "object",
+              "properties": {
+                "browsers": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  ]
+                },
+                "esmodules": {
+                  "anyOf": [
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "type": "string",
+                      "enum": ["intersect"]
+                    }
+                  ]
+                },
+                "node": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "boolean",
+                      "enum": [true]
+                    }
+                  ]
+                }
+              },
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "integer"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "test": {
+          "description": "If all of these patterns fail to match, the current configuration object is ignored\nhttps://babeljs.io/docs/options#test",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+      

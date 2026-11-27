@@ -1,0 +1,1300 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "display_name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "ref": {
+            "type": "string"
+          },
+          "custom_url": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "name",
+    "display_name",
+    "description"
+  ]
+}
+
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://www.schemastore.org/aih-config.json",
+  "title": "AI Harness config",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "contextDir": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9._\\-/]+$"
+    },
+    "targets": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "posture": {
+      "type": "string",
+      "enum": ["vibe", "team", "enterprise"]
+    },
+    "adopt": {
+      "type": "object",
+      "properties": {
+        "acknowledged": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "required": ["schemaVersion", "contextDir"]
+}
+
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "management_groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "archetypes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "display_name": {
+            "type": "string"
+          },
+          "exists": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": "string"
+          },
+          "parent_id": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "required": [
+          "archetypes",
+          "display_name",
+          "exists",
+          "id",
+          "parent_id"
+        ]
+      }
+    },
+    "name": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "management_groups",
+    "name"
+  ]
+}
+
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/aquaproj/aqua/v2/pkg/policy/config-yaml",
+  "$ref": "#/$defs/ConfigYAML",
+  "$defs": {
+    "ConfigYAML": {
+      "properties": {
+        "registries": {
+          "items": {
+            "$ref": "#/$defs/Registry"
+          },
+          "type": "array"
+        },
+        "packages": {
+          "items": {
+            "$ref": "#/$defs/Package"
+          },
+          "type": "array"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "registries"
+      ]
+    },
+    "Package": {
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "registry": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object"
+    },
+    "Registry": {
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "standard",
+            "local",
+            "github_content"
+          ]
+        },
+        "repo_owner": {
+          "type": "string"
+        },
+        "repo_name": {
+          "type": "string"
+        },
+        "ref": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object"
+    }
+  }
+}
+
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Config",
+  "type": "object",
+  "properties": {
+    "ignore_author_re": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "regex"
+    },
+    "subject_length": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "uint",
+      "minimum": 0
+    },
+    "subject_capitalized": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "subject_not_punctuated": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "imperative_subject": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "no_fixup": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "no_wip": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "hard_line_length": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "uint",
+      "minimum": 0
+    },
+    "line_length": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "uint",
+      "minimum": 0
+    },
+    "style": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Style"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "allowed_types": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "string"
+      }
+    },
+    "allowed_scopes": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "string"
+      }
+    },
+    "merge_commit": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "allowed_author_re": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "regex"
+    }
+  },
+  "$defs": {
+    "Style": {
+      "type": "string",
+      "enum": [
+        "conventional",
+        "none"
+      ]
+    }
+  }
+}
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://breadkit.github.io/breadkit/schema/board-v1.json",
+  "title": "Breadkit board definition v1",
+  "type": "object",
+  "required": ["id", "terminal"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "name": { "type": "string" },
+    "ground_labels": { "type": "array", "items": { "type": "string" } },
+    "terminal": {
+      "type": "object", "required": ["columns", "rows", "groups"],
+      "properties": {
+        "columns": { "type": "integer", "minimum": 1 },
+        "rows": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+        "groups": { "type": "array", "items": { "type": "array", "minItems": 1, "items": { "type": "string" } } },
+        "ravine_between": { "type": "array", "prefixItems": [{ "type": "string" }, { "type": "string" }], "minItems": 2, "maxItems": 2 },
+        "strip_direction": { "enum": ["column", "row"] },
+        "wire_attachment": { "enum": ["socket", "solder"] }
+      }, "additionalProperties": false
+    },
+    "rails": {
+      "type": "array", "items": { "type": "object", "required": ["id", "side", "order"],
+        "properties": { "id": { "type": "string" }, "side": { "enum": ["top", "bottom", "left", "right", "center"] }, "order": { "type": "integer", "minimum": 0 }, "polarity": { "enum": ["+", "-"] } },
+        "additionalProperties": false }
+    },
+    "rail_layout": {
+      "type": "object", "required": ["segments"],
+      "properties": {
+        "holes": { "type": "integer", "minimum": 1 }, "group_size": { "type": "integer", "minimum": 1 },
+        "start_column": { "type": "integer", "minimum": 1 }, "start_row": { "type": "integer", "minimum": 1 },
+        "segments": { "$ref": "#/$defs/segments" }, "split_segments": { "$ref": "#/$defs/segments" }
+      }, "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "$defs": { "segments": { "type": "array", "items": { "type": "array", "prefixItems": [{ "type": "integer" }, { "type": "integer" }], "minItems": 2, "maxItems": 2 } } }
+}
+
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://breadkit.github.io/breadkit-lint/schemas/lint-v1.json",
+  "title": "Breadkit lint report v1",
+  "type": "object",
+  "required": ["schema_version", "tool", "files", "summary"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "tool": {
+      "type": "object",
+      "required": ["name", "version"],
+      "properties": {"name": {"const": "bklint"}, "version": {"type": "string"}}
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "analysis_skipped", "offenses"],
+        "properties": {
+          "path": {"type": "string"},
+          "analysis_skipped": {"type": "boolean"},
+          "offenses": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["rule", "severity", "message", "location", "state", "targets"],
+              "properties": {
+                "rule": {"type": "string"},
+                "severity": {"enum": ["error", "warning", "info"]},
+                "message": {"type": "string"},
+                "docs_url": {"type": ["string", "null"], "format": "uri"},
+                "suggestion": {"type": ["string", "null"]},
+                "location": {
+                  "type": "object",
+                  "required": ["path", "line"],
+                  "properties": {
+                    "path": {"type": "string"},
+                    "line": {"type": ["integer", "null"], "minimum": 1},
+                    "column": {"type": "integer", "minimum": 1}
+                  }
+                },
+                "state": {"type": ["string", "null"]},
+                "targets": {
+                  "type": "object",
+                  "properties": {
+                    "components": {"$ref": "#/$defs/identifiers"},
+                    "pins": {"$ref": "#/$defs/identifiers"},
+                    "holes": {"$ref": "#/$defs/identifiers"},
+                    "wires": {"$ref": "#/$defs/identifiers"},
+                    "nets": {"$ref": "#/$defs/identifiers"}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["files", "errors", "warnings", "infos"],
+      "properties": {
+        "files": {"type": "integer", "minimum": 0},
+        "errors": {"type": "integer", "minimum": 0},
+        "warnings": {"type": "integer", "minimum": 0},
+        "infos": {"type": "integer", "minimum": 0}
+      }
+    }
+  },
+  "$defs": {"identifiers": {"type": "array", "items": {"type": "string"}}}
+}
+
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/tw93/appfiles/main/appfiles.schema.json",
+  "title": "appfiles.json",
+  "description": "The files and system entries an app creates outside its package. This schema checks the shape; validate.mjs also checks the path rules in SPEC.md.",
+  "type": "object",
+  "required": ["spec", "name"],
+  "anyOf": [
+    { "required": ["macos"] },
+    { "required": ["windows"] },
+    { "required": ["linux"] }
+  ],
+  "properties": {
+    "$schema": { "type": "string" },
+    "spec": { "const": 0 },
+    "name": { "type": "string", "minLength": 1 },
+    "macos": {
+      "allOf": [
+        { "$ref": "#/$defs/platform" },
+        {
+          "properties": {
+            "id": { "$ref": "#/$defs/id" },
+            "registrations": {
+              "items": {
+                "properties": {
+                  "type": { "enum": ["launchd", "login-item", "pkg", "system-extension", "kext"] }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "windows": {
+      "allOf": [
+        { "$ref": "#/$defs/platform" },
+        {
+          "properties": {
+            "id": {
+              "oneOf": [
+                { "$ref": "#/$defs/id" },
+                { "type": "array", "items": { "$ref": "#/$defs/id" }, "minItems": 1 }
+              ]
+            },
+            "registrations": {
+              "items": {
+                "properties": {
+                  "type": { "enum": ["registry", "run-value", "service", "scheduled-task", "firewall-rule", "path-entry", "package"] }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "linux": {
+      "allOf": [
+        { "$ref": "#/$defs/platform" },
+        {
+          "properties": {
+            "id": { "$ref": "#/$defs/id" },
+            "registrations": {
+              "items": {
+                "properties": {
+                  "type": { "enum": ["systemd-unit", "package"] }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "minLength": 1 },
+    "platform": {
+      "type": "object",
+      "required": ["id", "paths"],
+      "properties": {
+        "paths": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/path" }
+        },
+        "registrations": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/registration" }
+        }
+      }
+    },
+    "path": {
+      "type": "object",
+      "required": ["path", "kind"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "kind": { "enum": ["user", "component", "data", "config", "state", "log", "cache"] },
+        "shared_with": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "minItems": 1
+        }
+      }
+    },
+    "registration": {
+      "type": "object",
+      "required": ["type", "id"],
+      "properties": {
+        "type": { "type": "string" },
+        "id": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}
+
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "components": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "shell",
+              null
+            ],
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "requiredBy": {
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "source": {
+            "additionalProperties": false,
+            "properties": {
+              "path": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "repo": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "type": {
+                "enum": [
+                  "git",
+                  "local"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "version": {
+            "pattern": "^[0-9]+[.][0-9]+[.][0-9]+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "version"
+        ],
+        "type": "object"
+      },
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "installer": {
+      "additionalProperties": false,
+      "properties": {
+        "publicKeys": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "requireSignature": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "project": {
+      "type": "string"
+    },
+    "sources": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "authToken": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "baseUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "enabled": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "path": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "repo": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "type": {
+            "enum": [
+              "market",
+              "git",
+              "local"
+            ],
+            "type": "string"
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "type"
+        ],
+        "type": "object"
+      },
+      "type": [
+        "array",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "project"
+  ],
+  "title": "BrickKit brickkit.yaml",
+  "type": "object"
+}
+
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://breadkit.github.io/breadkit/schema/part-v1.json",
+  "title": "Breadkit part definition v1",
+  "type": "object",
+  "required": ["id", "pins"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "datasheet_url": { "type": "string", "format": "uri", "pattern": "^https://" },
+    "aliases": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "category": { "type": "string" },
+    "extends": { "type": "string" },
+    "override": { "type": "boolean" },
+    "straddle": { "type": "boolean" },
+    "transistor_polarity": { "enum": ["NPN", "PNP"] },
+    "flags": { "type": "array", "items": { "type": "string" } },
+    "supply_range": { "type": "array", "prefixItems": [{ "type": "number" }, { "type": "number" }], "minItems": 2, "maxItems": 2 },
+    "max_reverse_voltage": { "type": "number", "minimum": 0 },
+    "forward_voltage": { "type": "number", "exclusiveMinimum": 0 },
+    "on_resistance": { "type": "number", "exclusiveMinimum": 0 },
+    "max_forward_current": { "type": "number", "exclusiveMinimum": 0 },
+    "max_lead_span_mm": { "type": "number", "exclusiveMinimum": 0 },
+    "package": { "type": "object", "properties": { "pins": { "type": "integer", "minimum": 1 } }, "additionalProperties": false },
+    "attributes": { "type": "object", "additionalProperties": { "oneOf": [{ "const": "css_color" }, { "type": "array", "minItems": 1, "items": { "type": ["string", "number"] } }] } },
+    "required_attributes": { "type": "array", "uniqueItems": true, "items": { "type": "string" } },
+    "provides": {
+      "type": "array",
+      "items": { "type": "object", "required": ["positive", "negative", "voltage"],
+        "properties": { "positive": { "type": "string" }, "negative": { "type": "string" }, "voltage": { "type": "number", "exclusiveMinimum": 0 },
+          "voltage_range": { "type": "array", "prefixItems": [{ "type": "number", "exclusiveMinimum": 0 }, { "type": "number", "exclusiveMinimum": 0 }], "minItems": 2, "maxItems": 2 },
+          "when": { "type": "object", "minProperties": 1, "additionalProperties": { "type": ["string", "number"] } } },
+        "additionalProperties": false }
+    },
+    "render": {
+      "type": "object",
+      "properties": {
+        "shape": { "type": "string" }, "label": { "type": "string" },
+        "size_mm": { "type": "array", "prefixItems": [{ "type": "number" }, { "type": "number" }], "minItems": 2, "maxItems": 2 },
+        "body_offset_mm": { "type": "array", "prefixItems": [{ "type": "number" }, { "type": "number" }], "minItems": 2, "maxItems": 2 },
+        "fill": { "type": "string" }, "stroke": { "type": "string" }, "text_color": { "type": "string" },
+        "svg": { "type": "string" }
+      }, "additionalProperties": false
+    },
+    "placement": { "enum": ["leads", "dip", "footprint", "offboard"] },
+    "pins": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["num"],
+        "properties": {
+          "num": { "type": ["integer", "string"] },
+          "name": { "type": "string" },
+          "aliases": { "type": "array", "items": { "type": "string" } },
+          "type": { "$ref": "#/$defs/pinRole" },
+          "role": { "$ref": "#/$defs/pinRole" },
+          "label": { "type": ["boolean", "string"] },
+          "max_voltage": { "type": "number", "exclusiveMinimum": 0 },
+          "max_current": { "type": "number", "exclusiveMinimum": 0 },
+          "output_capable": { "type": "boolean" },
+          "mount": { "const": "rail" }
+        },
+        "not": { "required": ["type", "role"] },
+        "additionalProperties": false
+      }
+    },
+    "polarity": { "type": "object", "additionalProperties": { "type": ["string", "integer"] } },
+    "footprint": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array", "prefixItems": [{ "type": "integer" }, { "type": "integer" }],
+        "minItems": 2, "maxItems": 2
+      }
+    },
+    "footprint_mm": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array", "prefixItems": [{ "type": "number" }, { "type": "number" }],
+        "minItems": 2, "maxItems": 2
+      }
+    },
+    "internal": { "$ref": "#/$defs/pairs" },
+    "switch": { "$ref": "#/$defs/pairs" },
+    "independent_switches": { "const": true },
+    "same_strip_ok": { "$ref": "#/$defs/pairs" }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "pinRole": { "enum": ["input", "output", "gpio", "power", "ground", "data", "clock", "interrupt", "address", "nc", "passive", "analog", "reset", "open_drain"] },
+    "pairs": {
+      "type": "array",
+      "items": {
+        "type": "array", "prefixItems": [{ "type": ["string", "integer"] }, { "type": ["string", "integer"] }],
+        "minItems": 2, "maxItems": 2
+      }
+    }
+  }
+}
+
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://json.schemastore.org/falco.json",
+  "type": "array",
+  "items": {
+    "$ref": "#/definitions/FalcoRule"
+  },
+  "definitions": {
+    "FalcoRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "required_engine_version": {
+          "type": "string"
+        },
+        "required_plugin_versions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/RequiredPluginVersion"
+          }
+        },
+        "macro": {
+          "type": "string"
+        },
+        "condition": {
+          "type": "string"
+        },
+        "list": {
+          "type": "string"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Item"
+          }
+        },
+        "rule": {
+          "type": "string"
+        },
+        "desc": {
+          "type": "string"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "output": {
+          "type": "string"
+        },
+        "append": {
+          "type": "boolean"
+        },
+        "priority": {
+          "$ref": "#/definitions/Priority"
+        },
+        "capture": {
+          "type": "boolean"
+        },
+        "capture_duration": {
+          "type": "integer"
+        },
+        "source": {
+          "type": "string"
+        },
+        "exceptions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Exception"
+          }
+        },
+        "override": {
+          "$ref": "#/definitions/Override"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "warn_evttypes": {
+          "type": "boolean"
+        },
+        "skip-if-unknown-filter": {
+          "type": "boolean"
+        }
+      },
+      "required": [],
+      "title": "FalcoRule"
+    },
+    "Item": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "title": "Item"
+    },
+    "Exception": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "fields": {},
+        "comps": {},
+        "values": {}
+      },
+      "required": ["name"],
+      "title": "Exception"
+    },
+    "Priority": {
+      "type": "string",
+      "enum": [
+        "EMERGENCY",
+        "ALERT",
+        "CRITICAL",
+        "ERROR",
+        "WARNING",
+        "NOTICE",
+        "INFO",
+        "INFORMATIONAL",
+        "DEBUG"
+      ],
+      "title": "Priority"
+    },
+    "OverriddenItem": {
+      "type": "string",
+      "enum": ["append", "replace"],
+      "title": "OverriddenItem"
+    },
+    "Override": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "$ref": "#/definitions/OverriddenItem"
+        },
+        "desc": {
+          "$ref": "#/definitions/OverriddenItem"
+        },
+        "condition": {
+          "$ref": "#/definitions/OverriddenItem"
+        },
+        "output": {
+          "$ref": "#/definitions/OverriddenItem"
+        },
+        "priority": {
+          "$ref": "#/definitions/OverriddenItem"
+        },
+        "enabled": {
+          "$ref": "#/definitions/OverriddenItem"
+        },
+        "exceptions": {
+          "$ref": "#/definitions/OverriddenItem"
+        },
+        "capture": {
+          "$ref": "#/definitions/OverriddenItem"
+        },
+        "capture_duration": {
+          "$ref": "#/definitions/OverriddenItem"
+        },
+        "tags": {
+          "$ref": "#/definitions/OverriddenItem"
+        },
+        "warn_evttypes": {
+          "$ref": "#/definitions/OverriddenItem"
+        },
+        "skip-if-unknown-filter": {
+          "$ref": "#/definitions/OverriddenItem"
+        }
+      },
+      "minProperties": 1,
+      "title": "Override"
+    },
+    "RequiredPluginVersion": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "alternatives": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Alternative"
+          }
+        }
+      },
+      "required": ["name", "version"],
+      "title": "RequiredPluginVersion"
+    },
+    "Alternative": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": ["name", "version"],
+      "title": "Alternative"
+    }
+  },
+  "title": "Falco rules",
+  "description": "Falco runtime security rules. See https://falco.org/docs/rules/ for documentation."
+}
+
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/hashgraph-online/skill-publish/main/schemas/skill.schema.json",
+  "title": "Hashgraph Online Skill Manifest",
+  "description": "Manifest for Registry Broker skill packages published to the HOL skills registry.",
+  "type": "object",
+  "additionalProperties": false,
+  "$defs": {
+    "scriptPermission": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["network", "filesystem"],
+      "properties": {
+        "network": {
+          "type": "boolean"
+        },
+        "filesystem": {
+          "type": "string",
+          "enum": ["read-only", "read-write"]
+        }
+      }
+    },
+    "scriptPermissionsMap": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^scripts/.+"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/scriptPermission"
+      }
+    }
+  },
+  "required": ["name", "version", "description", "homepage", "skill", "api"],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "format": "uri"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "homepage": {
+      "type": "string",
+      "format": "uri"
+    },
+    "author": {
+      "type": "string",
+      "minLength": 1
+    },
+    "license": {
+      "type": "string",
+      "minLength": 1
+    },
+    "repository": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "url"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "keywords": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "skill": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "category",
+        "api_base",
+        "protocols",
+        "capabilities",
+        "files"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "emoji": {
+          "type": "string",
+          "minLength": 1
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1
+        },
+        "api_base": {
+          "type": "string",
+          "format": "uri"
+        },
+        "protocols": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "files": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["skill", "metadata", "docs"],
+          "properties": {
+            "skill": {
+              "type": "string",
+              "format": "uri"
+            },
+            "metadata": {
+              "type": "string",
+              "format": "uri"
+            },
+            "llms": {
+              "type": "string",
+              "format": "uri"
+            },
+            "docs": {
+              "type": "string",
+              "format": "uri"
+            }
+          }
+        }
+      }
+    },
+    "api": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["base_url", "authentication", "endpoints"],
+      "properties": {
+        "base_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "authentication": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "header"],
+          "properties": {
+            "type": {
+              "type": "string",
+              "minLength": 1
+            },
+            "header": {
+              "type": "string",
+              "minLength": 1
+            },
+            "format": {
+              "type": "string"
+            }
+          }
+        },
+        "endpoints": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "rate_limits": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "integrations": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    "permissions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "scripts": {
+          "$ref": "#/$defs/scriptPermissionsMap"
+        }
+      }
+    },
+    "scriptPermissions": {
+      "$ref": "#/$defs/scriptPermissionsMap"
+    },
+    "stats": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  }
+}
+
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/suzuki-shunsuke/cmdx/pkg/domain/config",
+  "$ref": "#/$defs/Config",
+  "$defs": {
+    "Arg": {
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "usage": {
+          "type": "string"
+        },
+        "default": {
+          "type": "string"
+        },
+        "input_envs": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "script_envs": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "prompt": {
+          "$ref": "#/$defs/Prompt"
+        },
+        "validate": {
+          "items": {
+            "$ref": "#/$defs/Validate"
+          },
+          "type": "array"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "nam

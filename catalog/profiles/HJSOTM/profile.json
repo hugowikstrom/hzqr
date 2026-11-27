@@ -1,0 +1,30 @@
+{
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "id": "HJSOTM",
+  "slot": 80,
+  "type": "d080-web-openapi",
+  "name": "d080-web-openapi",
+  "description": "Slot 80: 13 training documents, mostly web-openapi; serves 3 held-out kind(s): web-openapi, web-openapi-yaml, web-pypi",
+  "codec": "B",
+  "schema": null,
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "trainingKinds": {
+    "web-openapi": 13
+  },
+  "servesKinds": [
+    "web-openapi",
+    "web-openapi-yaml",
+    "web-pypi"
+  ],
+  "dictionaries": [
+    {
+      "version": 1,
+      "file": "dict-v1.bin",
+      "bytes": 32768
+    }
+  ],
+  "created": "2026-11-27"
+}

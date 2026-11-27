@@ -1,0 +1,417 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>net.nokyan.Resources</id>
+  <name>Resources</name>
+  <name xml:lang="zh-Hant-TW">資源</name>
+  <name xml:lang="zh-Hans-CN">资源</name>
+  <name xml:lang="uz-Latn">Resurslar</name>
+  <name xml:lang="uk">Ресурси</name>
+  <name xml:lang="tr">Kaynaklar</name>
+  <name xml:lang="sv">Resurser</name>
+  <name xml:lang="sl">Viri</name>
+  <name xml:lang="ru">Ресурсы</name>
+  <name xml:lang="ro">Resurse</name>
+  <name xml:lang="pt-BR">Recursos</name>
+  <name xml:lang="pl">Zasoby</name>
+  <name xml:lang="oc">Ressorsas</name>
+  <name xml:lang="nn">Resources</name>
+  <name xml:lang="nl">Systeembronnen</name>
+  <name xml:lang="nb">Resources</name>
+  <name xml:lang="kk-Cyrl">Ресурстар</name>
+  <name xml:lang="ka">Resources</name>
+  <name xml:lang="ja">Resources</name>
+  <name xml:lang="it">Risorse</name>
+  <name xml:lang="hu">Erőforrások</name>
+  <name xml:lang="hi">रिसोर्सेज</name>
+  <name xml:lang="he">משאבים</name>
+  <name xml:lang="fr">Ressources</name>
+  <name xml:lang="fi">Resurssit</name>
+  <name xml:lang="fa">منابع</name>
+  <name xml:lang="eu">Baliabideak</name>
+  <name xml:lang="es">Resources</name>
+  <name xml:lang="eo">Resources</name>
+  <name xml:lang="en-GB">Resources</name>
+  <name xml:lang="el">Πόροι</name>
+  <name xml:lang="de">Ressourcen</name>
+  <name xml:lang="cs">Zdroje</name>
+  <name xml:lang="ca">Recursos</name>
+  <name xml:lang="bn">সম্পদ</name>
+  <name xml:lang="bg">Ресурси</name>
+  <name xml:lang="ar">موارد</name>
+  <!--Translators: The summary should be 35 characters or less according to Flathub appstream guidelines-->
+  <summary>Keep an eye on system resources</summary>
+  <summary xml:lang="zh-Hant-TW">關注系統資源</summary>
+  <summary xml:lang="zh-Hans-CN">随时关注系统资源占用</summary>
+  <summary xml:lang="uz-Latn">Tizim resurslarini kuzatib boring</summary>
+  <summary xml:lang="uk">Слідкуйте за ресурсами системи</summary>
+  <summary xml:lang="tr">Bir gözünüz hep sistem kaynaklarında olsun</summary>
+  <summary xml:lang="sv">Håll ett öga på systemresurser</summary>
+  <summary xml:lang="sl">Pozorno spremljajte sistemske vire</summary>
+  <summary xml:lang="ru">Отслеживайте системные ресурсы</summary>
+  <summary xml:lang="ro">Urmărește resursele sistemului</summary>
+  <summary xml:lang="pt-BR">Monitore os recursos do sistema</summary>
+  <summary xml:lang="pl">Monitoruj zasoby systemu</summary>
+  <summary xml:lang="oc">Gardar un uèlh sus las ressorsas del sistèma</summary>
+  <summary xml:lang="nn">Hald auge med systemressurser</summary>
+  <summary xml:lang="nl">Monitor uw systeembronnen en -processen</summary>
+  <summary xml:lang="nb">Hold øye med systemresurser</summary>
+  <summary xml:lang="kk-Cyrl">Жүйелік ресурстарды бақылап отыру</summary>
+  <summary xml:lang="ka">თვალყურის დევნება სისტემურ რესურსებზე</summary>
+  <summary xml:lang="ja">システムリソースを監視</summary>
+  <summary xml:lang="hu">Tartsa szemmel a rendszer erőforrásait</summary>
+  <summary xml:lang="hi">सिस्टम संसाधनों पर नज़र रखें</summary>
+  <summary xml:lang="he">להשגיח על משאבי המערכת</summary>
+  <summary xml:lang="fr">Surveiller les ressources du système</summary>
+  <summary xml:lang="fi">Tarkkaile järjestelmän resursseja</summary>
+  <summary xml:lang="fa">نگاهی به منابع سامانه</summary>
+  <summary xml:lang="eu">Begiratu sistemaren baliabideak</summary>
+  <summary xml:lang="es">Monitoree los recursos del sistema</summary>
+  <summary xml:lang="eo">Observu viajn sistemresursojn</summary>
+  <summary xml:lang="en-GB">Keep an eye on system resources</summary>
+  <summary xml:lang="el">Παρακολουθήστε τους πόρους του συστήματος</summary>
+  <summary xml:lang="de">Systemressourcen im Auge behalten</summary>
+  <summary xml:lang="cs">Udržujte kontrolu nad systémovými zdroji</summary>
+  <summary xml:lang="ca">Controleu els recursos del sistema</summary>
+  <summary xml:lang="bn">সিস্টেম সম্পদ পর্যবেক্ষণ করুন</summary>
+  <summary xml:lang="bg">Наблюдение на системните ресурси</summary>
+  <summary xml:lang="ar">راقب موارد النظام عن كثب</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <requires>
+    <display_length compare="ge">360</display_length>
+  </requires>
+  <recommends>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <control>touch</control>
+  </recommends>
+  <description>
+    <p>
+      Resources allows you to check the utilization of your system resources and control your running processes and apps. It’s designed to be user-friendly and feel right at home on a modern desktop by using GNOME’s libadwaita.
+    </p>
+    <p xml:lang="zh-Hant-TW">《資源》讓您能檢視系統資源的使用情況，並管理正在執行的程序與應用程式。此工具採用 GNOME libadwaita 框架，以使用者友善為設計核心，完美融入現代化桌面環境。</p>
+    <p xml:lang="zh-Hans-CN">资源可让您查看系统资源的使用情况，并控制正在运行的应用与进程。其通过使用 GNOME 的 libadwaita 使其设计为用户友好且易于在现代桌面上使用。</p>
+    <p xml:lang="uz-Latn">Resurslar dasturi sizga tizim resurslaridan foydalanishni tekshirish hamda ishlayotgan jarayon va ilovalaringizni boshqarish imkonini beradi. U GNOME’ning libadwaita dasturidan foydalangan holda qulay va zamonaviy ish stolida o‘zingizni uydagidek his qilishingiz uchun mo‘ljallangan.</p>
+    <p xml:lang="uk">'Ресурси' дозволяє вам перевірити утилізацію ресурсів вашої системи і контролювати запущені процеси та додатки. Цей додаток створено бути зручним для користувача і гарно виглядати на сучасних робочих столах, дякуючи бібліотеці libadwaita від GNOME.</p>
+    <p xml:lang="tr">Kaynaklar; sistem kaynaklarınızın kullanımını gözlemenizi, çalışan süreçleri ve uygulamaları denetlemenizi sağlar. GNOME libadwaita kullanılarak sizi evinizde hissettirecek ve kullanıcı dostu olacak biçimde tasarlanmıştır.</p>
+    <p xml:lang="sv">Resurser låter dig kontrollera användandet av ditt system och styra dina körande processer och program. Det är designat för att vara användarvänligt och kännas som hemma på ett modernt skrivbord genom att använda GNOMEs libadwaita.</p>
+    <p xml:lang="sl">Viri vam omogočajo, da preverite izkoriščenost sistemskih virov in nadzirate tekoče procese in programe. Zasnovan je uporabniku prijazno in se počuti kot doma na sodobnem namizju z uporabo programa libadwaita v GNOME.</p>
+    <p xml:lang="ru">Приложение позволяет вам проверять использование системных ресурсов и контролировать запущенные процессы и приложения. Оно разработано так, чтобы быть удобным для пользователя и чувствовать себя как дома на современном рабочем столе благодаря использованию библиотеки GNOME libadwaita.</p>
+    <p xml:lang="ro">Resurse permite verificarea utilizării resurselor sistemului și controlarea proceselor și aplicațiilor în execuție. Este proiectat să fie ușor de utilizat și să se integreze perfect într-un spațiu de lucru modern, folosind libadwaita de la GNOME.</p>
+    <p xml:lang="pt-BR">Recursos permite que você verifique a utilização dos recursos do seu sistema e controle os processos e aplicativos em execução. É projetado para ter uma interface amigável e se encaixar em um desktop moderno, usando Libadwaita do GNOME.</p>
+    <p xml:lang="pl">Zasoby umożliwiają monitorowanie wykorzystania zasobów systemowych oraz zarządzanie uruchomionymi procesami i aplikacjami. Program został zaprojektowany z myślą o wygodzie użytkownika i płynnie integruje się ze współczesnym środowiskiem graficznym dzięki wykorzystaniu biblioteki libadwaita od GNOME.</p>
+    <p xml:lang="oc">Resorsas vos permet de verificar l'utilizacion de las resorsas de vòstre sistèma e de contrarotlar vòstres processus e aplicacions en cors. Es concebut per èsser convivial e per s'integrar naturalament a un burèu modèrne en utilizant libadwaita de GNOME.</p>
+    <p xml:lang="nn">Resources lèt deg sjekke forbruket av systemressursene dine og handsama køyrande prosessar og appar. Han er utvikla for å vera brukarvenleg og å høyre heime på eit moderne skrivebord ved å bruke GNOMEs libadwaita.</p>
+    <p xml:lang="nl">Met behulp van Systeembronnen kunt u het gebruik van uw systeembronnen nauwkeurig monitoren. Daarnaast kunt u alle processen en toepassingen beheren. Gebruiksvriendelijkheid staat hoog in het vaandel en qua vormgeving past de toepassing - dankzij GNOME’s libadwaita - uitstekend in een moderne werkomgeving.</p>
+    <p xml:lang="nb">Resources lar deg sjekke forbruket av systemresursene dine og håndtere kjørende prosesser og apper. Den er utviklet for å være brukervennlig og å høre hjemme på et moderne skrivebord ved å bruke GNOMEs libadwaita.</p>
+    <p xml:lang="kk-Cyrl">Ресурстар қолданбасы жүйелік ресурстардың пайдаланылуын тексеруге және орындалып жатқан процестер мен қолданбаларды басқаруға мүмкіндік береді. Ол GNOME libadwaita кітапханасын қолдану арқылы заманауи жұмыс үстелінде пайдаланушыға ыңғайлы әрі үйлесімді болуы үшін жасалған.</p>
+    <p xml:lang="ka">Resources საშუალებას გაძლევთ, თვალყური ადევნოთ თქვენი სისტემური რესურსების დატვირთვას და აკონტროლოთ გაშვებული აპლიკაციები და პროცესები. ის შეიქმნა, რომ ჰქონდეს მეგობრული ინტერფესი და თავი მოხერხებულად იგრძნოთ. ის GNOME-ის libadwaita-ს იყენებს.</p>
+    <p xml:lang="ja">Resource を使うことで、お使いのシステムのリソース使用率をチェックしたり、実行中のプロセスやアプリをコントロールすることができます。Resource は、GNOME の libadwaita を使用することで、ユーザーフレンドリーでモダンなデスクトップ上では心地よく使用できるように設計されています。</p>
+    <p xml:lang="hu">Az Erőforrások lehetővé teszi a rendszererőforrások kihasználtságának ellenőrzését, valamint a futó folyamatok és alkalmazások vezérlését. Úgy tervezték, hogy felhasználóbarát legyen, és a GNOME libadwaita programkönyvtárának köszönhetően otthonosan érezze benne magát egy modern asztali környezetben.</p>
+    <p xml:lang="hi">रिसोर्सेज आपको अपने सिस्टम संसाधनों के उपयोग की जांच करने और आपकी चल रही प्रक्रियाओं और अनुप्रयोगों को नियंत्रित करने की अनुमति देता है। इसे गनोम के libadwaita का उपयोग करके उपयोगकर्ता के अनुकूल और आधुनिक डेस्कटॉप पर घर जैसा अनुभव देने के लिए डिज़ाइन किया गया है।</p>
+    <p xml:lang="he">„משאבים” מאפשרת לך לבדוק את ניצולת משאבי המערכת שלך ולשלוט בתהליכים והיישומים הפעילים. הוא תוכנן להיות ידידותי למשתמשים ולהעניק תחושה ביתית בשולחן עבודה מודרני על ידי שימוש ב־libadwaita מבית GNOME.</p>
+    <p xml:lang="fr">Resources vous permet de vérifier l’utilisation des ressources de votre système et de contrôler les processus et applications en cours d’exécution. Il est conçu pour être convivial grâce à l’utilisation de la bibliothèque GNOME libadwaita.</p>
+    <p xml:lang="fi">Resurssit mahdollistaa järjestelmän resurssien käytön tarkkailemisen sekä käynnissä olevien prosessien ja sovellusten hallinnan. Se on helppokäyttöinen, ja se on kuin kotonaan modernilla työpöydällä Gnomen libadwaitaa käyttäen.</p>
+    <p xml:lang="fa">منابع می‌گذارد استفاده از منابع سامانه‌تان را بررسی کرده و کاره‌ها و فرایندهای در حال اجرا را وابپایید. این برنامه با استفاده از libadwiataی گنوم برای کاربرپسند بودن و دادن حس بودن در خانه روی میزکارهای نوین طرّاحی شده.</p>
+    <p xml:lang="eu">Baliabideak aplikazioari esker, zure sistemaren baliabideen erabilera monitorizatu dezakezu eta exekuzioan dauden prozesuak eta aplikazioak kontrolatu ditzakezu. Erabilerraza izateko diseinatuta dago eta ongi integratzen da GNOMEren mahaigain modernoarekin.</p>
+    <p xml:lang="es">Resources te permite comprobar la utilización de los recursos de tu sistema y controlar los procesos y aplicaciones en ejecución. Está diseñado para ser fácil de usar y sentirse como en casa en un escritorio moderno utilizando libadwaita de GNOME.</p>
+    <p xml:lang="eo">Resources permesas al vi kontroli la utiligon de viaj sistemresursoj kaj kontroli viajn kurantajn procezojn kaj programojn. Ĝi estas desegnita por esti uzantamika kaj bone integriĝi en modernan labortablon uzante GNOME-an libadwaita.</p>
+    <p xml:lang="en-GB">Resources allows you to check the utilisation of your system resources and control your running processes and apps. It’s designed to be user-friendly and feel right at home on a modern desktop by using GNOME’s libadwaita.</p>
+    <p xml:lang="el">Το «Πόροι» σάς επιτρέπει να ελέγχετε τη χρήση των πόρων του συστήματός σας και να διαχειρίζεστε τις εκτελούμενες διεργασίες και εφαρμογές. Είναι σχεδιασμένο να είναι φιλικό προς τον χρήστη και να εναρμονίζεται πλήρως με μια σύγχρονη επιφάνεια εργασίας, χρησιμοποιώντας το libadwaita του GNOME.</p>
+    <p xml:lang="de">Ressourcen ermöglicht es Ihnen, die Auslastung Ihrer Systemressourcen zu überwachen und Ihre laufenden Prozesse und Anwendungen zu kontrollieren. Dank GNOMEs libadwaita ist Ressourcen einfach verständlich und passt somit perfekt in einen modernen Desktop.</p>
+    <p xml:lang="cs">Aplikace Zdroje umožňuje sledovat využití vašich systémových zdrojů a ovládat běžící procesy a aplikace. Je navržena tak, aby byla uživatelsky přívětivá a zapadala do moderního prostředí, s využitím libadwaita od GNOME.</p>
+    <p xml:lang="ca">El Recursos us permet comprovar la utilització dels recursos del vostre sistema i controlar els vostres processos i aplicacions en execució. Està dissenyat per a ser fàcil d'utilitzar i sentir-se com a casa en un escriptori modern utilitzant la llibreria libadwaita del GNOME.</p>
+    <p xml:lang="bn">সম্পদ আপনাকে আপনার সিস্টেমের সম্পদ ব্যবহার পরীক্ষা করতে এবং চলমান প্রক্রিয়া এবং অ্যাপগুলি নিয়ন্ত্রণ করতে দেয়। এটি ব্যবহারকারী-বান্ধব এবং আধুনিক ডেস্কটপে GNOME-এর libadwaita ব্যবহার করে বাড়ির মতো অনুভব করার জন্য ডিজাইন করা হয়েছে।</p>
+    <p xml:lang="bg">„Ресурси“ ви позволява да наблюдавате използването на системните ресурси и да контролирате работещите процеси и програми. Програмата е проектирана да е лесна за използване и да се чувствате като у дома си в модерна работна среда, като използва libadwaita на GNOME.</p>
+    <p xml:lang="ar">يتيح لك «موارد» التحقق من مدى استعمال موارد نظامك والتحكم في العمليات والتطبيقات قيد التشغيل. صُمِّم ليكون سهل الاستخدام ومتآلفًا مع سطح المكتب الحديث عبر استخدام مكتبة أدوايتا من جنوم.</p>
+    <p>
+      Resources supports monitoring the following components:
+    </p>
+    <p xml:lang="zh-Hant-TW">《資源》支援監控以下電腦元件：</p>
+    <p xml:lang="zh-Hans-CN">资源支持监控以下组件：</p>
+    <p xml:lang="uz-Latn">Resurslar quyidagi tarkibiy qismlarni kuzatishni qo‘llab-quvvatlaydi:</p>
+    <p xml:lang="uk">'Ресурси' підтримує моніторинг наступних компонентів:</p>
+    <p xml:lang="tr">Kaynaklar aşağıdaki bileşenlerin izlenmesini destekler:</p>
+    <p xml:lang="sv">Resurser stöder övervakning av följande komponenter:</p>
+    <p xml:lang="sl">Viri podpirajo nadzor naslednjih komponent:</p>
+    <p xml:lang="ru">Приложение поддерживает мониторинг следующих компонентов:</p>
+    <p xml:lang="ro">Resurse permite supravegherea următoarelor componente:</p>
+    <p xml:lang="pt-BR">Recursos suporta o monitoramento dos seguintes componentes:</p>
+    <p xml:lang="pl">Zasoby umożliwiają monitorowanie następujących komponentów:</p>
+    <p xml:lang="oc">Ressorsas pren en carga la susvelhança dels compausants seguents :</p>
+    <p xml:lang="nn">Resources kan overvaka dei fylgjande komponentane:</p>
+    <p xml:lang="nl">Systeembronnen heeft ondersteuning voor de volgende items:</p>
+    <p xml:lang="nb">Resources kan overvåke de følgende komponenter:</p>
+    <p xml:lang="kk-Cyrl">Ресурстар қолданбасы келесі компоненттердің мониторингін қолдайды:</p>
+    <p xml:lang="ka">Resources-ს შეუძლია შემდეგი კომპონენტების მონიტორინგი:</p>
+    <p xml:lang="ja">Resources は以下の項目のモニタリングに対応:</p>
+    <p xml:lang="it">Risorse supporta il monitoraggio delle seguenti componenti:</p>
+    <p xml:lang="hu">Az Erőforrások a következő összetevők felügyeletét támogatja:</p>
+    <p xml:lang="hi">संसाधन निम्नलिखित घटकों की निगरानी का समर्थन करते हैं:</p>
+    <p xml:lang="he">„משאבים” תומכת בהשגחה על הרכיבים הבאים:</p>
+    <p xml:lang="fr">Ressources prend en charge la surveillance des composants suivants :</p>
+    <p xml:lang="fi">Resurssit tukee seuraavien komponenttien tarkkailun:</p>
+    <p xml:lang="fa">منابع از پایش مولّفه‌های زیر پشتیبانی می‌کند:</p>
+    <p xml:lang="eu">Baliabideak aplikazioak honako osagaiak monitorizatzea ahalbidetzen du:</p>
+    <p xml:lang="es">Resources soporta el monitoreo de los siguientes componentes:</p>
+    <p xml:lang="eo">Resources subtenas monitoradon de la jenaj komponantoj:</p>
+    <p xml:lang="en-GB">Resources supports monitoring the following components:</p>
+    <p xml:lang="el">Το «Πόροι» υποστηρίζει την παρακολούθηση των ακόλουθων στοιχείων:</p>
+    <p xml:lang="de">Ressourcen unterstützt das Überwachen folgender Komponenten:</p>
+    <p xml:lang="cs">Aplikace Zdroje podporuje sledování následujících komponent:</p>
+    <p xml:lang="ca">El Recursos suporta el seguiment dels següents components:</p>
+    <p xml:lang="bn">সম্পদ নিম্নলিখিত উপাদানগুলি পর্যবেক্ষণ সমর্থন করে:</p>
+    <p xml:lang="bg">„Ресурси“ поддържа наблюдаване на следните компоненти:</p>
+    <p xml:lang="ar">يدعم «موارد» مراقبة المكونات التالية:</p>
+    <ul>
+      <li>CPU</li>
+      <li xml:lang="zh-Hant-TW">CPU</li>
+      <li xml:lang="zh-Hans-CN">处理器</li>
+      <li xml:lang="uz-Latn">CPU</li>
+      <li xml:lang="uk">Процесору</li>
+      <li xml:lang="tr">İşlemci</li>
+      <li xml:lang="sv">Processor</li>
+      <li xml:lang="sl">CPE</li>
+      <li xml:lang="ru">ЦП</li>
+      <li xml:lang="ro">CPU</li>
+      <li xml:lang="pt-BR">CPU</li>
+      <li xml:lang="pl">CPU</li>
+      <li xml:lang="oc">CPU</li>
+      <li xml:lang="nn">CPU</li>
+      <li xml:lang="nl">CPU</li>
+      <li xml:lang="nb">CPU</li>
+      <li xml:lang="kk-Cyrl">Процессор</li>
+      <li xml:lang="kab">CPU</li>
+      <li xml:lang="ka">CPU</li>
+      <li xml:lang="ja">CPU</li>
+      <li xml:lang="it">CPU</li>
+      <li xml:lang="hu">CPU</li>
+      <li xml:lang="hi">सीपीयू</li>
+      <li xml:lang="he">מעבד</li>
+      <li xml:lang="fr">CPU</li>
+      <li xml:lang="fi">Suoritin</li>
+      <li xml:lang="fa">پردازنده</li>
+      <li xml:lang="eu">PUZa</li>
+      <li xml:lang="es">CPU</li>
+      <li xml:lang="eo">CPU</li>
+      <li xml:lang="en-GB">CPU</li>
+      <li xml:lang="el">CPU</li>
+      <li xml:lang="de">CPU</li>
+      <li xml:lang="cs">CPU</li>
+      <li xml:lang="ca">CPU</li>
+      <li xml:lang="bn">সিপিইউ</li>
+      <li xml:lang="bg">Процесор</li>
+      <li xml:lang="ar">المُعالج</li>
+      <li>Memory</li>
+      <li xml:lang="zh-Hant-TW">記憶體</li>
+      <li xml:lang="zh-Hans-CN">内存</li>
+      <li xml:lang="uz-Latn">Xotira</li>
+      <li xml:lang="uk">Оперативна пам'ять</li>
+      <li xml:lang="tr">Bellek</li>
+      <li xml:lang="sv">Minne</li>
+      <li xml:lang="sl">Pomnilnik</li>
+      <li xml:lang="ru">Память</li>
+      <li xml:lang="ro">Memoria</li>
+      <li xml:lang="pt-BR">Memória</li>
+      <li xml:lang="pl">Pamięć</li>
+      <li xml:lang="oc">Memòria</li>
+      <li xml:lang="nn">Minne</li>
+      <li xml:lang="nl">Geheugen</li>
+      <li xml:lang="nb">Minne</li>
+      <li xml:lang="kk-Cyrl">Жады</li>
+      <li xml:lang="kab">Takatut</li>
+      <li xml:lang="ka">მეხსიერება</li>
+      <li xml:lang="ja">メモリー</li>
+      <li xml:lang="it">Memoria</li>
+      <li xml:lang="hu">Memória</li>
+      <li xml:lang="hi">मेमोरी</li>
+      <li xml:lang="he">זיכרון</li>
+      <li xml:lang="fr">Mémoire</li>
+      <li xml:lang="fi">Muisti</li>
+      <li xml:lang="fa">حافظه</li>
+      <li xml:lang="eu">Memoria</li>
+      <li xml:lang="es">Memoria</li>
+      <li xml:lang="eo">Memoro</li>
+      <li xml:lang="en-GB">Memory</li>
+      <li xml:lang="el">Μνήμη</li>
+      <li xml:lang="de">Arbeitsspeicher</li>
+      <li xml:lang="cs">Paměť</li>
+      <li xml:lang="ca">Memòria</li>
+      <li xml:lang="bn">মেমোরি</li>
+      <li xml:lang="bg">Памет</li>
+      <li xml:lang="ar">الذاكرة</li>
+      <li>GPU</li>
+      <li xml:lang="zh-Hant-TW">GPU</li>
+      <li xml:lang="zh-Hans-CN">显卡</li>
+      <li xml:lang="uz-Latn">GPU</li>
+      <li xml:lang="uk">Відеокарта</li>
+      <li xml:lang="tr">Ekran Kartı</li>
+      <li xml:lang="sv">GPU</li>
+      <li xml:lang="sl">GPE</li>
+      <li xml:lang="ru">Видеоадаптер</li>
+      <li xml:lang="ro">GPU</li>
+      <li xml:lang="pt-BR">GPU</li>
+      <li xml:lang="pl">GPU</li>
+      <li xml:lang="oc">GPU</li>
+      <li xml:lang="nn">GPU</li>
+      <li xml:lang="nl">GPU</li>
+      <li xml:lang="nb">GPU</li>
+      <li xml:lang="kk-Cyrl">Видео процессор</li>
+      <li xml:lang="kab">GPU</li>
+      <li xml:lang="ka">GPU</li>
+      <li xml:lang="ja">GPU</li>
+      <li xml:lang="it">GPU</li>
+      <li xml:lang="hu">GPU</li>
+      <li xml:lang="hi">जीपीयू</li>
+      <li xml:lang="he">מעבד גרפי</li>
+      <li xml:lang="fr">GPU</li>
+      <li xml:lang="fi">Näytönohjain</li>
+      <li xml:lang="fa">شتاب‌دهندهٔ گرافیکی</li>
+      <li xml:lang="eu">PUGa</li>
+      <li xml:lang="es">GPU</li>
+      <li xml:lang="eo">GPU</li>
+      <li xml:lang="en-GB">GPU</li>
+      <li xml:lang="el">GPU</li>
+      <li xml:lang="de">GPU</li>
+      <li xml:lang="cs">GPU</li>
+      <li xml:lang="ca">GPU</li>
+      <li xml:lang="bn">জিপিইউ</li>
+      <li xml:lang="bg">Видеокарта</li>
+      <li xml:lang="ar">معالج الرسوميات</li>
+      <li>Network Interfaces</li>
+      <li xml:lang="zh-Hant-TW">網路介面</li>
+      <li xml:lang="zh-Hans-CN">网络接口</li>
+      <li xml:lang="uz-Latn">Tarmoq interfeyslari</li>
+      <li xml:lang="uk">Мережевих інтерфейсів</li>
+      <li xml:lang="tr">Ağ Arayüzleri</li>
+      <li xml:lang="sv">Nätverksgränssnitt</li>
+      <li xml:lang="sl">Omrežni vmesniki</li>
+      <li xml:lang="ru">Сетевые интерфейсы</li>
+      <li xml:lang="ro">Interfețe de rețea</li>
+      <li xml:lang="pt-BR">Interfaces de rede</li>
+      <li xml:lang="pl">Interfejsy sieciowe</li>
+      <li xml:lang="oc">Interfàcias ret</li>
+      <li xml:lang="nn">Nettverksgrensesnitt</li>
+      <li xml:lang="nl">Netwerkinterfaces</li>
+      <li xml:lang="nb">Nettverksgrensesnitt</li>
+      <li xml:lang="kk-Cyrl">Желілік интерфейстер</li>
+      <li xml:lang="kab">Igrudmawen n uzeṭṭa</li>
+      <li xml:lang="ka">ქსელის ინტერფეისები</li>
+      <li xml:lang="ja">ネットワークインターフェイス</li>
+      <li xml:lang="it">Interfacce di rete</li>
+      <li xml:lang="hu">Hálózati csatolók</li>
+      <li xml:lang="hi">नेटवर्क इंटरफेस</li>
+      <li xml:lang="he">מנשקי רשת</li>
+      <li xml:lang="fr">Interfaces réseau</li>
+      <li xml:lang="fi">Verkkoliitännät</li>
+      <li xml:lang="fa">میاناهای شبکه</li>
+      <li xml:lang="eu">Sareko interfazeak</li>
+      <li xml:lang="es">Interfaces de red</li>
+      <li xml:lang="eo">Retinterfacoj</li>
+      <li xml:lang="en-GB">Network Interfaces</li>
+      <li xml:lang="el">Διασυνδέσεις Δικτύου</li>
+      <li xml:lang="de">Netzwerkschnittstellen</li>
+      <li xml:lang="cs">Síťová rozhraní</li>
+      <li xml:lang="ca">Interfícies de xarxa</li>
+      <li xml:lang="bn">নেটওয়ার্ক ইন্টারফেস</li>
+      <li xml:lang="bg">Мрежови интерфейси</li>
+      <li xml:lang="ar">واجهات الشبكة</li>
+      <li>Storage Devices</li>
+      <li xml:lang="zh-Hant-TW">儲存裝置</li>
+      <li xml:lang="zh-Hans-CN">存储设备</li>
+      <li xml:lang="uz-Latn">Xotira qurilmalari</li>
+      <li xml:lang="uk">Накопичувачів даних</li>
+      <li xml:lang="tr">Depolama Aygıtları</li>
+      <li xml:lang="sv">Lagringsenheter</li>
+      <li xml:lang="sl">Naprave za shranjevanje</li>
+      <li xml:lang="ru">Устройства хранения</li>
+      <li xml:lang="ro">Dispozitive de stocare</li>
+      <li xml:lang="pt-BR">Dispositivos de Armazenamento</li>
+      <li xml:lang="pl">Urządzenia do przechowywania danych</li>
+      <li xml:lang="oc">Periferics d’estocatge</li>
+      <li xml:lang="nn">Lagringseiningar</li>
+      <li xml:lang="nl">Opslagapparaten</li>
+      <li xml:lang="nb">Lagringsenheter</li>
+      <li xml:lang="kk-Cyrl">Сақтау құрылғылары</li>
+      <li xml:lang="ka">საცავის მოწყობილობები</li>
+      <li xml:lang="ja">ストレージデバイス</li>
+      <li xml:lang="it">Dispositivi di archiviazione</li>
+      <li xml:lang="hu">Tárolóeszközök</li>
+      <li xml:lang="hi">स्टोरेज उपकरण</li>
+      <li xml:lang="he">התקני אחסון</li>
+      <li xml:lang="fr">Disques</li>
+      <li xml:lang="fi">Tallennustilalaitteet</li>
+      <li xml:lang="fa">افزاره‌های ذخیره‌سازی</li>
+      <li xml:lang="eu">Biltegiratze-gailuak</li>
+      <li xml:lang="es">Dispositivos de almacenamiento</li>
+      <li xml:lang="eo">Stokadaparatoj</li>
+      <li xml:lang="en-GB">Storage Devices</li>
+      <li xml:lang="el">Συσκευές Αποθήκευσης</li>
+      <li xml:lang="de">Datenträger</li>
+      <li xml:lang="cs">Úložiště</li>
+      <li xml:lang="ca">Dispositius d'emmagatzematge</li>
+      <li xml:lang="bn">স্টোরেজ ডিভাইস</li>
+      <li xml:lang="bg">Устройства за съхранение</li>
+      <li xml:lang="ar">أجهزة التخزين</li>
+      <li>Batteries</li>
+      <li xml:lang="zh-Hant-TW">電池</li>
+      <li xml:lang="zh-Hans-CN">电池</li>
+      <li xml:lang="uz-Latn">Batareyalar</li>
+      <li xml:lang="uk">Акумулятори</li>
+      <li xml:lang="tr">Piller</li>
+      <li xml:lang="sv">Batterier</li>
+      <li xml:lang="sl">Baterije</li>
+      <li xml:lang="ru">Батареи</li>
+      <li xml:lang="ro">Baterii</li>
+      <li xml:lang="pt-BR">Baterias</li>
+      <li xml:lang="pl">Baterie</li>
+      <li xml:lang="oc">Batariás</li>
+      <li xml:lang="nn">Batteri</li>
+      <li xml:lang="nl">Accu’s</li>
+      <li xml:lang="nb">Batterier</li>
+      <li xml:lang="kk-Cyrl">Батареялар</li>
+      <li xml:lang="ka">ელემენტები</li>
+      <li xml:lang="ja">バッテリー</li>
+      <li xml:lang="hu">Akkumulátorok</li>
+      <li xml:lang="he">סוללות</li>
+      <li xml:lang="fr">Batteries</li>
+      <li xml:lang="fi">Akut</li>
+      <li xml:lang="fa">باتری‌ها</li>
+      <li xml:lang="eu">Bateriak</li>
+      <li xml:lang="es">Baterías</li>
+      <li xml:lang="eo">Baterioj</li>
+      <li xml:lang="en-GB">Batteries</li>
+      <li xml:lang="el">Μπαταρίες</li>
+      <li xml:lang="de">Akkus</li>
+      <li xml:lang="cs">Baterie</li>
+      <li xml:lang="ca">Bateries</li>
+      <li xml:lang="bn">ব্যাটারি</li>
+      <li xml:lang="bg">Батерии</li>
+      <li xml:lang="ar">البطاريات</li>
+    </ul>
+  </description>
+  <url type="homepage">https://apps.gnome.org/app/net.nokyan.Resources/</url>
+  <url type="contribute">https://welcome.gnome.org/app/Resources/</url>
+  <url type="bugtracker">https://github.com/nokyan/resources/issues</url>
+  <url type="vcs-browser">https://github.com/nokyan/resources</url>
+  <url type="translate">https://l10n.gnome.org/module/resources/</url>
+  <url type="donation">https://nokyan.net/donate</url>
+  <url type="contact">https://nokyan.net</url>
+  <content_rating type="oars-1.1"/>
+  <developer id="net.nokyan">
+    <name translate="no">nokyan</name>
+  </developer>
+  <update_contact>hello@nokyan.net</update_contact>
+  <translation type="gettext">resources</translation>
+  <launchable type="desktop-id">net.nokyan.Resources.desktop</launchable>
+  <branding>
+    <color type="primary" scheme_preference="light">#94c4ff</color>
+    <color type="primary" scheme_preference="dark">#2d5e9a</color>
+  </branding>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/nokyan/resources/main/data/resources/screenshots/1.png</image>
+      <caption>Apps page in light theme</caption>
+      <caption xml:lang="zh-Hant-TW">應用程式頁面（淺色主題）</caption>
+      <caption xml:lang="zh-Hans-CN">亮色主题的应用页面</caption>
+      <captio

@@ -1,0 +1,30 @@
+{
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "id": "QZFEXG",
+  "slot": 4,
+  "type": "d004-fhir-json",
+  "name": "d004-fhir-json",
+  "description": "Slot 4: 29 training documents, mostly fhir-json; serves 2 held-out kind(s): fhir-json, fhir-xml",
+  "codec": "B",
+  "schema": null,
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "trainingKinds": {
+    "fhir-json": 26,
+    "fhir-xml": 3
+  },
+  "servesKinds": [
+    "fhir-json",
+    "fhir-xml"
+  ],
+  "dictionaries": [
+    {
+      "version": 1,
+      "file": "dict-v1.bin",
+      "bytes": 32768
+    }
+  ],
+  "created": "2026-11-27"
+}

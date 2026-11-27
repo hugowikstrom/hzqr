@@ -1,0 +1,29 @@
+{
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "id": "FWCL3U",
+  "slot": 60,
+  "type": "d060-catalog-docs",
+  "name": "d060-catalog-docs",
+  "description": "Slot 60: 140 training documents, mostly catalog-docs; serves 2 held-out kind(s): catalog-docs, repo-testdata",
+  "codec": "B",
+  "schema": null,
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "trainingKinds": {
+    "catalog-docs": 140
+  },
+  "servesKinds": [
+    "catalog-docs",
+    "repo-testdata"
+  ],
+  "dictionaries": [
+    {
+      "version": 1,
+      "file": "dict-v1.bin",
+      "bytes": 32768
+    }
+  ],
+  "created": "2026-11-27"
+}

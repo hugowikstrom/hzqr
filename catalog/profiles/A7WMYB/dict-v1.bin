@@ -1,0 +1,1232 @@
+---
+title: NEL header
+short-title: NEL
+slug: Web/HTTP/Reference/Headers/NEL
+page-type: http-header
+status:
+  - experimental
+browser-compat: http.headers.NEL
+sidebar: http
+---
+
+{{SeeCompatTable}}
+
+The HTTP **`NEL`** {{Glossary("response header")}} is used to configure network request logging.
+
+<table class="properties">
+  <tbody>
+    <tr>
+      <th scope="row">Header type</th>
+      <td>{{Glossary("Response header")}}</td>
+    </tr>
+  </tbody>
+</table>
+
+## Syntax
+
+```http
+NEL: { "report_to": "name_of_reporting_group", "max_age": 12345, "include_subdomains": false, "success_fraction": 0.0, "failure_fraction": 1.0 }
+```
+
+## Specifications
+
+{{Specifications}}
+
+## Browser compatibility
+
+{{Compat}}
+
+## See also
+
+- [Network Error Logging (NEL) explainer](/en-US/docs/Web/HTTP/Guides/Network_Error_Logging)
+
+---
+title: Age header
+short-title: Age
+slug: Web/HTTP/Reference/Headers/Age
+page-type: http-header
+browser-compat: http.headers.Age
+sidebar: http
+---
+
+The HTTP **`Age`** {{Glossary("response header")}} indicates the time in seconds for which an object was in a proxy cache.
+
+The header value is usually close to zero.
+If the value is `0`, the object was probably fetched from the origin server; otherwise, the value is usually calculated as a difference between the proxy's current date and the {{HTTPHeader("Date")}} general header included in the HTTP response.
+
+<table class="properties">
+  <tbody>
+    <tr>
+      <th scope="row">Header type</th>
+      <td>{{Glossary("Response header")}}</td>
+    </tr>
+  </tbody>
+</table>
+
+## Syntax
+
+```http
+Age: <delta-seconds>
+```
+
+## Directives
+
+- `<delta-seconds>`
+  - : A non-negative integer that represents the time in seconds for which the object was in a proxy cache.
+
+## Examples
+
+```http
+Age: 24
+```
+
+## Specifications
+
+{{Specifications}}
+
+## Browser compatibility
+
+{{Compat}}
+
+## See also
+
+- {{HTTPHeader("Cache-Control")}}
+- {{HTTPHeader("Expires")}}
+
+---
+title: From header
+short-title: From
+slug: Web/HTTP/Reference/Headers/From
+page-type: http-header
+browser-compat: http.headers.From
+sidebar: http
+---
+
+The HTTP **`From`** {{Glossary("request header")}} contains an Internet email address for an administrator who controls an automated user agent.
+
+If you are running a robotic user agent (a web crawler, for example), the `From` header must be sent in requests so you can be contacted if problems occur, such as a bot sending excessive, unwanted, or invalid requests.
+
+> [!WARNING]
+> You must not use the `From` header for access control or authentication.
+
+<table class="properties">
+  <tbody>
+    <tr>
+      <th scope="row">Header type</th>
+      <td>{{Glossary("Request header")}}</td>
+    </tr>
+    <tr>
+      <th scope="row">{{Glossary("Forbidden request header")}}</th>
+      <td>No</td>
+    </tr>
+  </tbody>
+</table>
+
+## Syntax
+
+```http
+From: <email>
+```
+
+## Directives
+
+- `<email>`
+  - : A machine-usable email address.
+
+## Examples
+
+```http
+From: webmaster@example.org
+```
+
+## Specifications
+
+{{Specifications}}
+
+## Browser compatibility
+
+{{Compat}}
+
+## See also
+
+- {{HTTPHeader("Host")}}
+
+---
+title: Allow header
+short-title: Allow
+slug: Web/HTTP/Reference/Headers/Allow
+page-type: http-header
+spec-urls: https://httpwg.org/specs/rfc9110.html#field.allow
+sidebar: http
+---
+
+The HTTP **`Allow`** {{Glossary("response header")}} lists the set of [request methods](/en-US/docs/Web/HTTP/Reference/Methods) supported by a resource.
+This header must be sent if the server responds with a {{HTTPStatus("405", "405 Method Not Allowed")}} status code to indicate which request methods can be used instead.
+An empty `Allow` value indicates that the resource allows no request methods, which might occur temporarily for a given resource.
+
+<table class="properties">
+  <tbody>
+    <tr>
+      <th scope="row">Header type</th>
+      <td>{{Glossary("Response header")}}</td>
+    </tr>
+  </tbody>
+</table>
+
+## Syntax
+
+```http
+Allow: <http-methods>
+```
+
+## Directives
+
+- `<http-methods>`
+  - : A comma-separated list of allowed request methods supported by a resource.
+
+## Examples
+
+```http
+Allow: GET, POST, HEAD
+```
+
+## Specifications
+
+{{Specifications}}
+
+## See also
+
+- {{HTTPStatus("405", "405 Method Not Allowed")}} status code
+- {{HTTPHeader("Server")}}
+- {{HTTPMethod("OPTIONS")}}
+
+---
+title: Host header
+short-title: Host
+slug: Web/HTTP/Reference/Headers/Host
+page-type: http-header
+browser-compat: http.headers.Host
+sidebar: http
+---
+
+The HTTP **`Host`** {{Glossary("request header")}} specifies the host and port number of the server to which the request is being sent.
+
+If no port is included, the default port for the service requested is implied (e.g., `443` for an HTTPS URL, and `80` for an HTTP URL).
+
+A `Host` header field must be sent in all HTTP/1.1 request messages.
+A {{HTTPStatus("400", "400 Bad Request")}} status code may be sent to any HTTP/1.1 request message that lacks or contains more than one `Host` header field.
+
+<table class="properties">
+  <tbody>
+    <tr>
+      <th scope="row">Header type</th>
+      <td>{{Glossary("Request header")}}</td>
+    </tr>
+    <tr>
+      <th scope="row">{{Glossary("Forbidden request header")}}</th>
+      <td>Yes</td>
+    </tr>
+  </tbody>
+</table>
+
+## Syntax
+
+```http
+Host: <host>:<port>
+```
+
+## Directives
+
+- `<host>`
+  - : The domain name of the server (for virtual hosting).
+- `<port>` {{optional_inline}}
+  - : TCP port number on which the server is listening.
+
+## Examples
+
+```http
+Host: developer.mozilla.org
+```
+
+## Specifications
+
+{{Specifications}}
+
+## Browser compatibility
+
+{{Compat}}
+
+## See also
+
+- {{HTTPStatus("400")}}
+- {{HTMLElement("base")}}
+
+---
+title: Access-Control-Request-Method header
+short-title: Access-Control-Request-Method
+slug: Web/HTTP/Reference/Headers/Access-Control-Request-Method
+page-type: http-header
+browser-compat: http.headers.Access-Control-Request-Method
+sidebar: http
+---
+
+The HTTP **`Access-Control-Request-Method`** {{Glossary("request header")}} is used by browsers when issuing a {{glossary("preflight request")}} to let the server know which [HTTP method](/en-US/docs/Web/HTTP/Reference/Methods) will be used when the actual request is made.
+This header is necessary because the preflight request is always an {{HTTPMethod("OPTIONS")}} and doesn't use the same method as the actual request.
+
+<table class="properties">
+  <tbody>
+    <tr>
+      <th scope="row">Header type</th>
+      <td>{{Glossary("Request header")}}</td>
+    </tr>
+    <tr>
+      <th scope="row">{{Glossary("Forbidden request header")}}</th>
+      <td>Yes</td>
+    </tr>
+  </tbody>
+</table>
+
+## Syntax
+
+```http
+Access-Control-Request-Method: <method>
+```
+
+## Directives
+
+- `<method>`
+  - : An [HTTP request method](/en-US/docs/Web/HTTP/Reference/Methods); for example, {{HTTPMethod("GET")}}, {{HTTPMethod("POST")}}, or {{HTTPMethod("DELETE")}}.
+
+## Examples
+
+```http
+Access-Control-Request-Method: POST
+```
+
+## Specifications
+
+{{Specifications}}
+
+## Browser compatibility
+
+{{Compat}}
+
+## See also
+
+- {{HTTPHeader("Access-Control-Request-Headers")}}
+
+---
+title: Available-Dictionary header
+short-title: Available-Dictionary
+slug: Web/HTTP/Reference/Headers/Available-Dictionary
+page-type: http-header
+status:
+  - experimental
+browser-compat: http.headers.Available-Dictionary
+sidebar: http
+---
+
+{{SeeCompatTable}}
+
+The HTTP **`Available-Dictionary`** request header allows the browser to specify the best matching dictionary it has to allow the server to use {{glossary("Compression Dictionary Transport")}} for a resource request.
+
+Clients can send an `Available-Dictionary` header when they support `dcb` or `dcz` encodings. The header is a colon-surrounded base-64 encoded SHA-256 {{glossary("Hash_function", "hash")}} of the dictionary contents.
+
+See the [Compression Dictionary Transport guide](/en-US/docs/Web/HTTP/Guides/Compression_dictionary_transport) for more information.
+
+## Syntax
+
+```http
+Available-Dictionary: :<base64-hash>:
+```
+
+## Directives
+
+- `<base64-hash>`
+  - : A base-64 encoded SHA-256 {{glossary("Hash_function", "hash")}} of the dictionary contents.
+
+## Examples
+
+```http
+Accept-Encoding: gzip, br, zstd, dcb, dcz
+Available-Dictionary: :pZGm1Av0IEBKARczz7exkNYsZb8LzaMrV7J32a2fFG4=:
+```
+
+## Specifications
+
+{{Specifications}}
+
+## Browser compatibility
+
+{{Compat}}
+
+## See also
+
+- [Compression Dictionary Transport guide](/en-US/docs/Web/HTTP/Guides/Compression_dictionary_transport)
+- {{HTTPHeader("Use-As-Dictionary")}}
+- {{HTTPHeader("Dictionary-ID")}}
+
+---
+title: Alt-Used header
+short-title: Alt-Used
+slug: Web/HTTP/Reference/Headers/Alt-Used
+page-type: http-header
+spec-urls: https://datatracker.ietf.org/doc/html/rfc7838
+sidebar: http
+---
+
+The HTTP **`Alt-Used`** {{Glossary("request header")}} is used to identify the alternative service in use, just as the {{HTTPHeader("Host")}} HTTP header field identifies the host and port of the origin.
+
+The is intended to allow alternative services to detect loops, differentiate traffic for purposes of load balancing, and generally to ensure that it is possible to identify the intended destination of traffic, since introducing this information after a protocol is in use has proven to be problematic.
+
+When a client uses an alternative service for a request, it can indicate this to the server using the `Alt-Used` HTTP header.
+
+<table class="properties">
+  <tbody>
+    <tr>
+      <th scope="row">Header type</th>
+      <td>{{Glossary("Request header")}}</td>
+    </tr>
+    <tr>
+      <th scope="row">{{Glossary("Forbidden request header")}}</th>
+      <td>No</td>
+    </tr>
+  </tbody>
+</table>
+
+## Syntax
+
+```http
+Alt-Used: <host>:<port>
+```
+
+## Directives
+
+- `<host>`
+  - : The domain name of the server.
+- `<port>` {{optional_inline}}
+  - : The TCP port number on which the server is listening.
+
+## Examples
+
+```http
+Alt-Used: alternate.example.net
+```
+
+## Specifications
+
+{{Specifications}}
+
+## See also
+
+- {{HTTPHeader("Alt-Svc")}}
+- {{HTTPHeader("Host")}}
+
+---
+title: Access-Control-Request-Headers header
+short-title: Access-Control-Request-Headers
+slug: Web/HTTP/Reference/Headers/Access-Control-Request-Headers
+page-type: http-header
+browser-compat: http.headers.Access-Control-Request-Headers
+sidebar: http
+---
+
+The HTTP **`Access-Control-Request-Headers`** {{Glossary("request header")}} is used by browsers when issuing a {{glossary("preflight request")}} to let the server know which [HTTP headers](/en-US/docs/Web/HTTP/Reference/Headers) the client might send when the actual request is made (such as with {{domxref("Window/fetch", "fetch()")}} or {{domxref("XMLHttpRequest.setRequestHeader()")}}). The complementary server-side header of {{HTTPHeader("Access-Control-Allow-Headers")}} will answer this browser-side header.
+
+<table class="properties">
+  <tbody>
+    <tr>
+      <th scope="row">Header type</th>
+      <td>{{Glossary("Request header")}}</td>
+    </tr>
+    <tr>
+      <th scope="row">{{Glossary("Forbidden request header")}}</th>
+      <td>Yes</td>
+    </tr>
+  </tbody>
+</table>
+
+## Syntax
+
+```http
+Access-Control-Request-Headers: <header-name>,<header-name>,…
+```
+
+## Directives
+
+- `<header-name>`
+  - : A sorted list of unique, comma-separated, lowercase [HTTP headers](/en-US/docs/Web/HTTP/Reference/Headers) that are included in the request.
+
+## Examples
+
+```http
+Access-Control-Request-Headers: content-type,x-pingother
+```
+
+## Specifications
+
+{{Specifications}}
+
+## Browser compatibility
+
+{{Compat}}
+
+## See also
+
+- {{HTTPHeader("Access-Control-Request-Method")}}
+
+---
+title: Content-Length header
+short-title: Content-Length
+slug: Web/HTTP/Reference/Headers/Content-Length
+page-type: http-header
+browser-compat: http.headers.Content-Length
+sidebar: http
+---
+
+The HTTP **`Content-Length`** header indicates the size, in bytes, of the message body sent to the recipient.
+
+`Content-Length` is limited in that the message size must be known up front, before sending the headers, which is a problem when content is dynamically generated or streamed.
+
+- In HTTP/1.0, it is required.
+- In HTTP/1.1, it could be replaced with {{httpheader("Transfer-Encoding", "Transfer-Encoding: chunked")}} for responses sent out in parts as its size is calculated.
+- In HTTP/2, `Content-Length` is redundant, because the content length may be inferred from DATA frames. It may still be included for backwards compatibility.
+
+<table class="properties">
+  <tbody>
+    <tr>
+      <th scope="row">Header type</th>
+      <td>
+        {{Glossary("Request header")}},
+        {{Glossary("Response header")}},
+        {{Glossary("Content header")}}
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">{{Glossary("Forbidden request header")}}</th>
+      <td>Yes</td>
+    </tr>
+    <tr>
+      <th scope="row">
+        {{Glossary("CORS-safelisted response header")}}
+      </th>
+      <td>Yes</td>
+    </tr>
+  </tbody>
+</table>
+
+## Syntax
+
+```http
+Content-Length: <length>
+```
+
+## Directives
+
+- `<length>`
+  - : The length in octets.
+
+## Specifications
+
+{{Specifications}}
+
+## Browser compatibility
+
+{{Compat}}
+
+## See also
+
+- {{HTTPHeader("Transfer-Encoding")}}
+
+---
+title: Accept-CH header
+short-title: Accept-CH
+slug: Web/HTTP/Reference/Headers/Accept-CH
+page-type: http-header
+browser-compat: http.headers.Accept-CH
+sidebar: http
+---
+
+{{securecontext_header}}
+
+The HTTP **`Accept-CH`** {{Glossary("response header")}} may be set by a server to specify which [client hint](/en-US/docs/Web/HTTP/Guides/Client_hints) headers should be included by the client in subsequent requests.
+To ensure client hints are sent reliably, the `Accept-CH` header should be persisted for all secure requests.
+
+<table class="properties">
+  <tbody>
+    <tr>
+      <th scope="row">Header type</th>
+      <td>{{Glossary("Response header")}}</td>
+    </tr>
+    <tr>
+      <th scope="row">
+        {{Glossary("CORS-safelisted response header")}}
+      </th>
+      <td>No</td>
+    </tr>
+  </tbody>
+</table>
+
+## Syntax
+
+```http
+Accept-CH: <client-hints-headers>
+
+// Client hint headers in a comma-separated list
+Accept-CH: <ch-header-one>, <ch-header-two>
+```
+
+## Examples
+
+### Client hint response headers
+
+The following response headers indicate that the server accepts `Sec-CH-Viewport-Width` and `Sec-CH-Width` [device client hints](/en-US/docs/Web/HTTP/Guides/Client_hints#device_client_hints) in subsequent requests.
+The {{HTTPHeader("Vary")}} header indicates which values were used to [vary the response](/en-US/docs/Web/HTTP/Guides/Client_hints#caching_and_client_hints) based on the accepted client hints.
+
+```http
+Accept-CH: Sec-CH-Viewport-Width, Sec-CH-Width
+Vary: Sec-CH-Viewport-Width, Sec-CH-Width
+```
+
+## Specifications
+
+{{Specifications}}
+
+## Browser compatibility
+
+{{Compat}}
+
+## See also
+
+- {{HTTPHeader("Vary")}}
+
+---
+title: Observe-Browsing-Topics header
+short-title: Observe-Browsing-Topics
+slug: Web/HTTP/Reference/Headers/Observe-Browsing-Topics
+page-type: http-header
+status:
+  - deprecated
+  - non-standard
+browser-compat: http.headers.Observe-Browsing-Topics
+sidebar: http
+---
+
+{{non-standard_header}}
+
+> [!WARNING]
+> This feature is currently opposed by two browser vendors. See the [Standards positions](/en-US/docs/Web/API/Topics_API#standards_positions) section for details of opposition.
+
+The HTTP **`Observe-Browsing-Topics`** {{Glossary("response header")}} is used to mark topics of interest inferred from a calling site's URL (i.e., the site where the ad tech {{HTMLElement("iframe")}} is embedded) as observed in the response to a request generated by a feature that enables the Topics API.
+The browser will subsequently use those topics to calculate top topics for the current user for future epochs.
+
+<table class="properties">
+  <tbody>
+    <tr>
+      <th scope="row">Header type</th>
+      <td>
+        {{Glossary("Response header")}}
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+## Syntax
+
+```http
+Observe-Browsing-Topics: ?1
+```
+
+### Directives
+
+- `?1`
+  - : A character sequence declaring that topics of interest inferred from a calling site's URL (i.e., the site where the ad tech `<iframe>` is embedded) are marked as observed. The browser will subsequently use those topics to calculate topics of interest for a user for future epochs.
+
+## Specifications
+
+This feature is not part of an official standard, although it is specified in the [Topics API Unofficial Proposal Draft](https://patcg-individual-drafts.github.io/topics/).
+
+## Browser compatibility
+
+{{Compat}}
+
+## See also
+
+- [Topics API](/en-US/docs/Web/API/Topics_API)
+
+---
+title: Cross-Origin-Resource-Policy (CORP) header
+short-title: Cross-Origin-Resource-Policy
+slug: Web/HTTP/Reference/Headers/Cross-Origin-Resource-Policy
+page-type: http-header
+browser-compat: http.headers.Cross-Origin-Resource-Policy
+sidebar: http
+---
+
+The HTTP **`Cross-Origin-Resource-Policy`** {{Glossary("response header")}} (CORP) indicates that the browser should block [`no-cors`](/en-US/docs/Web/API/RequestInit#no-cors) cross-origin or cross-site requests to the given resource.
+
+It specifies resource owner's policy for what sites/origins should be allowed to load this resource.
+
+<table class="properties">
+  <tbody>
+    <tr>
+      <th scope="row">Header type</th>
+      <td>{{Glossary("Response header")}}</td>
+    </tr>
+  </tbody>
+</table>
+
+## Syntax
+
+```http
+Cross-Origin-Resource-Policy: same-site | same-origin | cross-origin
+```
+
+### Directives
+
+- `same-site`
+  - : Resources can only be loaded from the same site.
+
+- `same-origin`
+  - : Resources can only be loaded from the same origin.
+
+- `cross-origin`
+  - : Resources can be loaded by any other origin/website.
+
+## Examples
+
+For more examples, see https://resourcepolicy.fyi/.
+
+### Disallowing cross-origin no-cors requests
+
+The `Cross-Origin-Resource-Policy` header below will cause compatible user agents to disallow cross-origin no-cors requests:
+
+```http
+Cross-Origin-Resource-Policy: same-origin
+```
+
+## Specifications
+
+{{Specifications}}
+
+## Browser compatibility
+
+{{Compat}}
+
+## See also
+
+- [Cross-Origin Resource Policy (CORP) explainer](/en-US/docs/Web/Security/Practical_implementation_guides/CORP)
+- [Consider deploying Cross-Origin Resource Policy](https://resourcepolicy.fyi/)
+- {{HTTPHeader("Cross-Origin-Embedder-Policy")}}
+- {{HTTPHeader("Access-Control-Allow-Origin")}}
+
+---
+title: Max-Forwards header
+short-title: Max-Forwards
+slug: Web/HTTP/Reference/Headers/Max-Forwards
+page-type: http-header
+spec-urls: https://httpwg.org/specs/rfc9110.html#field.max-forwards
+sidebar: http
+---
+
+The HTTP **`Max-Forwards`** {{Glossary("request header")}} is used with the {{HTTPMethod("TRACE")}} and {{HTTPMethod("OPTIONS")}} method to limit the number of nodes (usually {{Glossary("Proxy_server", "proxies")}}) that the request goes through.
+
+Its value is an integer indicating the _maximum amount_ of nodes it must visit.
+At each node, the value is decremented and the request is forwarded to the next node until the destination is reached or the received value of `Max-Forwards` is zero.
+The request is then sent back (excluding sensitive headers where appropriate) as the body of a {{HTTPStatus("200")}} response.
+This allows the client to see what is being received at the other end of the request chain (the {{HTTPHeader("Via")}} header is of particular interest) for testing or diagnostic purposes.
+
+If the `Max-Forwards` header is not present in a `TRACE` or `OPTIONS` request, a node will assume that there is no maximum number of forwards.
+
+<table class="properties">
+  <tbody>
+    <tr>
+      <th scope="row">Header type</th>
+      <td>{{Glossary("Request header")}}</td>
+    </tr>
+    <tr>
+      <th scope="row">{{Glossary("Forbidden request header")}}</th>
+      <td>No</td>
+    </tr>
+  </tbody>
+</table>
+
+## Syntax
+
+```http
+Max-Forwards: <integer>
+```
+
+## Examples
+
+```http
+Max-Forwards: 0
+Max-Forwards: 10
+```
+
+## Specifications
+
+{{Specifications}}
+
+## Browser compatibility
+
+This feature is neither targeted at, nor implemented in, browsers.
+
+## See also
+
+- {{HTTPMethod("TRACE")}} method
+- {{HTTPMethod("OPTIONS")}} method
+- {{HTTPStatus("405", "405 Method Not Allowed")}}
+
+---
+title: Access-Control-Max-Age header
+short-title: Access-Control-Max-Age
+slug: Web/HTTP/Reference/Headers/Access-Control-Max-Age
+page-type: http-header
+browser-compat: http.headers.Access-Control-Max-Age
+sidebar: http
+---
+
+The HTTP **`Access-Control-Max-Age`** {{Glossary("response header")}} indicates how long the results of a {{glossary("preflight request")}} (that is, the information contained in the {{HTTPHeader("Access-Control-Allow-Methods")}} and {{HTTPHeader("Access-Control-Allow-Headers")}} headers) can be cached.
+
+<table class="properties">
+  <tbody>
+    <tr>
+      <th scope="row">Header type</th>
+      <td>{{Glossary("Response header")}}</td>
+    </tr>
+  </tbody>
+</table>
+
+## Syntax
+
+```http
+Access-Control-Max-Age: <delta-seconds>
+```
+
+## Directives
+
+- `<delta-seconds>`
+  - : Maximum number of seconds for which the results can be cached as an unsigned non-negative integer.
+    Firefox [caps this at 24 hours](https://searchfox.org/firefox-main/source/netwerk/protocol/http/nsCORSListenerProxy.cpp#1393) (86400 seconds).
+    Chromium (prior to v76) [caps at 10 minutes](https://source.chromium.org/chromium/chromium/src/+/main:services/network/public/cpp/cors/preflight_result.cc;drc=52002151773d8cd9ffc5f557cd7cc880fddcae3e;l=36) (600 seconds).
+    Chromium (starting in v76) [caps at 2 hours](https://source.chromium.org/chromium/chromium/src/+/main:services/network/public/cpp/cors/preflight_result.cc;drc=49e7c0b4886cac1f3d09dc046bd528c9c811a0fa;l=31) (7200 seconds).
+    The default value is 5 seconds.
+
+## Examples
+
+Cache results of a preflight request for 10 minutes:
+
+```http
+Access-Control-Max-Age: 600
+```
+
+## Specifications
+
+{{Specifications}}
+
+## Browser compatibility
+
+{{Compat}}
+
+## See also
+
+- {{HTTPHeader("Access-Control-Allow-Headers")}}
+- {{HTTPHeader("Access-Control-Allow-Methods")}}
+
+---
+title: Access-Control-Allow-Methods header
+short-title: Access-Control-Allow-Methods
+slug: Web/HTTP/Reference/Headers/Access-Control-Allow-Methods
+page-type: http-header
+browser-compat: http.headers.Access-Control-Allow-Methods
+sidebar: http
+---
+
+The HTTP **`Access-Control-Allow-Methods`** {{Glossary("response header")}} specifies one or more [HTTP request methods](/en-US/docs/Web/HTTP/Reference/Methods) allowed when accessing a resource in response to a {{glossary("preflight request")}}.
+
+<table class="properties">
+  <tbody>
+    <tr>
+      <th scope="row">Header type</th>
+      <td>{{Glossary("Response header")}}</td>
+    </tr>
+  </tbody>
+</table>
+
+## Syntax
+
+```http
+Access-Control-Allow-Methods: <method>, <method>, …
+Access-Control-Allow-Methods: *
+```
+
+## Directives
+
+- `<method>`
+  - : A comma-separated list of the allowed request methods. `GET`, `HEAD`, and `POST` are always allowed, regardless of whether they are specified in this header, as they are defined as [CORS-safelisted method](https://fetch.spec.whatwg.org/#cors-safelisted-method)s.
+- `*` (wildcard)
+  - : All HTTP methods.
+    It has this meaning only for requests without credentials (requests without [HTTP cookies](/en-US/docs/Web/HTTP/Guides/Cookies) or HTTP authentication information). In requests with credentials, it is
+    treated as the literal method name `*` without special semantics.
+
+## Examples
+
+```http
+Access-Control-Allow-Methods: PUT, DELETE
+Access-Control-Allow-Methods: *
+```
+
+## Specifications
+
+{{Specifications}}
+
+## Browser compatibility
+
+{{Compat}}
+
+## See also
+
+- {{HTTPHeader("Access-Control-Allow-Origin")}}
+- {{HTTPHeader("Access-Control-Expose-Headers")}}
+- {{HTTPHeader("Access-Control-Allow-Headers")}}
+- {{HTTPHeader("Access-Control-Request-Method")}}
+- [HTTP request methods](/en-US/docs/Web/HTTP/Reference/Methods)
+
+---
+title: Accept-Ranges header
+short-title: Accept-Ranges
+slug: Web/HTTP/Reference/Headers/Accept-Ranges
+page-type: http-header
+browser-compat: http.headers.Accept-Ranges
+sidebar: http
+---
+
+The HTTP **`Accept-Ranges`** {{Glossary("response header")}} is used by the server to advertise its support for [range requests](/en-US/docs/Web/HTTP/Guides/Range_requests), allowing clients to request part or several parts of a resource.
+The value of this header indicates the unit that can be used to define a range.
+
+For example, a response with an `Accept-Ranges` header indicates that the server is capable of _resuming_ an interrupted download instead of a client restarting the transfer in full.
+
+<table class="properties">
+  <tbody>
+    <tr>
+      <th scope="row">Header type</th>
+      <td>{{Glossary("Response header")}}</td>
+    </tr>
+  </tbody>
+</table>
+
+## Syntax
+
+```http
+Accept-Ranges: <range-unit>
+Accept-Ranges: none
+```
+
+## Directives
+
+- `<range-unit>`
+  - : The range unit that the server supports, although `bytes` is the only range unit formally defined by {{RFC("7233")}}.
+    Range units are registered in the [HTTP Range Unit Registry](https://www.iana.org/assignments/http-parameters#range-units).
+- `none`
+  - : No range unit is supported.
+    This is equivalent to omitting the header and is, therefore, rarely used.
+    This value was used in legacy browsers to disable or remove the pause buttons in the download manager if servers had no support for range requests.
+
+## Examples
+
+```http
+Accept-Ranges: bytes
+```
+
+## Specifications
+
+{{Specifications}}
+
+## Browser compatibility
+
+{{Compat}}
+
+## See also
+
+- [HTTP range requests](/en-US/docs/Web/HTTP/Guides/Range_requests) guide
+- [HTTP conditional requests](/en-US/docs/Web/HTTP/Guides/Conditional_requests) guide
+- {{HTTPHeader("Range")}}, {{HTTPHeader("If-Range")}} request headers
+- [IANA HTTP Range Unit Registry](https://www.iana.org/assignments/http-parameters#range-units)
+
+---
+title: Date header
+short-title: Date
+slug: Web/HTTP/Reference/Headers/Date
+page-type: http-header
+browser-compat: http.headers.Date
+sidebar: http
+---
+
+The HTTP **`Date`** {{Glossary("request header", "request")}} and {{Glossary("response header")}} contains the date and time at which the message originated.
+
+<table class="properties">
+  <tbody>
+    <tr>
+      <th scope="row">Header type</th>
+      <td>
+        {{Glossary("Request header")}},
+        {{Glossary("Response header")}}
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">{{Glossary("Forbidden request header")}}</th>
+      <td>Yes</td>
+    </tr>
+  </tbody>
+</table>
+
+## Syntax
+
+```http
+Date: <day-name>, <day> <month> <year> <hour>:<minute>:<second> GMT
+```
+
+## Directives
+
+- `<day-name>`
+  - : One of `Mon`, `Tue`, `Wed`, `Thu`, `Fri`, `Sat`, or `Sun` (case-sensitive).
+- `<day>`
+  - : 2 digit day number, e.g., "04" or "23".
+- `<month>`
+  - : One of `Jan`, `Feb`, `Mar`, `Apr`, `May`, `Jun`, `Jul`, `Aug`, `Sep`, `Oct`, `Nov`, `Dec` (case sensitive).
+- `<year>`
+  - : 4 digit year number, e.g., "1990" or "2016".
+- `<hour>`
+  - : 2 digit hour number, e.g., "09" or "23".
+- `<minute>`
+  - : 2 digit minute number, e.g., "04" or "59".
+- `<second>`
+  - : 2 digit second number, e.g., "04" or "59".
+- GMT
+  - : Greenwich Mean Time. HTTP dates are always expressed in GMT, never in local time.
+
+## Examples
+
+### Response with a Date header
+
+The following HTTP message is a successful `200` status, with a `Date` header showing the time the message originated.
+Other headers are omitted for brevity:
+
+```http
+HTTP/1.1 200
+Content-Type: text/html
+Date: Tue, 29 Oct 2024 16:56:32 GMT
+
+<html lang="en-US" …
+```
+
+### Attempting to set the field value in JavaScript
+
+The `Date` header is a {{Glossary("Forbidden request header")}}, so this code cannot set the message `Date` field:
+
+```js example-bad
+fetch("https://httpbin.org/get", {
+  headers: {
+    Date: new Date().toUTCString(),
+  },
+});
+```
+
+## Specifications
+
+{{Specifications}}
+
+## Browser compatibility
+
+{{Compat}}
+
+## See also
+
+- {{HTTPHeader("Age")}}
+
+---
+title: Early-Data header
+short-title: Early-Data
+slug: Web/HTTP/Reference/Headers/Early-Data
+page-type: http-header
+status:
+  - experimental
+browser-compat: http.headers.Early-Data
+sidebar: http
+---
+
+{{SeeCompatTable}}
+
+The HTTP **`Early-Data`** {{Glossary("request header")}} is set by an intermediary to indicate that the request has been conveyed in TLS early data, and also indicates that the intermediary understands the {{HTTPStatus("425", "425 Too Early")}} status code.
+
+If a client has interacted with a server recently, early data (also known as zero round-trip time (0-RTT) data) allows the client to send data to a server in the first round trip of a connection, without waiting for the TLS [handshake](/en-US/docs/Glossary/TCP_handshake) to complete.
+This reduces latency for repeat connections between a client and server, but has security implications, as early data is susceptible to replay attacks.
+
+The `Early-Data` header is **not** set by the originator of the request (i.e., a browser).
+
+<table class="properties">
+  <tbody>
+    <tr>
+      <th scope="row">Header type</th>
+      <td>{{Glossary("Request header")}}</td>
+    </tr>
+    <tr>
+      <th scope="row">{{Glossary("Forbidden request header")}}</th>
+      <td>No</td>
+    </tr>
+  </tbody>
+</table>
+
+## Syntax
+
+```http
+Early-Data: 1
+```
+
+## Examples
+
+### A GET request with an Early-Data header
+
+A client that wants to use early data can send HTTP requests immediately after sending the TLS `ClientHello`.
+Sending a request in early data implies that the client is willing to retry a request in response to a {{HTTPStatus("425", "425 Too Early")}} status code, so the `Early-Data` header is not included:
+
+```http
+GET /resource HTTP/1.1
+Host: example.com
+```
+
+An intermediary that forwards a request prior to the completion of the TLS handshake with its client sends it with the `Early-Data` header set to `1`:
+
+```http
+GET /resource HTTP/1.1
+Host: example.com
+Early-Data: 1
+```
+
+## Specifications
+
+{{Specifications}}
+
+## Browser compatibility
+
+{{Compat}}
+
+## See also
+
+- {{HTTPStatus("425", "425 Too Early")}}
+- [Replay Attacks on 0-RTT](https://www.rfc-editor.org/info/rfc8446/#appendix-E.5)
+
+---
+title: "Content-Security-Policy: font-src directive"
+short-title: font-src
+slug: Web/HTTP/Reference/Headers/Content-Security-Policy/font-src
+page-type: http-csp-directive
+browser-compat: http.headers.Content-Security-Policy.font-src
+sidebar: http
+---
+
+The HTTP {{HTTPHeader("Content-Security-Policy")}} (CSP)
+**`font-src`** directive specifies
+valid sources for fonts loaded using {{cssxref("@font-face")}}.
+
+<table class="properties">
+  <tbody>
+    <tr>
+      <th scope="row">CSP version</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th scope="row">Directive type</th>
+      <td>{{Glossary("Fetch directive")}}</td>
+    </tr>
+    <tr>
+      <th scope="row">{{CSP("default-src")}} fallback</th>
+      <td>
+        Yes. If this directive is absent, the user agent will look for the
+        <code>default-src</code> directive.
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+## Syntax
+
+```http
+Content-Security-Policy: font-src 'none';
+Content-Security-Policy: font-src <source-expression-list>;
+```
+
+This directive may have one of the following values:
+
+- `'none'`
+  - : No resources of this type may be loaded. The single quotes are mandatory.
+- `<source-expression-list>`
+  - : A space-separated list of _source expression_ values. Resources of this type may be loaded if they match any of the given source expressions. For this directive, the following source expression values are applicable:
+    - [`<host-source>`](/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy#host-source)
+    - [`<scheme-source>`](/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy#scheme-source)
+    - [`'self'`](/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy#self)
+
+## Examples
+
+### Violation cases
+
+Given this CSP header:
+
+```http
+Content-Security-Policy: font-src https://example.com/
+```
+
+The following font resource loading is blocked and won't load:
+
+```html
+<style>
+  @font-face {
+    font-family: "MyFont";
+    src: url("https://not-example.com/font");
+  }
+  body {
+    font-family: "MyFont";
+  }
+</style>
+```
+
+## Specifications
+
+{{Specifications}}
+
+## Browser compatibility
+
+{{Compat}}
+
+## See also
+
+- {{HTTPHeader("Content-Security-Policy")}}
+- {{cssxref("@font-face")}}
+
+---
+title: "Content-Security-Policy: manifest-src directive"
+short-title: manifest-src
+slug: Web/HTTP/Reference/Headers/Content-Security-Policy/manifest-src
+page-type: http-csp-directive
+browser-compat: http.headers.Content-Security-Policy.manifest-src
+sidebar: http
+---
+
+The HTTP
+{{HTTPHeader("Content-Security-Policy")}} **`manifest-src`**
+directive specifies which [manifest](/en-US/docs/Web/Progressive_web_apps/Manifest) can be applied
+to the resource.
+
+<table class="properties">
+  <tbody>
+    <tr>
+      <th scope="row">CSP version</th>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th scope="row">Directive type</th>
+      <td>{{Glossary("Fetch directive")}}</td>
+    </tr>
+    <tr>
+      <th scope="row">{{CSP("default-src")}} fallback<

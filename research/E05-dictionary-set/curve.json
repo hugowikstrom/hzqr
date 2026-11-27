@@ -1,0 +1,641 @@
+[
+ {
+  "K": 1,
+  "median": 595,
+  "total": 234211,
+  "gain": 17.931034482758623,
+  "fallback": 73,
+  "dict": "C134",
+  "seed": "fhir"
+ },
+ {
+  "K": 2,
+  "median": 489,
+  "total": 205681,
+  "gain": 32.55172413793104,
+  "fallback": 61,
+  "dict": "C014",
+  "seed": "fhir"
+ },
+ {
+  "K": 3,
+  "median": 489,
+  "total": 185491,
+  "gain": 32.55172413793104,
+  "fallback": 57,
+  "dict": "C115",
+  "seed": "fhir"
+ },
+ {
+  "K": 4,
+  "median": 452,
+  "total": 178896,
+  "gain": 37.6551724137931,
+  "fallback": 46,
+  "dict": "C142",
+  "seed": "fhir"
+ },
+ {
+  "K": 5,
+  "median": 452,
+  "total": 172474,
+  "gain": 37.6551724137931,
+  "fallback": 1,
+  "dict": "C029",
+  "seed": "testdata"
+ },
+ {
+  "K": 6,
+  "median": 452,
+  "total": 169994,
+  "gain": 37.6551724137931,
+  "fallback": 1,
+  "dict": "C083",
+  "seed": "fhir"
+ },
+ {
+  "K": 7,
+  "median": 445,
+  "total": 168415,
+  "gain": 38.62068965517241,
+  "fallback": 1,
+  "dict": "C075",
+  "seed": "fhir"
+ },
+ {
+  "K": 8,
+  "median": 445,
+  "total": 166853,
+  "gain": 38.62068965517241,
+  "fallback": 1,
+  "dict": "C148",
+  "seed": "catalog"
+ },
+ {
+  "K": 9,
+  "median": 437,
+  "total": 165491,
+  "gain": 39.724137931034484,
+  "fallback": 1,
+  "dict": "C105",
+  "seed": "fhir"
+ },
+ {
+  "K": 10,
+  "median": 434,
+  "total": 164187,
+  "gain": 40.137931034482754,
+  "fallback": 1,
+  "dict": "C132",
+  "seed": "fhir"
+ },
+ {
+  "K": 11,
+  "median": 418,
+  "total": 163081,
+  "gain": 42.344827586206904,
+  "fallback": 1,
+  "dict": "C031",
+  "seed": "examples"
+ },
+ {
+  "K": 12,
+  "median": 418,
+  "total": 161996,
+  "gain": 42.344827586206904,
+  "fallback": 1,
+  "dict": "C124",
+  "seed": "catalog"
+ },
+ {
+  "K": 13,
+  "median": 410,
+  "total": 160989,
+  "gain": 43.44827586206896,
+  "fallback": 1,
+  "dict": "C140",
+  "seed": "fhir"
+ },
+ {
+  "K": 14,
+  "median": 409,
+  "total": 160126,
+  "gain": 43.58620689655173,
+  "fallback": 1,
+  "dict": "C147",
+  "seed": "catalog"
+ },
+ {
+  "K": 15,
+  "median": 405,
+  "total": 159268,
+  "gain": 44.13793103448276,
+  "fallback": 1,
+  "dict": "C091",
+  "seed": "fhir"
+ },
+ {
+  "K": 16,
+  "median": 403,
+  "total": 158449,
+  "gain": 44.41379310344827,
+  "fallback": 1,
+  "dict": "C089",
+  "seed": "fhir"
+ },
+ {
+  "K": 17,
+  "median": 386,
+  "total": 157633,
+  "gain": 46.758620689655174,
+  "fallback": 1,
+  "dict": "C085",
+  "seed": "fhir"
+ },
+ {
+  "K": 18,
+  "median": 386,
+  "total": 156916,
+  "gain": 46.758620689655174,
+  "fallback": 1,
+  "dict": "C032",
+  "seed": "testdata"
+ },
+ {
+  "K": 19,
+  "median": 386,
+  "total": 156215,
+  "gain": 46.758620689655174,
+  "fallback": 1,
+  "dict": "C060",
+  "seed": "catalog"
+ },
+ {
+  "K": 20,
+  "median": 386,
+  "total": 155539,
+  "gain": 46.758620689655174,
+  "fallback": 1,
+  "dict": "C058",
+  "seed": "testdata"
+ },
+ {
+  "K": 21,
+  "median": 386,
+  "total": 154888,
+  "gain": 46.758620689655174,
+  "fallback": 1,
+  "dict": "C118",
+  "seed": "fhir"
+ },
+ {
+  "K": 22,
+  "median": 375,
+  "total": 154248,
+  "gain": 48.275862068965516,
+  "fallback": 1,
+  "dict": "C106",
+  "seed": "testdata"
+ },
+ {
+  "K": 23,
+  "median": 364,
+  "total": 153621,
+  "gain": 49.793103448275865,
+  "fallback": 1,
+  "dict": "C095",
+  "seed": "testdata"
+ },
+ {
+  "K": 24,
+  "median": 364,
+  "total": 153003,
+  "gain": 49.793103448275865,
+  "fallback": 1,
+  "dict": "C119",
+  "seed": "fhir"
+ },
+ {
+  "K": 25,
+  "median": 363,
+  "total": 152411,
+  "gain": 49.93103448275862,
+  "fallback": 1,
+  "dict": "C068",
+  "seed": "fhir"
+ },
+ {
+  "K": 26,
+  "median": 362,
+  "total": 151827,
+  "gain": 50.06896551724138,
+  "fallback": 1,
+  "dict": "C044",
+  "seed": "testdata"
+ },
+ {
+  "K": 27,
+  "median": 358,
+  "total": 151305,
+  "gain": 50.62068965517241,
+  "fallback": 1,
+  "dict": "C139",
+  "seed": "fhir"
+ },
+ {
+  "K": 28,
+  "median": 351,
+  "total": 150806,
+  "gain": 51.58620689655172,
+  "fallback": 1,
+  "dict": "C051",
+  "seed": "testdata"
+ },
+ {
+  "K": 29,
+  "median": 351,
+  "total": 150317,
+  "gain": 51.58620689655172,
+  "fallback": 1,
+  "dict": "C048",
+  "seed": "testdata"
+ },
+ {
+  "K": 30,
+  "median": 351,
+  "total": 149852,
+  "gain": 51.58620689655172,
+  "fallback": 1,
+  "dict": "C078",
+  "seed": "fhir"
+ },
+ {
+  "K": 31,
+  "median": 346,
+  "total": 149392,
+  "gain": 52.275862068965516,
+  "fallback": 1,
+  "dict": "C043",
+  "seed": "testdata"
+ },
+ {
+  "K": 32,
+  "median": 346,
+  "total": 148954,
+  "gain": 52.275862068965516,
+  "fallback": 1,
+  "dict": "C027",
+  "seed": "testdata"
+ },
+ {
+  "K": 33,
+  "median": 341,
+  "total": 148519,
+  "gain": 52.96551724137931,
+  "fallback": 1,
+  "dict": "C113",
+  "seed": "fhir"
+ },
+ {
+  "K": 34,
+  "median": 341,
+  "total": 148088,
+  "gain": 52.96551724137931,
+  "fallback": 1,
+  "dict": "C066",
+  "seed": "fhir"
+ },
+ {
+  "K": 35,
+  "median": 341,
+  "total": 147671,
+  "gain": 52.96551724137931,
+  "fallback": 1,
+  "dict": "C030",
+  "seed": "catalog"
+ },
+ {
+  "K": 36,
+  "median": 341,
+  "total": 147268,
+  "gain": 52.96551724137931,
+  "fallback": 1,
+  "dict": "C080",
+  "seed": "fhir"
+ },
+ {
+  "K": 37,
+  "median": 341,
+  "total": 146867,
+  "gain": 52.96551724137931,
+  "fallback": 1,
+  "dict": "C019",
+  "seed": "catalog"
+ },
+ {
+  "K": 38,
+  "median": 340,
+  "total": 146478,
+  "gain": 53.103448275862064,
+  "fallback": 1,
+  "dict": "C061",
+  "seed": "catalog"
+ },
+ {
+  "K": 39,
+  "median": 340,
+  "total": 146097,
+  "gain": 53.103448275862064,
+  "fallback": 1,
+  "dict": "C079",
+  "seed": "testdata"
+ },
+ {
+  "K": 40,
+  "median": 340,
+  "total": 145722,
+  "gain": 53.103448275862064,
+  "fallback": 1,
+  "dict": "C046",
+  "seed": "testdata"
+ },
+ {
+  "K": 41,
+  "median": 340,
+  "total": 145376,
+  "gain": 53.103448275862064,
+  "fallback": 1,
+  "dict": "C125",
+  "seed": "catalog"
+ },
+ {
+  "K": 42,
+  "median": 337,
+  "total": 145049,
+  "gain": 53.51724137931034,
+  "fallback": 1,
+  "dict": "C111",
+  "seed": "fhir"
+ },
+ {
+  "K": 43,
+  "median": 337,
+  "total": 144746,
+  "gain": 53.51724137931034,
+  "fallback": 1,
+  "dict": "C112",
+  "seed": "fhir"
+ },
+ {
+  "K": 44,
+  "median": 337,
+  "total": 144445,
+  "gain": 53.51724137931034,
+  "fallback": 1,
+  "dict": "C024",
+  "seed": "testdata"
+ },
+ {
+  "K": 45,
+  "median": 337,
+  "total": 144154,
+  "gain": 53.51724137931034,
+  "fallback": 1,
+  "dict": "C138",
+  "seed": "fhir"
+ },
+ {
+  "K": 46,
+  "median": 334,
+  "total": 143866,
+  "gain": 53.93103448275862,
+  "fallback": 1,
+  "dict": "C130",
+  "seed": "fhir"
+ },
+ {
+  "K": 47,
+  "median": 334,
+  "total": 143609,
+  "gain": 53.93103448275862,
+  "fallback": 1,
+  "dict": "C021",
+  "seed": "testdata"
+ },
+ {
+  "K": 48,
+  "median": 334,
+  "total": 143389,
+  "gain": 53.93103448275862,
+  "fallback": 1,
+  "dict": "C121",
+  "seed": "catalog"
+ },
+ {
+  "K": 49,
+  "median": 333,
+  "total": 143177,
+  "gain": 54.06896551724139,
+  "fallback": 1,
+  "dict": "C131",
+  "seed": "fhir"
+ },
+ {
+  "K": 50,
+  "median": 333,
+  "total": 142970,
+  "gain": 54.06896551724139,
+  "fallback": 1,
+  "dict": "C082",
+  "seed": "fhir"
+ },
+ {
+  "K": 51,
+  "median": 333,
+  "total": 142793,
+  "gain": 54.06896551724139,
+  "fallback": 1,
+  "dict": "C123",
+  "seed": "catalog"
+ },
+ {
+  "K": 52,
+  "median": 330,
+  "total": 142624,
+  "gain": 54.48275862068965,
+  "fallback": 1,
+  "dict": "C110",
+  "seed": "fhir"
+ },
+ {
+  "K": 53,
+  "median": 330,
+  "total": 142461,
+  "gain": 54.48275862068965,
+  "fallback": 1,
+  "dict": "C067",
+  "seed": "fhir"
+ },
+ {
+  "K": 54,
+  "median": 330,
+  "total": 142309,
+  "gain": 54.48275862068965,
+  "fallback": 1,
+  "dict": "C145",
+  "seed": "catalog"
+ },
+ {
+  "K": 55,
+  "median": 330,
+  "total": 142168,
+  "gain": 54.48275862068965,
+  "fallback": 1,
+  "dict": "C101",
+  "seed": "fhir"
+ },
+ {
+  "K": 56,
+  "median": 330,
+  "total": 142042,
+  "gain": 54.48275862068965,
+  "fallback": 1,
+  "dict": "C028",
+  "seed": "testdata"
+ },
+ {
+  "K": 57,
+  "median": 330,
+  "total": 141952,
+  "gain": 54.48275862068965,
+  "fallback": 1,
+  "dict": "C072",
+  "seed": "fhir"
+ },
+ {
+  "K": 58,
+  "median": 330,
+  "total": 141874,
+  "gain": 54.48275862068965,
+  "fallback": 1,
+  "dict": "C144",
+  "seed": "catalog"
+ },
+ {
+  "K": 59,
+  "median": 330,
+  "total": 141807,
+  "gain": 54.48275862068965,
+  "fallback": 1,
+  "dict": "C141",
+  "seed": "fhir"
+ },
+ {
+  "K": 60,
+  "median": 330,
+  "total": 141752,
+  "gain": 54.48275862068965,
+  "fallback": 1,
+  "dict": "C093",
+  "seed": "fhir"
+ },
+ {
+  "K": 61,
+  "median": 330,
+  "total": 141702,
+  "gain": 54.48275862068965,
+  "fallback": 1,
+  "dict": "C103",
+  "seed": "fhir"
+ },
+ {
+  "K": 62,
+  "median": 330,
+  "total": 141658,
+  "gain": 54.48275862068965,
+  "fallback": 1,
+  "dict": "C146",
+  "seed": "catalog"
+ },
+ {
+  "K": 63,
+  "median": 330,
+  "total": 141620,
+  "gain": 54.48275862068965,
+  "fallback": 1,
+  "dict": "C129",
+  "seed": "fhir"
+ },
+ {
+  "K": 64,
+  "median": 330,
+  "total": 141585,
+  "gain": 54.48275862068965,
+  "fallback": 1,
+  "dict": "C050",
+  "seed": "testdata"
+ },
+ {
+  "K": 65,
+  "median": 330,
+  "total": 141563,
+  "gain": 54.48275862068965,
+  "fallback": 1,
+  "dict": "C097",
+  "seed": "fhir"
+ },
+ {
+  "K": 66,
+  "median": 330,
+  "total": 141544,
+  "gain": 54.48275862068965,
+  "fallback": 1,
+  "dict": "C053",
+  "seed": "testdata"
+ },
+ {
+  "K": 67,
+  "median": 330,
+  "total": 141526,
+  "gain": 54.48275862068965,
+  "fallback": 1,
+  "dict": "C122",
+  "seed": "catalog"
+ },
+ {
+  "K": 68,
+  "median": 330,
+  "total": 141518,
+  "gain": 54.48275862068965,
+  "fallback": 0,
+  "dict": "C015",
+  "seed": "examples"
+ },
+ {
+  "K": 69,
+  "median": 330,
+  "total": 141512,
+  "gain": 54.48275862068965,
+  "fallback": 0,
+  "dict": "C065",
+  "seed": "examples"
+ },
+ {
+  "K": 70,
+  "median": 330,
+  "total": 141508,
+  "gain": 54.48275862068965,
+  "fallback": 0,
+  "dict": "C092",
+  "seed": "fhir"
+ },
+ {
+  "K": 71,
+  "median": 330,
+  "total": 141507,
+  "gain": 54.48275862068965,
+  "fallback": 0,
+  "dict": "C017",
+  "seed": "examples"
+ }
+]

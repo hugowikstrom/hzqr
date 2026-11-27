@@ -1,0 +1,3842 @@
+[
+ {
+  "rt": "ValueSet",
+  "name": "valueset-vision-product.json",
+  "rawBytes": 2047,
+  "raw-json": {
+   "bytes": 1710,
+   "chars": 1710,
+   "qr": 30
+  },
+  "their-hex": {
+   "bytes": 841,
+   "chars": 1682,
+   "qr": 24
+  },
+  "their-hex-dict": {
+   "bytes": 239,
+   "chars": 478,
+   "qr": 12
+  },
+  "zlib-dict-b45": {
+   "bytes": 177,
+   "chars": 266,
+   "qr": 8
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 702,
+   "chars": 1053,
+   "qr": 19
+  },
+  "shc-deflate-numeric": {
+   "bytes": 714,
+   "chars": 1904,
+   "qr": 20
+  },
+  "hzqr-packed": {
+   "bytes": 555,
+   "chars": 840,
+   "qr": 16
+  },
+  "dict-only-brotli": {
+   "bytes": 121,
+   "chars": 182,
+   "qr": 6
+  },
+  "schema-zlib-dict": {
+   "bytes": 177,
+   "chars": 266,
+   "qr": 8
+  },
+  "hzqr-profile": {
+   "bytes": 121,
+   "chars": 195,
+   "qr": 6
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 114,
+   "chars": 184,
+   "qr": 6
+  }
+ },
+ {
+  "rt": "ValueSet",
+  "name": "valueset-written-language.json",
+  "rawBytes": 48148,
+  "raw-json": {
+   "bytes": 26039,
+   "chars": 26039,
+   "qr": null
+  },
+  "their-hex": {
+   "bytes": 3464,
+   "chars": 6928,
+   "qr": null
+  },
+  "their-hex-dict": {
+   "bytes": 2974,
+   "chars": 5948,
+   "qr": null
+  },
+  "zlib-dict-b45": {
+   "bytes": 2606,
+   "chars": 3909,
+   "qr": 38
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 3056,
+   "chars": 4584,
+   "qr": null
+  },
+  "shc-deflate-numeric": {
+   "bytes": 3043,
+   "chars": 8116,
+   "qr": null
+  },
+  "hzqr-packed": {
+   "bytes": 2369,
+   "chars": 3561,
+   "qr": 37
+  },
+  "dict-only-brotli": {
+   "bytes": 1998,
+   "chars": 2997,
+   "qr": 33
+  },
+  "schema-zlib-dict": {
+   "bytes": 2606,
+   "chars": 3909,
+   "qr": 38
+  },
+  "hzqr-profile": {
+   "bytes": 1998,
+   "chars": 3010,
+   "qr": 34
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 2318,
+   "chars": 3490,
+   "qr": 36
+  }
+ },
+ {
+  "rt": "CodeSystem",
+  "name": "codesystem-vision-product.json",
+  "rawBytes": 2649,
+  "raw-json": {
+   "bytes": 2275,
+   "chars": 2275,
+   "qr": 35
+  },
+  "their-hex": {
+   "bytes": 1025,
+   "chars": 2050,
+   "qr": 27
+  },
+  "their-hex-dict": {
+   "bytes": 377,
+   "chars": 754,
+   "qr": 15
+  },
+  "zlib-dict-b45": {
+   "bytes": 333,
+   "chars": 500,
+   "qr": 12
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 862,
+   "chars": 1293,
+   "qr": 21
+  },
+  "shc-deflate-numeric": {
+   "bytes": 876,
+   "chars": 2336,
+   "qr": 22
+  },
+  "hzqr-packed": {
+   "bytes": 694,
+   "chars": 1048,
+   "qr": 19
+  },
+  "dict-only-brotli": {
+   "bytes": 230,
+   "chars": 345,
+   "qr": 10
+  },
+  "schema-zlib-dict": {
+   "bytes": 333,
+   "chars": 500,
+   "qr": 12
+  },
+  "hzqr-profile": {
+   "bytes": 230,
+   "chars": 358,
+   "qr": 10
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 221,
+   "chars": 345,
+   "qr": 10
+  }
+ },
+ {
+  "rt": "CodeSystem",
+  "name": "codesystem-w3c-provenance-activity-type.json",
+  "rawBytes": 15447,
+  "raw-json": {
+   "bytes": 14851,
+   "chars": 14851,
+   "qr": null
+  },
+  "their-hex": {
+   "bytes": 3984,
+   "chars": 7968,
+   "qr": null
+  },
+  "their-hex-dict": {
+   "bytes": 3389,
+   "chars": 6778,
+   "qr": null
+  },
+  "zlib-dict-b45": {
+   "bytes": 2918,
+   "chars": 4377,
+   "qr": null
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 3386,
+   "chars": 5079,
+   "qr": null
+  },
+  "shc-deflate-numeric": {
+   "bytes": 3390,
+   "chars": 9040,
+   "qr": null
+  },
+  "hzqr-packed": {
+   "bytes": 2583,
+   "chars": 3882,
+   "qr": 38
+  },
+  "dict-only-brotli": {
+   "bytes": 2344,
+   "chars": 3516,
+   "qr": 36
+  },
+  "schema-zlib-dict": {
+   "bytes": 2918,
+   "chars": 4377,
+   "qr": null
+  },
+  "hzqr-profile": {
+   "bytes": 2344,
+   "chars": 3529,
+   "qr": 36
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 2474,
+   "chars": 3724,
+   "qr": 37
+  }
+ },
+ {
+  "rt": "StructureDefinition",
+  "name": "structuredefinition-example-composition.json",
+  "rawBytes": 3905,
+  "raw-json": {
+   "bytes": 2636,
+   "chars": 2636,
+   "qr": 38
+  },
+  "their-hex": {
+   "bytes": 873,
+   "chars": 1746,
+   "qr": 25
+  },
+  "their-hex-dict": {
+   "bytes": 731,
+   "chars": 1462,
+   "qr": 23
+  },
+  "zlib-dict-b45": {
+   "bytes": 640,
+   "chars": 960,
+   "qr": 18
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 756,
+   "chars": 1134,
+   "qr": 19
+  },
+  "shc-deflate-numeric": {
+   "bytes": 752,
+   "chars": 2006,
+   "qr": 20
+  },
+  "hzqr-packed": {
+   "bytes": 614,
+   "chars": 928,
+   "qr": 17
+  },
+  "dict-only-brotli": {
+   "bytes": 480,
+   "chars": 720,
+   "qr": 15
+  },
+  "schema-zlib-dict": {
+   "bytes": 640,
+   "chars": 960,
+   "qr": 18
+  },
+  "hzqr-profile": {
+   "bytes": 480,
+   "chars": 733,
+   "qr": 15
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 560,
+   "chars": 853,
+   "qr": 16
+  }
+ },
+ {
+  "rt": "StructureDefinition",
+  "name": "structuredefinition-example-section-library.json",
+  "rawBytes": 3943,
+  "raw-json": {
+   "bytes": 2875,
+   "chars": 2875,
+   "qr": 40
+  },
+  "their-hex": {
+   "bytes": 998,
+   "chars": 1996,
+   "qr": 27
+  },
+  "their-hex-dict": {
+   "bytes": 871,
+   "chars": 1742,
+   "qr": 25
+  },
+  "zlib-dict-b45": {
+   "bytes": 772,
+   "chars": 1158,
+   "qr": 20
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 902,
+   "chars": 1353,
+   "qr": 22
+  },
+  "shc-deflate-numeric": {
+   "bytes": 871,
+   "chars": 2324,
+   "qr": 22
+  },
+  "hzqr-packed": {
+   "bytes": 725,
+   "chars": 1095,
+   "qr": 19
+  },
+  "dict-only-brotli": {
+   "bytes": 596,
+   "chars": 894,
+   "qr": 17
+  },
+  "schema-zlib-dict": {
+   "bytes": 772,
+   "chars": 1158,
+   "qr": 20
+  },
+  "hzqr-profile": {
+   "bytes": 596,
+   "chars": 907,
+   "qr": 17
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 677,
+   "chars": 1029,
+   "qr": 18
+  }
+ },
+ {
+  "rt": "ConceptMap",
+  "name": "sc-valueset-verificationresult-status.json",
+  "rawBytes": 3113,
+  "raw-json": {
+   "bytes": 2326,
+   "chars": 2326,
+   "qr": 36
+  },
+  "their-hex": {
+   "bytes": 893,
+   "chars": 1786,
+   "qr": 25
+  },
+  "their-hex-dict": {
+   "bytes": 260,
+   "chars": 520,
+   "qr": 12
+  },
+  "zlib-dict-b45": {
+   "bytes": 228,
+   "chars": 342,
+   "qr": 10
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 772,
+   "chars": 1158,
+   "qr": 20
+  },
+  "shc-deflate-numeric": {
+   "bytes": 778,
+   "chars": 2076,
+   "qr": 21
+  },
+  "hzqr-packed": {
+   "bytes": 641,
+   "chars": 969,
+   "qr": 18
+  },
+  "dict-only-brotli": {
+   "bytes": 224,
+   "chars": 336,
+   "qr": 10
+  },
+  "schema-zlib-dict": {
+   "bytes": 228,
+   "chars": 342,
+   "qr": 10
+  },
+  "hzqr-profile": {
+   "bytes": 224,
+   "chars": 349,
+   "qr": 10
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 306,
+   "chars": 472,
+   "qr": 12
+  }
+ },
+ {
+  "rt": "ConceptMap",
+  "name": "sc-valueset-verificationresult-validation-status.json",
+  "rawBytes": 2730,
+  "raw-json": {
+   "bytes": 2165,
+   "chars": 2165,
+   "qr": 34
+  },
+  "their-hex": {
+   "bytes": 862,
+   "chars": 1724,
+   "qr": 25
+  },
+  "their-hex-dict": {
+   "bytes": 240,
+   "chars": 480,
+   "qr": 12
+  },
+  "zlib-dict-b45": {
+   "bytes": 211,
+   "chars": 317,
+   "qr": 9
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 741,
+   "chars": 1112,
+   "qr": 19
+  },
+  "shc-deflate-numeric": {
+   "bytes": 749,
+   "chars": 1998,
+   "qr": 20
+  },
+  "hzqr-packed": {
+   "bytes": 589,
+   "chars": 891,
+   "qr": 17
+  },
+  "dict-only-brotli": {
+   "bytes": 180,
+   "chars": 270,
+   "qr": 8
+  },
+  "schema-zlib-dict": {
+   "bytes": 211,
+   "chars": 317,
+   "qr": 9
+  },
+  "hzqr-profile": {
+   "bytes": 180,
+   "chars": 283,
+   "qr": 9
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 261,
+   "chars": 405,
+   "qr": 11
+  }
+ },
+ {
+  "rt": "Observation",
+  "name": "observation-example-vp-oyster.json",
+  "rawBytes": 3340,
+  "raw-json": {
+   "bytes": 2803,
+   "chars": 2803,
+   "qr": 39
+  },
+  "their-hex": {
+   "bytes": 1181,
+   "chars": 2362,
+   "qr": 29
+  },
+  "their-hex-dict": {
+   "bytes": 570,
+   "chars": 1140,
+   "qr": 19
+  },
+  "zlib-dict-b45": {
+   "bytes": 488,
+   "chars": 732,
+   "qr": 15
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 1015,
+   "chars": 1523,
+   "qr": 23
+  },
+  "shc-deflate-numeric": {
+   "bytes": 1022,
+   "chars": 2726,
+   "qr": 24
+  },
+  "hzqr-packed": {
+   "bytes": 869,
+   "chars": 1311,
+   "qr": 21
+  },
+  "dict-only-brotli": {
+   "bytes": 442,
+   "chars": 663,
+   "qr": 14
+  },
+  "schema-zlib-dict": {
+   "bytes": 488,
+   "chars": 732,
+   "qr": 15
+  },
+  "hzqr-profile": {
+   "bytes": 442,
+   "chars": 676,
+   "qr": 15
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 521,
+   "chars": 795,
+   "qr": 16
+  }
+ },
+ {
+  "rt": "Observation",
+  "name": "observation-example.json",
+  "rawBytes": 2274,
+  "raw-json": {
+   "bytes": 1839,
+   "chars": 1839,
+   "qr": 31
+  },
+  "their-hex": {
+   "bytes": 828,
+   "chars": 1656,
+   "qr": 24
+  },
+  "their-hex-dict": {
+   "bytes": 288,
+   "chars": 576,
+   "qr": 13
+  },
+  "zlib-dict-b45": {
+   "bytes": 201,
+   "chars": 302,
+   "qr": 9
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 721,
+   "chars": 1082,
+   "qr": 19
+  },
+  "shc-deflate-numeric": {
+   "bytes": 721,
+   "chars": 1924,
+   "qr": 20
+  },
+  "hzqr-packed": {
+   "bytes": 616,
+   "chars": 931,
+   "qr": 17
+  },
+  "dict-only-brotli": {
+   "bytes": 210,
+   "chars": 315,
+   "qr": 9
+  },
+  "schema-zlib-dict": {
+   "bytes": 201,
+   "chars": 302,
+   "qr": 9
+  },
+  "hzqr-profile": {
+   "bytes": 210,
+   "chars": 328,
+   "qr": 9
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 274,
+   "chars": 424,
+   "qr": 11
+  }
+ },
+ {
+  "rt": "Questionnaire",
+  "name": "supplydelivery-questionnaire.json",
+  "rawBytes": 51631,
+  "raw-json": {
+   "bytes": 29806,
+   "chars": 29806,
+   "qr": null
+  },
+  "their-hex": {
+   "bytes": 5251,
+   "chars": 10502,
+   "qr": null
+  },
+  "their-hex-dict": {
+   "bytes": 4730,
+   "chars": 9460,
+   "qr": null
+  },
+  "zlib-dict-b45": {
+   "bytes": 1982,
+   "chars": 2973,
+   "qr": 33
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 4705,
+   "chars": 7058,
+   "qr": null
+  },
+  "shc-deflate-numeric": {
+   "bytes": 4432,
+   "chars": 11820,
+   "qr": null
+  },
+  "hzqr-packed": {
+   "bytes": 3453,
+   "chars": 5187,
+   "qr": null
+  },
+  "dict-only-brotli": {
+   "bytes": 1320,
+   "chars": 1980,
+   "qr": 26
+  },
+  "schema-zlib-dict": {
+   "bytes": 1982,
+   "chars": 2973,
+   "qr": 33
+  },
+  "hzqr-profile": {
+   "bytes": 1320,
+   "chars": 1993,
+   "qr": 27
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 1975,
+   "chars": 2976,
+   "qr": 33
+  }
+ },
+ {
+  "rt": "Questionnaire",
+  "name": "synthesis-questionnaire.json",
+  "rawBytes": 59870,
+  "raw-json": {
+   "bytes": 36276,
+   "chars": 36276,
+   "qr": null
+  },
+  "their-hex": {
+   "bytes": 7349,
+   "chars": 14698,
+   "qr": null
+  },
+  "their-hex-dict": {
+   "bytes": 6787,
+   "chars": 13574,
+   "qr": null
+  },
+  "zlib-dict-b45": {
+   "bytes": 3880,
+   "chars": 5820,
+   "qr": null
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 6457,
+   "chars": 9686,
+   "qr": null
+  },
+  "shc-deflate-numeric": {
+   "bytes": 6180,
+   "chars": 16480,
+   "qr": null
+  },
+  "hzqr-packed": {
+   "bytes": 4802,
+   "chars": 7210,
+   "qr": null
+  },
+  "dict-only-brotli": {
+   "bytes": 3023,
+   "chars": 4535,
+   "qr": null
+  },
+  "schema-zlib-dict": {
+   "bytes": 3880,
+   "chars": 5820,
+   "qr": null
+  },
+  "hzqr-profile": {
+   "bytes": 3023,
+   "chars": 4548,
+   "qr": null
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 3347,
+   "chars": 5034,
+   "qr": null
+  }
+ },
+ {
+  "rt": "OperationDefinition",
+  "name": "operation-valueset-validate-code.json",
+  "rawBytes": 15386,
+  "raw-json": {
+   "bytes": 14158,
+   "chars": 14158,
+   "qr": null
+  },
+  "their-hex": {
+   "bytes": 3518,
+   "chars": 7036,
+   "qr": null
+  },
+  "their-hex-dict": {
+   "bytes": 2240,
+   "chars": 4480,
+   "qr": null
+  },
+  "zlib-dict-b45": {
+   "bytes": 1405,
+   "chars": 2108,
+   "qr": 27
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 3024,
+   "chars": 4536,
+   "qr": null
+  },
+  "shc-deflate-numeric": {
+   "bytes": 3009,
+   "chars": 8024,
+   "qr": null
+  },
+  "hzqr-packed": {
+   "bytes": 2322,
+   "chars": 3490,
+   "qr": 36
+  },
+  "dict-only-brotli": {
+   "bytes": 1154,
+   "chars": 1731,
+   "qr": 25
+  },
+  "schema-zlib-dict": {
+   "bytes": 1405,
+   "chars": 2108,
+   "qr": 27
+  },
+  "hzqr-profile": {
+   "bytes": 1154,
+   "chars": 1744,
+   "qr": 25
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 958,
+   "chars": 1450,
+   "qr": 22
+  }
+ },
+ {
+  "rt": "OperationDefinition",
+  "name": "operationdefinition-example.json",
+  "rawBytes": 5174,
+  "raw-json": {
+   "bytes": 4477,
+   "chars": 4477,
+   "qr": null
+  },
+  "their-hex": {
+   "bytes": 1515,
+   "chars": 3030,
+   "qr": 34
+  },
+  "their-hex-dict": {
+   "bytes": 1167,
+   "chars": 2334,
+   "qr": 29
+  },
+  "zlib-dict-b45": {
+   "bytes": 998,
+   "chars": 1497,
+   "qr": 23
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 1267,
+   "chars": 1901,
+   "qr": 26
+  },
+  "shc-deflate-numeric": {
+   "bytes": 1289,
+   "chars": 3438,
+   "qr": 27
+  },
+  "hzqr-packed": {
+   "bytes": 1032,
+   "chars": 1555,
+   "qr": 23
+  },
+  "dict-only-brotli": {
+   "bytes": 874,
+   "chars": 1311,
+   "qr": 21
+  },
+  "schema-zlib-dict": {
+   "bytes": 998,
+   "chars": 1497,
+   "qr": 23
+  },
+  "hzqr-profile": {
+   "bytes": 874,
+   "chars": 1324,
+   "qr": 21
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 921,
+   "chars": 1395,
+   "qr": 22
+  }
+ },
+ {
+  "rt": "MedicationRequest",
+  "name": "medicationrequestexample1.json",
+  "rawBytes": 5648,
+  "raw-json": {
+   "bytes": 4193,
+   "chars": 4193,
+   "qr": null
+  },
+  "their-hex": {
+   "bytes": 1604,
+   "chars": 3208,
+   "qr": 35
+  },
+  "their-hex-dict": {
+   "bytes": 498,
+   "chars": 996,
+   "qr": 18
+  },
+  "zlib-dict-b45": {
+   "bytes": 341,
+   "chars": 512,
+   "qr": 12
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 1396,
+   "chars": 2094,
+   "qr": 27
+  },
+  "shc-deflate-numeric": {
+   "bytes": 1402,
+   "chars": 3740,
+   "qr": 29
+  },
+  "hzqr-packed": {
+   "bytes": 1193,
+   "chars": 1797,
+   "qr": 25
+  },
+  "dict-only-brotli": {
+   "bytes": 312,
+   "chars": 468,
+   "qr": 11
+  },
+  "schema-zlib-dict": {
+   "bytes": 341,
+   "chars": 512,
+   "qr": 12
+  },
+  "hzqr-profile": {
+   "bytes": 312,
+   "chars": 481,
+   "qr": 12
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 494,
+   "chars": 754,
+   "qr": 15
+  }
+ },
+ {
+  "rt": "MedicationRequest",
+  "name": "medicationrequestexample2.json",
+  "rawBytes": 1930,
+  "raw-json": {
+   "bytes": 1592,
+   "chars": 1592,
+   "qr": 29
+  },
+  "their-hex": {
+   "bytes": 834,
+   "chars": 1668,
+   "qr": 24
+  },
+  "their-hex-dict": {
+   "bytes": 217,
+   "chars": 434,
+   "qr": 11
+  },
+  "zlib-dict-b45": {
+   "bytes": 174,
+   "chars": 261,
+   "qr": 8
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 708,
+   "chars": 1062,
+   "qr": 19
+  },
+  "shc-deflate-numeric": {
+   "bytes": 719,
+   "chars": 1918,
+   "qr": 20
+  },
+  "hzqr-packed": {
+   "bytes": 601,
+   "chars": 909,
+   "qr": 17
+  },
+  "dict-only-brotli": {
+   "bytes": 173,
+   "chars": 260,
+   "qr": 8
+  },
+  "schema-zlib-dict": {
+   "bytes": 174,
+   "chars": 261,
+   "qr": 8
+  },
+  "hzqr-profile": {
+   "bytes": 173,
+   "chars": 273,
+   "qr": 8
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 234,
+   "chars": 364,
+   "qr": 10
+  }
+ },
+ {
+  "rt": "MedicationDispense",
+  "name": "medicationdispense0331.json",
+  "rawBytes": 3417,
+  "raw-json": {
+   "bytes": 2571,
+   "chars": 2571,
+   "qr": 38
+  },
+  "their-hex": {
+   "bytes": 1199,
+   "chars": 2398,
+   "qr": 30
+  },
+  "their-hex-dict": {
+   "bytes": 100,
+   "chars": 200,
+   "qr": 7
+  },
+  "zlib-dict-b45": {
+   "bytes": 80,
+   "chars": 120,
+   "qr": 5
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 1043,
+   "chars": 1565,
+   "qr": 23
+  },
+  "shc-deflate-numeric": {
+   "bytes": 1038,
+   "chars": 2768,
+   "qr": 24
+  },
+  "hzqr-packed": {
+   "bytes": 906,
+   "chars": 1366,
+   "qr": 22
+  },
+  "dict-only-brotli": {
+   "bytes": 51,
+   "chars": 77,
+   "qr": 3
+  },
+  "schema-zlib-dict": {
+   "bytes": 80,
+   "chars": 120,
+   "qr": 5
+  },
+  "hzqr-profile": {
+   "bytes": 51,
+   "chars": 90,
+   "qr": 4
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 239,
+   "chars": 372,
+   "qr": 10
+  }
+ },
+ {
+  "rt": "MedicationDispense",
+  "name": "medicationdispenseexample8.json",
+  "rawBytes": 2580,
+  "raw-json": {
+   "bytes": 1817,
+   "chars": 1817,
+   "qr": 31
+  },
+  "their-hex": {
+   "bytes": 948,
+   "chars": 1896,
+   "qr": 26
+  },
+  "their-hex-dict": {
+   "bytes": 186,
+   "chars": 372,
+   "qr": 10
+  },
+  "zlib-dict-b45": {
+   "bytes": 152,
+   "chars": 228,
+   "qr": 8
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 818,
+   "chars": 1227,
+   "qr": 20
+  },
+  "shc-deflate-numeric": {
+   "bytes": 822,
+   "chars": 2192,
+   "qr": 21
+  },
+  "hzqr-packed": {
+   "bytes": 702,
+   "chars": 1060,
+   "qr": 19
+  },
+  "dict-only-brotli": {
+   "bytes": 147,
+   "chars": 221,
+   "qr": 7
+  },
+  "schema-zlib-dict": {
+   "bytes": 152,
+   "chars": 228,
+   "qr": 8
+  },
+  "hzqr-profile": {
+   "bytes": 147,
+   "chars": 234,
+   "qr": 8
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 256,
+   "chars": 397,
+   "qr": 11
+  }
+ },
+ {
+  "rt": "Bundle",
+  "name": "practitionerrole-examples-general.json",
+  "rawBytes": 19713,
+  "raw-json": {
+   "bytes": 12447,
+   "chars": 12447,
+   "qr": null
+  },
+  "their-hex": {
+   "bytes": 1953,
+   "chars": 3906,
+   "qr": 38
+  },
+  "their-hex-dict": {
+   "bytes": 1597,
+   "chars": 3194,
+   "qr": 35
+  },
+  "zlib-dict-b45": {
+   "bytes": 1311,
+   "chars": 1967,
+   "qr": 26
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 1759,
+   "chars": 2639,
+   "qr": 31
+  },
+  "shc-deflate-numeric": {
+   "bytes": 1634,
+   "chars": 4358,
+   "qr": 31
+  },
+  "hzqr-packed": {
+   "bytes": 1381,
+   "chars": 2079,
+   "qr": 27
+  },
+  "dict-only-brotli": {
+   "bytes": 1125,
+   "chars": 1688,
+   "qr": 24
+  },
+  "schema-zlib-dict": {
+   "bytes": 1311,
+   "chars": 1967,
+   "qr": 26
+  },
+  "hzqr-profile": {
+   "bytes": 1125,
+   "chars": 1701,
+   "qr": 24
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 1306,
+   "chars": 1972,
+   "qr": 26
+  }
+ },
+ {
+  "rt": "Bundle",
+  "name": "xds-example.json",
+  "rawBytes": 5889,
+  "raw-json": {
+   "bytes": 3562,
+   "chars": 3562,
+   "qr": null
+  },
+  "their-hex": {
+   "bytes": 1377,
+   "chars": 2754,
+   "qr": 32
+  },
+  "their-hex-dict": {
+   "bytes": 1046,
+   "chars": 2092,
+   "qr": 27
+  },
+  "zlib-dict-b45": {
+   "bytes": 819,
+   "chars": 1229,
+   "qr": 20
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 1184,
+   "chars": 1776,
+   "qr": 25
+  },
+  "shc-deflate-numeric": {
+   "bytes": 1176,
+   "chars": 3136,
+   "qr": 26
+  },
+  "hzqr-packed": {
+   "bytes": 984,
+   "chars": 1483,
+   "qr": 23
+  },
+  "dict-only-brotli": {
+   "bytes": 709,
+   "chars": 1064,
+   "qr": 19
+  },
+  "schema-zlib-dict": {
+   "bytes": 819,
+   "chars": 1229,
+   "qr": 20
+  },
+  "hzqr-profile": {
+   "bytes": 709,
+   "chars": 1077,
+   "qr": 19
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 787,
+   "chars": 1194,
+   "qr": 20
+  }
+ },
+ {
+  "rt": "SearchParameter",
+  "name": "valueset-extensions-ValueSet-keyword.json",
+  "rawBytes": 491,
+  "raw-json": {
+   "bytes": 442,
+   "chars": 442,
+   "qr": 14
+  },
+  "their-hex": {
+   "bytes": 277,
+   "chars": 554,
+   "qr": 13
+  },
+  "their-hex-dict": {
+   "bytes": 23,
+   "chars": 46,
+   "qr": 2
+  },
+  "zlib-dict-b45": {
+   "bytes": 20,
+   "chars": 30,
+   "qr": 2
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 245,
+   "chars": 368,
+   "qr": 10
+  },
+  "shc-deflate-numeric": {
+   "bytes": 252,
+   "chars": 672,
+   "qr": 11
+  },
+  "hzqr-packed": {
+   "bytes": 206,
+   "chars": 316,
+   "qr": 9
+  },
+  "dict-only-brotli": {
+   "bytes": 29,
+   "chars": 44,
+   "qr": 2
+  },
+  "schema-zlib-dict": {
+   "bytes": 20,
+   "chars": 30,
+   "qr": 2
+  },
+  "hzqr-profile": {
+   "bytes": 29,
+   "chars": 57,
+   "qr": 3
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 59,
+   "chars": 102,
+   "qr": 4
+  }
+ },
+ {
+  "rt": "SearchParameter",
+  "name": "valueset-extensions-ValueSet-workflow.json",
+  "rawBytes": 508,
+  "raw-json": {
+   "bytes": 459,
+   "chars": 459,
+   "qr": 15
+  },
+  "their-hex": {
+   "bytes": 280,
+   "chars": 560,
+   "qr": 13
+  },
+  "their-hex-dict": {
+   "bytes": 25,
+   "chars": 50,
+   "qr": 3
+  },
+  "zlib-dict-b45": {
+   "bytes": 20,
+   "chars": 30,
+   "qr": 2
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 246,
+   "chars": 369,
+   "qr": 10
+  },
+  "shc-deflate-numeric": {
+   "bytes": 248,
+   "chars": 662,
+   "qr": 11
+  },
+  "hzqr-packed": {
+   "bytes": 207,
+   "chars": 318,
+   "qr": 9
+  },
+  "dict-only-brotli": {
+   "bytes": 29,
+   "chars": 44,
+   "qr": 2
+  },
+  "schema-zlib-dict": {
+   "bytes": 20,
+   "chars": 30,
+   "qr": 2
+  },
+  "hzqr-profile": {
+   "bytes": 29,
+   "chars": 57,
+   "qr": 3
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 61,
+   "chars": 105,
+   "qr": 4
+  }
+ },
+ {
+  "rt": "Patient",
+  "name": "patient-genetics-example1.json",
+  "rawBytes": 1196,
+  "raw-json": {
+   "bytes": 811,
+   "chars": 811,
+   "qr": 20
+  },
+  "their-hex": {
+   "bytes": 543,
+   "chars": 1086,
+   "qr": 19
+  },
+  "their-hex-dict": {
+   "bytes": 62,
+   "chars": 124,
+   "qr": 5
+  },
+  "zlib-dict-b45": {
+   "bytes": 45,
+   "chars": 68,
+   "qr": 3
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 448,
+   "chars": 672,
+   "qr": 15
+  },
+  "shc-deflate-numeric": {
+   "bytes": 469,
+   "chars": 1252,
+   "qr": 16
+  },
+  "hzqr-packed": {
+   "bytes": 371,
+   "chars": 564,
+   "qr": 13
+  },
+  "dict-only-brotli": {
+   "bytes": 67,
+   "chars": 101,
+   "qr": 4
+  },
+  "schema-zlib-dict": {
+   "bytes": 45,
+   "chars": 68,
+   "qr": 3
+  },
+  "hzqr-profile": {
+   "bytes": 67,
+   "chars": 114,
+   "qr": 4
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 195,
+   "chars": 306,
+   "qr": 9
+  }
+ },
+ {
+  "rt": "Patient",
+  "name": "patient-glossy-example.json",
+  "rawBytes": 1351,
+  "raw-json": {
+   "bytes": 960,
+   "chars": 960,
+   "qr": 22
+  },
+  "their-hex": {
+   "bytes": 627,
+   "chars": 1254,
+   "qr": 21
+  },
+  "their-hex-dict": {
+   "bytes": 180,
+   "chars": 360,
+   "qr": 10
+  },
+  "zlib-dict-b45": {
+   "bytes": 150,
+   "chars": 225,
+   "qr": 8
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 515,
+   "chars": 773,
+   "qr": 16
+  },
+  "shc-deflate-numeric": {
+   "bytes": 540,
+   "chars": 1440,
+   "qr": 17
+  },
+  "hzqr-packed": {
+   "bytes": 456,
+   "chars": 691,
+   "qr": 15
+  },
+  "dict-only-brotli": {
+   "bytes": 174,
+   "chars": 261,
+   "qr": 8
+  },
+  "schema-zlib-dict": {
+   "bytes": 150,
+   "chars": 225,
+   "qr": 8
+  },
+  "hzqr-profile": {
+   "bytes": 174,
+   "chars": 274,
+   "qr": 8
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 202,
+   "chars": 316,
+   "qr": 9
+  }
+ },
+ {
+  "rt": "Medication",
+  "name": "medicationexample1.json",
+  "rawBytes": 455,
+  "raw-json": {
+   "bytes": 352,
+   "chars": 352,
+   "qr": 12
+  },
+  "their-hex": {
+   "bytes": 274,
+   "chars": 548,
+   "qr": 13
+  },
+  "their-hex-dict": {
+   "bytes": 66,
+   "chars": 132,
+   "qr": 5
+  },
+  "zlib-dict-b45": {
+   "bytes": 49,
+   "chars": 74,
+   "qr": 3
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 225,
+   "chars": 338,
+   "qr": 10
+  },
+  "shc-deflate-numeric": {
+   "bytes": 238,
+   "chars": 636,
+   "qr": 10
+  },
+  "hzqr-packed": {
+   "bytes": 203,
+   "chars": 312,
+   "qr": 9
+  },
+  "dict-only-brotli": {
+   "bytes": 73,
+   "chars": 110,
+   "qr": 4
+  },
+  "schema-zlib-dict": {
+   "bytes": 49,
+   "chars": 74,
+   "qr": 3
+  },
+  "hzqr-profile": {
+   "bytes": 73,
+   "chars": 123,
+   "qr": 5
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 92,
+   "chars": 151,
+   "qr": 5
+  }
+ },
+ {
+  "rt": "Medication",
+  "name": "medicationexample15.json",
+  "rawBytes": 2801,
+  "raw-json": {
+   "bytes": 2223,
+   "chars": 2223,
+   "qr": 35
+  },
+  "their-hex": {
+   "bytes": 1018,
+   "chars": 2036,
+   "qr": 27
+  },
+  "their-hex-dict": {
+   "bytes": 256,
+   "chars": 512,
+   "qr": 12
+  },
+  "zlib-dict-b45": {
+   "bytes": 130,
+   "chars": 195,
+   "qr": 6
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 881,
+   "chars": 1322,
+   "qr": 21
+  },
+  "shc-deflate-numeric": {
+   "bytes": 893,
+   "chars": 2382,
+   "qr": 22
+  },
+  "hzqr-packed": {
+   "bytes": 767,
+   "chars": 1158,
+   "qr": 20
+  },
+  "dict-only-brotli": {
+   "bytes": 133,
+   "chars": 200,
+   "qr": 7
+  },
+  "schema-zlib-dict": {
+   "bytes": 130,
+   "chars": 195,
+   "qr": 6
+  },
+  "hzqr-profile": {
+   "bytes": 133,
+   "chars": 213,
+   "qr": 7
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 281,
+   "chars": 435,
+   "qr": 11
+  }
+ },
+ {
+  "rt": "ServiceRequest",
+  "name": "servicerequest-example4.json",
+  "rawBytes": 1447,
+  "raw-json": {
+   "bytes": 1212,
+   "chars": 1212,
+   "qr": 25
+  },
+  "their-hex": {
+   "bytes": 709,
+   "chars": 1418,
+   "qr": 22
+  },
+  "their-hex-dict": {
+   "bytes": 250,
+   "chars": 500,
+   "qr": 12
+  },
+  "zlib-dict-b45": {
+   "bytes": 226,
+   "chars": 339,
+   "qr": 10
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 590,
+   "chars": 885,
+   "qr": 17
+  },
+  "shc-deflate-numeric": {
+   "bytes": 609,
+   "chars": 1624,
+   "qr": 18
+  },
+  "hzqr-packed": {
+   "bytes": 490,
+   "chars": 742,
+   "qr": 15
+  },
+  "dict-only-brotli": {
+   "bytes": 221,
+   "chars": 332,
+   "qr": 9
+  },
+  "schema-zlib-dict": {
+   "bytes": 226,
+   "chars": 339,
+   "qr": 10
+  },
+  "hzqr-profile": {
+   "bytes": 221,
+   "chars": 345,
+   "qr": 10
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 270,
+   "chars": 418,
+   "qr": 11
+  }
+ },
+ {
+  "rt": "ServiceRequest",
+  "name": "servicerequest-genetics-example-1.json",
+  "rawBytes": 1445,
+  "raw-json": {
+   "bytes": 1221,
+   "chars": 1221,
+   "qr": 25
+  },
+  "their-hex": {
+   "bytes": 659,
+   "chars": 1318,
+   "qr": 21
+  },
+  "their-hex-dict": {
+   "bytes": 155,
+   "chars": 310,
+   "qr": 9
+  },
+  "zlib-dict-b45": {
+   "bytes": 89,
+   "chars": 134,
+   "qr": 5
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 562,
+   "chars": 843,
+   "qr": 16
+  },
+  "shc-deflate-numeric": {
+   "bytes": 570,
+   "chars": 1520,
+   "qr": 17
+  },
+  "hzqr-packed": {
+   "bytes": 452,
+   "chars": 685,
+   "qr": 15
+  },
+  "dict-only-brotli": {
+   "bytes": 104,
+   "chars": 156,
+   "qr": 6
+  },
+  "schema-zlib-dict": {
+   "bytes": 89,
+   "chars": 134,
+   "qr": 5
+  },
+  "hzqr-profile": {
+   "bytes": 104,
+   "chars": 169,
+   "qr": 6
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 216,
+   "chars": 337,
+   "qr": 10
+  }
+ },
+ {
+  "rt": "Library",
+  "name": "library-quick-model-definition.json",
+  "rawBytes": 4621,
+  "raw-json": {
+   "bytes": 4378,
+   "chars": 4378,
+   "qr": null
+  },
+  "their-hex": {
+   "bytes": 851,
+   "chars": 1702,
+   "qr": 24
+  },
+  "their-hex-dict": {
+   "bytes": 713,
+   "chars": 1426,
+   "qr": 22
+  },
+  "zlib-dict-b45": {
+   "bytes": 249,
+   "chars": 374,
+   "qr": 10
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 683,
+   "chars": 1025,
+   "qr": 18
+  },
+  "shc-deflate-numeric": {
+   "bytes": 710,
+   "chars": 1894,
+   "qr": 19
+  },
+  "hzqr-packed": {
+   "bytes": 584,
+   "chars": 883,
+   "qr": 17
+  },
+  "dict-only-brotli": {
+   "bytes": 207,
+   "chars": 311,
+   "qr": 9
+  },
+  "schema-zlib-dict": {
+   "bytes": 249,
+   "chars": 374,
+   "qr": 10
+  },
+  "hzqr-profile": {
+   "bytes": 207,
+   "chars": 324,
+   "qr": 9
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 343,
+   "chars": 528,
+   "qr": 12
+  }
+ },
+ {
+  "rt": "Library",
+  "name": "library-zika-virus-intervention-logic.json",
+  "rawBytes": 13445,
+  "raw-json": {
+   "bytes": 12563,
+   "chars": 12563,
+   "qr": null
+  },
+  "their-hex": {
+   "bytes": 4899,
+   "chars": 9798,
+   "qr": null
+  },
+  "their-hex-dict": {
+   "bytes": 4578,
+   "chars": 9156,
+   "qr": null
+  },
+  "zlib-dict-b45": {
+   "bytes": 3656,
+   "chars": 5484,
+   "qr": null
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 4293,
+   "chars": 6440,
+   "qr": null
+  },
+  "shc-deflate-numeric": {
+   "bytes": 4329,
+   "chars": 11544,
+   "qr": null
+  },
+  "hzqr-packed": {
+   "bytes": 3933,
+   "chars": 5907,
+   "qr": null
+  },
+  "dict-only-brotli": {
+   "bytes": 3281,
+   "chars": 4922,
+   "qr": null
+  },
+  "schema-zlib-dict": {
+   "bytes": 3656,
+   "chars": 5484,
+   "qr": null
+  },
+  "hzqr-profile": {
+   "bytes": 3281,
+   "chars": 4935,
+   "qr": null
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 3275,
+   "chars": 4926,
+   "qr": null
+  }
+ },
+ {
+  "rt": "PlanDefinition",
+  "name": "plandefinition-protocol-example.json",
+  "rawBytes": 8647,
+  "raw-json": {
+   "bytes": 7050,
+   "chars": 7050,
+   "qr": null
+  },
+  "their-hex": {
+   "bytes": 2521,
+   "chars": 5042,
+   "qr": null
+  },
+  "their-hex-dict": {
+   "bytes": 2253,
+   "chars": 4506,
+   "qr": null
+  },
+  "zlib-dict-b45": {
+   "bytes": 1711,
+   "chars": 2567,
+   "qr": 31
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 2138,
+   "chars": 3207,
+   "qr": 35
+  },
+  "shc-deflate-numeric": {
+   "bytes": 2133,
+   "chars": 5688,
+   "qr": 36
+  },
+  "hzqr-packed": {
+   "bytes": 1657,
+   "chars": 2493,
+   "qr": 30
+  },
+  "dict-only-brotli": {
+   "bytes": 1388,
+   "chars": 2082,
+   "qr": 27
+  },
+  "schema-zlib-dict": {
+   "bytes": 1711,
+   "chars": 2567,
+   "qr": 31
+  },
+  "hzqr-profile": {
+   "bytes": 1388,
+   "chars": 2095,
+   "qr": 27
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 1636,
+   "chars": 2467,
+   "qr": 30
+  }
+ },
+ {
+  "rt": "PlanDefinition",
+  "name": "plandefinition-zika-virus-intervention.json",
+  "rawBytes": 20291,
+  "raw-json": {
+   "bytes": 18759,
+   "chars": 18759,
+   "qr": null
+  },
+  "their-hex": {
+   "bytes": 2329,
+   "chars": 4658,
+   "qr": null
+  },
+  "their-hex-dict": {
+   "bytes": 1688,
+   "chars": 3376,
+   "qr": 36
+  },
+  "zlib-dict-b45": {
+   "bytes": 436,
+   "chars": 654,
+   "qr": 14
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 1929,
+   "chars": 2894,
+   "qr": 33
+  },
+  "shc-deflate-numeric": {
+   "bytes": 1967,
+   "chars": 5246,
+   "qr": 34
+  },
+  "hzqr-packed": {
+   "bytes": 1620,
+   "chars": 2437,
+   "qr": 30
+  },
+  "dict-only-brotli": {
+   "bytes": 105,
+   "chars": 158,
+   "qr": 6
+  },
+  "schema-zlib-dict": {
+   "bytes": 436,
+   "chars": 654,
+   "qr": 14
+  },
+  "hzqr-profile": {
+   "bytes": 105,
+   "chars": 171,
+   "qr": 6
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 896,
+   "chars": 1357,
+   "qr": 22
+  }
+ },
+ {
+  "rt": "Claim",
+  "name": "claim-example-vision.json",
+  "rawBytes": 1993,
+  "raw-json": {
+   "bytes": 1248,
+   "chars": 1248,
+   "qr": 25
+  },
+  "their-hex": {
+   "bytes": 678,
+   "chars": 1356,
+   "qr": 22
+  },
+  "their-hex-dict": {
+   "bytes": 48,
+   "chars": 96,
+   "qr": 4
+  },
+  "zlib-dict-b45": {
+   "bytes": 34,
+   "chars": 51,
+   "qr": 3
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 569,
+   "chars": 854,
+   "qr": 16
+  },
+  "shc-deflate-numeric": {
+   "bytes": 574,
+   "chars": 1532,
+   "qr": 17
+  },
+  "hzqr-packed": {
+   "bytes": 473,
+   "chars": 717,
+   "qr": 15
+  },
+  "dict-only-brotli": {
+   "bytes": 40,
+   "chars": 60,
+   "qr": 3
+  },
+  "schema-zlib-dict": {
+   "bytes": 34,
+   "chars": 51,
+   "qr": 3
+  },
+  "hzqr-profile": {
+   "bytes": 40,
+   "chars": 73,
+   "qr": 3
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 118,
+   "chars": 190,
+   "qr": 6
+  }
+ },
+ {
+  "rt": "Claim",
+  "name": "claim-example.json",
+  "rawBytes": 2032,
+  "raw-json": {
+   "bytes": 1266,
+   "chars": 1266,
+   "qr": 25
+  },
+  "their-hex": {
+   "bytes": 660,
+   "chars": 1320,
+   "qr": 21
+  },
+  "their-hex-dict": {
+   "bytes": 97,
+   "chars": 194,
+   "qr": 6
+  },
+  "zlib-dict-b45": {
+   "bytes": 35,
+   "chars": 53,
+   "qr": 3
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 559,
+   "chars": 839,
+   "qr": 16
+  },
+  "shc-deflate-numeric": {
+   "bytes": 563,
+   "chars": 1502,
+   "qr": 17
+  },
+  "hzqr-packed": {
+   "bytes": 456,
+   "chars": 691,
+   "qr": 15
+  },
+  "dict-only-brotli": {
+   "bytes": 42,
+   "chars": 63,
+   "qr": 3
+  },
+  "schema-zlib-dict": {
+   "bytes": 35,
+   "chars": 53,
+   "qr": 3
+  },
+  "hzqr-profile": {
+   "bytes": 42,
+   "chars": 76,
+   "qr": 3
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 114,
+   "chars": 184,
+   "qr": 6
+  }
+ },
+ {
+  "rt": "MolecularSequence",
+  "name": "sequence-graphic-example-4.json",
+  "rawBytes": 1313,
+  "raw-json": {
+   "bytes": 1104,
+   "chars": 1104,
+   "qr": 24
+  },
+  "their-hex": {
+   "bytes": 596,
+   "chars": 1192,
+   "qr": 20
+  },
+  "their-hex-dict": {
+   "bytes": 160,
+   "chars": 320,
+   "qr": 9
+  },
+  "zlib-dict-b45": {
+   "bytes": 134,
+   "chars": 201,
+   "qr": 7
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 510,
+   "chars": 765,
+   "qr": 16
+  },
+  "shc-deflate-numeric": {
+   "bytes": 518,
+   "chars": 1382,
+   "qr": 16
+  },
+  "hzqr-packed": {
+   "bytes": 437,
+   "chars": 663,
+   "qr": 14
+  },
+  "dict-only-brotli": {
+   "bytes": 157,
+   "chars": 236,
+   "qr": 8
+  },
+  "schema-zlib-dict": {
+   "bytes": 134,
+   "chars": 201,
+   "qr": 7
+  },
+  "hzqr-profile": {
+   "bytes": 157,
+   "chars": 249,
+   "qr": 8
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 188,
+   "chars": 295,
+   "qr": 9
+  }
+ },
+ {
+  "rt": "MolecularSequence",
+  "name": "sequence-graphic-example-5.json",
+  "rawBytes": 1168,
+  "raw-json": {
+   "bytes": 977,
+   "chars": 977,
+   "qr": 22
+  },
+  "their-hex": {
+   "bytes": 554,
+   "chars": 1108,
+   "qr": 19
+  },
+  "their-hex-dict": {
+   "bytes": 38,
+   "chars": 76,
+   "qr": 3
+  },
+  "zlib-dict-b45": {
+   "bytes": 29,
+   "chars": 44,
+   "qr": 2
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 485,
+   "chars": 728,
+   "qr": 15
+  },
+  "shc-deflate-numeric": {
+   "bytes": 489,
+   "chars": 1304,
+   "qr": 16
+  },
+  "hzqr-packed": {
+   "bytes": 429,
+   "chars": 651,
+   "qr": 14
+  },
+  "dict-only-brotli": {
+   "bytes": 34,
+   "chars": 51,
+   "qr": 3
+  },
+  "schema-zlib-dict": {
+   "bytes": 29,
+   "chars": 44,
+   "qr": 2
+  },
+  "hzqr-profile": {
+   "bytes": 34,
+   "chars": 64,
+   "qr": 3
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 102,
+   "chars": 166,
+   "qr": 6
+  }
+ },
+ {
+  "rt": "Procedure",
+  "name": "procedure-example-physical-therapy.json",
+  "rawBytes": 1691,
+  "raw-json": {
+   "bytes": 1237,
+   "chars": 1237,
+   "qr": 25
+  },
+  "their-hex": {
+   "bytes": 661,
+   "chars": 1322,
+   "qr": 21
+  },
+  "their-hex-dict": {
+   "bytes": 276,
+   "chars": 552,
+   "qr": 13
+  },
+  "zlib-dict-b45": {
+   "bytes": 244,
+   "chars": 366,
+   "qr": 10
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 550,
+   "chars": 825,
+   "qr": 16
+  },
+  "shc-deflate-numeric": {
+   "bytes": 563,
+   "chars": 1502,
+   "qr": 17
+  },
+  "hzqr-packed": {
+   "bytes": 455,
+   "chars": 690,
+   "qr": 15
+  },
+  "dict-only-brotli": {
+   "bytes": 233,
+   "chars": 350,
+   "qr": 10
+  },
+  "schema-zlib-dict": {
+   "bytes": 244,
+   "chars": 366,
+   "qr": 10
+  },
+  "hzqr-profile": {
+   "bytes": 233,
+   "chars": 363,
+   "qr": 10
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 289,
+   "chars": 447,
+   "qr": 11
+  }
+ },
+ {
+  "rt": "Procedure",
+  "name": "procedure-example.json",
+  "rawBytes": 1342,
+  "raw-json": {
+   "bytes": 998,
+   "chars": 998,
+   "qr": 22
+  },
+  "their-hex": {
+   "bytes": 572,
+   "chars": 1144,
+   "qr": 19
+  },
+  "their-hex-dict": {
+   "bytes": 146,
+   "chars": 292,
+   "qr": 9
+  },
+  "zlib-dict-b45": {
+   "bytes": 124,
+   "chars": 186,
+   "qr": 6
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 477,
+   "chars": 716,
+   "qr": 15
+  },
+  "shc-deflate-numeric": {
+   "bytes": 494,
+   "chars": 1318,
+   "qr": 16
+  },
+  "hzqr-packed": {
+   "bytes": 434,
+   "chars": 658,
+   "qr": 14
+  },
+  "dict-only-brotli": {
+   "bytes": 128,
+   "chars": 192,
+   "qr": 6
+  },
+  "schema-zlib-dict": {
+   "bytes": 124,
+   "chars": 186,
+   "qr": 6
+  },
+  "hzqr-profile": {
+   "bytes": 128,
+   "chars": 205,
+   "qr": 7
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 185,
+   "chars": 291,
+   "qr": 9
+  }
+ },
+ {
+  "rt": "MedicationAdministration",
+  "name": "medicationadministration0313.json",
+  "rawBytes": 2828,
+  "raw-json": {
+   "bytes": 2347,
+   "chars": 2347,
+   "qr": 36
+  },
+  "their-hex": {
+   "bytes": 1077,
+   "chars": 2154,
+   "qr": 28
+  },
+  "their-hex-dict": {
+   "bytes": 298,
+   "chars": 596,
+   "qr": 13
+  },
+  "zlib-dict-b45": {
+   "bytes": 250,
+   "chars": 375,
+   "qr": 10
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 928,
+   "chars": 1392,
+   "qr": 22
+  },
+  "shc-deflate-numeric": {
+   "bytes": 938,
+   "chars": 2502,
+   "qr": 23
+  },
+  "hzqr-packed": {
+   "bytes": 802,
+   "chars": 1210,
+   "qr": 20
+  },
+  "dict-only-brotli": {
+   "bytes": 228,
+   "chars": 342,
+   "qr": 10
+  },
+  "schema-zlib-dict": {
+   "bytes": 250,
+   "chars": 375,
+   "qr": 10
+  },
+  "hzqr-profile": {
+   "bytes": 228,
+   "chars": 355,
+   "qr": 10
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 343,
+   "chars": 528,
+   "qr": 12
+  }
+ },
+ {
+  "rt": "MedicationAdministration",
+  "name": "medicationadministrationexample3.json",
+  "rawBytes": 2575,
+  "raw-json": {
+   "bytes": 2137,
+   "chars": 2137,
+   "qr": 34
+  },
+  "their-hex": {
+   "bytes": 990,
+   "chars": 1980,
+   "qr": 26
+  },
+  "their-hex-dict": {
+   "bytes": 407,
+   "chars": 814,
+   "qr": 16
+  },
+  "zlib-dict-b45": {
+   "bytes": 289,
+   "chars": 434,
+   "qr": 11
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 852,
+   "chars": 1278,
+   "qr": 21
+  },
+  "shc-deflate-numeric": {
+   "bytes": 854,
+   "chars": 2278,
+   "qr": 22
+  },
+  "hzqr-packed": {
+   "bytes": 726,
+   "chars": 1096,
+   "qr": 19
+  },
+  "dict-only-brotli": {
+   "bytes": 262,
+   "chars": 393,
+   "qr": 10
+  },
+  "schema-zlib-dict": {
+   "bytes": 289,
+   "chars": 434,
+   "qr": 11
+  },
+  "hzqr-profile": {
+   "bytes": 262,
+   "chars": 406,
+   "qr": 11
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 366,
+   "chars": 562,
+   "qr": 13
+  }
+ },
+ {
+  "rt": "Practitioner",
+  "name": "practitioner-example-xcda1.json",
+  "rawBytes": 914,
+  "raw-json": {
+   "bytes": 701,
+   "chars": 701,
+   "qr": 18
+  },
+  "their-hex": {
+   "bytes": 465,
+   "chars": 930,
+   "qr": 17
+  },
+  "their-hex-dict": {
+   "bytes": 139,
+   "chars": 278,
+   "qr": 8
+  },
+  "zlib-dict-b45": {
+   "bytes": 119,
+   "chars": 179,
+   "qr": 6
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 379,
+   "chars": 569,
+   "qr": 13
+  },
+  "shc-deflate-numeric": {
+   "bytes": 403,
+   "chars": 1076,
+   "qr": 14
+  },
+  "hzqr-packed": {
+   "bytes": 329,
+   "chars": 501,
+   "qr": 12
+  },
+  "dict-only-brotli": {
+   "bytes": 135,
+   "chars": 203,
+   "qr": 7
+  },
+  "schema-zlib-dict": {
+   "bytes": 119,
+   "chars": 179,
+   "qr": 6
+  },
+  "hzqr-profile": {
+   "bytes": 135,
+   "chars": 216,
+   "qr": 7
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 159,
+   "chars": 252,
+   "qr": 8
+  }
+ },
+ {
+  "rt": "Practitioner",
+  "name": "practitioner-example.json",
+  "rawBytes": 1477,
+  "raw-json": {
+   "bytes": 972,
+   "chars": 972,
+   "qr": 22
+  },
+  "their-hex": {
+   "bytes": 610,
+   "chars": 1220,
+   "qr": 20
+  },
+  "their-hex-dict": {
+   "bytes": 319,
+   "chars": 638,
+   "qr": 14
+  },
+  "zlib-dict-b45": {
+   "bytes": 291,
+   "chars": 437,
+   "qr": 11
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 497,
+   "chars": 746,
+   "qr": 15
+  },
+  "shc-deflate-numeric": {
+   "bytes": 522,
+   "chars": 1392,
+   "qr": 16
+  },
+  "hzqr-packed": {
+   "bytes": 431,
+   "chars": 654,
+   "qr": 14
+  },
+  "dict-only-brotli": {
+   "bytes": 260,
+   "chars": 390,
+   "qr": 10
+  },
+  "schema-zlib-dict": {
+   "bytes": 291,
+   "chars": 437,
+   "qr": 11
+  },
+  "hzqr-profile": {
+   "bytes": 260,
+   "chars": 403,
+   "qr": 11
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 336,
+   "chars": 517,
+   "qr": 12
+  }
+ },
+ {
+  "rt": "NutritionOrder",
+  "name": "nutritionorder-example-renaldiet.json",
+  "rawBytes": 4888,
+  "raw-json": {
+   "bytes": 3583,
+   "chars": 3583,
+   "qr": null
+  },
+  "their-hex": {
+   "bytes": 1277,
+   "chars": 2554,
+   "qr": 31
+  },
+  "their-hex-dict": {
+   "bytes": 322,
+   "chars": 644,
+   "qr": 14
+  },
+  "zlib-dict-b45": {
+   "bytes": 279,
+   "chars": 419,
+   "qr": 11
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 1137,
+   "chars": 1706,
+   "qr": 25
+  },
+  "shc-deflate-numeric": {
+   "bytes": 1121,
+   "chars": 2990,
+   "qr": 25
+  },
+  "hzqr-packed": {
+   "bytes": 978,
+   "chars": 1474,
+   "qr": 23
+  },
+  "dict-only-brotli": {
+   "bytes": 200,
+   "chars": 300,
+   "qr": 9
+  },
+  "schema-zlib-dict": {
+   "bytes": 279,
+   "chars": 419,
+   "qr": 11
+  },
+  "hzqr-profile": {
+   "bytes": 200,
+   "chars": 313,
+   "qr": 9
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 376,
+   "chars": 577,
+   "qr": 13
+  }
+ },
+ {
+  "rt": "NutritionOrder",
+  "name": "nutritionorder-example-texture-modified.json",
+  "rawBytes": 3001,
+  "raw-json": {
+   "bytes": 2241,
+   "chars": 2241,
+   "qr": 35
+  },
+  "their-hex": {
+   "bytes": 1006,
+   "chars": 2012,
+   "qr": 27
+  },
+  "their-hex-dict": {
+   "bytes": 214,
+   "chars": 428,
+   "qr": 11
+  },
+  "zlib-dict-b45": {
+   "bytes": 190,
+   "chars": 285,
+   "qr": 9
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 868,
+   "chars": 1302,
+   "qr": 21
+  },
+  "shc-deflate-numeric": {
+   "bytes": 882,
+   "chars": 2352,
+   "qr": 22
+  },
+  "hzqr-packed": {
+   "bytes": 746,
+   "chars": 1126,
+   "qr": 19
+  },
+  "dict-only-brotli": {
+   "bytes": 202,
+   "chars": 303,
+   "qr": 9
+  },
+  "schema-zlib-dict": {
+   "bytes": 190,
+   "chars": 285,
+   "qr": 9
+  },
+  "hzqr-profile": {
+   "bytes": 202,
+   "chars": 316,
+   "qr": 9
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 290,
+   "chars": 448,
+   "qr": 11
+  }
+ },
+ {
+  "rt": "Organization",
+  "name": "organization-example-mmanu.json",
+  "rawBytes": 533,
+  "raw-json": {
+   "bytes": 410,
+   "chars": 410,
+   "qr": 13
+  },
+  "their-hex": {
+   "bytes": 336,
+   "chars": 672,
+   "qr": 15
+  },
+  "their-hex-dict": {
+   "bytes": 100,
+   "chars": 200,
+   "qr": 7
+  },
+  "zlib-dict-b45": {
+   "bytes": 90,
+   "chars": 135,
+   "qr": 5
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 265,
+   "chars": 398,
+   "qr": 11
+  },
+  "shc-deflate-numeric": {
+   "bytes": 285,
+   "chars": 760,
+   "qr": 11
+  },
+  "hzqr-packed": {
+   "bytes": 227,
+   "chars": 348,
+   "qr": 10
+  },
+  "dict-only-brotli": {
+   "bytes": 84,
+   "chars": 126,
+   "qr": 5
+  },
+  "schema-zlib-dict": {
+   "bytes": 90,
+   "chars": 135,
+   "qr": 5
+  },
+  "hzqr-profile": {
+   "bytes": 84,
+   "chars": 139,
+   "qr": 5
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 104,
+   "chars": 169,
+   "qr": 6
+  }
+ },
+ {
+  "rt": "Organization",
+  "name": "organization-example.json",
+  "rawBytes": 1287,
+  "raw-json": {
+   "bytes": 998,
+   "chars": 998,
+   "qr": 22
+  },
+  "their-hex": {
+   "bytes": 571,
+   "chars": 1142,
+   "qr": 19
+  },
+  "their-hex-dict": {
+   "bytes": 275,
+   "chars": 550,
+   "qr": 13
+  },
+  "zlib-dict-b45": {
+   "bytes": 252,
+   "chars": 378,
+   "qr": 10
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 475,
+   "chars": 713,
+   "qr": 15
+  },
+  "shc-deflate-numeric": {
+   "bytes": 501,
+   "chars": 1336,
+   "qr": 16
+  },
+  "hzqr-packed": {
+   "bytes": 413,
+   "chars": 627,
+   "qr": 14
+  },
+  "dict-only-brotli": {
+   "bytes": 251,
+   "chars": 377,
+   "qr": 10
+  },
+  "schema-zlib-dict": {
+   "bytes": 252,
+   "chars": 378,
+   "qr": 10
+  },
+  "hzqr-profile": {
+   "bytes": 251,
+   "chars": 390,
+   "qr": 10
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 261,
+   "chars": 405,
+   "qr": 11
+  }
+ },
+ {
+  "rt": "Condition",
+  "name": "condition-example.json",
+  "rawBytes": 1773,
+  "raw-json": {
+   "bytes": 1198,
+   "chars": 1198,
+   "qr": 25
+  },
+  "their-hex": {
+   "bytes": 571,
+   "chars": 1142,
+   "qr": 19
+  },
+  "their-hex-dict": {
+   "bytes": 164,
+   "chars": 328,
+   "qr": 9
+  },
+  "zlib-dict-b45": {
+   "bytes": 123,
+   "chars": 185,
+   "qr": 6
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 488,
+   "chars": 732,
+   "qr": 15
+  },
+  "shc-deflate-numeric": {
+   "bytes": 500,
+   "chars": 1334,
+   "qr": 16
+  },
+  "hzqr-packed": {
+   "bytes": 411,
+   "chars": 624,
+   "qr": 14
+  },
+  "dict-only-brotli": {
+   "bytes": 142,
+   "chars": 213,
+   "qr": 7
+  },
+  "schema-zlib-dict": {
+   "bytes": 123,
+   "chars": 185,
+   "qr": 6
+  },
+  "hzqr-profile": {
+   "bytes": 142,
+   "chars": 226,
+   "qr": 8
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 200,
+   "chars": 313,
+   "qr": 9
+  }
+ },
+ {
+  "rt": "Condition",
+  "name": "condition-example2.json",
+  "rawBytes": 1262,
+  "raw-json": {
+   "bytes": 890,
+   "chars": 890,
+   "qr": 21
+  },
+  "their-hex": {
+   "bytes": 493,
+   "chars": 986,
+   "qr": 18
+  },
+  "their-hex-dict": {
+   "bytes": 101,
+   "chars": 202,
+   "qr": 7
+  },
+  "zlib-dict-b45": {
+   "bytes": 82,
+   "chars": 123,
+   "qr": 5
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 413,
+   "chars": 620,
+   "qr": 14
+  },
+  "shc-deflate-numeric": {
+   "bytes": 425,
+   "chars": 1134,
+   "qr": 15
+  },
+  "hzqr-packed": {
+   "bytes": 336,
+   "chars": 511,
+   "qr": 12
+  },
+  "dict-only-brotli": {
+   "bytes": 97,
+   "chars": 146,
+   "qr": 5
+  },
+  "schema-zlib-dict": {
+   "bytes": 82,
+   "chars": 123,
+   "qr": 5
+  },
+  "hzqr-profile": {
+   "bytes": 97,
+   "chars": 159,
+   "qr": 6
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 164,
+   "chars": 259,
+   "qr": 8
+  }
+ },
+ {
+  "rt": "Consent",
+  "name": "consent-example-smartonfhir.json",
+  "rawBytes": 2577,
+  "raw-json": {
+   "bytes": 1966,
+   "chars": 1966,
+   "qr": 33
+  },
+  "their-hex": {
+   "bytes": 859,
+   "chars": 1718,
+   "qr": 25
+  },
+  "their-hex-dict": {
+   "bytes": 220,
+   "chars": 440,
+   "qr": 11
+  },
+  "zlib-dict-b45": {
+   "bytes": 186,
+   "chars": 279,
+   "qr": 8
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 738,
+   "chars": 1107,
+   "qr": 19
+  },
+  "shc-deflate-numeric": {
+   "bytes": 742,
+   "chars": 1980,
+   "qr": 20
+  },
+  "hzqr-packed": {
+   "bytes": 617,
+   "chars": 933,
+   "qr": 17
+  },
+  "dict-only-brotli": {
+   "bytes": 216,
+   "chars": 324,
+   "qr": 9
+  },
+  "schema-zlib-dict": {
+   "bytes": 186,
+   "chars": 279,
+   "qr": 8
+  },
+  "hzqr-profile": {
+   "bytes": 216,
+   "chars": 337,
+   "qr": 10
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 313,
+   "chars": 483,
+   "qr": 12
+  }
+ },
+ {
+  "rt": "Consent",
+  "name": "consent-example.json",
+  "rawBytes": 1477,
+  "raw-json": {
+   "bytes": 1110,
+   "chars": 1110,
+   "qr": 24
+  },
+  "their-hex": {
+   "bytes": 664,
+   "chars": 1328,
+   "qr": 21
+  },
+  "their-hex-dict": {
+   "bytes": 157,
+   "chars": 314,
+   "qr": 9
+  },
+  "zlib-dict-b45": {
+   "bytes": 71,
+   "chars": 107,
+   "qr": 4
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 543,
+   "chars": 815,
+   "qr": 16
+  },
+  "shc-deflate-numeric": {
+   "bytes": 565,
+   "chars": 1508,
+   "qr": 17
+  },
+  "hzqr-packed": {
+   "bytes": 440,
+   "chars": 667,
+   "qr": 14
+  },
+  "dict-only-brotli": {
+   "bytes": 87,
+   "chars": 131,
+   "qr": 5
+  },
+  "schema-zlib-dict": {
+   "bytes": 71,
+   "chars": 107,
+   "qr": 4
+  },
+  "hzqr-profile": {
+   "bytes": 87,
+   "chars": 144,
+   "qr": 5
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 149,
+   "chars": 237,
+   "qr": 8
+  }
+ },
+ {
+  "rt": "Task",
+  "name": "task-example5.json",
+  "rawBytes": 4695,
+  "raw-json": {
+   "bytes": 4125,
+   "chars": 4125,
+   "qr": null
+  },
+  "their-hex": {
+   "bytes": 1664,
+   "chars": 3328,
+   "qr": 35
+  },
+  "their-hex-dict": {
+   "bytes": 142,
+   "chars": 284,
+   "qr": 9
+  },
+  "zlib-dict-b45": {
+   "bytes": 102,
+   "chars": 153,
+   "qr": 5
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 1421,
+   "chars": 2132,
+   "qr": 27
+  },
+  "shc-deflate-numeric": {
+   "bytes": 1433,
+   "chars": 3822,
+   "qr": 29
+  },
+  "hzqr-packed": {
+   "bytes": 1153,
+   "chars": 1737,
+   "qr": 25
+  },
+  "dict-only-brotli": {
+   "bytes": 77,
+   "chars": 116,
+   "qr": 5
+  },
+  "schema-zlib-dict": {
+   "bytes": 102,
+   "chars": 153,
+   "qr": 5
+  },
+  "hzqr-profile": {
+   "bytes": 77,
+   "chars": 129,
+   "qr": 5
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 333,
+   "chars": 513,
+   "qr": 12
+  }
+ },
+ {
+  "rt": "Task",
+  "name": "task-example6.json",
+  "rawBytes": 5008,
+  "raw-json": {
+   "bytes": 4372,
+   "chars": 4372,
+   "qr": null
+  },
+  "their-hex": {
+   "bytes": 1702,
+   "chars": 3404,
+   "qr": 36
+  },
+  "their-hex-dict": {
+   "bytes": 254,
+   "chars": 508,
+   "qr": 12
+  },
+  "zlib-dict-b45": {
+   "bytes": 209,
+   "chars": 314,
+   "qr": 9
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 1451,
+   "chars": 2177,
+   "qr": 28
+  },
+  "shc-deflate-numeric": {
+   "bytes": 1464,
+   "chars": 3904,
+   "qr": 29
+  },
+  "hzqr-packed": {
+   "bytes": 1186,
+   "chars": 1786,
+   "qr": 25
+  },
+  "dict-only-brotli": {
+   "bytes": 193,
+   "chars": 290,
+   "qr": 9
+  },
+  "schema-zlib-dict": {
+   "bytes": 209,
+   "chars": 314,
+   "qr": 9
+  },
+  "hzqr-profile": {
+   "bytes": 193,
+   "chars": 303,
+   "qr": 9
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 412,
+   "chars": 631,
+   "qr": 14
+  }
+ },
+ {
+  "rt": "CarePlan",
+  "name": "careplan-example-pregnancy.json",
+  "rawBytes": 6211,
+  "raw-json": {
+   "bytes": 3731,
+   "chars": 3731,
+   "qr": null
+  },
+  "their-hex": {
+   "bytes": 1450,
+   "chars": 2900,
+   "qr": 33
+  },
+  "their-hex-dict": {
+   "bytes": 896,
+   "chars": 1792,
+   "qr": 25
+  },
+  "zlib-dict-b45": {
+   "bytes": 749,
+   "chars": 1124,
+   "qr": 19
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 1233,
+   "chars": 1850,
+   "qr": 25
+  },
+  "shc-deflate-numeric": {
+   "bytes": 1241,
+   "chars": 3310,
+   "qr": 27
+  },
+  "hzqr-packed": {
+   "bytes": 986,
+   "chars": 1486,
+   "qr": 23
+  },
+  "dict-only-brotli": {
+   "bytes": 637,
+   "chars": 956,
+   "qr": 18
+  },
+  "schema-zlib-dict": {
+   "bytes": 749,
+   "chars": 1124,
+   "qr": 19
+  },
+  "hzqr-profile": {
+   "bytes": 637,
+   "chars": 969,
+   "qr": 18
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 749,
+   "chars": 1137,
+   "qr": 19
+  }
+ },
+ {
+  "rt": "CarePlan",
+  "name": "careplan-example.json",
+  "rawBytes": 3547,
+  "raw-json": {
+   "bytes": 2252,
+   "chars": 2252,
+   "qr": 35
+  },
+  "their-hex": {
+   "bytes": 1088,
+   "chars": 2176,
+   "qr": 28
+  },
+  "their-hex-dict": {
+   "bytes": 598,
+   "chars": 1196,
+   "qr": 20
+  },
+  "zlib-dict-b45": {
+   "bytes": 507,
+   "chars": 761,
+   "qr": 16
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 926,
+   "chars": 1389,
+   "qr": 22
+  },
+  "shc-deflate-numeric": {
+   "bytes": 944,
+   "chars": 2518,
+   "qr": 23
+  },
+  "hzqr-packed": {
+   "bytes": 753,
+   "chars": 1137,
+   "qr": 19
+  },
+  "dict-only-brotli": {
+   "bytes": 463,
+   "chars": 695,
+   "qr": 15
+  },
+  "schema-zlib-dict": {
+   "bytes": 507,
+   "chars": 761,
+   "qr": 16
+  },
+  "hzqr-profile": {
+   "bytes": 463,
+   "chars": 708,
+   "qr": 15
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 546,
+   "chars": 832,
+   "qr": 16
+  }
+ },
+ {
+  "rt": "Encounter",
+  "name": "encounter-example-xcda.json",
+  "rawBytes": 1635,
+  "raw-json": {
+   "bytes": 1334,
+   "chars": 1334,
+   "qr": 26
+  },
+  "their-hex": {
+   "bytes": 728,
+   "chars": 1456,
+   "qr": 22
+  },
+  "their-hex-dict": {
+   "bytes": 214,
+   "chars": 428,
+   "qr": 11
+  },
+  "zlib-dict-b45": {
+   "bytes": 183,
+   "chars": 275,
+   "qr": 8
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 616,
+   "chars": 924,
+   "qr": 17
+  },
+  "shc-deflate-numeric": {
+   "bytes": 635,
+   "chars": 1694,
+   "qr": 18
+  },
+  "hzqr-packed": {
+   "bytes": 531,
+   "chars": 804,
+   "qr": 16
+  },
+  "dict-only-brotli": {
+   "bytes": 191,
+   "chars": 287,
+   "qr": 9
+  },
+  "schema-zlib-dict": {
+   "bytes": 183,
+   "chars": 275,
+   "qr": 8
+  },
+  "hzqr-profile": {
+   "bytes": 191,
+   "chars": 300,
+   "qr": 9
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 180,
+   "chars": 283,
+   "qr": 9
+  }
+ },
+ {
+  "rt": "Encounter",
+  "name": "encounter-example.json",
+  "rawBytes": 600,
+  "raw-json": {
+   "bytes": 468,
+   "chars": 468,
+   "qr": 15
+  },
+  "their-hex": {
+   "bytes": 309,
+   "chars": 618,
+   "qr": 13
+  },
+  "their-hex-dict": {
+   "bytes": 40,
+   "chars": 80,
+   "qr": 4
+  },
+  "zlib-dict-b45": {
+   "bytes": 22,
+   "chars": 33,
+   "qr": 2
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 258,
+   "chars": 387,
+   "qr": 10
+  },
+  "shc-deflate-numeric": {
+   "bytes": 272,
+   "chars": 726,
+   "qr": 11
+  },
+  "hzqr-packed": {
+   "bytes": 209,
+   "chars": 321,
+   "qr": 9
+  },
+  "dict-only-brotli": {
+   "bytes": 32,
+   "chars": 48,
+   "qr": 3
+  },
+  "schema-zlib-dict": {
+   "bytes": 22,
+   "chars": 33,
+   "qr": 2
+  },
+  "hzqr-profile": {
+   "bytes": 32,
+   "chars": 61,
+   "qr": 3
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 47,
+   "chars": 84,
+   "qr": 4
+  }
+ },
+ {
+  "rt": "ActivityDefinition",
+  "name": "activitydefinition-servicerequest-example.json",
+  "rawBytes": 2835,
+  "raw-json": {
+   "bytes": 1906,
+   "chars": 1906,
+   "qr": 32
+  },
+  "their-hex": {
+   "bytes": 907,
+   "chars": 1814,
+   "qr": 25
+  },
+  "their-hex-dict": {
+   "bytes": 317,
+   "chars": 634,
+   "qr": 14
+  },
+  "zlib-dict-b45": {
+   "bytes": 279,
+   "chars": 419,
+   "qr": 11
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 770,
+   "chars": 1155,
+   "qr": 20
+  },
+  "shc-deflate-numeric": {
+   "bytes": 788,
+   "chars": 2102,
+   "qr": 21
+  },
+  "hzqr-packed": {
+   "bytes": 615,
+   "chars": 930,
+   "qr": 17
+  },
+  "dict-only-brotli": {
+   "bytes": 260,
+   "chars": 390,
+   "qr": 10
+  },
+  "schema-zlib-dict": {
+   "bytes": 279,
+   "chars": 419,
+   "qr": 11
+  },
+  "hzqr-profile": {
+   "bytes": 260,
+   "chars": 403,
+   "qr": 11
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 362,
+   "chars": 556,
+   "qr": 13
+  }
+ },
+ {
+  "rt": "ActivityDefinition",
+  "name": "activitydefinition-supplyrequest-example.json",
+  "rawBytes": 1076,
+  "raw-json": {
+   "bytes": 897,
+   "chars": 897,
+   "qr": 21
+  },
+  "their-hex": {
+   "bytes": 570,
+   "chars": 1140,
+   "qr": 19
+  },
+  "their-hex-dict": {
+   "bytes": 242,
+   "chars": 484,
+   "qr": 12
+  },
+  "zlib-dict-b45": {
+   "bytes": 209,
+   "chars": 314,
+   "qr": 9
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 470,
+   "chars": 705,
+   "qr": 15
+  },
+  "shc-deflate-numeric": {
+   "bytes": 487,
+   "chars": 1300,
+   "qr": 16
+  },
+  "hzqr-packed": {
+   "bytes": 366,
+   "chars": 556,
+   "qr": 13
+  },
+  "dict-only-brotli": {
+   "bytes": 196,
+   "chars": 294,
+   "qr": 9
+  },
+  "schema-zlib-dict": {
+   "bytes": 209,
+   "chars": 314,
+   "qr": 9
+  },
+  "hzqr-profile": {
+   "bytes": 196,
+   "chars": 307,
+   "qr": 9
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 258,
+   "chars": 400,
+   "qr": 11
+  }
+ },
+ {
+  "rt": "AuditEvent",
+  "name": "auditevent-example-error.json",
+  "rawBytes": 3182,
+  "raw-json": {
+   "bytes": 2170,
+   "chars": 2170,
+   "qr": 34
+  },
+  "their-hex": {
+   "bytes": 1061,
+   "chars": 2122,
+   "qr": 27
+  },
+  "their-hex-dict": {
+   "bytes": 378,
+   "chars": 756,
+   "qr": 15
+  },
+  "zlib-dict-b45": {
+   "bytes": 326,
+   "chars": 489,
+   "qr": 12
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 897,
+   "chars": 1346,
+   "qr": 21
+  },
+  "shc-deflate-numeric": {
+   "bytes": 917,
+   "chars": 2446,
+   "qr": 23
+  },
+  "hzqr-packed": {
+   "bytes": 750,
+   "chars": 1132,
+   "qr": 19
+  },
+  "dict-only-brotli": {
+   "bytes": 302,
+   "chars": 453,
+   "qr": 11
+  },
+  "schema-zlib-dict": {
+   "bytes": 326,
+   "chars": 489,
+   "qr": 12
+  },
+  "hzqr-profile": {
+   "bytes": 302,
+   "chars": 466,
+   "qr": 11
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 460,
+   "chars": 703,
+   "qr": 15
+  }
+ },
+ {
+  "rt": "AuditEvent",
+  "name": "auditevent-example.json",
+  "rawBytes": 3030,
+  "raw-json": {
+   "bytes": 1973,
+   "chars": 1973,
+   "qr": 33
+  },
+  "their-hex": {
+   "bytes": 901,
+   "chars": 1802,
+   "qr": 25
+  },
+  "their-hex-dict": {
+   "bytes": 315,
+   "chars": 630,
+   "qr": 14
+  },
+  "zlib-dict-b45": {
+   "bytes": 259,
+   "chars": 389,
+   "qr": 10
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 771,
+   "chars": 1157,
+   "qr": 20
+  },
+  "shc-deflate-numeric": {
+   "bytes": 780,
+   "chars": 2080,
+   "qr": 21
+  },
+  "hzqr-packed": {
+   "bytes": 637,
+   "chars": 963,
+   "qr": 18
+  },
+  "dict-only-brotli": {
+   "bytes": 238,
+   "chars": 357,
+   "qr": 10
+  },
+  "schema-zlib-dict": {
+   "bytes": 259,
+   "chars": 389,
+   "qr": 10
+  },
+  "hzqr-profile": {
+   "bytes": 238,
+   "chars": 370,
+   "qr": 10
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 380,
+   "chars": 583,
+   "qr": 13
+  }
+ },
+ {
+  "rt": "Contract",
+  "name": "pcd-example-notThem.json",
+  "rawBytes": 3570,
+  "raw-json": {
+   "bytes": 2732,
+   "chars": 2732,
+   "qr": 39
+  },
+  "their-hex": {
+   "bytes": 1484,
+   "chars": 2968,
+   "qr": 33
+  },
+  "their-hex-dict": {
+   "bytes": 350,
+   "chars": 700,
+   "qr": 15
+  },
+  "zlib-dict-b45": {
+   "bytes": 310,
+   "chars": 465,
+   "qr": 11
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 1250,
+   "chars": 1875,
+   "qr": 26
+  },
+  "shc-deflate-numeric": {
+   "bytes": 1256,
+   "chars": 3350,
+   "qr": 27
+  },
+  "hzqr-packed": {
+   "bytes": 973,
+   "chars": 1467,
+   "qr": 23
+  },
+  "dict-only-brotli": {
+   "bytes": 256,
+   "chars": 384,
+   "qr": 10
+  },
+  "schema-zlib-dict": {
+   "bytes": 310,
+   "chars": 465,
+   "qr": 11
+  },
+  "hzqr-profile": {
+   "bytes": 256,
+   "chars": 397,
+   "qr": 11
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 308,
+   "chars": 475,
+   "qr": 12
+  }
+ },
+ {
+  "rt": "Contract",
+  "name": "pcd-example-notThis.json",
+  "rawBytes": 3122,
+  "raw-json": {
+   "bytes": 2468,
+   "chars": 2468,
+   "qr": 37
+  },
+  "their-hex": {
+   "bytes": 1360,
+   "chars": 2720,
+   "qr": 32
+  },
+  "their-hex-dict": {
+   "bytes": 346,
+   "chars": 692,
+   "qr": 15
+  },
+  "zlib-dict-b45": {
+   "bytes": 309,
+   "chars": 464,
+   "qr": 11
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 1123,
+   "chars": 1685,
+   "qr": 24
+  },
+  "shc-deflate-numeric": {
+   "bytes": 1143,
+   "chars": 3048,
+   "qr": 25
+  },
+  "hzqr-packed": {
+   "bytes": 864,
+   "chars": 1303,
+   "qr": 21
+  },
+  "dict-only-brotli": {
+   "bytes": 258,
+   "chars": 387,
+   "qr": 10
+  },
+  "schema-zlib-dict": {
+   "bytes": 309,
+   "chars": 464,
+   "qr": 11
+  },
+  "hzqr-profile": {
+   "bytes": 258,
+   "chars": 400,
+   "qr": 11
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 312,
+   "chars": 481,
+   "qr": 12
+  }
+ },
+ {
+  "rt": "List",
+  "name": "list-example-simple-empty.json",
+  "rawBytes": 664,
+  "raw-json": {
+   "bytes": 500,
+   "chars": 500,
+   "qr": 15
+  },
+  "their-hex": {
+   "bytes": 373,
+   "chars": 746,
+   "qr": 15
+  },
+  "their-hex-dict": {
+   "bytes": 111,
+   "chars": 222,
+   "qr": 7
+  },
+  "zlib-dict-b45": {
+   "bytes": 90,
+   "chars": 135,
+   "qr": 5
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 309,
+   "chars": 464,
+   "qr": 11
+  },
+  "shc-deflate-numeric": {
+   "bytes": 318,
+   "chars": 848,
+   "qr": 12
+  },
+  "hzqr-packed": {
+   "bytes": 267,
+   "chars": 408,
+   "qr": 11
+  },
+  "dict-only-brotli": {
+   "bytes": 99,
+   "chars": 149,
+   "qr": 5
+  },
+  "schema-zlib-dict": {
+   "bytes": 90,
+   "chars": 135,
+   "qr": 5
+  },
+  "hzqr-profile": {
+   "bytes": 99,
+   "chars": 162,
+   "qr": 6
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 113,
+   "chars": 183,
+   "qr": 6
+  }
+ },
+ {
+  "rt": "List",
+  "name": "list-example.json",
+  "rawBytes": 1684,
+  "raw-json": {
+   "bytes": 1375,
+   "chars": 1375,
+   "qr": 27
+  },
+  "their-hex": {
+   "bytes": 650,
+   "chars": 1300,
+   "qr": 21
+  },
+  "their-hex-dict": {
+   "bytes": 355,
+   "chars": 710,
+   "qr": 15
+  },
+  "zlib-dict-b45": {
+   "bytes": 314,
+   "chars": 471,
+   "qr": 12
+  },
+  "hc1-cbor-zlib-b45": {
+   "bytes": 533,
+   "chars": 800,
+   "qr": 16
+  },
+  "shc-deflate-numeric": {
+   "bytes": 558,
+   "chars": 1488,
+   "qr": 17
+  },
+  "hzqr-packed": {
+   "bytes": 487,
+   "chars": 738,
+   "qr": 15
+  },
+  "dict-only-brotli": {
+   "bytes": 306,
+   "chars": 459,
+   "qr": 11
+  },
+  "schema-zlib-dict": {
+   "bytes": 314,
+   "chars": 471,
+   "qr": 12
+  },
+  "hzqr-profile": {
+   "bytes": 306,
+   "chars": 472,
+   "qr": 12
+  },
+  "hzqr-profile-zstd": {
+   "bytes": 319,
+   "chars": 492,
+   "qr": 12
+  }
+ }
+]

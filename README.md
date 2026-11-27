@@ -1,11 +1,29 @@
-# hzQR
+# hZqr
+
+*Dictionary-selected compression for QR codes — and for protocols that repeat
+themselves.* The name sets **hZ** in blue and **qr** in black; see
+[`site/`](site/) for the page and [`paper/`](paper/) for the write-up.
 
 Pack ~35 kB of JSON into a **single QR code**.
 
 Live tool: **https://hzqr.nattviken.com** · Guided demo: **/demo** ·
 Mobile scanner: **/scan** (installable PWA — camera scanning, or decode a photo)
 
-A QR code holds at most ~3 kB. hzQR gets an order of magnitude more through it by
+## Two channels
+
+**QR codes, first.** A printed symbol that carries the document itself rather
+than a link to it: a prescription, a ticket, a patient summary, a machine
+configuration. No network, no server, no account — the data is in the ink.
+
+**Compressible protocols, second.** The same dictionary and header machinery
+applies to any link on which devices exchange repetitive structured messages.
+Over a byte-transparent connection the alphabet layer is dropped entirely, and
+what remains is the compressed bytes behind a one-byte header — which also
+removes the ~3 % that the QR alphabet costs.
+
+## How
+
+A QR code holds at most ~3 kB. hZqr gets an order of magnitude more through it by
 combining schema encoding (keys and known values are never transmitted),
 dictionary compression (brotli/zstd against a dictionary built from sample files)
 and Base45 (RFC 9285 — the QR alphanumeric-mode encoding the EU covid certificate
@@ -17,7 +35,7 @@ QR version 32/L, bit-for-bit identical round-trip.
 | Type | QR carries | Needs | Capacity |
 |---|---|---|---|
 | **Standard** | the text as-is | any scanner | 4,296 alnum chars / 2,953 bytes |
-| **Packed** | `HZ1:P<K>:<Base45>` — self-contained compressed data | the hzQR decoder (web or CLI) | ~2,860 bytes compressed |
+| **Packed** | `HZ1:P<K>:<Base45>` — self-contained compressed data | the hZqr decoder (web or CLI) | ~2,860 bytes compressed |
 | **Profile** | `HZ1:R<K><ID>[.<V>]:<Base45>` — profile id + packed data | the decoder plus the profile (server or downloaded copy) | best by far for known formats |
 | **Link** | a short URL; the server returns the data directly | connectivity + the server | unlimited |
 
@@ -50,7 +68,7 @@ too few words for the signature alone to tell languages apart.
 
 A brotli raw dictionary is an LZ prefix: back-reference distances are measured
 from the start of the data, so growing an existing dictionary would shift every
-distance and silently break all previously printed codes. hzQR therefore never
+distance and silently break all previously printed codes. hZqr therefore never
 mutates a dictionary:
 
 - Extending a profile with new samples builds a **new dictionary version**;

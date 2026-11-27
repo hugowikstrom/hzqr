@@ -1,0 +1,28 @@
+{
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "id": "NDF7V7",
+  "slot": 84,
+  "type": "d084-repo-markdown",
+  "name": "d084-repo-markdown",
+  "description": "Slot 84: 1 training documents, mostly repo-markdown; serves 1 held-out kind(s): repo-markdown",
+  "codec": "B",
+  "schema": null,
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "trainingKinds": {
+    "repo-markdown": 1
+  },
+  "servesKinds": [
+    "repo-markdown"
+  ],
+  "dictionaries": [
+    {
+      "version": 1,
+      "file": "dict-v1.bin",
+      "bytes": 7204
+    }
+  ],
+  "created": "2026-11-27"
+}

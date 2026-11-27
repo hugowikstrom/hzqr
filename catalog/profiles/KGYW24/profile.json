@@ -1,0 +1,29 @@
+{
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "id": "KGYW24",
+  "slot": 29,
+  "type": "d029-web-openapi",
+  "name": "d029-web-openapi",
+  "description": "Slot 29: 13 training documents, mostly web-openapi; serves 1 held-out kind(s): web-openapi",
+  "codec": "B",
+  "schema": null,
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "trainingKinds": {
+    "web-openapi": 11,
+    "web-json-schema": 2
+  },
+  "servesKinds": [
+    "web-openapi"
+  ],
+  "dictionaries": [
+    {
+      "version": 1,
+      "file": "dict-v1.bin",
+      "bytes": 32768
+    }
+  ],
+  "created": "2026-11-27"
+}

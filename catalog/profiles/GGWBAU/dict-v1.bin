@@ -1,0 +1,1454 @@
+{
+  "company": "Nattviken Teknik AB",
+  "generated": "2026-09-24",
+  "employees": [
+    {
+      "employeeId": 1000,
+      "name": "Tove Holm",
+      "email": "tove.holm@example.se",
+      "department": "Ekonomi",
+      "title": "Projektledare",
+      "employmentType": "konsult",
+      "startDate": "2020-05-14",
+      "office": "Piteå",
+      "phone": "+4670-452 76 13",
+      "manager": 1001
+    },
+    {
+      "employeeId": 1001,
+      "name": "Axel Eriksson",
+      "email": "axel.eriksson@example.se",
+      "department": "Logistik",
+      "title": "Tekniker",
+      "employmentType": "konsult",
+      "startDate": "2020-10-20",
+      "office": "Piteå",
+      "phone": "+4678-719 78 89",
+      "manager": null
+    },
+    {
+      "employeeId": 1002,
+      "name": "Emil Karlsson",
+      "email": "emil.karlsson@example.se",
+      "department": "Produktion",
+      "title": "Projektledare",
+      "employmentType": "visstid",
+      "startDate": "2022-01-18",
+      "office": "Luleå",
+      "phone": "+4673-133 44 51",
+      "manager": 1001
+    },
+    {
+      "employeeId": 1003,
+      "name": "Hugo Jonsson",
+      "email": "hugo.jonsson@example.se",
+      "department": "Utveckling",
+      "title": "Säljare",
+      "employmentType": "tillsvidare",
+      "startDate": "2015-10-01",
+      "office": "Luleå",
+      "phone": "+4672-165 14 63",
+      "manager": 1002
+    },
+    {
+      "employeeId": 1004,
+      "name": "Signe Nilsson",
+      "email": "signe.nilsson@example.se",
+      "department": "Utveckling",
+      "title": "Projektledare",
+      "employmentType": "tillsvidare",
+      "startDate": "2019-06-14",
+      "office": "Umeå",
+      "phone": "+4671-153 32 32",
+      "manager": 1001
+    },
+    {
+      "employeeId": 1005,
+      "name": "Birger Pettersson",
+      "email": "birger.pettersson@example.se",
+      "department": "Logistik",
+      "title": "Säljare",
+      "employmentType": "konsult",
+      "startDate": "2026-10-15",
+      "office": "Sundsvall",
+      "phone": "+4671-809 85 98",
+      "manager": null
+    },
+    {
+      "employeeId": 1006,
+      "name": "Signe Karlsson",
+      "email": "signe.karlsson@example.se",
+      "department": "Utveckling",
+      "title": "Säljare",
+      "employmentType": "konsult",
+      "startDate": "2013-10-23",
+      "office": "Piteå",
+      "phone": "+4671-702 91 74",
+      "manager": null
+    },
+    {
+      "employeeId": 1007,
+      "name": "Astrid Svensson",
+      "email": "astrid.svensson@example.se",
+      "department": "Ekonomi",
+      "title": "Tekniker",
+      "employmentType": "tillsvidare",
+      "startDate": "2022-12-22",
+      "office": "Timrå",
+      "phone": "+4679-434 19 71",
+      "manager": 1003
+    },
+    {
+      "employeeId": 1008,
+      "name": "Alva Larsson",
+      "email": "alva.larsson@example.se",
+      "department": "Logistik",
+      "title": "Montör",
+      "employmentType": "visstid",
+      "startDate": "2025-06-27",
+      "office": "Örnsköldsvik",
+      "phone": "+4670-589 78 52",
+      "manager": 1003
+    },
+    {
+      "employeeId": 1009,
+      "name": "Eva Lundqvist",
+      "email": "eva.lundqvist@example.se",
+      "department": "Ekonomi",
+      "title": "Montör",
+      "employmentType": "tillsvidare",
+      "startDate": "2023-11-15",
+      "office": "Härnösand",
+      "phone": "+4672-347 51 29",
+      "manager": 1002
+    },
+    {
+      "employeeId": 1010,
+      "name": "Signe Berg",
+      "email": "signe.berg@example.se",
+      "department": "Produktion",
+      "title": "Projektledare",
+      "employmentType": "visstid",
+      "startDate": "2021-11-22",
+      "office": "Sollefteå",
+      "phone": "+4678-117 55 92",
+      "manager": 1003
+    },
+    {
+      "employeeId": 1011,
+      "name": "Sixten Larsson",
+      "email": "sixten.larsson@example.se",
+      "department": "Produktion",
+      "title": "Säljare",
+      "employmentType": "konsult",
+      "startDate": "2022-11-15",
+      "office": "Timrå",
+      "phone": "+4675-380 36 51",
+      "manager": 1002
+    },
+    {
+      "employeeId": 1012,
+      "name": "Sara Pettersson",
+      "email": "sara.pettersson@example.se",
+      "department": "Ekonomi",
+      "title": "Säljare",
+      "employmentType": "konsult",
+      "startDate": "2014-01-03",
+      "office": "Sollefteå",
+      "phone": "+4670-248 72 83",
+      "manager": 1001
+    },
+    {
+      "employeeId": 1013,
+      "name": "Karin Eriksson",
+      "email": "karin.eriksson@example.se",
+      "department": "Produktion",
+      "title": "Projektledare",
+      "employmentType": "visstid",
+      "startDate": "2012-04-10",
+      "office": "Sundsvall",
+      "phone": "+4672-494 88 11",
+      "manager": null
+    },
+    {
+      "employeeId": 1014,
+      "name": "Per Pettersson",
+      "email": "per.pettersson@example.se",
+      "department": "Försäljning",
+      "title": "Montör",
+      "employmentType": "konsult",
+      "startDate": "2023-02-19",
+      "office": "Skellefteå",
+      "phone": "+4673-981 92 21",
+      "manager": 1003
+    },
+    {
+      "employeeId": 1015,
+      "name": "Lars Holm",
+      "email": "lars.holm@example.se",
+      "department": "Logistik",
+      "title": "Projektledare",
+      "employmentType": "tillsvidare",
+      "startDate": "2016-05-25",
+      "office": "Umeå",
+      "phone": "+4678-204 68 58",
+      "manager": 1001
+    },
+    {
+      "employeeId": 1016,
+      "name": "Nils Berg",
+      "email": "nils.berg@example.se",
+      "department": "Utveckling",
+      "title": "Controller",
+      "employmentType": "visstid",
+      "startDate": "2013-01-06",
+      "office": "Härnösand",
+      "phone": "+4671-456 27 57",
+      "manager": 1001
+    },
+    {
+      "employeeId": 1017,
+      "name": "Maja Eriksson",
+      "email": "maja.eriksson@example.se",
+      "department": "Produktion",
+      "title": "Controller",
+      "employmentType": "visstid",
+      "startDate": "2019-06-22",
+      "office": "Luleå",
+      "phone": "+4676-205 10 62",
+      "manager": 1001
+    },
+    {
+      "employeeId": 1018,
+      "name": "Astrid Persson",
+      "email": "astrid.persson@example.se",
+      "department": "Support",
+      "title": "Tekniker",
+      "employmentType": "konsult",
+      "startDate": "2015-12-05",
+      "office": "Sollefteå",
+      "phone": "+4673-184 41 15",
+      "manager": 1001
+    },
+    {
+      "employeeId": 1019,
+      "name": "Maria Sandberg",
+      "email": "maria.sandberg@example.se",
+      "department": "Ekonomi",
+      "title": "Montör",
+      "employmentType": "visstid",
+      "startDate": "2024-08-08",
+      "office": "Bollnäs",
+      "phone": "+4673-379 97 86",
+      "manager": 1001
+    },
+    {
+      "employeeId": 1020,
+      "name": "Alva Jonsson",
+      "email": "alva.jonsson@example.se",
+      "department": "Support",
+      "title": "Controller",
+      "employmentType": "konsult",
+      "startDate": "2023-12-20",
+      "office": "Timrå",
+      "phone": "+4677-939 68 37",
+      "manager": null
+    },
+    {
+      "employeeId": 1021,
+      "name": "Maja Pettersson",
+      "email": "maja.pettersson@example.se",
+      "department": "Ekonomi",
+      "title": "Säljare",
+      "employmentType": "konsult",
+      "startDate": "2016-09-28",
+      "office": "Härnösand",
+      "phone": "+4677-522 66 23",
+      "manager": 1002
+    },
+    {
+      "employeeId": 1022,
+      "name": "Astrid Lindgren",
+      "email": "astrid.lindgren@example.se",
+      "department": "Utveckling",
+      "title": "Montör",
+      "employmentType": "tillsvidare",
+      "startDate": "2016-05-11",
+      "office": "Örnsköldsvik",
+      "phone": "+4676-667 38 10",
+      "manager": null
+    },
+    {
+      "employeeId": 1023,
+      "name": "Astrid Berg",
+      "email": "astrid.berg@example.se",
+      "department": "Produktion",
+      "title": "Tekniker",
+      "employmentType": "visstid",
+      "startDate": "2018-08-22",
+      "office": "Härnösand",
+      "phone": "+4673-994 50 88",
+      "manager": null
+    },
+    {
+      "employeeId": 1024,
+      "name": "Gustav Andersson",
+      "email": "gustav.andersson@example.se",
+      "department": "Försäljning",
+      "title": "Montör",
+      "employmentType": "tillsvidare",
+      "startDate": "2021-04-19",
+      "office": "Skellefteå",
+      "phone": "+4679-821 82 54",
+      "manager": null
+    },
+    {
+      "employeeId": 1025,
+      "name": "Sara Johansson",
+      "email": "sara.johansson@example.se",
+      "department": "Support",
+      "title": "Tekniker",
+      "employmentType": "konsult",
+      "startDate": "2021-11-18",
+      "office": "Skellefteå",
+      "phone": "+4672-918 45 62",
+      "manager": null
+    },
+    {
+      "employeeId": 1026,
+      "name": "Signe Holm",
+      "email": "signe.holm@example.se",
+      "department": "Produktion",
+      "title": "Ingenjör",
+      "employmentType": "konsult",
+      "startDate": "2023-08-14",
+      "office": "Bollnäs",
+      "phone": "+4676-759 37 36",
+      "manager": 1003
+    },
+    {
+      "employeeId": 1027,
+      "name": "Per Lundqvist",
+      "email": "per.lundqvist@example.se",
+      "department": "Försäljning",
+      "title": "Projektledare",
+      "employmentType": "visstid",
+      "startDate": "2024-07-22",
+      "office": "Piteå",
+      "phone": "+4670-557 76 53",
+      "manager": null
+    },
+    {
+      "employeeId": 1028,
+      "name": "Gustav Forsberg",
+      "email": "gustav.forsberg@example.se",
+      "department": "Support",
+      "title": "Ingenjör",
+      "employmentType": "konsult",
+      "startDate": "2022-05-17",
+      "office": "Bollnäs",
+      "phone": "+4672-595 13 56",
+      "manager": 1001
+    },
+    {
+      "employeeId": 1029,
+      "name": "Olof Berg",
+      "email": "olof.berg@example.se",
+      "department": "Utveckling",
+      "title": "Projektledare",
+      "employmentType": "tillsvidare",
+      "startDate": "2014-12-16",
+      "office": "Östersund",
+      "phone": "+4679-642 22 39",
+      "manager": null
+    },
+    {
+      "employeeId": 1030,
+      "name": "Hugo Svensson",
+      "email": "hugo.svensson@example.se",
+      "department": "Ekonomi",
+      "title": "Ingenjör",
+      "employmentType": "konsult",
+      "startDate": "2022-09-19",
+      "office": "Sollefteå",
+      "phone": "+4672-985 65 97",
+      "manager": null
+    },
+    {
+      "employeeId": 1031,
+      "name": "Astrid Karlsson",
+      "email": "astrid.karlsson@example.se",
+      "department": "Support",
+      "title": "Projektledare",
+      "employmentType": "tillsvidare",
+      "startDate": "2012-09-20",
+      "office": "Umeå",
+      "phone": "+4675-567 61 34",
+      "manager": null
+    },
+    {
+      "employeeId": 1032,
+      "name": "Gustav Sandberg",
+      "email": "gustav.sandberg@example.se",
+      "department": "Support",
+      "title": "Montör",
+      "employmentType": "tillsvidare",
+      "startDate": "2022-03-16",
+      "office": "Bollnäs",
+      "phone": "+4675-410 84 32",
+      "manager": null
+    },
+    {
+      "employeeId": 1033,
+      "name": "Nils Andersson",
+      "email": "nils.andersson@example.se",
+      "department": "Logistik",
+      "title": "Säljare",
+      "employmentType": "konsult",
+      "startDate": "2024-09-21",
+      "office": "Timrå",
+      "phone": "+4674-274 44 68",
+      "manager": 1001
+    },
+    {
+      "employeeId": 1034,
+      "name": "Olof Johansson",
+      "email": "olof.johansson@example.se",
+      "department": "Produktion",
+      "title": "Controller",
+      "employmentType": "tillsvidare",
+      "startDate": "2022-07-02",
+      "office": "Skellefteå",
+      "phone": "+4677-887 78 73",
+      "manager": null
+    },
+    {
+      "employeeId": 1035,
+      "name": "Anna Johansson",
+      "email": "anna.johansson@example.se",
+      "department": "Utveckling",
+      "title": "Montör",
+      "employmentType": "konsult",
+      "startDate": "2018-09-04",
+      "office": "Bollnäs",
+      "phone": "+4670-719 74 12",
+      "manager": null
+    },
+    {
+      "employeeId": 1036,
+      "name": "Olof Eriksson",
+      "email": "olof.eriksson@example.se",
+      "department": "Ekonomi",
+      "title": "Controller",
+      "employmentType": "visstid",
+      "startDate": "2020-01-27",
+      "office": "Sundsvall",
+      "phone": "+4675-241 57 53",
+      "manager": 1002
+    },
+    {
+      "employeeId": 1037,
+      "name": "Maria Berg",
+      "email": "maria.berg@example.se",
+      "department": "Support",
+      "title": "Tekniker",
+      "employmentType": "visstid",
+      "startDate": "2017-10-17",
+      "office": "Härnösand",
+      "phone": "+4676-328 26 11",
+      "manager": null
+    },
+    {
+      "employeeId": 1038,
+      "name": "Anna Karlsson",
+      "email": "anna.karlsson@example.se",
+      "department": "Logistik",
+      "title": "Ingenjör",
+      "employmentType": "konsult",
+      "startDate": "2021-10-02",
+      "office": "Örnsköldsvik",
+      "phone": "+4674-848 55 12",
+      "manager": 1003
+    },
+    {
+      "employeeId": 1039,
+      "name": "Sixten Sandberg",
+      "email": "sixten.sandberg@example.se",
+      "department": "Produktion",
+      "title": "Tekniker",
+      "employmentType": "konsult",
+      "startDate": "2018-02-10",
+      "office": "Östersund",
+      "phone": "+4672-885 37 83",
+      "manager": null
+    }
+  ]
+}
+
+{
+  "event": "Höga Kusten Trail 2026",
+  "distanceKm": 42.2,
+  "date": "2026-01-13",
+  "weather": {
+    "temperatureC": 6,
+    "conditions": "mulet"
+  },
+  "results": [
+    {
+      "position": 1,
+      "bib": 762,
+      "name": "Gustav Larsson",
+      "club": "Umeå Löparklubb",
+      "category": "K35",
+      "finishTime": "06:01:33",
+      "splits": [
+        "01:15:00",
+        "00:15:44",
+        "00:46:45",
+        "01:36:45"
+      ],
+      "status": "finished"
+    },
+    {
+      "position": 2,
+      "bib": 800,
+      "name": "Per Olsson",
+      "club": "Ådalens IF",
+      "category": "M45",
+      "finishTime": "07:56:46",
+      "splits": [
+        "02:51:05",
+        "03:44:48",
+        "00:04:10",
+        "01:48:14"
+      ],
+      "status": "dns"
+    },
+    {
+      "position": 3,
+      "bib": 852,
+      "name": "Erik Sandberg",
+      "club": "Härnösands OK",
+      "category": "K35",
+      "finishTime": "02:32:23",
+      "splits": [
+        "03:04:11",
+        "00:14:53",
+        "03:11:48",
+        "03:23:47"
+      ],
+      "status": "finished"
+    },
+    {
+      "position": 4,
+      "bib": 806,
+      "name": "Erik Andersson",
+      "club": "Obunden",
+      "category": "M35",
+      "finishTime": "03:28:06",
+      "splits": [
+        "01:44:17",
+        "00:24:05",
+        "01:39:58",
+        "00:36:55"
+      ],
+      "status": "finished"
+    },
+    {
+      "position": 5,
+      "bib": 695,
+      "name": "Gustav Eriksson",
+      "club": "Härnösands OK",
+      "category": "K35",
+      "finishTime": "06:42:38",
+      "splits": [
+        "03:42:48",
+        "03:55:38",
+        "02:41:45",
+        "00:31:37"
+      ],
+      "status": "finished"
+    },
+    {
+      "position": 6,
+      "bib": 439,
+      "name": "Lars Nilsson",
+      "club": "Sundsvalls FK",
+      "category": "M55",
+      "finishTime": "03:30:06",
+      "splits": [
+        "03:46:03",
+        "03:28:56",
+        "03:56:06",
+        "00:41:57"
+      ],
+      "status": "finished"
+    },
+    {
+      "position": 7,
+      "bib": 397,
+      "name": "Signe Eriksson",
+      "club": "Obunden",
+      "category": "M21",
+      "finishTime": "04:43:55",
+      "splits": [
+        "00:18:48",
+        "01:01:23",
+        "00:06:57",
+        "01:00:37"
+      ],
+      "status": "finished"
+    },
+    {
+      "position": 8,
+      "bib": 34,
+      "name": "Astrid Karlsson",
+      "club": "Sundsvalls FK",
+      "category": "M21",
+      "finishTime": "07:28:25",
+      "splits": [
+        "00:17:54",
+        "00:50:09",
+        "02:01:11",
+        "01:33:54"
+      ],
+      "status": "finished"
+    },
+    {
+      "position": 9,
+      "bib": 96,
+      "name": "Maria Sandberg",
+      "club": "Umeå Löparklubb",
+      "category": "M55",
+      "finishTime": "07:32:08",
+      "splits": [
+        "03:47:06",
+        "01:31:55",
+        "03:49:39",
+        "03:45:32"
+      ],
+      "status": "dnf"
+    },
+    {
+      "position": 10,
+      "bib": 220,
+      "name": "Anna Jonsson",
+      "club": "Ådalens IF",
+      "category": "M45",
+      "finishTime": "07:41:56",
+      "splits": [
+        "00:32:54",
+        "00:35:42",
+        "01:29:35",
+        "01:39:00"
+      ],
+      "status": "finished"
+    },
+    {
+      "position": 11,
+      "bib": 166,
+      "name": "Birger Lindgren",
+      "club": "Obunden",
+      "category": "M55",
+      "finishTime": "02:34:23",
+      "splits": [
+        "01:53:02",
+        "02:05:49",
+        "00:41:40",
+        "00:59:13"
+      ],
+      "status": "finished"
+    },
+    {
+      "position": 12,
+      "bib": 659,
+      "name": "Per Karlsson",
+      "club": "Ådalens IF",
+      "category": "M21",
+      "finishTime": "03:35:46",
+      "splits": [
+        "03:29:14",
+        "03:49:10",
+        "00:51:42",
+        "02:40:17"
+      ],
+      "status": "finished"
+    },
+    {
+      "position": 13,
+      "bib": 496,
+      "name": "Johan Lindgren",
+      "club": "Ådalens IF",
+      "category": "K35",
+      "finishTime": "03:07:41",
+      "splits": [
+        "02:52:18",
+        "03:21:43",
+        "02:26:19",
+        "01:14:17"
+      ],
+      "status": "finished"
+    },
+    {
+      "position": 14,
+      "bib": 268,
+      "name": "Erik Nilsson",
+      "club": "Ådalens IF",
+      "category": "K45",
+      "finishTime": "02:26:46",
+      "splits": [
+        "03:59:02",
+        "02:13:32",
+        "03:40:09",
+        "01:16:38"
+      ],
+      "status": "finished"
+    },
+    {
+      "position": 15,
+      "bib": 857,
+      "name": "Elin Sandberg",
+      "club": "Umeå Löparklubb",
+      "category": "K35",
+      "finishTime": "02:38:01",
+      "splits": [
+        "00:02:49",
+        "03:29:31",
+        "03:02:26",
+        "03:59:21"
+      ],
+      "status": "finished"
+    },
+    {
+      "position": 16,
+      "bib": 409,
+      "name": "Astrid Larsson",
+      "club": "Obunden",
+      "category": "K35",
+      "finishTime": "02:42:18",
+      "splits": [
+        "02:17:47",
+        "03:54:00",
+        "00:52:49",
+        "03:53:10"
+      ],
+      "status": "dnf"
+    },
+    {
+      "position": 17,
+      "bib": 269,
+      "name": "Sixten Lindgren",
+      "club": "Obunden",
+      "category": "K21",
+      "finishTime": "04:58:54",
+      "splits": [
+        "00:07:20",
+        "00:40:24",
+        "00:40:36",
+        "02:28:39"
+      ],
+      "status": "finished"
+    },
+    {
+      "position": 18,
+      "bib": 613,
+      "name": "Signe Holm",
+      "club": "Ådalens IF",
+      "category": "K21",
+      "finishTime": "04:58:37",
+      "splits": [
+        "00:00:25",
+        "00:01:24",
+        "03:38:36",
+        "01:49:25"
+      ],
+      "status": "finished"
+    },
+    {
+      "position": 19,
+      "bib": 392,
+      "name": "Linnea Holm",
+      "club": "Ådalens IF",
+      "category": "M35",
+      "finishTime": "05:22:55",
+      "splits": [
+        "01:45:01",
+        "00:33:24",
+        "00:42:19",
+        "02:21:58"
+      ],
+      "status": "finished"
+    },
+    {
+      "position": 20,
+      "bib": 683,
+      "name": "Olof Larsson",
+      "club": "Härnösands OK",
+      "category": "M55",
+      "finishTime": "07:09:46",
+      "splits": [
+        "03:46:49",
+        "00:06:22",
+        "03:31:55",
+        "01:51:06"
+      ],
+      "status": "dns"
+    },
+    {
+      "position": 21,
+      "bib": 356,
+      "name": "Sixten Sandberg",
+      "club": "Lost Connection FK",
+      "category": "M45",
+      "finishTime": "04:32:23",
+      "splits": [
+        "00:56:32",
+        "00:17:46",
+        "00:45:30",
+        "00:23:17"
+      ],
+      "status": "dns"
+    },
+    {
+      "position": 22,
+      "bib": 283,
+      "name": "Eva Gustafsson",
+      "club": "Ådalens IF",
+      "category": "K45",
+      "finishTime": "06:29:58",
+      "splits": [
+        "02:55:52",
+        "02:34:15",
+        "01:50:32",
+        "01:35:45"
+      ],
+      "status": "finished"
+    },
+    {
+      "position": 23,
+      "bib": 22,
+      "name": "Signe Olsson",
+      "club": "Ådalens IF",
+      "category": "K45",
+      "finishTime": "07:36:18",
+      "splits": [
+        "01:50:34",
+        "01:43:40",
+        "03:37:14",
+        "00:43:51"
+      ],
+      "status": "finished"
+    },
+    {
+      "position": 24,
+      "bib": 447,
+      "name": "Per Andersson",
+      "club": "Lost Connection FK",
+      "category": "M35",
+      "finishTime": "02:29:17",
+      "splits": [
+        "01:39:31",
+        "02:39:26",
+        "03:05:10",
+        "00:14:35"
+      ],
+      "status": "finished"
+    },
+    {
+      "position": 25,
+      "bib": 470,
+      "name": "Nils Karlsson",
+      "club": "Umeå Löparklubb",
+      "category": "M55",
+      "finishTime": "07:36:20",
+      "splits": [
+        "01:14:57",
+        "01:38:56",
+        "00:47:15",
+        "03:01:26"
+      ],
+      "status": "dnf"
+    },
+    {
+      "position": 26,
+      "bib": 670,
+      "name": "Birger Johansson",
+      "club": "Ådalens IF",
+      "category": "M45",
+      "finishTime": "07:52:13",
+      "splits": [
+        "00:15:07",
+        "01:25:40",
+        "01:02:52",
+        "00:36:07"
+      ],
+      "status": "finished"
+    },
+    {
+      "position": 27,
+      "bib": 645,
+      "name": "Signe Andersson",
+      "club": "Ådalens IF",
+      "category": "M55",
+      "finishTime": "05:22:56",
+      "splits": [
+        "02:12:30",
+        "01:52:29",
+        "02:45:33",
+        "00:00:11"
+      ],
+      "status": "finished"
+    },
+    {
+      "position": 28,
+      "bib": 766,
+      "name": "Hugo Eriksson",
+      "club": "Umeå Löparklubb",
+      "category": "K35",
+      "finishTime": "05:45:43",
+      "splits": [
+        "02:46:07",
+        "03:30:46",
+        "00:48:17",
+        "00:40:15"
+      ],
+      "status": "finished"
+    },
+    {
+      "position": 29,
+      "bib": 462,
+      "name": "Nils Larsson",
+      "club": "Lost Connection FK",
+      "category": "K45",
+      "finishTime": "02:05:28",
+      "splits": [
+        "02:46:07",
+        "03:45:54",
+        "02:12:55",
+        "03:29:51"
+      ],
+      "status": "finished"
+    },
+    {
+      "position": 30,
+      "bib": 517,
+      "name": "Per Nilsson",
+      "club": "Umeå Löparklubb",
+      "category": "K35",
+      "finishTime": "04:10:06",
+      "splits": [
+        "00:47:22",
+        "00:19:52",
+        "03:14:34",
+        "00:19:23"
+      ],
+      "status": "finished"
+    },
+    {
+      "position": 31,
+      "bib": 323,
+      "name": "Tove Persson",
+      "club": "Härnösands OK",
+      "category": "M35",
+      "finishTime": "05:31:08",
+      "splits": [
+        "02:56:32",
+        "03:17:02",
+        "03:51:45",
+        "03:03:07"
+      ],
+      "status": "dns"
+    },
+    {
+      "position": 32,
+      "bib": 359,
+      "name": "Astrid Persson",
+      "club": "Sundsvalls FK",
+      "category": "K45",
+      "finishTime": "02:51:14",
+      "splits": [
+        "03:49:38",
+        "03:36:00",
+        "01:07:05",
+        "03:31:20"
+      ],
+      "status": "finished"
+    },
+    {
+      "position": 33,
+      "bib": 144,
+      "name": "Johan Pettersson",
+      "club": "Obunden",
+      "category": "K45",
+      "finishTime": "04:21:16",
+      "splits": [
+        "00:49:01",
+        "03:40:19",
+        "00:55:25",
+        "01:48:32"
+      ],
+      "status": "finished"
+    },
+    {
+      "position": 34,
+      "bib": 709,
+      "name": "Olof Karlsson",
+      "club": "Obunden",
+      "category": "M35",
+      "finishTime": "04:47:32",
+      "splits": [
+        "01:31:26",
+        "01:47:31",
+        "00:39:52",
+        "00:38:25"
+      ],
+      "status": "finished"
+    },
+    {
+      "position": 35,
+      "bib": 46,
+      "name": "Johan Sandberg",
+      "club": "Umeå Löparklubb",
+      "category": "K35",
+      "finishTime": "05:34:52",
+      "splits": [
+        "01:34:07",
+        "01:18:17",
+        "00:44:24",
+        "00:38:11"
+      ],
+      "status": "finished"
+    },
+    {
+      "position": 36,
+      "bib": 132,
+      "name": "Lars Svensson",
+      "club": "Obunden",
+      "category": "M45",
+      "finishTime": "03:56:05",
+      "splits": [
+        "02:43:39",
+        "03:16:02",
+        "03:49:58",
+        "03:46:00"
+      ],
+      "status": "finished"
+    },
+    {
+      "position": 37,
+      "bib": 222,
+      "name": "Emil Berg",
+      "club": "Härnösands OK",
+      "category": "M45",
+      "finishTime": "05:42:17",
+      "splits": [
+        "03:44:43",
+        "01:07:19",
+        "03:33:14",
+        "03:59:26"
+      ],
+      "status": "finished"
+    },
+    {
+      "position": 38,
+      "bib": 855,
+      "name": "Maria Johansson",
+      "club": "Härnösands OK",
+      "category": "K21",
+      "finishTime": "04:24:08",
+      "splits": [
+        "00:10:36",
+        "02:47:35",
+        "00:00:17",
+        "00:21:48"
+      ],
+      "status": "finished"
+    },
+    {
+      "position": 39,
+      "bib": 611,
+      "name": "Gustav Sandberg",
+      "club": "Ådalens IF",
+      "category": "M21",
+      "finishTime": "02:08:02",
+      "splits": [
+        "02:01:16",
+        "02:00:31",
+        "03:03:24",
+        "00:18:01"
+      ],
+      "status": "finished"
+    },
+    {
+      "position": 40,
+      "bib": 26,
+      "name": "Astrid Johansson",
+      "club": "Härnösands OK",
+      "category": "M55",
+      "finishTime": "04:12:05",
+      "splits": [
+        "00:28:22",
+        "00:52:09",
+        "01:24:45",
+        "03:58:18"
+      ],
+      "status": "finished"
+    },
+    {
+      "position": 41,
+      "bib": 851,
+      "name": "Erik Holm",
+      "club": "Sundsvalls FK",
+      "category": "M35",
+      "finishTime": "03:56:29",
+      "splits": [
+        "01:34:05",
+        "02:32:43",
+        "01:32:46",
+        "01:22:43"
+      ],
+      "status": "finished"
+    },
+    {
+      "position": 42,
+      "bib": 301,
+      "name": "Tove Eriksson",
+      "club": "Härnösands OK",
+      "category": "M35",
+      "finishTime": "03:45:44",
+      "splits": [
+        "01:15:58",
+        "01:13:00",
+        "03:57:57",
+        "01:23:38"
+      ],
+      "status": "finished"
+    },
+    {
+      "position": 43,
+      "bib": 507,
+      "name": "Elin Olsson",
+      "club": "Härnösands OK",
+      "category": "K21",
+      "finishTime": "04:16:30",
+      "splits": [
+        "00:03:37",
+        "01:34:27",
+        "03:22:34",
+        "00:58:01"
+      ],
+      "status": "finished"
+    },
+    {
+      "position": 44,
+      "bib": 584,
+      "name": "Signe Forsberg",
+      "club": "Umeå Löparklubb",
+      "category": "K35",
+      "finishTime": "05:13:58",
+      "splits": [
+        "00:42:42",
+        "01:51:55",
+        "01:44:25",
+        "02:08:50"
+      ],
+      "status": "finished"
+    },
+    {
+      "position": 45,
+      "bib": 571,
+      "name": "Johan Olsson",
+      "club": "Obunden",
+      "category": "M35",
+      "finishTime": "03:25:53",
+      "splits": [
+        "03:24:24",
+        "02:37:26",
+        "03:11:58",
+        "00:49:21"
+      ],
+      "status": "finished"
+    },
+    {
+      "position": 46,
+      "bib": 140,
+      "name": "Olof Holm",
+      "club": "Obunden",
+      "category": "M55",
+      "finishTime": "03:17:50",
+      "splits": [
+        "03:19:45",
+        "01:54:47",
+        "02:55:16",
+        "02:21:14"
+      ],
+      "status": "finished"
+    },
+    {
+      "position": 47,
+      "bib": 338,
+      "name": "Axel Lindgren",
+      "club": "Obunden",
+      "category": "M45",
+      "finishTime": "04:33:24",
+      "splits": [
+        "01:08:12",
+        "02:56:34",
+        "02:27:54",
+        "01:17:21"
+      ],
+      "status": "finished"
+    },
+    {
+      "position": 48,
+      "bib": 359,
+      "name": "Gustav Olsson",
+      "club": "Härnösands OK",
+      "category": "K45",
+      "finishTime": "03:54:42",
+      "splits": [
+        "03:10:41",
+        "01:37:26",
+        "02:17:29",
+        "00:30:53"
+      ],
+      "status": "finished"
+    },
+    {
+      "position": 49,
+      "bib": 553,
+      "name": "Olof Lundqvist",
+      "club": "Härnösands OK",
+      "category": "K21",
+      "finishTime": "07:46:47",
+      "splits": [
+        "03:43:11",
+        "03:42:46",
+        "00:58:04",
+        "01:42:16"
+      ],
+      "status": "dnf"
+    },
+    {
+      "position": 50,
+      "bib": 444,
+      "name": "Per Svensson",
+      "club": "Sundsvalls FK",
+      "category": "M35",
+      "finishTime": "06:41:11",
+      "splits": [
+        "00:10:53",
+        "03:30:07",
+        "03:44:34",
+        "03:46:06"
+      ],
+      "status": "dnf"
+    },
+    {
+      "position": 51,
+      "bib": 604,
+      "name": "Lars Lundqvist",
+      "club": "Obunden",
+      "category": "M35",
+      "finishTime": "04:22:00",
+      "splits": [
+        "02:39:37",
+        "00:54:12",
+        "03:34:47",
+        "02:46:10"
+      ],
+      "status": "dnf"
+    },
+    {
+      "position": 52,
+      "bib": 538,
+      "name": "Emil Sandberg",
+      "club": "Umeå Löparklubb",
+      "category": "M45",
+      "finishTime": "05:39:34",
+      "splits": [
+        "00:31:44",
+        "01:28:35",
+        "02:53:34",
+        "00:19:56"
+      ],
+      "status": "finished"
+    },
+    {
+      "position": 53,
+      "bib": 898,
+      "name": "Ingrid Svensson",
+      "club": "Lost Connection FK",
+      "category": "M55",
+      "finishTime": "07:07:07",
+      "splits": [
+        "02:14:59",
+        "01:30:05",
+        "01:18:56",
+        "03:34:41"
+      ],
+      "status": "finished"
+    },
+    {
+      "position": 54,
+      "bib": 781,
+      "name": "Karin Sandberg",
+      "club": "Sundsvalls FK",
+      "category": "M21",
+      "finishTime": "06:42:47",
+      "splits": [
+        "02:00:21",
+        "02:12:53",
+        "01:38:13",
+        "02:39:15"
+      ],
+      "status": "finished"
+    },
+    {
+      "position": 55,
+      "bib": 821,
+      "name": "Nils Holm",
+      "club": "Obunden",
+      "category": "K21",
+      "finishTime": "06:50:12",
+      "splits": [
+        "00:07:41",
+        "00:00:53",
+        "00:15:33",
+        "03:22:46"
+      ],
+      "status": "finished"
+    },
+    {
+      "position": 56,
+      "bib": 591,
+      "name": "Linnea Berg",
+      "club": "Ådalens IF",
+      "category": "K21",
+      "finishTime": "04:15:25",
+      "splits": [
+        "03:57:43",
+        "02:28:27",
+        "03:32:16",
+        "02:02:21"
+      ],
+      "status": "finished"
+    },
+    {
+      "position": 57,
+      "bib": 778,
+      "name": "Maja Olsson",
+      "club": "Sundsvalls FK",
+      "category": "M45",
+      "finishTime": "06:59:16",
+      "splits": [
+        "01:44:08",
+        "02:16:19",
+        "01:35:26",
+        "00:38:55"
+      ],
+      "status": "finished"
+    },
+    {
+      "position": 58,
+      "bib": 192,
+      "name": "Signe Johansson",
+      "club": "Sundsvalls FK",
+      "category": "M45",
+      "finishTime": "06:45:29",
+      "splits": [
+        "00:20:57",
+        "01:19:43",
+        "01:17:20",
+        "02:40:24"
+      ],
+      "status": "finished"
+    },
+    {
+      "position": 59,
+      "bib": 640,
+      "name": "Erik Eriksson",
+      "club": "Lost Connection FK",
+      "category": "M45",
+      "finishTime": "05:41:48",
+      "splits": [
+        "02:17:10",
+        "00:50:04",
+        "00:50:13",
+        "03:41:36"
+      ],
+      "status": "finished"
+    },
+    {
+      "position": 60,
+      "bib": 521,
+      "name": "Karin Holm",
+      "club": "Sundsvalls FK",
+      "category": "M35",
+      "finishTime": "02:20:31",
+      "splits": [
+        "03:12:57",
+        "00:47:20",
+        "01:22:04",
+        "01:37:18"
+      ],
+      "status": "finished"
+    },
+    {
+      "position": 61,
+      "bib": 834,
+      "name": "Ingrid Karlsson",
+      "club": "Härnösands OK",
+      "category": "M21",
+      "finishTime": "07:11:30",
+      "splits": [
+        "00:46:22",
+        "02:17:09",
+        "02:52:10",
+        "01:40:44"
+      ],
+      "status": "dnf"
+    },
+    {
+      "position": 62,
+      "bib": 289,
+      "name": "Emil Sandberg",
+      "club": "Härnösands OK",
+      "category": "M35",
+      "finishTime": "07:59:33",
+      "splits": [
+        "01:12:28",
+        "00:00:44",
+        "02:05:33",
+        "01:47:15"
+      ],
+      "status": "dns"
+    },
+    {
+      "position": 63,
+      "bib": 524,
+      "name": "Anna Berg",
+      "club": "Härnösands OK",
+      "category": "K35",
+      "finishTime": "02:54:35",
+      "splits": [
+        "03:14:58",
+        "02:06:10",
+        "03:43:27",
+        "00:59:20"
+      ],
+      "status": "finished"
+    },
+    {
+      "position": 64,
+      "bib": 490,
+      "name": "Anna Holm",
+      "club": "Sundsvalls FK",
+      "category": "M21",
+      "finishTime": "04:34:06",
+      "splits": [
+        "03:02:40",
+        "00:03:11",
+        "01:48:04",
+        "03:50:49"
+      ]

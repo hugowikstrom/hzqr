@@ -1,0 +1,28 @@
+{
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "id": "GGWBAU",
+  "slot": 68,
+  "type": "d068-repo-examples",
+  "name": "d068-repo-examples",
+  "description": "Slot 68: 6 training documents, mostly repo-examples; serves 1 held-out kind(s): repo-examples",
+  "codec": "B",
+  "schema": null,
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "trainingKinds": {
+    "repo-examples": 6
+  },
+  "servesKinds": [
+    "repo-examples"
+  ],
+  "dictionaries": [
+    {
+      "version": 1,
+      "file": "dict-v1.bin",
+      "bytes": 32768
+    }
+  ],
+  "created": "2026-11-27"
+}

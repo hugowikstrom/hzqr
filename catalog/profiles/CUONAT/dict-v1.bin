@@ -1,0 +1,915 @@
+---
+title: WebAssembly.Global.prototype.valueOf()
+short-title: valueOf()
+slug: WebAssembly/Reference/JavaScript_interface/Global/valueOf
+page-type: webassembly-instance-method
+browser-compat: webassembly.api.Global.valueOf
+sidebar: webassemblysidebar
+---
+
+The **`valueOf`** method of the [`WebAssembly.Global`](/en-US/docs/WebAssembly/Reference/JavaScript_interface/Global) object prototype returns the value contained inside the global variable.
+
+## Syntax
+
+```js-nolint
+valueOf()
+```
+
+### Parameters
+
+None.
+
+### Return value
+
+A string indicating the value of the global.
+
+## Examples
+
+### Basic usage
+
+```js
+const myGlobal = new WebAssembly.Global({ value: "i32", mutable: true }, 42);
+
+// 42
+console.log(myGlobal.valueOf());
+```
+
+## Specifications
+
+{{Specifications}}
+
+## Browser compatibility
+
+{{Compat}}
+
+## See also
+
+- [`global`](/en-US/docs/WebAssembly/Reference/Definitions/global) definition
+- [WebAssembly](/en-US/docs/WebAssembly)
+
+---
+title: WebAssembly.Tag.prototype.type()
+slug: WebAssembly/Reference/JavaScript_interface/Tag/type
+page-type: webassembly-instance-method
+browser-compat: webassembly.api.Tag.type
+sidebar: webassemblysidebar
+---
+
+The **`type()`** method of the [`Tag`](/en-US/docs/WebAssembly/Reference/JavaScript_interface/Tag) object can be used to get the sequence of data types associated with the tag.
+
+## Syntax
+
+```js-nolint
+type()
+```
+
+### Parameters
+
+None
+
+### Return value
+
+An object with a property named `parameters` that references the array of data types associated with this [`Tag`](/en-US/docs/WebAssembly/Reference/JavaScript_interface/Tag).
+
+This is a copy of the `type` object that was originally passed into the [`Tag()` constructor](/en-US/docs/WebAssembly/Reference/JavaScript_interface/Tag/Tag).
+
+## Examples
+
+This code snippet creates a tag defining two data types and then retrieves them using `type()`:
+
+```js
+const tag = new WebAssembly.Tag({ parameters: ["i32", "i64"] });
+console.log(tag.type());
+```
+
+The object logged to the console will look like so:
+
+```json
+{
+  "parameters": ["i32", "i64"]
+}
+```
+
+## Specifications
+
+{{Specifications}}
+
+## Browser compatibility
+
+{{Compat}}
+
+## See also
+
+- [WebAssembly](/en-US/docs/WebAssembly) overview
+- [WebAssembly concepts](/en-US/docs/WebAssembly/Guides/Concepts)
+- [Using the WebAssembly JavaScript API](/en-US/docs/WebAssembly/Guides/Using_the_JavaScript_API)
+
+---
+title: WebAssembly.Module.imports()
+slug: WebAssembly/Reference/JavaScript_interface/Module/imports_static
+page-type: webassembly-static-method
+browser-compat: webassembly.api.Module.imports_static
+sidebar: webassemblysidebar
+---
+
+The **`WebAssembly.Module.imports()`** static method returns an array
+containing descriptions of all the declared imports of the given `Module`.
+
+## Syntax
+
+```js-nolint
+WebAssembly.Module.imports(module)
+```
+
+### Parameters
+
+- `module`
+  - : A [`WebAssembly.Module`](/en-US/docs/WebAssembly/Reference/JavaScript_interface/Module) object.
+
+### Return value
+
+An array containing objects representing the imported functions of the given module.
+
+### Exceptions
+
+If module is not a [`WebAssembly.Module`](/en-US/docs/WebAssembly/Reference/JavaScript_interface/Module) object instance, a
+{{jsxref("TypeError")}} is thrown.
+
+## Examples
+
+### Using imports
+
+The following example compiles a loaded Wasm module and queries the module's imports.
+
+See imports.html [source code](https://github.com/mdn/webassembly-examples/blob/main/js-api-examples/imports.html) and
+[live version](https://mdn.github.io/webassembly-examples/js-api-examples/imports.html).
+
+```js
+WebAssembly.compileStreaming(fetch("simple.wasm")).then((mod) => {
+  const imports = WebAssembly.Module.imports(mod);
+  console.log(imports[0]);
+});
+```
+
+The console log displays the following description for the imported module:
+
+```json
+{ "module": "my_namespace", "name": "imported_func", "kind": "function" }
+```
+
+## Specifications
+
+{{Specifications}}
+
+## Browser compatibility
+
+{{Compat}}
+
+## See also
+
+- [WebAssembly](/en-US/docs/WebAssembly) overview
+- [WebAssembly concepts](/en-US/docs/WebAssembly/Guides/Concepts)
+- [Using the WebAssembly JavaScript API](/en-US/docs/WebAssembly/Guides/Using_the_JavaScript_API)
+
+---
+title: WebAssembly.Memory.prototype.buffer
+slug: WebAssembly/Reference/JavaScript_interface/Memory/buffer
+page-type: webassembly-instance-property
+browser-compat: webassembly.api.Memory.buffer
+sidebar: webassemblysidebar
+---
+
+The read-only **`buffer`** prototype property of the [`WebAssembly.Memory`](/en-US/docs/WebAssembly/Reference/JavaScript_interface/Memory) object returns the buffer contained in the memory. Depending on whether or not the memory was constructed with `shared: true`, the buffer is either an {{jsxref("ArrayBuffer")}} or a {{jsxref("SharedArrayBuffer")}}.
+
+## Examples
+
+### Using buffer
+
+The following example (see [memory.html](https://github.com/mdn/webassembly-examples/blob/main/js-api-examples/memory.html) on GitHub, and [view it live also](https://mdn.github.io/webassembly-examples/js-api-examples/memory.html)) fetches and instantiates the loaded memory.wasm bytecode using the [`WebAssembly.instantiateStreaming()`](/en-US/docs/WebAssembly/Reference/JavaScript_interface/instantiateStreaming_static) function, while importing the memory created in the line above. It then stores some values in that memory, exports a function, and uses the exported function to sum those values.
+
+```js
+const memory = new WebAssembly.Memory({
+  initial: 10,
+  maximum: 100,
+});
+
+WebAssembly.instantiateStreaming(fetch("memory.wasm"), {
+  js: { mem: memory },
+}).then((obj) => {
+  const summands = new DataView(memory.buffer);
+  for (let i = 0; i < 10; i++) {
+    summands.setUint32(i * 4, i, true); // WebAssembly is little endian
+  }
+  const sum = obj.instance.exports.accumulate(0, 10);
+  console.log(sum);
+});
+```
+
+## Specifications
+
+{{Specifications}}
+
+## Browser compatibility
+
+{{Compat}}
+
+## See also
+
+- [WebAssembly](/en-US/docs/WebAssembly) overview
+- [WebAssembly concepts](/en-US/docs/WebAssembly/Guides/Concepts)
+- [Using the WebAssembly JavaScript API](/en-US/docs/WebAssembly/Guides/Using_the_JavaScript_API)
+
+---
+title: WebAssembly.CompileError
+slug: WebAssembly/Reference/JavaScript_interface/CompileError
+page-type: webassembly-interface
+browser-compat: webassembly.api.CompileError
+sidebar: webassemblysidebar
+---
+
+The **`WebAssembly.CompileError`** object indicates an error during WebAssembly decoding or validation.
+
+## Constructor
+
+- [`WebAssembly.CompileError()`](/en-US/docs/WebAssembly/Reference/JavaScript_interface/CompileError/CompileError)
+  - : Creates a new `WebAssembly.CompileError` object.
+
+## Instance properties
+
+- {{jsxref("Error.prototype.message", "WebAssembly.CompileError.prototype.message")}}
+  - : Error message. Inherited from {{jsxref("Error")}}.
+- {{jsxref("Error.prototype.name", "WebAssembly.CompileError.prototype.name")}}
+  - : Error name. Inherited from {{jsxref("Error")}}.
+- {{jsxref("Error.prototype.cause", "WebAssembly.CompileError.prototype.cause")}}
+  - : Error cause. Inherited from {{jsxref("Error")}}.
+- {{jsxref("Error.prototype.fileName", "WebAssembly.CompileError.prototype.fileName")}} {{non-standard_inline}}
+  - : Path to file that raised this error. Inherited from {{jsxref("Error")}}.
+- {{jsxref("Error.prototype.lineNumber", "WebAssembly.CompileError.prototype.lineNumber")}} {{non-standard_inline}}
+  - : Line number in file that raised this error. Inherited from {{jsxref("Error")}}.
+- {{jsxref("Error.prototype.columnNumber", "WebAssembly.CompileError.prototype.columnNumber")}} {{non-standard_inline}}
+  - : Column number in line that raised this error. Inherited from {{jsxref("Error")}}.
+- {{jsxref("Error.prototype.stack", "WebAssembly.CompileError.prototype.stack")}} {{non-standard_inline}}
+  - : Stack trace. Inherited from {{jsxref("Error")}}.
+
+## Instance methods
+
+- {{jsxref("Error.prototype.toString", "WebAssembly.CompileError.prototype.toString()")}}
+  - : Returns a string representing the specified `Error` object. Inherited from {{jsxref("Error")}}.
+
+## Examples
+
+### Creating a new CompileError instance
+
+The following snippet creates a new `CompileError` instance, and logs its details to the console:
+
+```js
+try {
+  throw new WebAssembly.CompileError("Hello", "someFile", 10);
+} catch (e) {
+  console.log(e instanceof WebAssembly.CompileError); // true
+  console.log(e.message); // "Hello"
+  console.log(e.name); // "CompileError"
+  console.log(e.fileName); // "someFile"
+  console.log(e.lineNumber); // 10
+  console.log(e.columnNumber); // 0
+  console.log(e.stack); // returns the location where the code was run
+}
+```
+
+## Specifications
+
+{{Specifications}}
+
+## Browser compatibility
+
+{{Compat}}
+
+## See also
+
+- [WebAssembly](/en-US/docs/WebAssembly) overview
+- [WebAssembly concepts](/en-US/docs/WebAssembly/Guides/Concepts)
+- [Using the WebAssembly JavaScript API](/en-US/docs/WebAssembly/Guides/Using_the_JavaScript_API)
+
+---
+title: WebAssembly.LinkError
+slug: WebAssembly/Reference/JavaScript_interface/LinkError
+page-type: webassembly-interface
+browser-compat: webassembly.api.LinkError
+sidebar: webassemblysidebar
+---
+
+The **`WebAssembly.LinkError`** object indicates an error during module instantiation (besides [traps](https://webassembly.github.io/simd/core/intro/overview.html#trap) from the start function).
+
+## Constructor
+
+- [`WebAssembly.LinkError()`](/en-US/docs/WebAssembly/Reference/JavaScript_interface/LinkError/LinkError)
+  - : Creates a new `WebAssembly.LinkError` object.
+
+## Instance properties
+
+- {{jsxref("Error.prototype.message", "WebAssembly.LinkError.prototype.message")}}
+  - : Error message. Inherited from {{jsxref("Error")}}.
+- {{jsxref("Error.prototype.name", "WebAssembly.LinkError.prototype.name")}}
+  - : Error name. Inherited from {{jsxref("Error")}}.
+- {{jsxref("Error.prototype.cause", "WebAssembly.LinkError.prototype.cause")}}
+  - : Error cause. Inherited from {{jsxref("Error")}}.
+- {{jsxref("Error.prototype.fileName", "WebAssembly.LinkError.prototype.fileName")}} {{non-standard_inline}}
+  - : Path to file that raised this error. Inherited from {{jsxref("Error")}}.
+- {{jsxref("Error.prototype.lineNumber", "WebAssembly.LinkError.prototype.lineNumber")}} {{non-standard_inline}}
+  - : Line number in file that raised this error. Inherited from {{jsxref("Error")}}.
+- {{jsxref("Error.prototype.columnNumber", "WebAssembly.LinkError.prototype.columnNumber")}} {{non-standard_inline}}
+  - : Column number in line that raised this error. Inherited from {{jsxref("Error")}}.
+- {{jsxref("Error.prototype.stack", "WebAssembly.LinkError.prototype.stack")}} {{non-standard_inline}}
+  - : Stack trace. Inherited from {{jsxref("Error")}}.
+
+## Instance methods
+
+- {{jsxref("Error.prototype.toString", "WebAssembly.LinkError.prototype.toString()")}}
+  - : Returns a string representing the specified `Error` object. Inherited from {{jsxref("Error")}}.
+
+## Examples
+
+### Creating a new LinkError instance
+
+The following snippet creates a new `LinkError` instance, and logs its details to the console:
+
+```js
+try {
+  throw new WebAssembly.LinkError("Hello", "someFile", 10);
+} catch (e) {
+  console.log(e instanceof WebAssembly.LinkError); // true
+  console.log(e.message); // "Hello"
+  console.log(e.name); // "LinkError"
+  console.log(e.fileName); // "someFile"
+  console.log(e.lineNumber); // 10
+  console.log(e.columnNumber); // 0
+  console.log(e.stack); // returns the location where the code was run
+}
+```
+
+## Specifications
+
+{{Specifications}}
+
+## Browser compatibility
+
+{{Compat}}
+
+## See also
+
+- [WebAssembly](/en-US/docs/WebAssembly) overview
+- [WebAssembly concepts](/en-US/docs/WebAssembly/Guides/Concepts)
+- [Using the WebAssembly JavaScript API](/en-US/docs/WebAssembly/Guides/Using_the_JavaScript_API)
+
+---
+title: WebAssembly.SuspendError
+slug: WebAssembly/Reference/JavaScript_interface/SuspendError
+page-type: webassembly-interface
+browser-compat: webassembly.api.SuspendError
+sidebar: webassemblysidebar
+---
+
+The **`WebAssembly.SuspendError`** object indicates an error during WebAssembly [function suspension](/en-US/docs/WebAssembly/Reference/JavaScript_interface/Suspending).
+
+## Constructor
+
+- [`WebAssembly.SuspendError()`](/en-US/docs/WebAssembly/Reference/JavaScript_interface/SuspendError/SuspendError)
+  - : Creates a new `WebAssembly.SuspendError` object.
+
+## Instance properties
+
+- {{jsxref("Error.prototype.message", "WebAssembly.SuspendError.prototype.message")}}
+  - : Error message. Inherited from {{jsxref("Error")}}.
+- {{jsxref("Error.prototype.name", "WebAssembly.SuspendError.prototype.name")}}
+  - : Error name. Inherited from {{jsxref("Error")}}.
+- {{jsxref("Error.prototype.cause", "WebAssembly.SuspendError.prototype.cause")}}
+  - : Error cause. Inherited from {{jsxref("Error")}}.
+- {{jsxref("Error.prototype.fileName", "WebAssembly.SuspendError.prototype.fileName")}} {{non-standard_inline}}
+  - : Path to file that raised this error. Inherited from {{jsxref("Error")}}.
+- {{jsxref("Error.prototype.lineNumber", "WebAssembly.SuspendError.prototype.lineNumber")}} {{non-standard_inline}}
+  - : Line number in file that raised this error. Inherited from {{jsxref("Error")}}.
+- {{jsxref("Error.prototype.columnNumber", "WebAssembly.SuspendError.prototype.columnNumber")}} {{non-standard_inline}}
+  - : Column number in line that raised this error. Inherited from {{jsxref("Error")}}.
+- {{jsxref("Error.prototype.stack", "WebAssembly.SuspendError.prototype.stack")}} {{non-standard_inline}}
+  - : Stack trace. Inherited from {{jsxref("Error")}}.
+
+## Instance methods
+
+- {{jsxref("Error.prototype.toString", "WebAssembly.SuspendError.prototype.toString()")}}
+  - : Returns a string representing the specified `Error` object. Inherited from {{jsxref("Error")}}.
+
+## Examples
+
+### Creating a new SuspendError instance
+
+The following snippet creates a new `SuspendError` instance, and logs its details to the console:
+
+```js
+try {
+  throw new WebAssembly.SuspendError("Hello", "someFile", 10);
+} catch (e) {
+  console.log(e instanceof WebAssembly.SuspendError); // true
+  console.log(e.message); // "Hello"
+  console.log(e.name); // "SuspendError"
+  console.log(e.fileName); // "someFile"
+  console.log(e.lineNumber); // 10
+  console.log(e.columnNumber); // 0
+  console.log(e.stack); // The location where the code was run
+}
+```
+
+## Specifications
+
+{{Specifications}}
+
+## Browser compatibility
+
+{{Compat}}
+
+## See also
+
+- [`WebAssembly.Suspending`](/en-US/docs/WebAssembly/Reference/JavaScript_interface/Suspending)
+- [WebAssembly](/en-US/docs/WebAssembly) overview
+- [WebAssembly concepts](/en-US/docs/WebAssembly/Guides/Concepts)
+
+---
+title: WebAssembly.RuntimeError
+slug: WebAssembly/Reference/JavaScript_interface/RuntimeError
+page-type: webassembly-interface
+browser-compat: webassembly.api.RuntimeError
+sidebar: webassemblysidebar
+---
+
+The **`WebAssembly.RuntimeError`** object is the error type that is thrown whenever WebAssembly specifies a [trap](https://webassembly.github.io/spec/core/intro/overview.html#trap).
+
+## Constructor
+
+- [`WebAssembly.RuntimeError()`](/en-US/docs/WebAssembly/Reference/JavaScript_interface/RuntimeError/RuntimeError)
+  - : Creates a new `WebAssembly.RuntimeError` object.
+
+## Instance properties
+
+- {{jsxref("Error.prototype.message", "WebAssembly.RuntimeError.prototype.message")}}
+  - : Error message. Inherited from {{jsxref("Error")}}.
+- {{jsxref("Error.prototype.name", "WebAssembly.RuntimeError.prototype.name")}}
+  - : Error name. Inherited from {{jsxref("Error")}}.
+- {{jsxref("Error.prototype.cause", "WebAssembly.RuntimeError.prototype.cause")}}
+  - : Error cause. Inherited from {{jsxref("Error")}}.
+- {{jsxref("Error.prototype.fileName", "WebAssembly.RuntimeError.prototype.fileName")}} {{non-standard_inline}}
+  - : Path to file that raised this error. Inherited from {{jsxref("Error")}}.
+- {{jsxref("Error.prototype.lineNumber", "WebAssembly.RuntimeError.prototype.lineNumber")}} {{non-standard_inline}}
+  - : Line number in file that raised this error. Inherited from {{jsxref("Error")}}.
+- {{jsxref("Error.prototype.columnNumber", "WebAssembly.RuntimeError.prototype.columnNumber")}} {{non-standard_inline}}
+  - : Column number in line that raised this error. Inherited from {{jsxref("Error")}}.
+- {{jsxref("Error.prototype.stack", "WebAssembly.RuntimeError.prototype.stack")}} {{non-standard_inline}}
+  - : Stack trace. Inherited from {{jsxref("Error")}}.
+
+## Instance methods
+
+- {{jsxref("Error.prototype.toString", "WebAssembly.RuntimeError.prototype.toString()")}}
+  - : Returns a string representing the specified `Error` object. Inherited from {{jsxref("Error")}}.
+
+## Examples
+
+### Creating a new RuntimeError instance
+
+The following snippet creates a new `RuntimeError` instance, and logs its details to the console:
+
+```js
+try {
+  throw new WebAssembly.RuntimeError("Hello", "someFile", 10);
+} catch (e) {
+  console.log(e instanceof WebAssembly.RuntimeError); // true
+  console.log(e.message); // "Hello"
+  console.log(e.name); // "RuntimeError"
+  console.log(e.fileName); // "someFile"
+  console.log(e.lineNumber); // 10
+  console.log(e.columnNumber); // 0
+  console.log(e.stack); // returns the location where the code was run
+}
+```
+
+## Specifications
+
+{{Specifications}}
+
+## Browser compatibility
+
+{{Compat}}
+
+## See also
+
+- [WebAssembly](/en-US/docs/WebAssembly) overview
+- [WebAssembly concepts](/en-US/docs/WebAssembly/Guides/Concepts)
+- [Using the WebAssembly JavaScript API](/en-US/docs/WebAssembly/Guides/Using_the_JavaScript_API)
+
+---
+title: WebAssembly.Table.prototype.set()
+slug: WebAssembly/Reference/JavaScript_interface/Table/set
+page-type: webassembly-instance-method
+browser-compat: webassembly.api.Table.set
+sidebar: webassemblysidebar
+---
+
+The **`set()`** prototype method of the [`WebAssembly.Table`](/en-US/docs/WebAssembly/Reference/JavaScript_interface/Table) object mutates a reference stored at a given index to a different value.
+
+## Syntax
+
+```js-nolint
+set(index, value)
+```
+
+### Parameters
+
+- `index`
+  - : The index of the function reference you want to mutate.
+- `value`
+  - : The value you want to mutate the reference to. This must be a value of the table's element type. Depending on the type, it may be an [exported WebAssembly function](/en-US/docs/WebAssembly/Guides/Exported_functions), a JavaScript wrapper for an underlying Wasm function, or a host reference.
+
+### Return value
+
+None ({{jsxref("undefined")}}).
+
+### Exceptions
+
+- If `index` is greater than or equal to [`Table.prototype.length`](/en-US/docs/WebAssembly/Reference/JavaScript_interface/Table/length), a {{jsxref("RangeError")}} is thrown.
+- If `value` is not of the element type of the table, a {{jsxref("TypeError")}} is thrown.
+
+## Examples
+
+### Using Table.set
+
+The following example (see table2.html [source code](https://github.com/mdn/webassembly-examples/blob/main/js-api-examples/table2.html) and [live version](https://mdn.github.io/webassembly-examples/js-api-examples/table2.html)) creates a new WebAssembly Table instance with an initial size of two references. We then print out the table length and contents of the two indexes (retrieved via [`Table.prototype.get()`](/en-US/docs/WebAssembly/Reference/JavaScript_interface/Table/get)) to show that the length is two, and the indexes currently contain no function references (they currently return [`null`](/en-US/docs/Web/JavaScript/Reference/Operators/null)).
+
+```js
+const tbl = new WebAssembly.Table({ initial: 2, element: "anyfunc" });
+console.log(tbl.length);
+console.log(tbl.get(0));
+console.log(tbl.get(1));
+```
+
+We then create an import object that contains a reference to the table:
+
+```js
+const importObj = {
+  js: { tbl },
+};
+```
+
+Finally, we load and instantiate a Wasm module (table2.wasm) using [`WebAssembly.instantiateStreaming()`](/en-US/docs/WebAssembly/Reference/JavaScript_interface/instantiateStreaming_static), print the table length, and invoke the two referenced functions that are now stored in the table. The `table2.wasm` module adds two function references to the table, both of which print out a simple value (see [text representation](https://github.com/mdn/webassembly-examples/blob/main/js-api-examples/table2.wat):
+
+```js
+WebAssembly.instantiateStreaming(fetch("table2.wasm"), importObject).then(
+  (obj) => {
+    console.log(tbl.length);
+    console.log(tbl.get(0)());
+    console.log(tbl.get(1)());
+  },
+);
+```
+
+Note how you've got to include a second function invocation operator at the end of the accessor to actually invoke the referenced function and log the value stored inside it (e.g., `get(0)()` rather than `get(0)`).
+
+This example shows that we're creating and accessing the table from JavaScript, but the same table is visible and callable inside the Wasm instance, too.
+
+## Specifications
+
+{{Specifications}}
+
+## Browser compatibility
+
+{{Compat}}
+
+## See also
+
+- [WebAssembly](/en-US/docs/WebAssembly) overview
+- [WebAssembly concepts](/en-US/docs/WebAssembly/Guides/Concepts)
+- [Using the WebAssembly JavaScript API](/en-US/docs/WebAssembly/Guides/Using_the_JavaScript_API)
+
+---
+title: WebAssembly.Instance() constructor
+slug: WebAssembly/Reference/JavaScript_interface/Instance/Instance
+page-type: webassembly-constructor
+browser-compat: webassembly.api.Instance.Instance
+sidebar: webassemblysidebar
+---
+
+The **`WebAssembly.Instance()`** constructor creates a new
+`Instance` object which is a stateful, executable instance of a
+[`WebAssembly.Module`](/en-US/docs/WebAssembly/Reference/JavaScript_interface/Module).
+
+> [!WARNING]
+> Since instantiation for large modules can be expensive,
+> developers should only use the `Instance()` constructor when synchronous
+> instantiation is absolutely required; the asynchronous
+> [`WebAssembly.instantiateStreaming()`](/en-US/docs/WebAssembly/Reference/JavaScript_interface/instantiateStreaming_static) method should be used at all other
+> times.
+
+## Syntax
+
+```js-nolint
+new WebAssembly.Instance(module, importObject)
+```
+
+### Parameters
+
+- `module`
+  - : The [`WebAssembly.Module`](/en-US/docs/WebAssembly/Reference/JavaScript_interface/Module) object to be instantiated.
+- `importObject` {{optional_inline}}
+  - : An object containing the values to be imported into the newly-created
+    `Instance`, such as functions or [`WebAssembly.Memory`](/en-US/docs/WebAssembly/Reference/JavaScript_interface/Memory) objects.
+    There must be one matching property for each declared import of `module` or
+    else a [`WebAssembly.LinkError`](/en-US/docs/WebAssembly/Reference/JavaScript_interface/LinkError) is thrown.
+
+### Exceptions
+
+- If either of the parameters are not of the correct type or structure, a
+  {{jsxref("TypeError")}} is thrown.
+- If the operation fails, one of
+  [`WebAssembly.CompileError`](/en-US/docs/WebAssembly/Reference/JavaScript_interface/CompileError), [`WebAssembly.LinkError`](/en-US/docs/WebAssembly/Reference/JavaScript_interface/LinkError), or
+  [`WebAssembly.RuntimeError`](/en-US/docs/WebAssembly/Reference/JavaScript_interface/RuntimeError) are thrown, depending on the cause of the failure.
+- Some browsers may throw a {{jsxref("RangeError")}}, as they prohibit compilation and instantiation of Wasm with large buffers on the UI thread.
+
+## Examples
+
+### Synchronously instantiating a WebAssembly module
+
+The `WebAssembly.Instance()` constructor function can be called to
+synchronously instantiate a given [`WebAssembly.Module`](/en-US/docs/WebAssembly/Reference/JavaScript_interface/Module) object, for example:
+
+```js
+const importObject = {
+  my_namespace: {
+    imported_func(arg) {
+      console.log(arg);
+    },
+  },
+};
+
+fetch("simple.wasm")
+  .then((response) => response.arrayBuffer())
+  .then((bytes) => {
+    const mod = new WebAssembly.Module(bytes);
+    const instance = new WebAssembly.Instance(mod, importObject);
+    instance.exports.exported_func();
+  });
+```
+
+However, the preferred way to get an `Instance` is through the asynchronous
+[`WebAssembly.instantiateStreaming()`](/en-US/docs/WebAssembly/Reference/JavaScript_interface/instantiateStreaming_static) function, for example like this:
+
+```js
+const importObject = {
+  my_namespace: {
+    imported_func(arg) {
+      console.log(arg);
+    },
+  },
+};
+
+WebAssembly.instantiateStreaming(fetch("simple.wasm"), importObject).then(
+  (obj) => obj.instance.exports.exported_func(),
+);
+```
+
+## Specifications
+
+{{Specifications}}
+
+## Browser compatibility
+
+{{Compat}}
+
+## See also
+
+- [WebAssembly](/en-US/docs/WebAssembly) overview
+- [WebAssembly concepts](/en-US/docs/WebAssembly/Guides/Concepts)
+- [Using the WebAssembly JavaScript API](/en-US/docs/WebAssembly/Guides/Using_the_JavaScript_API)
+
+---
+title: WebAssembly.Exception constructor
+slug: WebAssembly/Reference/JavaScript_interface/Exception/Exception
+page-type: webassembly-constructor
+browser-compat: webassembly.api.Exception.Exception
+sidebar: webassemblysidebar
+---
+
+The **`WebAssembly.Exception()`** constructor is used to create a new [`WebAssembly.Exception`](/en-US/docs/WebAssembly/Reference/JavaScript_interface/Exception) object instance.
+
+## Syntax
+
+```js-nolint
+new Exception(tag, payload)
+new Exception(tag, payload, options)
+```
+
+### Parameters
+
+- `tag`
+  - : A [`WebAssembly.Tag`](/en-US/docs/WebAssembly/Reference/JavaScript_interface/Tag) instance defining the data types expected for each of the values in the `payload`.
+- `payload`
+  - : An array of one or more data fields comprising the payload of the exception.
+    The elements must match the data types of the corresponding elements in the `tag`.
+    If the number of data fields in the payload and their types don't match, a {{jsxref("TypeError")}} exception is thrown.
+- `options` {{optional_inline}} {{non-standard_inline}}
+  - : An object with the following optional fields:
+    - `traceStack` {{optional_inline}} {{non-standard_inline}}
+      - : `true` if the `Exception` may have a stack trace attached to its [`stack`](/en-US/docs/WebAssembly/Reference/JavaScript_interface/Exception/stack) property, otherwise `false`.
+        Defaults to `false`.
+
+### Exceptions
+
+- {{jsxref("TypeError")}}
+  - : The `payload` and `tag` sequences do not have the same number of elements and/or the elements are not of matching types.
+
+## Description
+
+The `Exception()` constructor accepts a [`WebAssembly.Tag`](/en-US/docs/WebAssembly/Reference/JavaScript_interface/Tag), an array of values, and an `options` object as arguments.
+The tag uniquely defines the _type_ of an exception, including the order of its arguments and their data types.
+The same tag that was used to create the `Exception` is required to access the arguments of a thrown exception (using [`Exception.prototype.getArg()`](/en-US/docs/WebAssembly/Reference/JavaScript_interface/Exception/getArg)).
+
+## Examples
+
+### Basic usage
+
+You would not normally use this constructor to manually create a Wasm exception. Instead, a `WebAssembly.Exception` object is normally created when handling Wasm exceptions, for example:
+
+```js
+WebAssembly.instantiateStreaming(fetch("module.wasm"), { env }).then(
+  (result) => {
+    try {
+      // Cause function to throw
+      result.instance.exports.throw(-1);
+    } catch (e) {
+      if (e instanceof WebAssembly.Exception && e.is(myErrorTag)) {
+        const errorCode = e.getArg(myErrorTag, 0); // 0 = first payload value
+        console.log("Error code:", errorCode); // 42
+      } else {
+        throw e; // throw other errors
+      }
+    }
+  },
+);
+```
+
+For a working example, see the [`throw`](/en-US/docs/WebAssembly/Reference/Exception_handling/throw) instruction reference page.
+
+### Manual usage
+
+This example shows manual creation of a `WebAssembly.Exception` instance.
+
+```js
+// Create tag and use it to create an exception
+const tag = new WebAssembly.Tag({ parameters: ["i32", "f32"] });
+const exception = new WebAssembly.Exception(tag, [42, 42.3]);
+```
+
+> [!NOTE]
+> The [`stack` example](/en-US/docs/WebAssembly/Reference/JavaScript_interface/Exception/stack#examples) shows the creation of an exception that uses the `options` parameter.
+
+## Specifications
+
+{{Specifications}}
+
+## Browser compatibility
+
+{{Compat}}
+
+## See also
+
+- [WebAssembly](/en-US/docs/WebAssembly) overview
+- [WebAssembly concepts](/en-US/docs/WebAssembly/Guides/Concepts)
+- [Using the WebAssembly JavaScript API](/en-US/docs/WebAssembly/Guides/Using_the_JavaScript_API)
+
+---
+title: WebAssembly.Global
+slug: WebAssembly/Reference/JavaScript_interface/Global
+page-type: webassembly-interface
+browser-compat: webassembly.api.Global
+sidebar: webassemblysidebar
+---
+
+A **`WebAssembly.Global`** object represents a global variable instance, accessible from both JavaScript and importable/exportable across one or more [`WebAssembly.Module`](/en-US/docs/WebAssembly/Reference/JavaScript_interface/Module) instances. This allows dynamic linking of multiple modules.
+
+## Constructor
+
+- [`WebAssembly.Global()`](/en-US/docs/WebAssembly/Reference/JavaScript_interface/Global/Global)
+  - : Creates a new `Global` object.
+
+## Global instances
+
+All `Global` instances inherit from the `Global()` constructor's prototype object — this can be modified to affect all `Global` instances.
+
+### Instance properties
+
+- [`Global.prototype.value`](/en-US/docs/WebAssembly/Reference/JavaScript_interface/Global/value)
+  - : The value contained inside the global variable. This can be used to directly set and get the global's value.
+- `Global.prototype.constructor`
+  - : Returns the function that created this object's instance. By default this is the [`WebAssembly.Global()`](/en-US/docs/WebAssembly/Reference/JavaScript_interface/Global/Global) constructor.
+- `Global.prototype[Symbol.toStringTag]`
+  - : The initial value of the [`[Symbol.toStringTag]`](/en-US/docs/Web/JavaScript/Reference/Global_Objects/Symbol/toStringTag) property is the String value "WebAssembly.Global".
+
+### Instance methods
+
+- [`Global.prototype.valueOf()`](/en-US/docs/WebAssembly/Reference/JavaScript_interface/Global/valueOf)
+  - : Returns the value contained inside the global variable.
+
+## Examples
+
+### Creating a new Global instance
+
+The following example shows a new global instance being created using the `WebAssembly.Global()` constructor. It is being defined as a mutable `i32` type, with a value of 0.
+
+The value of the global is then changed, first to `42` using the `Global.value` property, and then to 43 using the `incGlobal()` function exported out of the `global.wasm` module (this adds 1 to whatever value is given to it and then returns the new value).
+
+```js
+const output = document.getElementById("output");
+
+function assertEq(msg, got, expected) {
+  const result =
+    got === expected
+      ? `SUCCESS! Got: ${got}\n`
+      : `FAIL!\nGot: ${got}\nExpected: ${expected}\n`;
+  output.innerText += `Testing ${msg}: ${result}`;
+}
+
+assertEq("WebAssembly.Global exists", typeof WebAssembly.Global, "function");
+
+const global = new WebAssembly.Global({ value: "i32", mutable: true }, 0);
+
+WebAssembly.instantiateStreaming(fetch("global.wasm"), { js: { global } }).then(
+  ({ instance }) => {
+    assertEq(
+      "getting initial value from wasm",
+      instance.exports.getGlobal(),
+      0,
+    );
+    global.value = 42;
+    assertEq(
+      "getting JS-updated value from wasm",
+      instance.exports.getGlobal(),
+      42,
+    );
+    instance.exports.incGlobal();
+    assertEq("getting wasm-updated value from JS", global.value, 43);
+  },
+);
+```
+
+> [!NOTE]
+> You can see the example [running live on GitHub](https://mdn.github.io/webassembly-examples/js-api-examples/global.html); see also the [source code](https://github.com/mdn/webassembly-examples/blob/main/js-api-examples/global.html).
+
+## Specifications
+
+{{Specifications}}
+
+## Browser compatibility
+
+{{Compat}}
+
+## See also
+
+- [WebAssembly](/en-US/docs/WebAssembly) overview
+- [WebAssembly concepts](/en-US/docs/WebAssembly/Guides/Concepts)
+- [Using the WebAssembly JavaScript API](/en-US/docs/WebAssembly/Guides/Using_the_JavaScript_API)
+- [Import/Export mutable globals proposal](https://github.com/WebAssembly/mutable-global/blob/master/proposals/mutable-global/Overview.md)
+
+---
+title: WebAssembly.Global.prototype.valueOf()
+short-title: valueOf()
+slug: WebAssembly/Reference/JavaScript_interface/Global/valueOf
+page-type: webassembly-instance-method
+browser-compat: webassembly.api.Global.valueOf
+sidebar: webassemblysidebar
+---
+
+The **`valueOf`** method of the [`WebAssembly.Global`](/en-US/docs/WebAssembly/Reference/JavaScript_interface/Global) object prototype returns the value contained inside the global variable.
+
+## Syntax
+
+```js-nolint
+valueOf()
+```
+
+### Parameters
+
+None.
+
+### Return value
+
+A string indicating the value of the global.
+
+## Examples
+
+### Basic usage
+
+```js
+const myGlobal = new WebAssembly.Global({ value: "i32", mutable: true }, 42);
+
+// 42
+console.log(myGlobal.valueOf());
+```
+
+## Specifications
+
+{{Specificat

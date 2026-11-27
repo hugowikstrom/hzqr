@@ -1,0 +1,912 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://json.schemastore.org/clang-tidy.json",
+  "additionalProperties": true,
+  "properties": {
+    "CheckOptions": {
+      "oneOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "$comment": "DEPRECATED. clang-tidy versions 14.0.0 and below accept this array form.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "value": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Checks": {
+      "description": "Comma-separated list of globs with optional '-' prefix. Globs are processed in order of  appearance in the list. Globs without '-' prefix add checks with matching names to the set, globs with the '-' prefix remove checks with matching names from the set of enabled checks.",
+      "oneOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "ExcludeHeaderFilterRegex": {
+      "description": "Regular expression matching the names of the headers to exclude diagnostics from. Diagnostics from the main file of each translation unit are always displayed. Must be used together with --header-filter. Can be used together with -line-filter.",
+      "type": "string"
+    },
+    "ExtraArgs": {
+      "description": "Additional argument to append to the compiler command line",
+      "oneOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "ExtraArgsBefore": {
+      "description": "Additional argument to prepend to the compiler command line",
+      "oneOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "FormatStyle": {
+      "description": "Style for formatting code around applied fixes.",
+      "oneOf": [
+        {
+          "enum": [
+            "none",
+            "file",
+            "llvm",
+            "google",
+            "webkit",
+            "mozilla",
+            "chromium",
+            "microsoft",
+            "gnu"
+          ],
+          "type": "string"
+        },
+        {
+          "pattern": "\\{.*\\}",
+          "type": "string"
+        }
+      ]
+    },
+    "HeaderFileExtensions": {
+      "description": "File extensions to consider to determine if a given diagnostic is located in a header file.",
+      "oneOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "HeaderFilterRegex": {
+      "description": "Regular expression matching the names of the headers to output diagnostics from. Diagnostics from the main file of each translation unit are always displayed. Can be used together with -line-filter.",
+      "type": "string"
+    },
+    "ImplementationFileExtensions": {
+      "description": "File extensions to consider to determine if a given diagnostic is located in an implementation file.",
+      "oneOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "InheritParentConfig": {
+      "description": "If this option is true in a config file, the configuration file in the parent directory (if any exists) will be taken and the current config file will be applied on top of the parent one.",
+      "type": "boolean"
+    },
+    "SystemHeaders": {
+      "description": "Display the errors from system headers. This option overrides the 'SystemHeaders' option in .clang-tidy file, if any.",
+      "type": "boolean"
+    },
+    "UseColor": {
+      "description": "Use colors in diagnostics. If not set, colors will be used if the terminal connected to standard output supports colors.",
+      "type": "boolean"
+    },
+    "User": {
+      "description": "Specifies the name or e-mail of the user running clang-tidy. This option is used, for example, to place the correct user name in TODO() comments in the relevant checks.",
+      "type": "string"
+    },
+    "WarningsAsErrors": {
+      "description": "Upgrades warnings to errors.",
+      "type": "string"
+    }
+  },
+  "type": "object"
+}
+
+{
+  "$id": "urn:aerleon:schemas:aerleon-policy-yaml:1.0.0",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$comment": "https://aerleon.readthedocs.io/en/latest/reference/yaml_reference/",
+  "title": "Aerleon Policy File",
+  "oneOf": [
+    { "$ref": "#/$defs/policyTermIncludeFile" },
+    { "$ref": "#/$defs/policyFilterIncludeFile" },
+    { "$ref": "#/$defs/policyFile" }
+  ],
+  "$defs": {
+    "policyFile": {
+      "type": "object",
+      "title": "Policy File",
+      "required": ["filters"],
+      "properties": {
+        "filters": {
+          "description": "A policy file contains one or more filters. Each filter has a header that lists the generator target platforms and their options. The filter ACL rules appear in the terms section.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/filter" }
+        }
+      }
+    },
+    "policyFilterIncludeFile": {
+      "type": "object",
+      "title": "Policy File",
+      "required": ["filters_include_only"],
+      "properties": {
+        "filters_include_only": {
+          "description": "A policy file contains one or more filters. Each filter has a header that lists the generator target platforms and their options. The filter ACL rules appear in the terms section.\n\nfilters_include_only defines a list of filters that will not be directly converted into an ACL, but can be included by other files.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/filter" }
+        }
+      }
+    },
+    "policyTermIncludeFile": {
+      "type": "object",
+      "title": "Policy Include File",
+      "required": ["terms"],
+      "properties": {
+        "terms": {
+          "description": "A policy include file contains a single list of terms. Other policy files can insert this list using the include directive. This file can include other files, but be careful not to exceed the include depth limit of 5.\n\nEach entry in this list is a term and must have a 'name' property defined.\n\nCommon lists of terms shared between policy files can be placed in an include file. Create an item in the list with a single property, 'include', that references the path to the include file.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/term" }
+        }
+      }
+    },
+    "filter": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["header", "terms"],
+          "properties": {
+            "header": {
+              "type": "object",
+              "title": "Filter Header",
+              "description": "The filter header lists the generator target platforms and their options. Other filter-level settings can be defined in the header.",
+              "required": ["targets"],
+              "properties": {
+                "targets": {
+                  "title": "Filter Targets",
+                  "description": "aclgen will generate an ACL for each target platforms identified here.",
+                  "type": "object"
+                }
+              }
+            },
+            "terms": {
+              "title": "Term List",
+              "description": "The ACL rules for this filter. Each entry in this list is a term and must have a 'name' property defined.\n\nCommon lists of terms shared between policy files can be placed in an include file. Create an item in the list with a single property, 'include', that references the path to the include file.",
+              "type": "array",
+              "items": { "$ref": "#/$defs/term" }
+            }
+          },
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "required": ["include"],
+          "properties": {
+            "include": {
+              "type": "string",
+              "title": "Filter List Include",
+              "description": "Common filters shared between policy files can be placed in an include file. Create an item in the list with a single property, 'include', that references the path to the include file. The path will be resolved relative to the --base_directory given to aclgen, which is './policies/' by default."
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "term": {
+      "oneOf": [
+        {
+          "title": "Term",
+          "type": "object",
+          "required": ["name"],
+          "properties": {
+            "name": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": true
+        },
+        {
+          "title": "Include Term List",
+          "type": "object",
+          "required": ["include"],
+          "properties": {
+            "include": {
+              "description": "Common lists of terms shared between policy files can be placed in an include file. Create an item in the list with a single property, 'include', that references the path to the include file. The path will be resolved relative to the --base_directory given to aclgen, which is './policies/' by default.",
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}
+
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://json.schemastore.org/sourcehut-build-0.65.0.json",
+  "description": "A recipe for Sourcehut CI service. For details, see https://man.sr.ht/builds.sr.ht/manifest.md.",
+  "properties": {
+    "image": {
+      "description": "Which OS image to build in. A list of available build images can be found at https://man.sr.ht/builds.sr.ht/compatibility.md",
+      "type": "string",
+      "examples": ["archlinux", "alpine/latest"]
+    },
+    "arch": {
+      "description": "Which architecture to build for. See https://man.sr.ht/builds.sr.ht/compatibility.md for a list of available architectures.",
+      "type": "string",
+      "examples": ["aarch64", "x86_64"]
+    },
+    "packages": {
+      "description": "A list of packages to install on the image. For image-specific details, consult https://man.sr.ht/builds.sr.ht/compatibility.md",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "repositories": {
+      "description": "A list of extra repositories to enable with the image's package manager. The specific format varies by base image, consult https://man.sr.ht/builds.sr.ht/compatibility.md for details.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "artifacts": {
+      "description": "A list of files to extract from the completed build environment and make available for downloading from the jobs page. Artifacts are only uploaded for successful jobs and are pruned after 90 days. \nNote that the file names are interpreted literally: do not use ~ or any shell code. If a relative path is used (e.g. example/my-artifact.tar.gz), it will be interpreted relative to the build user's home directory.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "examples": ["example/my-artifact.tar.gz"]
+    },
+    "shell": {
+      "description": "Whether to keep the build VM alive after all of the tasks have finished, even if it doesn't fail, so you can SSH in. You can also SSH in before the tasks have finished and tail the output of the build in your terminal. Learn more at https://man.sr.ht/builds.sr.ht/build-ssh.md",
+      "type": "boolean"
+    },
+    "sources": {
+      "description": "A list of repositories to clone into the home directory of the build user in the build environment. Optionally, prefix the protocol with the source control management scheme, to specify a protocol other than git. To specify a non-default git revision, append #commit-object to the repository.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "examples": [
+          "https://git.sr.ht/~sircmpwn/scdoc",
+          "https://git.sr.ht/~sircmpwn/scdoc#devel",
+          "git@git.sr.ht:~sircmpwn/scdoc",
+          "hg+https://hg.sr.ht/~sircmpwn/scdoc",
+          "hg+ssh://hg.sr.ht/~sircmpwn/scdoc"
+        ]
+      }
+    },
+    "tasks": {
+      "description": "A list of scripts to execute in the build environment. \nTask names must use only lowercase alphanumeric characters, underscores or dashes and must be <=128 characters in length. Tasks are executed in the order specified. \nEach task is run in a separate login session, so if you modify the groups of the build user they will be effective starting from the subsequent task.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        },
+        "propertyNames": {
+          "pattern": "^[a-z0-9_-]{1,128}$"
+        },
+        "examples": [
+          {
+            "package": "cd $site\ntar -cvz . > ../site.tar.gz"
+          }
+        ]
+      }
+    },
+    "triggers": {
+      "description": "A list of triggers to execute post-build, which can be used to send emails or do other post-build tasks. \nLearn more at https://man.sr.ht/builds.sr.ht/triggers.md",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "action": {
+            "description": "Trigger type",
+            "type": "string",
+            "enum": ["email", "webhook"]
+          },
+          "condition": {
+            "description": "When to execute this trigger",
+            "type": "string",
+            "enum": ["always", "failure", "success"]
+          }
+        },
+        "required": ["action", "condition"]
+      }
+    },
+    "environment": {
+      "description": "A list of key/value pairs for options to set in the build environment via ~/.buildenv",
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "examples": [
+        {
+          "site": "your-username.srht.site"
+        }
+      ]
+    },
+    "secrets": {
+      "description": "List of secret UUIDs to be added to the guest during the build. Learn more at https://man.sr.ht/builds.sr.ht/#secrets",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "examples": ["46f739e5-4538-45dd-a79f-bf173b7a2ed9"]
+      }
+    },
+    "oauth": {
+      "description": "If present, and secrets are enabled for this build, an OAuth 2.0 bearer token is generated for this build with the given string as the list of grants. The acurl command may be used in the task scripts to perform authenticated GraphAL API requests (https://man.sr.ht/graphql.md).",
+      "type": "string",
+      "examples": ["pages.sr.ht/PAGES:RW"]
+    }
+  },
+  "required": ["image", "tasks"],
+  "title": "Sourcehut Build Manifest",
+  "type": "object"
+}
+
+{
+  "$id": "urn:aerleon:schemas:aerleon-definitions:1.0.0",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$comment": "https://aerleon.readthedocs.io/en/latest/reference/naming/",
+  "title": "Aerleon Network & Service Definitions",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "networks": {
+      "title": "Network Definition Section",
+      "description": "Policy files can reference the networks in this section by name. A network is a list of IP addresses or CIDR IP address ranges and may contain other networks.",
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/networkDefinition" },
+      "propertyNames": { "$ref": "#/$defs/token" }
+    },
+    "services": {
+      "title": "Service Definition Section",
+      "description": "Policy files can reference the services in this section by name. A service is a list of port/protocol pairs (e.g. port: 80, protocol: tcp) and can include port ranges. A service can include other services.",
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/serviceDefinition" },
+      "propertyNames": { "$ref": "#/$defs/token" }
+    }
+  },
+  "$defs": {
+    "token": {
+      "type": "string",
+      "pattern": "^[-_a-zA-Z0-9]+$"
+    },
+    "comment": {
+      "description": "Attach a comment directly to a value. This comment may be included in generated output on platforms that support it.",
+      "type": "string"
+    },
+    "address": {
+      "description": "Specifies an IP address or CIDR IP address range expression.",
+      "type": "string"
+    },
+    "fqdn": {
+      "description": "Specifies a fully qualified domain name with two or more labels.",
+      "type": "string",
+      "pattern": "^(?!.*://)(?=.{1,255}$)((.{1,63}\\.){1,127}(?![0-9]*$)[a-z0-9-]+\\.?)$"
+    },
+    "port": {
+      "description": "Specifies a port or port range.",
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^\\d+-\\d+|^\\d+$"
+        },
+        {
+          "type": "integer"
+        }
+      ]
+    },
+    "protocol": {
+      "description": "Specifies a protocol by name or number.",
+      "oneOf": [{ "type": "integer" }, { "type": "string" }]
+    },
+    "networkDefinition": {
+      "type": "object",
+      "title": "Network Definition",
+      "description": "Defines a named network, composed of IP addresses, IP address ranges, and references to other networks.\nAn object with the \"address\" property adds that address or address range to the network.\nAn object with the \"name\" property includes the contents of that network into this one.\nA single string also includes the content of that network into this one.",
+      "additionalProperties": false,
+      "required": ["values"],
+      "properties": {
+        "values": {
+          "description": "Defines a named network, composed of IP addresses, IP address ranges, and references to other networks.\nAn object with the \"address\" property adds that address or address range to the network.\nAn object with the \"name\" property includes the contents of that network into this one.\nA single string also includes the content of that network into this one.",
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "string",
+                "title": "Network Reference",
+                "description": "Include another network by name.",
+                "$ref": "#/$defs/token"
+              },
+              {
+                "type": "object",
+                "required": ["address"],
+                "properties": {
+                  "address": { "$ref": "#/$defs/address" },
+                  "comment": { "$ref": "#/$defs/comment" }
+                },
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "required": ["fqdn"],
+                "properties": {
+                  "fqdn": { "$ref": "#/$defs/fqdn" },
+                  "comment": { "$ref": "#/$defs/comment" }
+                },
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "title": "Network Reference",
+                "required": ["name"],
+                "properties": {
+                  "name": {
+                    "description": "Include another network by name.",
+                    "$ref": "#/$defs/token"
+                  },
+                  "comment": { "$ref": "#/$defs/comment" }
+                },
+                "additionalProperties": false
+              }
+            ]
+          }
+        }
+      }
+    },
+    "serviceDefinition": {
+      "type": "array",
+      "title": "Service Definition",
+      "description": "Defines a named service, composed of portocol, port pairs and/or references to other services.",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": ["port", "protocol"],
+            "properties": {
+              "port": { "$ref": "#/$defs/port" },
+              "protocol": { "$ref": "#/$defs/protocol" },
+              "comment": { "$ref": "#/$defs/comment" }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "title": "Service Reference",
+            "description": "Include another service by name.",
+            "required": ["name"],
+            "properties": {
+              "name": {
+                "description": "Include another service by name.",
+                "$ref": "#/$defs/token"
+              },
+              "comment": { "$ref": "#/$defs/comment" }
+            },
+            "additionalProperties": false
+          }
+        ]
+      }
+    }
+  }
+}
+
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://json.schemastore.org/bukkit-plugin",
+  "additionalProperties": true,
+  "definitions": {
+    "plugin-name": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_\\.-]+$"
+    },
+    "command": {
+      "description": "Optional command attributes.",
+      "type": "object",
+      "properties": {
+        "description": {
+          "description": "A user-friendly description for a command.",
+          "type": "string"
+        },
+        "aliases": {
+          "description": "Alternate command names a user may use instead.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array"
+            }
+          ]
+        },
+        "permission": {
+          "description": "The permission required to use the command.",
+          "type": "string"
+        },
+        "permission-message": {
+          "description": "A no-permission message.",
+          "type": "string",
+          "examples": ["You do not have <permission>"]
+        },
+        "usage": {
+          "description": "A short description of how to use this command.",
+          "type": "string"
+        }
+      }
+    },
+    "permission": {
+      "description": "Optional permission attributes.",
+      "properties": {
+        "description": {
+          "description": "A short description of what this permission allows.",
+          "type": "string"
+        },
+        "default": {
+          "$ref": "#/definitions/default-permission",
+          "description": "The default state for the permission."
+        },
+        "children": {
+          "description": "Allows other permissions to be set as a relation to the parent permission.",
+          "anyOf": [
+            {
+              "type": "array"
+            },
+            {
+              "type": "object"
+            }
+          ],
+          "items": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "$ref": "#/definitions/permission",
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "object"
+              }
+            ],
+            "items": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    },
+    "default-permission": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "boolean"
+        }
+      ],
+      "enum": [true, false, "op", "not op"],
+      "default": "op"
+    }
+  },
+  "properties": {
+    "name": {
+      "$ref": "#/definitions/plugin-name",
+      "description": "The unique name of plugin."
+    },
+    "main": {
+      "description": "The plugin's initial class file.",
+      "type": "string",
+      "pattern": "^(?!org\\.bukkit\\.)([a-zA-Z_$][a-zA-Z\\d_$]*\\.)*[a-zA-Z_$][a-zA-Z\\d_$]*$"
+    },
+    "version": {
+      "description": "A plugin revision identifier.",
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "number"
+        }
+      ]
+    },
+    "description": {
+      "description": "Human readable plugin summary.",
+      "type": "string"
+    },
+    "author": {
+      "description": "The plugin author.",
+      "type": "string"
+    },
+    "authors": {
+      "description": "The plugin contributors.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "website": {
+      "title": "Website",
+      "description": "The URL to the plugin's site",
+      "type": "string",
+      "format": "uri"
+    },
+    "prefix": {
+      "description": "The token to prefix plugin log entries.",
+      "type": "string"
+    },
+    "database": {
+      "description": "Set to true if this plugin uses a database.",
+      "type": "boolean",
+      "default": false
+    },
+    "load": {
+      "description": "The phase of server-startup this plugin will load during.",
+      "type": "string",
+      "enum": ["STARTUP", "POSTWORLD"],
+      "default": "POSTWORLD"
+    },
+    "provides": {
+      "description": "Plugin aliases that other plugins can use in their dependency declarations.\nhttps://hub.spigotmc.org/javadocs/spigot/org/bukkit/plugin/PluginDescriptionFile.html#getProvides()",
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/plugin-name"
+      }
+    },
+    "depend": {
+      "description": "Other required plugins.",
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/plugin-name"
+      }
+    },
+    "softdepend": {
+      "description": "Other plugins that add functionality.",
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/plugin-name"
+      }
+    },
+    "loadbefore": {
+      "description": "A list of plugins should be loaded after this plugin.",
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/plugin-name"
+      }
+    },
+    "commands": {
+      "description": "The commands the plugin will register",
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/definitions/command"
+      }
+    },
+    "permissions": {
+      "description": "The permissions the plugin will register",
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/definitions/permission",
+        "type": "object"
+      }
+    },
+    "default-permission": {
+      "$ref": "#/definitions/default-permission",
+      "description": "Gives the default default state of permissions registered for the plugin."
+    },
+    "awareness": {
+      "description": "The concepts that the plugin acknowledges.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^!@.+$",
+        "examples": ["!@UTF-8"]
+      }
+    },
+    "api-version": {
+      "description": "Gives the API version which this plugin is designed to support.",
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "examples": ["1.13", "1.14", "1.15", "1.16"]
+    },
+    "libraries": {
+      "description": "A list of libraries the server should download and supply to the plugin when loading it.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "description": "A single server provided library. This library can be used during runtime without being shaded into the plugin jar.",
+        "pattern": "([^: ]+):([^: ]+)(:([^: ]*)(:([^: ]+))?)?:([^: ]+)",
+        "examples": [
+          "org.xerial:sqlite-jdbc:3.34.0",
+          "com.google.dagger:dagger:2.36"
+        ]
+      }
+    }
+  },
+  "required": ["name", "main", "version"],
+  "title": "JSON schema for Bukkit Plugin YAML",
+  "type": "object"
+}
+
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$ref": "#/definitions/Project",
+  "definitions": {
+    "Project": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ruleDirs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "title": "Rule directories",
+          "description": "A list of string instructing where to discover ast-grep's YAML rules."
+        },
+        "testConfigs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/TestConfig"
+          },
+          "title": "Test configurations",
+          "description": "A list of object to configure ast-grep's test cases. Each object can have two fields."
+        },
+        "utilDirs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "title": "Utility directories",
+          "description": "A list of string instructing where to discover ast-grep's global utility rules."
+        },
+        "languageGlobs": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "description": "A mapping to associate a language to files that have non-standard extensions or syntaxes."
+        },
+        "customLanguages": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/CustomLanguage"
+          },
+          "description": "A dictionary of custom languages in the project."
+        },
+        "outlineRules": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "A mapping from built-in language names to additional outline rule YAML files. Paths are relative to this configuration file. Each rule declares its own language, as with --outline-rules. Project rules are combined with bundled and command-line rules. Language aliases normalize to the same key; the last entry wins if aliases repeat a language. Unknown built-in language names are rejected when parsing the configuration. Project rule files are loaded in sorted path order.",
+          "propertyNames": {
+            "pattern": "^(?:[bB][aA][sS][hH]|[cC]|[cC]\\+\\+|[cC][cC]|[cC][pP][pP]|[cC][sS]|[cC][sS][hH][aA][rR][pP]|[cC][sS][sS]|[cC][xX][xX]|[dD][aA][rR][tT]|[eE][lL][iI][xX][iI][rR]|[eE][xX]|[gG][oO]|[gG][oO][lL][aA][nN][gG]|[hH][aA][sS][kK][eE][lL][lL]|[hH][cC][lL]|[hH][sS]|[hH][tT][mM][lL]|[jJ][aA][vV][aA]|[jJ][aA][vV][aA][sS][cC][rR][iI][pP][tT]|[jJ][sS]|[jJ][sS][oO][nN]|[jJ][sS][xX]|[kK][oO][tT][lL][iI][nN]|[kK][tT]|[lL][uU][aA]|[mM][aA][rR][kK][dD][oO][wW][nN]|[mM][dD]|[nN][iI][xX]|[pP][hH][pP]|[pP][yY]|[pP][yY][tT][hH][oO][nN]|[rR][bB]|[rR][sS]|[rR][uU][bB][yY]|[rR][uU][sS][tT]|[sS][cC][aA][lL][aA]|[sS][oO][lL]|[sS][oO][lL][iI][dD][iI][tT][yY]|[sS][wW][iI][fF][tT]|[tT][sS]|[tT][sS][xX]|[tT][yY][pP][eE][sS][cC][rR][iI][pP][tT]|[yY][aA][mM][lL]|[yY][mM][lL]|[zZ][iI][gG])$",
+            "not": {
+              "pattern": "[^ -~]"
+            }
+          }
+        },
+        "languageInjections": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/LanguageInjection"
+          },
+          "description": "A list of language injections to support embedded languages in the project like JS/CSS in HTML. This is an experimental feature."
+        },
+        "noIgnore": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "hidden",
+              "dot",
+              "exclude",
+              "global",
+              "parent",
+              "vcs"
+            ]
+          },
+          "description": "A list of ignore file types to disregard when searching files."
+        }
+      },
+      "required": [
+        "ruleDirs"
+      ],
+      "title": "ast-grep project configuration"
+    },
+    "TestConfig": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "testDir": {
+          "type": "string",
+          "description": "A string specifies where to discover test cases for ast-grep."
+        },
+        "snapshotDir": {
+          "type": "string",
+          "description": "A string path relative to testDir that specifies where to store test snapshots for ast-grep. You can think it like __snapshots___ in popular test framework like jest. If this option is not specified, ast-grep will store the snapshot under the __snapshots__ folder under the testDir."
+        }
+      },
+      "required": [
+        "testDir"
+      ],
+      "title": "Test configuration"
+    },
+    "CustomLanguage": {
+      "type": "object",
+      "properties": {
+        "libraryPath": {
+          "type": [

@@ -1,0 +1,28 @@
+{
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "id": "ZI5MKX",
+  "slot": 39,
+  "type": "d039-repo-examples",
+  "name": "d039-repo-examples",
+  "description": "Slot 39: 2 training documents, mostly repo-examples; serves 1 held-out kind(s): repo-examples",
+  "codec": "B",
+  "schema": null,
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "trainingKinds": {
+    "repo-examples": 2
+  },
+  "servesKinds": [
+    "repo-examples"
+  ],
+  "dictionaries": [
+    {
+      "version": 1,
+      "file": "dict-v1.bin",
+      "bytes": 32768
+    }
+  ],
+  "created": "2026-11-27"
+}

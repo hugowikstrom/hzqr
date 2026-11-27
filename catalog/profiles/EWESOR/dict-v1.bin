@@ -1,0 +1,1532 @@
+{
+  "credentialId": "CRD-989441",
+  "kind": "accesskey",
+  "holder": {
+    "name": "Peter Karlsson",
+    "reference": "ID-77599"
+  },
+  "issued": "2026-12-10",
+  "expires": "2028-09-24",
+  "revoked": false,
+  "type": "credential-accesskey-de",
+  "lang": "de",
+  "grants": [
+    {
+      "resource": "Serverraum",
+      "level": 2,
+      "validFrom": "2026-04-09",
+      "validTo": "2028-05-26",
+      "note": null
+    },
+    {
+      "resource": "Büro",
+      "level": 1,
+      "validFrom": "2026-03-14",
+      "validTo": "2028-02-25",
+      "note": null
+    },
+    {
+      "resource": "Haupteingang",
+      "level": 2,
+      "validFrom": "2026-12-16",
+      "validTo": "2028-02-17",
+      "note": null
+    },
+    {
+      "resource": "Garage",
+      "level": 4,
+      "validFrom": "2026-12-24",
+      "validTo": "2028-07-20",
+      "note": null
+    },
+    {
+      "resource": "Serverraum",
+      "level": 2,
+      "validFrom": "2026-10-09",
+      "validTo": "2028-08-20",
+      "note": null
+    },
+    {
+      "resource": "Garage",
+      "level": 2,
+      "validFrom": "2026-05-02",
+      "validTo": "2028-09-01",
+      "note": "Status umfasst haben."
+    },
+    {
+      "resource": "Büro",
+      "level": 3,
+      "validFrom": "2026-12-12",
+      "validTo": "2028-07-26",
+      "note": null
+    },
+    {
+      "resource": "Serverraum",
+      "level": 1,
+      "validFrom": "2026-11-13",
+      "validTo": "2028-04-27",
+      "note": null
+    },
+    {
+      "resource": "Serverraum",
+      "level": 2,
+      "validFrom": "2026-04-10",
+      "validTo": "2028-01-15",
+      "note": null
+    },
+    {
+      "resource": "Haupteingang",
+      "level": 3,
+      "validFrom": "2026-12-11",
+      "validTo": "2028-10-06",
+      "note": "Zu planung grundlage handhabung lieferung planung dass ist."
+    },
+    {
+      "resource": "Lager",
+      "level": 3,
+      "validFrom": "2026-01-24",
+      "validTo": "2028-03-01",
+      "note": "Ausnahme ist der lieferung bedingungen dass es gültig."
+    },
+    {
+      "resource": "Werkstatt",
+      "level": 1,
+      "validFrom": "2026-11-21",
+      "validTo": "2028-03-12",
+      "note": "Bericht zeitplan gültig gilt status umfasst lieferung ressourcen."
+    },
+    {
+      "resource": "Werkstatt",
+      "level": 3,
+      "validFrom": "2026-04-10",
+      "validTo": "2028-05-09",
+      "note": null
+    },
+    {
+      "resource": "Serverraum",
+      "level": 1,
+      "validFrom": "2026-11-12",
+      "validTo": "2028-01-05",
+      "note": null
+    },
+    {
+      "resource": "Serverraum",
+      "level": 2,
+      "validFrom": "2026-08-19",
+      "validTo": "2028-01-17",
+      "note": "Handhabung und zu prüfung bericht haben bericht der."
+    },
+    {
+      "resource": "Serverraum",
+      "level": 4,
+      "validFrom": "2026-06-12",
+      "validTo": "2028-01-17",
+      "note": null
+    },
+    {
+      "resource": "Werkstatt",
+      "level": 4,
+      "validFrom": "2026-04-09",
+      "validTo": "2028-06-26",
+      "note": null
+    },
+    {
+      "resource": "Serverraum",
+      "level": 3,
+      "validFrom": "2026-01-10",
+      "validTo": "2028-10-14",
+      "note": null
+    },
+    {
+      "resource": "Werkstatt",
+      "level": 3,
+      "validFrom": "2026-07-20",
+      "validTo": "2028-05-25",
+      "note": null
+    },
+    {
+      "resource": "Werkstatt",
+      "level": 1,
+      "validFrom": "2026-12-27",
+      "validTo": "2028-10-17",
+      "note": null
+    },
+    {
+      "resource": "Serverraum",
+      "level": 2,
+      "validFrom": "2026-10-15",
+      "validTo": "2028-10-08",
+      "note": null
+    },
+    {
+      "resource": "Garage",
+      "level": 1,
+      "validFrom": "2026-01-20",
+      "validTo": "2028-08-25",
+      "note": null
+    },
+    {
+      "resource": "Garage",
+      "level": 2,
+      "validFrom": "2026-06-17",
+      "validTo": "2028-12-22",
+      "note": "Handhabung planung mit."
+    },
+    {
+      "resource": "Garage",
+      "level": 2,
+      "validFrom": "2026-09-20",
+      "validTo": "2028-07-26",
+      "note": null
+    }
+  ]
+}
+
+{
+  "credentialId": "CRD-674342",
+  "kind": "visitor",
+  "holder": {
+    "name": "Maria Karlsson",
+    "reference": "ID-80792"
+  },
+  "issued": "2026-09-11",
+  "expires": "2028-03-18",
+  "revoked": false,
+  "type": "credential-visitor-sv",
+  "lang": "sv",
+  "grants": [
+    {
+      "resource": "Lager",
+      "level": 1,
+      "validFrom": "2026-10-06",
+      "validTo": "2028-12-23",
+      "note": null
+    },
+    {
+      "resource": "Verkstad",
+      "level": 4,
+      "validFrom": "2026-07-13",
+      "validTo": "2028-11-21",
+      "note": "Av tidplan på förslag."
+    },
+    {
+      "resource": "Serverrum",
+      "level": 4,
+      "validFrom": "2026-11-16",
+      "validTo": "2028-07-11",
+      "note": null
+    },
+    {
+      "resource": "Serverrum",
+      "level": 2,
+      "validFrom": "2026-04-15",
+      "validTo": "2028-12-15",
+      "note": null
+    },
+    {
+      "resource": "Serverrum",
+      "level": 2,
+      "validFrom": "2026-03-28",
+      "validTo": "2028-10-24",
+      "note": "Och hantering ingår inte projekt giltig."
+    },
+    {
+      "resource": "Garage",
+      "level": 4,
+      "validFrom": "2026-03-22",
+      "validTo": "2028-06-21",
+      "note": null
+    },
+    {
+      "resource": "Kontor",
+      "level": 4,
+      "validFrom": "2026-07-13",
+      "validTo": "2028-11-16",
+      "note": null
+    },
+    {
+      "resource": "Verkstad",
+      "level": 2,
+      "validFrom": "2026-01-16",
+      "validTo": "2028-07-15",
+      "note": null
+    },
+    {
+      "resource": "Kontor",
+      "level": 4,
+      "validFrom": "2026-07-17",
+      "validTo": "2028-11-02",
+      "note": null
+    },
+    {
+      "resource": "Serverrum",
+      "level": 3,
+      "validFrom": "2026-07-14",
+      "validTo": "2028-12-18",
+      "note": "Giltig ersätter kvalitet underlag."
+    },
+    {
+      "resource": "Kontor",
+      "level": 4,
+      "validFrom": "2026-09-15",
+      "validTo": "2028-08-28",
+      "note": null
+    },
+    {
+      "resource": "Serverrum",
+      "level": 3,
+      "validFrom": "2026-10-08",
+      "validTo": "2028-12-02",
+      "note": null
+    },
+    {
+      "resource": "Garage",
+      "level": 1,
+      "validFrom": "2026-11-01",
+      "validTo": "2028-07-25",
+      "note": null
+    },
+    {
+      "resource": "Kontor",
+      "level": 3,
+      "validFrom": "2026-07-07",
+      "validTo": "2028-10-03",
+      "note": "Avstämning hantering leverans inte."
+    },
+    {
+      "resource": "Lager",
+      "level": 2,
+      "validFrom": "2026-11-12",
+      "validTo": "2028-11-09",
+      "note": null
+    },
+    {
+      "resource": "Kontor",
+      "level": 4,
+      "validFrom": "2026-08-03",
+      "validTo": "2028-06-10",
+      "note": null
+    },
+    {
+      "resource": "Kontor",
+      "level": 1,
+      "validFrom": "2026-07-27",
+      "validTo": "2028-07-05",
+      "note": null
+    },
+    {
+      "resource": "Serverrum",
+      "level": 2,
+      "validFrom": "2026-04-03",
+      "validTo": "2028-10-10",
+      "note": null
+    },
+    {
+      "resource": "Kontor",
+      "level": 1,
+      "validFrom": "2026-08-21",
+      "validTo": "2028-05-06",
+      "note": null
+    },
+    {
+      "resource": "Garage",
+      "level": 2,
+      "validFrom": "2026-11-04",
+      "validTo": "2028-03-06",
+      "note": null
+    },
+    {
+      "resource": "Verkstad",
+      "level": 2,
+      "validFrom": "2026-02-06",
+      "validTo": "2028-09-24",
+      "note": null
+    },
+    {
+      "resource": "Garage",
+      "level": 4,
+      "validFrom": "2026-09-28",
+      "validTo": "2028-09-04",
+      "note": null
+    },
+    {
+      "resource": "Huvudentré",
+      "level": 2,
+      "validFrom": "2026-01-28",
+      "validTo": "2028-11-11",
+      "note": null
+    },
+    {
+      "resource": "Verkstad",
+      "level": 3,
+      "validFrom": "2026-07-19",
+      "validTo": "2028-11-19",
+      "note": null
+    },
+    {
+      "resource": "Kontor",
+      "level": 4,
+      "validFrom": "2026-07-05",
+      "validTo": "2028-08-15",
+      "note": "Granskning de hantering de omfattar."
+    }
+  ]
+}
+
+{
+  "credentialId": "CRD-254548",
+  "kind": "accesskey",
+  "holder": {
+    "name": "Ingrid Johansson",
+    "reference": "ID-88872"
+  },
+  "issued": "2026-07-06",
+  "expires": "2028-10-26",
+  "revoked": false,
+  "type": "credential-accesskey-es",
+  "lang": "es",
+  "grants": [
+    {
+      "resource": "Entrada principal",
+      "level": 3,
+      "validFrom": "2026-03-18",
+      "validTo": "2028-10-15",
+      "note": null
+    },
+    {
+      "resource": "Oficina",
+      "level": 4,
+      "validFrom": "2026-06-02",
+      "validTo": "2028-01-07",
+      "note": null
+    },
+    {
+      "resource": "Taller",
+      "level": 4,
+      "validFrom": "2026-10-28",
+      "validTo": "2028-05-18",
+      "note": "Válido como es aplica proyecto incluido planificación es."
+    },
+    {
+      "resource": "Sala de servidores",
+      "level": 4,
+      "validFrom": "2026-07-16",
+      "validTo": "2028-01-06",
+      "note": null
+    },
+    {
+      "resource": "Taller",
+      "level": 4,
+      "validFrom": "2026-12-08",
+      "validTo": "2028-03-21",
+      "note": null
+    },
+    {
+      "resource": "Almacén",
+      "level": 2,
+      "validFrom": "2026-11-10",
+      "validTo": "2028-04-12",
+      "note": "Con sobre que válido para en recursos con."
+    },
+    {
+      "resource": "Oficina",
+      "level": 2,
+      "validFrom": "2026-02-14",
+      "validTo": "2028-06-15",
+      "note": null
+    },
+    {
+      "resource": "Sala de servidores",
+      "level": 3,
+      "validFrom": "2026-09-04",
+      "validTo": "2028-03-09",
+      "note": null
+    },
+    {
+      "resource": "Taller",
+      "level": 1,
+      "validFrom": "2026-02-23",
+      "validTo": "2028-04-14",
+      "note": null
+    },
+    {
+      "resource": "Oficina",
+      "level": 4,
+      "validFrom": "2026-11-27",
+      "validTo": "2028-12-05",
+      "note": null
+    },
+    {
+      "resource": "Oficina",
+      "level": 4,
+      "validFrom": "2026-01-19",
+      "validTo": "2028-12-01",
+      "note": null
+    },
+    {
+      "resource": "Taller",
+      "level": 4,
+      "validFrom": "2026-01-06",
+      "validTo": "2028-06-03",
+      "note": null
+    },
+    {
+      "resource": "Garaje",
+      "level": 1,
+      "validFrom": "2026-06-12",
+      "validTo": "2028-07-18",
+      "note": "Para para tratamiento sustituye calendario recursos de la."
+    },
+    {
+      "resource": "Oficina",
+      "level": 3,
+      "validFrom": "2026-12-13",
+      "validTo": "2028-09-19",
+      "note": null
+    },
+    {
+      "resource": "Oficina",
+      "level": 2,
+      "validFrom": "2026-06-10",
+      "validTo": "2028-04-18",
+      "note": "A el válido conciliación calidad el."
+    },
+    {
+      "resource": "Entrada principal",
+      "level": 3,
+      "validFrom": "2026-02-10",
+      "validTo": "2028-05-08",
+      "note": null
+    },
+    {
+      "resource": "Taller",
+      "level": 1,
+      "validFrom": "2026-02-10",
+      "validTo": "2028-02-27",
+      "note": null
+    },
+    {
+      "resource": "Oficina",
+      "level": 4,
+      "validFrom": "2026-05-09",
+      "validTo": "2028-06-27",
+      "note": "Calendario ellos informe incluido."
+    },
+    {
+      "resource": "Almacén",
+      "level": 3,
+      "validFrom": "2026-06-15",
+      "validTo": "2028-10-18",
+      "note": null
+    },
+    {
+      "resource": "Sala de servidores",
+      "level": 4,
+      "validFrom": "2026-01-25",
+      "validTo": "2028-01-01",
+      "note": "Válido está responsable."
+    },
+    {
+      "resource": "Taller",
+      "level": 1,
+      "validFrom": "2026-08-05",
+      "validTo": "2028-05-23",
+      "note": null
+    },
+    {
+      "resource": "Entrada principal",
+      "level": 1,
+      "validFrom": "2026-05-22",
+      "validTo": "2028-03-20",
+      "note": null
+    },
+    {
+      "resource": "Almacén",
+      "level": 1,
+      "validFrom": "2026-11-11",
+      "validTo": "2028-02-18",
+      "note": null
+    },
+    {
+      "resource": "Taller",
+      "level": 2,
+      "validFrom": "2026-04-13",
+      "validTo": "2028-06-19",
+      "note": null
+    }
+  ]
+}
+
+{
+  "credentialId": "CRD-608911",
+  "kind": "permit",
+  "holder": {
+    "name": "Niels Schneider",
+    "reference": "ID-14885"
+  },
+  "issued": "2026-12-19",
+  "expires": "2028-03-03",
+  "revoked": false,
+  "type": "credential-permit-de",
+  "lang": "de",
+  "grants": [
+    {
+      "resource": "Werkstatt",
+      "level": 4,
+      "validFrom": "2026-09-18",
+      "validTo": "2028-12-13",
+      "note": "Es vorschlag handhabung handhabung haben zeitplan."
+    },
+    {
+      "resource": "Haupteingang",
+      "level": 1,
+      "validFrom": "2026-03-14",
+      "validTo": "2028-12-20",
+      "note": null
+    },
+    {
+      "resource": "Garage",
+      "level": 2,
+      "validFrom": "2026-10-08",
+      "validTo": "2028-05-25",
+      "note": "Prüfung dass nachverfolgung abstimmung."
+    },
+    {
+      "resource": "Büro",
+      "level": 3,
+      "validFrom": "2026-12-27",
+      "validTo": "2028-02-22",
+      "note": null
+    },
+    {
+      "resource": "Büro",
+      "level": 2,
+      "validFrom": "2026-12-10",
+      "validTo": "2028-03-18",
+      "note": null
+    },
+    {
+      "resource": "Werkstatt",
+      "level": 2,
+      "validFrom": "2026-09-21",
+      "validTo": "2028-02-16",
+      "note": null
+    },
+    {
+      "resource": "Haupteingang",
+      "level": 4,
+      "validFrom": "2026-09-04",
+      "validTo": "2028-07-06",
+      "note": null
+    },
+    {
+      "resource": "Serverraum",
+      "level": 3,
+      "validFrom": "2026-07-13",
+      "validTo": "2028-05-28",
+      "note": "Über ausnahme umfasst."
+    },
+    {
+      "resource": "Lager",
+      "level": 3,
+      "validFrom": "2026-04-11",
+      "validTo": "2028-10-26",
+      "note": null
+    },
+    {
+      "resource": "Serverraum",
+      "level": 4,
+      "validFrom": "2026-09-07",
+      "validTo": "2028-06-13",
+      "note": null
+    },
+    {
+      "resource": "Werkstatt",
+      "level": 1,
+      "validFrom": "2026-09-26",
+      "validTo": "2028-01-11",
+      "note": null
+    },
+    {
+      "resource": "Werkstatt",
+      "level": 3,
+      "validFrom": "2026-08-11",
+      "validTo": "2028-07-08",
+      "note": null
+    },
+    {
+      "resource": "Lager",
+      "level": 1,
+      "validFrom": "2026-08-07",
+      "validTo": "2028-02-02",
+      "note": null
+    },
+    {
+      "resource": "Haupteingang",
+      "level": 2,
+      "validFrom": "2026-07-12",
+      "validTo": "2028-04-28",
+      "note": null
+    },
+    {
+      "resource": "Büro",
+      "level": 2,
+      "validFrom": "2026-09-11",
+      "validTo": "2028-02-03",
+      "note": null
+    },
+    {
+      "resource": "Büro",
+      "level": 3,
+      "validFrom": "2026-10-25",
+      "validTo": "2028-10-25",
+      "note": null
+    },
+    {
+      "resource": "Lager",
+      "level": 2,
+      "validFrom": "2026-04-06",
+      "validTo": "2028-12-14",
+      "note": null
+    },
+    {
+      "resource": "Werkstatt",
+      "level": 2,
+      "validFrom": "2026-08-03",
+      "validTo": "2028-05-27",
+      "note": null
+    },
+    {
+      "resource": "Werkstatt",
+      "level": 3,
+      "validFrom": "2026-09-01",
+      "validTo": "2028-03-09",
+      "note": null
+    },
+    {
+      "resource": "Werkstatt",
+      "level": 1,
+      "validFrom": "2026-05-07",
+      "validTo": "2028-04-13",
+      "note": null
+    },
+    {
+      "resource": "Lager",
+      "level": 2,
+      "validFrom": "2026-08-18",
+      "validTo": "2028-05-27",
+      "note": null
+    },
+    {
+      "resource": "Serverraum",
+      "level": 2,
+      "validFrom": "2026-10-24",
+      "validTo": "2028-05-16",
+      "note": "Prüfung prüfung maßnahme planung bericht."
+    },
+    {
+      "resource": "Büro",
+      "level": 4,
+      "validFrom": "2026-10-03",
+      "validTo": "2028-06-09",
+      "note": null
+    },
+    {
+      "resource": "Serverraum",
+      "level": 1,
+      "validFrom": "2026-12-10",
+      "validTo": "2028-05-21",
+      "note": null
+    },
+    {
+      "resource": "Garage",
+      "level": 4,
+      "validFrom": "2026-08-15",
+      "validTo": "2028-06-12",
+      "note": null
+    }
+  ]
+}
+
+{
+  "credentialId": "CRD-423027",
+  "kind": "visitor",
+  "holder": {
+    "name": "Lawrence Lindgren",
+    "reference": "ID-43496"
+  },
+  "issued": "2026-10-06",
+  "expires": "2028-07-24",
+  "revoked": false,
+  "type": "credential-visitor-en",
+  "lang": "en",
+  "grants": [
+    {
+      "resource": "Warehouse",
+      "level": 1,
+      "validFrom": "2026-08-04",
+      "validTo": "2028-08-06",
+      "note": null
+    },
+    {
+      "resource": "Office",
+      "level": 1,
+      "validFrom": "2026-11-10",
+      "validTo": "2028-08-14",
+      "note": "Terms action report."
+    },
+    {
+      "resource": "Warehouse",
+      "level": 4,
+      "validFrom": "2026-10-18",
+      "validTo": "2028-02-18",
+      "note": null
+    },
+    {
+      "resource": "Office",
+      "level": 3,
+      "validFrom": "2026-07-21",
+      "validTo": "2028-05-10",
+      "note": null
+    },
+    {
+      "resource": "Office",
+      "level": 1,
+      "validFrom": "2026-10-16",
+      "validTo": "2028-01-24",
+      "note": null
+    },
+    {
+      "resource": "Server room",
+      "level": 1,
+      "validFrom": "2026-11-09",
+      "validTo": "2028-06-14",
+      "note": null
+    },
+    {
+      "resource": "Garage",
+      "level": 2,
+      "validFrom": "2026-10-12",
+      "validTo": "2028-07-08",
+      "note": "A with covers."
+    },
+    {
+      "resource": "Server room",
+      "level": 3,
+      "validFrom": "2026-11-21",
+      "validTo": "2028-06-10",
+      "note": null
+    },
+    {
+      "resource": "Main entrance",
+      "level": 3,
+      "validFrom": "2026-05-02",
+      "validTo": "2028-12-02",
+      "note": null
+    },
+    {
+      "resource": "Garage",
+      "level": 3,
+      "validFrom": "2026-11-02",
+      "validTo": "2028-07-02",
+      "note": null
+    },
+    {
+      "resource": "Workshop",
+      "level": 3,
+      "validFrom": "2026-11-27",
+      "validTo": "2028-06-22",
+      "note": null
+    },
+    {
+      "resource": "Main entrance",
+      "level": 2,
+      "validFrom": "2026-12-16",
+      "validTo": "2028-07-09",
+      "note": "A about about."
+    },
+    {
+      "resource": "Garage",
+      "level": 1,
+      "validFrom": "2026-09-11",
+      "validTo": "2028-09-13",
+      "note": "Delivery applies reconciliation with."
+    },
+    {
+      "resource": "Workshop",
+      "level": 2,
+      "validFrom": "2026-03-17",
+      "validTo": "2028-05-02",
+      "note": "Action the terms have."
+    },
+    {
+      "resource": "Warehouse",
+      "level": 2,
+      "validFrom": "2026-07-03",
+      "validTo": "2028-02-13",
+      "note": null
+    },
+    {
+      "resource": "Warehouse",
+      "level": 2,
+      "validFrom": "2026-08-13",
+      "validTo": "2028-01-10",
+      "note": null
+    },
+    {
+      "resource": "Server room",
+      "level": 3,
+      "validFrom": "2026-02-14",
+      "validTo": "2028-09-26",
+      "note": "Handling and responsible handling with."
+    },
+    {
+      "resource": "Garage",
+      "level": 1,
+      "validFrom": "2026-07-14",
+      "validTo": "2028-11-20",
+      "note": null
+    },
+    {
+      "resource": "Garage",
+      "level": 3,
+      "validFrom": "2026-06-22",
+      "validTo": "2028-07-16",
+      "note": "It it to handling reconciliation replaces action."
+    },
+    {
+      "resource": "Office",
+      "level": 1,
+      "validFrom": "2026-10-16",
+      "validTo": "2028-03-02",
+      "note": null
+    },
+    {
+      "resource": "Server room",
+      "level": 2,
+      "validFrom": "2026-01-06",
+      "validTo": "2028-03-21",
+      "note": null
+    },
+    {
+      "resource": "Office",
+      "level": 4,
+      "validFrom": "2026-06-22",
+      "validTo": "2028-05-15",
+      "note": "Responsible for have with proposal the on is."
+    },
+    {
+      "resource": "Warehouse",
+      "level": 1,
+      "validFrom": "2026-09-27",
+      "validTo": "2028-04-10",
+      "note": "Covers for report resources as handling reconciliation."
+    },
+    {
+      "resource": "Warehouse",
+      "level": 2,
+      "validFrom": "2026-04-22",
+      "validTo": "2028-08-05",
+      "note": null
+    }
+  ]
+}
+
+{
+  "credentialId": "CRD-263045",
+  "kind": "visitor",
+  "holder": {
+    "name": "Niels Schneider",
+    "reference": "ID-97665"
+  },
+  "issued": "2026-05-22",
+  "expires": "2028-05-06",
+  "revoked": false,
+  "type": "credential-visitor-de",
+  "lang": "de",
+  "grants": [
+    {
+      "resource": "Werkstatt",
+      "level": 3,
+      "validFrom": "2026-03-05",
+      "validTo": "2028-10-25",
+      "note": null
+    },
+    {
+      "resource": "Lager",
+      "level": 3,
+      "validFrom": "2026-04-28",
+      "validTo": "2028-08-14",
+      "note": null
+    },
+    {
+      "resource": "Garage",
+      "level": 4,
+      "validFrom": "2026-01-22",
+      "validTo": "2028-06-14",
+      "note": null
+    },
+    {
+      "resource": "Serverraum",
+      "level": 1,
+      "validFrom": "2026-12-12",
+      "validTo": "2028-10-13",
+      "note": null
+    },
+    {
+      "resource": "Werkstatt",
+      "level": 3,
+      "validFrom": "2026-03-19",
+      "validTo": "2028-03-13",
+      "note": null
+    },
+    {
+      "resource": "Werkstatt",
+      "level": 2,
+      "validFrom": "2026-03-16",
+      "validTo": "2028-07-07",
+      "note": null
+    },
+    {
+      "resource": "Werkstatt",
+      "level": 3,
+      "validFrom": "2026-11-25",
+      "validTo": "2028-05-04",
+      "note": null
+    },
+    {
+      "resource": "Serverraum",
+      "level": 2,
+      "validFrom": "2026-05-12",
+      "validTo": "2028-01-22",
+      "note": null
+    },
+    {
+      "resource": "Haupteingang",
+      "level": 3,
+      "validFrom": "2026-11-12",
+      "validTo": "2028-01-27",
+      "note": null
+    },
+    {
+      "resource": "Werkstatt",
+      "level": 3,
+      "validFrom": "2026-11-10",
+      "validTo": "2028-09-23",
+      "note": null
+    },
+    {
+      "resource": "Serverraum",
+      "level": 4,
+      "validFrom": "2026-08-19",
+      "validTo": "2028-05-06",
+      "note": null
+    },
+    {
+      "resource": "Garage",
+      "level": 1,
+      "validFrom": "2026-09-24",
+      "validTo": "2028-02-27",
+      "note": null
+    },
+    {
+      "resource": "Garage",
+      "level": 2,
+      "validFrom": "2026-01-05",
+      "validTo": "2028-05-19",
+      "note": null
+    },
+    {
+      "resource": "Werkstatt",
+      "level": 3,
+      "validFrom": "2026-05-25",
+      "validTo": "2028-09-18",
+      "note": null
+    },
+    {
+      "resource": "Lager",
+      "level": 2,
+      "validFrom": "2026-07-10",
+      "validTo": "2028-12-06",
+      "note": null
+    },
+    {
+      "resource": "Garage",
+      "level": 3,
+      "validFrom": "2026-11-05",
+      "validTo": "2028-04-28",
+      "note": "Vorschlag maßnahme auf über."
+    },
+    {
+      "resource": "Haupteingang",
+      "level": 1,
+      "validFrom": "2026-01-18",
+      "validTo": "2028-07-06",
+      "note": null
+    },
+    {
+      "resource": "Garage",
+      "level": 1,
+      "validFrom": "2026-08-18",
+      "validTo": "2028-09-24",
+      "note": "Prüfung ein umfasst mit die von enthalten."
+    },
+    {
+      "resource": "Büro",
+      "level": 3,
+      "validFrom": "2026-01-20",
+      "validTo": "2028-01-18",
+      "note": null
+    },
+    {
+      "resource": "Garage",
+      "level": 3,
+      "validFrom": "2026-08-05",
+      "validTo": "2028-05-22",
+      "note": null
+    },
+    {
+      "resource": "Garage",
+      "level": 3,
+      "validFrom": "2026-09-24",
+      "validTo": "2028-10-12",
+      "note": null
+    },
+    {
+      "resource": "Serverraum",
+      "level": 3,
+      "validFrom": "2026-12-06",
+      "validTo": "2028-08-23",
+      "note": null
+    },
+    {
+      "resource": "Haupteingang",
+      "level": 4,
+      "validFrom": "2026-12-08",
+      "validTo": "2028-02-16",
+      "note": null
+    },
+    {
+      "resource": "Garage",
+      "level": 2,
+      "validFrom": "2026-01-13",
+      "validTo": "2028-05-21",
+      "note": "Projekt ressourcen umfasst qualität über."
+    },
+    {
+      "resource": "Haupteingang",
+      "level": 2,
+      "validFrom": "2026-11-08",
+      "validTo": "2028-01-03",
+      "note": "Planung grundlage ressourcen haben."
+    }
+  ]
+}
+
+{
+  "credentialId": "CRD-612285",
+  "kind": "licence",
+  "holder": {
+    "name": "Eve Swanson",
+    "reference": "ID-92950"
+  },
+  "issued": "2026-12-01",
+  "expires": "2028-07-15",
+  "revoked": false,
+  "type": "credential-licence-en",
+  "lang": "en",
+  "grants": [
+    {
+      "resource": "Warehouse",
+      "level": 2,
+      "validFrom": "2026-10-18",
+      "validTo": "2028-04-15",
+      "note": null
+    },
+    {
+      "resource": "Server room",
+      "level": 1,
+      "validFrom": "2026-05-25",
+      "validTo": "2028-03-24",
+      "note": null
+    },
+    {
+      "resource": "Main entrance",
+      "level": 1,
+      "validFrom": "2026-01-28",
+      "validTo": "2028-02-01",
+      "note": null
+    },
+    {
+      "resource": "Warehouse",
+      "level": 3,
+      "validFrom": "2026-07-02",
+      "validTo": "2028-11-03",
+      "note": null
+    },
+    {
+      "resource": "Workshop",
+      "level": 1,
+      "validFrom": "2026-09-21",
+      "validTo": "2028-03-25",
+      "note": null
+    },
+    {
+      "resource": "Main entrance",
+      "level": 4,
+      "validFrom": "2026-02-20",
+      "validTo": "2028-01-05",
+      "note": "With to project handling they responsible status included."
+    },
+    {
+      "resource": "Main entrance",
+      "level": 1,
+      "validFrom": "2026-07-06",
+      "validTo": "2028-07-24",
+      "note": null
+    },
+    {
+      "resource": "Garage",
+      "level": 1,
+      "validFrom": "2026-09-06",
+      "validTo": "2028-06-13",
+      "note": null
+    },
+    {
+      "resource": "Warehouse",
+      "level": 1,
+      "validFrom": "2026-03-10",
+      "validTo": "2028-10-28",
+      "note": "Exception work work not report status follow-up."
+    },
+    {
+      "resource": "Garage",
+      "level": 4,
+      "validFrom": "2026-03-11",
+      "validTo": "2028-04-02",
+      "note": null
+    },
+    {
+      "resource": "Office",
+      "level": 4,
+      "validFrom": "2026-12-20",
+      "validTo": "2028-10-19",
+      "note": null
+    },
+    {
+      "resource": "Main entrance",
+      "level": 3,
+      "validFrom": "2026-03-26",
+      "validTo": "2028-09-14",
+      "note": null
+    },
+    {
+      "resource": "Server room",
+      "level": 2,
+      "validFrom": "2026-10-16",
+      "validTo": "2028-11-20",
+      "note": null
+    },
+    {
+      "resource": "Server room",
+      "level": 4,
+      "validFrom": "2026-07-17",
+      "validTo": "2028-02-20",
+      "note": "For delivery a that proposal."
+    },
+    {
+      "resource": "Workshop",
+      "level": 2,
+      "validFrom": "2026-09-25",
+      "validTo": "2028-10-26",
+      "note": null
+    },
+    {
+      "resource": "Warehouse",
+      "level": 2,
+      "validFrom": "2026-09-07",
+      "validTo": "2028-08-01",
+      "note": null
+    },
+    {
+      "resource": "Office",
+      "level": 2,
+      "validFrom": "2026-01-25",
+      "validTo": "2028-11-01",
+      "note": null
+    },
+    {
+      "resource": "Main entrance",
+      "level": 1,
+      "validFrom": "2026-10-19",
+      "validTo": "2028-10-02",
+      "note": null
+    },
+    {
+      "resource": "Garage",
+      "level": 1,
+      "validFrom": "2026-01-13",
+      "validTo": "2028-08-18",
+      "note": null
+    },
+    {
+      "resource": "Main entrance",
+      "level": 1,
+      "validFrom": "2026-01-28",
+      "validTo": "2028-07-11",
+      "note": null
+    },
+    {
+      "resource": "Workshop",
+      "level": 1,
+      "validFrom": "2026-11-22",
+      "validTo": "2028-02-04",
+      "note": null
+    },
+    {
+      "resource": "Office",
+      "level": 1,
+      "validFrom": "2026-11-19",
+      "validTo": "2028-03-12",
+      "note": null
+    },
+    {
+      "resource": "Workshop",
+      "level": 3,
+      "validFrom": "2026-11-06",
+      "validTo": "2028-05-26",
+      "note": null
+    },
+    {
+      "resource": "Office",
+      "level": 3,
+      "validFrom": "2026-03-18",
+      "validTo": "2028-04-25",
+      "note": null
+    },
+    {
+      "resource": "Warehouse",
+      "level": 3,
+      "validFrom": "2026-03-03",
+      "validTo": "2028-12-19",
+      "note": null
+    }
+  ]
+}
+
+{
+  "credentialId": "CRD-829140",
+  "kind": "idcard",
+  "holder": {
+    "name": "Sarah Carlson",
+    "reference": "ID-75198"
+  },
+  "issued": "2026-10-15",
+  "expires": "2028-01-18",
+  "revoked": false,
+  "type": "credential-idcard-en",
+  "lang": "en",
+  "grants": [
+    {
+      "resource": "Office",
+      "level": 4,
+      "validFrom": "2026-09-04",
+      "validTo": "2028-11-21",
+      "note": null
+    },
+    {
+      "resource": "Office",
+      "level": 3,
+      "validFrom": "2026-01-12",
+      "validTo": "2028-01-01",
+      "note": "Status to quality exception basis review it covers."
+    },
+    {
+      "resource": "Garage",
+      "level": 4,
+      "validFrom": "2026-08-28",
+      "validTo": "2028-02-27",
+      "note": null
+    },
+    {
+      "resource": "Main entrance",
+      "level": 3,
+      "validFrom": "2026-05-20",
+      "validTo": "2028-02-17",
+      "note": null
+    },
+    {
+      "resource": "Main entrance",
+      "level": 1,
+      "validFrom": "2026-01-15",
+      "validTo": "2028-02-11",
+      "note": "Work handling they report delivery."
+    },
+    {
+      "resource": "Server room",
+      "level": 4,
+      "validFrom": "2026-08-22",
+      "validTo": "2028-08-14",
+      "note": null
+    },
+    {
+      "resource": "Workshop",
+      "level": 4,
+      "validFrom": "2026-02-17",
+      "validTo": "2028-10-27",
+      "note": null
+    },
+    {
+      "resource": "Main entrance",
+      "level": 1,
+      "validFrom": "2026-05-09",
+      "validTo": "2028-06-20",
+      "note": null
+    },
+    {
+      "resource": "Office",
+      "level": 2,
+      "validFrom": "2026-04-01",
+      "validTo": "2028-05-13",
+      "note": "Report responsible exception."
+    },
+    {
+      "resource": "Workshop",
+      "level": 1,
+      "validFrom": "2026-06-24",
+      "validTo": "2028-07-22",
+      "note": null
+    },
+    {
+      "resource": "Office",
+      "level": 3,
+      "validFrom": "2026-08-19",
+      "validTo": "2028-09-08",
+      "note": null
+    },
+    {
+      "resource": "Warehouse",
+      "level": 4,
+      "validFrom": "2026-08-02",
+      "validTo": "2028-10-23",
+      "note": null
+    },
+    {
+      "resource": "Workshop",
+      "level": 1,
+      "validFrom": "2026-01-09",
+      "validTo": "2028-07-13",
+      "note": null
+    },
+    {
+      "resource": "Main entrance",
+      "level": 2,
+      "validFrom": "2026-10-26",
+      "validTo": "2028-10-07",
+      "note": null
+    },
+    {
+      "resource": "Garage",
+      "level": 1,
+      "validFrom": "2026-11-07",
+      "validTo": "2028-04-09",
+      "note": null
+    },
+    {
+      "resource": "Office",
+      "level": 1,
+      "validFrom": "2026-08-19",
+      "validTo": "2028-11-18",
+      "note": "On the as basis is is it planning."
+    },
+    {
+      "resource": "Office",
+      "level": 1,
+      "validFrom": "2026-09-02",
+      "validTo": "2028-03-28",
+      "note": null
+    },
+    {
+      "resource": "Workshop",
+      "level": 1,
+      "validFrom": "2026-12-21",
+      "validTo": "2028-11-26",
+      "note": null
+    },
+    {
+      "resource": "Garage",
+      "level": 2,
+      "validFrom": "2026-04-06",
+      "validTo": "2028-03-20",
+      "note": null
+    },
+    {
+      "resource": "Server room",
+      "level": 4,
+      "validFrom": "2026-06-09",
+      "validTo": "2028-10-27",
+      "note": null
+    },
+    {
+      "resource": "Main entrance",
+      "level": 3,
+      "validFrom": "2026-03-13",
+      "validTo": "2028-09-24",
+      "note": null
+    },
+    {
+      "resource": "Warehouse",
+      "level": 1,
+      "validFrom": "2026-10-13",
+      "validTo": "2028-05-23",
+      "note": null
+    },
+    {
+      "resource": "Main entrance",
+      "level": 2,
+      "validFrom": "2026-04-14",
+      "validTo": "2028-09-17",
+      "note": null
+    },
+    {
+      "resource": "Server room",
+      "level": 3,
+      "validFrom": "2026-06-02",
+      "validTo": "2028-03-17",
+      "note": null
+    },
+    {
+      "resource": "Workshop",
+      "level": 1,
+      "validFrom": "2026-07-09",
+      "validTo": "2028-09-10",
+      "note": null
+    }
+  ]
+}
+
+{
+  "credentialId": "CRD-830419",
+  "kind": "visitor",
+  "holder": {
+    "name": "Ingrid Bernard",
+    "reference": "ID-36143"
+  },
+  "issued": "2026-07-12",
+  "expires": "2028-08-19",
+  "revoked": false,
+  "type": "credential-visitor-fr",
+  "lang": "fr",
+  "grants": [
+    {
+      "resource": "Salle serveur",
+      "level": 2,
+      "validFrom": "2026-10-07",
+      "validTo": "2028-03-05",
+      "note": "Ont à traitement remplace mesure calendrier mesure."
+    },
+    {
+      "resource": "Salle serveur",
+      "level": 4,
+      "validFrom": "2026-12-20",
+      "validTo": "2028-12

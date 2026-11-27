@@ -1,0 +1,28 @@
+{
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "id": "INHTVN",
+  "slot": 2,
+  "type": "d002-web-npm",
+  "name": "d002-web-npm",
+  "description": "Slot 2: 11 training documents, mostly web-npm; serves 1 held-out kind(s): web-npm",
+  "codec": "B",
+  "schema": null,
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "trainingKinds": {
+    "web-npm": 11
+  },
+  "servesKinds": [
+    "web-npm"
+  ],
+  "dictionaries": [
+    {
+      "version": 1,
+      "file": "dict-v1.bin",
+      "bytes": 32768
+    }
+  ],
+  "created": "2026-11-27"
+}

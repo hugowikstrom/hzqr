@@ -1,0 +1,28 @@
+{
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "id": "GPJCOY",
+  "slot": 66,
+  "type": "d066-catalog-docs",
+  "name": "d066-catalog-docs",
+  "description": "Slot 66: 39 training documents, mostly catalog-docs; serves 1 held-out kind(s): catalog-docs",
+  "codec": "B",
+  "schema": null,
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "trainingKinds": {
+    "catalog-docs": 39
+  },
+  "servesKinds": [
+    "catalog-docs"
+  ],
+  "dictionaries": [
+    {
+      "version": 1,
+      "file": "dict-v1.bin",
+      "bytes": 32768
+    }
+  ],
+  "created": "2026-11-27"
+}

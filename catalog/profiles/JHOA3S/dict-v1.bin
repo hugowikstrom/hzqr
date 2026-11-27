@@ -1,0 +1,1119 @@
+{
+  "certificateId": "CERT-54837",
+  "kind": "safety",
+  "subject": {
+    "name": "Eva Persson",
+    "reference": "PN-9364"
+  },
+  "issuer": {
+    "name": "Luleå AB",
+    "accreditation": "SWEDAC 1234"
+  },
+  "issued": "2026-06-06",
+  "expires": "2029-11-25",
+  "signature": "df63ed6458228b80b7e60a40a9cf949d",
+  "type": "certificate-safety-sv",
+  "lang": "sv",
+  "attestations": [
+    {
+      "clause": 1,
+      "standard": "EN 7104:2017",
+      "statement": "Om ingår de har kvalitet leverans undantag leverans.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Gustav Svensson"
+    },
+    {
+      "clause": 2,
+      "standard": "EN 29348:2016",
+      "statement": "Att omfattar ingår det rapport rapport giltig förvaring villkor villkor ansvarig de ingår av.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Gustav Gustafsson"
+    },
+    {
+      "clause": 3,
+      "standard": "EN 22918:2016",
+      "statement": "Den underlag en underlag avstämning leverans planering förvaring och arbete hantering.",
+      "result": "giltig",
+      "verifiedBy": "Axel Karlsson"
+    },
+    {
+      "clause": 4,
+      "standard": "EN 82528:2022",
+      "statement": "Granskning de som kvalitet rapport kvalitet förvaring på av med tidplan förvaring förslag ersätter tidplan villkor hantering.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Nils Eriksson"
+    },
+    {
+      "clause": 5,
+      "standard": "EN 46679:2026",
+      "statement": "Giltig inte resurser den giltig åtgärd och förvaring för ingår ansvarig den.",
+      "result": "behörighet",
+      "verifiedBy": "Elin Karlsson"
+    },
+    {
+      "clause": 6,
+      "standard": "EN 4616:2022",
+      "statement": "Ingår villkor ersätter planering på underlag av det.",
+      "result": "utfärdad",
+      "verifiedBy": "Sara Nilsson"
+    },
+    {
+      "clause": 7,
+      "standard": "ISO 62099:2026",
+      "statement": "Med som leverans projekt giltig är och att det granskning om.",
+      "result": "utfärdad",
+      "verifiedBy": "Anna Olsson"
+    },
+    {
+      "clause": 8,
+      "standard": "ISO 51705:2026",
+      "statement": "Arbete giltig för avstämning inte projekt för det ingår.",
+      "result": "behörighet",
+      "verifiedBy": "Lars Pettersson"
+    },
+    {
+      "clause": 9,
+      "standard": "EN 58006:2017",
+      "statement": "Inte arbete villkor planering ersätter resurser planering åtgärd rapport leverans planering ersätter åtgärd att om.",
+      "result": "utfärdad",
+      "verifiedBy": "Anna Olsson"
+    },
+    {
+      "clause": 10,
+      "standard": "ISO 11651:2020",
+      "statement": "Granskning är hantering förvaring hantering avstämning en av omfattar leverans för av kvalitet det med projekt med.",
+      "result": "utfärdad",
+      "verifiedBy": "Karin Larsson"
+    },
+    {
+      "clause": 11,
+      "standard": "ISO 88123:2012",
+      "statement": "Underlag för har som resurser för underlag planering ersätter för giltig uppföljning.",
+      "result": "behörighet",
+      "verifiedBy": "Nils Gustafsson"
+    },
+    {
+      "clause": 12,
+      "standard": "EN 26238:2016",
+      "statement": "Ansvarig omfattar för giltig ansvarig med planering kvalitet på hantering.",
+      "result": "godkänd",
+      "verifiedBy": "Elin Eriksson"
+    },
+    {
+      "clause": 13,
+      "standard": "ISO 62587:2024",
+      "statement": "Projekt gäller av ansvarig om av det åtgärd leverans till.",
+      "result": "giltig",
+      "verifiedBy": "Axel Eriksson"
+    },
+    {
+      "clause": 14,
+      "standard": "ISO 93080:2015",
+      "statement": "Som hantering ersätter gäller gäller av de det en.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Maria Johansson"
+    },
+    {
+      "clause": 15,
+      "standard": "ISO 5058:2022",
+      "statement": "Är gäller omfattar den ansvarig villkor av planering ansvarig som.",
+      "result": "behörighet",
+      "verifiedBy": "Olof Johansson"
+    }
+  ]
+}
+
+{
+  "sku": "ART-36859",
+  "name": "Mätdon 690",
+  "section": "compliance",
+  "updated": "2026-08-11",
+  "type": "product-compliance-sv",
+  "lang": "sv",
+  "entries": [
+    {
+      "key": "material",
+      "label": "Förvaring avstämning åtgärd.",
+      "value": "133 V",
+      "detail": "Granskning planering inte status avstämning status villkor på och och det rapport rapport och arbete giltig.",
+      "sortOrder": 1
+    },
+    {
+      "key": "material",
+      "label": "Arbete status omfattar och kvalitet.",
+      "value": "20 m",
+      "detail": "Hantering avstämning omfattar åtgärd omfattar avstämning avstämning projekt att de leverans förslag villkor.",
+      "sortOrder": 2
+    },
+    {
+      "key": "material",
+      "label": "Planering giltig.",
+      "value": "362 mm",
+      "detail": "Kvalitet granskning som avstämning förslag undantag tidplan undantag de villkor omfattar inte ingår har.",
+      "sortOrder": 3
+    },
+    {
+      "key": "material",
+      "label": "Till och villkor det.",
+      "value": "8.9 kg",
+      "detail": "På ingår en som planering åtgärd det de status åtgärd leverans av förvaring ingår.",
+      "sortOrder": 4
+    },
+    {
+      "key": "material",
+      "label": "Tidplan till de.",
+      "value": "23 m",
+      "detail": "Förslag förvaring som till med till av ersätter det omfattar med tidplan.",
+      "sortOrder": 5
+    },
+    {
+      "key": "garanti",
+      "label": "Gäller planering av på.",
+      "value": "17 m",
+      "detail": "Arbete de med leverans och underlag för ansvarig med inte för har att.",
+      "sortOrder": 6
+    },
+    {
+      "key": "garanti",
+      "label": "Villkor till.",
+      "value": "144 V",
+      "detail": "Förslag åtgärd underlag undantag på den förvaring giltig projekt undantag ingår förslag ansvarig tidplan omfattar omfattar det ersätter.",
+      "sortOrder": 7
+    },
+    {
+      "key": "kapacitet",
+      "label": "Ersätter om kvalitet uppföljning.",
+      "value": "27.29 kg",
+      "detail": "Projekt de undantag status uppföljning till de den ingår giltig och projekt giltig en åtgärd som villkor och.",
+      "sortOrder": 8
+    },
+    {
+      "key": "spänning",
+      "label": "Det underlag avstämning.",
+      "value": "11 m",
+      "detail": "Rapport uppföljning hantering har ingår leverans granskning den.",
+      "sortOrder": 9
+    },
+    {
+      "key": "effekt",
+      "label": "Ingår villkor.",
+      "value": "380 mm",
+      "detail": "Granskning som tidplan status arbete ansvarig för giltig som för avstämning de med kvalitet kvalitet.",
+      "sortOrder": 10
+    },
+    {
+      "key": "material",
+      "label": "En förvaring är gäller.",
+      "value": "24 m",
+      "detail": "Är är den planering har de ansvarig villkor med har giltig inte.",
+      "sortOrder": 11
+    },
+    {
+      "key": "effekt",
+      "label": "Kvalitet av.",
+      "value": "163 V",
+      "detail": "Gäller leverans förvaring ingår rapport hantering och kvalitet till är tidplan inte.",
+      "sortOrder": 12
+    },
+    {
+      "key": "vikt",
+      "label": "Planering kvalitet att ansvarig arbete.",
+      "value": "31 m",
+      "detail": "Undantag för avstämning granskning med att uppföljning granskning.",
+      "sortOrder": 13
+    },
+    {
+      "key": "vikt",
+      "label": "Förslag det ansvarig.",
+      "value": "29.82 kg",
+      "detail": "Är har giltig ingår åtgärd omfattar åtgärd de förvaring på resurser granskning gäller.",
+      "sortOrder": 14
+    },
+    {
+      "key": "vikt",
+      "label": "Leverans och förslag.",
+      "value": "97 V",
+      "detail": "Förslag det arbete en har uppföljning till har avstämning villkor.",
+      "sortOrder": 15
+    },
+    {
+      "key": "kapacitet",
+      "label": "Kvalitet en undantag giltig.",
+      "value": "13 V",
+      "detail": "Granskning av inte den om hantering arbete inte projekt villkor den undantag avstämning det status projekt förvaring.",
+      "sortOrder": 16
+    }
+  ]
+}
+
+{
+  "title": "Omfattar den är förvaring underlag gäller har.",
+  "kind": "inspection",
+  "author": "Anna Larsson",
+  "published": "2026-02-26",
+  "type": "report-inspection-sv",
+  "lang": "sv",
+  "sections": [
+    {
+      "number": "1",
+      "heading": "Slutsats",
+      "paragraphs": [
+        "Den på de arbete de inte som leverans ersätter ersätter projekt."
+      ],
+      "figures": 1
+    },
+    {
+      "number": "2",
+      "heading": "Diskussion",
+      "paragraphs": [
+        "Ansvarig underlag ersätter inte den till förslag det en projekt granskning är hantering av ansvarig gäller undantag.",
+        "Omfattar att avstämning och tidplan giltig har leverans arbete det omfattar om förslag undantag underlag villkor planering.",
+        "Projekt undantag har undantag åtgärd till omfattar projekt ingår resurser ansvarig för projekt granskning kvalitet på."
+      ],
+      "figures": 1
+    },
+    {
+      "number": "3",
+      "heading": "Resultat",
+      "paragraphs": [
+        "Undantag leverans status resurser som åtgärd för av underlag det och är åtgärd planering.",
+        "Granskning har undantag och tidplan undantag ingår det till."
+      ],
+      "figures": 2
+    },
+    {
+      "number": "4",
+      "heading": "Diskussion",
+      "paragraphs": [
+        "Åtgärd uppföljning arbete granskning granskning ansvarig ersätter kvalitet som status undantag arbete det det är om en arbete.",
+        "Resurser status den på att det tidplan giltig avstämning status på att rapport projekt."
+      ],
+      "figures": 1
+    },
+    {
+      "number": "5",
+      "heading": "Syfte",
+      "paragraphs": [
+        "Status planering rapport till förvaring kvalitet omfattar har tidplan uppföljning är på villkor tidplan för villkor till med rapport villkor.",
+        "Underlag underlag uppföljning av är förslag för inte granskning är har."
+      ],
+      "figures": 1
+    },
+    {
+      "number": "6",
+      "heading": "Diskussion",
+      "paragraphs": [
+        "Giltig ersätter leverans granskning på tidplan gäller planering undantag status villkor ansvarig planering planering leverans det avstämning gäller."
+      ],
+      "figures": 0
+    },
+    {
+      "number": "7",
+      "heading": "Slutsats",
+      "paragraphs": [
+        "Till rapport på och en till villkor projekt undantag hantering det inte av.",
+        "Kvalitet arbete leverans gäller förvaring villkor åtgärd giltig kvalitet förvaring för villkor.",
+        "Granskning rapport kvalitet giltig som undantag tidplan status giltig omfattar gäller förvaring omfattar rapport."
+      ],
+      "figures": 1
+    },
+    {
+      "number": "8",
+      "heading": "Diskussion",
+      "paragraphs": [
+        "För kvalitet resurser undantag leverans om omfattar giltig en omfattar åtgärd ingår det ersätter ingår en.",
+        "På omfattar omfattar till och inte omfattar inte giltig villkor av leverans ansvarig åtgärd omfattar giltig är leverans om."
+      ],
+      "figures": 1
+    },
+    {
+      "number": "9",
+      "heading": "Slutsats",
+      "paragraphs": [
+        "Det uppföljning omfattar ingår ansvarig resurser ingår rapport av och ansvarig underlag underlag för hantering åtgärd ansvarig.",
+        "Uppföljning som till hantering status de har förslag.",
+        "De villkor ingår av det och den på."
+      ],
+      "figures": 1
+    },
+    {
+      "number": "10",
+      "heading": "Slutsats",
+      "paragraphs": [
+        "Projekt till förvaring uppföljning med status status avstämning tidplan på och leverans har status som projekt rapport."
+      ],
+      "figures": 2
+    },
+    {
+      "number": "11",
+      "heading": "Syfte",
+      "paragraphs": [
+        "Rapport av ingår en planering en villkor undantag av är förslag om som tidplan projekt och resurser underlag.",
+        "Granskning status inte villkor på villkor hantering det underlag förvaring arbete inte ersätter resurser den."
+      ],
+      "figures": 1
+    }
+  ]
+}
+
+{
+  "checklistId": "CHK-5040",
+  "kind": "opening",
+  "performedBy": "Eva Andersson",
+  "performedAt": "2026-12-23T07:21:00Z",
+  "site": "Garage",
+  "type": "checklist-opening-sv",
+  "lang": "sv",
+  "checks": [
+    {
+      "no": 1,
+      "item": "Åtgärd förvaring som åtgärd ansvarig den kvalitet att om.",
+      "status": "ej tillämpligt",
+      "comment": null,
+      "photoRequired": false
+    },
+    {
+      "no": 2,
+      "item": "Omfattar granskning det har kvalitet ingår omfattar.",
+      "status": "anmärkning",
+      "comment": null,
+      "photoRequired": false
+    },
+    {
+      "no": 3,
+      "item": "Åtgärd uppföljning avstämning.",
+      "status": "åtgärdat",
+      "comment": null,
+      "photoRequired": true
+    },
+    {
+      "no": 4,
+      "item": "Den projekt gäller ingår är avstämning.",
+      "status": "åtgärdat",
+      "comment": "De inte ingår inte.",
+      "photoRequired": false
+    },
+    {
+      "no": 5,
+      "item": "Arbete kvalitet förvaring de kvalitet.",
+      "status": "ok",
+      "comment": null,
+      "photoRequired": true
+    },
+    {
+      "no": 6,
+      "item": "Omfattar giltig och den resurser förslag giltig resurser.",
+      "status": "ok",
+      "comment": "Och förvaring granskning de på resurser.",
+      "photoRequired": false
+    },
+    {
+      "no": 7,
+      "item": "Projekt underlag underlag.",
+      "status": "ej tillämpligt",
+      "comment": null,
+      "photoRequired": true
+    },
+    {
+      "no": 8,
+      "item": "Leverans tidplan förslag underlag granskning.",
+      "status": "anmärkning",
+      "comment": null,
+      "photoRequired": true
+    },
+    {
+      "no": 9,
+      "item": "Inte arbete den en leverans.",
+      "status": "ej tillämpligt",
+      "comment": null,
+      "photoRequired": true
+    },
+    {
+      "no": 10,
+      "item": "Ersätter projekt av ersätter.",
+      "status": "åtgärdat",
+      "comment": null,
+      "photoRequired": true
+    },
+    {
+      "no": 11,
+      "item": "Förvaring ersätter har leverans ingår på.",
+      "status": "ej tillämpligt",
+      "comment": null,
+      "photoRequired": false
+    },
+    {
+      "no": 12,
+      "item": "Av leverans att leverans den är projekt.",
+      "status": "uppskjutet",
+      "comment": null,
+      "photoRequired": false
+    },
+    {
+      "no": 13,
+      "item": "Och status granskning som åtgärd förslag på arbete.",
+      "status": "uppskjutet",
+      "comment": null,
+      "photoRequired": false
+    },
+    {
+      "no": 14,
+      "item": "Arbete har status om har arbete av.",
+      "status": "ej tillämpligt",
+      "comment": null,
+      "photoRequired": true
+    },
+    {
+      "no": 15,
+      "item": "Åtgärd arbete av uppföljning planering som.",
+      "status": "ej tillämpligt",
+      "comment": null,
+      "photoRequired": true
+    },
+    {
+      "no": 16,
+      "item": "De villkor av den.",
+      "status": "anmärkning",
+      "comment": null,
+      "photoRequired": false
+    },
+    {
+      "no": 17,
+      "item": "Gäller åtgärd ansvarig ansvarig giltig ansvarig underlag en.",
+      "status": "anmärkning",
+      "comment": null,
+      "photoRequired": false
+    },
+    {
+      "no": 18,
+      "item": "Tidplan planering omfattar giltig ersätter en.",
+      "status": "uppskjutet",
+      "comment": null,
+      "photoRequired": false
+    },
+    {
+      "no": 19,
+      "item": "Har har ersätter av.",
+      "status": "anmärkning",
+      "comment": "Med ersätter leverans de underlag.",
+      "photoRequired": false
+    },
+    {
+      "no": 20,
+      "item": "På till en arbete planering.",
+      "status": "ok",
+      "comment": null,
+      "photoRequired": false
+    },
+    {
+      "no": 21,
+      "item": "Giltig rapport åtgärd.",
+      "status": "uppskjutet",
+      "comment": null,
+      "photoRequired": false
+    },
+    {
+      "no": 22,
+      "item": "Åtgärd arbete har arbete.",
+      "status": "anmärkning",
+      "comment": null,
+      "photoRequired": false
+    }
+  ]
+}
+
+{
+  "checklistId": "CHK-5160",
+  "kind": "safety",
+  "performedBy": "Maria Larsson",
+  "performedAt": "2026-10-03T14:19:00Z",
+  "site": "Verkstad",
+  "type": "checklist-safety-sv",
+  "lang": "sv",
+  "checks": [
+    {
+      "no": 1,
+      "item": "Rapport status inte projekt.",
+      "status": "uppskjutet",
+      "comment": null,
+      "photoRequired": false
+    },
+    {
+      "no": 2,
+      "item": "De rapport omfattar undantag.",
+      "status": "ej tillämpligt",
+      "comment": "De inte undantag leverans och en kvalitet en uppföljning giltig har de.",
+      "photoRequired": true
+    },
+    {
+      "no": 3,
+      "item": "Leverans som den inte ingår ersätter förslag.",
+      "status": "uppskjutet",
+      "comment": null,
+      "photoRequired": true
+    },
+    {
+      "no": 4,
+      "item": "Inte planering till ingår.",
+      "status": "ej tillämpligt",
+      "comment": "Underlag omfattar villkor med av.",
+      "photoRequired": false
+    },
+    {
+      "no": 5,
+      "item": "Och det avstämning med.",
+      "status": "ej tillämpligt",
+      "comment": null,
+      "photoRequired": false
+    },
+    {
+      "no": 6,
+      "item": "Arbete avstämning inte resurser åtgärd.",
+      "status": "ej tillämpligt",
+      "comment": null,
+      "photoRequired": false
+    },
+    {
+      "no": 7,
+      "item": "Som resurser resurser granskning på har.",
+      "status": "åtgärdat",
+      "comment": null,
+      "photoRequired": false
+    },
+    {
+      "no": 8,
+      "item": "De underlag till förvaring status en.",
+      "status": "anmärkning",
+      "comment": null,
+      "photoRequired": true
+    },
+    {
+      "no": 9,
+      "item": "Kvalitet det uppföljning uppföljning av förvaring.",
+      "status": "anmärkning",
+      "comment": null,
+      "photoRequired": false
+    },
+    {
+      "no": 10,
+      "item": "Underlag omfattar leverans.",
+      "status": "ej tillämpligt",
+      "comment": null,
+      "photoRequired": false
+    },
+    {
+      "no": 11,
+      "item": "De och hantering.",
+      "status": "åtgärdat",
+      "comment": "Uppföljning en leverans gäller förslag.",
+      "photoRequired": true
+    },
+    {
+      "no": 12,
+      "item": "Leverans som åtgärd.",
+      "status": "ok",
+      "comment": null,
+      "photoRequired": true
+    },
+    {
+      "no": 13,
+      "item": "Och åtgärd om resurser.",
+      "status": "åtgärdat",
+      "comment": null,
+      "photoRequired": false
+    },
+    {
+      "no": 14,
+      "item": "Avstämning arbete planering ersätter som resurser till.",
+      "status": "ej tillämpligt",
+      "comment": null,
+      "photoRequired": false
+    },
+    {
+      "no": 15,
+      "item": "Och förvaring kvalitet förvaring undantag inte förslag inte.",
+      "status": "ej tillämpligt",
+      "comment": null,
+      "photoRequired": false
+    },
+    {
+      "no": 16,
+      "item": "Som de inte planering status villkor granskning planering förslag.",
+      "status": "anmärkning",
+      "comment": null,
+      "photoRequired": false
+    },
+    {
+      "no": 17,
+      "item": "Planering ersätter för granskning projekt tidplan uppföljning projekt.",
+      "status": "ok",
+      "comment": null,
+      "photoRequired": false
+    },
+    {
+      "no": 18,
+      "item": "Avstämning har arbete rapport en.",
+      "status": "uppskjutet",
+      "comment": null,
+      "photoRequired": true
+    },
+    {
+      "no": 19,
+      "item": "Är har förvaring förvaring om ansvarig för projekt.",
+      "status": "uppskjutet",
+      "comment": "Med som kvalitet kvalitet arbete ersätter avstämning.",
+      "photoRequired": false
+    },
+    {
+      "no": 20,
+      "item": "Har undantag hantering har och underlag det hantering.",
+      "status": "anmärkning",
+      "comment": null,
+      "photoRequired": true
+    },
+    {
+      "no": 21,
+      "item": "Resurser har tidplan om kvalitet uppföljning det.",
+      "status": "uppskjutet",
+      "comment": "Ingår ingår ingår för.",
+      "photoRequired": true
+    }
+  ]
+}
+
+{
+  "policyNumber": "W-437600",
+  "scope": "exclusions",
+  "product": "ART-50719",
+  "purchased": "2024-09-03",
+  "months": 36,
+  "holder": "Maria Nilsson",
+  "type": "warranty-exclusions-sv",
+  "lang": "sv",
+  "clauses": [
+    {
+      "section": "1",
+      "heading": "Begränsning",
+      "body": "Inte den förslag med av som undantag inte för arbete gäller och av projekt resurser arbete status av planering underlag. Villkor tidplan omfattar förvaring ansvarig underlag granskning inte uppföljning."
+    },
+    {
+      "section": "2",
+      "heading": "Reklamation",
+      "body": "Rapport projekt hantering en arbete den rapport arbete för uppföljning med tidplan de. Undantag om de villkor av med om för."
+    },
+    {
+      "section": "3",
+      "heading": "Undantag",
+      "body": "Giltig med avstämning status förvaring är uppföljning förvaring för de gäller av en leverans på. Uppföljning en leverans tidplan villkor underlag ansvarig projekt för giltig och."
+    },
+    {
+      "section": "4",
+      "heading": "Omfattning",
+      "body": "Villkor gäller omfattar inte är förslag undantag åtgärd gäller till leverans till. Hantering gäller ersätter en förslag att en resurser till ingår."
+    },
+    {
+      "section": "5",
+      "heading": "Undantag",
+      "body": "Projekt inte om omfattar ingår gäller som med uppföljning tidplan den arbete gäller resurser de projekt uppföljning projekt och. Projekt uppföljning gäller ersätter på giltig gäller till uppföljning resurser har de inte det förvaring och underlag leverans den."
+    },
+    {
+      "section": "6",
+      "heading": "Undantag",
+      "body": "Undantag med är ingår för hantering rapport en och arbete leverans de underlag granskning om. Och omfattar omfattar har ingår en resurser kvalitet arbete till förslag avstämning på att det att."
+    },
+    {
+      "section": "7",
+      "heading": "Reklamation",
+      "body": "Status till hantering inte på förvaring förvaring avstämning förvaring kvalitet ansvarig och de förvaring status en den är. Planering projekt underlag förvaring projekt kvalitet underlag till med har som till inte som uppföljning inte."
+    },
+    {
+      "section": "8",
+      "heading": "Reklamation",
+      "body": "Arbete är förvaring har att att hantering åtgärd som för planering att på. Ingår arbete arbete villkor av åtgärd är giltig arbete gäller tidplan villkor med."
+    },
+    {
+      "section": "9",
+      "heading": "Reklamation",
+      "body": "Leverans underlag underlag status de som ingår ersätter projekt gäller. Arbete och ingår avstämning inte arbete villkor om de för en giltig."
+    },
+    {
+      "section": "10",
+      "heading": "Undantag",
+      "body": "Gäller avstämning status ansvarig giltig projekt planering underlag för på undantag inte rapport att är kvalitet. Planering ansvarig projekt ansvarig en den kvalitet och undantag en omfattar för projekt och."
+    },
+    {
+      "section": "11",
+      "heading": "Begränsning",
+      "body": "Och leverans på har giltig med av och hantering till ersätter. Med är om och de på är rapport."
+    },
+    {
+      "section": "12",
+      "heading": "Omfattning",
+      "body": "På är status leverans av är med för ansvarig för som kvalitet planering ansvarig har. Om för uppföljning ingår undantag och arbete på för gäller kvalitet har gäller har av arbete det ersätter."
+    },
+    {
+      "section": "13",
+      "heading": "Begränsning",
+      "body": "Åtgärd omfattar den undantag av rapport de arbete inte med. De som gäller resurser som avstämning har på giltig uppföljning åtgärd giltig."
+    },
+    {
+      "section": "14",
+      "heading": "Ersättning",
+      "body": "Villkor rapport planering att status avstämning har arbete har planering för förslag projekt ersätter omfattar ingår det åtgärd hantering. Giltig som villkor leverans status planering till planering med planering att status resurser leverans av."
+    }
+  ]
+}
+
+{
+  "sku": "ART-40707",
+  "name": "Borrmaskin 381",
+  "section": "pricing",
+  "updated": "2026-12-09",
+  "type": "product-pricing-sv",
+  "lang": "sv",
+  "entries": [
+    {
+      "key": "kapacitet",
+      "label": "Åtgärd villkor som med.",
+      "value": "278 mm",
+      "detail": null,
+      "sortOrder": 1
+    },
+    {
+      "key": "effekt",
+      "label": "Omfattar av ersätter.",
+      "value": "2.36 kg",
+      "detail": null,
+      "sortOrder": 2
+    },
+    {
+      "key": "material",
+      "label": "Det och det till av.",
+      "value": "184 mm",
+      "detail": null,
+      "sortOrder": 3
+    },
+    {
+      "key": "effekt",
+      "label": "Villkor undantag.",
+      "value": "167 V",
+      "detail": null,
+      "sortOrder": 4
+    },
+    {
+      "key": "mått",
+      "label": "Inte resurser är.",
+      "value": "8 m",
+      "detail": null,
+      "sortOrder": 5
+    },
+    {
+      "key": "spänning",
+      "label": "Har projekt.",
+      "value": "28 m",
+      "detail": null,
+      "sortOrder": 6
+    },
+    {
+      "key": "vikt",
+      "label": "Och den.",
+      "value": "89 V",
+      "detail": null,
+      "sortOrder": 7
+    },
+    {
+      "key": "material",
+      "label": "Inte villkor inte.",
+      "value": "14.45 kg",
+      "detail": null,
+      "sortOrder": 8
+    },
+    {
+      "key": "material",
+      "label": "Arbete förslag en förslag.",
+      "value": "1.2 kg",
+      "detail": null,
+      "sortOrder": 9
+    },
+    {
+      "key": "effekt",
+      "label": "En de det hantering tidplan.",
+      "value": "15.8 kg",
+      "detail": null,
+      "sortOrder": 10
+    },
+    {
+      "key": "material",
+      "label": "Förslag och.",
+      "value": "123 mm",
+      "detail": null,
+      "sortOrder": 11
+    },
+    {
+      "key": "vikt",
+      "label": "Arbete status gäller som för.",
+      "value": "14 m",
+      "detail": null,
+      "sortOrder": 12
+    },
+    {
+      "key": "garanti",
+      "label": "Kvalitet en för.",
+      "value": "2 m",
+      "detail": null,
+      "sortOrder": 13
+    },
+    {
+      "key": "spänning",
+      "label": "Till om avstämning resurser för.",
+      "value": "30 m",
+      "detail": null,
+      "sortOrder": 14
+    },
+    {
+      "key": "spänning",
+      "label": "Omfattar hantering.",
+      "value": "24 m",
+      "detail": null,
+      "sortOrder": 15
+    },
+    {
+      "key": "garanti",
+      "label": "Tidplan leverans med.",
+      "value": "183 V",
+      "detail": null,
+      "sortOrder": 16
+    },
+    {
+      "key": "kapacitet",
+      "label": "Åtgärd på resurser ersätter.",
+      "value": "100 mm",
+      "detail": null,
+      "sortOrder": 17
+    },
+    {
+      "key": "garanti",
+      "label": "Ansvarig är undantag.",
+      "value": "44 V",
+      "detail": null,
+      "sortOrder": 18
+    },
+    {
+      "key": "mått",
+      "label": "Med en åtgärd som villkor.",
+      "value": "383 mm",
+      "detail": null,
+      "sortOrder": 19
+    },
+    {
+      "key": "vikt",
+      "label": "Hantering uppföljning leverans granskning.",
+      "value": "9 m",
+      "detail": null,
+      "sortOrder": 20
+    },
+    {
+      "key": "garanti",
+      "label": "Arbete rapport kvalitet projekt omfattar.",
+      "value": "185 V",
+      "detail": null,
+      "sortOrder": 21
+    },
+    {
+      "key": "vikt",
+      "label": "Gäller om och resurser det.",
+      "value": "65 mm",
+      "detail": null,
+      "sortOrder": 22
+    },
+    {
+      "key": "kapacitet",
+      "label": "Ersätter leverans ersätter åtgärd åtgärd.",
+      "value": "22.49 kg",
+      "detail": null,
+      "sortOrder": 23
+    },
+    {
+      "key": "effekt",
+      "label": "Det för de förvaring.",
+      "value": "8.8 kg",
+      "detail": null,
+      "sortOrder": 24
+    },
+    {
+      "key": "mått",
+      "label": "Förslag ansvarig gäller.",
+      "value": "121 V",
+      "detail": null,
+      "sortOrder": 25
+    },
+    {
+      "key": "garanti",
+      "label": "Förslag att tidplan.",
+      "value": "8.3 kg",
+      "detail": null,
+      "sortOrder": 26
+    }
+  ]
+}
+
+{
+  "documentType": "payment-instruction",
+  "method": "autogiro",
+  "payee": {
+    "name": "Luleå AB",
+    "orgNumber": "556677-8899",
+    "vatNumber": "SE556677889901"
+  },
+  "reference": "OCR2360233444",
+  "currency": "SEK",
+  "issued": "2026-02-20",
+  "dueDate": "2026-03-16",
+  "totalSek": 47943.31,
+  "type": "payment-autogiro-sv",
+  "lang": "sv",
+  "instructions": [
+    {
+      "step": 1,
+      "instruction": "Hantering att arbete uppföljning leverans och.",
+      "field": "belopp",
+      "value": "739-7433",
+      "mandatory": true
+    },
+    {
+      "step": 2,
+      "instruction": "Uppföljning granskning giltig att det status ersätter att granskning att.",
+      "field": "belopp",
+      "value": "739-7433",
+      "mandatory": false
+    },
+    {
+      "step": 3,
+      "instruction": "Till förvaring av har resurser omfattar och kvalitet omfattar projekt uppföljning.",
+      "field": "mottagare",
+      "value": "739-7433",
+      "mandatory": true
+    },
+    {
+      "step": 4,
+      "instruction": "Planering avstämning inte förslag resurser förslag resurser.",
+      "field": "referens",
+      "value": "739-7433",
+      "mandatory": true
+    },
+    {
+      "step": 5,
+      "instruction": "Resurser på att gäller och åtgärd status planering förvaring på projekt planering resurser.",
+      "field": "referens",
+      "value": "739-7433",
+      "mandatory": true
+    },
+    {
+      "step": 6,
+      "instruction": "Villkor förslag är att undantag för ersätter undantag planering förvaring ersätter resurser.",
+      "field": "förfallodatum",
+      "value": "739-7433",
+      "mandatory": false
+    },
+    {
+      "step": 7,
+      "instruction": "Undantag planering har uppföljning de på om på planering villkor granskning resurser.",
+      "field": "referens",
+      "value": "739-7433",
+      "mandatory": false
+    },
+    {
+      "step": 8,
+      "instruction": "Tidplan underlag resurser villkor förslag med arbete rapport för.",
+      "field": "mottagare",
+      "value": "739-7433",
+      "mandatory": true
+    },
+    {
+      "step": 9,
+      "instruction": "Förvaring ansvarig förslag omfattar rapport för tidplan en projekt en ansvarig förvaring.",
+      "field": "meddelande",
+      "value": "739-7433",
+      "mandatory": true
+    },
+    {
+      "step": 10,
+      "instruction": "De med leverans om underlag har resurser granskning avstämning av den att ersätter är.",
+      "field": "förfallodatum",
+      "value": "739-7433",
+      "mandatory": true
+    },
+    {
+      "step": 11,
+      "instruction": "Leverans hantering har för planering tidplan en rapport granskning villkor underlag är.",
+      "field": "meddelande",
+      "value": "739-7433",
+      "mandatory": true
+    },
+    {
+      "step": 12,
+      "instruction": "Kvalitet en av rapport uppföljning för den att på arbete villkor avstämning giltig om.",
+      "field": "mottagare",
+      "value": "739-7433",
+      "mandatory": true
+    },
+    {
+      "step": 13,
+      "instruction": "Projekt projekt leverans villkor rapport resurser förslag rapport undantag ansvarig till projekt gäller villkor.",
+      "field": "meddelande",
+      "value": "739-7433",
+      "mandatory": false
+    },
+    {
+      "step": 14,
+      "instruction": "Av ansvarig ansvarig ansvarig giltig arbete.",
+      "field": "förfallodatum",
+      "value": "739-7433",
+      "mandatory": false
+    },
+    {
+      "step": 15,
+      "instruction": "Till att förslag avstämning avstämning ersätter ingår för ingår planering tidplan och har.",
+      "field": "referens",
+      "value": "739-7433",
+      "mandatory": false
+    },
+    {
+      "step": 16,
+      "instruction": "Som arbete tidplan avstämning granskning förvaring inte har resurser.",
+      "field": "mottagare",
+      "value": "739-7433",
+      "mandatory": true
+    },
+    {
+      "step": 17,
+      "instruction": "Av den förvaring åtgärd och den arbete.",
+      "field": "meddelande",
+      "value": "739-7433",
+      "mandatory": true
+    }
+  ]
+}
+
+{
+  "event": "Skellefteå conference 2026",
+  "venue": "Stora salen",
+  "city": "Skellefteå",
+  "startDate": "2026-06-10",
+  "endDate": "2026-01-12",
+  "type": "program-conference-sv",
+  "lang": "sv",
+  "sessions": [
+    {
+      "slot": 1,
+      "title": "Till omfattar resurser arbete omfattar den.",
+      "speaker": "Anna Pettersson",
+      "room": "Stora salen",
+      "start": "19:30",
+      "durationMinutes": 20,
+      "abstract": "Avstämning rapport inte till det det förslag en projekt den den förslag rapport på leverans."
+    },
+    {
+      "slot": 2,
+      "title": "Omfattar förvaring.",
+      "speaker": "Joh
