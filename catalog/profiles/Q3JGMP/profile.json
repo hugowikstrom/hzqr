@@ -1,0 +1,31 @@
+{
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "id": "Q3JGMP",
+  "slot": 36,
+  "type": "d036-web-weather-7timer",
+  "name": "d036-web-weather-7timer",
+  "description": "Slot 36: 24 training documents, mostly web-weather-7timer; serves 1 held-out kind(s): web-weather-7timer",
+  "codec": "B",
+  "schema": null,
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "structure": {
+    "kind": "json-shape-v1"
+  },
+  "trainingKinds": {
+    "web-weather-7timer": 24
+  },
+  "servesKinds": [
+    "web-weather-7timer"
+  ],
+  "dictionaries": [
+    {
+      "version": 1,
+      "file": "dict-v1.bin",
+      "bytes": 32768
+    }
+  ],
+  "created": "2026-11-27"
+}

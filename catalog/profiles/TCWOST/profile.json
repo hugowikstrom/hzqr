@@ -1,0 +1,29 @@
+{
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "id": "TCWOST",
+  "slot": 62,
+  "type": "d062-web-json-schema",
+  "name": "d062-web-json-schema",
+  "description": "Slot 62: 6 training documents, mostly web-json-schema; serves 0 held-out kind(s): none",
+  "codec": "B",
+  "schema": null,
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "structure": {
+    "kind": "json-shape-v1"
+  },
+  "trainingKinds": {
+    "web-json-schema": 6
+  },
+  "servesKinds": [],
+  "dictionaries": [
+    {
+      "version": 1,
+      "file": "dict-v1.bin",
+      "bytes": 32768
+    }
+  ],
+  "created": "2026-11-27"
+}

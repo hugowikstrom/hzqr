@@ -2,15 +2,18 @@
   "format": "hzqr-profile-1",
   "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "RYULNE",
-  "slot": 66,
-  "type": "d066-web-toml-yaml",
-  "name": "d066-web-toml-yaml",
-  "description": "Slot 66: 78 training documents, mostly web-toml-yaml; serves 1 held-out kind(s): web-toml-yaml",
+  "slot": 73,
+  "type": "d073-web-toml-yaml",
+  "name": "d073-web-toml-yaml",
+  "description": "Slot 73: 78 training documents, mostly web-toml-yaml; serves 1 held-out kind(s): web-toml-yaml",
   "codec": "B",
   "schema": null,
   "hasJsCodec": false,
   "jsCodec": null,
   "dictVersion": 1,
+  "structure": {
+    "kind": "none"
+  },
   "trainingKinds": {
     "web-toml-yaml": 78
   },

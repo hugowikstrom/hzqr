@@ -1,0 +1,29 @@
+{
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "id": "PO5M3Y",
+  "slot": 23,
+  "type": "d023-web-gbfs",
+  "name": "d023-web-gbfs",
+  "description": "Slot 23: 7 training documents, mostly web-gbfs; serves 0 held-out kind(s): none",
+  "codec": "B",
+  "schema": null,
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "structure": {
+    "kind": "json-shape-v1"
+  },
+  "trainingKinds": {
+    "web-gbfs": 7
+  },
+  "servesKinds": [],
+  "dictionaries": [
+    {
+      "version": 1,
+      "file": "dict-v1.bin",
+      "bytes": 32768
+    }
+  ],
+  "created": "2026-11-27"
+}

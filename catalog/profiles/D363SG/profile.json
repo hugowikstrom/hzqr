@@ -1,0 +1,31 @@
+{
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "id": "D363SG",
+  "slot": 38,
+  "type": "d038-web-plain-text",
+  "name": "d038-web-plain-text",
+  "description": "Slot 38: 2 training documents, mostly web-plain-text; serves 1 held-out kind(s): web-plain-text",
+  "codec": "B",
+  "schema": null,
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "structure": {
+    "kind": "none"
+  },
+  "trainingKinds": {
+    "web-plain-text": 2
+  },
+  "servesKinds": [
+    "web-plain-text"
+  ],
+  "dictionaries": [
+    {
+      "version": 1,
+      "file": "dict-v1.bin",
+      "bytes": 32768
+    }
+  ],
+  "created": "2026-11-27"
+}

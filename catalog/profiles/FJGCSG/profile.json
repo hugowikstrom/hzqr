@@ -1,0 +1,32 @@
+{
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "id": "FJGCSG",
+  "slot": 61,
+  "type": "d061-repo-examples",
+  "name": "d061-repo-examples",
+  "description": "Slot 61: 6 training documents, mostly repo-examples; serves 2 held-out kind(s): catalog-docs, repo-examples",
+  "codec": "B",
+  "schema": null,
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "structure": {
+    "kind": "json-shape-v1"
+  },
+  "trainingKinds": {
+    "repo-examples": 6
+  },
+  "servesKinds": [
+    "catalog-docs",
+    "repo-examples"
+  ],
+  "dictionaries": [
+    {
+      "version": 1,
+      "file": "dict-v1.bin",
+      "bytes": 32768
+    }
+  ],
+  "created": "2026-11-27"
+}

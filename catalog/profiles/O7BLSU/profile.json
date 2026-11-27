@@ -1,0 +1,32 @@
+{
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "id": "O7BLSU",
+  "slot": 55,
+  "type": "d055-web-markdown-doc",
+  "name": "d055-web-markdown-doc",
+  "description": "Slot 55: 8 training documents, mostly web-markdown-doc; serves 2 held-out kind(s): web-markdown-doc, web-openapi-yaml",
+  "codec": "B",
+  "schema": null,
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "structure": {
+    "kind": "none"
+  },
+  "trainingKinds": {
+    "web-markdown-doc": 8
+  },
+  "servesKinds": [
+    "web-markdown-doc",
+    "web-openapi-yaml"
+  ],
+  "dictionaries": [
+    {
+      "version": 1,
+      "file": "dict-v1.bin",
+      "bytes": 32768
+    }
+  ],
+  "created": "2026-11-27"
+}

@@ -1,0 +1,31 @@
+{
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "id": "7EDND4",
+  "slot": 76,
+  "type": "d076-web-openapi",
+  "name": "d076-web-openapi",
+  "description": "Slot 76: 2 training documents, mostly web-openapi; serves 1 held-out kind(s): web-openapi-yaml",
+  "codec": "B",
+  "schema": null,
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "structure": {
+    "kind": "none"
+  },
+  "trainingKinds": {
+    "web-openapi": 2
+  },
+  "servesKinds": [
+    "web-openapi-yaml"
+  ],
+  "dictionaries": [
+    {
+      "version": 1,
+      "file": "dict-v1.bin",
+      "bytes": 24481
+    }
+  ],
+  "created": "2026-11-27"
+}

@@ -1,0 +1,32 @@
+{
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "id": "CIIFJ5",
+  "slot": 58,
+  "type": "d058-catalog-docs",
+  "name": "d058-catalog-docs",
+  "description": "Slot 58: 39 training documents, mostly catalog-docs; serves 2 held-out kind(s): catalog-docs, repo-examples",
+  "codec": "B",
+  "schema": null,
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "structure": {
+    "kind": "json-shape-v1"
+  },
+  "trainingKinds": {
+    "catalog-docs": 39
+  },
+  "servesKinds": [
+    "catalog-docs",
+    "repo-examples"
+  ],
+  "dictionaries": [
+    {
+      "version": 1,
+      "file": "dict-v1.bin",
+      "bytes": 32768
+    }
+  ],
+  "created": "2026-11-27"
+}

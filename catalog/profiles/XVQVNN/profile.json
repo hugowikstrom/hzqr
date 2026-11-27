@@ -1,0 +1,34 @@
+{
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "id": "XVQVNN",
+  "slot": 22,
+  "type": "d022-web-geojson",
+  "name": "d022-web-geojson",
+  "description": "Slot 22: 187 training documents, mostly web-geojson; serves 2 held-out kind(s): web-geojson, web-weather-metno",
+  "codec": "B",
+  "schema": null,
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "structure": {
+    "kind": "json-shape-v1"
+  },
+  "trainingKinds": {
+    "web-geojson": 173,
+    "web-gbfs": 13,
+    "repo-examples": 1
+  },
+  "servesKinds": [
+    "web-geojson",
+    "web-weather-metno"
+  ],
+  "dictionaries": [
+    {
+      "version": 1,
+      "file": "dict-v1.bin",
+      "bytes": 32768
+    }
+  ],
+  "created": "2026-11-27"
+}

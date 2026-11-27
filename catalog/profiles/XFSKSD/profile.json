@@ -1,0 +1,32 @@
+{
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "id": "XFSKSD",
+  "slot": 31,
+  "type": "d031-repo-markdown",
+  "name": "d031-repo-markdown",
+  "description": "Slot 31: 1 training documents, mostly repo-markdown; serves 2 held-out kind(s): repo-markdown, system-xml",
+  "codec": "B",
+  "schema": null,
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "structure": {
+    "kind": "none"
+  },
+  "trainingKinds": {
+    "repo-markdown": 1
+  },
+  "servesKinds": [
+    "repo-markdown",
+    "system-xml"
+  ],
+  "dictionaries": [
+    {
+      "version": 1,
+      "file": "dict-v1.bin",
+      "bytes": 16689
+    }
+  ],
+  "created": "2026-11-27"
+}

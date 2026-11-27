@@ -2,17 +2,20 @@
   "format": "hzqr-profile-1",
   "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "3PDLEE",
-  "slot": 6,
-  "type": "d006-web-markdown-doc",
-  "name": "d006-web-markdown-doc",
-  "description": "Slot 6: 9 training documents, mostly web-markdown-doc; serves 2 held-out kind(s): repo-text, web-markdown-doc",
+  "slot": 8,
+  "type": "d008-web-markdown-doc",
+  "name": "d008-web-markdown-doc",
+  "description": "Slot 8: 10 training documents, mostly web-markdown-doc; serves 2 held-out kind(s): repo-text, web-markdown-doc",
   "codec": "B",
   "schema": null,
   "hasJsCodec": false,
   "jsCodec": null,
   "dictVersion": 1,
+  "structure": {
+    "kind": "none"
+  },
   "trainingKinds": {
-    "web-markdown-doc": 9
+    "web-markdown-doc": 10
   },
   "servesKinds": [
     "repo-text",

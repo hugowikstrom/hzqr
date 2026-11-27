@@ -1,0 +1,31 @@
+{
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "id": "V5A374",
+  "slot": 1,
+  "type": "d001-web-weather-wttr",
+  "name": "d001-web-weather-wttr",
+  "description": "Slot 1: 14 training documents, mostly web-weather-wttr; serves 1 held-out kind(s): web-weather-wttr",
+  "codec": "B",
+  "schema": null,
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "structure": {
+    "kind": "json-shape-v1"
+  },
+  "trainingKinds": {
+    "web-weather-wttr": 14
+  },
+  "servesKinds": [
+    "web-weather-wttr"
+  ],
+  "dictionaries": [
+    {
+      "version": 1,
+      "file": "dict-v1.bin",
+      "bytes": 32768
+    }
+  ],
+  "created": "2026-11-27"
+}

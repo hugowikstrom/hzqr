@@ -1,0 +1,33 @@
+{
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "id": "CQTUEI",
+  "slot": 20,
+  "type": "d020-web-openapi",
+  "name": "d020-web-openapi",
+  "description": "Slot 20: 17 training documents, mostly web-openapi; serves 3 held-out kind(s): repo-examples, web-openapi, web-pypi",
+  "codec": "B",
+  "schema": null,
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "structure": {
+    "kind": "json-shape-v1"
+  },
+  "trainingKinds": {
+    "web-openapi": 17
+  },
+  "servesKinds": [
+    "repo-examples",
+    "web-openapi",
+    "web-pypi"
+  ],
+  "dictionaries": [
+    {
+      "version": 1,
+      "file": "dict-v1.bin",
+      "bytes": 32768
+    }
+  ],
+  "created": "2026-11-27"
+}

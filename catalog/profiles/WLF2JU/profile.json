@@ -2,15 +2,18 @@
   "format": "hzqr-profile-1",
   "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "WLF2JU",
-  "slot": 12,
-  "type": "d012-system-xml",
-  "name": "d012-system-xml",
-  "description": "Slot 12: 1 training documents, mostly system-xml; serves 0 held-out kind(s): none",
+  "slot": 16,
+  "type": "d016-system-xml",
+  "name": "d016-system-xml",
+  "description": "Slot 16: 1 training documents, mostly system-xml; serves 0 held-out kind(s): none",
   "codec": "B",
   "schema": null,
   "hasJsCodec": false,
   "jsCodec": null,
   "dictVersion": 1,
+  "structure": {
+    "kind": "none"
+  },
   "trainingKinds": {
     "system-xml": 1
   },

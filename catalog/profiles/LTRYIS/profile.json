@@ -1,0 +1,31 @@
+{
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "id": "LTRYIS",
+  "slot": 17,
+  "type": "d017-fhir-json",
+  "name": "d017-fhir-json",
+  "description": "Slot 17: 437 training documents, mostly fhir-json; serves 1 held-out kind(s): web-placeholder-user",
+  "codec": "B",
+  "schema": null,
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "structure": {
+    "kind": "json-shape-v1"
+  },
+  "trainingKinds": {
+    "fhir-json": 437
+  },
+  "servesKinds": [
+    "web-placeholder-user"
+  ],
+  "dictionaries": [
+    {
+      "version": 1,
+      "file": "dict-v1.bin",
+      "bytes": 32768
+    }
+  ],
+  "created": "2026-11-27"
+}

@@ -1,0 +1,31 @@
+{
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "id": "FTP6BS",
+  "slot": 21,
+  "type": "d021-web-placeholder-comment",
+  "name": "d021-web-placeholder-comment",
+  "description": "Slot 21: 13 training documents, mostly web-placeholder-comment; serves 1 held-out kind(s): web-placeholder-user",
+  "codec": "B",
+  "schema": null,
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "structure": {
+    "kind": "json-shape-v1"
+  },
+  "trainingKinds": {
+    "web-placeholder-comment": 13
+  },
+  "servesKinds": [
+    "web-placeholder-user"
+  ],
+  "dictionaries": [
+    {
+      "version": 1,
+      "file": "dict-v1.bin",
+      "bytes": 16730
+    }
+  ],
+  "created": "2026-11-27"
+}

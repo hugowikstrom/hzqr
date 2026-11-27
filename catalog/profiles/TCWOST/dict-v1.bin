@@ -1,0 +1,303 @@
+O7$defs$schemaadditionalPropertiesdescriptionpropertiestitletypeO9AssignmentStyleFormatTomlOptionsIndentStyleIndentWidthLineEndingLineWidthSkipSortedStringsTableO1oneOfA3O3consttitletypeSSSO4constdescriptiontitletypeSSSSO3consttitletypeSSSO4additionalPropertiesdescriptionpropertiestypeSSO11assignment-styledefault-excludedefault-tableexcludeindent-styleindent-widthline-endingline-widthpersistent-line-breaksskiptableO3anyOfdescriptiontitleA2O1$refSO1typeSSSO3descriptiontitletypeSSA2SSO3descriptiontitletypeSSA2SSO4descriptionitemstitletypeSO1typeSSA2SSO3anyOfdescriptiontitleA2O1$refSO1typeSSSO3anyOfdescriptiontitleA2O1$refSO1typeSSSO3anyOfdescriptiontitleA2O1$refSO1typeSSSO3anyOfdescriptiontitleA2O1$refSO1typeSSSO3descriptiontitletypeSSA2SSO3anyOfdescriptiontitleA2O1$refSO1typeSSSO3anyOfdescriptiontitleA2O1$refSO1typeSSSSO1oneOfA2O3consttitletypeSSSO3consttitletypeSSSO4formatmaximumminimumtypeSSSSO1oneOfA4O3constdescriptiontypeSSSO3constdescriptiontypeSSSO3constdescriptiontypeSSSO3constdescriptiontypeSSSO4formatmaximumminimumtypeSSSSO1$refSO2itemstypeO1typeSSO1$refSSSSO1formatO1anyOfA2O1$refSO1typeSSSsarrowsUse `<-`sstringsequalsNote that changing from `<-` to `=` is not always possible. For example, `f(x <-
+5)` can't be rewritten as `f(x = 5)` because that would parse as an argument named
+`x`. In these cases, the `<-` is left as is.sUse `=`sstringspreservesAssignment operators are preserved as issstringsOptions to configure code formatting.s#/$defs/AssignmentStylesnulls- `arrow` (default): Use `<-`.
+
+- `equal`: Use `=`.
+
+- `preserve`: Assignment operators are preserved as is.
+
+Note that changing from `<-` to `=` is not always possible. For example, `f(x <-
+5)` can't be rewritten as `f(x = 5)` because that would parse as an argument named
+`x`. In these cases, the `<-` is left as is.sThe preferred assignment stylesAir automatically excludes a default set of folders and files. If this option is
+set to `false`, these files will be formatted as well.
+
+The default set of excluded patterns are:
+- `.git/`
+- `renv/`
+- `revdep/`
+- `cpp11.R`
+- `RcppExports.R`
+- `extendr-wrappers.R`
+- `import-standalone-*.R`sWhether or not to use default exclude patternssbooleansnullsAir automatically formats a default set of calls as tables. You can
+disable these defaults by setting this option to `false`. The default
+set currently includes:
+
+- `tribble()` from tibble
+- `fcase()` from data.table
+- `rowwiseDT()` from data.tablesWhether or not to use defaults for `table`sbooleansnullsBy default, Air will refuse to format files matched by patterns listed in
+`default-exclude`. Use this option to supply an additional list of exclude
+patterns.
+
+Exclude patterns are modeled after what you can provide in a
+[.gitignore](https://git-scm.com/docs/gitignore), and are resolved relative to the
+parent directory that your `air.toml` is contained within. For example, if your
+`air.toml` was located at `root/air.toml`, then:
+
+- `file.R` excludes a file named `file.R` located anywhere below `root/`. This is
+  equivalent to `**/file.R`.
+
+- `folder/` excludes a directory named `folder` (and all of its children) located
+  anywhere below `root/`. You can also just use `folder`, but this would
+  technically also match a file named `folder`, so the trailing slash is preferred
+  when targeting directories. This is equivalent to `**/folder/`.
+
+- `/file.R` excludes a file named `file.R` located at `root/file.R`.
+
+- `/folder/` excludes a directory named `folder` (and all of its children) located
+  at `root/folder/`.
+
+- `file-*.R` excludes R files named like `file-this.R` and `file-that.R` located
+  anywhere below `root/`.
+
+- `folder/*.R` excludes all R files located at `root/folder/`. Note that R files
+  in directories under `folder/` are not excluded in this case (such as
+  `root/folder/subfolder/file.R`).
+
+- `folder/**/*.R` excludes all R files located anywhere below `root/folder/`.
+
+- `**/folder/*.R` excludes all R files located directly inside a `folder/`
+  directory, where the `folder/` directory itself can /// appear anywhere.
+
+See the full [.gitignore](https://git-scm.com/docs/gitignore) documentation for
+all of the patterns you can provide.sstringsPatterns to exclude from formattingsarraysnulls#/$defs/IndentStylesnulls`indent-style = "space"` (default):
+
+```r
+fn <- function() {
+  # Spaces indent `cat()`
+  cat("Hello")
+}
+```
+
+`indent-style = "tab"`:
+
+```r
+fn <- function() {
+  # A tab `\t` indents `cat()`
+  cat("Hello")
+}
+```
+
+Air defaults to spaces due to the overwhelming amount of existing R code written
+in this style, but consider using tabs for new projects to improve accessibility.
+
+See `indent-width` to configure the number of spaces per indentation and the tab
+width.sWhether to use spaces or tabs for indentations#/$defs/IndentWidthsnullsThe value must be greater than or equal to `1` and less than or equal to `24`. The
+default value is `2`.
+
+Used by the formatter to determine the visual width of a tab.
+
+This option changes the number of spaces the formatter inserts when using
+`indent-style = "space"`. It also represents the width of a tab when `indent-style
+= "tab"` for the purposes of computing the `line-width`.sThe number of spaces per indentation levels#/$defs/LineEndingsnulls- `auto`: The newline style is detected automatically on a file per file basis.
+  Files with mixed line endings will be converted to the first detected line
+  ending. Defaults to `\n` for files that contain no line endings.
+
+- `lf`: Line endings will be converted to `\n`. The default line ending on Unix.
+
+- `crlf`: Line endings will be converted to `\r\n`. The default line ending on
+  Windows.
+
+- `native`: Line endings will be converted to `\n` on Unix and `\r\n` on Windows.sThe character used at the end of a lines#/$defs/LineWidthsnullsThe value must be greater than or equal to `1` and less than or equal to `320`.
+
+While the formatter will attempt to format lines such that they remain within the
+`line-width`, it isn't a hard upper bound, and formatted lines may exceed the
+`line-width`.sThe line width at which the formatter prefers to wrap linessAir respects a small set of persistent line breaks as an indication that certain
+function calls or function signatures should be left expanded. If this option
+is set to `false`, persistent line breaks are ignored.
+
+It may be preferable to ignore persistent line breaks if you prefer that `line-width`
+should be the only value that influences line breaks.sWhether or not to respect persistent line breakssbooleansnulls#/$defs/SkipsnullsAir typically formats every function call it comes across. To skip formatting of
+a single one-off function call, you can use a `# fmt: skip` comment. However, if
+you know of particular functions that you use a lot that are part of a custom
+domain specific language that doesn't follow conventional formatting rules, you
+can entirely opt out of formatting for those functions by providing them here.
+
+For example, using `skip = ["graph_from_literal"]` would automatically skip
+formatting of:
+
+```r
+igraph::graph_from_literal(Alice +--+ Bob)
+```sFunction calls to skip formatting fors#/$defs/TablesnullsSome function calls are meant to be formatted as tables, rather than being
+formatted in a flat or expanded layout. For a single one-off function call,
+you can use a `# fmt: table` comment to request a table layout. For function
+calls that you use a lot, use this setting to add them to a list of function
+calls that are automatically formatted as tables without requiring a
+`# fmt: table` comment.
+
+For example, using `table = ["my_table"]` would automatically format calls
+to `my_table()` in a table layout.
+
+See `default-table` for the list of function calls that are automatically
+formatted as tables by default.sFunction calls to format as tablessobjectstabsIndent with tabssstringsspacesIndent with spacessstringsuint8i24i1sintegersautosThe newline style is detected automatically on a file per file basis. Files with
+mixed line endings will be converted to the first detected line ending. Defaults
+to `\n` for a files that contain no line endings.sstringslfsLine endings will be converted to `\n` as is common on Unix.sstringscrlfsLine endings will be converted to `\r\n` as is common on Windows.sstringsnativesLine endings will be converted to `\n` on Unix and `\r\n` on Windows.sstringsuint16i320i1sintegers#/$defs/SortedStringssstringsarrays#/$defs/SortedStringsshttps://json-schema.org/draft/2020-12/schemasConfiguration for Airs#/$defs/FormatTomlOptionssnullsTomlOptionssobject
+O8$id$schemaadditionalPropertiesdefinitionsdescriptionpropertiestitletypeSSSO9CompatConfigCyclomaticComplexityConfigFormatConfigIndexConfigLineEndingConfigLintConfigRoxygenUnknownTagConfigRulesConfigUndesirableFunctionConfigO4additionalPropertiesdescriptionpropertiestypeSSO3rroxygen2s7O4defaultdescriptionpatterntypeSSSA2SSO4defaultdescriptionpatterntypeSSSA2SSO4defaultdescriptionpatterntypeSSSA2SSSO4additionalPropertiesdescriptionpropertiestypeSSO1max-complexityO5defaultdescriptionmaximumminimumtypeSSSSSSO4additionalPropertiesdescriptionpropertiestypeSSO5descriptionindent-widthline-endingline-widthroxygenO3defaultdescriptiontypeSSSO5defaultdescriptionmaximumminimumtypeSSSSSO2allOfdescriptionA1O1$refSSO5defaultdescriptionmaximumminimumtypeSSSSSO3defaultdescriptiontypeSSSSO4additionalPropertiesdescriptionpropertiestypeSSO4auto-buildcache-dirhelplibrary-pathsO3defaultdescriptiontypeSSSO3defaultdescriptiontypeSSA2SSO3defaultdescriptiontypeSSSO4defaultdescriptionitemstypeA0SO1typeSSSO2descriptiononeOfSA4O3constdescriptiontypeSSSO3constdescriptiontypeSSSO3constdescriptiontypeSSSO3constdescriptiontypeSSSO4additionalPropertiesdescriptionpropertiestypeSSO5extend-selectignoreper-file-ignoresrulesselectO4defaultdescriptionitemstypeA0SO1typeSSO4defaultdescriptionitemstypeA0SO1typeSSO3additionalPropertiesdescriptiontypeO2itemstypeO1typeSSSSO2allOfdescriptionA1O1$refSSO4defaultdescriptionitemstypeSSO1typeSA2SSSO4additionalPropertiesdescriptionpropertiestypeSSO1allowed-tagsO4defaultdescriptionitemstypeA0SO1typeSSSO4additionalPropertiesdescriptionpropertiestypeSSO3cyclomatic-complexityroxygen-unknown-tagundesirable-functionO2allOfdescriptionA1O1$refSSO2allOfdescriptionA1O1$refSSO2allOfdescriptionA1O1$refSSSO4additionalPropertiesdescriptionpropertiestypeSSO2extend-functionsfunctionsO4additionalPropertiesdefaultdescriptiontypeO1typeSO0SSO4additionalPropertiesdefaultdescriptiontypeO1typeSO16.libPathsSys.setenvSys.setlocaleattachdebugdebugoncedetachinstall.packagesoptionsparsetwdsinksourcetraceundebuguntraceSSSSSSSSSSSSSSSSSSSSO8cachecompatexcludeextendextend-excludeformatindexlintO3defaultdescriptiontypeSSSO2allOfdescriptionA1O1$refSSO4defaultdescriptionitemstypeA7SSSSSSSSO1typeSSO3defaultdescriptiontypeSSSO4defaultdescriptionitemstypeA0SO1typeSSO2allOfdescriptionA1O1$refSSO2allOfdescriptionA1O1$refSSO2allOfdescriptionA1O1$refSSSSshttps://arity.cc/arity.schema.jsonshttp://json-schema.org/draft-07/schema#s`[compat]` — the minimum tool versions the project supports, MSRV-style
+(clippy's `msrv`, ruff's `target-version`). Consumed by the version-aware
+lint rules (`r-compat`, `roxygen2-compat`): syntax or documentation
+constructs needing a *newer* version than the declared floor are flagged.
+
+Resolution order, per file: an explicit key here wins; an absent key is
+derived from the enclosing package's `DESCRIPTION` (`Depends: R (>= …)` for
+`r`; `Config/roxygen2/version`, then the legacy `RoxygenNote`, for
+`roxygen2` — see `project::description`); with neither, the version-aware
+rules stay silent (no floor, nothing to flag), so loose scripts see no
+false positives.
+
+Values are plain version strings (`"4.1"`, `"7.3.2"`), not requirement
+specs — the key *is* the `>=` floor. sMinimum supported R version, e.g. `"4.1"`.s^[0-9]+(?:[.-][0-9]+)*$sstringsnull sThe roxygen2 version the project documents with, e.g. `"7.3.2"`.s^[0-9]+(?:[.-][0-9]+)*$sstringsnull sMinimum supported S7 version, e.g. `"0.2.2.9000"`.s^[0-9]+(?:[.-][0-9]+)*$sstringsnullsobjectsMaximum native CFG decision complexity allowed for a function body.i20sFunctions exceeding this positive ceiling are reported.i4294967295i1sintegersobjectsFormatter settings from the `[format]` section.sWhether a package's `DESCRIPTION` is formatted. On by default.
+
+The off switch exists because arity is not the only tool that writes this
+file — `usethis` and `roxygen2` do too — and the honest answer to "arity
+and my package tooling disagree about my `DESCRIPTION`" has to be
+something other than "stop running `arity format`".
+
+It cannot be `extend-exclude`: excludes are shared with the linter, so
+excluding `DESCRIPTION` to stop formatting would also silence the
+packaging rules, and the language server applies no exclude filter to
+formatting at all.sbooleani2sSpaces per indentation level, from 1 through 1000.i1000i1sintegers#/definitions/LineEndingConfigsThe newline style the formatter emits. See [`LineEndingConfig`].i80sTarget line width, from 1 through 1000 columns.i1000i1sintegersWhether roxygen `#'` blocks are formatted. On by default.sbooleansobjects`[index]` — the R-introspection sidecar.sLet the LSP lazily build indices for referenced-but-unindexed packages.sboolean sOverride the cache directory (otherwise XDG / `$ARITY_CACHE_DIR`).sstringsnullsHarvest help (titles in this phase). When false, only names are stored.sbooleansExplicit R library directories, used when automatic `.libPaths()`
+discovery misses (highest-priority source).sstringsarraysobjectsThe `line-ending` key under `[format]`. A thin, serde-named mirror of
+[`LineEnding`] (the formatter's own type), kept separate so the TOML spelling
+(`kebab-case`) is a config concern, not baked into the formatter API.sautosDetect per file from the source; default `\n` when none is present.sstringslfsAlways `\n` (Unix).sstringscrlfsAlways `\r\n` (Windows).sstringsnatives`\n` on Unix, `\r\n` on Windows.sstringsLinter settings from the `[lint]` section.sAdditional rule IDs to enable alongside `select` or the defaults.sstringsarraysRule IDs to disable, including those in `extend-select`.sstringsarraysstringsarraysFile globs mapped to rule IDs to disable. Patterns containing `/` are
+relative to the selected config file's directory; other patterns match
+basenames anywhere. `*` matches within a directory, `**` crosses
+directories, and a leading `!` matches files outside the pattern.
+Every matching entry contributes ignores, regardless of table order.
+Syntax errors are always reported. Unknown IDs are lint-time errors.sobjects#/definitions/RulesConfigsPer-rule option tables (`[lint.rules.<id>]`). sBase rule IDs to enable. `None` uses every default-enabled rule.
+Unknown rule IDs are reported at lint-time, not at config parse-time.sstringsarraysnullsobjectsExplicit declarations for custom roxygen tags.sCustom tag names without the leading `@`, matched case-sensitively.sstringsarraysobjects`[lint.rules]` — per-rule option tables, one field per *configurable* rule.
+
+Deliberately typed rather than a `Map<String, Value>` keyed by rule ID: the
+`deny_unknown_fields` convention then makes a mistyped rule ID a parse error
+instead of a silently-ignored table. Note the asymmetry this creates with
+`select`, `extend-select`, and `ignore`, where an unknown ID is reported at
+*lint* time — there the IDs are free-form data, here they are schema.
+
+Most rules take no options and so have no field here.s#/definitions/CyclomaticComplexityConfigs`[lint.rules.cyclomatic-complexity]`s#/definitions/RoxygenUnknownTagConfigs`[lint.rules.roxygen-unknown-tag]`s#/definitions/UndesirableFunctionConfigs`[lint.rules.undesirable-function]`sobjects`[lint.rules.undesirable-function]` — the function-name policy for the
+`undesirable-function` rule.
+
+The `functions`/`extend-functions` pair mirrors the top-level
+`exclude`/`extend-exclude` idiom: the base key **replaces** the built-in set
+([`default_undesirable_functions`]), the `extend-` key **adds** to whichever
+set that resolved to. Use [`resolved`] rather than reading either field
+directly.
+
+[`resolved`]: UndesirableFunctionConfig::resolvedsstringsEntries added on top of `functions`, overriding same-named ones. The
+usual way to extend the built-in set without restating it.sobjectsstringsset `R_LIBS` outside the scriptsset the environment outside the scriptsset the locale outside the scriptsuse `with()` or refer to columns explicitlysremove the debugging callsremove the debugging callsavoid modifying the search pathsdeclare dependencies in DESCRIPTION or renvsset options in the session, not in library codesrestore graphical parameters with `on.exit()`suse paths relative to the project rootsuse `capture.output()` or an explicit connectionsmake the code a package or use `box::use()`sremove the debugging callsremove the debugging callsremove the debugging callsFunction name -> suggested alternative. An empty string means "no
+alternative, just don't call this". Replaces the built-in set; `{}`
+therefore silences the rule entirely.sobjectsobjectsSchema for arity.toml. Generated from Arity's configuration types; do not hand-edit—run `UPDATE_EXPECTED=1 cargo test config_schema` instead.sEnable the persistent result cache (currently the `format --check`
+already-formatted cache). A top-level key because it will govern the
+lint cache too. The `--no-cache` CLI flag overrides this to `false`.sbooleans#/definitions/CompatConfigsMinimum supported tool versions the project targets. A top-level table
+(not under `[lint]`) because it states a project fact, not a lint
+option — the lint rules are merely its first consumer. When a key is
+absent it is derived from the package `DESCRIPTION` where possible;
+see [`CompatConfig`].s.git/srenv/srevdep/scpp11.RsRcppExports.Rsextendr-wrappers.Rsimport-standalone-*.RsGitignore-style patterns to exclude from file discovery, resolved
+relative to the directory containing this `arity.toml`. Applies to *both*
+`format` and `lint` (which share one file walk), so it is a top-level
+key, not nested under `[format]`.
+
+Setting this **replaces** the built-in [`DEFAULT_EXCLUDE`] set (it
+defaults to that set); use [`extend_exclude`](Self::extend_exclude) to
+add patterns without dropping the defaults.sstringsarray sAnother config file to load before this one. Relative paths start at
+the directory containing the file that declares `extend`.sstringsGitignore-style patterns to exclude *in addition to*
+[`exclude`](Self::exclude). Unlike `exclude`, this never replaces the
+defaults, so it is the right key for project-specific additions.sstringsarrays#/definitions/FormatConfigsFormatter settings from the `[format]` section.s#/definitions/IndexConfigsR package-index settings from the `[index]` section.s#/definitions/LintConfigsLinter rule selection and per-rule settings from the `[lint]` section.sArity configurationsobject
+O8$id$schemaadditionalPropertiesdefinitionsdescriptionpropertiestitletypeSSSO10BuildConfigCommandDeclCommandNameEnvironmentDeclFormatConfigItemIndentConfigLineEndingConfigLintConfigMathWrapConfigWrapModeConfigO4additionalPropertiesdescriptionpropertiestypeSSO4aux-dirpdf-dirpdf-filenamerootO3defaultdescriptiontypeSSA2SSO3defaultdescriptiontypeSSA2SSO3defaultdescriptiontypeSSA2SSO3defaultdescriptiontypeSSA2SSSO4additionalPropertiesdescriptionpropertiestypeSSO1likeO3defaultdescriptiontypeSSA2SSSO2descriptiontypeSSO4additionalPropertiesdescriptionpropertiestypeSSO3beginendlikeO4defaultdescriptionitemstypeA0SO1$refSSO4defaultdescriptionitemstypeA0SO1$refSSO3defaultdescriptiontypeSSA2SSSO4additionalPropertiesdescriptionpropertiestypeSSO8indent-widthitem-indentlangline-endingline-widthmath-wrapno-break-abbreviationswrapO4defaultmaximumminimumtypeSSSSO2allOfdescriptionA1O1$refSSO3defaultdescriptiontypeSSA2SSO2anyOfdescriptionA2O1$refSO1typeSSO5defaultdescriptionmaximumminimumtypeSSSSSO2anyOfdescriptionA2O1$refSO1typeSSO4additionalPropertiesdefaultdescriptiontypeO2itemstypeO1typeSSO0SSO2anyOfdescriptionA2O1$refSO1typeSSSO2descriptiononeOfSA3O3constdescriptiontypeSSSO3constdescriptiontypeSSSO3constdescriptiontypeSSSO2descriptiononeOfSA4O3constdescriptiontypeSSSO3constdescriptiontypeSSSO3constdescriptiontypeSSSO3constdescriptiontypeSSSO4additionalPropertiesdescriptionpropertiestypeSSO3extend-selectignoreselectO4defaultdescriptionitemstypeA0SO1typeSSO4defaultdescriptionitemstypeA0SO1typeSSO4defaultdescriptionitemstypeSSO1typeSA2SSSO2descriptiononeOfSA4O3constdescriptiontypeSSSO3constdescriptiontypeSSSO3constdescriptiontypeSSSO3constdescriptiontypeSSSO2descriptiononeOfSA5O3constdescriptiontypeSSSO3constdescriptiontypeSSSO3constdescriptiontypeSSSO3constdescriptiontypeSSSO3constdescriptiontypeSSSSO8buildcommandsenvironmentsexcludeextendextend-excludeformatlintO2allOfdescriptionA1O1$refSSO4additionalPropertiesdefaultdescriptiontypeO1$refSO0SSO4additionalPropertiesdefaultdescriptiontypeO1$refSO0SSO4defaultdescriptionitemstypeSSO1typeSA2SSO3defaultdescriptiontypeSSA2SSO4defaultdescriptionitemstypeA0SO1typeSSO2allOfdescriptionA1O1$refSSO2allOfdescriptionA1O1$refSSSSshttps://badness.dev/badness.schema.jsonshttp://json-schema.org/draft-07/schema#sThe `[build]` section: where the TeX compiler leaves its artifacts, and which
+file it was run on. Read by the language server only (label-number hover and
+document symbols pull resolved numbers from the `.aux`; forward search locates
+the compiled PDF); never by the formatter or linter, which stay hermetic (see
+`AGENTS.md`). sDirectory holding the build's `.aux` files (latexmk's `-auxdir`/`-outdir`),
+resolved relative to the root document's directory when not absolute. When
+unset, each document's `.aux` is expected next to it (plain
+`latex`/`pdflatex` runs).sstringsnull sDirectory holding the build's PDF output (latexmk's `-outdir`), resolved
+relative to the root document's directory when not absolute. When unset,
+the PDF is expected next to the root document. Read by forward search.sstringsnull sThe compiled PDF's file name, when the build does not name it after the
+root document (latexmk's `-jobname`). A bare file name resolved inside
+[`pdf_dir`](Self::pdf_dir), never a path; `.pdf` is appended when it
+carries no extension.sstringsnull sThe project's root document — the file the compiler was run on — resolved
+relative to this `badness.toml`'s directory when not absolute.
+
+Overrides the include-graph scan for a `\documentclass`/`\begin{document}`
+member, which can only see files the server has already loaded: editing
+`chapters/ch1.tex` in a project rooted at `../main.tex` seeds only
+`chapters/`, so the scan finds no root at all.sstringsnullsobjectsOne `[commands.<name>]` entry: the built-in reference or citation command
+whose semantic behavior the project command copies. sThe built-in reference or citation command whose key behavior is copied.sstringsnullsobjectsA control-word name as written in a declaration, stored **without** the
+leading backslash — the spelling every signature and `ParseCtx` map is keyed
+by.
+
+Users write `\bea`, which in TOML wants a literal string (`'\bea'`) to avoid
+escaping. Both spellings are accepted and normalize to the same value: a
+control word can never itself contain a backslash, so there is nothing to
+disambiguate. Normalization lives in the type rather than at one call site so
+every front end gets it.sstringsOne `[environments.<name>]` entry: what the environment named by the key
+behaves like, and which command spellings stand in for its delimiters.
+
+The key is the environment's *own* name, whether or not it is one the
+built-in database knows. That is what lets a single entry serve both shapes
+the issue asked for — `\begin{myenv} … \end{myenv}` needing only behavior,
+and `\startmyenv … \endmyenv` needing behavior *and* spellings — without a
+union-typed entry.sCommand spellings that stand in for this environment's `\begin{…}`
+(`\bea`, `\startmyenv`). Any of them opens the environment; the closers
+in [`end`](Self::end) close it — and so does the literal `\end{…}`, which
+is why either list may stand alone (issue #117).s#/definitions/CommandNamesarraysCommand spellings that stand in for this environment's `\end{…}`. Kept a
+separate list rather than begin/end tuples because pairing is by *kind*,
+not by index: `\bea … \eea` pairs whichever spellings the author used.s#/definitions/CommandNamesarray sThe curated built-in environment whose behavior this one copies — math,
+alignment, list-ness, verbatim-ness, and every flag added later.
+
+Resolved against the built-in database alone, never the CWL tier or
+scanned definitions, for the same reason the alias arm of
+`Signatures::environment_at` is: a declaration supplies a *spelling*, and
+behavior always comes from curated data. An unknown target is an error
+rather than a silent no-op, because a mistyped `like = "algin"` is
+otherwise invisible.sstringsnullsobjectsThe `[format]` section of `badness.toml`.i2i1000i1sintegers#/definitions/ItemIndentConfigsHow continuation lines in list items are indented from the `\item`
+column. See [`ItemIndentConfig`]. sDocument language (a BCP-47-style code, e.g. `en`, `de`, `pt-BR`), used by
+the `sentence`/`semantic` wrap modes to pick the sentence-boundary
+abbreviation profile. Unknown or absent languages fall back to English.
+(Auto-detection from babel/polyglossia is not yet implemented.)sstringsnulls#/definitions/LineEndingConfigsnullsHow formatted line breaks are spelled. See [`LineEndingConfig`]. When
+omitted (or `auto`), each file keeps the endings it was written with.i80sWidth used for layout decisions; zero disables width-based wrapping.i1000i0sintegers#/definitions/MathWrapConfigsnullsThe display-math line-break policy. See [`MathWrapConfig`]. When omitted
+(or `auto`), it derives from the effective `wrap`: `preserve` keeps
+authored math breaks, every other wrap mode uses the amsmath-style
+breaker.sstringsarraysUser-supplied no-break abbreviations for the `sentence`/`semantic` wrap
+modes, keyed by language code or the literal `default` bucket (applied to
+every document). An abbreviation here never ends a sentence, so a line is
+not broken after it. Merged on top of the built-in per-language lists.sobjects#/definitions/WrapModeConfigsnullsThe paragraph line-break policy. See [`WrapModeConfig`]. When omitted,
+every file kind uses [`WrapMode::default`] (`reflow`) — the formatter
+declines to reflow content that is unsafe to reflow on its own, in every
+mode, so the file's extension is not a layout input.sobjectsThe `item-indent` key under `[format]`. A serde-named mirror of
+[`ItemIndent`], the same split as [`WrapModeConfig`].shangsAlign continuations under the body following a bare `\item `.sstringsindentsIndent continuations by one `indent-width` step.sstringsnonesAlign continuations with the `\item` command.sstringsThe `line-ending` key under `[format]`. A serde-named mirror of
+[`LineEnding`], the same split as [`WrapModeConfig`].sautosKeep whatever the file was written with (CRLF if its first line break is
+one, LF otherwise).sstringslfsAlways `\n`.sstringscrlfsAlways `\r\n`.sstringsnativesThe platform's convention: `\r\n` on Windows, `\n` elsewhere.sstringsThe `[lint]` section of `badness.toml`.sAdditional rule IDs to enable alongside `select` or the defaults.sstringsarraysRule IDs to disable, including those in `extend-select`.sstringsarray sBase rule IDs to enable. When `None`, default-enabled rules run.
+Unknown rule IDs are reported at lint-time, not at config parse-time.sstringsarraysnullsobjectsThe `math-wrap` key under `[format]`. A serde-named mirror of [`MathWrap`],
+the same split as [`WrapModeConfig`]. Scope: single-formula display math
+(`\[…\]`, `$$…$$`, a non-grid `equation`); grid environments and inline
+`$…$` are unaffected.sautosDerive from the effective `wrap`: `preserve` → `preserve`, else `break`.sstringspreservesKeep authored line breaks inside the body (in-line spacing still
+normalized).sstringssingle-linesNever insert breaks; a long body overflows the line width.sstringsbreaksBreak a too-long body before its top-level operators (amsmath style).sstringsThe `wrap` key under `[format]`. A thin, serde-named mirror of [`WrapMode`]
+(the formatter's own type), kept separate so the TOML spelling (`kebab-case`)
+is a config concern, not baked into the formatter API — the same split as the
+CLI's `WrapArg` in `cli.rs`.sreflowsGreedy fill: wrap words to the line width.sstringsstablesPrefer acceptable authored breaks, changing the smallest possible region
+(revision-stable wrapping).sstringssentencesOne sentence per line (width ignored).sstringssemanticsSemantic line breaks (sembr.org): keep authored breaks, add sentence
+breaks, and wrap overlong lines to the line width.sstringspreservesLeave authored line breaks untouched.sstringsSchema for badness.toml. Generated from the host Config types; do not hand-edit—run `UPDATE_EXPECTED=1 cargo test --test config_schema` instead.s#/definitions/BuildConfigsBuild-artifact locations from the `[build]` section.s#/definitions/CommandDeclsProject-defined reference and citation command families. Unlike
+environment declarations, these affect semantic analysis only.sobjects#/definitions/EnvironmentDeclsThe `[environments.<name>]` declaration map: what a user-defined
+environment behaves like, and which command spellings stand in for its
+delimiters (`\bea`/`\eea`).
+
+Different in kind from the sections above, because it reaches the
+*parser* rather than the formatter or the linter (`AGENTS.md` decision
+#12). It is deserialized straight into the `badness-parser` type instead
+of a local mirror: serde is a hard dependency of that crate, so unlike
+`FormatStyle` there is no feature to turn on, and a mirror would only add
+a second wire spelling that could drift from the one the dprint plugin
+reads.
+
+A top-level map rather than a nested section, and a keyed table rather
+than an `[[environments]]` array: the key *is* the environment, so
+entries merge per name once config layers or per-file overrides appear.sobject sGitignore-style patterns to exclude from directory discovery, resolved
+relative to the directory containing this `badness.toml`. Applies to *both*
+`format` and `lint` (which share one file walk), so it is a top-level key,
+not nested under `[format]`.
+
+When present it **replaces** the built-in [`DEFAULT_EXCLUDE`] set (Ruff's
+`exclude` semantics); when absent the defaults apply. Either way,
+[`extend_exclude`](Self::extend_exclude) is added on top.sstringsarraysnull sPath to a config file whose settings this file inherits. Relative paths
+are resolved from the directory containing the file that declares them.
+Chains are allowed; values in this file override inherited values.sstringsnullsGitignore-style patterns added *in addition to* whichever base set
+[`exclude`](Self::exclude) selects (Ruff's `extend-exclude` semantics). Use
+this to skip a few extra paths without restating the defaults.sstringsarrays#/definitions/FormatConfigsFormatter settings from the `[format]` section.s#/definitions/LintConfigsLinter rule selection from the `[lint]` section.sBadness 

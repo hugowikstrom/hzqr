@@ -2,15 +2,18 @@
   "format": "hzqr-profile-1",
   "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "4K2THN",
-  "slot": 52,
-  "type": "d052-fhir-json",
-  "name": "d052-fhir-json",
-  "description": "Slot 52: 682 training documents, mostly fhir-json; serves 1 held-out kind(s): fhir-json",
+  "slot": 43,
+  "type": "d043-fhir-json",
+  "name": "d043-fhir-json",
+  "description": "Slot 43: 682 training documents, mostly fhir-json; serves 1 held-out kind(s): fhir-json",
   "codec": "B",
   "schema": null,
   "hasJsCodec": false,
   "jsCodec": null,
   "dictVersion": 1,
+  "structure": {
+    "kind": "none"
+  },
   "trainingKinds": {
     "fhir-json": 681,
     "fhir-xml": 1

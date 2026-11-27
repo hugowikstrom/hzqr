@@ -1,0 +1,31 @@
+{
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "id": "V3WDTK",
+  "slot": 39,
+  "type": "d039-system-xml",
+  "name": "d039-system-xml",
+  "description": "Slot 39: 2 training documents, mostly system-xml; serves 1 held-out kind(s): system-xml",
+  "codec": "B",
+  "schema": null,
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "structure": {
+    "kind": "none"
+  },
+  "trainingKinds": {
+    "system-xml": 2
+  },
+  "servesKinds": [
+    "system-xml"
+  ],
+  "dictionaries": [
+    {
+      "version": 1,
+      "file": "dict-v1.bin",
+      "bytes": 32768
+    }
+  ],
+  "created": "2026-11-27"
+}

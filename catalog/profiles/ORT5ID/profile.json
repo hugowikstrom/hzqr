@@ -2,15 +2,18 @@
   "format": "hzqr-profile-1",
   "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "ORT5ID",
-  "slot": 27,
-  "type": "d027-catalog-docs",
-  "name": "d027-catalog-docs",
-  "description": "Slot 27: 114 training documents, mostly catalog-docs; serves 2 held-out kind(s): catalog-docs, repo-testdata",
+  "slot": 33,
+  "type": "d033-catalog-docs",
+  "name": "d033-catalog-docs",
+  "description": "Slot 33: 114 training documents, mostly catalog-docs; serves 2 held-out kind(s): catalog-docs, repo-testdata",
   "codec": "B",
   "schema": null,
   "hasJsCodec": false,
   "jsCodec": null,
   "dictVersion": 1,
+  "structure": {
+    "kind": "none"
+  },
   "trainingKinds": {
     "catalog-docs": 114
   },

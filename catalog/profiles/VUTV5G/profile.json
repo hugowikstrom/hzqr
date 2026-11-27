@@ -2,15 +2,18 @@
   "format": "hzqr-profile-1",
   "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "VUTV5G",
-  "slot": 31,
-  "type": "d031-fhir-xml",
-  "name": "d031-fhir-xml",
-  "description": "Slot 31: 70 training documents, mostly fhir-xml; serves 0 held-out kind(s): none",
+  "slot": 32,
+  "type": "d032-fhir-xml",
+  "name": "d032-fhir-xml",
+  "description": "Slot 32: 70 training documents, mostly fhir-xml; serves 0 held-out kind(s): none",
   "codec": "B",
   "schema": null,
   "hasJsCodec": false,
   "jsCodec": null,
   "dictVersion": 1,
+  "structure": {
+    "kind": "none"
+  },
   "trainingKinds": {
     "fhir-xml": 68,
     "fhir-json": 2

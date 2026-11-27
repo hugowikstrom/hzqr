@@ -2,15 +2,18 @@
   "format": "hzqr-profile-1",
   "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "2YMDF2",
-  "slot": 8,
-  "type": "d008-web-gbfs",
-  "name": "d008-web-gbfs",
-  "description": "Slot 8: 1 training documents, mostly web-gbfs; serves 0 held-out kind(s): none",
+  "slot": 11,
+  "type": "d011-web-gbfs",
+  "name": "d011-web-gbfs",
+  "description": "Slot 11: 1 training documents, mostly web-gbfs; serves 0 held-out kind(s): none",
   "codec": "B",
   "schema": null,
   "hasJsCodec": false,
   "jsCodec": null,
   "dictVersion": 1,
+  "structure": {
+    "kind": "none"
+  },
   "trainingKinds": {
     "web-gbfs": 1
   },

@@ -2,21 +2,23 @@
   "format": "hzqr-profile-1",
   "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "WO2ZPZ",
-  "slot": 20,
-  "type": "d020-web-placeholder-comment",
-  "name": "d020-web-placeholder-comment",
-  "description": "Slot 20: 14 training documents, mostly web-placeholder-comment; serves 2 held-out kind(s): web-placeholder-comment, web-placeholder-user",
+  "slot": 66,
+  "type": "d066-web-placeholder-comment",
+  "name": "d066-web-placeholder-comment",
+  "description": "Slot 66: 14 training documents, mostly web-placeholder-comment; serves 1 held-out kind(s): web-placeholder-comment",
   "codec": "B",
   "schema": null,
   "hasJsCodec": false,
   "jsCodec": null,
   "dictVersion": 1,
+  "structure": {
+    "kind": "none"
+  },
   "trainingKinds": {
     "web-placeholder-comment": 14
   },
   "servesKinds": [
-    "web-placeholder-comment",
-    "web-placeholder-user"
+    "web-placeholder-comment"
   ],
   "dictionaries": [
     {

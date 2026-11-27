@@ -2,15 +2,18 @@
   "format": "hzqr-profile-1",
   "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "CUONAT",
-  "slot": 35,
-  "type": "d035-web-markdown-web",
-  "name": "d035-web-markdown-web",
-  "description": "Slot 35: 12 training documents, mostly web-markdown-web; serves 1 held-out kind(s): web-markdown-web",
+  "slot": 37,
+  "type": "d037-web-markdown-web",
+  "name": "d037-web-markdown-web",
+  "description": "Slot 37: 12 training documents, mostly web-markdown-web; serves 1 held-out kind(s): web-markdown-web",
   "codec": "B",
   "schema": null,
   "hasJsCodec": false,
   "jsCodec": null,
   "dictVersion": 1,
+  "structure": {
+    "kind": "none"
+  },
   "trainingKinds": {
     "web-markdown-web": 12
   },

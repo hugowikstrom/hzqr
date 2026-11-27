@@ -1,0 +1,31 @@
+{
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "id": "7PWBB5",
+  "slot": 7,
+  "type": "d007-web-wikipedia",
+  "name": "d007-web-wikipedia",
+  "description": "Slot 7: 7 training documents, mostly web-wikipedia; serves 1 held-out kind(s): web-wikipedia",
+  "codec": "B",
+  "schema": null,
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "structure": {
+    "kind": "json-shape-v1"
+  },
+  "trainingKinds": {
+    "web-wikipedia": 7
+  },
+  "servesKinds": [
+    "web-wikipedia"
+  ],
+  "dictionaries": [
+    {
+      "version": 1,
+      "file": "dict-v1.bin",
+      "bytes": 32768
+    }
+  ],
+  "created": "2026-11-27"
+}

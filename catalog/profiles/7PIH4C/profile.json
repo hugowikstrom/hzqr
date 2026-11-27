@@ -2,20 +2,22 @@
   "format": "hzqr-profile-1",
   "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "7PIH4C",
-  "slot": 21,
-  "type": "d021-web-toml-yaml",
-  "name": "d021-web-toml-yaml",
-  "description": "Slot 21: 12 training documents, mostly web-toml-yaml; serves 2 held-out kind(s): web-pypi, web-toml-yaml",
+  "slot": 19,
+  "type": "d019-web-toml-yaml",
+  "name": "d019-web-toml-yaml",
+  "description": "Slot 19: 12 training documents, mostly web-toml-yaml; serves 1 held-out kind(s): web-toml-yaml",
   "codec": "B",
   "schema": null,
   "hasJsCodec": false,
   "jsCodec": null,
   "dictVersion": 1,
+  "structure": {
+    "kind": "none"
+  },
   "trainingKinds": {
     "web-toml-yaml": 12
   },
   "servesKinds": [
-    "web-pypi",
     "web-toml-yaml"
   ],
   "dictionaries": [

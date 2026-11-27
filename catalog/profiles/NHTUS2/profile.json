@@ -2,15 +2,18 @@
   "format": "hzqr-profile-1",
   "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "NHTUS2",
-  "slot": 46,
-  "type": "d046-web-ical",
-  "name": "d046-web-ical",
-  "description": "Slot 46: 2 training documents, mostly web-ical; serves 0 held-out kind(s): none",
+  "slot": 47,
+  "type": "d047-web-ical",
+  "name": "d047-web-ical",
+  "description": "Slot 47: 2 training documents, mostly web-ical; serves 0 held-out kind(s): none",
   "codec": "B",
   "schema": null,
   "hasJsCodec": false,
   "jsCodec": null,
   "dictVersion": 1,
+  "structure": {
+    "kind": "none"
+  },
   "trainingKinds": {
     "web-ical": 2
   },

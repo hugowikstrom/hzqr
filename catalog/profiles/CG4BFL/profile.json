@@ -1,0 +1,31 @@
+{
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "id": "CG4BFL",
+  "slot": 68,
+  "type": "d068-web-weather-geomet-ca",
+  "name": "d068-web-weather-geomet-ca",
+  "description": "Slot 68: 30 training documents, mostly web-weather-geomet-ca; serves 1 held-out kind(s): web-weather-nws",
+  "codec": "B",
+  "schema": null,
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "structure": {
+    "kind": "json-shape-v1"
+  },
+  "trainingKinds": {
+    "web-weather-geomet-ca": 30
+  },
+  "servesKinds": [
+    "web-weather-nws"
+  ],
+  "dictionaries": [
+    {
+      "version": 1,
+      "file": "dict-v1.bin",
+      "bytes": 32768
+    }
+  ],
+  "created": "2026-11-27"
+}

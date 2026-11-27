@@ -1,0 +1,31 @@
+{
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "id": "E2BCA4",
+  "slot": 78,
+  "type": "d078-web-placeholder-comment",
+  "name": "d078-web-placeholder-comment",
+  "description": "Slot 78: 11 training documents, mostly web-placeholder-comment; serves 1 held-out kind(s): repo-testdata",
+  "codec": "B",
+  "schema": null,
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "structure": {
+    "kind": "json-shape-v1"
+  },
+  "trainingKinds": {
+    "web-placeholder-comment": 11
+  },
+  "servesKinds": [
+    "repo-testdata"
+  ],
+  "dictionaries": [
+    {
+      "version": 1,
+      "file": "dict-v1.bin",
+      "bytes": 13957
+    }
+  ],
+  "created": "2026-11-27"
+}

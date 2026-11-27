@@ -1,0 +1,31 @@
+{
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "id": "ZVCCPZ",
+  "slot": 63,
+  "type": "d063-fhir-json",
+  "name": "d063-fhir-json",
+  "description": "Slot 63: 41 training documents, mostly fhir-json; serves 1 held-out kind(s): fhir-json",
+  "codec": "B",
+  "schema": null,
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "structure": {
+    "kind": "json-shape-v1"
+  },
+  "trainingKinds": {
+    "fhir-json": 41
+  },
+  "servesKinds": [
+    "fhir-json"
+  ],
+  "dictionaries": [
+    {
+      "version": 1,
+      "file": "dict-v1.bin",
+      "bytes": 32768
+    }
+  ],
+  "created": "2026-11-27"
+}

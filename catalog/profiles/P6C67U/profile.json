@@ -2,15 +2,18 @@
   "format": "hzqr-profile-1",
   "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "P6C67U",
-  "slot": 64,
-  "type": "d064-web-ical",
-  "name": "d064-web-ical",
-  "description": "Slot 64: 22 training documents, mostly web-ical; serves 1 held-out kind(s): web-ical",
+  "slot": 70,
+  "type": "d070-web-ical",
+  "name": "d070-web-ical",
+  "description": "Slot 70: 22 training documents, mostly web-ical; serves 1 held-out kind(s): web-ical",
   "codec": "B",
   "schema": null,
   "hasJsCodec": false,
   "jsCodec": null,
   "dictVersion": 1,
+  "structure": {
+    "kind": "none"
+  },
   "trainingKinds": {
     "web-ical": 22
   },

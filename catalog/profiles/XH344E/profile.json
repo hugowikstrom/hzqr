@@ -1,0 +1,33 @@
+{
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "id": "XH344E",
+  "slot": 48,
+  "type": "d048-catalog-docs",
+  "name": "d048-catalog-docs",
+  "description": "Slot 48: 40 training documents, mostly catalog-docs; serves 2 held-out kind(s): repo-examples, web-placeholder-user",
+  "codec": "B",
+  "schema": null,
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "structure": {
+    "kind": "json-shape-v1"
+  },
+  "trainingKinds": {
+    "catalog-docs": 39,
+    "repo-testdata": 1
+  },
+  "servesKinds": [
+    "repo-examples",
+    "web-placeholder-user"
+  ],
+  "dictionaries": [
+    {
+      "version": 1,
+      "file": "dict-v1.bin",
+      "bytes": 32768
+    }
+  ],
+  "created": "2026-11-27"
+}

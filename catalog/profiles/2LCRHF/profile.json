@@ -2,15 +2,18 @@
   "format": "hzqr-profile-1",
   "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "2LCRHF",
-  "slot": 58,
-  "type": "d058-web-markdown-web",
-  "name": "d058-web-markdown-web",
-  "description": "Slot 58: 75 training documents, mostly web-markdown-web; serves 0 held-out kind(s): none",
+  "slot": 60,
+  "type": "d060-web-markdown-web",
+  "name": "d060-web-markdown-web",
+  "description": "Slot 60: 75 training documents, mostly web-markdown-web; serves 0 held-out kind(s): none",
   "codec": "B",
   "schema": null,
   "hasJsCodec": false,
   "jsCodec": null,
   "dictVersion": 1,
+  "structure": {
+    "kind": "none"
+  },
   "trainingKinds": {
     "web-markdown-web": 75
   },

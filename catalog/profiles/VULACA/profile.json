@@ -2,15 +2,18 @@
   "format": "hzqr-profile-1",
   "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "VULACA",
-  "slot": 28,
-  "type": "d028-web-svg",
-  "name": "d028-web-svg",
-  "description": "Slot 28: 214 training documents, mostly web-svg; serves 1 held-out kind(s): web-svg",
+  "slot": 27,
+  "type": "d027-web-svg",
+  "name": "d027-web-svg",
+  "description": "Slot 27: 214 training documents, mostly web-svg; serves 1 held-out kind(s): web-svg",
   "codec": "B",
   "schema": null,
   "hasJsCodec": false,
   "jsCodec": null,
   "dictVersion": 1,
+  "structure": {
+    "kind": "none"
+  },
   "trainingKinds": {
     "web-svg": 214
   },

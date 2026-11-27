@@ -1,0 +1,36 @@
+{
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "id": "LK27TH",
+  "slot": 57,
+  "type": "d057-catalog-docs",
+  "name": "d057-catalog-docs",
+  "description": "Slot 57: 162 training documents, mostly catalog-docs; serves 1 held-out kind(s): catalog-docs",
+  "codec": "B",
+  "schema": null,
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "structure": {
+    "kind": "json-shape-v1"
+  },
+  "trainingKinds": {
+    "catalog-docs": 39,
+    "web-weather-openmeteo-airquality": 30,
+    "web-weather-openmeteo-marine": 30,
+    "web-weather-openmeteo-forecast": 30,
+    "web-weather-metno": 28,
+    "repo-examples": 5
+  },
+  "servesKinds": [
+    "catalog-docs"
+  ],
+  "dictionaries": [
+    {
+      "version": 1,
+      "file": "dict-v1.bin",
+      "bytes": 32768
+    }
+  ],
+  "created": "2026-11-27"
+}

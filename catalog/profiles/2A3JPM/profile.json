@@ -2,15 +2,18 @@
   "format": "hzqr-profile-1",
   "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "2A3JPM",
-  "slot": 50,
-  "type": "d050-web-ical",
-  "name": "d050-web-ical",
-  "description": "Slot 50: 3 training documents, mostly web-ical; serves 0 held-out kind(s): none",
+  "slot": 54,
+  "type": "d054-web-ical",
+  "name": "d054-web-ical",
+  "description": "Slot 54: 3 training documents, mostly web-ical; serves 0 held-out kind(s): none",
   "codec": "B",
   "schema": null,
   "hasJsCodec": false,
   "jsCodec": null,
   "dictVersion": 1,
+  "structure": {
+    "kind": "none"
+  },
   "trainingKinds": {
     "web-ical": 3
   },

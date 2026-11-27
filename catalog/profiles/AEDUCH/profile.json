@@ -2,19 +2,24 @@
   "format": "hzqr-profile-1",
   "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "AEDUCH",
-  "slot": 69,
-  "type": "d069-web-csv",
-  "name": "d069-web-csv",
-  "description": "Slot 69: 1 training documents, mostly web-csv; serves 0 held-out kind(s): none",
+  "slot": 75,
+  "type": "d075-web-csv",
+  "name": "d075-web-csv",
+  "description": "Slot 75: 1 training documents, mostly web-csv; serves 1 held-out kind(s): web-csv",
   "codec": "B",
   "schema": null,
   "hasJsCodec": false,
   "jsCodec": null,
   "dictVersion": 1,
+  "structure": {
+    "kind": "none"
+  },
   "trainingKinds": {
     "web-csv": 1
   },
-  "servesKinds": [],
+  "servesKinds": [
+    "web-csv"
+  ],
   "dictionaries": [
     {
       "version": 1,

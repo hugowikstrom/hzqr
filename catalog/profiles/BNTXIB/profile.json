@@ -1,0 +1,31 @@
+{
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "id": "BNTXIB",
+  "slot": 10,
+  "type": "d010-web-rss-atom",
+  "name": "d010-web-rss-atom",
+  "description": "Slot 10: 12 training documents, mostly web-rss-atom; serves 1 held-out kind(s): web-rss-atom",
+  "codec": "B",
+  "schema": null,
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "structure": {
+    "kind": "markup-split-v1"
+  },
+  "trainingKinds": {
+    "web-rss-atom": 12
+  },
+  "servesKinds": [
+    "web-rss-atom"
+  ],
+  "dictionaries": [
+    {
+      "version": 1,
+      "file": "dict-v1.bin",
+      "bytes": 32768
+    }
+  ],
+  "created": "2026-11-27"
+}
