@@ -26,6 +26,7 @@ import { fileURLToPath } from "node:url";
 import { base45Koda, base45Avkoda, serUtSomBase45 } from "./base45.mjs";
 import { packa, packaUpp, KODEKAR } from "./kodek.mjs";
 import { matData, matAlternativ } from "./analys.mjs";
+import { kortlista, antalKatalogProfiler } from "./katalog.mjs";
 import {
   FelMedStatus, fårSkriva, LANKBAS,
   listaProfiler, lasProfil, skapaProfil, taBortProfil,
@@ -103,6 +104,37 @@ function kravSkrivbroms(req) {
     throw new FelMedStatus(429, "Too many writes — max 30 per hour per IP");
 }
 
+// ------------------------------------------------------- automatiskt profilval
+//
+// "auto" betyder: låt servern hitta bästa profil. Signaturerna ger en
+// kortlista på några få kandidater, och först DE mäts på riktigt — en
+// uppskattning räcker inte, för den verkliga vinsten beror på hur ordboken
+// och datat möts. Användarens egna profiler provas alltid, de är få.
+//
+// Returnerar {id, pressadByte} eller null om ingen profil slår ren packning.
+async function valjBastaProfil(objekt) {
+  const kandidater = [
+    ...listaProfiler().map((p) => p.id),
+    ...kortlista(objekt).map((k) => k.id),
+  ];
+  if (!kandidater.length) return null;
+
+  // Referens: vad kostar det utan profil alls? En profil som inte slår det
+  // är inte värd att peka ut.
+  const utan = (await packa(Buffer.from(JSON.stringify(objekt)), "B")).length;
+
+  let bast = null;
+  for (const id of kandidater) {
+    try {
+      const { meta, ordbokVag, jsKod } = lasProfil(id);
+      const buf = await transformera(objekt, meta, jsKod);
+      const n = (await packa(buf, meta.kodek, ordbokVag)).length;
+      if (!bast || n < bast.pressadByte) bast = { id, pressadByte: n, namn: meta.namn };
+    } catch { /* profilen passar inte datat — nästa */ }
+  }
+  return bast && bast.pressadByte < utan ? bast : null;
+}
+
 // ------------------------------------------------------------- payloadbygge
 async function byggPayload({ typ, objekt, text, kodek, profilId, lage }) {
   switch (typ) {
@@ -115,6 +147,12 @@ async function byggPayload({ typ, objekt, text, kodek, profilId, lage }) {
       return { payload: `HZ1:P${kodek}:${base45Koda(pressad)}`, pressadByte: pressad.length };
     }
     case "profil": {
+      if (profilId === "auto") {
+        const b = await valjBastaProfil(objekt);
+        if (!b) throw new FelMedStatus(400,
+          "No profile beats plain compression for this data — use typ \"packad\"");
+        profilId = b.id;
+      }
       const { id, meta, ordbokVag, jsKod } = lasProfil(profilId);
       const buf = await transformera(objekt, meta, jsKod).catch((e) => {
         throw new FelMedStatus(400, `Profile ${id} does not fit this data: ${e.message}`);
@@ -226,6 +264,8 @@ async function apiKoda(req, res) {
     throw new FelMedStatus(400, "ecc must be L, M, Q or H");
   if (!KODEKAR.includes(kodek))
     throw new FelMedStatus(400, "kodek must be B (brotli) or Z (zstd)");
+  if (profil !== null && profil !== "auto" && !/^[A-Z2-9]{6}$/.test(profil))
+    throw new FelMedStatus(400, 'profil must be a 6-character id or "auto"');
 
   let objekt = null;
   if (typ !== "standard") {

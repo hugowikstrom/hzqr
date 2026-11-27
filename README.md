@@ -25,6 +25,27 @@ QR version 32/L, bit-for-bit identical round-trip.
 zstd -19 on JSON), `Z` = zstd -19. The web tool's **Analyze** step measures every
 option — payload actually built, QR encoder actually asked — and recommends one.
 
+### Choosing a profile: automatic, or locked
+
+Pass `profil: "auto"` to `/api/encode` and the server finds the best profile
+itself. Trying all 1000 catalogue profiles would mean 1000 compressions per
+request, so each profile carries a precomputed signature — its key names and
+its most frequent words — and only a shortlist of the best-scoring candidates
+is measured for real. Typical cost: 250–500 ms.
+
+Measured on `testdata/`, automatic selection produces payloads **0.9 % smaller
+on average** than locking to the type the document actually is, and never
+larger. It optimises bytes rather than names, so it will happily pick
+`contract-employment-en` for an NDA when that dictionary compresses it better.
+
+Lock instead — `profil: "<ID>"` — when you want every printed code to name the
+same profile regardless of content, which is usually what you want for a
+production run. The web UI offers both in the **Profile** dropdown.
+
+If a document carries a `type` field naming a catalogue type, that profile is
+always measured, however the signature scored it. Number-heavy documents have
+too few words for the signature alone to tell languages apart.
+
 ## Versioned, immutable dictionaries
 
 A brotli raw dictionary is an LZ prefix: back-reference distances are measured

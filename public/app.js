@@ -89,6 +89,8 @@ function ritaAnalys() {
       for (const k of lista.querySelectorAll(".kort")) k.classList.remove("vald");
       kort.classList.add("vald");
       $("lage-ruta").hidden = a.typ !== "packad";
+      $("profil-ruta").hidden = a.typ !== "profil";
+      if (a.typ === "profil") fyllProfilval(a.profil);
       $("koda-val").hidden = false;
       $("koda-val").scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
@@ -96,6 +98,29 @@ function ritaAnalys() {
     lista.appendChild(kort);
   }
   $("analys-resultat").hidden = false;
+}
+
+// Profilval: automatiskt eller låst till ett id. Automatiskt låter servern
+// mäta en kortlista ur katalogens tusen profiler och ta den minsta; låst är
+// till för när man vet vilken typ datat har och vill ha förutsägbara koder
+// (samma profil-id i varje tryckt kod, oavsett hur innehållet varierar).
+function fyllProfilval(forvalt) {
+  const v = $("profil-val");
+  v.innerHTML = "";
+  const auto = document.createElement("option");
+  auto.value = "auto";
+  auto.textContent = t("enc.profileAuto");
+  v.appendChild(auto);
+  for (const a of (senasteAnalys?.alternativ ?? []).filter((x) => x.typ === "profil" && !x.fel)) {
+    const o = document.createElement("option");
+    o.value = a.profil;
+    o.textContent = `${a.profilNamn ?? a.profil} (${a.profil})` +
+      (a.payloadTecken ? ` — ${a.payloadTecken} ${t("unit.chars")}` : "");
+    o.selected = a.profil === forvalt;
+    v.appendChild(o);
+  }
+  v.onchange = () => { valt.profil = v.value; };
+  valt.profil = v.value;
 }
 
 // ----------------------------------------------------------- encode: build QR

@@ -5,6 +5,7 @@
 import { packa } from "./kodek.mjs";
 import { base45Koda } from "./base45.mjs";
 import { listaProfiler, lasProfil, transformera, LANKBAS } from "./profiler.mjs";
+import { kortlista } from "./katalog.mjs";
 
 // ---------------------------------------------------------------- datamått
 export function matData(objekt, originalText) {
@@ -83,7 +84,14 @@ export async function matAlternativ(objekt, originalText, provaEcc) {
                `HZ1:P${k}:${base45Koda(pressad)}`, { kodek: k, zstdByte: pressad.length });
   }
 
-  for (const p of listaProfiler()) {
+  // Användarens egna profiler provas alla (de är få). Ur katalogens 1000
+  // provas bara de signaturen pekar ut — att mäta alla vore 1000 brotli-
+  // körningar per analys.
+  const kandidater = [
+    ...listaProfiler().map((p) => ({ id: p.id, namn: p.namn, egen: true })),
+    ...kortlista(objekt, 4).map((k) => ({ id: k.id, namn: k.typ, egen: false })),
+  ];
+  for (const p of kandidater) {
     try {
       const { meta, ordbokVag, jsKod } = lasProfil(p.id);
       const buf = await transformera(objekt, meta, jsKod);
@@ -91,11 +99,15 @@ export async function matAlternativ(objekt, originalText, provaEcc) {
       const ver = meta.ordbokVersion > 1 ? `.${meta.ordbokVersion}` : "";
       await lagg("profil", `Profile ${p.namn} (${p.id})`,
                  `HZ1:R${meta.kodek}${p.id}${ver}:${base45Koda(pressad)}`,
-                 { profil: p.id, kodek: meta.kodek, ordbokVersion: meta.ordbokVersion });
-    } catch (e) {
-      alternativ.push({ typ: "profil", etikett: `Profile ${p.namn} (${p.id})`,
-                        profil: p.id, fel: `Does not fit this data: ${e.message}`.slice(0, 200),
-                        farPlats: false });
+                 { profil: p.id, profilNamn: p.namn, katalog: !p.egen,
+                   kodek: meta.kodek, ordbokVersion: meta.ordbokVersion });
+    } catch {
+      // En kandidat som inte passar datat tas bort tyst — den kom från en
+      // signaturgissning, inte från ett val användaren gjort.
+      if (p.egen)
+        alternativ.push({ typ: "profil", etikett: `Profile ${p.namn} (${p.id})`,
+                          profil: p.id, profilNamn: p.namn,
+                          fel: "Does not fit this data", farPlats: false });
     }
   }
 

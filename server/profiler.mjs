@@ -11,6 +11,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { packa, korProcess, KODEKAR } from "./kodek.mjs";
 import { schemaKoda, schemaAvkoda, validera, foreslaSchema } from "./schema.mjs";
+import { lasKatalogProfil, ordbokVagKatalog, finnsIKatalogen } from "./katalog.mjs";
 
 const ROT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const DATA = path.join(ROT, "data");
@@ -308,9 +309,10 @@ export async function utokaProfil(id, prover) {
 export function ordbokVagForVersion(id, version) {
   const fil = version <= 1 ? "ordbok.bin" : `ordbok-v${version}.bin`;
   const vag = path.join(PROFILER, id, fil);
-  if (!fs.existsSync(vag))
-    throw new FelMedStatus(404, `Profile ${id} has no dictionary version ${version}`);
-  return vag;
+  if (fs.existsSync(vag)) return vag;
+  const kat = ordbokVagKatalog(id, version);   // katalogprofil?
+  if (kat) return kat;
+  throw new FelMedStatus(404, `Profile ${id} has no dictionary version ${version}`);
 }
 
 export function lasProfil(id) {
@@ -318,7 +320,14 @@ export function lasProfil(id) {
   const dir = path.join(PROFILER, id);
   let meta;
   try { meta = JSON.parse(fs.readFileSync(path.join(dir, "meta.json"), "utf8")); }
-  catch { throw new FelMedStatus(404, `Profile ${id} does not exist`); }
+  catch {
+    // Användarprofilerna först, katalogen sedan. Id-rymden är gemensam och
+    // kollisionsrisken försumbar (6 tecken ur 31), men ordningen gör att en
+    // egen profil alltid vinner över en katalogprofil med samma id.
+    const k = lasKatalogProfil(id);
+    if (k) return k;
+    throw new FelMedStatus(404, `Profile ${id} does not exist`);
+  }
   meta.ordbokVersion = meta.ordbokVersion || 1;
   const ordbokVag = fs.existsSync(path.join(dir, "ordbok.bin"))
     ? ordbokVagForVersion(id, meta.ordbokVersion) : null;
