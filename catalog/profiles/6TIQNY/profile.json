@@ -2,17 +2,17 @@
   "format": "hzqr-profile-1",
   "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "6TIQNY",
-  "slot": 54,
-  "type": "d054-system-xml",
-  "name": "d054-system-xml",
-  "description": "Slot 54: 661 training documents, mostly system-xml; serves 1 held-out kind(s): system-xml",
+  "slot": 34,
+  "type": "d034-system-xml",
+  "name": "d034-system-xml",
+  "description": "Slot 34: 663 training documents, mostly system-xml; serves 1 held-out kind(s): system-xml",
   "codec": "B",
   "schema": null,
   "hasJsCodec": false,
   "jsCodec": null,
   "dictVersion": 1,
   "trainingKinds": {
-    "system-xml": 661
+    "system-xml": 663
   },
   "servesKinds": [
     "system-xml"

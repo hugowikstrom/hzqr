@@ -199,6 +199,38 @@ consequence of the cap, not of the clustering.
   is a compression problem; nothing here speaks to who publishes them or how a
   printed code names one in ten years.
 
+## Leakage audit, and the correction it forced
+
+`08-leakage-audit.py` checks whether the library is general or memorising.
+Three findings, on the harvested corpus:
+
+- **92 byte-identical duplicates**, and one validation document with a
+  byte-identical twin in training.
+- Median token-set similarity between a validation document and its nearest
+  training document of the same kind is 0.35 — healthy — **except** for
+  weather (0.96) and bicycle-share feeds (0.95), which were exactly the two
+  families reporting the largest savings.
+- Two documents compressed below 2 % of source, one of them an RSS feed
+  harvested twice under different URLs: 15,218 B to 24 B at similarity 1.00.
+
+The builder now drops exact duplicates and admits a document to the held-out
+set only when its similarity to every remaining training document is below
+0.90. A family of mutual near-copies therefore produces no held-out documents
+and is reported unevaluable.
+
+| | before | after |
+|---|--:|--:|
+| library | 87 dictionaries, 2.73 MB | 77 dictionaries, 2.40 MB |
+| overall median saving | 31.0 % | **24.8 %** |
+| fraction of oracle reached | 91.7 % | 84.3 % |
+| bicycle-share feeds | 90.7 % | **8.3 %** |
+| weather forecasts | 55.8 % | **unevaluable** (30/30 rejected) |
+| CSV | 11.2 % | 0.0 % |
+| FHIR JSON | 74.4 % | 65.7 % |
+
+Six points of the headline were leakage. Both numbers are kept here on purpose:
+the size of the correction is the useful part.
+
 ## Reproduction
 
 ```sh

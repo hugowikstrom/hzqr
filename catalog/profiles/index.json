@@ -3,7 +3,7 @@
  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
  "generated": "2026-11-27",
  "dictCapBytes": 32768,
- "count": 87,
+ "count": 77,
  "hasSignatures": false,
  "slotField": {
   "bits": 8,
@@ -18,7 +18,7 @@
  "selection": "greedy facility location on held-out measurements; stopped when a dictionary added < 0.0% of the total gain",
  "profiles": [
   {
-   "id": "5XWFPZ",
+   "id": "ZBJJGY",
    "slot": 0,
    "type": "d000-web-openapi",
    "codec": "B",
@@ -26,14 +26,12 @@
    "dictBytes": 32768,
    "hasSchema": false,
    "servesKinds": [
-    "repo-examples",
-    "web-csv",
     "web-openapi",
     "web-openapi-yaml"
    ]
   },
   {
-   "id": "JGH4V2",
+   "id": "YVLI4N",
    "slot": 1,
    "type": "d001-web-plain-text",
    "codec": "B",
@@ -57,56 +55,34 @@
    ]
   },
   {
-   "id": "P35XVK",
+   "id": "T5W4LP",
    "slot": 3,
-   "type": "d003-web-plain-text",
-   "codec": "B",
-   "dictVersion": 1,
-   "dictBytes": 32768,
-   "hasSchema": false,
-   "servesKinds": []
-  },
-  {
-   "id": "QZFEXG",
-   "slot": 4,
-   "type": "d004-fhir-json",
+   "type": "d003-fhir-json",
    "codec": "B",
    "dictVersion": 1,
    "dictBytes": 32768,
    "hasSchema": false,
    "servesKinds": [
-    "fhir-json",
-    "fhir-xml"
+    "fhir-json"
    ]
   },
   {
-   "id": "TOPI2Y",
-   "slot": 5,
-   "type": "d005-web-rss-atom",
+   "id": "DZ36RN",
+   "slot": 4,
+   "type": "d004-web-rss-atom",
    "codec": "B",
    "dictVersion": 1,
    "dictBytes": 32768,
    "hasSchema": false,
    "servesKinds": [
+    "repo-text",
     "web-rss-atom"
    ]
   },
   {
-   "id": "EMU3FM",
-   "slot": 6,
-   "type": "d006-web-openapi",
-   "codec": "B",
-   "dictVersion": 1,
-   "dictBytes": 32768,
-   "hasSchema": false,
-   "servesKinds": [
-    "web-openapi"
-   ]
-  },
-  {
    "id": "TLT4RY",
-   "slot": 7,
-   "type": "d007-repo-source",
+   "slot": 5,
+   "type": "d005-repo-source",
    "codec": "B",
    "dictVersion": 1,
    "dictBytes": 32768,
@@ -117,19 +93,9 @@
    ]
   },
   {
-   "id": "TTYVPD",
-   "slot": 8,
-   "type": "d008-web-gbfs",
-   "codec": "B",
-   "dictVersion": 1,
-   "dictBytes": 32768,
-   "hasSchema": false,
-   "servesKinds": []
-  },
-  {
-   "id": "YUATCB",
-   "slot": 9,
-   "type": "d009-web-markdown-doc",
+   "id": "3PDLEE",
+   "slot": 6,
+   "type": "d006-web-markdown-doc",
    "codec": "B",
    "dictVersion": 1,
    "dictBytes": 32768,
@@ -141,8 +107,8 @@
   },
   {
    "id": "YXDJBF",
-   "slot": 10,
-   "type": "d010-web-wikipedia",
+   "slot": 7,
+   "type": "d007-web-wikipedia",
    "codec": "B",
    "dictVersion": 1,
    "dictBytes": 32768,
@@ -152,9 +118,9 @@
    ]
   },
   {
-   "id": "NADUU3",
-   "slot": 11,
-   "type": "d011-system-xml",
+   "id": "2YMDF2",
+   "slot": 8,
+   "type": "d008-web-gbfs",
    "codec": "B",
    "dictVersion": 1,
    "dictBytes": 32768,
@@ -162,47 +128,9 @@
    "servesKinds": []
   },
   {
-   "id": "4H2J72",
-   "slot": 12,
-   "type": "d012-web-rss-atom",
-   "codec": "B",
-   "dictVersion": 1,
-   "dictBytes": 32768,
-   "hasSchema": false,
-   "servesKinds": [
-    "web-csv",
-    "web-rss-atom"
-   ]
-  },
-  {
-   "id": "JHOA3S",
-   "slot": 13,
-   "type": "d013-catalog-docs",
-   "codec": "B",
-   "dictVersion": 1,
-   "dictBytes": 32768,
-   "hasSchema": false,
-   "servesKinds": [
-    "catalog-docs",
-    "repo-examples"
-   ]
-  },
-  {
-   "id": "MC3TX2",
-   "slot": 14,
-   "type": "d014-web-ical",
-   "codec": "B",
-   "dictVersion": 1,
-   "dictBytes": 32768,
-   "hasSchema": false,
-   "servesKinds": [
-    "web-ical"
-   ]
-  },
-  {
-   "id": "IN7K35",
-   "slot": 15,
-   "type": "d015-web-plain-text",
+   "id": "P35XVK",
+   "slot": 9,
+   "type": "d009-web-plain-text",
    "codec": "B",
    "dictVersion": 1,
    "dictBytes": 32768,
@@ -210,6 +138,74 @@
    "servesKinds": [
     "web-plain-text"
    ]
+  },
+  {
+   "id": "JHOA3S",
+   "slot": 10,
+   "type": "d010-catalog-docs",
+   "codec": "B",
+   "dictVersion": 1,
+   "dictBytes": 32768,
+   "hasSchema": false,
+   "servesKinds": [
+    "repo-examples"
+   ]
+  },
+  {
+   "id": "IN7K35",
+   "slot": 11,
+   "type": "d011-web-plain-text",
+   "codec": "B",
+   "dictVersion": 1,
+   "dictBytes": 32768,
+   "hasSchema": false,
+   "servesKinds": [
+    "web-plain-text"
+   ]
+  },
+  {
+   "id": "WLF2JU",
+   "slot": 12,
+   "type": "d012-system-xml",
+   "codec": "B",
+   "dictVersion": 1,
+   "dictBytes": 32768,
+   "hasSchema": false,
+   "servesKinds": []
+  },
+  {
+   "id": "MIQWV6",
+   "slot": 13,
+   "type": "d013-web-openapi",
+   "codec": "B",
+   "dictVersion": 1,
+   "dictBytes": 32768,
+   "hasSchema": false,
+   "servesKinds": [
+    "web-openapi"
+   ]
+  },
+  {
+   "id": "N7APAR",
+   "slot": 14,
+   "type": "d014-web-csv-core",
+   "codec": "B",
+   "dictVersion": 1,
+   "dictBytes": 32768,
+   "hasSchema": false,
+   "servesKinds": [
+    "web-csv-core"
+   ]
+  },
+  {
+   "id": "MLGHVS",
+   "slot": 15,
+   "type": "d015-fhir-json",
+   "codec": "B",
+   "dictVersion": 1,
+   "dictBytes": 32768,
+   "hasSchema": false,
+   "servesKinds": []
   },
   {
    "id": "A7WMYB",
@@ -224,126 +220,72 @@
    ]
   },
   {
-   "id": "MLGHVS",
+   "id": "VIAA6V",
    "slot": 17,
-   "type": "d017-fhir-json",
-   "codec": "B",
-   "dictVersion": 1,
-   "dictBytes": 32768,
-   "hasSchema": false,
-   "servesKinds": []
-  },
-  {
-   "id": "FFNS44",
-   "slot": 18,
-   "type": "d018-web-json-schema",
+   "type": "d017-web-rss-atom",
    "codec": "B",
    "dictVersion": 1,
    "dictBytes": 32768,
    "hasSchema": false,
    "servesKinds": [
+    "web-rss-atom"
+   ]
+  },
+  {
+   "id": "YHMKFN",
+   "slot": 18,
+   "type": "d018-fhir-json",
+   "codec": "B",
+   "dictVersion": 1,
+   "dictBytes": 32768,
+   "hasSchema": false,
+   "servesKinds": [
+    "repo-examples"
+   ]
+  },
+  {
+   "id": "YKOXK6",
+   "slot": 19,
+   "type": "d019-web-openapi",
+   "codec": "B",
+   "dictVersion": 1,
+   "dictBytes": 32768,
+   "hasSchema": false,
+   "servesKinds": [
+    "web-openapi",
     "web-openapi-yaml"
    ]
   },
   {
    "id": "WO2ZPZ",
-   "slot": 19,
-   "type": "d019-web-placeholder-comment",
+   "slot": 20,
+   "type": "d020-web-placeholder-comment",
    "codec": "B",
    "dictVersion": 1,
    "dictBytes": 18417,
    "hasSchema": false,
    "servesKinds": [
+    "web-placeholder-comment",
     "web-placeholder-user"
    ]
   },
   {
-   "id": "RYULNE",
-   "slot": 20,
-   "type": "d020-web-toml-yaml",
+   "id": "7PIH4C",
+   "slot": 21,
+   "type": "d021-web-toml-yaml",
    "codec": "B",
    "dictVersion": 1,
    "dictBytes": 32768,
    "hasSchema": false,
    "servesKinds": [
+    "web-pypi",
     "web-toml-yaml"
    ]
   },
   {
-   "id": "V3WDTK",
-   "slot": 21,
-   "type": "d021-system-xml",
-   "codec": "B",
-   "dictVersion": 1,
-   "dictBytes": 32768,
-   "hasSchema": false,
-   "servesKinds": [
-    "system-xml"
-   ]
-  },
-  {
-   "id": "67SSZG",
+   "id": "SEUU3F",
    "slot": 22,
-   "type": "d022-fhir-xml",
-   "codec": "B",
-   "dictVersion": 1,
-   "dictBytes": 32768,
-   "hasSchema": false,
-   "servesKinds": []
-  },
-  {
-   "id": "YHMKFN",
-   "slot": 23,
-   "type": "d023-fhir-json",
-   "codec": "B",
-   "dictVersion": 1,
-   "dictBytes": 32768,
-   "hasSchema": false,
-   "servesKinds": [
-    "fhir-json"
-   ]
-  },
-  {
-   "id": "E2V37S",
-   "slot": 24,
-   "type": "d024-web-markdown-web",
-   "codec": "B",
-   "dictVersion": 1,
-   "dictBytes": 32768,
-   "hasSchema": false,
-   "servesKinds": [
-    "web-markdown-web"
-   ]
-  },
-  {
-   "id": "76YCWA",
-   "slot": 25,
-   "type": "d025-web-gbfs",
-   "codec": "B",
-   "dictVersion": 1,
-   "dictBytes": 32768,
-   "hasSchema": false,
-   "servesKinds": [
-    "web-gbfs"
-   ]
-  },
-  {
-   "id": "QSP2V4",
-   "slot": 26,
-   "type": "d026-web-rss-atom",
-   "codec": "B",
-   "dictVersion": 1,
-   "dictBytes": 32768,
-   "hasSchema": false,
-   "servesKinds": [
-    "repo-text",
-    "web-rss-atom"
-   ]
-  },
-  {
-   "id": "5MPYNY",
-   "slot": 27,
-   "type": "d027-web-geojson",
+   "type": "d022-web-geojson",
    "codec": "B",
    "dictVersion": 1,
    "dictBytes": 32768,
@@ -353,9 +295,9 @@
    ]
   },
   {
-   "id": "YOZQ3Y",
-   "slot": 28,
-   "type": "d028-fhir-json",
+   "id": "BF76J4",
+   "slot": 23,
+   "type": "d023-web-gbfs",
    "codec": "B",
    "dictVersion": 1,
    "dictBytes": 32768,
@@ -363,33 +305,21 @@
    "servesKinds": []
   },
   {
-   "id": "KGYW24",
-   "slot": 29,
-   "type": "d029-web-openapi",
+   "id": "E6GN5U",
+   "slot": 24,
+   "type": "d024-web-ical",
    "codec": "B",
    "dictVersion": 1,
    "dictBytes": 32768,
    "hasSchema": false,
    "servesKinds": [
-    "web-openapi"
+    "web-ical"
    ]
   },
   {
-   "id": "63RSUJ",
-   "slot": 30,
-   "type": "d030-fhir-xml",
-   "codec": "B",
-   "dictVersion": 1,
-   "dictBytes": 32768,
-   "hasSchema": false,
-   "servesKinds": [
-    "fhir-xml"
-   ]
-  },
-  {
-   "id": "P5WC6F",
-   "slot": 31,
-   "type": "d031-web-plain-text",
+   "id": "LJT4RN",
+   "slot": 25,
+   "type": "d025-web-plain-text",
    "codec": "B",
    "dictVersion": 1,
    "dictBytes": 32768,
@@ -399,9 +329,21 @@
    ]
   },
   {
-   "id": "75QUBW",
-   "slot": 32,
-   "type": "d032-catalog-docs",
+   "id": "6KGHBZ",
+   "slot": 26,
+   "type": "d026-fhir-xml",
+   "codec": "B",
+   "dictVersion": 1,
+   "dictBytes": 32768,
+   "hasSchema": false,
+   "servesKinds": [
+    "fhir-xml"
+   ]
+  },
+  {
+   "id": "ORT5ID",
+   "slot": 27,
+   "type": "d027-catalog-docs",
    "codec": "B",
    "dictVersion": 1,
    "dictBytes": 32768,
@@ -413,8 +355,8 @@
   },
   {
    "id": "VULACA",
-   "slot": 33,
-   "type": "d033-web-svg",
+   "slot": 28,
+   "type": "d028-web-svg",
    "codec": "B",
    "dictVersion": 1,
    "dictBytes": 32768,
@@ -424,9 +366,22 @@
    ]
   },
   {
-   "id": "C4D3YM",
-   "slot": 34,
-   "type": "d034-web-json-schema",
+   "id": "4H2J72",
+   "slot": 29,
+   "type": "d029-web-rss-atom",
+   "codec": "B",
+   "dictVersion": 1,
+   "dictBytes": 32768,
+   "hasSchema": false,
+   "servesKinds": [
+    "web-csv",
+    "web-rss-atom"
+   ]
+  },
+  {
+   "id": "PV627V",
+   "slot": 30,
+   "type": "d030-web-rss-atom",
    "codec": "B",
    "dictVersion": 1,
    "dictBytes": 32768,
@@ -434,45 +389,9 @@
    "servesKinds": []
   },
   {
-   "id": "MIJEPH",
-   "slot": 35,
-   "type": "d035-fhir-json",
-   "codec": "B",
-   "dictVersion": 1,
-   "dictBytes": 32768,
-   "hasSchema": false,
-   "servesKinds": [
-    "web-placeholder-user"
-   ]
-  },
-  {
-   "id": "XEKKT2",
-   "slot": 36,
-   "type": "d036-web-json-schema",
-   "codec": "B",
-   "dictVersion": 1,
-   "dictBytes": 32768,
-   "hasSchema": false,
-   "servesKinds": [
-    "web-json-schema"
-   ]
-  },
-  {
-   "id": "ATZWL2",
-   "slot": 37,
-   "type": "d037-web-gbfs",
-   "codec": "B",
-   "dictVersion": 1,
-   "dictBytes": 32768,
-   "hasSchema": false,
-   "servesKinds": [
-    "web-gbfs"
-   ]
-  },
-  {
-   "id": "UZRCSA",
-   "slot": 38,
-   "type": "d038-system-xml",
+   "id": "VUTV5G",
+   "slot": 31,
+   "type": "d031-fhir-xml",
    "codec": "B",
    "dictVersion": 1,
    "dictBytes": 32768,
@@ -481,8 +400,8 @@
   },
   {
    "id": "ZI5MKX",
-   "slot": 39,
-   "type": "d039-repo-examples",
+   "slot": 32,
+   "type": "d032-repo-examples",
    "codec": "B",
    "dictVersion": 1,
    "dictBytes": 32768,
@@ -492,170 +411,19 @@
    ]
   },
   {
-   "id": "DWFR3J",
-   "slot": 40,
-   "type": "d040-fhir-xml",
+   "id": "DR7BS6",
+   "slot": 33,
+   "type": "d033-fhir-xml",
    "codec": "B",
    "dictVersion": 1,
    "dictBytes": 32768,
-   "hasSchema": false,
-   "servesKinds": []
-  },
-  {
-   "id": "WK6FPH",
-   "slot": 41,
-   "type": "d041-web-gbfs",
-   "codec": "B",
-   "dictVersion": 1,
-   "dictBytes": 32768,
-   "hasSchema": false,
-   "servesKinds": [
-    "web-gbfs"
-   ]
-  },
-  {
-   "id": "6LDT3T",
-   "slot": 42,
-   "type": "d042-system-xml",
-   "codec": "B",
-   "dictVersion": 1,
-   "dictBytes": 32768,
-   "hasSchema": false,
-   "servesKinds": [
-    "system-xml"
-   ]
-  },
-  {
-   "id": "LXDH52",
-   "slot": 43,
-   "type": "d043-system-xml",
-   "codec": "B",
-   "dictVersion": 1,
-   "dictBytes": 32768,
-   "hasSchema": false,
-   "servesKinds": [
-    "system-xml"
-   ]
-  },
-  {
-   "id": "2WZJ5M",
-   "slot": 44,
-   "type": "d044-fhir-json",
-   "codec": "B",
-   "dictVersion": 1,
-   "dictBytes": 32768,
-   "hasSchema": false,
-   "servesKinds": [
-    "web-csv",
-    "web-csv-core"
-   ]
-  },
-  {
-   "id": "WLBFJX",
-   "slot": 45,
-   "type": "d045-catalog-docs",
-   "codec": "B",
-   "dictVersion": 1,
-   "dictBytes": 32768,
-   "hasSchema": false,
-   "servesKinds": [
-    "repo-testdata"
-   ]
-  },
-  {
-   "id": "CUONAT",
-   "slot": 46,
-   "type": "d046-web-markdown-web",
-   "codec": "B",
-   "dictVersion": 1,
-   "dictBytes": 32768,
-   "hasSchema": false,
-   "servesKinds": []
-  },
-  {
-   "id": "ORT5ID",
-   "slot": 47,
-   "type": "d047-catalog-docs",
-   "codec": "B",
-   "dictVersion": 1,
-   "dictBytes": 32768,
-   "hasSchema": false,
-   "servesKinds": [
-    "catalog-docs",
-    "repo-testdata"
-   ]
-  },
-  {
-   "id": "C2RH3K",
-   "slot": 48,
-   "type": "d048-web-json-schema",
-   "codec": "B",
-   "dictVersion": 1,
-   "dictBytes": 32768,
-   "hasSchema": false,
-   "servesKinds": [
-    "web-json-schema"
-   ]
-  },
-  {
-   "id": "QREC2Y",
-   "slot": 49,
-   "type": "d049-catalog-docs",
-   "codec": "B",
-   "dictVersion": 1,
-   "dictBytes": 32768,
-   "hasSchema": false,
-   "servesKinds": [
-    "catalog-docs",
-    "repo-examples"
-   ]
-  },
-  {
-   "id": "QNEXIL",
-   "slot": 50,
-   "type": "d050-web-gbfs",
-   "codec": "B",
-   "dictVersion": 1,
-   "dictBytes": 32768,
-   "hasSchema": false,
-   "servesKinds": []
-  },
-  {
-   "id": "Y2NDWM",
-   "slot": 51,
-   "type": "d051-web-markdown-web",
-   "codec": "B",
-   "dictVersion": 1,
-   "dictBytes": 32768,
-   "hasSchema": false,
-   "servesKinds": []
-  },
-  {
-   "id": "6G5I4H",
-   "slot": 52,
-   "type": "d052-web-gbfs",
-   "codec": "B",
-   "dictVersion": 1,
-   "dictBytes": 32768,
-   "hasSchema": false,
-   "servesKinds": [
-    "web-gbfs"
-   ]
-  },
-  {
-   "id": "NHTUS2",
-   "slot": 53,
-   "type": "d053-web-ical",
-   "codec": "B",
-   "dictVersion": 1,
-   "dictBytes": 6481,
    "hasSchema": false,
    "servesKinds": []
   },
   {
    "id": "6TIQNY",
-   "slot": 54,
-   "type": "d054-system-xml",
+   "slot": 34,
+   "type": "d034-system-xml",
    "codec": "B",
    "dictVersion": 1,
    "dictBytes": 32768,
@@ -665,147 +433,9 @@
    ]
   },
   {
-   "id": "VY6SLS",
-   "slot": 55,
-   "type": "d055-fhir-xml",
-   "codec": "B",
-   "dictVersion": 1,
-   "dictBytes": 32768,
-   "hasSchema": false,
-   "servesKinds": []
-  },
-  {
-   "id": "AZLXTC",
-   "slot": 56,
-   "type": "d056-web-markdown-doc",
-   "codec": "B",
-   "dictVersion": 1,
-   "dictBytes": 32768,
-   "hasSchema": false,
-   "servesKinds": [
-    "web-markdown-doc"
-   ]
-  },
-  {
-   "id": "KZ7XJP",
-   "slot": 57,
-   "type": "d057-catalog-docs",
-   "codec": "B",
-   "dictVersion": 1,
-   "dictBytes": 32768,
-   "hasSchema": false,
-   "servesKinds": []
-  },
-  {
-   "id": "D363SG",
-   "slot": 58,
-   "type": "d058-web-plain-text",
-   "codec": "B",
-   "dictVersion": 1,
-   "dictBytes": 32768,
-   "hasSchema": false,
-   "servesKinds": [
-    "web-plain-text"
-   ]
-  },
-  {
-   "id": "VHLHXE",
-   "slot": 59,
-   "type": "d059-web-gbfs",
-   "codec": "B",
-   "dictVersion": 1,
-   "dictBytes": 32768,
-   "hasSchema": false,
-   "servesKinds": []
-  },
-  {
-   "id": "FWCL3U",
-   "slot": 60,
-   "type": "d060-catalog-docs",
-   "codec": "B",
-   "dictVersion": 1,
-   "dictBytes": 32768,
-   "hasSchema": false,
-   "servesKinds": [
-    "catalog-docs",
-    "repo-testdata"
-   ]
-  },
-  {
-   "id": "7JS2F6",
-   "slot": 61,
-   "type": "d061-fhir-json",
-   "codec": "B",
-   "dictVersion": 1,
-   "dictBytes": 32768,
-   "hasSchema": false,
-   "servesKinds": [
-    "fhir-json"
-   ]
-  },
-  {
-   "id": "TMGM3M",
-   "slot": 62,
-   "type": "d062-web-json-schema",
-   "codec": "B",
-   "dictVersion": 1,
-   "dictBytes": 32768,
-   "hasSchema": false,
-   "servesKinds": []
-  },
-  {
-   "id": "3Y7QZT",
-   "slot": 63,
-   "type": "d063-web-ical",
-   "codec": "B",
-   "dictVersion": 1,
-   "dictBytes": 32768,
-   "hasSchema": false,
-   "servesKinds": [
-    "web-ical"
-   ]
-  },
-  {
-   "id": "SDXTFM",
-   "slot": 64,
-   "type": "d064-catalog-docs",
-   "codec": "B",
-   "dictVersion": 1,
-   "dictBytes": 32768,
-   "hasSchema": false,
-   "servesKinds": [
-    "catalog-docs",
-    "repo-testdata"
-   ]
-  },
-  {
-   "id": "PV627V",
-   "slot": 65,
-   "type": "d065-web-rss-atom",
-   "codec": "B",
-   "dictVersion": 1,
-   "dictBytes": 32768,
-   "hasSchema": false,
-   "servesKinds": [
-    "web-rss-atom"
-   ]
-  },
-  {
-   "id": "GPJCOY",
-   "slot": 66,
-   "type": "d066-catalog-docs",
-   "codec": "B",
-   "dictVersion": 1,
-   "dictBytes": 32768,
-   "hasSchema": false,
-   "servesKinds": [
-    "catalog-docs"
-   ]
-  },
-  {
-   "id": "RAADZG",
-   "slot": 67,
-   "type": "d067-web-markdown-web",
+   "id": "CUONAT",
+   "slot": 35,
+   "type": "d035-web-markdown-web",
    "codec": "B",
    "dictVersion": 1,
    "dictBytes": 32768,
@@ -815,21 +445,68 @@
    ]
   },
   {
-   "id": "GGWBAU",
-   "slot": 68,
-   "type": "d068-repo-examples",
+   "id": "Q2OP2G",
+   "slot": 36,
+   "type": "d036-web-markdown-doc",
    "codec": "B",
    "dictVersion": 1,
    "dictBytes": 32768,
    "hasSchema": false,
    "servesKinds": [
-    "repo-examples"
+    "web-markdown-doc",
+    "web-openapi-yaml"
    ]
   },
   {
-   "id": "UGQQTG",
-   "slot": 69,
-   "type": "d069-fhir-json",
+   "id": "JGH4V2",
+   "slot": 37,
+   "type": "d037-web-plain-text",
+   "codec": "B",
+   "dictVersion": 1,
+   "dictBytes": 32768,
+   "hasSchema": false,
+   "servesKinds": [
+    "web-plain-text"
+   ]
+  },
+  {
+   "id": "QPWAJN",
+   "slot": 38,
+   "type": "d038-web-gbfs",
+   "codec": "B",
+   "dictVersion": 1,
+   "dictBytes": 32768,
+   "hasSchema": false,
+   "servesKinds": [
+    "web-gbfs"
+   ]
+  },
+  {
+   "id": "2DYGPO",
+   "slot": 39,
+   "type": "d039-web-json-schema",
+   "codec": "B",
+   "dictVersion": 1,
+   "dictBytes": 32768,
+   "hasSchema": false,
+   "servesKinds": []
+  },
+  {
+   "id": "75QUBW",
+   "slot": 40,
+   "type": "d040-catalog-docs",
+   "codec": "B",
+   "dictVersion": 1,
+   "dictBytes": 32768,
+   "hasSchema": false,
+   "servesKinds": [
+    "repo-testdata"
+   ]
+  },
+  {
+   "id": "DJA6AA",
+   "slot": 41,
+   "type": "d041-fhir-json",
    "codec": "B",
    "dictVersion": 1,
    "dictBytes": 32768,
@@ -839,9 +516,48 @@
    ]
   },
   {
-   "id": "O7BLSU",
-   "slot": 70,
-   "type": "d070-web-markdown-doc",
+   "id": "QREC2Y",
+   "slot": 42,
+   "type": "d042-catalog-docs",
+   "codec": "B",
+   "dictVersion": 1,
+   "dictBytes": 32768,
+   "hasSchema": false,
+   "servesKinds": [
+    "catalog-docs",
+    "repo-examples"
+   ]
+  },
+  {
+   "id": "R5ZTD5",
+   "slot": 43,
+   "type": "d043-fhir-json",
+   "codec": "B",
+   "dictVersion": 1,
+   "dictBytes": 32768,
+   "hasSchema": false,
+   "servesKinds": [
+    "fhir-json",
+    "fhir-xml",
+    "system-xml"
+   ]
+  },
+  {
+   "id": "H4G2TS",
+   "slot": 44,
+   "type": "d044-system-xml",
+   "codec": "B",
+   "dictVersion": 1,
+   "dictBytes": 32768,
+   "hasSchema": false,
+   "servesKinds": [
+    "system-xml"
+   ]
+  },
+  {
+   "id": "Y2NDWM",
+   "slot": 45,
+   "type": "d045-web-markdown-web",
    "codec": "B",
    "dictVersion": 1,
    "dictBytes": 32768,
@@ -849,9 +565,216 @@
    "servesKinds": []
   },
   {
-   "id": "TBVOPY",
-   "slot": 71,
-   "type": "d071-web-ical",
+   "id": "NHTUS2",
+   "slot": 46,
+   "type": "d046-web-ical",
+   "codec": "B",
+   "dictVersion": 1,
+   "dictBytes": 6481,
+   "hasSchema": false,
+   "servesKinds": []
+  },
+  {
+   "id": "P4FS2S",
+   "slot": 47,
+   "type": "d047-web-json-schema",
+   "codec": "B",
+   "dictVersion": 1,
+   "dictBytes": 32768,
+   "hasSchema": false,
+   "servesKinds": [
+    "web-json-schema"
+   ]
+  },
+  {
+   "id": "CDSRHM",
+   "slot": 48,
+   "type": "d048-web-markdown-doc",
+   "codec": "B",
+   "dictVersion": 1,
+   "dictBytes": 32768,
+   "hasSchema": false,
+   "servesKinds": [
+    "web-markdown-doc"
+   ]
+  },
+  {
+   "id": "7DTVFV",
+   "slot": 49,
+   "type": "d049-web-openapi",
+   "codec": "B",
+   "dictVersion": 1,
+   "dictBytes": 32768,
+   "hasSchema": false,
+   "servesKinds": [
+    "web-csv",
+    "web-openapi"
+   ]
+  },
+  {
+   "id": "2A3JPM",
+   "slot": 50,
+   "type": "d050-web-ical",
+   "codec": "B",
+   "dictVersion": 1,
+   "dictBytes": 6685,
+   "hasSchema": false,
+   "servesKinds": []
+  },
+  {
+   "id": "KZ7XJP",
+   "slot": 51,
+   "type": "d051-catalog-docs",
+   "codec": "B",
+   "dictVersion": 1,
+   "dictBytes": 32768,
+   "hasSchema": false,
+   "servesKinds": []
+  },
+  {
+   "id": "4K2THN",
+   "slot": 52,
+   "type": "d052-fhir-json",
+   "codec": "B",
+   "dictVersion": 1,
+   "dictBytes": 32768,
+   "hasSchema": false,
+   "servesKinds": [
+    "fhir-json"
+   ]
+  },
+  {
+   "id": "SDXTFM",
+   "slot": 53,
+   "type": "d053-catalog-docs",
+   "codec": "B",
+   "dictVersion": 1,
+   "dictBytes": 32768,
+   "hasSchema": false,
+   "servesKinds": [
+    "catalog-docs",
+    "repo-testdata"
+   ]
+  },
+  {
+   "id": "GPJCOY",
+   "slot": 54,
+   "type": "d054-catalog-docs",
+   "codec": "B",
+   "dictVersion": 1,
+   "dictBytes": 32768,
+   "hasSchema": false,
+   "servesKinds": [
+    "catalog-docs"
+   ]
+  },
+  {
+   "id": "GGWBAU",
+   "slot": 55,
+   "type": "d055-repo-examples",
+   "codec": "B",
+   "dictVersion": 1,
+   "dictBytes": 32768,
+   "hasSchema": false,
+   "servesKinds": [
+    "catalog-docs",
+    "repo-examples"
+   ]
+  },
+  {
+   "id": "QMEKSI",
+   "slot": 56,
+   "type": "d056-web-placeholder-comment",
+   "codec": "B",
+   "dictVersion": 1,
+   "dictBytes": 17366,
+   "hasSchema": false,
+   "servesKinds": [
+    "web-placeholder-user"
+   ]
+  },
+  {
+   "id": "53EV75",
+   "slot": 57,
+   "type": "d057-web-gbfs",
+   "codec": "B",
+   "dictVersion": 1,
+   "dictBytes": 32768,
+   "hasSchema": false,
+   "servesKinds": [
+    "web-gbfs"
+   ]
+  },
+  {
+   "id": "2LCRHF",
+   "slot": 58,
+   "type": "d058-web-markdown-web",
+   "codec": "B",
+   "dictVersion": 1,
+   "dictBytes": 32768,
+   "hasSchema": false,
+   "servesKinds": []
+  },
+  {
+   "id": "H5D36D",
+   "slot": 59,
+   "type": "d059-web-gbfs",
+   "codec": "B",
+   "dictVersion": 1,
+   "dictBytes": 32768,
+   "hasSchema": false,
+   "servesKinds": [
+    "web-gbfs"
+   ]
+  },
+  {
+   "id": "TA6NUO",
+   "slot": 60,
+   "type": "d060-fhir-xml",
+   "codec": "B",
+   "dictVersion": 1,
+   "dictBytes": 32768,
+   "hasSchema": false,
+   "servesKinds": [
+    "fhir-xml"
+   ]
+  },
+  {
+   "id": "NMIXNP",
+   "slot": 61,
+   "type": "d061-fhir-json",
+   "codec": "B",
+   "dictVersion": 1,
+   "dictBytes": 32768,
+   "hasSchema": false,
+   "servesKinds": []
+  },
+  {
+   "id": "LISXMD",
+   "slot": 62,
+   "type": "d062-fhir-json",
+   "codec": "B",
+   "dictVersion": 1,
+   "dictBytes": 32768,
+   "hasSchema": false,
+   "servesKinds": []
+  },
+  {
+   "id": "HQIT7N",
+   "slot": 63,
+   "type": "d063-web-json-schema",
+   "codec": "B",
+   "dictVersion": 1,
+   "dictBytes": 32768,
+   "hasSchema": false,
+   "servesKinds": [
+    "web-json-schema"
+   ]
+  },
+  {
+   "id": "P6C67U",
+   "slot": 64,
+   "type": "d064-web-ical",
    "codec": "B",
    "dictVersion": 1,
    "dictBytes": 32768,
@@ -861,7 +784,83 @@
    ]
   },
   {
-   "id": "KE7SRA",
+   "id": "7HY2R5",
+   "slot": 65,
+   "type": "d065-web-json-schema",
+   "codec": "B",
+   "dictVersion": 1,
+   "dictBytes": 32768,
+   "hasSchema": false,
+   "servesKinds": [
+    "web-json-schema"
+   ]
+  },
+  {
+   "id": "RYULNE",
+   "slot": 66,
+   "type": "d066-web-toml-yaml",
+   "codec": "B",
+   "dictVersion": 1,
+   "dictBytes": 32768,
+   "hasSchema": false,
+   "servesKinds": [
+    "web-toml-yaml"
+   ]
+  },
+  {
+   "id": "UUB3VC",
+   "slot": 67,
+   "type": "d067-web-markdown-doc",
+   "codec": "B",
+   "dictVersion": 1,
+   "dictBytes": 32768,
+   "hasSchema": false,
+   "servesKinds": [
+    "web-markdown-doc"
+   ]
+  },
+  {
+   "id": "FDN3ES",
+   "slot": 68,
+   "type": "d068-web-json-schema",
+   "codec": "B",
+   "dictVersion": 1,
+   "dictBytes": 32768,
+   "hasSchema": false,
+   "servesKinds": []
+  },
+  {
+   "id": "AEDUCH",
+   "slot": 69,
+   "type": "d069-web-csv",
+   "codec": "B",
+   "dictVersion": 1,
+   "dictBytes": 32768,
+   "hasSchema": false,
+   "servesKinds": []
+  },
+  {
+   "id": "EWESOR",
+   "slot": 70,
+   "type": "d070-catalog-docs",
+   "codec": "B",
+   "dictVersion": 1,
+   "dictBytes": 32768,
+   "hasSchema": false,
+   "servesKinds": []
+  },
+  {
+   "id": "QEKQ2N",
+   "slot": 71,
+   "type": "d071-fhir-json",
+   "codec": "B",
+   "dictVersion": 1,
+   "dictBytes": 32768,
+   "hasSchema": false,
+   "servesKinds": []
+  },
+  {
+   "id": "PCGXTX",
    "slot": 72,
    "type": "d072-web-json-schema",
    "codec": "B",
@@ -873,166 +872,52 @@
    ]
   },
   {
-   "id": "QMEKSI",
+   "id": "B4NCKG",
    "slot": 73,
    "type": "d073-web-placeholder-comment",
    "codec": "B",
    "dictVersion": 1,
-   "dictBytes": 17366,
+   "dictBytes": 14497,
    "hasSchema": false,
-   "servesKinds": [
-    "web-placeholder-user"
-   ]
+   "servesKinds": []
   },
   {
-   "id": "MBKXHW",
+   "id": "4WJH4Q",
    "slot": 74,
-   "type": "d074-web-rss-atom",
-   "codec": "B",
-   "dictVersion": 1,
-   "dictBytes": 32768,
-   "hasSchema": false,
-   "servesKinds": []
-  },
-  {
-   "id": "AIF2MZ",
-   "slot": 75,
-   "type": "d075-web-wikipedia",
+   "type": "d074-web-json-schema",
    "codec": "B",
    "dictVersion": 1,
    "dictBytes": 32768,
    "hasSchema": false,
    "servesKinds": [
-    "web-wikipedia"
-   ]
-  },
-  {
-   "id": "YSADUF",
-   "slot": 76,
-   "type": "d076-fhir-json",
-   "codec": "B",
-   "dictVersion": 1,
-   "dictBytes": 32768,
-   "hasSchema": false,
-   "servesKinds": []
-  },
-  {
-   "id": "7PIH4C",
-   "slot": 77,
-   "type": "d077-web-toml-yaml",
-   "codec": "B",
-   "dictVersion": 1,
-   "dictBytes": 32768,
-   "hasSchema": false,
-   "servesKinds": [
-    "web-toml-yaml"
-   ]
-  },
-  {
-   "id": "FLXAO7",
-   "slot": 78,
-   "type": "d078-web-placeholder-comment",
-   "codec": "B",
-   "dictVersion": 1,
-   "dictBytes": 15888,
-   "hasSchema": false,
-   "servesKinds": [
-    "web-placeholder-user"
-   ]
-  },
-  {
-   "id": "EWESOR",
-   "slot": 79,
-   "type": "d079-catalog-docs",
-   "codec": "B",
-   "dictVersion": 1,
-   "dictBytes": 32768,
-   "hasSchema": false,
-   "servesKinds": []
-  },
-  {
-   "id": "HJSOTM",
-   "slot": 80,
-   "type": "d080-web-openapi",
-   "codec": "B",
-   "dictVersion": 1,
-   "dictBytes": 32768,
-   "hasSchema": false,
-   "servesKinds": [
-    "web-openapi",
-    "web-openapi-yaml",
-    "web-pypi"
-   ]
-  },
-  {
-   "id": "XBATFB",
-   "slot": 81,
-   "type": "d081-web-placeholder-comment",
-   "codec": "B",
-   "dictVersion": 1,
-   "dictBytes": 13265,
-   "hasSchema": false,
-   "servesKinds": []
-  },
-  {
-   "id": "XXZS7C",
-   "slot": 82,
-   "type": "d082-web-csv",
-   "codec": "B",
-   "dictVersion": 1,
-   "dictBytes": 32768,
-   "hasSchema": false,
-   "servesKinds": [
-    "web-csv"
-   ]
-  },
-  {
-   "id": "NZDJBB",
-   "slot": 83,
-   "type": "d083-fhir-xml",
-   "codec": "B",
-   "dictVersion": 1,
-   "dictBytes": 32768,
-   "hasSchema": false,
-   "servesKinds": [
-    "fhir-xml"
+    "web-json-schema"
    ]
   },
   {
    "id": "NDF7V7",
-   "slot": 84,
-   "type": "d084-repo-markdown",
+   "slot": 75,
+   "type": "d075-repo-markdown",
    "codec": "B",
    "dictVersion": 1,
    "dictBytes": 7204,
    "hasSchema": false,
    "servesKinds": [
-    "repo-markdown"
+    "repo-markdown",
+    "web-csv"
    ]
   },
   {
    "id": "Y6TFNA",
-   "slot": 85,
-   "type": "d085-web-placeholder-comment",
+   "slot": 76,
+   "type": "d076-web-placeholder-comment",
    "codec": "B",
    "dictVersion": 1,
    "dictBytes": 32768,
    "hasSchema": false,
    "servesKinds": [
     "web-placeholder-comment",
-    "web-placeholder-post"
-   ]
-  },
-  {
-   "id": "JBEF42",
-   "slot": 86,
-   "type": "d086-web-weather",
-   "codec": "B",
-   "dictVersion": 1,
-   "dictBytes": 32768,
-   "hasSchema": false,
-   "servesKinds": [
-    "web-weather"
+    "web-placeholder-post",
+    "web-placeholder-user"
    ]
   }
  ]

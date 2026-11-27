@@ -1,0 +1,894 @@
+<?xml version="1.0" encoding="UTF-8"?><ValueSet xmlns="http://hl7.org/fhir">
+  <id value="example-intensional"/>
+  <meta>
+    <profile value="http://hl7.org/fhir/StructureDefinition/shareablevalueset"/>
+  
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+  <text>
+    <status value="generated"/>
+    <div xmlns="http://www.w3.org/1999/xhtml">
+      <p>Value set "LOINC Codes for Cholesterol": This is an example value set that includes 
+        all the  codes for serum cholesterol from LOINC v2.36.</p>
+      <p>Developed by: FHIR project team (example)</p>
+      <p>Published for testing on 13-June 2012</p>
+      <p>This value set includes all the LOINC codes in LOINC Part Concept Cholesterol | Bld-Ser-Plas (LP43571-6), except for 5932-9 Cholesterol [Presence] in Blood by Test strip</p>
+      <p>This content from LOINC® is copyright © 1995 Regenstrief Institute, Inc. and the LOINC Committee, and available at no cost under the license at http://loinc.org/terms-of-use</p>
+    </div>
+  </text>
+<!--    
+	  for this example, we use a real URI, since this example does have a canonical address
+		at which it's posted. Alternatively, We could have used an OID, or a UUID    -->
+  <url value="http://hl7.org/fhir/ValueSet/example-intensional"/>
+<!--    an imaginary identifier. This is a non FHIR identifier - might be used in a 
+	  v2 context (though you always need to translate namespaces for v2)    -->
+  <identifier>
+    <system value="http://acme.com/identifiers/valuesets"/>
+    <value value="loinc-cholesterol-ext"/>
+  </identifier>
+<!--    for version, we are going to simply use the day of publication. This is also 
+    arbitrary - whatever is here is what people use to refer to the version. 
+    Could also be a UUID too    -->
+  <version value="20150622"/>
+<!--    set of loinc codes for cholesterol for LONC 2.36    -->
+  <name value="LOINC Codes for Cholesterol in Serum/Plasma"/>
+  <status value="draft"/>
+  <experimental value="true"/>
+  <date value="2015-06-22"/>
+  <publisher value="HL7 International"/>
+  <contact>
+    <name value="FHIR project team"/>
+    <telecom>
+      <system value="url"/>
+      <value value="http://hl7.org/fhir"/>
+    </telecom>
+  </contact>
+  <description value="This is an example value set that includes all the LOINC codes for serum/plasma cholesterol from v2.36."/>
+  <copyright value="This content from LOINCÂ® is copyright Â© 1995 Regenstrief Institute, Inc. and the LOINC Committee, and available at no cost under the license at http://loinc.org/terms-of-use"/>
+<!--    
+	  in extensional value sets, it's often done
+    not to specify a locked date, or a version of the
+		code system - we're saying, whatever are the right
+		codes in the version you are using 
+	   -->
+  <compose>
+    <include>
+      <system value="http://loinc.org"/>
+    <!--   
+        instead of listing the codes (see the intensional example)
+			  we do something else: all codes in LOINC part LP43571-6
+				
+				Doing it like this means we can't change the displays (per the 
+				intensional example). 
+				
+				   -->
+      <filter>
+        <property value="parent"/>
+        <op value="="/>
+        <value value="LP43571-6"/>
+      </filter>
+    </include>
+  <!--   
+  		The part LP43571-6 includes the weird code 
+		  5932-9 Cholesterol [Presence] in Blood by Test strip 
+			- we don't want that one. no. 
+		   -->
+    <exclude>
+      <system value="http://loinc.org"/>
+      <concept>
+        <code value="5932-9"/>
+        <display value="Cholesterol [Presence] in Blood by Test strip"/>
+      </concept>
+    </exclude>
+  </compose>
+</ValueSet>
+<?xml version="1.0" encoding="UTF-8"?><CodeSystem xmlns="http://hl7.org/fhir">
+  <id value="example"/>
+  <meta>
+    <profile value="http://hl7.org/fhir/StructureDefinition/shareablecodesystem"/>
+  
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+  <text>
+    <status value="generated"/>
+    <div xmlns="http://www.w3.org/1999/xhtml">
+      <p>CodeSystem "ACME Codes for Cholesterol": This is an example code system that includes 
+        all the codes for serum cholesterol defined by ACME inc.</p>
+      <p>Developed by: FHIR project team (example)</p>
+      <p>Published for testing on 28-Jan 2016</p>
+      <p>This code system defines all the ACME codes for serum cholesterol:</p>
+      <table class="grid">
+        <tr>
+          <td>
+            <b>Code</b>
+          </td>
+          <td>
+            <b>Display</b>
+          </td>
+          <td>
+            <b>Definition</b>
+          </td>
+        </tr>
+        <tr>
+          <td>chol-mmol</td>
+          <td>SChol (mmol/L)</td>
+          <td>Serum Cholesterol, in mmol/L</td>
+        </tr>
+        <tr>
+          <td>chol-mass</td>
+          <td>SChol (mg/L)</td>
+          <td>Serum Cholesterol, in mg/L</td>
+        </tr>
+        <tr>
+          <td>chol</td>
+          <td>SChol</td>
+          <td>Serum Cholesterol</td>
+        </tr>
+      </table>
+    </div>
+  </text>
+  
+<!--    
+	  for this example, we use a real URI, since this example does have a canonical URL
+		at which it's posted. Alternatively, We could have used an OID, or a UUID 
+
+    note that since we give a literal URL here, there's an expectation 
+			that accessing that URL will give some form of representation of 
+			the full code system, or a pointer about how to get more information. 
+	
+			This is not an absolute requirement, but it may be enforced by some 
+			servers - for instance, the HL7 valueset registry will.    -->
+  <url value="http://hl7.org/fhir/CodeSystem/example"/>
+<!--    an imaginary identifier. This is a non FHIR identifier - might be used in a 
+	  v2 context (though you always need to translate namespaces for v2)    -->
+  <identifier>
+    <system value="http://acme.com/identifiers/codesystems"/>
+    <value value="internal-cholesterol-inl"/>
+  </identifier>
+<!--    for version, we are going to simply use the day of publication. This is also 
+    arbitrary - whatever is here is what people use to refer to the version. 
+    Could also be a UUID too. Note that you should change the identify of the code 
+    system, not the version, if existing codes are redefined (e.g. don't do that!)   -->
+  <version value="20160128"/>
+
+  <name value="ACMECholCodesBlood"/>
+  <title value="ACME Codes for Cholesterol in Serum/Plasma"/>
+  <status value="draft"/>
+  <experimental value="true"/>
+  <date value="2016-01-28"/>
+  <publisher value="Acme Co"/>
+  <contact>
+    <name value="FHIR project team"/>
+    <telecom>
+      <system value="url"/>
+      <value value="http://hl7.org/fhir"/>
+    </telecom>
+  </contact>
+  <description value="This is an example code system that includes all the ACME codes for serum/plasma cholesterol from v2.36."/>
+  
+  <!--    it's often unstated - are codes case sensitive or not. And 
+       it can be the cause of operational or clinical safety problems. 
+       So FHIR requires that it always be specified.    -->
+  <caseSensitive value="true"/>
+  <content value="complete"/>
+  
+  <!--  filter: Code Systems can define filters that value sets can 
+    use to select sets of codes. Note that value sets can also use
+    properties (see, e.g. the valueset-example-supplement example)
+    and this is always preferred because anything asserted as a 
+    filter in the code system will need custom code to make it work.
+    For this reason, filters are generally only defined in high value 
+    published code systems (unlike this extremely low value example)   -->
+  <filter>
+    <code value="acme-plasma"/>
+    <description value="An internal filter used to select codes that are only used with plasma"/>
+    <operator value="="/>
+    <value value="the value of this filter is either 'true' or 'false'"/>    
+  </filter>
+  
+  <!--    
+			ACME's defined definitions. Note that these are not 
+			*good* definitions - but they are very commonly the kind 
+			of definitions that are encountered in production
+		   -->
+  <concept>
+    <code value="chol-mmol"/>
+    <display value="SChol (mmol/L)"/>
+    <definition value="Serum Cholesterol, in mmol/L"/>
+    <designation>
+      <use>
+        <system value="http://acme.com/config/fhir/codesystems/internal"/>
+        <code value="internal-label"/>
+      </use>
+      <value value="From ACME POC Testing"/>
+    </designation>
+  </concept>
+  <concept>
+    <code value="chol-mass"/>
+    <display value="SChol (mg/L)"/>
+    <definition value="Serum Cholesterol, in mg/L"/>
+    <designation>
+      <use>
+        <system value="http://acme.com/config/fhir/codesystems/internal"/>
+        <code value="internal-label"/>
+      </use>
+      <value value="From Paragon Labs"/>
+    </designation>
+  </concept>
+  <concept>
+    <code value="chol"/>
+    <display value="SChol"/>
+    <definition value="Serum Cholesterol"/>
+    <designation>
+      <use>
+        <system value="http://acme.com/config/fhir/codesystems/internal"/>
+        <code value="internal-label"/>
+      </use>
+      <value value="Obdurate Labs uses this with both kinds of units..."/>
+    </designation>
+  </concept>
+</CodeSystem>
+<?xml version="1.0" encoding="UTF-8"?><ValueSet xmlns="http://hl7.org/fhir">
+	<id value="example-extensional"/>
+	<meta>
+		<!--    shareable value sets are fully described, and can be put in the HL7 registry    -->
+		<profile value="http://hl7.org/fhir/StructureDefinition/shareablevalueset"/>
+	
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+	<text>
+		<status value="generated"/>
+		<div xmlns="http://www.w3.org/1999/xhtml">
+			<p>Value set "LOINC Codes for Cholesterol": This is an example value set that includes 
+        all the  codes for serum cholesterol from LOINC v2.36.</p>
+			<p>Developed by: FHIR project team (example)</p>
+			<p>Published for testing on 13-June 2012</p>
+			<p>This value set includes the following LOINC codes:</p>
+			<ul>
+				<li>14647-2: Cholesterol [Moles/Volume]</li>
+				<li>2093-3: Cholesterol [Mass/Volume]</li>
+				<li>35200-5: Cholesterol [Mass Or Moles/Volume] </li>
+				<li>9342-7: Cholesterol [Percentile]</li>
+			</ul>
+			<p>This content from LOINC® is copyright © 1995 Regenstrief Institute, Inc. and the LOINC Committee, and available at no cost under the license at http://loinc.org/terms-of-use.</p>
+		</div>
+	</text>
+	<!--    
+	  for this example, we use a real URI, since this example does have a canonical address
+		at which it's posted. Alternatively, We could have used an OID, or a UUID.
+ 
+    Mote that this isn't the identifier for the LOINC codes themeselves - they belong to LOINC, and 
+		it has its own identifier. This is the identifier for this set of codes, and that doesn't 
+		change the codes.
+     -->
+	<url value="http://hl7.org/fhir/ValueSet/example-extensional"/>
+	<!--    an imaginary identifier. This is a non FHIR identifier - might be used in a 
+	  v2 context (though you always need to translate namespaces for v2)    -->
+	<identifier>
+		<system value="http://acme.com/identifiers/valuesets"/>
+		<value value="loinc-cholesterol-int"/>
+	</identifier>
+	<!--    for version, we are going to simply use the day of publication. This is also 
+    arbitrary - whatever is here is what people use to refer to the version. 
+    Could also be a UUID too    -->
+	<version value="20150622"/>
+	<!--    set of loinc codes for cholesterol for LONC 2.36    -->
+	<name value="LOINC Codes for Cholesterol in Serum/Plasma"/>
+	<status value="draft"/>
+	<experimental value="true"/>
+	<date value="2015-06-22"/>
+	<publisher value="HL7 International"/>
+	<contact>
+		<name value="FHIR project team"/>
+		<telecom>
+			<system value="url"/>
+			<value value="http://hl7.org/fhir"/>
+		</telecom>
+	</contact>
+	<description value="This is an example value set that includes all the LOINC codes for serum/plasma cholesterol from v2.36."/>
+  <useContext>
+    <code>
+      <system value="http://terminology.hl7.org/CodeSystem/usage-context-type"/>
+      <code value="age"/>
+    </code>
+    <valueQuantity>
+      <value value="18"/>
+      <comparator value="&gt;"/>
+      <unit value="yrs"/>
+      <system value="http://unitsofmeasure.org"/>
+      <code value="a"/>      
+    </valueQuantity>
+  </useContext>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="US"/>
+    </coding>  
+  </jurisdiction>
+  <purpose value="This value set was published by ACME Inc in order to make clear which codes are used for Cholesterol by AcmeClinicals (Adult Ambulatory care support in USA)"/>
+	<copyright value="This content from LOINC ® is copyright © 1995 Regenstrief Institute, Inc. and the LOINC Committee, and available at no cost under the license at http://loinc.org/terms-of-use."/>
+	<compose>
+		<!--     
+	  if we didn't specify the version of LOINC on the include, then
+	  we could specify it implicitly by specifying the locked date for the value set
+		
+		So we show this example here, but it's not actually necessary since we also 
+    have LOINC version. Note: if you do what this example does, and specify both,
+		you better get it right, and specify the current version of LOINC at the time
+     -->
+		<lockedDate value="2012-06-13"/>
+		<!-- 
+    Including inactive codes means that retired and deprecated codes may still be used in the
+    value set
+     -->
+		<inactive value="true"/>
+		<!--    you could have multiple includes, if you wanted to include codes from more than
+     one code system, or include codes with different modes. we don't, in this case    -->
+		<include>
+			<system value="http://loinc.org"/>
+			<version value="2.36"/>
+			<!--    for LOINC, we simply include the listed codes - no subsumption in LOINC    -->
+			<!--    these were selected by hand    -->
+			<concept>
+				<code value="14647-2"/>
+				<!--    
+				  In this value set, we provide our own displays. 
+					
+					You have to be very careful doing this; it's all too 
+					easy to specify a different or lesser meaning, and then
+					people use codes wrongly ()with obvious consequences for clinical safety)
+				
+				  You're allowed to do this in a value set for 2 reasons:
+					  - people do it anyway
+						- it does make sense to remove common text that's fixed in the context
+						
+			    In this case, that's what we're doing here - removing
+					'serum/plasma' from the names, since that's specified in the
+					value set name    -->
+				<display value="Cholesterol [Moles/Volume]"/>
+			</concept>
+			<concept>
+				<code value="2093-3"/>
+				<display value="Cholesterol [Mass/Volume]"/>
+			</concept>
+			<concept>
+				<code value="35200-5"/>
+				<display value="Cholesterol [Mass Or Moles/Volume]"/>
+			</concept>
+			<!--    this is a different kind of code; whether it should be 
+			  in a value set like this is a matter of clinical judgement.
+				it's here in this example value set to raise the question
+				for implementers    -->
+			<concept>
+				<code value="9342-7"/>
+				<display value="Cholesterol [Percentile]"/>
+			</concept>
+		</include>
+	</compose>
+</ValueSet>
+<?xml version="1.0" encoding="UTF-8"?><ValueSet xmlns="http://hl7.org/fhir">
+	<id value="example-expansion"/>
+	<meta>
+		<!--    many expansions are not shareable, but this one is    -->
+		<profile value="http://hl7.org/fhir/StructureDefinition/shareablevalueset"/>
+	
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+	<text>
+		<status value="generated"/>
+		<div xmlns="http://www.w3.org/1999/xhtml">
+			<table class="grid">
+				<tr>
+					<td>http://loinc.org</td>
+					<td>14647-2</td>
+					<td>Cholesterol [Moles/volume] in Serum or Plasma</td>
+				</tr>
+				<tr>
+					<td colspan="3">
+						<b>Additional Cholesterol codes</b>
+					</td>
+				</tr>
+				<tr>
+					<td>http://loinc.org</td>
+					<td>2093-3</td>
+					<td>Cholesterol [Mass/volume] in Serum or Plasma</td>
+				</tr>
+				<tr>
+					<td>http://loinc.org</td>
+					<td>48620-9</td>
+					<td>Cholesterol [Mass/volume] in Serum or Plasma ultracentrifugate</td>
+				</tr>
+				<tr>
+					<td>http://loinc.org</td>
+					<td>9342-7</td>
+					<td>Cholesterol [Percentile]</td>
+				</tr>
+				<tr>
+					<td colspan="3">
+						<b>Cholesterol Ratios</b>
+					</td>
+				</tr>
+				<tr>
+					<td>http://loinc.org</td>
+					<td>2096-6</td>
+					<td>Cholesterol/Triglyceride [Mass Ratio] in Serum or Plasma</td>
+				</tr>
+				<tr>
+					<td>http://loinc.org</td>
+					<td>35200-5</td>
+					<td>Cholesterol/Triglyceride [Mass Ratio] in Serum or Plasma</td>
+				</tr>
+				<tr>
+					<td>http://loinc.org</td>
+					<td>48089-7</td>
+					<td>Cholesterol/Apolipoprotein B [Molar ratio] in Serum or Plasma</td>
+				</tr>
+				<tr>
+					<td>http://loinc.org</td>
+					<td>55838-7</td>
+					<td>Cholesterol/Phospholipid [Molar ratio] in Serum or Plasma</td>
+				</tr>
+			</table>
+		</div>
+	</text>
+	<url value="http://hl7.org/fhir/ValueSet/example-expansion"/>
+	<version value="20150622"/>
+	<name value="LOINC Codes for Cholesterol in Serum/Plasma"/>
+	<status value="draft"/>
+	<experimental value="true"/>
+	<!--    Expansions that are not intended for persistence often do not have 
+   all the metadata. But this one, intended for persistence, does    -->
+	<date value="2015-06-22"/>
+	<publisher value="FHIR Project team"/>
+	<contact>
+		<telecom>
+			<system value="url"/>
+			<value value="http://hl7.org/fhir"/>
+		</telecom>
+	</contact>
+	<description value="This is an example value set that includes all the LOINC codes for serum/plasma cholesterol from v2.36."/>
+	<copyright value="This content from LOINC® is copyright © 1995 Regenstrief Institute, Inc. and the LOINC Committee, and available at no cost under the license at http://loinc.org/terms-of-use."/>
+	<!--    it's optional whether to include the content logical definition, but 
+	  when an expansion is being persisted, it's better to do so (avoids
+		subsequent mystification as to what the intent was)
+	   -->
+	<compose>
+		<include>
+			<system value="http://loinc.org"/>
+			<filter>
+				<property value="parent"/>
+				<op value="="/>
+				<value value="LP43571-6"/>
+			</filter>
+		</include>
+	</compose>
+	<!--   
+  	ok, and now the expansion 
+      -->
+	<expansion>
+		<!--    a reference to the original content - if there is one. Note that 
+		when you store an expansion, there often won't be one    -->
+		<extension url="http://hl7.org/fhir/StructureDefinition/valueset-expansionSource">
+			<valueUri value="http://hl7.org/fhir/ValueSet/example-extensional"/>
+		</extension>
+		<!--    always assigned to any expansion, this is cacheable id    -->
+		<identifier value="urn:uuid:42316ff8-2714-4680-9980-f37a6d1a71bc"/>
+		<!--    this instance of expansion    -->
+		<timestamp value="2015-06-22T13:56:07Z"/>
+		<!--    it's useful to routinely fill out the total    -->
+		<total value="8"/>
+		<!--    providing an offset - implies that this expansion was requested using paging -    -->
+		<offset value="0"/>
+		<!--    
+		  now, parameters that describe how the expansion was generated.
+			These may help with managing caching, or limit its use 
+			(e.g. this expansion was generated for a text filter)    -->
+		<parameter>
+			<!--    for now, parameter names and values are server specific.
+			   it is likely these will be standardised in a future version.
+				 
+				 This example: underlying LOINC version    -->
+			<name value="version"/>
+			<valueString value="2.50"/>
+		</parameter>
+		<!--    and the actual expansion    -->
+		<!--    
+		  this expansion is made as a hierarchy - a preferred code, followed by two 
+			sets of codes categorized by a label. This is to help a human user 
+			navigate the list (e.g. in a picklist)
+			
+			Note that the hierarchy might not have anything to do with the
+			definitions of the codes (e.g. could be divided into common and less common)
+			
+			Building a hierarchy like this is not explicitly specified in a standard value set,
+			but may be controlled by extensions, the expansion profile, or just performed
+			by the expansion service.
+		   -->
+		<contains>
+			<system value="http://loinc.org"/>
+			<!--    
+				the version can be specified for either the expansion, or
+				each individual codes. Technically, these aren't quite the same 
+				thing, but it would be pretty weird for them to differ using LOINC
+			   -->
+			<version value="2.50"/>
+			<code value="14647-2"/>
+			<display value="Cholesterol [Moles/volume] in Serum or Plasma"/>
+		</contains>
+		<contains>
+			<abstract value="true"/>
+			<display value="Cholesterol codes"/>
+			<contains>
+				<system value="http://loinc.org"/>
+				<version value="2.50"/>
+				<code value="2093-3"/>
+				<display value="Cholesterol [Mass/volume] in Serum or Plasma"/>
+			</contains>
+			<contains>
+				<system value="http://loinc.org"/>
+				<version value="2.50"/>
+				<code value="48620-9"/>
+				<display value="Cholesterol [Mass/volume] in Serum or Plasma ultracentrifugate"/>
+			</contains>
+			<contains>
+				<system value="http://loinc.org"/>
+				<version value="2.50"/>
+				<code value="9342-7"/>
+				<display value="Cholesterol [Percentile]"/>
+			</contains>
+		</contains>
+		<contains>
+			<abstract value="true"/>
+			<display value="Cholesterol Ratios"/>
+			<contains>
+				<system value="http://loinc.org"/>
+				<version value="2.50"/>
+				<code value="2096-6"/>
+				<display value="Cholesterol/Triglyceride [Mass Ratio] in Serum or Plasma"/>
+			</contains>
+			<contains>
+				<system value="http://loinc.org"/>
+				<version value="2.50"/>
+				<code value="35200-5"/>
+				<display value="Cholesterol/Triglyceride [Mass Ratio] in Serum or Plasma"/>
+			</contains>
+			<contains>
+				<system value="http://loinc.org"/>
+				<version value="2.50"/>
+				<code value="48089-7"/>
+				<display value="Cholesterol/Apolipoprotein B [Molar ratio] in Serum or Plasma"/>
+			</contains>
+			<contains>
+				<system value="http://loinc.org"/>
+				<version value="2.50"/>
+				<code value="55838-7"/>
+				<display value="Cholesterol/Phospholipid [Molar ratio] in Serum or Plasma"/>
+			</contains>
+		</contains>
+	</expansion>
+</ValueSet>
+{
+  "resourceType": "ValueSet",
+  "id": "security-role-type",
+  "meta": {
+    "lastUpdated": "2019-11-01T09:29:23.356+11:00",
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/shareablevalueset"
+    ]
+  },
+  "text": {
+    "status": "generated",
+    "div": "\u003cdiv xmlns\u003d\"http://www.w3.org/1999/xhtml\"\u003e This valueset contains various security role codes. \u003c/div\u003e"
+  },
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/valueset-extensible",
+      "valueBoolean": true
+    },
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-wg",
+      "valueCode": "vocab"
+    },
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-standards-status",
+      "valueCode": "trial-use"
+    },
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-fmm",
+      "valueInteger": 2
+    }
+  ],
+  "url": "http://hl7.org/fhir/ValueSet/security-role-type",
+  "identifier": [
+    {
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:oid:2.16.840.1.113883.4.642.3.978"
+    }
+  ],
+  "version": "4.0.1",
+  "name": "SecurityRoleType",
+  "title": "SecurityRoleType",
+  "status": "draft",
+  "experimental": false,
+  "date": "2017-07-28T18:00:00+01:00",
+  "publisher": "HL7 (FHIR Project)",
+  "contact": [
+    {
+      "telecom": [
+        {
+          "system": "url",
+          "value": "http://hl7.org/fhir"
+        },
+        {
+          "system": "email",
+          "value": "fhir@lists.hl7.org"
+        }
+      ]
+    }
+  ],
+  "description": "This example FHIR value set is comprised of example Actor Type codes, which can be used to value FHIR agents, actors, and other role         elements such as those specified in financial transactions. The FHIR Actor value set is based on    DICOM Audit Message, C402;   ASTM Standard, E1762-95 [2013]; selected codes and          derived actor roles from HL7 RoleClass OID 2.16.840.1.113883.5.110;    HL7 Role Code 2.16.840.1.113883.5.111, including AgentRoleType;          HL7 ParticipationType OID: 2.16.840.1.113883.5.90; and    HL7 ParticipationFunction codes OID: 2.16.840.1.113883.5.88.           This value set includes, by reference, role codes from external code systems: NUCC Health Care Provider Taxonomy OID: 2.16.840.1.113883.6.101;          North American Industry Classification System [NAICS]OID: 2.16.840.1.113883.6.85; IndustryClassificationSystem 2.16.840.1.113883.1.11.16039;          and US Census Occupation Code OID: 2.16.840.1.113883.6.243 for relevant recipient or custodian codes not included in this value set.            If no source is indicated in the definition comments, then these are example FHIR codes.          It can be extended with appropriate roles described by SNOMED as well as those described in the HL7 Role Based Access Control Catalog and the          HL7 Healthcare (Security and Privacy) Access Control Catalog.            In Role-Based Access Control (RBAC), permissions are operations on an object that a user wishes to access. Permissions are grouped into roles.          A role characterizes the functions a user is allowed to perform. Roles are assigned to users. If the user\u0027s role has the appropriate permissions          to access an object, then that user is granted access to the object. FHIR readily enables RBAC, as FHIR Resources are object types and the CRUDE          events (the FHIR equivalent to permissions in the RBAC scheme) are operations on those objects.          In Attribute-Based Access Control (ABAC), a user requests to perform operations on objects. That user\u0027s access request is granted or denied          based on a set of access control policies that are specified in terms of attributes and conditions. FHIR readily enables ABAC, as instances of          a Resource in FHIR (again, Resources are object types) can have attributes associated with them. These attributes include security tags,          environment conditions, and a host of user and object characteristics, which are the same attributes as those used in ABAC. Attributes help          define the access control policies that determine the operations a user may perform on a Resource (in FHIR) or object (in ABAC). For example,          a tag (or attribute) may specify that the identified Resource (object) is not to be further disclosed without explicit consent from the patient.",
+  "copyright": "This is an example FHIR value set based on ASTM Standard, E1762-95 (2013) HL7 RoleClass OID 2.16.840.1.113883.5.110,          HL7 Role Code 2.16.840.1.113883.5.111, HL7 ParticipationType OID: 2.16.840.1.113883.5.90, HL7 ParticipationFunction codes at OID: 2.16.840.1.113883.5.88,          and HL7 Security and Privacy Domain Analysis Model roles classes.   These codes are excerpted from Digital Imaging and Communications in Medicine (DICOM) Standard, Part 16: Content Mapping Resource, Copyright © 2011 by the National Electrical Manufacturers Association.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/contractsignertypecodes",
+        "concept": [
+          {
+            "code": "AMENDER"
+          },
+          {
+            "code": "COAUTH"
+          },
+          {
+            "code": "CONT"
+          },
+          {
+            "code": "EVTWIT"
+          },
+          {
+            "code": "PRIMAUTH"
+          },
+          {
+            "code": "REVIEWER"
+          },
+          {
+            "code": "SOURCE"
+          },
+          {
+            "code": "TRANS"
+          },
+          {
+            "code": "VALID"
+          },
+          {
+            "code": "VERF"
+          }
+        ]
+      },
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-RoleClass",
+        "concept": [
+          {
+            "code": "AFFL"
+          },
+          {
+            "code": "AGNT"
+          },
+          {
+            "code": "ASSIGNED"
+          },
+          {
+            "code": "CLAIM"
+          },
+          {
+            "code": "COVPTY"
+          },
+          {
+            "code": "DEPEN"
+          },
+          {
+            "code": "ECON"
+          },
+          {
+            "code": "EMP"
+          },
+          {
+            "code": "GUARD"
+          },
+          {
+            "code": "INVSBJ"
+          },
+          {
+            "code": "NAMED"
+          },
+          {
+            "code": "NOK"
+          },
+          {
+            "code": "PAT"
+          },
+          {
+            "code": "PROV"
+          },
+          {
+            "code": "NOT"
+          }
+        ]
+      },
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+        "concept": [
+          {
+            "code": "CLASSIFIER"
+          },
+          {
+            "code": "CONSENTER"
+          },
+          {
+            "code": "CONSWIT"
+          },
+          {
+            "code": "COPART"
+          },
+          {
+            "code": "DECLASSIFIER"
+          },
+          {
+            "code": "DELEGATEE"
+          },
+          {
+            "code": "DELEGATOR"
+          },
+          {
+            "code": "DOWNGRDER"
+          },
+          {
+            "code": "DPOWATT"
+          },
+          {
+            "code": "EXCEST"
+          },
+          {
+            "code": "GRANTEE"
+          },
+          {
+            "code": "GRANTOR"
+          },
+          {
+            "code": "GT"
+          },
+          {
+            "code": "GUADLTM"
+          },
+          {
+            "code": "HPOWATT"
+          },
+          {
+            "code": "INTPRTER"
+          },
+          {
+            "code": "POWATT"
+          },
+          {
+            "code": "RESPRSN"
+          },
+          {
+            "code": "SPOWATT"
+          }
+        ]
+      },
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+        "filter": [
+          {
+            "property": "concept",
+            "op": "is-a",
+            "value": "_CitizenRoleType"
+          }
+        ]
+      },
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ParticipationFunction",
+        "concept": [
+          {
+            "code": "AUCG"
+          },
+          {
+            "code": "AULR"
+          },
+          {
+            "code": "AUTM"
+          },
+          {
+            "code": "AUWA"
+          },
+          {
+            "code": "PROMSK"
+          }
+        ]
+      },
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ParticipationType",
+        "concept": [
+          {
+            "code": "AUT"
+          },
+          {
+            "code": "CST"
+          },
+          {
+            "code": "INF"
+          },
+          {
+            "code": "IRCP"
+          },
+          {
+            "code": "LA"
+          },
+          {
+            "code": "IRCP"
+          },
+          {
+            "code": "TRC"
+          },
+          {
+            "code": "WIT"
+          }
+        ]
+      },
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/extra-security-role-type"
+      },
+      {
+        "system": "http://dicom.nema.org/resources/ontology/DCM",
+        "concept": [
+          {
+            "code": "110150"
+          },
+          {
+            "code": "110151"
+          },
+          {
+            "code": "110152"
+          },
+          {
+            "code": "110153"
+          },
+          {
+            "code": "110154"
+          },
+          {
+            "code": "110155"
+          }
+        ]
+      }
+    ]
+  }
+}
+{
+  "resourceType": "ValueSet",
+  "id": "example-hierarchical",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/shareablevalueset"
+    ]
+  },
+  "text": {
+    "status": "generated",
+    "div": "\u003cdiv xmlns\u003d\"http://www.w3.org/1999/xhtml\"\u003e\n     \u003ctable class\u003d\"grid\"\u003e\n      \u003ctr\u003e\u003ctd/\u003e\u003ctd\u003e(Most common)\u003c/td\u003e\u003c/tr\u003e\n      \u003ctr\u003e\u003ctd\u003e..login\u003c/td\u003e\u003ctd\u003eLogin Required\u003c/td\u003e\u003c/tr\u003e\n      \u003ctr\u003e\u003ctd\u003e..conflict\u003c/td\u003e\u003ctd\u003eEdit Version Conflict\u003c/td\u003e\u003c/tr\u003e\n      \u003ctr\u003e\u003ctd\u003eprocessing\u003c/td\u003e\u003ctd\u003eProcessing Failure\u003c/td\u003e\u003c/tr\u003e\n      \u003ctr\u003e\u003ctd\u003e..duplicate\u003c/td\u003e\u003ctd\u003eDuplicate\u003c/td\u003e\u003c/tr\u003e\n      \u003ctr\u003e\u003ctd\u003e..not-found\u003c/td\u003e\u003ctd\u00

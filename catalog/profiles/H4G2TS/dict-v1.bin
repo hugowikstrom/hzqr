@@ -1,0 +1,808 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  SPDX-License-Identifier: LGPL-2.1-or-later
+  SPDX-FileCopyrightText: 2024 GNOME Foundation, Inc.
+-->
+<schemalist gettext-domain="gsettings-desktop-schemas">
+  <schema id="org.gnome.desktop.screen-time-limits" path="/org/gnome/desktop/screen-time-limits/">
+    <key name="history-enabled" type="b">
+      <summary>Enable screen time history</summary>
+      <description>
+        Enable basic screen time functionality, recording usage data for viewing history.
+      </description>
+      <default>true</default>
+    </key>
+
+    <key name="daily-limit-enabled" type="b">
+      <summary>Enable daily screen time limit</summary>
+      <description>Enable imposing a screen time limit on the user, as set in “daily-limit-seconds”.</description>
+      <default>false</default>
+    </key>
+
+    <key name="daily-limit-seconds" type="u">
+      <summary>Daily screen time limit</summary>
+      <description>The limit on the amount of daily screen time the user is allowed, in seconds.</description>
+      <default>28800</default>
+      <range min="10"/>
+    </key>
+
+    <key name="grayscale" type="b">
+      <summary>Grayscale once limit is reached</summary>
+      <description>Whether to make the screen grayscale once the user’s screen time limit is reached.</description>
+      <default>true</default>
+    </key>
+  </schema>
+</schemalist>
+
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Copyright (C) 2011, Nokia <ivan.frade@nokia.com>
+
+This library is free software; you can redistribute it and/or
+modify it under the terms of the GNU Lesser General Public
+License as published by the Free Software Foundation; either
+version 2.1 of the License, or (at your option) any later version.
+
+This library is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+Lesser General Public License for more details.
+
+You should have received a copy of the GNU Lesser General Public
+License along with this library; if not, write to the
+Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor,
+Boston, MA  02110-1301, USA.
+-->
+<schemalist>
+  <schema id="org.freedesktop.Tracker3.FTS" path="/org/freedesktop/tracker/fts/" gettext-domain="tracker-miners">
+
+    <key name="enable-stemmer" type="b">
+      <summary>Enable stemmer</summary>
+      <description>This setting is deprecated</description>
+      <default>false</default>
+    </key>
+
+    <key name="enable-unaccent" type="b">
+      <summary>Enable unaccent</summary>
+      <description>This setting is deprecated</description>
+      <default>true</default>
+    </key>
+
+    <key name="ignore-numbers" type="b">
+      <summary>Ignore numbers</summary>
+      <description>This setting is deprecated</description>
+      <default>true</default>
+    </key>
+
+  </schema>
+</schemalist>
+
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Copyright (C) 2011, Nokia <ivan.frade@nokia.com>
+
+This library is free software; you can redistribute it and/or
+modify it under the terms of the GNU Lesser General Public
+License as published by the Free Software Foundation; either
+version 2.1 of the License, or (at your option) any later version.
+
+This library is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+Lesser General Public License for more details.
+
+You should have received a copy of the GNU Lesser General Public
+License along with this library; if not, write to the
+Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor,
+Boston, MA  02110-1301, USA.
+-->
+<schemalist>
+  <schema id="org.freedesktop.Tracker3.Extract" path="/org/freedesktop/tracker/extract/" gettext-domain="tracker-miners">
+    <key name="max-bytes" type="i">
+      <summary>Max bytes to extract</summary>
+      <description>Maximum number of UTF-8 bytes to extract.</description>
+      <range min="0" max="10485760"/>
+      <default>1048576</default>
+    </key>
+
+    <key name="text-allowlist" type="as">
+      <summary>Text file allowlist</summary>
+      <description>Filename patterns for plain text documents that should be indexed</description>
+      <default>[ '*.txt', '*.md', '*.mdwn' ]</default>
+    </key>
+
+
+    <key name="wait-for-miner-fs" type="b">
+      <summary>Wait for FS miner to be done before extracting</summary>
+      <description>When true, tracker-extract will wait for tracker-miner-fs to be done crawling before extracting meta-data. This option is useful on constrained environment where it is important to list files as fast as possible and can wait to get meta-data later.</description>
+      <default>false</default>
+    </key>
+  </schema>
+</schemalist>
+
+<schemalist>
+  <schema gettext-domain="evolution-data-server" id="org.gnome.evolution.shell.network-config" path="/org/gnome/evolution/shell/network-config/">
+
+    <!-- This entire schema is deprecated.  Network proxy settings are
+         integrated into the ESource framework and are written to disk
+         as plain text key files.
+    -->
+
+    <key name="proxy-type" type="i">
+      <default>0</default>
+      <summary>(Deprecated) Proxy type to use</summary>
+      <description>This key was deprecated in version 3.12 and should no longer be used.  Proxy settings are now integrated into Evolution-Data-Server’s account system.  See the ESourceProxy API documentation for details.</description>
+    </key>
+    <key name="use-http-proxy" type="b">
+      <default>false</default>
+      <summary>(Deprecated) Whether to use http-proxy</summary>
+      <description>This key was deprecated in version 3.12 and should no longer be used.  Proxy settings are now integrated into Evolution-Data-Server’s account system.  See the ESourceProxy API documentation for details.</description>
+    </key>
+    <key name="use-authentication" type="b">
+      <default>false</default>
+      <summary>(Deprecated) Whether proxy server requires authentication</summary>
+      <description>This key was deprecated in version 3.12 and should no longer be used.  Proxy settings are now integrated into Evolution-Data-Server’s account system.  See the ESourceProxy API documentation for details.</description>
+    </key>
+    <key name="http-host" type="s">
+      <default>''</default>
+      <summary>(Deprecated) Host name for HTTP requests</summary>
+      <description>This key was deprecated in version 3.12 and should no longer be used.  Proxy settings are now integrated into Evolution-Data-Server’s account system.  See the ESourceProxy API documentation for details.</description>
+    </key>
+    <key name="http-port" type="i">
+      <default>0</default>
+      <summary>(Deprecated) Port number for HTTP requests</summary>
+      <description>This key was deprecated in version 3.12 and should no longer be used.  Proxy settings are now integrated into Evolution-Data-Server’s account system.  See the ESourceProxy API documentation for details.</description>
+    </key>
+    <key name="authentication-user" type="s">
+      <default>''</default>
+      <summary>(Deprecated) Proxy authentication user name</summary>
+      <description>This key was deprecated in version 3.12 and should no longer be used.  Proxy settings are now integrated into Evolution-Data-Server’s account system.  See the ESourceProxy API documentation for details.</description>
+    </key>
+    <key name="authentication-password" type="s">
+      <default>''</default>
+      <summary>(Deprecated) Proxy authentication password</summary>
+      <description>This key was deprecated in version 3.12 and should no longer be used.  Proxy settings are now integrated into Evolution-Data-Server’s account system.  See the ESourceProxy API documentation for details.</description>
+    </key>
+    <key name="ignore-hosts" type="as">
+      <default>[]</default>
+      <summary>(Deprecated) List of hosts to connect to without proxy</summary>
+      <description>This key was deprecated in version 3.12 and should no longer be used.  Proxy settings are now integrated into Evolution-Data-Server’s account system.  See the ESourceProxy API documentation for details.</description>
+    </key>
+    <key name="secure-host" type="s">
+      <default>''</default>
+      <summary>(Deprecated) Host name for HTTPS requests</summary>
+      <description>This key was deprecated in version 3.12 and should no longer be used.  Proxy settings are now integrated into Evolution-Data-Server’s account system.  See the ESourceProxy API documentation for details.</description>
+    </key>
+    <key name="secure-port" type="i">
+      <default>0</default>
+      <summary>(Deprecated) Port number for HTTPS requests</summary>
+      <description>This key was deprecated in version 3.12 and should no longer be used.  Proxy settings are now integrated into Evolution-Data-Server’s account system.  See the ESourceProxy API documentation for details.</description>
+    </key>
+    <key name="socks-host" type="s">
+      <default>''</default>
+      <summary>(Deprecated) Host name for SOCKS requests</summary>
+      <description>This key was deprecated in version 3.12 and should no longer be used.  Proxy settings are now integrated into Evolution-Data-Server’s account system.  See the ESourceProxy API documentation for details.</description>
+    </key>
+    <key name="socks-port" type="i">
+      <default>0</default>
+      <summary>(Deprecated) Port number for SOCKS requests</summary>
+      <description>This key was deprecated in version 3.12 and should no longer be used.  Proxy settings are now integrated into Evolution-Data-Server’s account system.  See the ESourceProxy API documentation for details.</description>
+    </key>
+    <key name="autoconfig-url" type="s">
+      <default>''</default>
+      <summary>(Deprecated) Automatic proxy configuration URL</summary>
+      <description>This key was deprecated in version 3.12 and should no longer be used.  Proxy settings are now integrated into Evolution-Data-Server’s account system.  See the ESourceProxy API documentation for details.</description>
+    </key>
+  </schema>
+</schemalist>
+
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Copyright (C) 2011, Nokia <ivan.frade@nokia.com>
+
+This library is free software; you can redistribute it and/or
+modify it under the terms of the GNU Lesser General Public
+License as published by the Free Software Foundation; either
+version 2.1 of the License, or (at your option) any later version.
+
+This library is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+Lesser General Public License for more details.
+
+You should have received a copy of the GNU Lesser General Public
+License along with this library; if not, write to the
+Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor,
+Boston, MA  02110-1301, USA.
+-->
+<schemalist>
+  <schema id="org.freedesktop.Tracker3.Miner.Files" path="/org/freedesktop/tracker/miner/files/" gettext-domain="tracker-miners">
+    <key name="initial-sleep" type="i">
+      <summary>Initial sleep</summary>
+      <description>This setting is deprecated</description>
+      <range min="0" max="1000"/>
+      <default>15</default>
+    </key>
+
+    <key name="throttle" type="i">
+      <summary>Throttle</summary>
+      <description>This setting is deprecated</description>
+      <range min="0" max="20"/>
+      <default>0</default>
+    </key>
+
+    <key name="low-disk-space-limit" type="i">
+      <summary>Low disk space limit</summary>
+      <description>This setting is deprecated</description>
+      <range min="-1" max="100"/>
+      <default>-1</default>
+    </key>
+
+    <key name="crawling-interval" type="i">
+      <summary>Crawling interval</summary>
+      <description>This setting is deprecated</description>
+      <range min="-2" max="365"/>
+      <default>-1</default>
+    </key>
+
+    <key name="removable-days-threshold" type="i">
+      <summary>Removable devices’ data permanence threshold</summary>
+      <description>This setting is deprecated</description>
+      <range min="0" max="365"/>
+      <default>3</default>
+    </key>
+
+    <key name="enable-monitors" type="b">
+      <summary>Enable monitors</summary>
+      <description>Set to false to completely disable any file monitoring</description>
+      <default>true</default>
+    </key>
+
+    <key name="index-removable-devices" type="b">
+      <summary>Index removable devices</summary>
+      <description>Set to true to enable indexing mounted directories for removable devices.</description>
+      <default>false</default>
+    </key>
+
+    <key name="index-optical-discs" type="b">
+      <summary>Index optical discs</summary>
+      <description>This setting is deprecated</description>
+      <default>false</default>
+    </key>
+
+    <key name="index-on-battery" type="b">
+      <summary>Index when running on battery</summary>
+      <description>This setting is deprecated</description>
+      <default>true</default>
+    </key>
+
+    <key name="index-on-battery-first-time" type="b">
+      <summary>Perform initial indexing when running on battery</summary>
+      <description>This setting is deprecated</description>
+      <default>true</default>
+    </key>
+
+    <key name="index-recursive-directories" type="as">
+      <summary>Directories to index recursively</summary>
+      <!-- Translators: Do NOT translate the directories names in capital. Those
+      are keys used by Tracker. -->
+      <description>
+	List of directories to index recursively, Special values include:
+	‘&amp;DESKTOP’, ‘&amp;DOCUMENTS’, ‘&amp;DOWNLOAD’, ‘&amp;MUSIC’, ‘&amp;PICTURES’,
+	‘&amp;PUBLIC_SHARE’, ‘&amp;TEMPLATES’, ‘&amp;VIDEOS’.
+
+	See /etc/xdg/user-dirs.defaults and $HOME/.config/user-dirs.default
+      </description>
+      <default>[ '$HOME' ]</default>
+    </key>
+
+    <key name="index-single-directories" type="as">
+      <summary>Directories to index non-recursively</summary>
+      <!-- Translators: Do NOT translate the directories names in capital. Those
+      are keys used by Tracker. -->
+      <description>
+	List of directories to index without inspecting subfolders, Special values include:
+	‘&amp;DESKTOP’, ‘&amp;DOCUMENTS’, ‘&amp;DOWNLOAD’, ‘&amp;MUSIC’, ‘&amp;PICTURES’,
+	‘&amp;PUBLIC_SHARE’, ‘&amp;TEMPLATES’, ‘&amp;VIDEOS’.
+
+	See /etc/xdg/user-dirs.defaults and $HOME/.config/user-dirs.default
+      </description>
+      <default>[  ]</default>
+    </key>
+
+    <key name="ignored-files" type="as">
+      <summary>Ignored files</summary>
+      <description>List of file patterns to avoid</description>
+      <default>[ '*~', '*.o', '*.la', '*.lo' , '*.loT', '*.in', '*.m4', '*.rej', '*.gmo', '*.orig', '*.pc', '*.omf', '*.aux', '*.tmp', '*.vmdk', '*.vm*', '*.nvram', '*.part', '*.rcore', '*.lzo', 'autom4te', 'conftest', 'confstat', 'Makefile', 'SCCS', 'ltmain.sh', 'libtool', 'config.status', 'confdefs.h', 'configure', '#*#', '~$*.doc?', '~$*.dot?', '~$*.xls?', '~$*.xlt?', '~$*.xlam', '~$*.ppt?', '~$*.pot?', '~$*.ppam', '~$*.ppsm', '~$*.ppsx', '~$*.vsd?', '~$*.vss?', '~$*.vst?', '*.directory' ]</default>
+    </key>
+
+    <key name="ignored-directories" type="as">
+      <summary>Ignored directories</summary>
+      <description>List of directories to avoid</description>
+      <default>[ 'po', 'CVS', 'core-dumps', 'lost+found' ]</default>
+    </key>
+
+    <key name="ignored-directories-with-content" type="as">
+      <summary>Ignored directories with content</summary>
+      <description>Avoid any directory containing a file blocklisted here</description>
+      <default>[ '.trackerignore', '.git', '.hg', '.nomedia' ]</default>
+    </key>
+  </schema>
+</schemalist>
+
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Copyright © 2010 Christian Persch
+
+  This library is free software; you can redistribute it and/or modify
+  it under the terms of the GNU Lesser General Public License as published by
+  the Free Software Foundation; either version 2.1, or (at your option)
+  any later version.
+
+  This library is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU Lesser General Public License for more details.
+
+  You should have received a copy of the GNU Lesser General Public License
+  along with this library. If not, see <http://www.gnu.org/licenses/>.
+-->
+<schemalist>
+
+  <enum id='org.gtk.Settings.FileChooser.LocationMode'>
+    <value nick='path-bar' value='0'/>
+    <value nick='filename-entry' value='1'/>
+  </enum>
+
+  <enum id='org.gtk.Settings.FileChooser.SortColumn'>
+    <value nick='name' value='0'/>
+    <value nick='size' value='1'/>
+    <value nick='type' value='2'/>
+    <value nick='modified' value='3'/>
+  </enum>
+
+  <enum id='org.gtk.Settings.FileChooser.SortOrder'>
+    <value nick='ascending' value='0'/>
+    <value nick='descending' value='1'/>
+  </enum>
+
+  <enum id='org.gtk.Settings.FileChooser.StartupMode'>
+    <value nick='recent' value='0'/>
+    <value nick='cwd' value='1'/>
+  </enum>
+
+  <enum id='org.gtk.Settings.FileChooser.ClockFormat'>
+    <value nick='24h' value='0'/>
+    <value nick='12h' value='1'/>
+  </enum>
+
+  <enum id='org.gtk.Settings.FileChooser.DateFormat'>
+    <value nick='regular' value='0'/>
+    <value nick='with-time' value='1'/>
+  </enum>
+
+  <enum id='org.gtk.Settings.FileChooser.TypeFormat'>
+    <value nick='mime' value='0'/>
+    <value nick='description' value='1'/>
+    <value nick='category' value='2'/>
+  </enum>
+
+  <schema id='org.gtk.Settings.FileChooser' path='/org/gtk/settings/file-chooser/'>
+    <key name='last-folder-uri' type='s'>
+      <default>""</default>
+    </key>
+    <key name='location-mode' enum='org.gtk.Settings.FileChooser.LocationMode'>
+      <default>'path-bar'</default>
+      <summary>Location mode</summary>
+      <description>
+	Controls whether the file chooser shows just a path bar, or a visible entry
+        for the filename as well, for the benefit of typing-oriented users. The
+        possible values for these modes are "path-bar" and "filename-entry".
+      </description>
+    </key>
+    <key name='show-hidden' type='b'>
+      <default>false</default>
+      <summary>Show hidden files</summary>
+      <description>
+	Controls whether the file chooser shows hidden files or not.
+      </description>
+    </key>
+    <key type="b" name="sort-directories-first">
+      <default>false</default>
+      <summary>Show folders first</summary>
+      <description>
+        If set to true, then folders are shown before files in the list.
+      </description>
+    </key>
+    <key name='expand-folders' type='b'>
+      <default>false</default>
+      <summary>Expand folders</summary>
+      <description>This key is deprecated; do not use it.</description>
+    </key>
+    <key name='show-size-column' type='b'>
+      <default>true</default>
+      <summary>Show file sizes</summary>
+      <description>
+	Controls whether the file chooser shows a column with file sizes.
+      </description>
+    </key>
+    <key name='show-type-column' type='b'>
+      <default>true</default>
+      <summary>Show file types</summary>
+      <description>
+	Controls whether the file chooser shows a column with file types.
+      </description>
+    </key>
+    <key name='sort-column' enum='org.gtk.Settings.FileChooser.SortColumn'>
+      <default>'name'</default>
+      <summary>Sort column</summary>
+      <description>
+	Can be one of "name", "modified", or "size".  It controls
+	which of the columns in the file chooser is used for sorting
+	the list of files.
+      </description>
+    </key>
+    <key name='sort-order' enum='org.gtk.Settings.FileChooser.SortOrder'>
+      <default>'ascending'</default>
+      <summary>Sort order</summary>
+      <description>
+	Can be one of the strings "ascending" or "descending".
+      </description>
+    </key>
+    <key name='window-position' type='(ii)'>
+      <default>(-1, -1)</default>
+      <summary>Window position</summary>
+      <description>
+	The (x, y) coordinates of the upper-left corner of the GtkFileChooserDialog's
+        window.
+      </description>
+    </key>
+    <key name='window-size' type='(ii)'>
+      <default>(-1, -1)</default>
+      <summary>Window size</summary>
+      <description>
+	The size (width, height) of the GtkFileChooserDialog's window, in pixels.
+      </description>
+    </key>
+    <key name='startup-mode' enum='org.gtk.Settings.FileChooser.StartupMode'>
+      <default>'recent'</default>
+      <summary>Startup mode</summary>
+      <description>
+	Either "recent" or "cwd"; controls whether the file chooser
+	starts up showing the list of recently-used files, or the
+	contents of the current working directory.
+      </description>
+    </key>
+    <key name='sidebar-width' type='i'>
+      <default>148</default>
+      <summary>Sidebar width</summary>
+      <description>
+	Width in pixels of the file chooser's places sidebar.
+      </description>
+    </key>
+    <key name="clock-format" enum="org.gtk.Settings.FileChooser.ClockFormat">
+      <default>'24h'</default>
+      <summary>Time format</summary>
+      <description>
+        Whether the time is shown in 24h or 12h format.
+      </description>
+    </key>
+    <key name="date-format" enum="org.gtk.Settings.FileChooser.DateFormat">
+      <default>'regular'</default>
+      <summary>Date format</summary>
+      <description>
+        The amount of detail to show in the Modified column.
+      </description>
+    </key>
+    <key name="type-format" enum="org.gtk.Settings.FileChooser.TypeFormat">
+      <default>'category'</default>
+      <summary>Type format</summary>
+      <description>
+        Different ways to show the 'Type' column information.
+        Example outputs for a video mp4 file:
+        'mime' -> 'video/mp4'
+        'description' -> 'MPEG-4 video'
+        'category' -> 'Video'
+      </description>
+    </key>
+  </schema>
+
+</schemalist>
+
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Copyright © 2010 Christian Persch
+
+  This library is free software; you can redistribute it and/or modify
+  it under the terms of the GNU Lesser General Public License as published by
+  the Free Software Foundation; either version 2.1, or (at your option)
+  any later version.
+
+  This library is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU Lesser General Public License for more details.
+
+  You should have received a copy of the GNU Lesser General Public License
+  along with this library. If not, see <http://www.gnu.org/licenses/>.
+-->
+<schemalist>
+
+  <enum id='org.gtk.gtk4.Settings.FileChooser.LocationMode'>
+    <value nick='path-bar' value='0'/>
+    <value nick='filename-entry' value='1'/>
+  </enum>
+
+  <enum id='org.gtk.gtk4.Settings.FileChooser.SortColumn'>
+    <value nick='name' value='0'/>
+    <value nick='size' value='1'/>
+    <value nick='type' value='2'/>
+    <value nick='modified' value='3'/>
+  </enum>
+
+  <enum id='org.gtk.gtk4.Settings.FileChooser.SortOrder'>
+    <value nick='ascending' value='0'/>
+    <value nick='descending' value='1'/>
+  </enum>
+
+  <enum id='org.gtk.gtk4.Settings.FileChooser.StartupMode'>
+    <value nick='recent' value='0'/>
+    <value nick='cwd' value='1'/>
+  </enum>
+
+  <enum id='org.gtk.gtk4.Settings.FileChooser.ClockFormat'>
+    <value nick='24h' value='0'/>
+    <value nick='12h' value='1'/>
+  </enum>
+
+  <enum id='org.gtk.gtk4.Settings.FileChooser.DateFormat'>
+    <value nick='regular' value='0'/>
+    <value nick='with-time' value='1'/>
+  </enum>
+
+  <enum id='org.gtk.gtk4.Settings.FileChooser.TypeFormat'>
+    <value nick='mime' value='0'/>
+    <value nick='description' value='1'/>
+    <value nick='category' value='2'/>
+  </enum>
+
+  <enum id='org.gtk.gtk4.Settings.FileChooser.ViewType'>
+    <value nick='list' value='0'/>
+    <value nick='grid' value='1'/>
+  </enum>
+
+  <schema id='org.gtk.gtk4.Settings.FileChooser' path='/org/gtk/gtk4/settings/file-chooser/'>
+    <key name='location-mode' enum='org.gtk.gtk4.Settings.FileChooser.LocationMode'>
+      <default>'path-bar'</default>
+      <summary>Location mode</summary>
+      <description>
+	Controls whether the file chooser shows just a path bar, or a visible entry
+        for the filename as well, for the benefit of typing-oriented users. The
+        possible values for these modes are "path-bar" and "filename-entry".
+      </description>
+    </key>
+    <key name='show-hidden' type='b'>
+      <default>false</default>
+      <summary>Show hidden files</summary>
+      <description>
+	Controls whether the file chooser shows hidden files or not.
+      </description>
+    </key>
+    <key type="b" name="sort-directories-first">
+      <default>true</default>
+      <summary>Show folders first</summary>
+      <description>
+        If set to true, then folders are shown before files in the list.
+      </description>
+    </key>
+    <key name='expand-folders' type='b'>
+      <default>false</default>
+      <summary>Expand folders</summary>
+      <description>This key is deprecated; do not use it.</description>
+    </key>
+    <key name='show-size-column' type='b'>
+      <default>true</default>
+      <summary>Show file sizes</summary>
+      <description>
+	Controls whether the file chooser shows a column with file sizes.
+      </description>
+    </key>
+    <key name='show-type-column' type='b'>
+      <default>true</default>
+      <summary>Show file types</summary>
+      <description>
+	Controls whether the file chooser shows a column with file types.
+      </description>
+    </key>
+    <key name='sort-column' enum='org.gtk.gtk4.Settings.FileChooser.SortColumn'>
+      <default>'name'</default>
+      <summary>Sort column</summary>
+      <description>
+	Can be one of "name", "modified", or "size".  It controls
+	which of the columns in the file chooser is used for sorting
+	the list of files.
+      </description>
+    </key>
+    <key name='sort-order' enum='org.gtk.gtk4.Settings.FileChooser.SortOrder'>
+      <default>'ascending'</default>
+      <summary>Sort order</summary>
+      <description>
+	Can be one of the strings "ascending" or "descending".
+      </description>
+    </key>
+    <key name='window-position' type='(ii)'>
+      <default>(-1, -1)</default>
+      <summary>Window position</summary>
+      <description>
+        This key is ignored.
+      </description>
+    </key>
+    <key name='window-size' type='(ii)'>
+      <default>(-1, -1)</default>
+      <summary>Window size</summary>
+      <description>
+	The size (width, height) of the GtkFileChooserDialog's window, in pixels.
+      </description>
+    </key>
+    <key name='startup-mode' enum='org.gtk.gtk4.Settings.FileChooser.StartupMode'>
+      <default>'recent'</default>
+      <summary>Startup mode</summary>
+      <description>
+	Either "recent" or "cwd"; controls whether the file chooser
+	starts up showing the list of recently-used files, or the
+	contents of the current working directory.
+      </description>
+    </key>
+    <key name='sidebar-width' type='i'>
+      <default>-1</default>
+      <summary>Sidebar width</summary>
+      <description>
+	Width in pixels of the file chooser's places sidebar.
+      </description>
+    </key>
+    <key name="clock-format" enum="org.gtk.gtk4.Settings.FileChooser.ClockFormat">
+      <default>'24h'</default>
+      <summary>Time format</summary>
+      <description>
+        Whether the time is shown in 24h or 12h format.
+      </description>
+    </key>
+    <key name="date-format" enum="org.gtk.gtk4.Settings.FileChooser.DateFormat">
+      <default>'regular'</default>
+      <summary>Date format</summary>
+      <description>
+        The amount of detail to show in the Modified column.
+      </description>
+    </key>
+    <key name="type-format" enum="org.gtk.gtk4.Settings.FileChooser.TypeFormat">
+      <default>'category'</default>
+      <summary>Type format</summary>
+      <description>
+        Different ways to show the 'Type' column information.
+        Example outputs for a video mp4 file:
+        'mime' -> 'video/mp4'
+        'description' -> 'MPEG-4 video'
+        'category' -> 'Video'
+      </description>
+    </key>
+    <key name="view-type" enum="org.gtk.gtk4.Settings.FileChooser.ViewType">
+      <default>'list'</default>
+      <summary>View type</summary>
+      <description>
+        Whether the files are shown in a list or in a grid.
+      </description>
+    </key>
+  </schema>
+
+</schemalist>
+
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  SPDX-License-Identifier: LGPL-2.1-or-later
+  SPDX-FileCopyrightText: 2024 GNOME Foundation, Inc.
+-->
+<schemalist gettext-domain="gsettings-desktop-schemas">
+  <schema id="org.gnome.desktop.screen-time-limits" path="/org/gnome/desktop/screen-time-limits/">
+    <key name="history-enabled" type="b">
+      <summary>Enable screen time history</summary>
+      <description>
+        Enable basic screen time functionality, recording usage data for viewing history.
+      </description>
+      <default>true</default>
+    </key>
+
+    <key name="daily-limit-enabled" type="b">
+      <summary>Enable daily screen time limit</summary>
+      <description>Enable imposing a screen time limit on the user, as set in “daily-limit-seconds”.</description>
+      <default>false</default>
+    </key>
+
+    <key name="daily-limit-seconds" type="u">
+      <summary>Daily screen time limit</summary>
+      <description>The limit on the amount of daily screen time the user is allowed, in seconds.</description>
+      <default>28800</default>
+      <range min="10"/>
+    </key>
+
+    <key name="grayscale" type="b">
+      <summary>Grayscale once limit is reached</summary>
+      <description>Whether to make the screen grayscale once the user’s screen time limit is reached.</description>
+      <default>true</default>
+    </key>
+  </schema>
+</schemalist>
+
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Copyright (C) 2011, Nokia <ivan.frade@nokia.com>
+
+This library is free software; you can redistribute it and/or
+modify it under the terms of the GNU Lesser General Public
+License as published by the Free Software Foundation; either
+version 2.1 of the License, or (at your option) any later version.
+
+This library is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+Lesser General Public License for more details.
+
+You should have received a copy of the GNU Lesser General Public
+License along with this library; if not, write to the
+Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor,
+Boston, MA  02110-1301, USA.
+-->
+<schemalist>
+  <schema id="org.freedesktop.Tracker3.FTS" path="/org/freedesktop/tracker/fts/" gettext-domain="tracker-miners">
+
+    <key name="enable-stemmer" type="b">
+      <summary>Enable stemmer</summary>
+      <description>This setting is deprecated</description>
+      <default>false</default>
+    </key>
+
+    <key name="enable-unaccent" type="b">
+      <summary>Enable unaccent</summary>
+      <description>This setting is deprecated</description>
+      <default>true</default>
+    </key>
+
+    <key name="ignore-numbers" type="b">
+      <summary>Ignore numbers</summary>
+      <description>This setting is deprecated</description>
+      <default>true</default>
+    </key>
+
+  </schema>
+</schemalist>
+
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Copyright (C) 2011, Nokia <ivan.frade@nokia.com>
+
+This library is free software; you can redistribute it and/or
+modify it under the terms of the GNU Lesser General Public
+License as published by the Free Software Foundation; either
+version 2.1 of the License, or (at your option) any later version.
+
+This library is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+Lesser General Public License for more details.
+
+You should have received a copy of the GNU Lesser General Public
+License along with this library; if not, write to the
+Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor,
+Boston, MA  02110-1301, USA.
+-->
+<schemalist>
+  <schema id="org.freedesktop.Tracker3.Extract" path="/org/freedesktop/tracker/extract/" gettext-domain="tracker-miners">
+    <key name="max-bytes" type="i">
+      <summary>Max bytes to extract</summary>
+      <description>Maximum number of UTF-8 bytes to extract.</description>
+      <range min="0" max="10485760"/>
+      <default>1048576</default>
+    </key>
+
+    <key name="text-allowlist" type="as">
+      <summary>Text file allowlist</summary>
+      <description>Filename patterns for pl

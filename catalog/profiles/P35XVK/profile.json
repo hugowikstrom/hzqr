@@ -2,20 +2,22 @@
   "format": "hzqr-profile-1",
   "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "P35XVK",
-  "slot": 3,
-  "type": "d003-web-plain-text",
-  "name": "d003-web-plain-text",
-  "description": "Slot 3: 6 training documents, mostly web-plain-text; serves 0 held-out kind(s): none",
+  "slot": 9,
+  "type": "d009-web-plain-text",
+  "name": "d009-web-plain-text",
+  "description": "Slot 9: 5 training documents, mostly web-plain-text; serves 1 held-out kind(s): web-plain-text",
   "codec": "B",
   "schema": null,
   "hasJsCodec": false,
   "jsCodec": null,
   "dictVersion": 1,
   "trainingKinds": {
-    "web-plain-text": 5,
+    "web-plain-text": 4,
     "web-markdown-web": 1
   },
-  "servesKinds": [],
+  "servesKinds": [
+    "web-plain-text"
+  ],
   "dictionaries": [
     {
       "version": 1,

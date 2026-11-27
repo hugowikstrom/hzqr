@@ -1,0 +1,28 @@
+{
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "id": "H4G2TS",
+  "slot": 44,
+  "type": "d044-system-xml",
+  "name": "d044-system-xml",
+  "description": "Slot 44: 7 training documents, mostly system-xml; serves 1 held-out kind(s): system-xml",
+  "codec": "B",
+  "schema": null,
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "trainingKinds": {
+    "system-xml": 7
+  },
+  "servesKinds": [
+    "system-xml"
+  ],
+  "dictionaries": [
+    {
+      "version": 1,
+      "file": "dict-v1.bin",
+      "bytes": 32768
+    }
+  ],
+  "created": "2026-11-27"
+}

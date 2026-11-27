@@ -1,0 +1,28 @@
+{
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "id": "N7APAR",
+  "slot": 14,
+  "type": "d014-web-csv-core",
+  "name": "d014-web-csv-core",
+  "description": "Slot 14: 3 training documents, mostly web-csv-core; serves 1 held-out kind(s): web-csv-core",
+  "codec": "B",
+  "schema": null,
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "trainingKinds": {
+    "web-csv-core": 3
+  },
+  "servesKinds": [
+    "web-csv-core"
+  ],
+  "dictionaries": [
+    {
+      "version": 1,
+      "file": "dict-v1.bin",
+      "bytes": 32768
+    }
+  ],
+  "created": "2026-11-27"
+}

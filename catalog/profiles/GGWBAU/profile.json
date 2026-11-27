@@ -2,10 +2,10 @@
   "format": "hzqr-profile-1",
   "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "GGWBAU",
-  "slot": 68,
-  "type": "d068-repo-examples",
-  "name": "d068-repo-examples",
-  "description": "Slot 68: 6 training documents, mostly repo-examples; serves 1 held-out kind(s): repo-examples",
+  "slot": 55,
+  "type": "d055-repo-examples",
+  "name": "d055-repo-examples",
+  "description": "Slot 55: 6 training documents, mostly repo-examples; serves 2 held-out kind(s): catalog-docs, repo-examples",
   "codec": "B",
   "schema": null,
   "hasJsCodec": false,
@@ -15,6 +15,7 @@
     "repo-examples": 6
   },
   "servesKinds": [
+    "catalog-docs",
     "repo-examples"
   ],
   "dictionaries": [

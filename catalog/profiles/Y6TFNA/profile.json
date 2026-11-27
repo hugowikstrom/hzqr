@@ -2,10 +2,10 @@
   "format": "hzqr-profile-1",
   "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "Y6TFNA",
-  "slot": 85,
-  "type": "d085-web-placeholder-comment",
-  "name": "d085-web-placeholder-comment",
-  "description": "Slot 85: 118 training documents, mostly web-placeholder-comment; serves 2 held-out kind(s): web-placeholder-comment, web-placeholder-post",
+  "slot": 76,
+  "type": "d076-web-placeholder-comment",
+  "name": "d076-web-placeholder-comment",
+  "description": "Slot 76: 118 training documents, mostly web-placeholder-comment; serves 3 held-out kind(s): web-placeholder-comment, web-placeholder-post, web-placeholder-user",
   "codec": "B",
   "schema": null,
   "hasJsCodec": false,
@@ -16,7 +16,8 @@
   },
   "servesKinds": [
     "web-placeholder-comment",
-    "web-placeholder-post"
+    "web-placeholder-post",
+    "web-placeholder-user"
   ],
   "dictionaries": [
     {

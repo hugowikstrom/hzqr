@@ -1,0 +1,737 @@
+<?xml version="1.0" encoding="UTF-8"?><Medication xmlns="http://hl7.org/fhir">
+  <id value="med0321"/>
+  <meta>
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+  <text><status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p><b>Generated Narrative with Details</b></p><p><b>id</b>: med0321</p><p><b>contained</b>: </p><p><b>code</b>: Capecitabine (product) <span>(Details : {SNOMED CT code '108761006' = 'Capecitabine', given as 'Capecitabine (product)'})</span></p><p><b>form</b>: Tablet dose form (qualifier value) <span>(Details : {SNOMED CT code '385055001' = 'Tablet', given as 'Tablet dose form (qualifier value)'})</span></p><h3>Ingredients</h3><table><tr><td>-</td><td><b>Item[x]</b></td><td><b>Strength</b></td></tr><tr><td>*</td><td>id: sub03; Capecitabine (substance) <span>(Details : {SNOMED CT code '386906001' = 'Capecitabine', given as 'Capecitabine (substance)'})</span></td><td>500 mg<span> (Details: UCUM code mg = 'mg')</span>/1 Tablet<span> (Details: SNOMED CT code 385055001 = 'Tablet')</span></td></tr></table></div></text><contained>
+    <Substance>
+      <id value="sub03"/>
+      <code>
+        <coding>
+          <system value="http://snomed.info/sct"/>
+          <code value="386906001"/>
+          <display value="Capecitabine (substance)"/>
+        </coding>
+      </code>
+    </Substance>
+  </contained>
+  <code>
+    <coding>
+      <system value="http://snomed.info/sct"/>
+      <code value="108761006"/>
+      <display value="Capecitabine (product)"/>
+    </coding>
+  </code>
+  
+    <form>
+      <coding>
+        <system value="http://snomed.info/sct"/>
+        <code value="385055001"/>
+        <display value="Tablet dose form (qualifier value)"/>
+      </coding>
+    </form>
+    <ingredient>
+      <itemReference>
+        <reference value="#sub03"/>
+      </itemReference>
+      <strength>
+        <numerator>
+          <value value="500"/>
+          <system value="http://unitsofmeasure.org"/>
+          <code value="mg"/>
+        </numerator>
+        <denominator>
+          <value value="1"/>
+          <unit value="Tablet"/>
+          <system value="http://snomed.info/sct"/>
+          <code value="385055001"/>
+        </denominator>
+      </strength>
+    </ingredient>
+  
+</Medication>
+<?xml version="1.0" encoding="UTF-8"?><Medication xmlns="http://hl7.org/fhir">
+  <id value="med0310"/>
+  <meta>
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+  <text><status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p><b>Generated Narrative with Details</b></p><p><b>id</b>: med0310</p><p><b>contained</b>: </p><p><b>code</b>: Oral Form Oxycodone (product) <span>(Details : {SNOMED CT code '430127000' = 'Oral form oxycodone', given as 'Oral Form Oxycodone (product)'})</span></p><p><b>form</b>: Tablet dose form (qualifier value) <span>(Details : {SNOMED CT code '385055001' = 'Tablet', given as 'Tablet dose form (qualifier value)'})</span></p><h3>Ingredients</h3><table><tr><td>-</td><td><b>Item[x]</b></td><td><b>Strength</b></td></tr><tr><td>*</td><td>id: sub03; Oxycodone (substance) <span>(Details : {SNOMED CT code '55452001' = 'Oxycodone', given as 'Oxycodone (substance)'})</span></td><td>5 mg<span> (Details: UCUM code mg = 'mg')</span>/1 TAB<span> (Details: http://terminology.hl7.org/CodeSystem/v3-orderableDrugForm code TAB = 'Tablet')</span></td></tr></table></div></text><contained>
+    <Substance>
+      <id value="sub03"/>
+      <code>
+        <coding>
+          <system value="http://snomed.info/sct"/>
+          <code value="55452001"/>
+          <display value="Oxycodone (substance)"/>
+        </coding>
+      </code>
+    </Substance>
+  </contained>
+  <code>
+    <coding>
+      <system value="http://snomed.info/sct"/>
+      <code value="430127000"/>
+      <display value="Oral Form Oxycodone (product)"/>
+    </coding>
+  </code>
+    <form>
+      <coding>
+        <system value="http://snomed.info/sct"/>
+        <code value="385055001"/>
+        <display value="Tablet dose form (qualifier value)"/>
+      </coding>
+    </form>
+    <ingredient>
+      <itemReference>
+        <reference value="#sub03"/>
+      </itemReference>
+      <strength>
+        <numerator>
+          <value value="5"/>
+          <system value="http://unitsofmeasure.org"/>
+          <code value="mg"/>
+        </numerator>
+        <denominator>
+          <value value="1"/>
+          <system value="http://terminology.hl7.org/CodeSystem/v3-orderableDrugForm"/>
+          <code value="TAB"/>
+        </denominator>
+      </strength>
+    </ingredient>
+  
+</Medication>
+<?xml version="1.0" encoding="UTF-8"?><Medication xmlns="http://hl7.org/fhir">
+  <id value="med0311"/>
+  <meta>
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+  <text><status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p><b>Generated Narrative with Details</b></p><p><b>id</b>: med0311</p><p><b>contained</b>: </p><p><b>code</b>: Prednisone 5mg tablet (Product) <span>(Details : {SNOMED CT code '373994007' = 'Prednisone 5mg tablet', given as 'Prednisone 5mg tablet (Product)'})</span></p><p><b>form</b>: Tablet dose form (qualifier value) <span>(Details : {SNOMED CT code '385055001' = 'Tablet', given as 'Tablet dose form (qualifier value)'})</span></p><h3>Ingredients</h3><table><tr><td>-</td><td><b>Item[x]</b></td><td><b>Strength</b></td></tr><tr><td>*</td><td>id: sub03; Prednisone (substance) <span>(Details : {SNOMED CT code '116602009' = 'Prednisone', given as 'Prednisone (substance)'})</span></td><td>5 mg<span> (Details: UCUM code mg = 'mg')</span>/1 TAB<span> (Details: http://terminology.hl7.org/CodeSystem/v3-orderableDrugForm code TAB = 'Tablet')</span></td></tr></table></div></text><contained>
+    <Substance>
+      <id value="sub03"/>
+      <code>
+        <coding>
+          <system value="http://snomed.info/sct"/>
+          <code value="116602009"/>
+          <display value="Prednisone (substance)"/>
+        </coding>
+      </code>
+    </Substance>
+  </contained>
+  <code>
+    <coding>
+      <system value="http://snomed.info/sct"/>
+      <code value="373994007"/>
+      <display value="Prednisone 5mg tablet (Product)"/>
+    </coding>
+  </code>
+  
+    <form>
+      <coding>
+        <system value="http://snomed.info/sct"/>
+        <code value="385055001"/>
+        <display value="Tablet dose form (qualifier value)"/>
+      </coding>
+    </form>
+    <ingredient>
+      <itemReference>
+        <reference value="#sub03"/>
+      </itemReference>
+      <strength>
+        <numerator>
+          <value value="5"/>
+          <system value="http://unitsofmeasure.org"/>
+          <code value="mg"/>
+        </numerator>
+        <denominator>
+          <value value="1"/>
+          <system value="http://terminology.hl7.org/CodeSystem/v3-orderableDrugForm"/>
+          <code value="TAB"/>
+        </denominator>
+      </strength>
+    </ingredient>
+  
+</Medication>
+<?xml version="1.0" encoding="UTF-8"?><Medication xmlns="http://hl7.org/fhir">
+  <id value="med0320"/>
+  <meta>
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+  <text><status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p><b>Generated Narrative with Details</b></p><p><b>id</b>: med0320</p><p><b>contained</b>: </p><p><b>code</b>: Azithromycin 250mg capsule (product) <span>(Details : {SNOMED CT code '324252006' = 'Azithromycin 250mg capsule', given as 'Azithromycin 250mg capsule (product)'})</span></p><p><b>form</b>: Tablet dose form (qualifier value) <span>(Details : {SNOMED CT code '385055001' = 'Tablet', given as 'Tablet dose form (qualifier value)'})</span></p><h3>Ingredients</h3><table><tr><td>-</td><td><b>Item[x]</b></td><td><b>Strength</b></td></tr><tr><td>*</td><td>id: sub03; Azithromycin (substance) <span>(Details : {SNOMED CT code '387531004' = 'Azithromycin', given as 'Azithromycin (substance)'})</span></td><td>250 mg<span> (Details: UCUM code mg = 'mg')</span>/1 TAB<span> (Details: http://terminology.hl7.org/CodeSystem/v3-orderableDrugForm code TAB = 'Tablet')</span></td></tr></table></div></text><contained>
+    <Substance>
+      <id value="sub03"/>
+      <code>
+        <coding>
+          <system value="http://snomed.info/sct"/>
+          <code value="387531004"/>
+          <display value="Azithromycin (substance)"/>
+        </coding>
+      </code>
+    </Substance>
+  </contained>
+  <code>
+    <coding>
+      <system value="http://snomed.info/sct"/>
+      <code value="324252006"/>
+      <display value="Azithromycin 250mg capsule (product)"/>
+    </coding>
+  </code>
+  
+    <form>
+      <coding>
+        <system value="http://snomed.info/sct"/>
+        <code value="385055001"/>
+        <display value="Tablet dose form (qualifier value)"/>
+      </coding>
+    </form>
+    <ingredient>
+      <itemReference>
+        <reference value="#sub03"/>
+      </itemReference>
+      <strength>
+        <numerator>
+          <value value="250"/>
+          <system value="http://unitsofmeasure.org"/>
+          <code value="mg"/>
+        </numerator>
+        <denominator>
+          <value value="1"/>
+          <system value="http://terminology.hl7.org/CodeSystem/v3-orderableDrugForm"/>
+          <code value="TAB"/>
+        </denominator>
+      </strength>
+    </ingredient>
+  
+</Medication>
+<?xml version="1.0" encoding="UTF-8"?><Medication xmlns="http://hl7.org/fhir">
+  <id value="med0316"/>
+  <meta>
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+  <text><status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p><b>Generated Narrative with Details</b></p><p><b>id</b>: med0316</p><p><b>contained</b>: </p><p><b>code</b>: Chlorthalidone 50mg tablet (product) <span>(Details : {SNOMED CT code '317935006' = 'Chlortalidone 50mg tablet', given as 'Chlorthalidone 50mg tablet (product)'})</span></p><p><b>form</b>: Tablet dose form (qualifier value) <span>(Details : {SNOMED CT code '385055001' = 'Tablet', given as 'Tablet dose form (qualifier value)'})</span></p><h3>Ingredients</h3><table><tr><td>-</td><td><b>Item[x]</b></td><td><b>Strength</b></td></tr><tr><td>*</td><td>id: sub04; Chlorthalidone (substance) <span>(Details : {SNOMED CT code '387324004' = 'Chlorthalidone', given as 'Chlorthalidone (substance)'})</span></td><td>50 mg<span> (Details: UCUM code mg = 'mg')</span>/1 TAB<span> (Details: http://terminology.hl7.org/CodeSystem/v3-orderableDrugForm code TAB = 'Tablet')</span></td></tr></table></div></text><contained>
+    <Substance>
+      <id value="sub04"/>
+      <code>
+        <coding>
+          <system value="http://snomed.info/sct"/>
+          <code value="387324004"/>
+          <display value="Chlorthalidone (substance)"/>
+        </coding>
+      </code>
+    </Substance>
+  </contained>
+  <code>
+    <coding>
+      <system value="http://snomed.info/sct"/>
+      <code value="317935006"/>
+      <display value="Chlorthalidone 50mg tablet (product)"/>
+    </coding>
+  </code>
+  
+    <form>
+      <coding>
+        <system value="http://snomed.info/sct"/>
+        <code value="385055001"/>
+        <display value="Tablet dose form (qualifier value)"/>
+      </coding>
+    </form>
+    <ingredient>
+      <itemReference>
+        <reference value="#sub04"/>
+      </itemReference>
+      <strength>
+        <numerator>
+          <value value="50"/>
+          <system value="http://unitsofmeasure.org"/>
+          <code value="mg"/>
+        </numerator>
+        <denominator>
+          <value value="1"/>
+          <system value="http://terminology.hl7.org/CodeSystem/v3-orderableDrugForm"/>
+          <code value="TAB"/>
+        </denominator>
+      </strength>
+    </ingredient>
+  
+</Medication>
+<?xml version="1.0" encoding="UTF-8"?><MedicationDispense xmlns="http://hl7.org/fhir">
+	<id value="meddisp008"/>
+	<meta>
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+  <text><status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p><b>Generated Narrative with Details</b></p><p><b>id</b>: meddisp008</p><p><b>contained</b>: </p><p><b>status</b>: completed</p><p><b>medication</b>: id: medexample015; Capecitabine 500mg oral tablet (Xeloda) <span>(Details : {RxNorm code '213293' = 'Xeloda 500 MG Oral Tablet', given as 'Capecitabine 500mg oral tablet (Xeloda)'})</span></p><p><b>subject</b>: <a>Donald Duck</a></p><h3>Performers</h3><table><tr><td>-</td><td><b>Actor</b></td></tr><tr><td>*</td><td><a>Practitioner/f006</a></td></tr></table><p><b>authorizingPrescription</b>: <a>MedicationRequest/medrx0309</a></p><p><b>dosageInstruction</b>: </p></div></text><contained>
+		<Medication>
+			<id value="medexample015"/>
+		<code>
+			<coding>
+				<system value="http://www.nlm.nih.gov/research/umls/rxnorm"/>
+				<code value="213293"/>
+				<display value="Capecitabine 500mg oral tablet (Xeloda)"/>
+			</coding>
+		</code>
+		</Medication>
+	</contained>
+	<status value="completed"/>
+	<medicationReference>
+		<reference value="#medexample015"/>
+	</medicationReference>
+	<subject>
+		<reference value="Patient/pat1"/>
+		<display value="Donald Duck"/> 
+	</subject>
+	<performer>
+		<actor>
+			<reference value="Practitioner/f006"/>
+		</actor>
+	</performer>
+	<authorizingPrescription>
+		<reference value="MedicationRequest/medrx0309"/>
+	</authorizingPrescription>
+		<dosageInstruction>
+			<sequence value="1"/>
+		<timing>
+			<repeat>
+				<frequency value="2"/>
+				<period value="21"/>
+				<periodUnit value="d"/>
+			</repeat>
+		</timing>
+		<route>
+			<coding>
+				<system value="http://snomed.info/sct"/>
+				<code value="394899003"/>
+				<display value="oral administration of treatment"/>
+			</coding>
+		</route>
+			<doseAndRate>
+				<type>
+					<coding>
+						<system value="http://terminology.hl7.org/CodeSystem/dose-rate-type"/>
+						<code value="ordered"/>
+						<display value="Ordered"/>
+					</coding>
+				</type>
+				<doseQuantity>
+					<value value="500"/>
+					<unit value="mg"/>
+					<system value="http://unitsofmeasure.org"/>
+					<code value="mg"/>
+				</doseQuantity>
+			</doseAndRate>
+
+	</dosageInstruction>
+</MedicationDispense>
+<?xml version="1.0" encoding="UTF-8"?><MedicationStatement xmlns="http://hl7.org/fhir">
+  <id value="example006"/>
+  <meta>
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+  <text><status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p><b>Generated Narrative with Details</b></p><p><b>id</b>: example006</p><p><b>status</b>: active</p><p><b>medication</b>: Amoxicillin (product) <span>(Details : {SNOMED CT code '27658006' = 'p-Hydroxyampicillin', given as 'Amoxicillin (product)'})</span></p><p><b>subject</b>: <a>Donald Duck</a></p><p><b>effective</b>: 01/02/2014</p><p><b>dateAsserted</b>: 22/02/2014</p><p><b>informationSource</b>: <a>Peter Chalmers</a></p><p><b>note</b>: Father indicates they miss the occasional dose</p><p><b>dosage</b>: </p></div></text><status value="active"/>
+  <medicationCodeableConcept>
+      <coding>
+        <system value="http://snomed.info/sct"/>
+        <code value="27658006"/>
+        <display value="Amoxicillin (product)"/>
+      </coding>
+  </medicationCodeableConcept>  
+  <subject>
+    <reference value="Patient/pat1"/>
+    <display value="Donald Duck"/> 
+  </subject>
+  <effectiveDateTime value="2014-02-01"/>
+  <dateAsserted value="2014-02-22"/>
+  <informationSource>
+    <reference value="RelatedPerson/peter"/>
+    <display value="Peter Chalmers"/> 
+    </informationSource>
+
+
+  <note>
+    <text value="Father indicates they miss the occasional dose"/>
+  </note>
+  <dosage>
+    <sequence value="1"/>
+    <text value="5ml three times daily"/>
+    <asNeededBoolean value="false"/>
+    <route>
+     <coding>
+       <system value="http://snomed.info/sct"/>
+      <code value="260548002"/>
+      <display value="Oral"/>
+      </coding>
+    </route>
+    <doseAndRate>
+      <type>
+        <coding>
+          <system value="http://terminology.hl7.org/CodeSystem/dose-rate-type"/>
+          <code value="ordered"/>
+          <display value="Ordered"/>
+        </coding>
+      </type>
+      <doseQuantity>
+        <value value="5"/>
+        <unit value="mL"/>
+        <system value="http://unitsofmeasure.org"/>
+        <code value="mL"/>
+      </doseQuantity>
+    </doseAndRate>
+    
+    <maxDosePerPeriod>
+      <numerator>
+        <value value="3"/>
+      </numerator>
+      <denominator>
+      <value value="1"/>
+      <system value="http://unitsofmeasure.org"/>
+      <code value="d"/>
+      </denominator>
+    </maxDosePerPeriod>
+  </dosage>
+</MedicationStatement>
+<?xml version="1.0" encoding="UTF-8"?><Medication xmlns="http://hl7.org/fhir">
+  <id value="medexample015"/>
+  <meta>
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+  <text><status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p><b>Generated Narrative with Details</b></p><p><b>id</b>: medexample015</p><p><b>contained</b>: , </p><p><b>code</b>: Capecitabine 500mg oral tablet (Xeloda) <span>(Details : {RxNorm code '213293' = 'Xeloda 500 MG Oral Tablet', given as 'Capecitabine 500mg oral tablet (Xeloda)'})</span></p><p><b>manufacturer</b>: id: org2; name: Gene Inc</p><p><b>form</b>: Tablet dose form (qualifier value) <span>(Details : {SNOMED CT code '385055001' = 'Tablet', given as 'Tablet dose form (qualifier value)'})</span></p><h3>Ingredients</h3><table><tr><td>-</td><td><b>Item[x]</b></td><td><b>Strength</b></td></tr><tr><td>*</td><td>id: sub04; Capecitabine (substance) <span>(Details : {SNOMED CT code '386906001' = 'Capecitabine', given as 'Capecitabine (substance)'})</span></td><td>500 mg<span> (Details: UCUM code mg = 'mg')</span>/1 TAB<span> (Details: http://terminology.hl7.org/CodeSystem/v3-orderableDrugForm code TAB = 'Tablet')</span></td></tr></table><h3>Batches</h3><table><tr><td>-</td><td><b>LotNumber</b></td><td><b>ExpirationDate</b></td></tr><tr><td>*</td><td>9494788</td><td>22/05/2017</td></tr></table></div></text><contained>
+    <Organization>
+      <id value="org2"/>
+      <name value="Gene Inc"/>
+    </Organization>
+  </contained>
+  <contained>
+    <Substance>
+      <id value="sub04"/>
+      <code>
+        <coding>
+          <system value="http://snomed.info/sct"/>
+          <code value="386906001"/>
+          <display value="Capecitabine (substance)"/>
+        </coding>
+      </code>
+    </Substance>
+  </contained>
+  <code>
+    <coding>
+      <system value="http://www.nlm.nih.gov/research/umls/rxnorm"/>
+      <code value="213293"/>
+      <display value="Capecitabine 500mg oral tablet (Xeloda)"/>
+    </coding>
+  </code>
+  <manufacturer>
+      <reference value="#org2"/>
+  </manufacturer>
+    <form>
+      <coding>
+        <system value="http://snomed.info/sct"/>
+        <code value="385055001"/>
+        <display value="Tablet dose form (qualifier value)"/>
+      </coding>
+    </form>
+    <ingredient>
+      <itemReference>
+        <reference value="#sub04"/>
+      </itemReference>
+      <strength>
+        <numerator>
+          <value value="500"/>
+          <system value="http://unitsofmeasure.org"/>
+          <code value="mg"/>
+        </numerator>
+        <denominator>
+          <value value="1"/>
+          <system value="http://terminology.hl7.org/CodeSystem/v3-orderableDrugForm"/>
+          <code value="TAB"/>
+        </denominator>
+      </strength>
+    </ingredient>
+  <batch>
+    <lotNumber value="9494788"/>
+    <expirationDate value="2017-05-22"/>
+  </batch>
+</Medication>
+<?xml version="1.0" encoding="UTF-8"?><MedicationAdministration xmlns="http://hl7.org/fhir"> 
+  <id value="medadmin0310"/>
+  <meta>
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+  <text><status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p><b>Generated Narrative with Details</b></p><p><b>id</b>: medadmin0310</p><p><b>contained</b>: </p><p><b>status</b>: completed</p><p><b>medication</b>: id: med0304; Myleran 2mg tablet, film coated <span>(Details : {http://hl7.org/fhir/sid/ndc code '76388-713-25' = 'n/a', given as 'Myleran 2mg tablet, film coated'})</span></p><p><b>subject</b>: <a>Donald Duck</a></p><p><b>effective</b>: 15/01/2015 10:03:00 PM --&gt; 16/01/2015 2:03:00 AM</p><h3>Performers</h3><table><tr><td>-</td><td><b>Actor</b></td></tr><tr><td>*</td><td><a>Patrick Pump</a></td></tr></table><p><b>request</b>: <a>MedicationRequest/medrx0306</a></p><h3>Dosages</h3><table><tr><td>-</td><td><b>Text</b></td><td><b>Route</b></td><td><b>Dose</b></td></tr><tr><td>*</td><td>6 mg PO daily for remission induction; adjust dosage to white blood cell (WBC) count.  With hold treatment if WBC is less than 15,000/µL; resume when WBC is greater than 50,000/µL</td><td>Oral route (qualifier value) <span>(Details : {SNOMED CT code '26643006' = 'Oral route', given as 'Oral route (qualifier value)'})</span></td><td>6 mg<span> (Details: UCUM code mg = 'mg')</span></td></tr></table></div></text><contained><Medication>
+      <id value="med0304"/>
+      <code>
+        <coding>
+          <system value="http://hl7.org/fhir/sid/ndc"/>
+          <code value="76388-713-25"/>
+          <display value="Myleran 2mg tablet, film coated"/>
+        </coding>
+      </code>
+  </Medication>
+  </contained>
+  <status value="completed"/>
+  <medicationReference>
+    <reference value="#med0304"/>
+  </medicationReference>
+ <subject>
+   <reference value="Patient/pat1"/>
+   <display value="Donald Duck"/> 
+  </subject>
+ <effectivePeriod>
+  <start value="2015-01-15T22:03:00+01:00"/>
+   <end value="2015-01-16T02:03:00+01:00"/>
+</effectivePeriod>
+  <performer>
+    <actor>
+      <reference value="Practitioner/f007"/>
+      <display value="Patrick Pump"/>
+    </actor>
+  </performer>
+  <request>
+    <reference value="MedicationRequest/medrx0306"/>
+  </request>
+  <dosage>
+    <text value="6 mg PO daily for remission induction; adjust dosage to white blood cell (WBC) count.  With hold treatment if WBC is less than 15,000/µL; resume when WBC is greater than 50,000/µL"/>
+    <route>
+      <coding>
+        <system value="http://snomed.info/sct"/>
+        <code value="26643006"/>
+        <display value="Oral route (qualifier value)"/>
+      </coding>
+    </route>
+    <dose>
+      <value value="6"/>
+      <unit value="mg"/>
+      <system value="http://unitsofmeasure.org"/>
+      <code value="mg"/>
+    </dose>
+  </dosage>
+</MedicationAdministration>
+<?xml version="1.0" encoding="UTF-8"?><MedicationAdministration xmlns="http://hl7.org/fhir"> 
+  <id value="medadmin0311"/>
+  <meta>
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+  <text><status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p><b>Generated Narrative with Details</b></p><p><b>id</b>: medadmin0311</p><p><b>contained</b>: </p><p><b>status</b>: completed</p><p><b>medication</b>: id: med0304; Alprazolam 0.25mg Oral Tablet <span>(Details : {RxNorm code '308047' = 'ALPRAZolam 0.25 MG Oral Tablet', given as 'Alprazolam 0.25mg Oral Tablet'})</span></p><p><b>subject</b>: <a>Donald Duck</a></p><p><b>effective</b>: 15/01/2015 10:03:00 PM --&gt; 16/01/2015 2:03:00 AM</p><h3>Performers</h3><table><tr><td>-</td><td><b>Actor</b></td></tr><tr><td>*</td><td><a>Patrick Pump</a></td></tr></table><p><b>reasonCode</b>: Dysmenorrhea <span>(Details : {SNOMED CT code '266599000' = 'Period pain', given as 'Dysmenorrhea'})</span></p><p><b>request</b>: <a>MedicationRequest/medrx0305</a></p><h3>Dosages</h3><table><tr><td>-</td><td><b>Text</b></td><td><b>Route</b></td><td><b>Dose</b></td></tr><tr><td>*</td><td>0.25mg PO every 6-12 hours as needed for menses from Jan 15-20, 2015.  Do not exceed more than 4mg per day</td><td>Oral Route <span>(Details : {SNOMED CT code '26643006' = 'Oral route', given as 'Oral Route'})</span></td><td>1 TAB<span> (Details: http://terminology.hl7.org/CodeSystem/v3-orderableDrugForm code TAB = 'Tablet')</span></td></tr></table></div></text><contained>
+    <Medication>
+      <id value="med0304"/>
+      <code>
+        <coding>
+          <system value="http://www.nlm.nih.gov/research/umls/rxnorm"/>
+          <code value="308047"/>
+          <display value="Alprazolam 0.25mg Oral Tablet"/>
+        </coding>
+      </code>
+    </Medication>
+  </contained>
+  <status value="completed"/>
+  <medicationReference>
+    <reference value="#med0304"/>
+  </medicationReference>
+ <subject>
+   <reference value="Patient/pat1"/>
+   <display value="Donald Duck"/> 
+  </subject>
+ <effectivePeriod>
+  <start value="2015-01-15T22:03:00+01:00"/>
+   <end value="2015-01-16T02:03:00+01:00"/>
+</effectivePeriod>
+ <performer>
+    <actor>
+      <reference value="Practitioner/f007"/>
+      <display value="Patrick Pump"/>
+    </actor>
+ </performer>
+  <reasonCode>
+    <coding>
+      <system value="http://snomed.info/sct"/>
+      <code value="266599000"/>
+      <display value="Dysmenorrhea"/>
+    </coding>
+  </reasonCode>
+  <request>
+    <reference value="MedicationRequest/medrx0305"/>
+  </request>
+  <dosage>
+    <text value="0.25mg PO every 6-12 hours as needed for menses from Jan 15-20, 2015.  Do not exceed more than 4mg per day"/>
+    <route>
+      <coding>
+        <system value="http://snomed.info/sct"/>
+        <code value="26643006"/>
+        <display value="Oral Route"/>
+      </coding>
+    </route>
+    <dose>
+      <value value="1"/>
+      <unit value="TAB"/>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-orderableDrugForm"/>
+      <code value="TAB"/> 
+    </dose>
+  </dosage>
+</MedicationAdministration>
+<?xml version="1.0" encoding="UTF-8"?><MedicationRequest xmlns="http://hl7.org/fhir">
+    <id value="medrx0309"/>
+    <meta>
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+  <text><status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p><b>Generated Narrative with Details</b></p><p><b>id</b>: medrx0309</p><p><b>contained</b>: </p><p><b>identifier</b>: 12345689 (OFFICIAL)</p><p><b>status</b>: active</p><p><b>intent</b>: order</p><p><b>medication</b>: id: med0321; Capecitabine (product) <span>(Details : {SNOMED CT code '108761006' = 'Capecitabine', given as 'Capecitabine (product)'})</span></p><p><b>subject</b>: <a>Donald Duck</a></p><p><b>encounter</b>: <a>encounter who leads to this prescription</a></p><p><b>authoredOn</b>: 15/01/2015</p><p><b>requester</b>: <a>Patrick Pump</a></p><p><b>dosageInstruction</b>: </p></div></text><contained>
+        <Medication>
+            <id value="med0321"/>
+            <code>
+                <coding>
+                    <system value="http://snomed.info/sct"/>
+                    <code value="108761006"/>
+                    <display value="Capecitabine (product)"/>
+                </coding>
+            </code>
+        </Medication>
+    </contained>
+    <identifier>
+        <use value="official"/>
+        <system value="http://www.bmc.nl/portal/prescriptions"/>
+        <value value="12345689"/>
+    </identifier>
+    <status value="active"/>
+    <intent value="order"/>
+    <medicationReference>
+        <reference value="#med0321"/>
+    </medicationReference>
+    <subject> <!--   Linked to the resource patient who needs the medication   -->
+        <reference value="Patient/pat1"/>
+        <display value="Donald Duck"/>        
+    </subject>
+    <encounter> <!--   Linked to a resource Encounter between patient and practitioner  -->
+        <reference value="Encounter/f001"/>
+        <display value="encounter who leads to this prescription"/>
+    </encounter>
+    <authoredOn value="2015-01-15"/>
+    <requester>
+        <reference value="Practitioner/f007"/>
+        <display value="Patrick Pump"/>
+    </requester>
+    <dosageInstruction>
+        <sequence value="1"/>
+        <text value="1000 mg/m2 orally twice daily from days 1-14 of cycle"/>
+        <timing>
+            <repeat>
+                <boundsPeriod>
+                    <start value="2016-01-22"/>
+                    <end value="2016-02-04"/>
+                </boundsPeriod>
+                <frequency value="1"/>
+                <period value="2"/>
+                <periodUnit value="d"/>
+            </repeat>
+        </timing>
+        <route>
+            <coding>
+                <system value="http://snomed.info/sct"/>
+                <code value="26643006"/>
+                <display value="Oral Route"/>
+            </coding>
+        </route>
+        <doseAndRate>
+            <type>
+                <coding>
+                    <system value="http://terminology.hl7.org/CodeSystem/dose-rate-type"/>
+                    <code value="ordered"/>
+                    <display value="Ordered"/>
+                </coding>
+            </type>
+            <doseQuantity>
+                <value value="1000"/>
+                <unit value="mg/m2"/>
+                <system value="http://unitsofmeasure.org"/>
+                <code value="mg/m2"/> 
+            </doseQuantity>
+        </doseAndRate>
+
+    </dosageInstruction>
+</MedicationRequest>
+<?xml version="1.0" encoding="UTF-8"?><MedicationAdministration xmlns="http://hl7.org/fhir"> 
+  <id value="medadmin0303"/>
+  <meta>
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+  <text><status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p><b>Generated Narrative with Details</b></p><p><b>id</b>: medadmin0303</p><p><b>contained</b>: </p><p><b>status</b>: entered-in-error</p><p><b>medication</b>: id: med0303; Zosyn (piperacillin/tazobactam) 4.5gm injection <span>(Details : {http://hl7.org/fhir/sid/ndc code '0206-8862-02' = 'n/a', given as 'Zosyn (piperacillin/tazobactam) 4.5gm injection'})</span></p><p><b>subject</b>: <a>Donald Duck</a></p><p><b>context</b>: <a>encounter who leads to this prescription</a></p><p><b>effective</b>: 15/01/2015 4:30:00 AM --&gt; 15/01/2015 2:30:00 PM</p><h3>Performers</h3><table><tr><td>-</td><td><b>Actor</b></td></tr><tr><td>*</td><td><a>Patrick Pump</a></td></tr></table><p><b>request</b>: <a>MedicationRequest/medrx0319</a></p><h3>Dosages</h3><table><tr><td>-</td><td><b>Text</b></td><td><b>Route</b></td><td><b>Dose</b></td><td><b>Rate[x]</b></td></tr><tr><td>*</td><td>4.5 grams in D5W 250 ml. IV every 6 hours. Infuse over 30 min at 8L/min </td><td>Intravenous route (qualifier value) <span>(Details : {SNOMED CT code '47625008' = 'Intravenous route', given as 'Intravenous route (qualifier value)'})</span></td><td>4.5 g<span> (Details: UCUM code g = 'g')</span></td><td>8 ml<span> (Details: UCUM code ml = 'ml')</span>/1 min<span> (Details: UCUM code min = 'min')</span></td></tr></table></div></text><contained>
+      <Medication>
+        <id value="med0303"/>
+        <code>
+          <coding>
+            <system value="http://hl7.org/fhir/sid/ndc"/>
+            <code value="0206-8862-02"/>
+            <display value="Zosyn (piperacillin/tazobactam) 4.5gm injection"/>
+          </coding>
+        </code>
+      </Medication>
+  </contained>
+  <status value="entered-in-error"/>
+  <medicationReference>
+    <reference value="#med0303"/> 
+  </medicationReference>
+ <subject>
+   <reference value="Patient/pat1"/>
+   <display value="Donald Duck"/> 
+  </subject>
+  <context> 
+    <reference value="Encounter/f001"/>
+    <display value="encounter who leads to this prescription"/>
+  </context>
+ <effectivePeriod>
+  <start value="2015-01-15T04:30:00+01:00"/>
+   <end value="2015-01-15T14:30:00+01:00"/>
+</effectivePeriod>
+  <performer>
+    <actor><reference value="Practitioner/f007"/>
+      <display value="Patrick Pump"/>
+    </actor>
+  </performer>
+  <request>
+    <reference value="MedicationRequest/medrx0319"/>
+  </request>
+  <dosage>
+    <text value="4.5 grams in D5W 250 

@@ -1,0 +1,29 @@
+{
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "id": "UUB3VC",
+  "slot": 67,
+  "type": "d067-web-markdown-doc",
+  "name": "d067-web-markdown-doc",
+  "description": "Slot 67: 12 training documents, mostly web-markdown-doc; serves 1 held-out kind(s): web-markdown-doc",
+  "codec": "B",
+  "schema": null,
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "trainingKinds": {
+    "web-markdown-doc": 11,
+    "web-plain-text": 1
+  },
+  "servesKinds": [
+    "web-markdown-doc"
+  ],
+  "dictionaries": [
+    {
+      "version": 1,
+      "file": "dict-v1.bin",
+      "bytes": 32768
+    }
+  ],
+  "created": "2026-11-27"
+}

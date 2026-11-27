@@ -1,0 +1,925 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://json.schemastore.org/compile-commands.json",
+  "definitions": {
+    "commandObject": {
+      "type": "object",
+      "properties": {
+        "directory": {
+          "description": "The working directory of the compilation. All paths specified in the command or file fields must be either absolute or relative to this directory.",
+          "type": "string"
+        },
+        "command": {
+          "description": "The compile command executed. After JSON unescaping, this must be a valid command to rerun the exact compilation step for the translation unit in the environment the build system uses. Parameters use shell quoting and shell escaping of quotes, with '\"' and '\\' being the only special characters. Shell expansion is not supported.",
+          "type": "string"
+        },
+        "arguments": {
+          "description": "The compile command executed as list of strings.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "file": {
+          "description": "The main translation unit source processed by this compilation step. This is used by tools as the key into the compilation database. There can be multiple command objects for the same file, for example if the same source file is compiled with different configurations.",
+          "type": "string"
+        },
+        "output": {
+          "description": "The name of the output created by this compilation step. This field is optional. It can be used to distinguish different processing modes of the same input file.",
+          "type": "string"
+        }
+      },
+      "required": ["directory", "file"],
+      "anyOf": [
+        {
+          "properties": {
+            "command": true
+          },
+          "required": ["command"]
+        },
+        {
+          "properties": {
+            "arguments": true
+          },
+          "required": ["arguments"]
+        }
+      ]
+    }
+  },
+  "description": "Describes a format for specifying how to replay single compilations independently of the build system",
+  "items": {
+    "$ref": "#/definitions/commandObject"
+  },
+  "title": "LLVM compilation database",
+  "type": "array"
+}
+
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://devprune.vkrishna04.me/schemas/v1/devprune.schema.json",
+  "title": "dev-prune Project Configuration Schema",
+  "description": "Per-repository configuration schema for dev-prune workspace cleaner.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "JSON Schema reference URL for IDE autocomplete and validation."
+    },
+    "project_name": {
+      "type": ["string", "null"],
+      "description": "Custom display name for this project in TUI tables and CLI status views."
+    },
+    "ignore": {
+      "type": "boolean",
+      "default": false,
+      "description": "Set to true to ignore/exclude this repository from all dev-prune cleanup passes."
+    },
+    "disable_hooks": {
+      "type": "boolean",
+      "default": false,
+      "description": "Set to true to stop the global Git hook from auto-registering this workspace. Does not affect `devp link` run by hand."
+    },
+    "disable_daemon": {
+      "type": "boolean",
+      "default": false,
+      "description": "Set to true to exclude this workspace from the scheduled background prune pass. Manual `devp run` still prunes it."
+    },
+    "override_idle_days": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Custom inactivity threshold in days for this specific repository. Overrides global settings. 0 treats the repository as idle as soon as its last activity is in the past."
+    },
+    "min_size_mb": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Smallest bloat directory worth deleting in this repository, in MiB. Overrides the global `min_size_mb` setting; 0 turns the floor off here even when a global floor is set."
+    },
+    "scan_depth": {
+      "type": ["integer", "null"],
+      "minimum": 1,
+      "maximum": 32,
+      "description": "How many directory levels below this repository root discovery descends. Overrides the global `scan_depth` (6 by default). Raise it when a nested project is not listed by `devp status`; every extra level makes the walk more expensive. Accepts 1-32; a hand-edited value outside that range is clamped to it."
+    },
+    "prunable": {
+      "type": "object",
+      "description": "What this project declares prunable beyond what an adapter can recognise. A section rather than a top-level key, so the things a repository may want to say about deletion can grow a heading at a time.",
+      "properties": {
+        "directories": {
+          "type": "array",
+          "description": "Directories no lockfile describes, each with the command that puts it back. Every entry is checked before anything is deleted: it must stay inside the repository, hold no Git-tracked files, and name a rebuild command whose tool is installed on this machine and whose target that tool could actually find.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "description": "Repository-relative, forward-slash separated. Never absolute, never containing '..', never '.git'."
+              },
+              "rebuild": {
+                "type": "string",
+                "description": "The command that rebuilds the directory. Shown to the user, never run by dev-prune. Required. Where a manifest already in the tree can answer (an npm, pnpm or yarn script in package.json, a make target, a uv run entry point in pyproject.toml, a cargo subcommand), dev-prune reads it and refuses the declaration if the named target is not there. A command shape it cannot read is allowed through. Use \"echo not needed\" when nothing has to rebuild it."
+              },
+              "why": {
+                "type": "string",
+                "description": "Why this is safe to lose, in the project's own words. Printed beside the path."
+              }
+            },
+            "required": ["path", "rebuild"],
+            "additionalProperties": false
+          }
+        },
+        "exclude": {
+          "type": "array",
+          "description": "Declared paths to leave alone on this machine, whoever declared them. `project.devprune.json` is committed, so a declaration is the whole team's; this is how one person keeps a directory the team calls rebuildable, without editing the shared file. Spelled the same way as a `path` in `directories`: a trailing slash, a leading './' and backslashes all match.",
+          "items": { "type": "string" }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
+
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://json.schemastore.org/codex-hooks.json",
+  "title": "Codex hooks configuration",
+  "description": "Configuration for OpenAI Codex lifecycle hooks.\nhttps://developers.openai.com/codex/hooks",
+  "type": "object",
+  "required": ["hooks"],
+  "additionalProperties": false,
+  "properties": {
+    "hooks": {
+      "type": "object",
+      "description": "Hook event registrations grouped by Codex lifecycle event.",
+      "minProperties": 1,
+      "additionalProperties": {
+        "$ref": "#/definitions/matcherGroups"
+      },
+      "properties": {
+        "SessionStart": {
+          "$ref": "#/definitions/matcherGroups",
+          "description": "Runs when a Codex session starts. The matcher filters the start source, such as startup, resume, or clear."
+        },
+        "PreToolUse": {
+          "$ref": "#/definitions/matcherGroups",
+          "description": "Runs before supported tool calls. The matcher filters tool names and aliases."
+        },
+        "PermissionRequest": {
+          "$ref": "#/definitions/matcherGroups",
+          "description": "Runs before Codex asks for approval. The matcher filters tool names and aliases."
+        },
+        "PostToolUse": {
+          "$ref": "#/definitions/matcherGroups",
+          "description": "Runs after supported tool calls. The matcher filters tool names and aliases."
+        },
+        "PreCompact": {
+          "$ref": "#/definitions/matcherGroups",
+          "description": "Runs before conversation compaction. The matcher filters the compaction trigger, such as manual or auto."
+        },
+        "PostCompact": {
+          "$ref": "#/definitions/matcherGroups",
+          "description": "Runs after conversation compaction. The matcher filters the compaction trigger, such as manual or auto."
+        },
+        "UserPromptSubmit": {
+          "$ref": "#/definitions/matcherGroups",
+          "description": "Runs before a user prompt is submitted. Codex currently ignores matcher for this event."
+        },
+        "SubagentStart": {
+          "$ref": "#/definitions/matcherGroups",
+          "description": "Runs when a subagent starts. The matcher filters the subagent type."
+        },
+        "SubagentStop": {
+          "$ref": "#/definitions/matcherGroups",
+          "description": "Runs when a subagent stops. The matcher filters the subagent type."
+        },
+        "Stop": {
+          "$ref": "#/definitions/matcherGroups",
+          "description": "Runs when a turn stops. Codex currently ignores matcher for this event."
+        }
+      }
+    }
+  },
+  "definitions": {
+    "matcherGroups": {
+      "type": "array",
+      "description": "Matcher groups for one Codex hook event.",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/definitions/matcherGroup"
+      }
+    },
+    "matcherGroup": {
+      "type": "object",
+      "description": "Matcher group that decides when one or more hook handlers run.",
+      "required": ["hooks"],
+      "additionalProperties": true,
+      "properties": {
+        "matcher": {
+          "type": "string",
+          "description": "Regex string that filters when hooks fire. Use *, an empty string, or omit matcher to match every supported occurrence."
+        },
+        "hooks": {
+          "type": "array",
+          "description": "Handlers to run when this matcher group matches.",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/definitions/hookHandler"
+          }
+        }
+      }
+    },
+    "hookHandler": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/commandHandler"
+        },
+        {
+          "$ref": "#/definitions/skippedHandler"
+        }
+      ]
+    },
+    "commandHandler": {
+      "type": "object",
+      "description": "Command hook handler. Commands run with the session cwd as their working directory.",
+      "required": ["type", "command"],
+      "additionalProperties": true,
+      "properties": {
+        "type": {
+          "const": "command",
+          "description": "Command handlers are the only hook handler type that runs in the current Codex runtime."
+        },
+        "command": {
+          "type": "string",
+          "description": "Command to execute.",
+          "minLength": 1
+        },
+        "commandWindows": {
+          "type": "string",
+          "description": "Optional Windows-only command override.",
+          "minLength": 1
+        },
+        "timeout": {
+          "type": "integer",
+          "description": "Timeout in seconds. Codex uses 600 seconds when omitted.",
+          "minimum": 0
+        },
+        "statusMessage": {
+          "type": "string",
+          "description": "Optional status text shown while the hook runs."
+        },
+        "async": {
+          "type": "boolean",
+          "description": "Parsed by Codex, but async command hooks are not supported yet and async handlers are skipped."
+        }
+      }
+    },
+    "skippedHandler": {
+      "type": "object",
+      "description": "Prompt and agent handlers are parsed by Codex but skipped in the current runtime.",
+      "required": ["type"],
+      "additionalProperties": true,
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["prompt", "agent"]
+        }
+      }
+    }
+  }
+}
+
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://json.schemastore.org/bukkit-plugin",
+  "additionalProperties": true,
+  "definitions": {
+    "plugin-name": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_\\.-]+$"
+    },
+    "command": {
+      "description": "Optional command attributes.",
+      "type": "object",
+      "properties": {
+        "description": {
+          "description": "A user-friendly description for a command.",
+          "type": "string"
+        },
+        "aliases": {
+          "description": "Alternate command names a user may use instead.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array"
+            }
+          ]
+        },
+        "permission": {
+          "description": "The permission required to use the command.",
+          "type": "string"
+        },
+        "permission-message": {
+          "description": "A no-permission message.",
+          "type": "string",
+          "examples": ["You do not have <permission>"]
+        },
+        "usage": {
+          "description": "A short description of how to use this command.",
+          "type": "string"
+        }
+      }
+    },
+    "permission": {
+      "description": "Optional permission attributes.",
+      "properties": {
+        "description": {
+          "description": "A short description of what this permission allows.",
+          "type": "string"
+        },
+        "default": {
+          "$ref": "#/definitions/default-permission",
+          "description": "The default state for the permission."
+        },
+        "children": {
+          "description": "Allows other permissions to be set as a relation to the parent permission.",
+          "anyOf": [
+            {
+              "type": "array"
+            },
+            {
+              "type": "object"
+            }
+          ],
+          "items": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "$ref": "#/definitions/permission",
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "object"
+              }
+            ],
+            "items": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    },
+    "default-permission": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "boolean"
+        }
+      ],
+      "enum": [true, false, "op", "not op"],
+      "default": "op"
+    }
+  },
+  "properties": {
+    "name": {
+      "$ref": "#/definitions/plugin-name",
+      "description": "The unique name of plugin."
+    },
+    "main": {
+      "description": "The plugin's initial class file.",
+      "type": "string",
+      "pattern": "^(?!org\\.bukkit\\.)([a-zA-Z_$][a-zA-Z\\d_$]*\\.)*[a-zA-Z_$][a-zA-Z\\d_$]*$"
+    },
+    "version": {
+      "description": "A plugin revision identifier.",
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "number"
+        }
+      ]
+    },
+    "description": {
+      "description": "Human readable plugin summary.",
+      "type": "string"
+    },
+    "author": {
+      "description": "The plugin author.",
+      "type": "string"
+    },
+    "authors": {
+      "description": "The plugin contributors.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "website": {
+      "title": "Website",
+      "description": "The URL to the plugin's site",
+      "type": "string",
+      "format": "uri"
+    },
+    "prefix": {
+      "description": "The token to prefix plugin log entries.",
+      "type": "string"
+    },
+    "database": {
+      "description": "Set to true if this plugin uses a database.",
+      "type": "boolean",
+      "default": false
+    },
+    "load": {
+      "description": "The phase of server-startup this plugin will load during.",
+      "type": "string",
+      "enum": ["STARTUP", "POSTWORLD"],
+      "default": "POSTWORLD"
+    },
+    "provides": {
+      "description": "Plugin aliases that other plugins can use in their dependency declarations.\nhttps://hub.spigotmc.org/javadocs/spigot/org/bukkit/plugin/PluginDescriptionFile.html#getProvides()",
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/plugin-name"
+      }
+    },
+    "depend": {
+      "description": "Other required plugins.",
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/plugin-name"
+      }
+    },
+    "softdepend": {
+      "description": "Other plugins that add functionality.",
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/plugin-name"
+      }
+    },
+    "loadbefore": {
+      "description": "A list of plugins should be loaded after this plugin.",
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/plugin-name"
+      }
+    },
+    "commands": {
+      "description": "The commands the plugin will register",
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/definitions/command"
+      }
+    },
+    "permissions": {
+      "description": "The permissions the plugin will register",
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/definitions/permission",
+        "type": "object"
+      }
+    },
+    "default-permission": {
+      "$ref": "#/definitions/default-permission",
+      "description": "Gives the default default state of permissions registered for the plugin."
+    },
+    "awareness": {
+      "description": "The concepts that the plugin acknowledges.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^!@.+$",
+        "examples": ["!@UTF-8"]
+      }
+    },
+    "api-version": {
+      "description": "Gives the API version which this plugin is designed to support.",
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "examples": ["1.13", "1.14", "1.15", "1.16"]
+    },
+    "libraries": {
+      "description": "A list of libraries the server should download and supply to the plugin when loading it.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "description": "A single server provided library. This library can be used during runtime without being shaded into the plugin jar.",
+        "pattern": "([^: ]+):([^: ]+)(:([^: ]*)(:([^: ]+))?)?:([^: ]+)",
+        "examples": [
+          "org.xerial:sqlite-jdbc:3.34.0",
+          "com.google.dagger:dagger:2.36"
+        ]
+      }
+    }
+  },
+  "required": ["name", "main", "version"],
+  "title": "JSON schema for Bukkit Plugin YAML",
+  "type": "object"
+}
+
+{
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "$id": "https://github.com/jetify-com/devbox",
+    "title": "Devbox json definition",
+    "description": "Defines fields and acceptable values of devbox.json",
+    "type": "object",
+    "properties": {
+        "$schema": {
+            "description": "The schema version of this devbox.json file.",
+            "type": "string"
+        },
+        "name": {
+            "description": "The name of the Devbox development environment.",
+            "type": "string"
+        },
+        "description": {
+            "description": "A description of the Devbox development environment.",
+            "type": "string"
+        },
+        "devbox_version": {
+            "description": "The devbox version (or semver constraint) this project requires, such as \"0.18.4\" or \"^0.18.0\". By default, running a different version prints a warning.",
+            "oneOf": [
+                {
+                    "type": "string",
+                    "description": "A devbox version or semver constraint. A mismatch prints a warning."
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "version": {
+                            "type": "string",
+                            "description": "A devbox version or semver constraint, such as \"0.18.4\" or \"^0.18.0\"."
+                        },
+                        "on_mismatch": {
+                            "type": "string",
+                            "description": "What to do when the running devbox version doesn't satisfy the constraint. \"warn\" prints a warning (default), \"error\" fails the command, and \"auto\" re-runs the command with the required version (requires an exact version).",
+                            "enum": ["warn", "error", "auto"]
+                        }
+                    },
+                    "required": ["version"],
+                    "additionalProperties": false
+                }
+            ]
+        },
+        "packages": {
+            "description": "Collection of packages to install",
+            "oneOf": [
+                {
+                    "type": "array",
+                    "items": {
+                        "description": "Name and version of each package in name@version format.",
+                        "type": "string"
+                    }
+                },
+                {
+                    "type": "object",
+                    "description": "Name of each package in {\"name\": {\"version\": \"1.2.3\"}} format.",
+                    "patternProperties": {
+                        ".*": {
+                            "oneOf": [
+                                {
+                                    "type": "object",
+                                    "description": "Version number of the specified package in {\"version\": \"1.2.3\"} format.",
+                                    "properties": {
+                                        "version": {
+                                            "type": "string",
+                                            "description": "Version of the package"
+                                        },
+                                        "platforms": {
+                                            "type": "array",
+                                            "description": "Names of platforms to install the package on. This package will be skipped for any platforms not on this list",
+                                            "items": {
+                                                "enum": [
+                                                    "i686-linux",
+                                                    "aarch64-linux",
+                                                    "aarch64-darwin",
+                                                    "x86_64-darwin",
+                                                    "x86_64-linux",
+                                                    "armv7l-linux"
+                                                ]
+                                            }
+                                        },
+                                        "excluded_platforms": {
+                                            "type": "array",
+                                            "description": "Names of platforms to exclude the package on",
+                                            "items": {
+                                                "enum": [
+                                                    "i686-linux",
+                                                    "aarch64-linux",
+                                                    "aarch64-darwin",
+                                                    "x86_64-darwin",
+                                                    "x86_64-linux",
+                                                    "armv7l-linux"
+                                                ]
+                                            }
+                                        },
+                                        "glibc_patch": {
+                                            "type": "boolean",
+                                            "description": "Whether to patch glibc to the latest available version for this package"
+                                        }
+                                    }
+                                },
+                                {
+                                    "type": "string",
+                                    "description": "Version of the package to install."
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        "env": {
+            "description": "List of additional environment variables to be set in the Devbox environment. Values containing $PATH or $PWD will be expanded. No other variable expansion or command substitution will occur.",
+            "type": "object",
+            "patternProperties": {
+                ".*": {
+                    "type": "string",
+                    "description": "Value of the environment variable."
+                }
+            }
+        },
+        "shell": {
+            "description": "Definitions of scripts and actions to take when in devbox shell.",
+            "type": "object",
+            "properties": {
+                "init_hook": {
+                    "type": [
+                        "array",
+                        "string"
+                    ],
+                    "items": {
+                        "description": "List of shell commands/scripts to run right after devbox shell starts.",
+                        "type": "string"
+                    }
+                },
+                "scripts": {
+                    "description": "List of command/script definitions to run with `devbox run <script_name>`.",
+                    "type": "object",
+                    "patternProperties": {
+                        ".*": {
+                            "description": "Alias name for the script.",
+                            "type": [
+                                "array",
+                                "string"
+                            ],
+                            "items": {
+                                "type": "string",
+                                "description": "The script's shell commands."
+                            }
+                        }
+                    }
+                }
+            },
+            "additionalProperties": false
+        },
+        "aliases": {
+            "description": "Shell aliases set up when entering the devbox shell, after the init_hook runs. Works in bash, zsh, and fish.",
+            "type": "object",
+            "patternProperties": {
+                ".*": {
+                    "description": "The command the alias expands to.",
+                    "type": "string"
+                }
+            }
+        },
+        "include": {
+            "description": "List of additional plugins to activate within your devbox shell",
+            "type": "array",
+            "items": {
+                "description": "Name of the plugin to activate.",
+                "type": "string"
+            }
+        },
+        "env_from": {
+            "type": "string"
+        },
+        "nixpkgs": {
+            "type": "object",
+            "properties": {
+                "commit": {
+                    "type": "string",
+                    "description": "The commit hash of the nixpkgs repository to use"
+                }
+            }
+        }
+    },
+    "additionalProperties": false
+}
+
+{
+	"$schema": "http://json-schema.org/draft-06/schema#",
+	"definitions": {
+		"trayOptionsItem": {
+			"title": "Tray Option",
+			"description": "An object that represents a single tray menu item",
+			"type": "object",
+			"properties": {
+				"label": {
+					"title": "Label",
+					"description": "Text of menu item",
+					"type": "string"
+				},
+				"action": {
+					"title": "Action",
+					"description": "Action to perform when user clicks this menu item. 'openfilesystem', 'openbrowser', or 'stopserver'",
+					"type": "string"
+				},
+				"url": {
+					"title": "URL",
+					"description": "Url to open for 'openbrowser' action",
+					"type": "string"
+				},
+				"disabled": {
+					"title": "Disabled",
+					"description": "Turn menu item grey and nothing happens when clicking on it",
+					"type": "boolean",
+					"default": false
+				},
+				"image": {
+					"title": "Image",
+					"description": "Path to PNG image to display on menu item next to the label",
+					"type": "string",
+					"default": ""
+				},
+				"hotkey": {
+					"title": "Hotkey",
+					"description": "Keyboard shortcut to choose this menu item",
+					"type": "string",
+					"default": ""
+				},
+				"path": {
+					"title": "Path",
+					"description": "Filesystem path to open for 'openfilesystem' action",
+					"type": "string",
+					"default": ""
+				},
+				"items": {
+					"title": "Items",
+					"description": "Nested menu items",
+					"type": "array",
+					"minItems": 0,
+					"items": {
+						"$ref": "#/definitions/trayOptionsItem"
+					},
+					"default": []
+				}
+			}
+		}
+	},
+	"title": "CommandBox Server",
+	"description": "Configuration file for a CommandBox server",
+	"type": "object",
+	"properties": {
+		"name": {
+			"title": "Name",
+			"description": "The name of the server",
+			"type": "string",
+			"default": ""
+		},
+		"openBrowser": {
+			"title": "Open Browser",
+			"description": "Controls whether browser opens by default when starting server",
+			"type": "boolean",
+			"default": true
+		},
+		"openBrowserURL": {
+			"title": "Open Browser URL",
+			"description": "Override the URL to open when starting the server",
+			"type": "string",
+			"default": ""
+		},
+		"startTimeout": {
+			"title": "Server start timeout",
+			"description": "The length of time in seconds to wait for the server to start",
+			"type": "number",
+			"default": 240
+		},
+		"stopsocket": {
+			"title": "Stop Socket",
+			"description": "The port the server listens on to receive a stop command",
+			"type": "number",
+			"default": 0
+		},
+		"debug": {
+			"title": "Debug",
+			"description": "Enable debug level logging for server",
+			"type": "boolean",
+			"default": false
+		},
+		"trace": {
+			"title": "Trace",
+			"description": "Enable trace level logging for server",
+			"type": "boolean",
+			"default": false
+		},
+		"console": {
+			"title": "Console",
+			"description": "Start the server in console mode instead of in the background",
+			"type": "boolean",
+			"default": false
+		},
+		"trayEnable": {
+			"title": "Tray Enable",
+			"description": "Control whether the server has an associated icon in the system tray",
+			"type": "boolean",
+			"default": true
+		},
+		"trayicon": {
+			"title": "Tray Icon",
+			"description": "Path to the server's tray icon",
+			"type": "string",
+			"default": ""
+		},
+		"trayOptions": {
+			"title": "Tray Options",
+			"description": "An array of custom menu items to be added to the server's tray menu",
+			"type": "array",
+			"minItems": 0,
+			"items": {
+				"$ref": "#/definitions/trayOptionsItem"
+			},
+			"default": []
+		},
+		"jvm": {
+			"title": "JVM",
+			"description": "JVM Options",
+			"type": "object",
+			"properties": {
+				"heapSize": {
+					"title": "Max Heap Size",
+					"description": "The max heap size of the server",
+					"type": [
+						"number",
+						"string"
+					],
+					"default": ""
+				},
+				"minHeapSize": {
+					"title": "Min Heap Size",
+					"description": "The starting heap size for the server",
+					"type": [
+						"number",
+						"string"
+					],
+					"default": ""
+				},
+				"args": {
+					"title": "JVM Arguments",
+					"description": "Ad-hoc JVM args for the server such as -X:name",
+					"type": "string",
+					"default": ""
+				},
+				"javaHome": {
+					"title": "Java Home Path",
+					"description": "Path to custom JRE. Default is the one that the CommandBox CLI is using",
+					"type": "string",
+					"default": ""
+				},
+				"javaVersion": {
+					"title": "Java Version",
+					"description": "A Java installation ID. In its entirety, it has the form <version>_<type>_<arch>_<os>_<jvm-implementation>_<release>",
+					"type": "string",
+					"default": ""
+				}
+			}
+		},
+		"web": {
+			"title": "Web",
+			"description": "Web Server Options",
+			"type": "object",
+			"properties": {
+				"host": {
+					"title": "Host",
+					"description": "The default host name of the server",
+					"type": "string",
+					"default": "127.0.0.1"
+				},
+				"webroot": {
+					"title": "Webroot",
+					"description": "Webroot directory",
+					"type": "string",
+					"default": ""
+				},
+				"directoryBrowsing": {
+					"title": "Directory Browsing",
+					"description": "Enables file listing for directories with no welcome file",
+					"type": "boolean",
+					"default": false
+				},
+				"accessLogEnable": {
+					"title": "Access Log Enable",
+					"description": "Enable web server access log",
+					

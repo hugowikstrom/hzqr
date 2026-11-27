@@ -60,19 +60,57 @@ if os.path.isdir(WEB):
         d = os.path.join(WEB, k)
         if os.path.isdir(d): corpus += collect(f"web-{k}", glob.glob(f"{d}/*"))
 
+# ---------------------------------------------------------------- dedup
+# A dictionary measured against near-copies of its own training data reports a
+# ratio no new document will see. The audit found one byte-identical twin
+# across the split, 92 redundant copies overall, and two kinds whose documents
+# are 0.95+ similar to each other — which is exactly where the headline numbers
+# came from. So: drop exact duplicates, and admit a document to the held-out
+# set only if it is NOT a near-copy of anything left in training.
+seen, deduped, dropped = set(), [], 0
+for d in corpus:
+    h = hashlib.sha256(d["bytes"]).hexdigest()
+    if h in seen: dropped += 1; continue
+    seen.add(h); deduped.append(d)
+corpus = deduped
+print(f"dropped {dropped} byte-identical duplicates")
+
 kinds = collections.Counter(d["kind"] for d in corpus)
 print(f"corpus: {len(corpus)} documents across {len(kinds)} kinds")
 for k, n in kinds.most_common(): print(f"  {k:<24}{n:>6}")
 
-# stratified held-out: every kind contributes, deterministically
-held, train = [], []
+# stratified held-out, near-duplicate aware: a document joins the held-out set
+# only if its token-set similarity to every document left in training is below
+# NEAR. A kind whose documents are all near-copies of one another therefore
+# yields few or no held-out documents, and is reported as unevaluable rather
+# than scored against its own twins.
+NEAR = 0.90
+NEARTOK = re.compile(rb"[A-Za-z_][A-Za-z0-9_]{2,}")
+def _tok(d): return frozenset(m.group().lower() for m in NEARTOK.finditer(d["bytes"][:40000]))
+def _sim(a, b):
+    i = len(a & b)
+    return 0.0 if not i else i / (len(a) + len(b) - i)
+held, train, unevaluable = [], [], {}
 for k in kinds:
     grp = [d for d in corpus if d["kind"] == k]
+    with ThreadPoolExecutor(max_workers=12) as ex:
+        tk = list(ex.map(_tok, grp))
     step = max(1, len(grp) // HOLDOUT_N)
-    n = 0
+    picked, rejected = [], 0
+    for i in range(len(grp)):
+        if i % step or len(picked) >= HOLDOUT_N: continue
+        if any(_sim(tk[i], tk[j]) > NEAR for j in range(len(grp)) if j != i and j not in picked):
+            rejected += 1; continue
+        picked.append(i)
+    if rejected and len(picked) < 4:
+        unevaluable[k] = (len(picked), rejected)
+    ps = set(picked)
     for i, d in enumerate(grp):
-        if i % step == 0 and n < HOLDOUT_N: held.append(d); n += 1
-        else: train.append(d)
+        (held if i in ps else train).append(d)
+if unevaluable:
+    print("\nkinds whose documents are near-copies of each other — not evaluable here:")
+    for k, (kept, rej) in sorted(unevaluable.items()):
+        print(f"  {k:<24}{kept} held out, {rej} rejected as near-duplicates")
 sel = [d for i, d in enumerate(held) if i % 2 == 0]
 val = [d for i, d in enumerate(held) if i % 2 == 1]
 print(f"\ntraining {len(train)}, selection {len(sel)}, validation {len(val)} "

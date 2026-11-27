@@ -113,7 +113,7 @@ property, not compression ratio, dominates their governance.
 
 ### 3.1 Corpus
 
-8,061 documents in 30 families: HL7 FHIR R4 instance examples in JSON and XML,
+7,906 documents in 29 evaluable families, after deduplication: HL7 FHIR R4 instance examples in JSON and XML,
 system XML, a generated catalogue of 1,000 document types, and 1,672 documents
 harvested from public APIs and repositories — JSON Schema, OpenAPI, npm and
 PyPI metadata, GBFS bicycle-share feeds, weather forecasts, RSS and Atom,
@@ -161,9 +161,11 @@ more than 5 %. §7.4 reports what this is worth.
 
 ## 4. The dictionary library
 
-The shipped library is **87 dictionaries, 2.73 MB**, reducing the median
-payload on the validation half from 848 B to 585 B (31.0 %) and reaching 91.7 %
-of what all 402 candidates could attain.
+The shipped library is **77 dictionaries, 2.40 MB**, reducing the median
+payload on the validation half from 906 B to 681 B (24.8 %) and reaching 84.3 %
+of what all 401 candidates could attain. These figures are after the
+deduplication described in §7.5; before it the same pipeline reported 31.0 %,
+and the difference is leakage, not improvement.
 
 Against 299 held-out documents, a library of 71 content-clustered dictionaries
 reduced the median payload to 330 B where a pre-existing library of 1,000
@@ -334,11 +336,18 @@ deeply nested record with no rows to transpose.
 
 Greedy facility location maximises total bytes saved and therefore allocates
 against document volume, not against compressibility. On the validation half,
-weather forecasts — 30 near-identical documents, the most dictionary-amenable
-family in the corpus — obtained **−1.4 %** from the best of 53 utility-selected
-dictionaries, and **55.8 %** from a single dictionary of their own: a swing of
-57.2 points. Bicycle-share feeds gained 39.9 points and short comment records
-12.1.
+short comment records obtained 33.3 % from the best of 53 utility-selected
+dictionaries and 45.4 % from a single dictionary of their own, a swing of 12.1
+points, and a dedicated dictionary for them survives the admission test in the
+shipped library.
+
+Two more dramatic examples — weather forecasts at 57.2 points and
+bicycle-share feeds at 39.9 — **are withdrawn**. Both were measured before the
+deduplication of §7.5, and both families consist of documents that are
+near-copies of one another; after a near-duplicate-aware split, weather has no
+evaluable held-out documents at all and bicycle-share falls from 90.7 % to
+8.3 %. The starvation effect is real and the mechanism is not in doubt, but
+this corpus cannot quantify it on the families where it looked largest.
 
 The converse holds equally. FHIR JSON obtained 68.5 % from the utility library
 and only 20.7 % from a single dictionary of its own, because the library
@@ -350,13 +359,43 @@ need one that only a guarantee will give them.
 
 ---
 
+### 7.5 Our own figures were inflated by near-duplicate leakage
+
+A dictionary measured against near-copies of its training data reports a ratio
+no new document will see. An audit of the corpus found 92 byte-identical
+duplicates, one validation document with a byte-identical twin in training, and
+two families whose documents are 0.95-similar to one another — which were
+precisely the two families producing the largest reported savings. One RSS
+document compressed from 15,218 bytes to 24 at a similarity of 1.00: the same
+feed harvested twice under different URLs.
+
+The pipeline now drops exact duplicates and admits a document to the held-out
+set only if its token-set similarity to every remaining training document is
+below 0.90. A family whose documents are all near-copies therefore yields no
+held-out documents and is reported as unevaluable rather than scored against
+its own twins.
+
+| | before | after |
+|---|--:|--:|
+| overall median saving | 31.0 % | **24.8 %** |
+| bicycle-share feeds | 90.7 % | **8.3 %** |
+| weather forecasts | 55.8 % | **unevaluable** |
+| CSV | 11.2 % | 0.0 % |
+| FHIR JSON | 74.4 % | 65.7 % |
+
+Six percentage points of the headline figure were leakage. We report the
+before-and-after rather than only the corrected number, because the magnitude
+of the correction is itself the finding: a compression result measured on a
+harvested corpus without deduplication should be assumed inflated until shown
+otherwise.
+
 ## 8. Threats to validity
 
 The corpus is not a sample of what is placed behind QR codes; it is a sample of
 what is freely available, and it is dominated by FHIR and XML because those are
-published in bulk. Families with fewer than eight validation documents —
-Markdown, plain text, CSV, RSS — are reported for the shape of their behaviour
-and support no quantitative claim.
+published in bulk. Families with few validation documents — plain text, CSV,
+PyPI — are reported for the shape of their behaviour and support no
+quantitative claim. Weather forecasts have none at all after deduplication.
 
 No signatures are counted anywhere. HC1 and SHC carry COSE and JWS respectively,
 roughly 100–300 incompressible bytes, and hZqr carries none. Including them

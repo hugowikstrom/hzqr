@@ -2,10 +2,10 @@
   "format": "hzqr-profile-1",
   "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "PV627V",
-  "slot": 65,
-  "type": "d065-web-rss-atom",
-  "name": "d065-web-rss-atom",
-  "description": "Slot 65: 2 training documents, mostly web-rss-atom; serves 1 held-out kind(s): web-rss-atom",
+  "slot": 30,
+  "type": "d030-web-rss-atom",
+  "name": "d030-web-rss-atom",
+  "description": "Slot 30: 2 training documents, mostly web-rss-atom; serves 0 held-out kind(s): none",
   "codec": "B",
   "schema": null,
   "hasJsCodec": false,
@@ -14,9 +14,7 @@
   "trainingKinds": {
     "web-rss-atom": 2
   },
-  "servesKinds": [
-    "web-rss-atom"
-  ],
+  "servesKinds": [],
   "dictionaries": [
     {
       "version": 1,

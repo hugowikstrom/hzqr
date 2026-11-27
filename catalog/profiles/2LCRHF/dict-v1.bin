@@ -1,0 +1,1015 @@
+---
+title: "Permissions-Policy: camera directive"
+short-title: camera
+slug: Web/HTTP/Reference/Headers/Permissions-Policy/camera
+page-type: http-permissions-policy-directive
+status:
+  - experimental
+browser-compat: http.headers.Permissions-Policy.camera
+sidebar: http
+---
+
+{{SeeCompatTable}}
+
+The HTTP {{HTTPHeader("Permissions-Policy")}} header
+`camera` directive controls whether the current document is allowed to use
+video input devices.
+
+Specifically, where a defined policy blocks use of this feature, {{domxref("MediaDevices.getUserMedia()")}} calls will return a {{jsxref("Promise")}} that rejects with a `NotAllowedError` {{domxref("DOMException")}}.
+
+## Syntax
+
+```http
+Permissions-Policy: camera=<allowlist>;
+```
+
+- `<allowlist>`
+  - : A list of origins for which permission is granted to use the feature. See [`Permissions-Policy` > Syntax](/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy#syntax) for more details.
+
+## Default policy
+
+The default allowlist for `camera` is `self`.
+
+## Specifications
+
+{{Specifications}}
+
+## Browser compatibility
+
+{{Compat}}
+
+## See also
+
+- {{HTTPHeader("Permissions-Policy")}} header
+- [Permissions Policy](/en-US/docs/Web/HTTP/Guides/Permissions_Policy)
+
+---
+title: "Permissions-Policy: hid directive"
+short-title: hid
+slug: Web/HTTP/Reference/Headers/Permissions-Policy/hid
+page-type: http-permissions-policy-directive
+status:
+  - experimental
+browser-compat: http.headers.Permissions-Policy.hid
+sidebar: http
+---
+
+{{SeeCompatTable}}
+
+The HTTP {{HTTPHeader("Permissions-Policy")}} header `hid` directive controls whether the current document is allowed to use the {{domxref("WebHID API", "WebHID API", "", "nocode")}} to connect to uncommon or exotic human interface devices such as alternative keyboards or gamepads.
+
+Specifically, where a defined policy blocks WebHID usage, the {{domxref("Navigator.hid")}} property will not be available.
+
+## Syntax
+
+```http
+Permissions-Policy: hid=<allowlist>;
+```
+
+- `<allowlist>`
+  - : A list of origins for which permission is granted to use the feature. See [`Permissions-Policy` > Syntax](/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy#syntax) for more details.
+
+## Default policy
+
+The default allowlist for `hid` is `self`.
+
+## Specifications
+
+{{Specifications}}
+
+## Browser compatibility
+
+{{Compat}}
+
+## See also
+
+- {{HTTPHeader("Permissions-Policy")}} header
+- [Permissions Policy](/en-US/docs/Web/HTTP/Guides/Permissions_Policy)
+
+---
+title: "Permissions-Policy: microphone directive"
+short-title: microphone
+slug: Web/HTTP/Reference/Headers/Permissions-Policy/microphone
+page-type: http-permissions-policy-directive
+status:
+  - experimental
+browser-compat: http.headers.Permissions-Policy.microphone
+sidebar: http
+---
+
+{{SeeCompatTable}}
+
+The HTTP {{HTTPHeader("Permissions-Policy")}} header `microphone` directive controls whether the current document is allowed to use audio input devices.
+
+Specifically, where a defined policy blocks use of this feature, {{domxref("MediaDevices.getUserMedia()")}} calls will return a {{jsxref("Promise")}}
+that rejects with a `NotAllowedError` {{domxref("DOMException")}}.
+
+## Syntax
+
+```http
+Permissions-Policy: microphone=<allowlist>;
+```
+
+- `<allowlist>`
+  - : A list of origins for which permission is granted to use the feature. See [`Permissions-Policy` > Syntax](/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy#syntax) for more details.
+
+## Default policy
+
+The default allowlist for `microphone` is `self`.
+
+## Specifications
+
+{{Specifications}}
+
+## Browser compatibility
+
+{{Compat}}
+
+## See also
+
+- {{HTTPHeader("Permissions-Policy")}} header
+- [Permissions Policy](/en-US/docs/Web/HTTP/Guides/Permissions_Policy)
+
+---
+title: "Permissions-Policy: midi directive"
+short-title: midi
+slug: Web/HTTP/Reference/Headers/Permissions-Policy/midi
+page-type: http-permissions-policy-directive
+status:
+  - experimental
+browser-compat: http.headers.Permissions-Policy.midi
+sidebar: http
+---
+
+{{SeeCompatTable}}
+
+The HTTP {{HTTPHeader("Permissions-Policy")}} header `midi` directive controls whether the current document is allowed to use the [Web MIDI API](/en-US/docs/Web/API/Web_MIDI_API).
+
+Specifically, where a defined policy blocks use of this feature, {{domxref("Navigator.requestMIDIAccess()")}} calls will return a {{jsxref("Promise")}} that rejects with a {{domxref("DOMException")}} of type `NotAllowedError`.
+
+## Syntax
+
+```http
+Permissions-Policy: midi=<allowlist>;
+```
+
+- `<allowlist>`
+  - : A list of origins for which permission is granted to use the feature. See [`Permissions-Policy` > Syntax](/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy#syntax) for more details.
+
+## Default policy
+
+The default allowlist for `midi` is `self`.
+
+## Specifications
+
+{{Specifications}}
+
+## Browser compatibility
+
+{{Compat}}
+
+## See also
+
+- {{HTTPHeader("Permissions-Policy")}} header
+- [Permissions Policy](/en-US/docs/Web/HTTP/Guides/Permissions_Policy)
+
+---
+title: "Permissions-Policy: payment directive"
+short-title: payment
+slug: Web/HTTP/Reference/Headers/Permissions-Policy/payment
+page-type: http-permissions-policy-directive
+status:
+  - experimental
+browser-compat: http.headers.Permissions-Policy.payment
+sidebar: http
+---
+
+{{SeeCompatTable}}
+
+The HTTP {{HTTPHeader("Permissions-Policy")}} header field's `payment` directive controls whether the current document is allowed to use the [Payment Request API](/en-US/docs/Web/API/Payment_Request_API).
+
+Specifically, where a defined policy blocks use of this feature, {{DOMxRef("PaymentRequest.PaymentRequest", "PaymentRequest()")}} constructor calls will throw a {{domxref("DOMException")}} of type `SecurityError`.
+
+## Syntax
+
+```http
+Permissions-Policy: payment=<allowlist>;
+```
+
+- `<allowlist>`
+  - : A list of origins for which permission is granted to use the feature. See [`Permissions-Policy` > Syntax](/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy#syntax) for more details.
+
+## Default policy
+
+The default allowlist for `payment` is `self`.
+
+## Specifications
+
+{{Specifications}}
+
+## Browser compatibility
+
+{{Compat}}
+
+## See also
+
+- {{HTTPHeader("Permissions-Policy")}} header field
+- [Permissions Policy](/en-US/docs/Web/HTTP/Guides/Permissions_Policy)
+
+---
+title: "Permissions-Policy: gyroscope directive"
+short-title: gyroscope
+slug: Web/HTTP/Reference/Headers/Permissions-Policy/gyroscope
+page-type: http-permissions-policy-directive
+status:
+  - experimental
+browser-compat: http.headers.Permissions-Policy.gyroscope
+sidebar: http
+---
+
+{{SeeCompatTable}}
+
+The HTTP {{HTTPHeader("Permissions-Policy")}} header `gyroscope` directive controls whether the current document is allowed to gather information about the orientation of the device through the {{domxref("Gyroscope")}} interface.
+
+Specifically, where a defined policy blocks use of this feature, {{domxref("Gyroscope.Gyroscope", "Gyroscope()")}} constructor calls will throw a {{domxref("DOMException")}} of type `SecurityError`.
+
+## Syntax
+
+```http
+Permissions-Policy: gyroscope=<allowlist>;
+```
+
+- `<allowlist>`
+  - : A list of origins for which permission is granted to use the feature. See [`Permissions-Policy` > Syntax](/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy#syntax) for more details.
+
+## Default policy
+
+The default allowlist for `gyroscope` is `self`.
+
+## Specifications
+
+{{Specifications}}
+
+## Browser compatibility
+
+{{Compat}}
+
+## See also
+
+- {{HTTPHeader("Permissions-Policy")}} header
+- [Permissions Policy](/en-US/docs/Web/HTTP/Guides/Permissions_Policy)
+
+---
+title: "Permissions-Policy: magnetometer directive"
+short-title: magnetometer
+slug: Web/HTTP/Reference/Headers/Permissions-Policy/magnetometer
+page-type: http-permissions-policy-directive
+status:
+  - experimental
+browser-compat: http.headers.Permissions-Policy.magnetometer
+sidebar: http
+---
+
+{{SeeCompatTable}}
+
+The HTTP {{HTTPHeader("Permissions-Policy")}} header `magnetometer` directive controls whether the current document is allowed to gather information about the orientation of the device through the {{domxref("Magnetometer")}} interface.
+
+Specifically, where a defined policy blocks use of this feature, {{domxref("Magnetometer.Magnetometer", "Magnetometer()")}} constructor calls will throw a {{domxref("DOMException")}} of type `SecurityError`.
+
+## Syntax
+
+```http
+Permissions-Policy: magnetometer=<allowlist>;
+```
+
+- `<allowlist>`
+  - : A list of origins for which permission is granted to use the feature. See [`Permissions-Policy` > Syntax](/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy#syntax) for more details.
+
+## Default policy
+
+The default allowlist for `magnetometer` is `self`.
+
+## Specifications
+
+{{Specifications}}
+
+## Browser compatibility
+
+{{Compat}}
+
+## See also
+
+- {{HTTPHeader("Permissions-Policy")}} header
+- [Permissions Policy](/en-US/docs/Web/HTTP/Guides/Permissions_Policy)
+
+---
+title: "Permissions-Policy: accelerometer directive"
+short-title: accelerometer
+slug: Web/HTTP/Reference/Headers/Permissions-Policy/accelerometer
+page-type: http-permissions-policy-directive
+status:
+  - experimental
+browser-compat: http.headers.Permissions-Policy.accelerometer
+sidebar: http
+---
+
+{{SeeCompatTable}}
+
+The HTTP {{HTTPHeader('Permissions-Policy')}} header `accelerometer` directive controls whether the current document is allowed to gather information about the acceleration of the device through the {{domxref('Accelerometer')}} interface.
+
+Specifically, where a defined policy blocks use of this feature, {{domxref("Accelerometer.Accelerometer", "Accelerometer()")}} constructor calls will throw a {{domxref("DOMException")}} of type `SecurityError`.
+
+## Syntax
+
+```http
+Permissions-Policy: accelerometer=<allowlist>;
+```
+
+- `<allowlist>`
+  - : A list of origins for which permission is granted to use the feature. See [`Permissions-Policy` > Syntax](/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy#syntax) for more details.
+
+## Default policy
+
+The default allowlist for `accelerometer` is: `self`.
+
+## Specifications
+
+{{Specifications}}
+
+## Browser compatibility
+
+{{Compat}}
+
+## See also
+
+- {{HTTPHeader('Permissions-Policy')}} header
+- [Permissions Policy](/en-US/docs/Web/HTTP/Guides/Permissions_Policy)
+
+---
+title: "Permissions-Policy: picture-in-picture directive"
+short-title: picture-in-picture
+slug: Web/HTTP/Reference/Headers/Permissions-Policy/picture-in-picture
+page-type: http-permissions-policy-directive
+status:
+  - experimental
+browser-compat: http.headers.Permissions-Policy.picture-in-picture
+sidebar: http
+---
+
+{{SeeCompatTable}}
+
+The HTTP {{HTTPHeader("Permissions-Policy")}} header `picture-in-picture` directive controls whether the current document is allowed to play a video in a {{domxref("Picture-in-Picture API", "Picture-in-Picture", "", "nocode")}} mode.
+
+Specifically, where a defined policy blocks use of this feature, {{domxref("HTMLVideoElement.requestPictureInPicture()")}} calls will throw a {{domxref("DOMException")}} of type `SecurityError`.
+
+## Syntax
+
+```http
+Permissions-Policy: picture-in-picture=<allowlist>;
+```
+
+- `<allowlist>`
+  - : A list of origins for which permission is granted to use the feature. See [`Permissions-Policy` > Syntax](/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy#syntax) for more details.
+
+## Default policy
+
+The default allowlist for `picture-in-picture` is `*`.
+
+## Specifications
+
+{{Specifications}}
+
+## Browser compatibility
+
+{{Compat}}
+
+## See also
+
+- {{HTTPHeader("Permissions-Policy")}} header
+- [Permissions Policy](/en-US/docs/Web/HTTP/Guides/Permissions_Policy)
+
+---
+title: "Permissions-Policy: aria-notify directive"
+short-title: aria-notify
+slug: Web/HTTP/Reference/Headers/Permissions-Policy/aria-notify
+page-type: http-permissions-policy-directive
+status:
+  - experimental
+browser-compat: http.headers.Permissions-Policy.aria-notify
+sidebar: http
+---
+
+{{SeeCompatTable}}
+
+The HTTP {{HTTPHeader("Permissions-Policy")}} header `aria-notify` directive controls whether the current document is allowed to use the {{domxref("Document.ariaNotify()")}} and {{domxref("Element.ariaNotify()")}} methods to fire {{glossary("screen reader")}} announcements.
+
+Specifically, where a defined policy blocks usage, any announcements created using `ariaNotify()` silently fail (they will not be sent).
+
+## Syntax
+
+```http
+Permissions-Policy: aria-notify=<allowlist>;
+```
+
+- `<allowlist>`
+  - : A list of origins for which permission is granted to use the feature. See [`Permissions-Policy` > Syntax](/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy#syntax) for more details.
+
+## Default policy
+
+The default allowlist for `aria-notify` is `self`.
+
+## Specifications
+
+{{Specifications}}
+
+## Browser compatibility
+
+{{Compat}}
+
+## See also
+
+- {{HTTPHeader("Permissions-Policy")}} header
+- [Permissions Policy](/en-US/docs/Web/HTTP/Guides/Permissions_Policy)
+- {{domxref("Document.ariaNotify()")}}, {{domxref("Element.ariaNotify()")}}
+
+---
+title: "Permissions-Policy: local-fonts directive"
+short-title: local-fonts
+slug: Web/HTTP/Reference/Headers/Permissions-Policy/local-fonts
+page-type: http-permissions-policy-directive
+status:
+  - experimental
+browser-compat: http.headers.Permissions-Policy.local-fonts
+sidebar: http
+---
+
+{{SeeCompatTable}}
+
+The HTTP {{HTTPHeader("Permissions-Policy")}} header `local-fonts` directive controls whether the current document is allowed to gather data on the user's locally-installed fonts via the {{DOMxRef("Window.queryLocalFonts()")}} method.
+
+Specifically, where a defined policy blocks use of this feature, {{jsxref("Promise")}}s returned by {{DOMxRef("Window.queryLocalFonts()")}} will reject with a {{domxref("DOMException")}} of type `SecurityError`.
+
+## Syntax
+
+```http
+Permissions-Policy: local-fonts=<allowlist>;
+```
+
+- `<allowlist>`
+  - : A list of origins for which permission is granted to use the feature. See [`Permissions-Policy` > Syntax](/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy#syntax) for more details.
+
+## Default policy
+
+The default allowlist for `local-fonts` is `self`.
+
+## Specifications
+
+{{Specifications}}
+
+## Browser compatibility
+
+{{Compat}}
+
+## See also
+
+- {{domxref("Local Font Access API", "Local Font Access API", "", "nocode")}}
+- {{HTTPHeader("Permissions-Policy")}} header
+- [Permissions Policy](/en-US/docs/Web/HTTP/Guides/Permissions_Policy)
+
+---
+title: "Permissions-Policy: encrypted-media directive"
+short-title: encrypted-media
+slug: Web/HTTP/Reference/Headers/Permissions-Policy/encrypted-media
+page-type: http-permissions-policy-directive
+status:
+  - experimental
+browser-compat: http.headers.Permissions-Policy.encrypted-media
+sidebar: http
+---
+
+{{SeeCompatTable}}
+
+The HTTP {{HTTPHeader("Permissions-Policy")}} header `encrypted-media` directive controls whether the current document is allowed to use the [Encrypted Media Extensions](/en-US/docs/Web/API/Encrypted_Media_Extensions_API) API (EME).
+
+Specifically, where a defined policy blocks use of this feature, the {{jsxref("Promise")}} returned by {{domxref("Navigator.requestMediaKeySystemAccess","Navigator.requestMediaKeySystemAccess()")}} will reject with a {{domxref("DOMException")}} of type `SecurityError`.
+
+## Syntax
+
+```http
+Permissions-Policy: encrypted-media=<allowlist>;
+```
+
+- `<allowlist>`
+  - : A list of origins for which permission is granted to use the feature. See [`Permissions-Policy` > Syntax](/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy#syntax) for more details.
+
+## Default policy
+
+The default allowlist for `encrypted-media` is `self`.
+
+## Specifications
+
+{{Specifications}}
+
+## Browser compatibility
+
+{{Compat}}
+
+## See also
+
+- {{HTTPHeader("Permissions-Policy")}} header
+- [Permissions Policy](/en-US/docs/Web/HTTP/Guides/Permissions_Policy)
+
+---
+title: "Permissions-Policy: ambient-light-sensor directive"
+short-title: ambient-light-sensor
+slug: Web/HTTP/Reference/Headers/Permissions-Policy/ambient-light-sensor
+page-type: http-permissions-policy-directive
+status:
+  - experimental
+browser-compat: http.headers.Permissions-Policy.ambient-light-sensor
+sidebar: http
+---
+
+{{SeeCompatTable}}
+
+The HTTP {{HTTPHeader('Permissions-Policy')}} header `ambient-light-sensor` directive controls whether the current document is allowed to gather information about the amount of light in the environment around the device through the {{domxref('AmbientLightSensor')}} interface.
+
+Specifically, where a defined policy blocks use of this feature, {{domxref("AmbientLightSensor.AmbientLightSensor", "AmbientLightSensor()")}} constructor calls will throw a {{domxref("DOMException")}} of type `SecurityError`.
+
+## Syntax
+
+```http
+Permissions-Policy: ambient-light-sensor=<allowlist>;
+```
+
+- `<allowlist>`
+  - : A list of origins for which permission is granted to use the feature. See [`Permissions-Policy` > Syntax](/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy#syntax) for more details.
+
+## Default policy
+
+The default allowlist for `ambient-light-sensor` is `self`.
+
+## Specifications
+
+{{Specifications}}
+
+## Browser compatibility
+
+{{Compat}}
+
+## See also
+
+- {{HTTPHeader('Permissions-Policy')}} header
+- [Permissions Policy](/en-US/docs/Web/HTTP/Guides/Permissions_Policy)
+
+---
+title: "Permissions-Policy: idle-detection directive"
+short-title: idle-detection
+slug: Web/HTTP/Reference/Headers/Permissions-Policy/idle-detection
+page-type: http-permissions-policy-directive
+status:
+  - experimental
+browser-compat: http.headers.Permissions-Policy.idle-detection
+sidebar: http
+---
+
+{{SeeCompatTable}}
+
+The HTTP {{HTTPHeader("Permissions-Policy")}} header `idle-detection` directive controls whether the current document is allowed to use the {{domxref("Idle Detection API", "Idle Detection API", "", "nocode")}} to detect when users are interacting with their devices, for example to report "available"/"away" status in chat applications.
+
+Specifically, where a defined policy blocks use of this feature, {{domxref("IdleDetector.start()")}} calls will return a {{jsxref("Promise")}} that rejects with a {{domxref("DOMException")}} of type `NotAllowedError`.
+
+## Syntax
+
+```http
+Permissions-Policy: idle-detection=<allowlist>;
+```
+
+- `<allowlist>`
+  - : A list of origins for which permission is granted to use the feature. See [`Permissions-Policy` > Syntax](/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy#syntax) for more details.
+
+## Default policy
+
+The default allowlist for `idle-detection` is `self`.
+
+## Specifications
+
+{{Specifications}}
+
+## Browser compatibility
+
+{{Compat}}
+
+## See also
+
+- {{HTTPHeader("Permissions-Policy")}} header
+- [Permissions Policy](/en-US/docs/Web/HTTP/Guides/Permissions_Policy)
+
+---
+title: "Permissions-Policy: language-detector directive"
+short-title: language-detector
+slug: Web/HTTP/Reference/Headers/Permissions-Policy/language-detector
+page-type: http-permissions-policy-directive
+status:
+  - experimental
+browser-compat: http.headers.Permissions-Policy.language-detector
+sidebar: http
+---
+
+{{SeeCompatTable}}
+
+The HTTP {{HTTPHeader("Permissions-Policy")}} header `language-detector` directive controls access to the language detection functionality of the [Translator and Language Detector APIs](/en-US/docs/Web/API/Translator_and_Language_Detector_APIs).
+
+Specifically, where a defined policy blocks usage, the {{domxref("LanguageDetector.availability_static", "LanguageDetector.availability()")}} static method will return `unavailable`, and any attempts to call the API's other methods will fail with a `NotAllowedError` {{domxref("DOMException")}}.
+
+## Syntax
+
+```http
+Permissions-Policy: language-detector=<allowlist>;
+```
+
+- `<allowlist>`
+  - : A list of origins for which permission is granted to use the feature. See [`Permissions-Policy` > Syntax](/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy#syntax) for more details.
+
+## Default policy
+
+The default allowlist for `language-detector` is `self`.
+
+## Specifications
+
+{{Specifications}}
+
+## Browser compatibility
+
+{{Compat}}
+
+## See also
+
+- {{HTTPHeader("Permissions-Policy")}} header
+- [Permissions Policy](/en-US/docs/Web/HTTP/Guides/Permissions_Policy)
+
+---
+title: "Permissions-Policy: private-state-token-issuance directive"
+short-title: private-state-token-issuance
+slug: Web/HTTP/Reference/Headers/Permissions-Policy/private-state-token-issuance
+page-type: http-permissions-policy-directive
+status:
+  - experimental
+browser-compat: http.headers.Permissions-Policy.private-state-token-issuance
+sidebar: http
+---
+
+{{SeeCompatTable}}
+
+The HTTP {{HTTPHeader("Permissions-Policy")}} header `private-state-token-issuance` directive controls usage of [private state token](/en-US/docs/Web/API/Private_State_Token_API) `token-request` operations.
+
+Specifically, where a defined policy blocks the use of this feature, [token request](/en-US/docs/Web/API/Private_State_Token_API/Using#issuing_a_token_via_your_server) operations will fail.
+
+## Syntax
+
+```http
+Permissions-Policy: private-state-token-issuance=<allowlist>;
+```
+
+- `<allowlist>`
+  - : A list of [origins](/en-US/docs/Glossary/Origin) for which permission is granted to use the feature. See [`Permissions-Policy` > Syntax](/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy#syntax) for more details.
+
+## Default policy
+
+The default allowlist for `private-state-token-issuance` is `*`.
+
+## Specifications
+
+{{Specifications}}
+
+## Browser compatibility
+
+{{Compat}}
+
+## See also
+
+- {{HTTPHeader("Permissions-Policy")}} header
+- [Permissions Policy](/en-US/docs/Web/HTTP/Guides/Permissions_Policy)
+- [Private State Token API](/en-US/docs/Web/API/Private_State_Token_API)
+
+---
+title: "Permissions-Policy: on-device-speech-recognition directive"
+short-title: on-device-speech-recognition
+slug: Web/HTTP/Reference/Headers/Permissions-Policy/on-device-speech-recognition
+page-type: http-permissions-policy-directive
+status:
+  - experimental
+browser-compat: http.headers.Permissions-Policy.on-device-speech-recognition
+sidebar: http
+---
+
+{{SeeCompatTable}}
+
+The HTTP {{HTTPHeader("Permissions-Policy")}} header `on-device-speech-recognition` directive controls access to the [on-device speech recognition](/en-US/docs/Web/API/Web_Speech_API/Using_the_Web_Speech_API#on-device_speech_recognition) functionality of the [Web Speech API](/en-US/docs/Web/API/Web_Speech_API).
+
+Specifically, where a defined policy blocks usage, any attempts to call the API's {{domxref("SpeechRecognition.available_static", "SpeechRecognition.available()")}} or {{domxref("SpeechRecognition.install_static", "SpeechRecognition.install()")}} methods will fail.
+
+## Syntax
+
+```http
+Permissions-Policy: on-device-speech-recognition=<allowlist>;
+```
+
+- `<allowlist>`
+  - : A list of origins for which permission is granted to use the feature. See [`Permissions-Policy` > Syntax](/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy#syntax) for more details.
+
+## Default policy
+
+The default allowlist for `on-device-speech-recognition` is `self`.
+
+## Specifications
+
+{{Specifications}}
+
+## Browser compatibility
+
+{{Compat}}
+
+## See also
+
+- {{HTTPHeader("Permissions-Policy")}} header
+- [Permissions Policy](/en-US/docs/Web/HTTP/Guides/Permissions_Policy)
+
+---
+title: "Permissions-Policy: otp-credentials directive"
+short-title: otp-credentials
+slug: Web/HTTP/Reference/Headers/Permissions-Policy/otp-credentials
+page-type: http-permissions-policy-directive
+status:
+  - experimental
+browser-compat: http.headers.Permissions-Policy.otp-credentials
+sidebar: http
+---
+
+{{SeeCompatTable}}
+
+The HTTP {{HTTPHeader("Permissions-Policy")}} header `otp-credentials` directive controls whether the current document is allowed to use the [WebOTP API](/en-US/docs/Web/API/WebOTP_API) to request a one-time password (OTP) from a specially-formatted SMS message sent by the app's server, i.e., via {{domxref("CredentialsContainer.get", "navigator.credentials.get({otp: ..., ...})")}}.
+
+Specifically, where a defined policy blocks the use of this feature, the {{jsxref("Promise")}} returned by `navigator.credentials.get({otp})` will reject with a `SecurityError` {{domxref("DOMException")}}.
+
+## Syntax
+
+```http
+Permissions-Policy: otp-credentials=<allowlist>;
+```
+
+- `<allowlist>`
+  - : A list of origins for which permission is granted to use the feature. See [`Permissions-Policy` > Syntax](/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy#syntax) for more details.
+
+## Default policy
+
+The default allowlist for `otp-credentials` is `self`.
+
+## Specifications
+
+{{Specifications}}
+
+## Browser compatibility
+
+{{Compat}}
+
+## See also
+
+- {{HTTPHeader("Permissions-Policy")}} header
+- [Permissions Policy](/en-US/docs/Web/HTTP/Guides/Permissions_Policy)
+- [WebOTP API](/en-US/docs/Web/API/WebOTP_API)
+- {{DOMxRef("OTPCredential")}} interface
+
+---
+title: "Permissions-Policy: browsing-topics directive"
+short-title: browsing-topics
+slug: Web/HTTP/Reference/Headers/Permissions-Policy/browsing-topics
+page-type: http-permissions-policy-directive
+status:
+  - deprecated
+  - non-standard
+browser-compat: http.headers.Permissions-Policy.browsing-topics
+sidebar: http
+---
+
+{{non-standard_header}}
+
+The HTTP {{HTTPHeader("Permissions-Policy")}} header `browsing-topics` directive controls access to the [Topics API](/en-US/docs/Web/API/Topics_API).
+
+Where a policy specifically disallows the use of the Topics API, any attempts to call the {{domxref("Document.browsingTopics()")}} method or send a request with a {{httpheader("Sec-Browsing-Topics")}} header will fail with a `NotAllowedError` {{domxref("DOMException")}}.
+
+## Syntax
+
+```http
+Permissions-Policy: browsing-topics=<allowlist>;
+```
+
+- `<allowlist>`
+  - : A list of origins for which permission is granted to use the feature. See [`Permissions-Policy` > Syntax](/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy#syntax) for more details.
+
+## Default policy
+
+The default allowlist for `browsing-topics` is `*`.
+
+## Specifications
+
+This feature is not part of an official standard, although it is specified in the [Topics API Unofficial Proposal Draft](https://patcg-individual-drafts.github.io/topics/).
+
+## Browser compatibility
+
+{{Compat}}
+
+## See also
+
+- {{HTTPHeader("Permissions-Policy")}} header
+- [Permissions Policy](/en-US/docs/Web/HTTP/Guides/Permissions_Policy)
+- [Topics API](/en-US/docs/Web/API/Topics_API)
+- {{domxref("Document.browsingTopics()")}}
+
+---
+title: "Permissions-Policy: display-capture directive"
+short-title: display-capture
+slug: Web/HTTP/Reference/Headers/Permissions-Policy/display-capture
+page-type: http-permissions-policy-directive
+status:
+  - experimental
+browser-compat: http.headers.Permissions-Policy.display-capture
+sidebar: http
+---
+
+{{SeeCompatTable}}
+
+The HTTP {{HTTPHeader("Permissions-Policy")}} header `display-capture` directive controls whether or not the document is permitted to use [Screen Capture API](/en-US/docs/Web/API/Screen_Capture_API), that is, {{domxref("MediaDevices.getDisplayMedia", "getDisplayMedia()")}} to capture the screen's contents.
+
+If `display-capture` is disabled in a document, the document will not be able to initiate screen capture via {{domxref("MediaDevices.getDisplayMedia", "getDisplayMedia()")}} and will throw a `NotAllowedError` exception.
+
+## Syntax
+
+```http
+Permissions-Policy: display-capture=<allowlist>;
+```
+
+- `<allowlist>`
+  - : A list of origins for which permission is granted to use the feature. See [`Permissions-Policy` > Syntax](/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy#syntax) for more details.
+
+## Default policy
+
+The default allowlist for `display-capture` is `self`.
+
+## Specifications
+
+{{Specifications}}
+
+## Browser compatibility
+
+{{Compat}}
+
+## See also
+
+- {{HTTPHeader("Permissions-Policy")}} header
+- [Permissions Policy](/en-US/docs/Web/HTTP/Guides/Permissions_Policy)
+- [Screen Capture API](/en-US/docs/Web/API/Screen_Capture_API)
+- [Using the Screen Capture API](/en-US/docs/Web/API/Screen_Capture_API/Using_Screen_Capture)
+
+---
+title: "Permissions-Policy: private-state-token-redemption directive"
+short-title: private-state-token-redemption
+slug: Web/HTTP/Reference/Headers/Permissions-Policy/private-state-token-redemption
+page-type: http-permissions-policy-directive
+status:
+  - experimental
+browser-compat: http.headers.Permissions-Policy.private-state-token-redemption
+sidebar: http
+---
+
+{{SeeCompatTable}}
+
+The HTTP {{HTTPHeader("Permissions-Policy")}} header `private-state-token-redemption` directive controls usage of [private state token](/en-US/docs/Web/API/Private_State_Token_API) `token-redemption` and `send-redemption-record` operations.
+
+Specifically, where a defined policy blocks the use of this feature, [token redemption](/en-US/docs/Web/API/Private_State_Token_API/Using#redeeming_a_token_via_your_server) and [send redemption record](/en-US/docs/Web/API/Private_State_Token_API/Using#redemption_record_usage_2) operations will fail.
+
+## Syntax
+
+```http
+Permissions-Policy: private-state-token-redemption=<allowlist>;
+```
+
+- `<allowlist>`
+  - : A list of origins for which permission is granted to use the feature. See [`Permissions-Policy` > Syntax](/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy#syntax) for more details.
+
+## Default policy
+
+The default allowlist for `private-state-token-redemption` is `*`.
+
+## Specifications
+
+{{Specifications}}
+
+## Browser compatibility
+
+{{Compat}}
+
+## See also
+
+- {{HTTPHeader("Permissions-Policy")}} header
+- [Permissions Policy](/en-US/docs/Web/HTTP/Guides/Permissions_Policy)
+- [Private State Token API](/en-US/docs/Web/API/Private_State_Token_API)
+
+---
+title: "Permissions-Policy: autoplay directive"
+short-title: autoplay
+slug: Web/HTTP/Reference/Headers/Permissions-Policy/autoplay
+page-type: http-permissions-policy-directive
+status:
+  - experimental
+browser-compat: http.headers.Permissions-Policy.autoplay
+sidebar: http
+---
+
+{{SeeCompatTable}}
+
+The HTTP {{HTTPHeader("Permissions-Policy")}} header
+`autoplay` directive controls whether the current document is allowed to
+autoplay media requested through the {{domxref("HTMLMediaElement")}} interface.
+
+Specifically, where a defined policy blocks use of this feature and there were no user gestures, the {{jsxref("Promise")}}
+returned by {{domxref("HTMLMediaElement.play()")}} will reject with
+a {{domxref("DOMException")}}. The [`autoplay`](/en-US/docs/Web/HTML/Reference/Elements/audio#autoplay) attribute on
+{{HTMLElement("audio")}} and {{HTMLElement("video")}} elements will be ignored.
+
+> [!NOTE]
+> For more details on autoplay and autoplay blocking, see the article [Autoplay guide for media and Web Audio APIs](/en-US/docs/Web/Media/Guides/Autoplay).
+
+## Syntax
+
+```http
+Permissions-Policy: autoplay=<allowlist>;
+```
+
+- `<allowlist>`
+  - : A list of origins for which permission is granted to use the feature. See [`Permissions-Policy` > Syntax](/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy#syntax) for more details.
+
+## Default policy
+
+The default allowlist for `autoplay` is `self`.
+
+## Specifications
+
+{{Specifications}}
+
+## Browser compatibility
+
+{{Compat}}
+
+## See also
+
+- {{HTTPHeader("Permissions-Policy")}} header
+- [Permissions Policy](/en-US/docs/Web/HTTP/Guides/Permissions_Policy)
+
+---
+title: "Permissions-Policy: identity-credentials-get directive"
+short-title: identity-credentials-get
+slug: Web/HTTP/Reference/Headers/Permissions-Policy/identity-credentials-get
+page-type: http-permissions-policy-directive
+status:
+  - experimental
+browser-compat: http.headers.Permissions-Policy.identity-credentials-get
+sidebar: http
+---
+
+{{SeeCompatTable}}
+
+The HTTP {{HTTPHeader("Permissions-Policy")}} header `identity-credentials-get` directive controls whether the current document is allowed to use the [Federated Credential Management API (FedCM)](/en-US/docs/Web/API/FedCM_API), and more specifically usage of the following methods:
+
+- {{domxref("CredentialsContainer.get", "navigator.credentials.get()")}} (when used with the `identity` option)
+- {{domxref("IdentityCredential.disconnect_static", "IdentityCredential.disconnect()")}}
+- {{domxref("IdentityProvider.getUserInfo_static", "IdentityProvider.getUserInfo()")}}
+
+Where this policy forbids use of the API, {{jsxref("Promise")}}s returned by these methods will reject with a `NotAllowedError` {{domxref("DOMException")}}.
+
+## Syntax
+
+```http
+Permissions-Policy: identity-credentials-get=<allowlist>;
+```
+
+- `<allowlist>`
+  - : A list of origins for which permission is granted to use the feature. See [`Permissions-Policy` > Syntax](/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy#syntax) for more details.
+
+## Default policy
+
+The default allowlist for `identity-credentials-get` is `self`.
+
+## Specifications
+
+{{Specifications}}
+
+## Browser compatibility
+
+{{Compat}}
+
+## See also
+
+- [Federated Credential Management API (FedCM)](/en-US/docs/Web/API/FedCM_API)
+- {{HTTPHeader("Permissions-Policy")}} header
+- [Permissions Policy](/en-US/docs/Web/HTTP/Guides/Permissions_Polic

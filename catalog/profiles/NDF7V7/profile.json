@@ -2,10 +2,10 @@
   "format": "hzqr-profile-1",
   "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "NDF7V7",
-  "slot": 84,
-  "type": "d084-repo-markdown",
-  "name": "d084-repo-markdown",
-  "description": "Slot 84: 1 training documents, mostly repo-markdown; serves 1 held-out kind(s): repo-markdown",
+  "slot": 75,
+  "type": "d075-repo-markdown",
+  "name": "d075-repo-markdown",
+  "description": "Slot 75: 1 training documents, mostly repo-markdown; serves 2 held-out kind(s): repo-markdown, web-csv",
   "codec": "B",
   "schema": null,
   "hasJsCodec": false,
@@ -15,7 +15,8 @@
     "repo-markdown": 1
   },
   "servesKinds": [
-    "repo-markdown"
+    "repo-markdown",
+    "web-csv"
   ],
   "dictionaries": [
     {

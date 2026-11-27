@@ -2,17 +2,18 @@
   "format": "hzqr-profile-1",
   "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "TLT4RY",
-  "slot": 7,
-  "type": "d007-repo-source",
-  "name": "d007-repo-source",
-  "description": "Slot 7: 3 training documents, mostly repo-source; serves 2 held-out kind(s): repo-markdown, repo-source",
+  "slot": 5,
+  "type": "d005-repo-source",
+  "name": "d005-repo-source",
+  "description": "Slot 5: 4 training documents, mostly repo-source; serves 2 held-out kind(s): repo-markdown, repo-source",
   "codec": "B",
   "schema": null,
   "hasJsCodec": false,
   "jsCodec": null,
   "dictVersion": 1,
   "trainingKinds": {
-    "repo-source": 3
+    "repo-source": 3,
+    "web-json-schema": 1
   },
   "servesKinds": [
     "repo-markdown",

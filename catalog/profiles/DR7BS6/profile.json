@@ -1,0 +1,27 @@
+{
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "id": "DR7BS6",
+  "slot": 33,
+  "type": "d033-fhir-xml",
+  "name": "d033-fhir-xml",
+  "description": "Slot 33: 62 training documents, mostly fhir-xml; serves 0 held-out kind(s): none",
+  "codec": "B",
+  "schema": null,
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "trainingKinds": {
+    "fhir-xml": 35,
+    "fhir-json": 27
+  },
+  "servesKinds": [],
+  "dictionaries": [
+    {
+      "version": 1,
+      "file": "dict-v1.bin",
+      "bytes": 32768
+    }
+  ],
+  "created": "2026-11-27"
+}

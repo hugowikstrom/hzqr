@@ -13,7 +13,7 @@ knows.
 
 Three layers do the work:
 
-1. **A dictionary library.** 87 dictionaries, 2.7 MB, chosen by what they
+1. **A dictionary library.** 77 dictionaries, 2.4 MB, chosen by what they
    actually save on documents they were never trained on — not by what the
    documents are called. The encoder measures every one of them against your
    data and takes the best; at this size that takes under a second.
@@ -64,6 +64,11 @@ does not.
   text nothing. Structure is what pays.
 - The tight alphabet is not RFC 9285 any more. No off-the-shelf Base45 decoder
   reads it.
+- Our own first figures were 6 percentage points too good, because the
+  harvested corpus contained near-duplicates on both sides of the split. The
+  numbers above are after deduplication; two families that looked spectacular
+  turned out to be memorisation and one of them can no longer be measured at
+  all.
 
 ## Reading further
 

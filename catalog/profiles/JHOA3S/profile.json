@@ -2,20 +2,19 @@
   "format": "hzqr-profile-1",
   "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "JHOA3S",
-  "slot": 13,
-  "type": "d013-catalog-docs",
-  "name": "d013-catalog-docs",
-  "description": "Slot 13: 102 training documents, mostly catalog-docs; serves 2 held-out kind(s): catalog-docs, repo-examples",
+  "slot": 10,
+  "type": "d010-catalog-docs",
+  "name": "d010-catalog-docs",
+  "description": "Slot 10: 103 training documents, mostly catalog-docs; serves 1 held-out kind(s): repo-examples",
   "codec": "B",
   "schema": null,
   "hasJsCodec": false,
   "jsCodec": null,
   "dictVersion": 1,
   "trainingKinds": {
-    "catalog-docs": 102
+    "catalog-docs": 103
   },
   "servesKinds": [
-    "catalog-docs",
     "repo-examples"
   ],
   "dictionaries": [

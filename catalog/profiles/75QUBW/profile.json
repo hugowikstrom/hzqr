@@ -2,20 +2,19 @@
   "format": "hzqr-profile-1",
   "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "75QUBW",
-  "slot": 32,
-  "type": "d032-catalog-docs",
-  "name": "d032-catalog-docs",
-  "description": "Slot 32: 125 training documents, mostly catalog-docs; serves 2 held-out kind(s): catalog-docs, repo-testdata",
+  "slot": 40,
+  "type": "d040-catalog-docs",
+  "name": "d040-catalog-docs",
+  "description": "Slot 40: 126 training documents, mostly catalog-docs; serves 1 held-out kind(s): repo-testdata",
   "codec": "B",
   "schema": null,
   "hasJsCodec": false,
   "jsCodec": null,
   "dictVersion": 1,
   "trainingKinds": {
-    "catalog-docs": 125
+    "catalog-docs": 126
   },
   "servesKinds": [
-    "catalog-docs",
     "repo-testdata"
   ],
   "dictionaries": [
