@@ -17,13 +17,20 @@ Dependencies, in order of preference:
 So a zstd payload decodes on a bare Python 3.14, and a brotli payload decodes
 anywhere `brotli` is on PATH. The catalogue uses brotli.
 
+    hzqr.py bundle [--dir DIR]
     hzqr.py fetch  --id <ID> [--base URL] [--dir DIR]
     hzqr.py decode --config profile-<ID>.json [--payload STR] [--offline]
+    hzqr.py encode --id <ID> < data.json          (from the local catalogue)
     hzqr.py encode --config profile-<ID>.json < data.json
     hzqr.py encode --packed [--codec B|Z] < data.json
 
-Catalogue profiles are served by the hzQR server alongside user profiles, so
-`fetch --id <ID>` works for either. Point --base elsewhere to use your own.
+Install the catalogue once with `bundle` (2.8 MB, 1000 profiles) and every
+catalogue payload decodes offline from then on, with no --config needed.
+Anything the bundle does not hold — someone's own profile, or one added after
+the bundle was built — is fetched on demand with `fetch`, or automatically
+when a payload names a dictionary version that is missing locally. Searched in
+order: $HZQR_CATALOG, ./catalog/profiles next to this file, ../catalog/profiles,
+then $XDG_DATA_HOME/hzqr/catalog/profiles.
 """
 
 from __future__ import annotations
@@ -31,6 +38,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import os
 import shutil
 import subprocess
 import sys
@@ -43,8 +51,58 @@ from pathlib import Path
 # repository is private, the artifacts are not.
 CATALOGUE_BASE = ("https://raw.githubusercontent.com/hugowikstrom/"
                   "hzqr-catalog/main/profiles")
+BUNDLE_URL = ("https://raw.githubusercontent.com/hugowikstrom/"
+              "hzqr-catalog/main/catalog.tar.gz")
 SERVER_BASE = "https://hzqr.nattviken.com"
 DEFAULT_BASE = CATALOGUE_BASE
+
+
+def catalogue_dirs() -> list[Path]:
+    """Where a locally installed catalogue may live, in search order.
+
+    A decoder should normally carry the whole catalogue: unpacked once it
+    decodes any catalogue payload with no network at all. Only profiles the
+    bundle does not hold — someone's own, or one newer than the bundle — are
+    fetched, and then only if we are online.
+    """
+    out = []
+    env = os.environ.get("HZQR_CATALOG")
+    if env:
+        out.append(Path(env))
+    out.append(Path(__file__).resolve().parent / "catalog" / "profiles")
+    out.append(Path(__file__).resolve().parent.parent / "catalog" / "profiles")
+    xdg = os.environ.get("XDG_DATA_HOME") or (Path.home() / ".local" / "share")
+    out.append(Path(xdg) / "hzqr" / "catalog" / "profiles")
+    return out
+
+
+def local_profile(profile_id: str) -> Path | None:
+    """Path to a locally installed profile config, or None."""
+    for d in catalogue_dirs():
+        p = d / profile_id / "profile.json"
+        if p.exists():
+            return p
+    return None
+
+
+def install_bundle(dest: str | Path | None = None) -> Path:
+    """Download and unpack the catalogue bundle (2.8 MB)."""
+    import io
+    import tarfile
+    xdg = os.environ.get("XDG_DATA_HOME") or (Path.home() / ".local" / "share")
+    target = Path(dest) if dest else Path(xdg) / "hzqr" / "catalog"
+    target.mkdir(parents=True, exist_ok=True)
+    print(f"hzqr: downloading {BUNDLE_URL}", file=sys.stderr)
+    data = _get(BUNDLE_URL)
+    with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as tf:
+        # Never trust archive paths: refuse anything escaping the target.
+        for m in tf.getmembers():
+            if m.name.startswith("/") or ".." in Path(m.name).parts:
+                raise ValueError(f"unsafe path in archive: {m.name}")
+        tf.extractall(target)
+    n = len(list((target / "profiles").glob("*/profile.json")))
+    print(f"hzqr: {n} profiles installed in {target}", file=sys.stderr)
+    return target
 
 # ------------------------------------------------------------------ Base45
 B45 = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:"
@@ -373,8 +431,15 @@ def decode(payload: str, profile: Profile | None = None):
     m = _HZ1_R.match(s)
     if m:
         if profile is None:
-            raise ValueError(f"profile payload for {m[2]} — pass a config "
-                             f"(hzqr.py fetch --id {m[2]})")
+            # Ingen --config: leta i den lokala katalogen innan vi ger upp.
+            # Det är det normala fallet när bundlen är installerad.
+            local = local_profile(m[2])
+            if local:
+                profile = Profile(local)
+            else:
+                raise ValueError(
+                    f"profile {m[2]} is not installed — run `hzqr.py bundle` "
+                    f"for the catalogue, or `hzqr.py fetch --id {m[2]}`")
         if m[2] != profile.id:
             raise ValueError(f"payload is for profile {m[2]}, config is {profile.id}")
         version = int(m[3]) if m[3] else 1
@@ -424,6 +489,9 @@ def main(argv=None):
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
 
+    b = sub.add_parser("bundle", help="install the whole catalogue locally (2.8 MB)")
+    b.add_argument("--dir", help="where to unpack (default: XDG data dir)")
+
     f = sub.add_parser("fetch", help="download a profile and its dictionaries")
     f.add_argument("--id", required=True)
     f.add_argument("--base", default=DEFAULT_BASE)
@@ -436,22 +504,33 @@ def main(argv=None):
 
     e = sub.add_parser("encode", help="encode JSON from stdin to a payload")
     e.add_argument("--config")
+    e.add_argument("--id", help="lock to this profile id from the local catalogue")
     e.add_argument("--packed", action="store_true")
     e.add_argument("--codec", default="B", choices=["B", "Z"])
     e.add_argument("--offline", action="store_true")
 
     a = ap.parse_args(argv)
     try:
+        if a.cmd == "bundle":
+            print(install_bundle(a.dir))
+            return 0
         if a.cmd == "fetch":
             print(fetch(a.id, a.base, a.dir))
             return 0
-        prof = Profile(a.config, getattr(a, "offline", False)) if a.config else None
+        # --id låser till en profil ur den lokala katalogen; --config pekar ut
+        # en fil. Id:t är det bekväma när bundlen är installerad.
+        config = a.config
+        if not config and getattr(a, "id", None):
+            config = local_profile(a.id)
+            if not config:
+                raise ValueError(f"profile {a.id} is not installed — run `hzqr.py bundle`")
+        prof = Profile(config, getattr(a, "offline", False)) if config else None
         if a.cmd == "decode":
             payload = a.payload if a.payload else sys.stdin.read()
             print(json.dumps(decode(payload, prof), indent=2, ensure_ascii=False))
         else:
             if not prof and not a.packed:
-                raise ValueError("encode needs --config or --packed")
+                raise ValueError("encode needs --config, --id or --packed")
             print(encode(json.load(sys.stdin), None if a.packed else prof, a.codec))
         return 0
     except Exception as exc:

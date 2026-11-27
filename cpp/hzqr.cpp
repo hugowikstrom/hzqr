@@ -416,6 +416,31 @@ static std::string shell_quote(const std::string& s) {
   return out + "'";
 }
 
+// Where a locally installed catalogue may live, in search order. A decoder
+// should normally carry the whole catalogue — unpacked once it decodes any
+// catalogue payload with no network at all. Only what the bundle lacks
+// (someone's own profile, or one newer than the bundle) is downloaded.
+static std::vector<std::string> catalogue_dirs() {
+  std::vector<std::string> out;
+  if (const char* e = std::getenv("HZQR_CATALOG")) out.push_back(e);
+  out.push_back("catalog/profiles");
+  out.push_back("../catalog/profiles");
+  const char* xdg = std::getenv("XDG_DATA_HOME");
+  const char* home = std::getenv("HOME");
+  if (xdg) out.push_back(std::string(xdg) + "/hzqr/catalog/profiles");
+  else if (home) out.push_back(std::string(home) + "/.local/share/hzqr/catalog/profiles");
+  return out;
+}
+
+static std::string local_profile(const std::string& id) {
+  for (const auto& d : catalogue_dirs()) {
+    std::string p = d + "/" + id + "/profile.json";
+    std::ifstream f(p);
+    if (f.good()) return p;
+  }
+  return "";
+}
+
 // Two shapes of profile source. The published catalogue is plain static
 // files under <base>/<ID>/..., while an hzQR server exposes API routes. Tell
 // them apart by the base URL rather than by configuration, so a single
@@ -464,6 +489,33 @@ static bytes load_dictionary(Profile& p, int version) {
 }
 
 // ---------------------------------------------------------------- commands
+static const char* BUNDLE_URL =
+    "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/catalog.tar.gz";
+
+// Hela katalogen i ett anrop: 2,8 MB, 1000 profiler. Tar och curl gör jobbet —
+// att länka in ett arkivbibliotek för en engångsinstallation vore oproportionerligt.
+static int cmd_bundle(const std::string& dir) {
+  std::string mal = dir;
+  if (mal.empty()) {
+    const char* xdg = std::getenv("XDG_DATA_HOME");
+    const char* home = std::getenv("HOME");
+    if (xdg) mal = std::string(xdg) + "/hzqr/catalog";
+    else if (home) mal = std::string(home) + "/.local/share/hzqr/catalog";
+    else die("set HOME or pass -d <dir>");
+  }
+  std::string tmp = mal + "/.catalog.tar.gz";
+  if (std::system(("mkdir -p " + shell_quote(mal)).c_str()) != 0) die("cannot create " + mal);
+  std::cerr << "hzqr-cli: downloading " << BUNDLE_URL << "\n";
+  fetch_url(BUNDLE_URL, tmp);
+  // -C into the target, and let tar reject absolute or escaping paths.
+  std::string cmd = "tar xzf " + shell_quote(tmp) + " -C " + shell_quote(mal);
+  if (std::system(cmd.c_str()) != 0) die("could not unpack the bundle");
+  std::system(("rm -f " + shell_quote(tmp)).c_str());
+  std::cerr << "hzqr-cli: catalogue installed in " << mal << "\n";
+  std::cout << mal << "\n";
+  return 0;
+}
+
 static int cmd_fetch(const std::string& id, const std::string& bas, const std::string& dir) {
   if (!std::regex_match(id, std::regex("^[A-Z2-9]{6}$"))) die("invalid profile id: " + id);
   std::string cfg = dir + "/profile-" + id + ".json";
@@ -500,7 +552,16 @@ static int cmd_decode(Profile* profile, std::string payload) {
       return 0;
     }
     if (std::regex_match(s, m, rx_r)) {
-      if (!profile) die("this is a profile payload — pass its config with -c (or fetch it: hzqr-cli fetch -i " + m[2].str() + ")");
+      // Ingen -c: leta i den lokala katalogen först. Det är normalfallet när
+      // bundlen är installerad.
+      std::optional<Profile> lokal;
+      if (!profile) {
+        std::string p = local_profile(m[2].str());
+        if (!p.empty()) { lokal = load_profile(p, false); profile = &*lokal; }
+      }
+      if (!profile) die("profile " + m[2].str() + " is not installed — run "
+                        "`hzqr-cli bundle` for the catalogue, or `hzqr-cli fetch -i "
+                        + m[2].str() + "`");
       if (m[2].str() != profile->id)
         die("payload is for profile " + m[2].str() + " but the config is for " + profile->id);
       int version = m[3].matched ? std::stoi(m[3]) : 1;
@@ -574,8 +635,10 @@ int main(int argc, char** argv) {
   if (args.empty()) {
     std::cerr <<
       "usage:\n"
+      "  hzqr-cli bundle [-d <dir>]                           install all 1000 profiles\n"
       "  hzqr-cli fetch  -i <PROFILE-ID> [-b <base-url>] [-d <dir>]\n"
       "  hzqr-cli decode [-c <profile.json>] [-p <payload>] [--offline]\n"
+      "  hzqr-cli encode -i <PROFILE-ID>                      < data.json\n"
       "  hzqr-cli encode -c <profile.json> [--offline]        < data.json\n"
       "  hzqr-cli encode --packed [-k B|Z]                    < data.json\n";
     return 2;
@@ -604,11 +667,18 @@ int main(int argc, char** argv) {
     else die("unknown argument: " + args[i]);
   }
   try {
+    if (cmd == "bundle") return cmd_bundle(dir == "." ? "" : dir);
     if (cmd == "fetch") {
       if (id.empty()) die("fetch needs -i <PROFILE-ID>");
       return cmd_fetch(id, bas, dir);
     }
+    // -i låser till en profil ur den lokala katalogen, -c pekar ut en fil.
     std::optional<Profile> profile;
+    if (config_path.empty() && !id.empty() && cmd != "fetch") {
+      config_path = local_profile(id);
+      if (config_path.empty())
+        die("profile " + id + " is not installed — run `hzqr-cli bundle`");
+    }
     if (!config_path.empty()) profile = load_profile(config_path, offline);
     if (cmd == "decode") {
       if (payload.empty()) payload = read_stdin();
@@ -616,7 +686,7 @@ int main(int argc, char** argv) {
     }
     if (cmd == "encode") {
       if (packed) return cmd_encode(nullptr, codec);
-      if (!profile) die("encode needs -c <profile.json> (or --packed)");
+      if (!profile) die("encode needs -c <profile.json>, -i <ID> or --packed");
       return cmd_encode(&*profile, codec);
     }
     die("unknown command: " + cmd);

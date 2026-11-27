@@ -156,15 +156,34 @@ server surviving.
 | Whole catalogue | ~12 MB (2.8 MB compressed) |
 | What a decoder actually downloads | one profile, typically **under 20 kB** |
 
-Decoders default to the public catalogue and fall back to this server for
-profiles that are not in it — a user's own, for instance. Both the C++ and
-Python clients detect which kind of source a `--base` points at, so either
-works:
+### Carry the catalogue, download the rest
+
+A decoder is meant to **hold the whole catalogue locally**. Install it once and
+every catalogue payload decodes offline, with no config file and no network:
 
 ```sh
-./cpp/hzqr-cli fetch -i E89FHE                                 # public catalogue
-./cpp/hzqr-cli fetch -i E89FHE -b https://hzqr.nattviken.com   # this server
+./cpp/hzqr-cli bundle          # or: python3 python/hzqr.py bundle
+./cpp/hzqr-cli decode -p 'HZ1:RBE89FHE:…'     # no -c needed
+./cpp/hzqr-cli encode -i E89FHE < data.json   # lock to a profile by id
 ```
+
+That is one 2.8 MB request for 1000 profiles, unpacked to
+`$XDG_DATA_HOME/hzqr/catalog` (override with `-d`, or point `HZQR_CATALOG` at
+an existing copy). Search order: `$HZQR_CATALOG`, `catalog/profiles` beside the
+binary, `../catalog/profiles`, then the XDG data directory.
+
+Only what the bundle does not hold is downloaded — a private profile, or a
+dictionary version added after the bundle was built:
+
+```sh
+./cpp/hzqr-cli fetch -i <ID>                                 # public catalogue
+./cpp/hzqr-cli fetch -i <ID> -b https://hzqr.nattviken.com   # this server
+```
+
+The catalogue is published both ways for exactly this reason: as
+`catalog.tar.gz` for the bulk install, and as individual
+`profiles/<ID>/{profile.json,ordbok-v1.bin}` files for fetching one at a time.
+Both clients work out which kind of source a `--base` points at on their own.
 
 ## Other implementations
 
