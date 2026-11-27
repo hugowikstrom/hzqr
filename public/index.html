@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hzQR — JSON i en QR-kod</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1><span class="hz">hz</span>QR</h1>
+  <p class="under">Packa JSON i en enda QR-kod: minifiering → zstd → Base45 → QR.</p>
+</header>
+
+<nav>
+  <button id="flik-koda" class="flik aktiv">Koda</button>
+  <button id="flik-avkoda" class="flik">Avkoda</button>
+</nav>
+
+<main>
+  <section id="vy-koda">
+    <label for="json-in">JSON att packa</label>
+    <textarea id="json-in" rows="12" spellcheck="false"
+      placeholder='{"exempel": "klistra in din JSON här"}'></textarea>
+
+    <div class="rad">
+      <label>Felkorrigering
+        <select id="ecc">
+          <option value="L" selected>L — 7 % (störst kapacitet)</option>
+          <option value="M">M — 15 % (rekommenderas för tryck)</option>
+          <option value="Q">Q — 25 %</option>
+          <option value="H">H — 30 %</option>
+        </select>
+      </label>
+      <label>Payload
+        <select id="lage">
+          <option value="ren" selected>Ren Base45 (max kapacitet)</option>
+          <option value="lank">Länk — mobilen öppnar avkodaren</option>
+        </select>
+      </label>
+      <button id="koda-knapp" class="primar">Packa till QR</button>
+    </div>
+
+    <div id="koda-fel" class="fel" hidden></div>
+
+    <div id="resultat" hidden>
+      <h2>Kedjan</h2>
+      <table id="steg-tabell">
+        <tbody>
+          <tr><td>Original</td><td id="st-orig"></td><td></td></tr>
+          <tr><td>Minifierad</td><td id="st-min"></td><td id="pc-min"></td></tr>
+          <tr><td>zstd&nbsp;-19</td><td id="st-zstd"></td><td id="pc-zstd"></td></tr>
+          <tr><td>Payload (tecken)</td><td id="st-b45"></td><td id="pc-b45"></td></tr>
+        </tbody>
+      </table>
+
+      <h2>Får den plats?</h2>
+      <table id="passar-tabell">
+        <thead><tr><th>ECC</th><th>Kräver QR-version</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="not">Version 40 är tät (177×177 moduler) — funkar på skärm, men för
+      tryck på papper sikta på version ≤ 25 med ECC M.</p>
+
+      <div id="qr-ruta" hidden>
+        <h2>QR-koden</h2>
+        <img id="qr-bild" alt="Genererad QR-kod">
+        <div class="rad">
+          <a id="qr-ladda" class="knappa" download="hzqr.png">Ladda ner PNG</a>
+          <button id="kopiera-payload" class="knappa">Kopiera payload</button>
+        </div>
+      </div>
+      <div id="qr-saknas" class="fel" hidden></div>
+    </div>
+  </section>
+
+  <section id="vy-avkoda" hidden>
+    <label for="payload-in">Payload (Base45 från skannern, eller hela länken)</label>
+    <textarea id="payload-in" rows="8" spellcheck="false"
+      placeholder="Klistra in texten som QR-skannern gav dig"></textarea>
+    <div class="rad">
+      <button id="avkoda-knapp" class="primar">Packa upp</button>
+    </div>
+    <div id="avkoda-fel" class="fel" hidden></div>
+    <pre id="json-ut" hidden></pre>
+  </section>
+</main>
+
+<footer>
+  <p>Samma recept som EU:s covidbevis (Base45, RFC 9285) fast med zstd.
+  En QR version 40/L rymmer ~2,9 KB komprimerat — hur mycket JSON det
+  motsvarar beror helt på hur repetitiv din data är.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
