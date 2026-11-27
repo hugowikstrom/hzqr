@@ -1,6 +1,17 @@
-// Base45 (RFC 9285). The alphabet fits QR's alphanumeric mode, which costs
-// 5.5 bits per character against byte mode's 8. Net gain over raw binary in
-// byte mode: about 18 % more capacity.
+// Base45 (RFC 9285). The alphabet is exactly QR's alphanumeric charset, which
+// costs 5.5 bits per character against byte mode's 8.
+//
+// This is NOT a capacity win over raw binary, which an earlier version of this
+// comment claimed. Measured against qrencode at version 40-L, which holds
+// 4296 alphanumeric characters or 2953 bytes:
+//
+//   raw bytes, byte mode     2953 B
+//   Base45, alphanumeric     2864 B   -3 %   (3 chars per 2 bytes)
+//   Base64, byte mode        2214 B  -25 %   (lowercase is not alphanumeric)
+//
+// The reason to use it is that the payload stays printable text, so it
+// survives every scanner, clipboard and text channel unchanged — and that it
+// costs 3 % for that instead of Base64's 25 %.
 
 const B45 = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";
 const B45REV = new Map([...B45].map((c, i) => [c, i]));

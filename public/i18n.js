@@ -13,6 +13,7 @@ const STRINGS = {
     "head.tagline": "Get far more into a QR code than it should hold. Dictionaries trained per kind of content do the work — a thousand of them ship ready to use.",
     "head.new": "New here?", "head.demo": "Watch the demo",
     "head.phone": "On your phone?", "head.scanner": "Open the scanner",
+    "head.how": "How it works:", "head.about": "Read the write-up",
     "head.source": "Source and decoders:",
 
     "enc.example": "Load an example",
@@ -120,6 +121,7 @@ const STRINGS = {
     "head.tagline": "Få in långt mer i en QR-kod än den borde rymma. Ordböcker tränade per innehållstyp gör jobbet — tusen av dem följer med färdiga.",
     "head.new": "Ny här?", "head.demo": "Se demon",
     "head.phone": "På mobilen?", "head.scanner": "Öppna skannern",
+    "head.how": "Hur det funkar:", "head.about": "Läs genomgången",
     "head.source": "Källkod och avkodare:",
 
     "enc.example": "Ladda ett exempel",

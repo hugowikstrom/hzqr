@@ -169,3 +169,26 @@ header { position: relative; padding-right: 7rem; }
 
 .exempelrad { margin-top: 0; }
 .exempelrad select { max-width: 100%; }
+
+/* ---------------------------------------------- dokumentsidor (about.html) */
+/* Genererade ur Markdown av scripts/render-md.mjs. Lite bredare än formulär-
+   sidorna och med luft mellan rubrikerna, för det här är text att läsa. */
+body.dokument { max-width: 44rem; padding: 1.6rem 1.2rem 3rem; }
+.dokument h1 { font-size: 2.4rem; margin: .4rem 0 .6rem; }
+.dokument h2 { font-size: 1.45rem; margin: 2.2rem 0 .7rem; }
+.dokument h3 { font-size: 1.1rem; margin: 1.6rem 0 .5rem; color: var(--hz); }
+.dokument p { margin: .8rem 0; }
+.dokument li { margin: .4rem 0; }
+.dokument hr { border: 0; border-top: 1px solid var(--ram); margin: 2.4rem 0; }
+.dokument pre { overflow-x: auto; font-size: 13px; }
+.dokument code { background: color-mix(in srgb, var(--hz) 9%, transparent);
+                 padding: .05em .3em; border-radius: 4px; font-size: .92em; }
+.dokument pre code { background: none; padding: 0; font-size: inherit; }
+/* Tabellerna är mest siffror, och breda nog att behöva rulla på en telefon. */
+.tabellruta { overflow-x: auto; margin: 1rem 0; }
+.tabellruta table { min-width: 22rem; }
+.dokument td, .dokument th { padding: .4rem .9rem .4rem 0; }
+.dokument td:nth-child(2) { font-variant-numeric: normal; }
+.dokument td[style*="right"] { font-variant-numeric: tabular-nums; }
+.dokumentnav { display: block; border: 0; color: var(--dampad);
+               font-size: .9rem; margin-bottom: 1.4rem; }

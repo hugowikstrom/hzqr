@@ -1,0 +1,398 @@
+# hzQR
+
+**Get far more into a QR code than it should hold.**
+
+The largest QR code there is holds 2,953 bytes. That is not much. A restaurant
+menu, a train ticket with two legs, a month of hourly temperature readings —
+all of them blow past it the moment you write them as JSON.
+
+hzQR gets an order of magnitude more through, by giving up the assumption
+that a code must stand alone. If the reader already knows what *kind* of
+thing it is about to read, the code only has to carry what is unique to this
+particular one.
+
+---
+
+## The idea in one paragraph
+
+Two documents of the same kind — two menus, two invoices, two prescriptions —
+share almost everything. The same keys, the same boilerplate, the same
+vocabulary, the same shape. Only the values differ. So: agree on the shape
+once, in advance, and the code carries the difference. That agreement is a
+**profile**, and it comes in two layers that do quite different jobs.
+
+---
+
+## Layer one: the schema
+
+The schema is a shared description of the document's shape. Because both ends
+have it, **the keys are never transmitted at all**, and values that come from
+a known set are sent as a number instead of a word.
+
+Here is a real Swedish receipt, before and after:
+
+```
+before   1,066 characters of minified JSON
+after      414 characters
+```
+
+What the schema did to it:
+
+```
+[409188, 0, ["Hemköp Storgatan","556914-3302","Storgatan 31","Härnösand"],
+ 30004902, "Kassa 4", [[25,1240],[12,3108]], 0, [[1,"Arla Mellanmjölk…
+```
+
+Every key is gone — position carries that meaning now. `"KV-409188"` became
+`409188`, because the schema knows the receipt number always looks like
+`KV-{n}`. The `type` field became `0`, an index into a table of known values.
+The timestamp became `30004902`, minutes since the epoch. The amounts became
+integers: öre instead of kronor, so no decimal point and no trailing zeros.
+
+Field types are `const`, `int`, `number`, `string`, `bool`, `enum`,
+`datetimeMin`, `decimal2`, `pattern`, `object` and `array`.
+
+**The schema is a contract, not a filter.** If a document has a key the schema
+does not describe, or lacks one it does, encoding is refused. That sounds
+unhelpful until you see the alternative: an earlier version quietly dropped
+unknown keys, so a 41 kB ticket list "compressed" to 16 bytes and decoded into
+something else entirely. A schema that does not describe your document belongs
+to a different profile.
+
+---
+
+## Layer two: the dictionary
+
+Compression works by finding repetition. A single small document has almost
+none — that is why a 1 kB JSON file barely compresses. But across a hundred
+documents of the same kind, the repetition is enormous, and it is all in the
+wrong place: in the *other* documents, which the decoder never sees.
+
+A **shared dictionary** fixes that. Both brotli and zstd can be handed a block
+of bytes before compression starts, and treat it as if it were text that came
+just before the real input. Anything in that block can be referenced instead
+of spelled out.
+
+So a dictionary here is not a word list. It is **literally a few example
+documents, concatenated**. Here is how one actually begins:
+
+```
+{"venue":"Luleå lunch","menu":"lunch","validFrom":"2026-02-21",
+ "currency":"SEK","address":{"street":"Nattviksgatan 24","city":"Östersund"},
+ "type":"menu-lunch-sv","lang":"sv","items":[{"no":1,"name":"Ärtsoppa",…
+```
+
+When a new menu is compressed against that, `"currency":"SEK","address":` is
+not written out — it becomes a short back-reference. So does `"Ärtsoppa"`, and
+every other phrase the examples happened to contain.
+
+### How a dictionary is built
+
+1. **Collect samples** of one kind of document — five is enough to start.
+2. **Schema-encode them** first, so the dictionary learns the compact form
+   the encoder will actually produce, not the verbose JSON.
+3. **Concatenate** and keep the last 32 kB.
+4. **Measure honestly** on a sample that was held out of the dictionary.
+
+That last step matters more than it sounds. Measuring a document against a
+dictionary that contains that document is meaningless — the compressor simply
+points at it. Doing so once reported **14 bytes** where the truthful figure
+was **881**.
+
+### Why 32 kB
+
+Brotli allows a dictionary up to 110 kB, so the cap is a choice. Sweeping it
+across 100 types, measured on a document no dictionary at any cap had seen:
+
+| Dictionary cap | Share of plain |
+|---|---:|
+| 110 kB | 54.5 % |
+| **32 kB** | **54.5 %** |
+| 16 kB | 54.6 % |
+| 8 kB | 57.6 % |
+
+110 kB and 32 kB come out **identical**, which looks surprising until you
+notice the median dictionary is 8.3 kB. Five samples of one type rarely add up
+to 32 kB in the first place, so for most of the catalogue the cap never binds
+and the two settings produce exactly the same file. 16 kB costs a tenth of a
+point. Only at 8 kB, below the typical dictionary, does truncation start
+throwing away training material that was doing work.
+
+So 32 kB is chosen as the point where the cap is still a genuine ceiling for
+the largest types while costing nothing measurable for the rest.
+
+### Why dictionaries are versioned and never edited
+
+A brotli raw dictionary is an LZ prefix: back-reference distances are counted
+from the start of the data. Append one byte to a dictionary and **every
+distance shifts**, which silently breaks every code already printed against
+it.
+
+So dictionaries are immutable. Extending a profile with new samples builds a
+*new version*; the old one is kept forever. The payload names the version it
+was packed with, and a code printed today will still decode in ten years.
+
+---
+
+## The four payload types
+
+| Type | The code carries | Needs | Who sees your data |
+|---|---|---|---|
+| **Standard** | the text as-is | any scanner | nobody |
+| **Packed** | compressed data, self-contained | an hzQR decoder | nobody |
+| **Profile** | profile id + compressed data | the decoder plus that profile | nobody |
+| **Link** | a short address | connectivity + the server | **the server holds it and sees every scan** |
+
+The last column is the one people skip. Three of the four types are
+self-contained: the content never leaves the code. The Link type is a pointer,
+and whoever runs the server has your content in plain sight. It buys unlimited
+size and a tiny code; it costs privacy and permanence.
+
+The payload grammar:
+
+```
+HZ1:P<K>:<Base45>            packed      K: B = brotli, Z = zstd
+HZ1:R<K><ID>[.<V>]:<Base45>  profile     ID = 6 chars, V = dictionary version
+https://host/r/<id>          link
+```
+
+Base45 (RFC 9285) is the final step, the same encoding the EU covid
+certificate used. Its alphabet is exactly QR's alphanumeric charset, which
+costs 5.5 bits per character instead of byte mode's 8.
+
+It is worth being precise about why, because the obvious explanation is wrong:
+Base45 is **not** a capacity win over raw binary. At version 40/L a QR code
+holds 4,296 alphanumeric characters or 2,953 bytes, both confirmed by
+measurement, so:
+
+| Encoding | Fits at version 40/L | |
+|---|---:|---:|
+| Raw bytes, byte mode | 2,953 B | — |
+| Base45, alphanumeric mode | 2,864 B | −3 % |
+| Base64, byte mode | 2,214 B | −25 % |
+
+Base45 costs 3 %. What it buys is that the payload stays printable text: it
+survives any scanner, any clipboard, any text channel, with no binary handling
+anywhere. Base64 would buy the same thing for 25 %, because its lowercase
+letters fall outside the alphanumeric charset and force the whole code into
+byte mode.
+
+---
+
+## The catalogue
+
+Rather than make everyone train their own, a thousand profiles ship ready to
+use: **25 families × 8 subtypes × 5 languages**.
+
+Menus, payment instructions, product descriptions, receipts, tickets,
+certificates, timetables, manuals, warranties, inventories, invoices, shipping
+manifests, prescriptions, credentials, forms, contracts, recipes, catalogues,
+reports, logs, telemetry, routes, contacts, event programmes and checklists.
+
+| | |
+|---|---|
+| Types | 1,000 |
+| Languages | Swedish, English, German, French, Spanish |
+| With an inferred schema | 837 |
+| Dictionary size | median **8.3 kB**, from 3.2 kB to 19.5 kB |
+| All dictionaries together | **9.3 MB** |
+| What one decoder downloads | one profile — **never more than 20 kB** |
+
+### Language is a dimension; size is not
+
+Both were measured before deciding, and the size answer is subtler than it
+first looks.
+
+Size does matter. Train a dictionary on only the two smallest variants of a
+type and test it on the largest, and it lands at 85.3 % of plain; train on the
+two largest instead and it lands at 79.7 %. That is 5.7 points for getting the
+size regime right — not nothing.
+
+But it buys nothing to make a dimension of, because one dictionary trained
+across the whole size range captures it anyway. The catalogue's actual
+dictionaries, built from five variants spanning extra-small to large, score
+**79.8 %** on that same target — statistically indistinguishable from the
+size-matched 79.7 %, and far better than the size-mismatched 85.3 %. A
+dictionary that has seen every size is already the size-matched one.
+
+So size is handled inside each dictionary. A size dimension would mean five
+times as many profiles to buy a tenth of a point.
+
+**Language** is the opposite, and the effect is large enough to be
+self-selecting. Take all 26 hand-written test documents, and compress each one
+against its own type in all five languages. **The matching language wins 26
+times out of 26** — not once does a foreign-language dictionary of the same
+type come out smaller.
+
+Payload characters, lower is better:
+
+| Document | Own language | Best other language | No dictionary |
+|---|---:|---:|---:|
+| `ticket-train-en` | **267** | 291 (sv) | 457 |
+| `contact-emergency-es` | **280** | 354 (sv) | 453 |
+| `receipt-retail-sv` | **412** | 444 (de) | 646 |
+| `payment-iban-de` | **568** | 628 (en) | 804 |
+| `program-conference-fr` | **565** | 627 (de) | 790 |
+
+Splitting the total saving across those 26 documents says where it comes from:
+**79 % is structure** — the keys and shape, which a wrong-language dictionary
+of the right type already gives you — and **21 % is vocabulary**, which only
+the matching language gives.
+
+So language is the smaller half of the story by some way. It still earns a
+dimension, for two reasons: the 21 % is free, because a dictionary is per-type
+regardless and you merely pick which one; and picking correctly is reliable,
+as the 26-out-of-26 above shows. Size earns no dimension because, as above,
+each dictionary already handles size on its own.
+
+---
+
+## What it actually saves
+
+This is the part most compression write-ups fudge, so: one number, measured
+one way, over three populations. The number is the finished payload's length
+in characters, divided by the same document's length as a plain packed payload
+with no dictionary at all. Lower is better. Nothing being measured was in any
+dictionary.
+
+| Measured on | Documents | Median size | Share of plain |
+|---|---:|---:|---:|
+| Synthetic catalogue documents, unseen seed | 167 | 2.9 kB | **56.9 %** |
+| Hand-written set, written first | 11 | 1.1 kB | **75.6 %** |
+| Hand-written set, never used to fix anything | 15 | 0.9 kB | **74.6 %** |
+
+The headline for anyone with real data is the last two: **a catalogue profile
+saves about a quarter.** The two sets agreeing to within one point is what
+makes it trustworthy — the second was written only after every bug the first
+had exposed was already fixed, so it could not have been tuned against.
+
+### Why the synthetic number is so much better, and why to ignore it
+
+56.9 % against 75 % is a big gap, and the obvious suspicion is size: the
+synthetic documents are three times larger, and bigger documents behave
+differently. That turns out to explain none of it. Comparing only documents in
+the same 1–3 kB bucket:
+
+| 1–3 kB documents | Share of plain |
+|---|---:|
+| Synthetic | **51.6 %** |
+| Hand-written | **77.7 %** |
+
+Same size, 26 points apart. The gap is real and it is the generator: synthetic
+documents draw their text from a bounded pool of phrases, so a dictionary
+built from five of them has genuinely seen most of what the sixth will say.
+Real text does not work that way. **Treat 56.9 % as an upper bound that no
+real corpus will reach.**
+
+### Size matters too, in the other direction
+
+Separately from all that, the benefit shrinks as documents grow — a long
+document contains enough internal repetition to compress well on its own, so
+the dictionary has less left to contribute:
+
+| Synthetic documents | Share of plain |
+|---|---:|
+| 1–3 kB | 51.6 % |
+| 3–10 kB | 61.7 % |
+| over 10 kB | 79.8 % |
+
+The hand-written sets show the same slope: under 1 kB they land at 64–67 %,
+at 1–3 kB at 78–80 %. **A profile is worth most on exactly the documents that
+most need it** — the small ones, where a QR code is a plausible container in
+the first place.
+
+### Best and worst
+
+Within every set the same pattern: structured records gain most, prose gains
+least. Payload characters for real hand-written documents:
+
+| Document | No dictionary | With its profile |
+|---|---:|---:|
+| `ticket-train-en` | 457 | **267** (58 %) |
+| `contact-emergency-es` | 453 | **280** (62 %) |
+| `receipt-retail-sv` | 646 | **412** (64 %) |
+| `report-audit-es` | 1,039 | **877** (84 %) |
+| `contract-nda-en` | 1,317 | **1,189** (90 %) |
+
+A ticket is almost entirely structure the dictionary already knows. A
+non-disclosure agreement is unique sentences, and no dictionary can invent
+redundancy that is not there.
+
+### The reference case
+
+The thing this was built for. A 35 kB order list, which is well past every
+limit a QR code has:
+
+| | Payload | Smallest QR that fits |
+|---|---:|---|
+| Plain compression | 4,251 chars | version 40/L — the largest code there is |
+| With a profile | **2,719 chars** | **version 32/L** |
+
+35,126 bytes of JSON down to 1,804 compressed bytes, and it decodes
+bit-for-bit identical.
+
+---
+
+## Implementations
+
+The format exists three times over. All nine encoder-to-decoder combinations
+are verified to round-trip the same document: each implementation reads what
+either of the others wrote.
+
+They do not produce byte-identical payloads — the three brotli bindings make
+slightly different choices, so the Python encoder's output came out 402
+characters against the other two's 385 for one test document. That is fine and
+expected. What has to hold is that every decoder reads every encoder, and it
+does.
+
+| | Where | Notes |
+|---|---|---|
+| JavaScript | the server and web UI | zero dependencies |
+| C++ | command line tool, and the Android core | brotli + zstd via system libraries |
+| Python | one file | zstd needs nothing installed on Python 3.14 |
+
+| Component | Files | Lines |
+|---|---:|---:|
+| Server | 8 | 1,500 |
+| C++ core and CLI | 3 | 787 |
+| Python | 1 | 553 |
+| Web UI | 4 | 983 |
+| Android, Kotlin | 4 | 509 |
+| Android, JNI shim | 1 | 187 |
+
+Own code only. The scanner page also carries a vendored QR *reader*, which is
+someone else's 10,000 lines and is not counted here.
+
+### On the phone
+
+The Android app carries the **whole catalogue inside the installation** —
+all 1,000 profiles, unpacked from the APK on first launch. Scanning a
+catalogue code makes no network call at all; verified in airplane mode. Only a
+Link code reaches out, and the app says which happened on every result.
+
+There is also a mobile web app at `/scan` — an installable PWA that works on
+both Android and iPhone, with camera scanning, photo decoding and paste.
+
+---
+
+## Honest limitations
+
+- **A profile only helps if it matches.** A dictionary trained on Swedish
+  menus does little for a German invoice, and the schema will refuse it
+  outright rather than mangle it.
+- **High-entropy data cannot be helped.** Random identifiers, hashes and UUIDs
+  have no redundancy to find. A 26 kB test file of random identifiers still
+  needs a 14,000-character payload — 3.3 times what the largest QR code holds
+  — and no dictionary will ever change that.
+- **The catalogue's figures are an upper bound**, for the reason above.
+- **Link codes are not private**, and they die if the server does.
+- **Dictionaries must never be edited**, only versioned.
+- **Numbers come back numerically equal, not textually equal.** A schema-typed
+  `88.0` decodes as `88`. If a trailing zero carries meaning in your data,
+  it belongs in a string.
+
+---
+
+*Source and decoders: the catalogue is public at
+[hugowikstrom/hzqr-catalog](https://github.com/hugowikstrom/hzqr-catalog)
+under CC0.*

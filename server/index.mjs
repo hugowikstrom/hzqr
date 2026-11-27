@@ -354,7 +354,10 @@ async function apiDecode(req, res) {
 // ---------------------------------------------------------------- routing
 const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8",
                ".css": "text/css; charset=utf-8", ".png": "image/png", ".svg": "image/svg+xml",
-               ".webmanifest": "application/manifest+json", ".json": "application/json; charset=utf-8" };
+               ".webmanifest": "application/manifest+json", ".json": "application/json; charset=utf-8",
+               // about.md is served as-is too: it is the page's source, and
+               // readable without a browser.
+               ".md": "text/markdown; charset=utf-8" };
 
 const server = http.createServer(async (req, res) => {
   res.setHeader("X-Content-Type-Options", "nosniff");
@@ -448,6 +451,7 @@ const server = http.createServer(async (req, res) => {
       if (fil === "/" || fil.toLowerCase() === "/d") fil = "/index.html";
       if (fil.toLowerCase() === "/demo") fil = "/demo.html";
       if (fil.toLowerCase() === "/scan") fil = "/scan.html";
+      if (fil.toLowerCase() === "/about") fil = "/about.html";
       if (!/^\/[a-z0-9._-]+$/i.test(fil)) { res.writeHead(404); return res.end("not found"); }
       try {
         const data = readFileSync(path.join(PUBLIC_DIR, fil));
