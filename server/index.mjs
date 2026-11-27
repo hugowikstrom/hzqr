@@ -50,6 +50,7 @@ const ZSTD_MAGIC = Buffer.from([0x28, 0xb5, 0x2f, 0xfd]);
 // reality fetched from open APIs, and the curated example collection.
 const EXAMPLE_DIRS = [
   ["testdata", path.join(ROOT, "testdata", "catalogue")],
+  ["holdout", path.join(ROOT, "testdata", "holdout")],
   ["real", path.join(ROOT, "testdata", "wild")],
   ["examples", path.join(ROOT, "examples")],
 ];

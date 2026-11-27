@@ -41,7 +41,8 @@ function label(a) {
 // groups are kept apart on purpose — the test documents match catalogue types
 // and show what a profile buys, "real" are untouched API responses showing how
 // ordinary data behaves, and examples is the curated set.
-const GROUP_NAMES = { testdata: "exGroup.testdata", real: "exGroup.real", examples: "exGroup.examples" };
+const GROUP_NAMES = { testdata: "exGroup.testdata", holdout: "exGroup.holdout",
+                      real: "exGroup.real", examples: "exGroup.examples" };
 
 async function fyllExempel() {
   let lista;
