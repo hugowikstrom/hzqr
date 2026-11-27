@@ -1,0 +1,23 @@
+{
+  "restaurant": "Krogen Nattviken",
+  "menu": "drinks",
+  "validFrom": "2026-06-25",
+  "currency": "SEK",
+  "address": {
+    "street": "Nattviksgatan 73",
+    "city": "Härnösand"
+  },
+  "type": "menu-drinks-xs",
+  "items": [
+    {
+      "no": 1,
+      "name": "Te på Nattvikens vis",
+      "description": "Sammanfattning bilaga tidplan sammanfattning förslag arbete undantag kvalitet användning kommentar hantering.",
+      "priceSek": 68.41,
+      "allergens": [
+        "nötter"
+      ],
+      "vegetarian": false
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "scheduleFor": "timetable",
+  "owner": "Nattviken",
+  "timezone": "Europe/Stockholm",
+  "week": 49,
+  "published": "2026-02-18",
+  "type": "schedule-timetable-s",
+  "slots": [
+    {
+      "day": "ons",
+      "start": "19:15",
+      "end": "06:30",
+      "title": "Service",
+      "resource": "Studio",
+      "staff": null
+    },
+    {
+      "day": "lör",
+      "start": "07:15",
+      "end": "06:15",
+      "title": "Sändning",
+      "resource": "Studio",
+      "staff": null
+    },
+    {
+      "day": "sön",
+      "start": "08:15",
+      "end": "10:15",
+      "title": "Match",
+      "resource": "Studio",
+      "staff": "Maria Persson"
+    },
+    {
+      "day": "ons",
+      "start": "08:45",
+      "end": "15:30",
+      "title": "Sändning",
+      "resource": "Sal A",
+      "staff": null
+    },
+    {
+      "day": "ons",
+      "start": "18:45",
+      "end": "13:00",
+      "title": "Match",
+      "resource": "Sal A",
+      "staff": "Astrid Nilsson"
+    },
+    {
+      "day": "tors",
+      "start": "20:00",
+      "end": "16:45",
+      "title": "Lektion",
+      "resource": "Studio",
+      "staff": "Anna Pettersson"
+    },
+    {
+      "day": "fre",
+      "start": "19:00",
+      "end": "21:45",
+      "title": "Pass",
+      "resource": "Studio",
+      "staff": null
+    }
+  ]
+}

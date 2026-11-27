@@ -1,0 +1,56 @@
+{
+  "ticketId": "TKT-876710",
+  "kind": "ferry",
+  "holder": {
+    "name": "Olof Olsson",
+    "birthYear": 1983
+  },
+  "issued": "2026-09-27T03:54:00Z",
+  "validUntil": "2027-12-10T18:39:00Z",
+  "priceSek": 439.22,
+  "class": "standard",
+  "transferable": false,
+  "type": "ticket-ferry-s",
+  "segments": [
+    {
+      "leg": 1,
+      "from": "Kramfors",
+      "to": "Örnsköldsvik",
+      "departure": "2026-01-02T06:10:00Z",
+      "arrival": "2026-09-15T12:52:00Z",
+      "seat": "26F",
+      "carrier": "Norrtåg",
+      "gate": null
+    },
+    {
+      "leg": 2,
+      "from": "Sundsvall",
+      "to": "Härnösand",
+      "departure": "2026-06-17T21:46:00Z",
+      "arrival": "2026-07-06T06:08:00Z",
+      "seat": "12E",
+      "carrier": "Destination Gotland",
+      "gate": "A"
+    },
+    {
+      "leg": 3,
+      "from": "Sollefteå",
+      "to": "Luleå",
+      "departure": "2026-02-28T17:10:00Z",
+      "arrival": "2026-06-17T21:53:00Z",
+      "seat": "26B",
+      "carrier": "Ybuss",
+      "gate": "A"
+    },
+    {
+      "leg": 4,
+      "from": "Sundsvall",
+      "to": "Kramfors",
+      "departure": "2026-01-18T15:49:00Z",
+      "arrival": "2026-12-12T20:39:00Z",
+      "seat": "38D",
+      "carrier": "SJ",
+      "gate": "B"
+    }
+  ]
+}

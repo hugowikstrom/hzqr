@@ -1,0 +1,98 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "ZXQSG5",
+  "typ": "program-sports-xs",
+  "namn": "program-sports-xs",
+  "beskrivning": "Catalogue type program-sports-xs",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "event",
+        "typ": "monster",
+        "monster": "Nattviken Sports {tal}"
+      },
+      {
+        "namn": "venue",
+        "typ": "enum",
+        "tabell": [
+          "Idrottshallen"
+        ]
+      },
+      {
+        "namn": "city",
+        "typ": "enum",
+        "tabell": [
+          "Härnösand"
+        ]
+      },
+      {
+        "namn": "startDate",
+        "typ": "str"
+      },
+      {
+        "namn": "endDate",
+        "typ": "str"
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "program-sports-xs"
+        ]
+      },
+      {
+        "namn": "sessions",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "slot",
+            "typ": "int"
+          },
+          {
+            "namn": "title",
+            "typ": "str"
+          },
+          {
+            "namn": "speaker",
+            "typ": "str"
+          },
+          {
+            "namn": "room",
+            "typ": "str"
+          },
+          {
+            "namn": "start",
+            "typ": "str"
+          },
+          {
+            "namn": "durationMinutes",
+            "typ": "int"
+          },
+          {
+            "namn": "abstract",
+            "typ": "str"
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 955
+    }
+  ],
+  "matt": {
+    "halletByte": 81,
+    "kanonByte": 96,
+    "utanOrdbokByte": 236,
+    "originalByte": 340
+  },
+  "skapad": "2026-11-27"
+}

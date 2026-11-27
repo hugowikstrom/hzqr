@@ -1,0 +1,160 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "92MZ8P",
+  "typ": "ticket-concert-l",
+  "namn": "ticket-concert-l",
+  "beskrivning": "Catalogue type ticket-concert-l",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "ticketId",
+        "typ": "monster",
+        "monster": "TKT-{tal}"
+      },
+      {
+        "namn": "kind",
+        "typ": "enum",
+        "tabell": [
+          "concert"
+        ]
+      },
+      {
+        "namn": "holder",
+        "typ": "objekt",
+        "falt": [
+          {
+            "namn": "name",
+            "typ": "str"
+          },
+          {
+            "namn": "birthYear",
+            "typ": "int"
+          }
+        ]
+      },
+      {
+        "namn": "issued",
+        "typ": "datumMin"
+      },
+      {
+        "namn": "validUntil",
+        "typ": "datumMin"
+      },
+      {
+        "namn": "priceSek",
+        "typ": "decimal2"
+      },
+      {
+        "namn": "class",
+        "typ": "str"
+      },
+      {
+        "namn": "transferable",
+        "typ": "bool"
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "ticket-concert-l"
+        ]
+      },
+      {
+        "namn": "segments",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "leg",
+            "typ": "int"
+          },
+          {
+            "namn": "from",
+            "typ": "enum",
+            "tabell": [
+              "Bollnäs",
+              "Härnösand",
+              "Kramfors",
+              "Luleå",
+              "Piteå",
+              "Skellefteå",
+              "Sollefteå",
+              "Sundsvall",
+              "Timrå",
+              "Umeå",
+              "Örnsköldsvik",
+              "Östersund"
+            ]
+          },
+          {
+            "namn": "to",
+            "typ": "enum",
+            "tabell": [
+              "Bollnäs",
+              "Härnösand",
+              "Kramfors",
+              "Luleå",
+              "Piteå",
+              "Skellefteå",
+              "Sollefteå",
+              "Sundsvall",
+              "Timrå",
+              "Umeå",
+              "Örnsköldsvik",
+              "Östersund"
+            ]
+          },
+          {
+            "namn": "departure",
+            "typ": "datumMin"
+          },
+          {
+            "namn": "arrival",
+            "typ": "datumMin"
+          },
+          {
+            "namn": "seat",
+            "typ": "str"
+          },
+          {
+            "namn": "carrier",
+            "typ": "enum",
+            "tabell": [
+              "Destination Gotland",
+              "Norrtåg",
+              "SJ",
+              "Ybuss"
+            ]
+          },
+          {
+            "namn": "gate",
+            "typ": "enum",
+            "tabell": [
+              "A",
+              "B",
+              "C"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 9972
+    }
+  ],
+  "matt": {
+    "halletByte": 705,
+    "kanonByte": 707,
+    "utanOrdbokByte": 1403,
+    "originalByte": 8393
+  },
+  "skapad": "2026-11-27"
+}

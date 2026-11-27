@@ -1,0 +1,810 @@
+{
+  "company": "Nattviken Teknik AB",
+  "asOf": "2026-03-17",
+  "root": {
+    "name": "Axel Andersson",
+    "title": "Ingenjör",
+    "costCenter": "CC118",
+    "headcount": 40,
+    "reports": [
+      {
+        "name": "Emil Eriksson",
+        "title": "Assistent",
+        "costCenter": "CC687",
+        "headcount": 30,
+        "reports": [
+          {
+            "name": "Tove Nilsson",
+            "title": "Chef",
+            "costCenter": "CC644",
+            "headcount": 7,
+            "reports": [
+              {
+                "name": "Karin Johansson",
+                "title": "VD",
+                "costCenter": "CC864",
+                "headcount": 6,
+                "reports": [
+                  {
+                    "name": "Astrid Svensson",
+                    "title": "Assistent",
+                    "costCenter": "CC265",
+                    "headcount": 4
+                  },
+                  {
+                    "name": "Gustav Eriksson",
+                    "title": "Chef",
+                    "costCenter": "CC622",
+                    "headcount": 25
+                  },
+                  {
+                    "name": "Anna Gustafsson",
+                    "title": "Teamledare",
+                    "costCenter": "CC394",
+                    "headcount": 25
+                  }
+                ]
+              },
+              {
+                "name": "Ingrid Lindgren",
+                "title": "VD",
+                "costCenter": "CC587",
+                "headcount": 14,
+                "reports": [
+                  {
+                    "name": "Maria Pettersson",
+                    "title": "Chef",
+                    "costCenter": "CC781",
+                    "headcount": 21
+                  },
+                  {
+                    "name": "Per Persson",
+                    "title": "Chef",
+                    "costCenter": "CC572",
+                    "headcount": 27
+                  },
+                  {
+                    "name": "Maria Larsson",
+                    "title": "Tekniker",
+                    "costCenter": "CC529",
+                    "headcount": 13
+                  }
+                ]
+              },
+              {
+                "name": "Anna Andersson",
+                "title": "Teamledare",
+                "costCenter": "CC767",
+                "headcount": 19,
+                "reports": [
+                  {
+                    "name": "Eva Jonsson",
+                    "title": "Assistent",
+                    "costCenter": "CC268",
+                    "headcount": 23
+                  },
+                  {
+                    "name": "Nils Olsson",
+                    "title": "VD",
+                    "costCenter": "CC150",
+                    "headcount": 39
+                  },
+                  {
+                    "name": "Astrid Olsson",
+                    "title": "VD",
+                    "costCenter": "CC931",
+                    "headcount": 29
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Ingrid Andersson",
+            "title": "Teamledare",
+            "costCenter": "CC252",
+            "headcount": 3,
+            "reports": [
+              {
+                "name": "Nils Johansson",
+                "title": "Tekniker",
+                "costCenter": "CC207",
+                "headcount": 13,
+                "reports": [
+                  {
+                    "name": "Hugo Gustafsson",
+                    "title": "Chef",
+                    "costCenter": "CC369",
+                    "headcount": 1
+                  },
+                  {
+                    "name": "Maja Olsson",
+                    "title": "VD",
+                    "costCenter": "CC161",
+                    "headcount": 36
+                  },
+                  {
+                    "name": "Ingrid Gustafsson",
+                    "title": "Chef",
+                    "costCenter": "CC992",
+                    "headcount": 11
+                  }
+                ]
+              },
+              {
+                "name": "Erik Johansson",
+                "title": "Assistent",
+                "costCenter": "CC808",
+                "headcount": 19,
+                "reports": [
+                  {
+                    "name": "Karin Forsberg",
+                    "title": "Tekniker",
+                    "costCenter": "CC413",
+                    "headcount": 20
+                  },
+                  {
+                    "name": "Tove Jonsson",
+                    "title": "VD",
+                    "costCenter": "CC169",
+                    "headcount": 4
+                  },
+                  {
+                    "name": "Nils Gustafsson",
+                    "title": "Tekniker",
+                    "costCenter": "CC701",
+                    "headcount": 35
+                  }
+                ]
+              },
+              {
+                "name": "Linnea Pettersson",
+                "title": "Teamledare",
+                "costCenter": "CC414",
+                "headcount": 15,
+                "reports": [
+                  {
+                    "name": "Erik Eriksson",
+                    "title": "Ingenjör",
+                    "costCenter": "CC862",
+                    "headcount": 20
+                  },
+                  {
+                    "name": "Lars Nilsson",
+                    "title": "Tekniker",
+                    "costCenter": "CC654",
+                    "headcount": 29
+                  },
+                  {
+                    "name": "Emil Olsson",
+                    "title": "Chef",
+                    "costCenter": "CC431",
+                    "headcount": 33
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Alva Olsson",
+            "title": "Chef",
+            "costCenter": "CC153",
+            "headcount": 35,
+            "reports": [
+              {
+                "name": "Axel Larsson",
+                "title": "Tekniker",
+                "costCenter": "CC625",
+                "headcount": 36,
+                "reports": [
+                  {
+                    "name": "Ingrid Eriksson",
+                    "title": "Teamledare",
+                    "costCenter": "CC419",
+                    "headcount": 27
+                  },
+                  {
+                    "name": "Elin Lindgren",
+                    "title": "Ingenjör",
+                    "costCenter": "CC588",
+                    "headcount": 18
+                  },
+                  {
+                    "name": "Gustav Lundqvist",
+                    "title": "Tekniker",
+                    "costCenter": "CC644",
+                    "headcount": 37
+                  }
+                ]
+              },
+              {
+                "name": "Birger Svensson",
+                "title": "Teamledare",
+                "costCenter": "CC646",
+                "headcount": 27,
+                "reports": [
+                  {
+                    "name": "Hugo Lindgren",
+                    "title": "Ingenjör",
+                    "costCenter": "CC981",
+                    "headcount": 17
+                  },
+                  {
+                    "name": "Astrid Olsson",
+                    "title": "VD",
+                    "costCenter": "CC900",
+                    "headcount": 37
+                  },
+                  {
+                    "name": "Lars Svensson",
+                    "title": "Assistent",
+                    "costCenter": "CC962",
+                    "headcount": 34
+                  }
+                ]
+              },
+              {
+                "name": "Birger Persson",
+                "title": "Ingenjör",
+                "costCenter": "CC390",
+                "headcount": 28,
+                "reports": [
+                  {
+                    "name": "Hugo Svensson",
+                    "title": "Ingenjör",
+                    "costCenter": "CC854",
+                    "headcount": 1
+                  },
+                  {
+                    "name": "Hugo Berg",
+                    "title": "Ingenjör",
+                    "costCenter": "CC416",
+                    "headcount": 32
+                  },
+                  {
+                    "name": "Sixten Larsson",
+                    "title": "Tekniker",
+                    "costCenter": "CC948",
+                    "headcount": 22
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Birger Larsson",
+        "title": "Assistent",
+        "costCenter": "CC727",
+        "headcount": 34,
+        "reports": [
+          {
+            "name": "Lars Johansson",
+            "title": "Teamledare",
+            "costCenter": "CC916",
+            "headcount": 39,
+            "reports": [
+              {
+                "name": "Johan Svensson",
+                "title": "Teamledare",
+                "costCenter": "CC151",
+                "headcount": 15,
+                "reports": [
+                  {
+                    "name": "Gustav Pettersson",
+                    "title": "Chef",
+                    "costCenter": "CC491",
+                    "headcount": 33
+                  },
+                  {
+                    "name": "Ingrid Jonsson",
+                    "title": "Assistent",
+                    "costCenter": "CC675",
+                    "headcount": 3
+                  },
+                  {
+                    "name": "Emil Jonsson",
+                    "title": "Chef",
+                    "costCenter": "CC503",
+                    "headcount": 24
+                  }
+                ]
+              },
+              {
+                "name": "Alva Johansson",
+                "title": "Teamledare",
+                "costCenter": "CC124",
+                "headcount": 14,
+                "reports": [
+                  {
+                    "name": "Signe Lindgren",
+                    "title": "VD",
+                    "costCenter": "CC689",
+                    "headcount": 25
+                  },
+                  {
+                    "name": "Gustav Holm",
+                    "title": "Assistent",
+                    "costCenter": "CC795",
+                    "headcount": 36
+                  },
+                  {
+                    "name": "Sixten Sandberg",
+                    "title": "Tekniker",
+                    "costCenter": "CC609",
+                    "headcount": 31
+                  }
+                ]
+              },
+              {
+                "name": "Gustav Lundqvist",
+                "title": "VD",
+                "costCenter": "CC800",
+                "headcount": 40,
+                "reports": [
+                  {
+                    "name": "Hugo Svensson",
+                    "title": "VD",
+                    "costCenter": "CC140",
+                    "headcount": 4
+                  },
+                  {
+                    "name": "Sara Jonsson",
+                    "title": "Tekniker",
+                    "costCenter": "CC988",
+                    "headcount": 37
+                  },
+                  {
+                    "name": "Linnea Karlsson",
+                    "title": "Chef",
+                    "costCenter": "CC466",
+                    "headcount": 38
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Signe Olsson",
+            "title": "VD",
+            "costCenter": "CC790",
+            "headcount": 9,
+            "reports": [
+              {
+                "name": "Sara Larsson",
+                "title": "Ingenjör",
+                "costCenter": "CC977",
+                "headcount": 38,
+                "reports": [
+                  {
+                    "name": "Emil Gustafsson",
+                    "title": "Assistent",
+                    "costCenter": "CC183",
+                    "headcount": 26
+                  },
+                  {
+                    "name": "Lars Svensson",
+                    "title": "Ingenjör",
+                    "costCenter": "CC773",
+                    "headcount": 6
+                  },
+                  {
+                    "name": "Sixten Karlsson",
+                    "title": "Ingenjör",
+                    "costCenter": "CC450",
+                    "headcount": 37
+                  }
+                ]
+              },
+              {
+                "name": "Sara Olsson",
+                "title": "VD",
+                "costCenter": "CC251",
+                "headcount": 22,
+                "reports": [
+                  {
+                    "name": "Lars Svensson",
+                    "title": "Assistent",
+                    "costCenter": "CC369",
+                    "headcount": 30
+                  },
+                  {
+                    "name": "Per Jonsson",
+                    "title": "Teamledare",
+                    "costCenter": "CC970",
+                    "headcount": 30
+                  },
+                  {
+                    "name": "Per Eriksson",
+                    "title": "Tekniker",
+                    "costCenter": "CC635",
+                    "headcount": 38
+                  }
+                ]
+              },
+              {
+                "name": "Maja Gustafsson",
+                "title": "Teamledare",
+                "costCenter": "CC895",
+                "headcount": 25,
+                "reports": [
+                  {
+                    "name": "Erik Svensson",
+                    "title": "Teamledare",
+                    "costCenter": "CC919",
+                    "headcount": 29
+                  },
+                  {
+                    "name": "Erik Eriksson",
+                    "title": "Ingenjör",
+                    "costCenter": "CC609",
+                    "headcount": 24
+                  },
+                  {
+                    "name": "Emil Olsson",
+                    "title": "Ingenjör",
+                    "costCenter": "CC646",
+                    "headcount": 1
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Alva Sandberg",
+            "title": "Assistent",
+            "costCenter": "CC855",
+            "headcount": 19,
+            "reports": [
+              {
+                "name": "Johan Jonsson",
+                "title": "VD",
+                "costCenter": "CC893",
+                "headcount": 3,
+                "reports": [
+                  {
+                    "name": "Linnea Svensson",
+                    "title": "Ingenjör",
+                    "costCenter": "CC887",
+                    "headcount": 17
+                  },
+                  {
+                    "name": "Emil Holm",
+                    "title": "Chef",
+                    "costCenter": "CC502",
+                    "headcount": 38
+                  },
+                  {
+                    "name": "Per Johansson",
+                    "title": "VD",
+                    "costCenter": "CC810",
+                    "headcount": 20
+                  }
+                ]
+              },
+              {
+                "name": "Axel Nilsson",
+                "title": "VD",
+                "costCenter": "CC715",
+                "headcount": 38,
+                "reports": [
+                  {
+                    "name": "Axel Johansson",
+                    "title": "Tekniker",
+                    "costCenter": "CC857",
+                    "headcount": 13
+                  },
+                  {
+                    "name": "Axel Persson",
+                    "title": "VD",
+                    "costCenter": "CC161",
+                    "headcount": 20
+                  },
+                  {
+                    "name": "Lars Larsson",
+                    "title": "Ingenjör",
+                    "costCenter": "CC841",
+                    "headcount": 20
+                  }
+                ]
+              },
+              {
+                "name": "Sara Karlsson",
+                "title": "Chef",
+                "costCenter": "CC421",
+                "headcount": 2,
+                "reports": [
+                  {
+                    "name": "Elin Gustafsson",
+                    "title": "Tekniker",
+                    "costCenter": "CC551",
+                    "headcount": 3
+                  },
+                  {
+                    "name": "Per Gustafsson",
+                    "title": "VD",
+                    "costCenter": "CC706",
+                    "headcount": 11
+                  },
+                  {
+                    "name": "Axel Olsson",
+                    "title": "Tekniker",
+                    "costCenter": "CC349",
+                    "headcount": 25
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Gustav Pettersson",
+        "title": "Assistent",
+        "costCenter": "CC648",
+        "headcount": 7,
+        "reports": [
+          {
+            "name": "Astrid Berg",
+            "title": "VD",
+            "costCenter": "CC521",
+            "headcount": 20,
+            "reports": [
+              {
+                "name": "Hugo Karlsson",
+                "title": "Teamledare",
+                "costCenter": "CC411",
+                "headcount": 12,
+                "reports": [
+                  {
+                    "name": "Axel Svensson",
+                    "title": "Teamledare",
+                    "costCenter": "CC233",
+                    "headcount": 9
+                  },
+                  {
+                    "name": "Johan Nilsson",
+                    "title": "Assistent",
+                    "costCenter": "CC520",
+                    "headcount": 19
+                  },
+                  {
+                    "name": "Olof Lundqvist",
+                    "title": "Ingenjör",
+                    "costCenter": "CC953",
+                    "headcount": 31
+                  }
+                ]
+              },
+              {
+                "name": "Axel Nilsson",
+                "title": "VD",
+                "costCenter": "CC905",
+                "headcount": 40,
+                "reports": [
+                  {
+                    "name": "Axel Gustafsson",
+                    "title": "VD",
+                    "costCenter": "CC138",
+                    "headcount": 7
+                  },
+                  {
+                    "name": "Hugo Larsson",
+                    "title": "Assistent",
+                    "costCenter": "CC468",
+                    "headcount": 5
+                  },
+                  {
+                    "name": "Lars Nilsson",
+                    "title": "Chef",
+                    "costCenter": "CC859",
+                    "headcount": 31
+                  }
+                ]
+              },
+              {
+                "name": "Sara Jonsson",
+                "title": "Teamledare",
+                "costCenter": "CC922",
+                "headcount": 34,
+                "reports": [
+                  {
+                    "name": "Eva Nilsson",
+                    "title": "Teamledare",
+                    "costCenter": "CC987",
+                    "headcount": 12
+                  },
+                  {
+                    "name": "Erik Berg",
+                    "title": "Ingenjör",
+                    "costCenter": "CC775",
+                    "headcount": 27
+                  },
+                  {
+                    "name": "Olof Berg",
+                    "title": "Assistent",
+                    "costCenter": "CC821",
+                    "headcount": 5
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Per Forsberg",
+            "title": "Chef",
+            "costCenter": "CC299",
+            "headcount": 23,
+            "reports": [
+              {
+                "name": "Maria Larsson",
+                "title": "Teamledare",
+                "costCenter": "CC856",
+                "headcount": 3,
+                "reports": [
+                  {
+                    "name": "Alva Eriksson",
+                    "title": "Tekniker",
+                    "costCenter": "CC661",
+                    "headcount": 16
+                  },
+                  {
+                    "name": "Per Forsberg",
+                    "title": "Ingenjör",
+                    "costCenter": "CC721",
+                    "headcount": 37
+                  },
+                  {
+                    "name": "Nils Johansson",
+                    "title": "Assistent",
+                    "costCenter": "CC436",
+                    "headcount": 12
+                  }
+                ]
+              },
+              {
+                "name": "Birger Olsson",
+                "title": "Tekniker",
+                "costCenter": "CC171",
+                "headcount": 30,
+                "reports": [
+                  {
+                    "name": "Ingrid Larsson",
+                    "title": "Teamledare",
+                    "costCenter": "CC199",
+                    "headcount": 12
+                  },
+                  {
+                    "name": "Sixten Persson",
+                    "title": "Ingenjör",
+                    "costCenter": "CC961",
+                    "headcount": 38
+                  },
+                  {
+                    "name": "Elin Svensson",
+                    "title": "Assistent",
+                    "costCenter": "CC418",
+                    "headcount": 3
+                  }
+                ]
+              },
+              {
+                "name": "Maja Berg",
+                "title": "VD",
+                "costCenter": "CC259",
+                "headcount": 15,
+                "reports": [
+                  {
+                    "name": "Eva Pettersson",
+                    "title": "Chef",
+                    "costCenter": "CC790",
+                    "headcount": 39
+                  },
+                  {
+                    "name": "Tove Lindgren",
+                    "title": "Ingenjör",
+                    "costCenter": "CC889",
+                    "headcount": 20
+                  },
+                  {
+                    "name": "Anna Nilsson",
+                    "title": "Assistent",
+                    "costCenter": "CC730",
+                    "headcount": 39
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Ingrid Pettersson",
+            "title": "Chef",
+            "costCenter": "CC975",
+            "headcount": 18,
+            "reports": [
+              {
+                "name": "Erik Holm",
+                "title": "VD",
+                "costCenter": "CC442",
+                "headcount": 16,
+                "reports": [
+                  {
+                    "name": "Astrid Forsberg",
+                    "title": "Assistent",
+                    "costCenter": "CC406",
+                    "headcount": 27
+                  },
+                  {
+                    "name": "Ingrid Lundqvist",
+                    "title": "Ingenjör",
+                    "costCenter": "CC303",
+                    "headcount": 17
+                  },
+                  {
+                    "name": "Maja Nilsson",
+                    "title": "Assistent",
+                    "costCenter": "CC256",
+                    "headcount": 1
+                  }
+                ]
+              },
+              {
+                "name": "Eva Larsson",
+                "title": "Teamledare",
+                "costCenter": "CC342",
+                "headcount": 23,
+                "reports": [
+                  {
+                    "name": "Johan Larsson",
+                    "title": "Chef",
+                    "costCenter": "CC984",
+                    "headcount": 26
+                  },
+                  {
+                    "name": "Signe Eriksson",
+                    "title": "Tekniker",
+                    "costCenter": "CC204",
+                    "headcount": 32
+                  },
+                  {
+                    "name": "Per Olsson",
+                    "title": "Teamledare",
+                    "costCenter": "CC303",
+                    "headcount": 27
+                  }
+                ]
+              },
+              {
+                "name": "Elin Andersson",
+                "title": "Ingenjör",
+                "costCenter": "CC429",
+                "headcount": 6,
+                "reports": [
+                  {
+                    "name": "Alva Lundqvist",
+                    "title": "Teamledare",
+                    "costCenter": "CC117",
+                    "headcount": 1
+                  },
+                  {
+                    "name": "Anna Berg",
+                    "title": "Chef",
+                    "costCenter": "CC717",
+                    "headcount": 27
+                  },
+                  {
+                    "name": "Tove Larsson",
+                    "title": "Assistent",
+                    "costCenter": "CC517",
+                    "headcount": 4
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,1451 @@
+{
+  "logbook": "Bottenhavet 2026",
+  "vessel": {
+    "name": "Nattvinden",
+    "callSign": "SKXY",
+    "lengthM": 9.4,
+    "homePort": "Härnösand"
+  },
+  "catches": [
+    {
+      "haulId": 1,
+      "date": "2026-10-16",
+      "gear": "bur",
+      "position": {
+        "lat": 62.412,
+        "lon": 18.501
+      },
+      "depthM": 48,
+      "waterTempC": 2.8,
+      "species": "gös",
+      "weightKg": 309.5,
+      "discardKg": 4.9,
+      "notes": "Uppföljning uppföljning bilaga."
+    },
+    {
+      "haulId": 2,
+      "date": "2026-01-01",
+      "gear": "ryssja",
+      "position": {
+        "lat": 62.4759,
+        "lon": 18.237
+      },
+      "depthM": 23,
+      "waterTempC": 6.0,
+      "species": "strömming",
+      "weightKg": 25.0,
+      "discardKg": 20.7,
+      "notes": "Tillsammans ansvarig uppföljning projekt bilaga."
+    },
+    {
+      "haulId": 3,
+      "date": "2026-11-26",
+      "gear": "ryssja",
+      "position": {
+        "lat": 63.0487,
+        "lon": 18.7285
+      },
+      "depthM": 16,
+      "waterTempC": 11.7,
+      "species": "abborre",
+      "weightKg": 336.5,
+      "discardKg": 3.1,
+      "notes": null
+    },
+    {
+      "haulId": 4,
+      "date": "2026-05-07",
+      "gear": "bur",
+      "position": {
+        "lat": 62.6836,
+        "lon": 18.0813
+      },
+      "depthM": 35,
+      "waterTempC": 7.0,
+      "species": "sik",
+      "weightKg": 82.3,
+      "discardKg": 12.7,
+      "notes": null
+    },
+    {
+      "haulId": 5,
+      "date": "2026-01-12",
+      "gear": "bur",
+      "position": {
+        "lat": 62.6677,
+        "lon": 18.4125
+      },
+      "depthM": 67,
+      "waterTempC": 9.5,
+      "species": "gös",
+      "weightKg": 324.4,
+      "discardKg": 3.7,
+      "notes": null
+    },
+    {
+      "haulId": 6,
+      "date": "2026-10-15",
+      "gear": "ryssja",
+      "position": {
+        "lat": 62.6982,
+        "lon": 18.8751
+      },
+      "depthM": 55,
+      "waterTempC": 14.2,
+      "species": "sik",
+      "weightKg": 30.9,
+      "discardKg": 12.7,
+      "notes": null
+    },
+    {
+      "haulId": 7,
+      "date": "2026-04-26",
+      "gear": "ryssja",
+      "position": {
+        "lat": 63.0874,
+        "lon": 17.7333
+      },
+      "depthM": 68,
+      "waterTempC": 6.0,
+      "species": "abborre",
+      "weightKg": 138.2,
+      "discardKg": 15.3,
+      "notes": "Förslag sammanfattning underlag resurser."
+    },
+    {
+      "haulId": 8,
+      "date": "2026-09-23",
+      "gear": "trål",
+      "position": {
+        "lat": 62.3314,
+        "lon": 17.6815
+      },
+      "depthM": 45,
+      "waterTempC": 4.0,
+      "species": "strömming",
+      "weightKg": 246.5,
+      "discardKg": 11.5,
+      "notes": "Kommentar sammanfattning status kommentar sammanfattning status."
+    },
+    {
+      "haulId": 9,
+      "date": "2026-04-07",
+      "gear": "trål",
+      "position": {
+        "lat": 62.3057,
+        "lon": 18.4458
+      },
+      "depthM": 11,
+      "waterTempC": 3.8,
+      "species": "lax",
+      "weightKg": 154.7,
+      "discardKg": 9.1,
+      "notes": null
+    },
+    {
+      "haulId": 10,
+      "date": "2026-10-05",
+      "gear": "ryssja",
+      "position": {
+        "lat": 62.354,
+        "lon": 18.5404
+      },
+      "depthM": 25,
+      "waterTempC": 2.6,
+      "species": "siklöja",
+      "weightKg": 154.4,
+      "discardKg": 14.8,
+      "notes": null
+    },
+    {
+      "haulId": 11,
+      "date": "2026-03-10",
+      "gear": "trål",
+      "position": {
+        "lat": 63.0111,
+        "lon": 17.7568
+      },
+      "depthM": 63,
+      "waterTempC": 16.5,
+      "species": "gädda",
+      "weightKg": 112.5,
+      "discardKg": 4.5,
+      "notes": null
+    },
+    {
+      "haulId": 12,
+      "date": "2026-10-04",
+      "gear": "trål",
+      "position": {
+        "lat": 62.6372,
+        "lon": 17.9005
+      },
+      "depthM": 68,
+      "waterTempC": 4.8,
+      "species": "abborre",
+      "weightKg": 194.4,
+      "discardKg": 16.9,
+      "notes": null
+    },
+    {
+      "haulId": 13,
+      "date": "2026-05-19",
+      "gear": "bur",
+      "position": {
+        "lat": 62.9146,
+        "lon": 17.9653
+      },
+      "depthM": 33,
+      "waterTempC": 9.4,
+      "species": "sik",
+      "weightKg": 312.5,
+      "discardKg": 0.7,
+      "notes": "Arbete förslag tillsammans planering."
+    },
+    {
+      "haulId": 14,
+      "date": "2026-03-28",
+      "gear": "nät",
+      "position": {
+        "lat": 62.6108,
+        "lon": 17.6736
+      },
+      "depthM": 50,
+      "waterTempC": 17.4,
+      "species": "sik",
+      "weightKg": 33.0,
+      "discardKg": 19.5,
+      "notes": null
+    },
+    {
+      "haulId": 15,
+      "date": "2026-11-23",
+      "gear": "nät",
+      "position": {
+        "lat": 63.0188,
+        "lon": 18.1943
+      },
+      "depthM": 55,
+      "waterTempC": 14.9,
+      "species": "lax",
+      "weightKg": 124.6,
+      "discardKg": 20.6,
+      "notes": "Sammanfattning bilaga ansvarig möte projekt kvalitet förslag uppföljning planering."
+    },
+    {
+      "haulId": 16,
+      "date": "2026-09-03",
+      "gear": "nät",
+      "position": {
+        "lat": 63.07,
+        "lon": 18.5375
+      },
+      "depthM": 26,
+      "waterTempC": 9.1,
+      "species": "gös",
+      "weightKg": 306.0,
+      "discardKg": 6.1,
+      "notes": "Ansvarig avstämning leverans underlag ansvarig."
+    },
+    {
+      "haulId": 17,
+      "date": "2026-05-20",
+      "gear": "bur",
+      "position": {
+        "lat": 62.5538,
+        "lon": 17.7871
+      },
+      "depthM": 74,
+      "waterTempC": 7.3,
+      "species": "abborre",
+      "weightKg": 258.5,
+      "discardKg": 5.1,
+      "notes": null
+    },
+    {
+      "haulId": 18,
+      "date": "2026-05-17",
+      "gear": "ryssja",
+      "position": {
+        "lat": 62.3812,
+        "lon": 18.7966
+      },
+      "depthM": 56,
+      "waterTempC": 1.4,
+      "species": "gädda",
+      "weightKg": 54.6,
+      "discardKg": 16.2,
+      "notes": null
+    },
+    {
+      "haulId": 19,
+      "date": "2026-04-13",
+      "gear": "ryssja",
+      "position": {
+        "lat": 62.8588,
+        "lon": 18.1948
+      },
+      "depthM": 79,
+      "waterTempC": 4.1,
+      "species": "sik",
+      "weightKg": 41.1,
+      "discardKg": 16.7,
+      "notes": null
+    },
+    {
+      "haulId": 20,
+      "date": "2026-08-04",
+      "gear": "trål",
+      "position": {
+        "lat": 62.4325,
+        "lon": 17.6511
+      },
+      "depthM": 70,
+      "waterTempC": 16.5,
+      "species": "siklöja",
+      "weightKg": 279.5,
+      "discardKg": 20.8,
+      "notes": null
+    },
+    {
+      "haulId": 21,
+      "date": "2026-06-14",
+      "gear": "ryssja",
+      "position": {
+        "lat": 62.682,
+        "lon": 18.3215
+      },
+      "depthM": 85,
+      "waterTempC": 8.0,
+      "species": "strömming",
+      "weightKg": 145.6,
+      "discardKg": 13.1,
+      "notes": "Granskning projekt åtgärd status möte resurser underlag kommentar kommentar."
+    },
+    {
+      "haulId": 22,
+      "date": "2026-04-18",
+      "gear": "ryssja",
+      "position": {
+        "lat": 62.7007,
+        "lon": 18.4705
+      },
+      "depthM": 15,
+      "waterTempC": 0.9,
+      "species": "gös",
+      "weightKg": 69.7,
+      "discardKg": 11.5,
+      "notes": "Bilaga resurser underlag uppföljning beslut avstämning avstämning."
+    },
+    {
+      "haulId": 23,
+      "date": "2026-09-20",
+      "gear": "trål",
+      "position": {
+        "lat": 62.6925,
+        "lon": 17.9372
+      },
+      "depthM": 11,
+      "waterTempC": 8.1,
+      "species": "gädda",
+      "weightKg": 281.5,
+      "discardKg": 0.9,
+      "notes": null
+    },
+    {
+      "haulId": 24,
+      "date": "2026-03-13",
+      "gear": "trål",
+      "position": {
+        "lat": 62.7455,
+        "lon": 17.655
+      },
+      "depthM": 33,
+      "waterTempC": 7.7,
+      "species": "gädda",
+      "weightKg": 117.0,
+      "discardKg": 2.9,
+      "notes": null
+    },
+    {
+      "haulId": 25,
+      "date": "2026-10-16",
+      "gear": "nät",
+      "position": {
+        "lat": 63.0756,
+        "lon": 18.2377
+      },
+      "depthM": 48,
+      "waterTempC": 16.3,
+      "species": "gös",
+      "weightKg": 244.5,
+      "discardKg": 16.9,
+      "notes": "Förslag projekt underlag."
+    },
+    {
+      "haulId": 26,
+      "date": "2026-07-07",
+      "gear": "ryssja",
+      "position": {
+        "lat": 62.5366,
+        "lon": 18.5199
+      },
+      "depthM": 63,
+      "waterTempC": 15.4,
+      "species": "abborre",
+      "weightKg": 288.8,
+      "discardKg": 4.2,
+      "notes": null
+    },
+    {
+      "haulId": 27,
+      "date": "2026-08-16",
+      "gear": "nät",
+      "position": {
+        "lat": 62.9481,
+        "lon": 18.5497
+      },
+      "depthM": 26,
+      "waterTempC": 2.7,
+      "species": "siklöja",
+      "weightKg": 146.2,
+      "discardKg": 15.5,
+      "notes": null
+    },
+    {
+      "haulId": 28,
+      "date": "2026-12-26",
+      "gear": "trål",
+      "position": {
+        "lat": 62.614,
+        "lon": 18.5994
+      },
+      "depthM": 40,
+      "waterTempC": 13.0,
+      "species": "gös",
+      "weightKg": 220.4,
+      "discardKg": 3.4,
+      "notes": null
+    },
+    {
+      "haulId": 29,
+      "date": "2026-12-02",
+      "gear": "ryssja",
+      "position": {
+        "lat": 62.4899,
+        "lon": 18.6419
+      },
+      "depthM": 10,
+      "waterTempC": 12.9,
+      "species": "sik",
+      "weightKg": 117.7,
+      "discardKg": 5.8,
+      "notes": "Projekt tillsammans status projekt beslut projekt sammanfattning sammanfattning."
+    },
+    {
+      "haulId": 30,
+      "date": "2026-12-08",
+      "gear": "ryssja",
+      "position": {
+        "lat": 62.9571,
+        "lon": 18.7212
+      },
+      "depthM": 71,
+      "waterTempC": 6.9,
+      "species": "sik",
+      "weightKg": 289.7,
+      "discardKg": 18.8,
+      "notes": "Avstämning ansvarig status planering."
+    },
+    {
+      "haulId": 31,
+      "date": "2026-03-13",
+      "gear": "trål",
+      "position": {
+        "lat": 62.4182,
+        "lon": 18.8385
+      },
+      "depthM": 10,
+      "waterTempC": 11.3,
+      "species": "abborre",
+      "weightKg": 106.5,
+      "discardKg": 4.1,
+      "notes": null
+    },
+    {
+      "haulId": 32,
+      "date": "2026-06-04",
+      "gear": "nät",
+      "position": {
+        "lat": 62.8169,
+        "lon": 18.0563
+      },
+      "depthM": 35,
+      "waterTempC": 10.5,
+      "species": "abborre",
+      "weightKg": 296.1,
+      "discardKg": 1.8,
+      "notes": null
+    },
+    {
+      "haulId": 33,
+      "date": "2026-08-06",
+      "gear": "trål",
+      "position": {
+        "lat": 62.5761,
+        "lon": 18.4557
+      },
+      "depthM": 14,
+      "waterTempC": 2.3,
+      "species": "gädda",
+      "weightKg": 36.4,
+      "discardKg": 10.3,
+      "notes": null
+    },
+    {
+      "haulId": 34,
+      "date": "2026-05-22",
+      "gear": "bur",
+      "position": {
+        "lat": 63.0129,
+        "lon": 17.6388
+      },
+      "depthM": 67,
+      "waterTempC": 12.2,
+      "species": "sik",
+      "weightKg": 62.8,
+      "discardKg": 17.7,
+      "notes": "Bilaga resurser beslut granskning resurser beslut granskning."
+    },
+    {
+      "haulId": 35,
+      "date": "2026-08-10",
+      "gear": "trål",
+      "position": {
+        "lat": 62.6236,
+        "lon": 18.2343
+      },
+      "depthM": 42,
+      "waterTempC": 7.5,
+      "species": "strömming",
+      "weightKg": 39.1,
+      "discardKg": 0.9,
+      "notes": null
+    },
+    {
+      "haulId": 36,
+      "date": "2026-12-20",
+      "gear": "nät",
+      "position": {
+        "lat": 62.534,
+        "lon": 17.9598
+      },
+      "depthM": 86,
+      "waterTempC": 5.4,
+      "species": "gädda",
+      "weightKg": 170.7,
+      "discardKg": 6.8,
+      "notes": null
+    },
+    {
+      "haulId": 37,
+      "date": "2026-02-28",
+      "gear": "trål",
+      "position": {
+        "lat": 62.9036,
+        "lon": 18.8794
+      },
+      "depthM": 15,
+      "waterTempC": 2.0,
+      "species": "gös",
+      "weightKg": 192.9,
+      "discardKg": 21.5,
+      "notes": null
+    },
+    {
+      "haulId": 38,
+      "date": "2026-10-22",
+      "gear": "bur",
+      "position": {
+        "lat": 62.4822,
+        "lon": 18.6229
+      },
+      "depthM": 34,
+      "waterTempC": 16.5,
+      "species": "lax",
+      "weightKg": 60.8,
+      "discardKg": 19.6,
+      "notes": null
+    },
+    {
+      "haulId": 39,
+      "date": "2026-08-06",
+      "gear": "bur",
+      "position": {
+        "lat": 62.699,
+        "lon": 18.7393
+      },
+      "depthM": 77,
+      "waterTempC": 6.5,
+      "species": "sik",
+      "weightKg": 228.0,
+      "discardKg": 10.1,
+      "notes": "Tillsammans sammanfattning kvalitet projekt."
+    },
+    {
+      "haulId": 40,
+      "date": "2026-12-27",
+      "gear": "trål",
+      "position": {
+        "lat": 62.8424,
+        "lon": 18.3921
+      },
+      "depthM": 37,
+      "waterTempC": 8.7,
+      "species": "lax",
+      "weightKg": 213.7,
+      "discardKg": 3.6,
+      "notes": "Möte tillsammans möte granskning granskning avstämning tillsammans underlag projekt."
+    },
+    {
+      "haulId": 41,
+      "date": "2026-07-02",
+      "gear": "nät",
+      "position": {
+        "lat": 63.0244,
+        "lon": 17.8719
+      },
+      "depthM": 16,
+      "waterTempC": 18.1,
+      "species": "gädda",
+      "weightKg": 257.6,
+      "discardKg": 1.0,
+      "notes": null
+    },
+    {
+      "haulId": 42,
+      "date": "2026-04-05",
+      "gear": "nät",
+      "position": {
+        "lat": 63.0307,
+        "lon": 17.6558
+      },
+      "depthM": 54,
+      "waterTempC": 2.3,
+      "species": "strömming",
+      "weightKg": 189.4,
+      "discardKg": 5.9,
+      "notes": null
+    },
+    {
+      "haulId": 43,
+      "date": "2026-10-04",
+      "gear": "nät",
+      "position": {
+        "lat": 62.7212,
+        "lon": 18.0112
+      },
+      "depthM": 33,
+      "waterTempC": 17.4,
+      "species": "lax",
+      "weightKg": 230.6,
+      "discardKg": 19.7,
+      "notes": null
+    },
+    {
+      "haulId": 44,
+      "date": "2026-04-07",
+      "gear": "bur",
+      "position": {
+        "lat": 62.4106,
+        "lon": 18.4291
+      },
+      "depthM": 33,
+      "waterTempC": 18.3,
+      "species": "lax",
+      "weightKg": 235.5,
+      "discardKg": 1.3,
+      "notes": null
+    },
+    {
+      "haulId": 45,
+      "date": "2026-03-04",
+      "gear": "trål",
+      "position": {
+        "lat": 62.5322,
+        "lon": 18.3229
+      },
+      "depthM": 6,
+      "waterTempC": 1.9,
+      "species": "siklöja",
+      "weightKg": 115.8,
+      "discardKg": 10.8,
+      "notes": null
+    },
+    {
+      "haulId": 46,
+      "date": "2026-11-19",
+      "gear": "nät",
+      "position": {
+        "lat": 62.3856,
+        "lon": 18.4331
+      },
+      "depthM": 58,
+      "waterTempC": 5.8,
+      "species": "gädda",
+      "weightKg": 157.0,
+      "discardKg": 4.6,
+      "notes": null
+    },
+    {
+      "haulId": 47,
+      "date": "2026-09-13",
+      "gear": "trål",
+      "position": {
+        "lat": 62.623,
+        "lon": 17.6996
+      },
+      "depthM": 58,
+      "waterTempC": 9.7,
+      "species": "sik",
+      "weightKg": 61.5,
+      "discardKg": 11.1,
+      "notes": "Möte åtgärd ansvarig."
+    },
+    {
+      "haulId": 48,
+      "date": "2026-12-15",
+      "gear": "ryssja",
+      "position": {
+        "lat": 62.7483,
+        "lon": 18.1389
+      },
+      "depthM": 55,
+      "waterTempC": 4.2,
+      "species": "sik",
+      "weightKg": 8.9,
+      "discardKg": 20.0,
+      "notes": "Kommentar planering planering."
+    },
+    {
+      "haulId": 49,
+      "date": "2026-01-24",
+      "gear": "bur",
+      "position": {
+        "lat": 62.5441,
+        "lon": 17.6052
+      },
+      "depthM": 73,
+      "waterTempC": 14.4,
+      "species": "strömming",
+      "weightKg": 118.9,
+      "discardKg": 21.1,
+      "notes": "Arbete åtgärd kommentar möte underlag rapport möte projekt."
+    },
+    {
+      "haulId": 50,
+      "date": "2026-09-09",
+      "gear": "ryssja",
+      "position": {
+        "lat": 62.6129,
+        "lon": 18.5969
+      },
+      "depthM": 51,
+      "waterTempC": 6.0,
+      "species": "siklöja",
+      "weightKg": 249.6,
+      "discardKg": 2.3,
+      "notes": null
+    },
+    {
+      "haulId": 51,
+      "date": "2026-11-15",
+      "gear": "nät",
+      "position": {
+        "lat": 62.7852,
+        "lon": 17.7544
+      },
+      "depthM": 52,
+      "waterTempC": 2.1,
+      "species": "strömming",
+      "weightKg": 107.1,
+      "discardKg": 12.5,
+      "notes": null
+    },
+    {
+      "haulId": 52,
+      "date": "2026-10-05",
+      "gear": "trål",
+      "position": {
+        "lat": 63.0989,
+        "lon": 17.8924
+      },
+      "depthM": 10,
+      "waterTempC": 15.6,
+      "species": "gös",
+      "weightKg": 39.4,
+      "discardKg": 16.7,
+      "notes": null
+    },
+    {
+      "haulId": 53,
+      "date": "2026-08-16",
+      "gear": "bur",
+      "position": {
+        "lat": 62.7097,
+        "lon": 18.0242
+      },
+      "depthM": 65,
+      "waterTempC": 7.2,
+      "species": "strömming",
+      "weightKg": 28.6,
+      "discardKg": 21.1,
+      "notes": null
+    },
+    {
+      "haulId": 54,
+      "date": "2026-08-06",
+      "gear": "bur",
+      "position": {
+        "lat": 62.5591,
+        "lon": 17.964
+      },
+      "depthM": 17,
+      "waterTempC": 13.7,
+      "species": "siklöja",
+      "weightKg": 129.7,
+      "discardKg": 19.4,
+      "notes": null
+    },
+    {
+      "haulId": 55,
+      "date": "2026-07-22",
+      "gear": "nät",
+      "position": {
+        "lat": 62.9267,
+        "lon": 18.3476
+      },
+      "depthM": 38,
+      "waterTempC": 13.3,
+      "species": "sik",
+      "weightKg": 289.1,
+      "discardKg": 2.8,
+      "notes": "Åtgärd förslag förslag underlag bilaga åtgärd."
+    },
+    {
+      "haulId": 56,
+      "date": "2026-04-22",
+      "gear": "nät",
+      "position": {
+        "lat": 62.6506,
+        "lon": 18.5877
+      },
+      "depthM": 84,
+      "waterTempC": 13.2,
+      "species": "lax",
+      "weightKg": 259.2,
+      "discardKg": 9.4,
+      "notes": "Uppföljning arbete möte leverans åtgärd kommentar arbete rapport."
+    },
+    {
+      "haulId": 57,
+      "date": "2026-05-11",
+      "gear": "nät",
+      "position": {
+        "lat": 62.9463,
+        "lon": 18.6196
+      },
+      "depthM": 18,
+      "waterTempC": 8.7,
+      "species": "strömming",
+      "weightKg": 300.9,
+      "discardKg": 18.0,
+      "notes": null
+    },
+    {
+      "haulId": 58,
+      "date": "2026-01-05",
+      "gear": "bur",
+      "position": {
+        "lat": 62.4591,
+        "lon": 17.7067
+      },
+      "depthM": 12,
+      "waterTempC": 2.4,
+      "species": "abborre",
+      "weightKg": 27.7,
+      "discardKg": 17.3,
+      "notes": null
+    },
+    {
+      "haulId": 59,
+      "date": "2026-02-22",
+      "gear": "trål",
+      "position": {
+        "lat": 62.6589,
+        "lon": 18.8645
+      },
+      "depthM": 8,
+      "waterTempC": 18.3,
+      "species": "abborre",
+      "weightKg": 142.4,
+      "discardKg": 17.5,
+      "notes": null
+    },
+    {
+      "haulId": 60,
+      "date": "2026-04-25",
+      "gear": "trål",
+      "position": {
+        "lat": 62.3217,
+        "lon": 18.4334
+      },
+      "depthM": 6,
+      "waterTempC": 8.3,
+      "species": "abborre",
+      "weightKg": 7.6,
+      "discardKg": 5.3,
+      "notes": null
+    },
+    {
+      "haulId": 61,
+      "date": "2026-02-19",
+      "gear": "trål",
+      "position": {
+        "lat": 62.5335,
+        "lon": 18.2068
+      },
+      "depthM": 22,
+      "waterTempC": 8.4,
+      "species": "siklöja",
+      "weightKg": 186.8,
+      "discardKg": 1.1,
+      "notes": null
+    },
+    {
+      "haulId": 62,
+      "date": "2026-09-08",
+      "gear": "nät",
+      "position": {
+        "lat": 63.0934,
+        "lon": 18.3556
+      },
+      "depthM": 41,
+      "waterTempC": 1.6,
+      "species": "strömming",
+      "weightKg": 258.0,
+      "discardKg": 8.2,
+      "notes": null
+    },
+    {
+      "haulId": 63,
+      "date": "2026-04-04",
+      "gear": "bur",
+      "position": {
+        "lat": 62.7562,
+        "lon": 18.1689
+      },
+      "depthM": 48,
+      "waterTempC": 13.0,
+      "species": "sik",
+      "weightKg": 213.5,
+      "discardKg": 7.3,
+      "notes": null
+    },
+    {
+      "haulId": 64,
+      "date": "2026-05-16",
+      "gear": "ryssja",
+      "position": {
+        "lat": 62.9143,
+        "lon": 18.6038
+      },
+      "depthM": 27,
+      "waterTempC": 7.3,
+      "species": "gädda",
+      "weightKg": 133.8,
+      "discardKg": 10.1,
+      "notes": null
+    },
+    {
+      "haulId": 65,
+      "date": "2026-08-03",
+      "gear": "nät",
+      "position": {
+        "lat": 62.3036,
+        "lon": 18.5514
+      },
+      "depthM": 85,
+      "waterTempC": 11.3,
+      "species": "siklöja",
+      "weightKg": 181.4,
+      "discardKg": 8.9,
+      "notes": null
+    },
+    {
+      "haulId": 66,
+      "date": "2026-09-17",
+      "gear": "nät",
+      "position": {
+        "lat": 62.6196,
+        "lon": 17.6564
+      },
+      "depthM": 16,
+      "waterTempC": 11.1,
+      "species": "lax",
+      "weightKg": 129.8,
+      "discardKg": 7.5,
+      "notes": null
+    },
+    {
+      "haulId": 67,
+      "date": "2026-07-19",
+      "gear": "ryssja",
+      "position": {
+        "lat": 62.3608,
+        "lon": 18.3723
+      },
+      "depthM": 67,
+      "waterTempC": 3.0,
+      "species": "gös",
+      "weightKg": 333.4,
+      "discardKg": 21.5,
+      "notes": null
+    },
+    {
+      "haulId": 68,
+      "date": "2026-08-19",
+      "gear": "ryssja",
+      "position": {
+        "lat": 63.0188,
+        "lon": 18.0487
+      },
+      "depthM": 43,
+      "waterTempC": 5.3,
+      "species": "strömming",
+      "weightKg": 319.8,
+      "discardKg": 15.3,
+      "notes": null
+    },
+    {
+      "haulId": 69,
+      "date": "2026-03-02",
+      "gear": "bur",
+      "position": {
+        "lat": 63.0927,
+        "lon": 17.6321
+      },
+      "depthM": 82,
+      "waterTempC": 6.0,
+      "species": "gädda",
+      "weightKg": 222.7,
+      "discardKg": 9.3,
+      "notes": "Kommentar uppföljning rapport beslut underlag resurser."
+    },
+    {
+      "haulId": 70,
+      "date": "2026-08-28",
+      "gear": "ryssja",
+      "position": {
+        "lat": 62.5246,
+        "lon": 18.2405
+      },
+      "depthM": 81,
+      "waterTempC": 10.6,
+      "species": "gös",
+      "weightKg": 47.8,
+      "discardKg": 10.7,
+      "notes": "Ansvarig sammanfattning möte status planering kvalitet status resurser."
+    },
+    {
+      "haulId": 71,
+      "date": "2026-05-09",
+      "gear": "nät",
+      "position": {
+        "lat": 62.6766,
+        "lon": 18.6666
+      },
+      "depthM": 9,
+      "waterTempC": 17.9,
+      "species": "lax",
+      "weightKg": 155.9,
+      "discardKg": 20.3,
+      "notes": null
+    },
+    {
+      "haulId": 72,
+      "date": "2026-06-11",
+      "gear": "bur",
+      "position": {
+        "lat": 62.5424,
+        "lon": 18.3997
+      },
+      "depthM": 4,
+      "waterTempC": 1.6,
+      "species": "abborre",
+      "weightKg": 299.3,
+      "discardKg": 13.8,
+      "notes": null
+    },
+    {
+      "haulId": 73,
+      "date": "2026-12-03",
+      "gear": "trål",
+      "position": {
+        "lat": 62.9905,
+        "lon": 18.2443
+      },
+      "depthM": 10,
+      "waterTempC": 8.1,
+      "species": "gädda",
+      "weightKg": 227.9,
+      "discardKg": 1.0,
+      "notes": null
+    },
+    {
+      "haulId": 74,
+      "date": "2026-02-02",
+      "gear": "nät",
+      "position": {
+        "lat": 62.6834,
+        "lon": 17.6445
+      },
+      "depthM": 4,
+      "waterTempC": 9.3,
+      "species": "lax",
+      "weightKg": 11.4,
+      "discardKg": 9.5,
+      "notes": null
+    },
+    {
+      "haulId": 75,
+      "date": "2026-04-04",
+      "gear": "nät",
+      "position": {
+        "lat": 62.5154,
+        "lon": 18.532
+      },
+      "depthM": 59,
+      "waterTempC": 10.6,
+      "species": "gädda",
+      "weightKg": 188.9,
+      "discardKg": 13.1,
+      "notes": null
+    },
+    {
+      "haulId": 76,
+      "date": "2026-04-20",
+      "gear": "trål",
+      "position": {
+        "lat": 62.3964,
+        "lon": 18.3354
+      },
+      "depthM": 15,
+      "waterTempC": 11.0,
+      "species": "lax",
+      "weightKg": 292.7,
+      "discardKg": 21.4,
+      "notes": null
+    },
+    {
+      "haulId": 77,
+      "date": "2026-02-02",
+      "gear": "nät",
+      "position": {
+        "lat": 62.5842,
+        "lon": 18.801
+      },
+      "depthM": 33,
+      "waterTempC": 8.3,
+      "species": "sik",
+      "weightKg": 20.2,
+      "discardKg": 16.1,
+      "notes": null
+    },
+    {
+      "haulId": 78,
+      "date": "2026-05-12",
+      "gear": "nät",
+      "position": {
+        "lat": 62.6503,
+        "lon": 17.7414
+      },
+      "depthM": 70,
+      "waterTempC": 13.8,
+      "species": "siklöja",
+      "weightKg": 268.2,
+      "discardKg": 11.0,
+      "notes": "Ansvarig resurser resurser förslag kommentar sammanfattning underlag sammanfattning resurser."
+    },
+    {
+      "haulId": 79,
+      "date": "2026-07-10",
+      "gear": "trål",
+      "position": {
+        "lat": 62.8724,
+        "lon": 18.1498
+      },
+      "depthM": 63,
+      "waterTempC": 14.8,
+      "species": "abborre",
+      "weightKg": 240.1,
+      "discardKg": 8.4,
+      "notes": null
+    },
+    {
+      "haulId": 80,
+      "date": "2026-01-14",
+      "gear": "ryssja",
+      "position": {
+        "lat": 62.3559,
+        "lon": 18.3455
+      },
+      "depthM": 12,
+      "waterTempC": 12.0,
+      "species": "sik",
+      "weightKg": 180.6,
+      "discardKg": 14.0,
+      "notes": null
+    },
+    {
+      "haulId": 81,
+      "date": "2026-12-17",
+      "gear": "ryssja",
+      "position": {
+        "lat": 62.5282,
+        "lon": 17.6641
+      },
+      "depthM": 71,
+      "waterTempC": 9.6,
+      "species": "gös",
+      "weightKg": 324.4,
+      "discardKg": 12.6,
+      "notes": null
+    },
+    {
+      "haulId": 82,
+      "date": "2026-11-12",
+      "gear": "bur",
+      "position": {
+        "lat": 62.6369,
+        "lon": 18.1036
+      },
+      "depthM": 25,
+      "waterTempC": 18.4,
+      "species": "lax",
+      "weightKg": 59.2,
+      "discardKg": 2.3,
+      "notes": null
+    },
+    {
+      "haulId": 83,
+      "date": "2026-11-07",
+      "gear": "nät",
+      "position": {
+        "lat": 63.0895,
+        "lon": 18.3687
+      },
+      "depthM": 84,
+      "waterTempC": 1.2,
+      "species": "lax",
+      "weightKg": 213.9,
+      "discardKg": 4.4,
+      "notes": null
+    },
+    {
+      "haulId": 84,
+      "date": "2026-06-08",
+      "gear": "ryssja",
+      "position": {
+        "lat": 62.9627,
+        "lon": 18.3843
+      },
+      "depthM": 59,
+      "waterTempC": 4.7,
+      "species": "abborre",
+      "weightKg": 319.1,
+      "discardKg": 12.6,
+      "notes": null
+    },
+    {
+      "haulId": 85,
+      "date": "2026-10-07",
+      "gear": "nät",
+      "position": {
+        "lat": 62.3263,
+        "lon": 17.9598
+      },
+      "depthM": 23,
+      "waterTempC": 3.0,
+      "species": "sik",
+      "weightKg": 212.2,
+      "discardKg": 6.0,
+      "notes": null
+    },
+    {
+      "haulId": 86,
+      "date": "2026-01-11",
+      "gear": "bur",
+      "position": {
+        "lat": 63.0119,
+        "lon": 18.4793
+      },
+      "depthM": 40,
+      "waterTempC": 7.1,
+      "species": "lax",
+      "weightKg": 318.2,
+      "discardKg": 3.1,
+      "notes": null
+    },
+    {
+      "haulId": 87,
+      "date": "2026-09-23",
+      "gear": "nät",
+      "position": {
+        "lat": 62.532,
+        "lon": 18.4553
+      },
+      "depthM": 70,
+      "waterTempC": 7.9,
+      "species": "gädda",
+      "weightKg": 111.7,
+      "discardKg": 6.8,
+      "notes": null
+    },
+    {
+      "haulId": 88,
+      "date": "2026-07-19",
+      "gear": "nät",
+      "position": {
+        "lat": 62.5126,
+        "lon": 17.8711
+      },
+      "depthM": 28,
+      "waterTempC": 2.8,
+      "species": "abborre",
+      "weightKg": 28.3,
+      "discardKg": 3.9,
+      "notes": null
+    },
+    {
+      "haulId": 89,
+      "date": "2026-06-15",
+      "gear": "nät",
+      "position": {
+        "lat": 62.6835,
+        "lon": 18.7878
+      },
+      "depthM": 19,
+      "waterTempC": 6.8,
+      "species": "abborre",
+      "weightKg": 269.7,
+      "discardKg": 5.0,
+      "notes": null
+    },
+    {
+      "haulId": 90,
+      "date": "2026-07-02",
+      "gear": "nät",
+      "position": {
+        "lat": 62.3156,
+        "lon": 18.3092
+      },
+      "depthM": 60,
+      "waterTempC": 6.1,
+      "species": "gös",
+      "weightKg": 50.1,
+      "discardKg": 1.1,
+      "notes": null
+    },
+    {
+      "haulId": 91,
+      "date": "2026-10-08",
+      "gear": "nät",
+      "position": {
+        "lat": 62.3876,
+        "lon": 17.7401
+      },
+      "depthM": 4,
+      "waterTempC": 11.3,
+      "species": "gös",
+      "weightKg": 39.4,
+      "discardKg": 1.8,
+      "notes": "Kommentar uppföljning beslut ansvarig uppföljning."
+    },
+    {
+      "haulId": 92,
+      "date": "2026-09-19",
+      "gear": "nät",
+      "position": {
+        "lat": 62.9392,
+        "lon": 18.7653
+      },
+      "depthM": 34,
+      "waterTempC": 14.7,
+      "species": "gädda",
+      "weightKg": 85.2,
+      "discardKg": 4.7,
+      "notes": null
+    },
+    {
+      "haulId": 93,
+      "date": "2026-09-21",
+      "gear": "trål",
+      "position": {
+        "lat": 62.4817,
+        "lon": 18.6577
+      },
+      "depthM": 31,
+      "waterTempC": 17.4,
+      "species": "gädda",
+      "weightKg": 73.8,
+      "discardKg": 8.5,
+      "notes": "Granskning tillsammans arbete möte underlag sammanfattning tidplan avstämning kommentar."
+    },
+    {
+      "haulId": 94,
+      "date": "2026-02-24",
+      "gear": "nät",
+      "position": {
+        "lat": 62.622,
+        "lon": 17.9338
+      },
+      "depthM": 46,
+      "waterTempC": 16.7,
+      "species": "gös",
+      "weightKg": 317.6,
+      "discardKg": 8.7,
+      "notes": null
+    },
+    {
+      "haulId": 95,
+      "date": "2026-09-20",
+      "gear": "ryssja",
+      "position": {
+        "lat": 62.9833,
+        "lon": 18.7637
+      },
+      "depthM": 43,
+      "waterTempC": 14.2,
+      "species": "abborre",
+      "weightKg": 298.8,
+      "discardKg": 8.8,
+      "notes": null
+    },
+    {
+      "haulId": 96,
+      "date": "2026-12-05",
+      "gear": "bur",
+      "position": {
+        "lat": 62.8587,
+        "lon": 18.2293
+      },
+      "depthM": 55,
+      "waterTempC": 12.6,
+      "species": "abborre",
+      "weightKg": 168.5,
+      "discardKg": 3.5,
+      "notes": null
+    }
+  ]
+}

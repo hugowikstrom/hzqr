@@ -1,0 +1,56 @@
+{
+  "ticketId": "TKT-612200",
+  "kind": "concert",
+  "holder": {
+    "name": "Hugo Holm",
+    "birthYear": 1975
+  },
+  "issued": "2026-08-27T09:08:00Z",
+  "validUntil": "2027-11-20T21:25:00Z",
+  "priceSek": 551.33,
+  "class": "first",
+  "transferable": true,
+  "type": "ticket-concert-s",
+  "segments": [
+    {
+      "leg": 1,
+      "from": "Bollnäs",
+      "to": "Sollefteå",
+      "departure": "2026-05-22T21:40:00Z",
+      "arrival": "2026-08-14T14:17:00Z",
+      "seat": "34D",
+      "carrier": "Ybuss",
+      "gate": null
+    },
+    {
+      "leg": 2,
+      "from": "Timrå",
+      "to": "Sundsvall",
+      "departure": "2026-12-07T16:57:00Z",
+      "arrival": "2026-12-23T18:15:00Z",
+      "seat": "36B",
+      "carrier": "Ybuss",
+      "gate": "A"
+    },
+    {
+      "leg": 3,
+      "from": "Luleå",
+      "to": "Östersund",
+      "departure": "2026-11-28T05:41:00Z",
+      "arrival": "2026-12-06T10:03:00Z",
+      "seat": "4B",
+      "carrier": "Norrtåg",
+      "gate": null
+    },
+    {
+      "leg": 4,
+      "from": "Bollnäs",
+      "to": "Luleå",
+      "departure": "2026-02-11T18:23:00Z",
+      "arrival": "2026-01-17T08:01:00Z",
+      "seat": "31A",
+      "carrier": "Ybuss",
+      "gate": null
+    }
+  ]
+}

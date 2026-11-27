@@ -1,0 +1,66 @@
+{
+  "scheduleFor": "delivery",
+  "owner": "Nattviken",
+  "timezone": "Europe/Stockholm",
+  "week": 1,
+  "published": "2026-07-26",
+  "type": "schedule-delivery-s",
+  "slots": [
+    {
+      "day": "ons",
+      "start": "06:30",
+      "end": "17:00",
+      "title": "Öppet",
+      "resource": "Sal A",
+      "staff": "Ingrid Persson"
+    },
+    {
+      "day": "fre",
+      "start": "05:15",
+      "end": "11:00",
+      "title": "Sändning",
+      "resource": "Sal A",
+      "staff": "Anna Svensson"
+    },
+    {
+      "day": "tis",
+      "start": "17:00",
+      "end": "17:45",
+      "title": "Lektion",
+      "resource": "Kaj 1",
+      "staff": null
+    },
+    {
+      "day": "fre",
+      "start": "18:30",
+      "end": "13:15",
+      "title": "Service",
+      "resource": "Verkstad",
+      "staff": null
+    },
+    {
+      "day": "tors",
+      "start": "16:30",
+      "end": "15:30",
+      "title": "Lektion",
+      "resource": "Sal A",
+      "staff": "Sara Berg"
+    },
+    {
+      "day": "tis",
+      "start": "10:00",
+      "end": "22:30",
+      "title": "Sändning",
+      "resource": "Kaj 1",
+      "staff": "Maria Olsson"
+    },
+    {
+      "day": "mån",
+      "start": "10:15",
+      "end": "07:45",
+      "title": "Avgång",
+      "resource": "Verkstad",
+      "staff": "Gustav Pettersson"
+    }
+  ]
+}

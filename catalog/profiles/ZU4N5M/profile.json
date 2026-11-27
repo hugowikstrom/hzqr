@@ -1,0 +1,117 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "ZU4N5M",
+  "typ": "recipe-dessert-l",
+  "namn": "recipe-dessert-l",
+  "beskrivning": "Catalogue type recipe-dessert-l",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "title",
+        "typ": "str"
+      },
+      {
+        "namn": "category",
+        "typ": "enum",
+        "tabell": [
+          "dessert"
+        ]
+      },
+      {
+        "namn": "servings",
+        "typ": "int"
+      },
+      {
+        "namn": "prepMinutes",
+        "typ": "int"
+      },
+      {
+        "namn": "cookMinutes",
+        "typ": "int"
+      },
+      {
+        "namn": "ingredients",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "item",
+            "typ": "enum",
+            "tabell": [
+              "grädde",
+              "lök",
+              "mjöl",
+              "potatis",
+              "salt",
+              "smör",
+              "socker",
+              "ägg"
+            ]
+          },
+          {
+            "namn": "amount",
+            "typ": "int"
+          },
+          {
+            "namn": "unit",
+            "typ": "enum",
+            "tabell": [
+              "dl",
+              "g",
+              "msk",
+              "st",
+              "tsk"
+            ]
+          }
+        ]
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "recipe-dessert-l"
+        ]
+      },
+      {
+        "namn": "steps",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "step",
+            "typ": "int"
+          },
+          {
+            "namn": "text",
+            "typ": "str"
+          },
+          {
+            "namn": "minutes",
+            "typ": "int"
+          },
+          {
+            "namn": "temperatureC",
+            "typ": "int"
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 32768
+    }
+  ],
+  "matt": {
+    "halletByte": 1240,
+    "kanonByte": 1218,
+    "utanOrdbokByte": 1787,
+    "originalByte": 9845
+  },
+  "skapad": "2026-11-27"
+}

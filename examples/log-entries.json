@@ -1,0 +1,742 @@
+{
+  "service": "hzqr",
+  "host": "aix-pro",
+  "entries": [
+    {
+      "ts": "2026-11-19T22:31:00Z",
+      "level": "DEBUG",
+      "logger": "codec",
+      "message": "upstream timeout",
+      "durationMs": 2218,
+      "requestId": "2ac03023538e1131"
+    },
+    {
+      "ts": "2026-03-17T20:55:00Z",
+      "level": "DEBUG",
+      "logger": "codec",
+      "message": "upstream timeout",
+      "durationMs": 2177,
+      "requestId": "206d84b54a9f2412"
+    },
+    {
+      "ts": "2026-08-19T16:46:00Z",
+      "level": "ERROR",
+      "logger": "http",
+      "message": "dictionary cache miss",
+      "durationMs": 1008,
+      "requestId": "fa547d11d187afc7"
+    },
+    {
+      "ts": "2026-01-23T13:23:00Z",
+      "level": "INFO",
+      "logger": "profiles",
+      "message": "payload decoded",
+      "durationMs": 482,
+      "requestId": "9c509ae3dd0f7c4d"
+    },
+    {
+      "ts": "2026-09-25T19:00:00Z",
+      "level": "INFO",
+      "logger": "codec",
+      "message": "payload decoded",
+      "durationMs": 1036,
+      "requestId": "c65ed58abb3dae9b"
+    },
+    {
+      "ts": "2026-07-04T01:12:00Z",
+      "level": "INFO",
+      "logger": "profiles",
+      "message": "rate limit applied",
+      "durationMs": 1613,
+      "requestId": "78655d3e6725bcd3"
+    },
+    {
+      "ts": "2026-01-19T13:13:00Z",
+      "level": "INFO",
+      "logger": "http",
+      "message": "payload decoded",
+      "durationMs": 871,
+      "requestId": "8d67164797e05e79"
+    },
+    {
+      "ts": "2026-09-16T04:55:00Z",
+      "level": "INFO",
+      "logger": "sandbox",
+      "message": "rate limit applied",
+      "durationMs": 682,
+      "requestId": "17a343a67241927c"
+    },
+    {
+      "ts": "2026-12-14T10:07:00Z",
+      "level": "INFO",
+      "logger": "codec",
+      "message": "profile loaded",
+      "durationMs": 97,
+      "requestId": "8185c37376c02b0d"
+    },
+    {
+      "ts": "2026-11-02T05:07:00Z",
+      "level": "ERROR",
+      "logger": "sandbox",
+      "message": "upstream timeout",
+      "durationMs": 1541,
+      "requestId": "dc88527798247a86"
+    },
+    {
+      "ts": "2026-12-07T08:34:00Z",
+      "level": "WARN",
+      "logger": "profiles",
+      "message": "sandbox process killed",
+      "durationMs": 2381,
+      "requestId": "01fea43a07a0a7ff"
+    },
+    {
+      "ts": "2026-09-19T17:28:00Z",
+      "level": "INFO",
+      "logger": "http",
+      "message": "request completed",
+      "durationMs": 1845,
+      "requestId": "703df315b1ac695a"
+    },
+    {
+      "ts": "2026-08-03T16:00:00Z",
+      "level": "INFO",
+      "logger": "sandbox",
+      "message": "upstream timeout",
+      "durationMs": 644,
+      "requestId": "431bd6a0488a2370"
+    },
+    {
+      "ts": "2026-06-20T03:25:00Z",
+      "level": "INFO",
+      "logger": "profiles",
+      "message": "dictionary cache miss",
+      "durationMs": 1368,
+      "requestId": "b9185a6342c47e4c"
+    },
+    {
+      "ts": "2026-05-26T07:00:00Z",
+      "level": "INFO",
+      "logger": "codec",
+      "message": "request completed",
+      "durationMs": 28,
+      "requestId": "09bf856811755167"
+    },
+    {
+      "ts": "2026-08-16T20:31:00Z",
+      "level": "WARN",
+      "logger": "profiles",
+      "message": "configuration reloaded",
+      "durationMs": 24,
+      "requestId": "17c87c32dda5173b"
+    },
+    {
+      "ts": "2026-02-24T17:08:00Z",
+      "level": "INFO",
+      "logger": "http",
+      "message": "dictionary cache miss",
+      "durationMs": 547,
+      "requestId": "b6959f48073962ff"
+    },
+    {
+      "ts": "2026-11-11T12:37:00Z",
+      "level": "INFO",
+      "logger": "codec",
+      "message": "sandbox process killed",
+      "durationMs": 1581,
+      "requestId": "ad6041ee11c522ed"
+    },
+    {
+      "ts": "2026-11-22T01:27:00Z",
+      "level": "DEBUG",
+      "logger": "sandbox",
+      "message": "upstream timeout",
+      "durationMs": 1471,
+      "requestId": "ad9c8af5ad01affa"
+    },
+    {
+      "ts": "2026-08-12T04:53:00Z",
+      "level": "ERROR",
+      "logger": "http",
+      "message": "upstream timeout",
+      "durationMs": 252,
+      "requestId": "97b5b332c9cc3dcb"
+    },
+    {
+      "ts": "2026-11-06T08:39:00Z",
+      "level": "INFO",
+      "logger": "sandbox",
+      "message": "rate limit applied",
+      "durationMs": 170,
+      "requestId": "bdafec844f4a24a4"
+    },
+    {
+      "ts": "2026-05-28T17:49:00Z",
+      "level": "WARN",
+      "logger": "codec",
+      "message": "upstream timeout",
+      "durationMs": 1372,
+      "requestId": "0523c4f40c2d003f"
+    },
+    {
+      "ts": "2026-05-13T11:58:00Z",
+      "level": "WARN",
+      "logger": "codec",
+      "message": "rate limit applied",
+      "durationMs": 1549,
+      "requestId": "ad7779dbddfa2ca1"
+    },
+    {
+      "ts": "2026-06-18T14:44:00Z",
+      "level": "DEBUG",
+      "logger": "profiles",
+      "message": "sandbox process killed",
+      "durationMs": 1469,
+      "requestId": "b5aa39aa1383c758"
+    },
+    {
+      "ts": "2026-06-07T12:43:00Z",
+      "level": "WARN",
+      "logger": "http",
+      "message": "profile loaded",
+      "durationMs": 1386,
+      "requestId": "c47f1e11d245a33e"
+    },
+    {
+      "ts": "2026-08-13T21:03:00Z",
+      "level": "INFO",
+      "logger": "profiles",
+      "message": "request completed",
+      "durationMs": 2064,
+      "requestId": "b2cf8777bf6d596d"
+    },
+    {
+      "ts": "2026-06-25T03:57:00Z",
+      "level": "INFO",
+      "logger": "http",
+      "message": "profile loaded",
+      "durationMs": 371,
+      "requestId": "2ebd7684771ab63e"
+    },
+    {
+      "ts": "2026-11-14T23:46:00Z",
+      "level": "DEBUG",
+      "logger": "http",
+      "message": "upstream timeout",
+      "durationMs": 1012,
+      "requestId": "4631d8e75ddf3c99"
+    },
+    {
+      "ts": "2026-02-23T19:16:00Z",
+      "level": "INFO",
+      "logger": "profiles",
+      "message": "profile loaded",
+      "durationMs": 1414,
+      "requestId": "b7a1d96facca2dcb"
+    },
+    {
+      "ts": "2026-01-17T01:00:00Z",
+      "level": "INFO",
+      "logger": "codec",
+      "message": "dictionary cache miss",
+      "durationMs": 777,
+      "requestId": "7655661d99d43703"
+    },
+    {
+      "ts": "2026-06-13T01:24:00Z",
+      "level": "WARN",
+      "logger": "http",
+      "message": "upstream timeout",
+      "durationMs": 1928,
+      "requestId": "adf001eb3c9888f8"
+    },
+    {
+      "ts": "2026-03-07T00:05:00Z",
+      "level": "WARN",
+      "logger": "codec",
+      "message": "payload decoded",
+      "durationMs": 675,
+      "requestId": "4649e46dda411904"
+    },
+    {
+      "ts": "2026-01-07T13:36:00Z",
+      "level": "INFO",
+      "logger": "http",
+      "message": "payload decoded",
+      "durationMs": 325,
+      "requestId": "0fa10edc247dbb96"
+    },
+    {
+      "ts": "2026-05-24T12:53:00Z",
+      "level": "INFO",
+      "logger": "sandbox",
+      "message": "rate limit applied",
+      "durationMs": 675,
+      "requestId": "7bc9074d71a97399"
+    },
+    {
+      "ts": "2026-01-17T02:57:00Z",
+      "level": "WARN",
+      "logger": "codec",
+      "message": "rate limit applied",
+      "durationMs": 1295,
+      "requestId": "eace1f5fc3d4c1da"
+    },
+    {
+      "ts": "2026-11-09T16:12:00Z",
+      "level": "INFO",
+      "logger": "http",
+      "message": "payload decoded",
+      "durationMs": 282,
+      "requestId": "f7347c6feeab9594"
+    },
+    {
+      "ts": "2026-03-25T19:27:00Z",
+      "level": "INFO",
+      "logger": "sandbox",
+      "message": "rate limit applied",
+      "durationMs": 665,
+      "requestId": "02da7c801982b63a"
+    },
+    {
+      "ts": "2026-02-14T23:41:00Z",
+      "level": "INFO",
+      "logger": "http",
+      "message": "profile loaded",
+      "durationMs": 847,
+      "requestId": "ef749dabeb1350da"
+    },
+    {
+      "ts": "2026-08-17T12:58:00Z",
+      "level": "INFO",
+      "logger": "codec",
+      "message": "configuration reloaded",
+      "durationMs": 20,
+      "requestId": "ed75d342b93bd9c4"
+    },
+    {
+      "ts": "2026-01-26T07:51:00Z",
+      "level": "WARN",
+      "logger": "sandbox",
+      "message": "dictionary cache miss",
+      "durationMs": 1440,
+      "requestId": "5a90a35c98599aaf"
+    },
+    {
+      "ts": "2026-09-03T02:07:00Z",
+      "level": "INFO",
+      "logger": "http",
+      "message": "payload decoded",
+      "durationMs": 731,
+      "requestId": "a5d86fde6115df63"
+    },
+    {
+      "ts": "2026-11-06T23:33:00Z",
+      "level": "INFO",
+      "logger": "sandbox",
+      "message": "request completed",
+      "durationMs": 732,
+      "requestId": "ed6e0c0c4c0b9ebe"
+    },
+    {
+      "ts": "2026-03-07T22:26:00Z",
+      "level": "WARN",
+      "logger": "codec",
+      "message": "upstream timeout",
+      "durationMs": 1768,
+      "requestId": "8ac661a933048f6c"
+    },
+    {
+      "ts": "2026-01-03T08:54:00Z",
+      "level": "ERROR",
+      "logger": "sandbox",
+      "message": "configuration reloaded",
+      "durationMs": 1922,
+      "requestId": "e5ce57f11de5c2ab"
+    },
+    {
+      "ts": "2026-02-13T04:32:00Z",
+      "level": "INFO",
+      "logger": "sandbox",
+      "message": "request completed",
+      "durationMs": 886,
+      "requestId": "074fe989b455c6e2"
+    },
+    {
+      "ts": "2026-03-15T18:07:00Z",
+      "level": "DEBUG",
+      "logger": "profiles",
+      "message": "dictionary cache miss",
+      "durationMs": 1205,
+      "requestId": "1eab8470146024a3"
+    },
+    {
+      "ts": "2026-05-20T16:04:00Z",
+      "level": "INFO",
+      "logger": "profiles",
+      "message": "request completed",
+      "durationMs": 1697,
+      "requestId": "6f0c6ba824b6df2e"
+    },
+    {
+      "ts": "2026-05-24T10:36:00Z",
+      "level": "ERROR",
+      "logger": "sandbox",
+      "message": "rate limit applied",
+      "durationMs": 1624,
+      "requestId": "f89f5b47fb9f3f6e"
+    },
+    {
+      "ts": "2026-01-17T09:55:00Z",
+      "level": "ERROR",
+      "logger": "codec",
+      "message": "dictionary cache miss",
+      "durationMs": 447,
+      "requestId": "2764248f7125cd14"
+    },
+    {
+      "ts": "2026-11-09T05:01:00Z",
+      "level": "DEBUG",
+      "logger": "profiles",
+      "message": "request completed",
+      "durationMs": 1345,
+      "requestId": "fbc5be89f6a42377"
+    },
+    {
+      "ts": "2026-02-17T13:10:00Z",
+      "level": "INFO",
+      "logger": "profiles",
+      "message": "profile loaded",
+      "durationMs": 1532,
+      "requestId": "0f737d85d098176f"
+    },
+    {
+      "ts": "2026-09-20T02:02:00Z",
+      "level": "INFO",
+      "logger": "codec",
+      "message": "configuration reloaded",
+      "durationMs": 1393,
+      "requestId": "57f4bd4c13fc9800"
+    },
+    {
+      "ts": "2026-08-28T18:16:00Z",
+      "level": "WARN",
+      "logger": "profiles",
+      "message": "request completed",
+      "durationMs": 1561,
+      "requestId": "d6519b5a200d19c2"
+    },
+    {
+      "ts": "2026-01-12T17:46:00Z",
+      "level": "WARN",
+      "logger": "http",
+      "message": "sandbox process killed",
+      "durationMs": 1348,
+      "requestId": "4f64c4f544f54b11"
+    },
+    {
+      "ts": "2026-07-28T02:01:00Z",
+      "level": "INFO",
+      "logger": "http",
+      "message": "sandbox process killed",
+      "durationMs": 456,
+      "requestId": "53f04a3a020eebfb"
+    },
+    {
+      "ts": "2026-09-11T14:28:00Z",
+      "level": "INFO",
+      "logger": "profiles",
+      "message": "configuration reloaded",
+      "durationMs": 1961,
+      "requestId": "884ab47e362b13bb"
+    },
+    {
+      "ts": "2026-04-09T19:31:00Z",
+      "level": "WARN",
+      "logger": "http",
+      "message": "rate limit applied",
+      "durationMs": 819,
+      "requestId": "f8e17c040ba249a6"
+    },
+    {
+      "ts": "2026-02-20T07:00:00Z",
+      "level": "INFO",
+      "logger": "sandbox",
+      "message": "dictionary cache miss",
+      "durationMs": 1019,
+      "requestId": "afd50b1e8f98eb57"
+    },
+    {
+      "ts": "2026-08-04T20:03:00Z",
+      "level": "INFO",
+      "logger": "http",
+      "message": "rate limit applied",
+      "durationMs": 74,
+      "requestId": "141fd6a3fcc63988"
+    },
+    {
+      "ts": "2026-01-22T18:13:00Z",
+      "level": "ERROR",
+      "logger": "sandbox",
+      "message": "dictionary cache miss",
+      "durationMs": 1703,
+      "requestId": "eec6020ba0c11a59"
+    },
+    {
+      "ts": "2026-07-15T15:03:00Z",
+      "level": "INFO",
+      "logger": "http",
+      "message": "request completed",
+      "durationMs": 1776,
+      "requestId": "6d06219b504e7886"
+    },
+    {
+      "ts": "2026-09-13T01:41:00Z",
+      "level": "DEBUG",
+      "logger": "http",
+      "message": "rate limit applied",
+      "durationMs": 900,
+      "requestId": "938c01808860b17a"
+    },
+    {
+      "ts": "2026-05-14T11:41:00Z",
+      "level": "INFO",
+      "logger": "sandbox",
+      "message": "sandbox process killed",
+      "durationMs": 297,
+      "requestId": "882c6f5f66a03b2b"
+    },
+    {
+      "ts": "2026-07-11T13:48:00Z",
+      "level": "WARN",
+      "logger": "codec",
+      "message": "dictionary cache miss",
+      "durationMs": 402,
+      "requestId": "d723c9590b16ff20"
+    },
+    {
+      "ts": "2026-11-28T17:59:00Z",
+      "level": "WARN",
+      "logger": "sandbox",
+      "message": "rate limit applied",
+      "durationMs": 887,
+      "requestId": "1336195069cd8d77"
+    },
+    {
+      "ts": "2026-05-16T14:36:00Z",
+      "level": "INFO",
+      "logger": "profiles",
+      "message": "upstream timeout",
+      "durationMs": 539,
+      "requestId": "d3446efbfbf30e6f"
+    },
+    {
+      "ts": "2026-04-03T16:47:00Z",
+      "level": "DEBUG",
+      "logger": "sandbox",
+      "message": "rate limit applied",
+      "durationMs": 154,
+      "requestId": "d2ac214a8aa4c87b"
+    },
+    {
+      "ts": "2026-03-21T10:44:00Z",
+      "level": "INFO",
+      "logger": "sandbox",
+      "message": "request completed",
+      "durationMs": 1952,
+      "requestId": "7fde3d9d366d8613"
+    },
+    {
+      "ts": "2026-01-17T17:38:00Z",
+      "level": "ERROR",
+      "logger": "sandbox",
+      "message": "profile loaded",
+      "durationMs": 2080,
+      "requestId": "c957048ae00845e8"
+    },
+    {
+      "ts": "2026-03-21T06:50:00Z",
+      "level": "INFO",
+      "logger": "profiles",
+      "message": "dictionary cache miss",
+      "durationMs": 2005,
+      "requestId": "7c861fc18abcf171"
+    },
+    {
+      "ts": "2026-03-08T08:43:00Z",
+      "level": "DEBUG",
+      "logger": "http",
+      "message": "dictionary cache miss",
+      "durationMs": 516,
+      "requestId": "6ef1907efe6c3388"
+    },
+    {
+      "ts": "2026-01-23T16:59:00Z",
+      "level": "INFO",
+      "logger": "sandbox",
+      "message": "sandbox process killed",
+      "durationMs": 1521,
+      "requestId": "9d966228049d21b4"
+    },
+    {
+      "ts": "2026-05-13T19:41:00Z",
+      "level": "ERROR",
+      "logger": "sandbox",
+      "message": "payload decoded",
+      "durationMs": 129,
+      "requestId": "7d9599c3d5149b07"
+    },
+    {
+      "ts": "2026-05-04T20:53:00Z",
+      "level": "WARN",
+      "logger": "codec",
+      "message": "profile loaded",
+      "durationMs": 174,
+      "requestId": "ff8240a52fb635a8"
+    },
+    {
+      "ts": "2026-10-16T18:22:00Z",
+      "level": "DEBUG",
+      "logger": "profiles",
+      "message": "dictionary cache miss",
+      "durationMs": 1814,
+      "requestId": "12912413c345d4fc"
+    },
+    {
+      "ts": "2026-11-09T03:43:00Z",
+      "level": "ERROR",
+      "logger": "codec",
+      "message": "sandbox process killed",
+      "durationMs": 597,
+      "requestId": "03fa18518729d5df"
+    },
+    {
+      "ts": "2026-04-01T03:00:00Z",
+      "level": "ERROR",
+      "logger": "codec",
+      "message": "rate limit applied",
+      "durationMs": 2204,
+      "requestId": "3fea614ff8e7b665"
+    },
+    {
+      "ts": "2026-05-04T09:00:00Z",
+      "level": "DEBUG",
+      "logger": "codec",
+      "message": "sandbox process killed",
+      "durationMs": 2254,
+      "requestId": "00d388919d316cec"
+    },
+    {
+      "ts": "2026-12-28T23:35:00Z",
+      "level": "INFO",
+      "logger": "http",
+      "message": "profile loaded",
+      "durationMs": 703,
+      "requestId": "c1f396d8dd38392f"
+    },
+    {
+      "ts": "2026-02-15T02:48:00Z",
+      "level": "WARN",
+      "logger": "profiles",
+      "message": "configuration reloaded",
+      "durationMs": 76,
+      "requestId": "48b4dddab0b35073"
+    },
+    {
+      "ts": "2026-05-28T19:52:00Z",
+      "level": "DEBUG",
+      "logger": "sandbox",
+      "message": "upstream timeout",
+      "durationMs": 2045,
+      "requestId": "9f200f2d8c1e90e9"
+    },
+    {
+      "ts": "2026-02-28T00:27:00Z",
+      "level": "DEBUG",
+      "logger": "profiles",
+      "message": "configuration reloaded",
+      "durationMs": 2100,
+      "requestId": "ccfd8ffdb7eb9d25"
+    },
+    {
+      "ts": "2026-12-28T12:03:00Z",
+      "level": "INFO",
+      "logger": "http",
+      "message": "profile loaded",
+      "durationMs": 220,
+      "requestId": "f956694a94959891"
+    },
+    {
+      "ts": "2026-12-17T23:06:00Z",
+      "level": "ERROR",
+      "logger": "profiles",
+      "message": "upstream timeout",
+      "durationMs": 2250,
+      "requestId": "b35996740591a11e"
+    },
+    {
+      "ts": "2026-11-09T19:56:00Z",
+      "level": "DEBUG",
+      "logger": "profiles",
+      "message": "profile loaded",
+      "durationMs": 413,
+      "requestId": "a007ff9c9d409c41"
+    },
+    {
+      "ts": "2026-06-01T22:14:00Z",
+      "level": "ERROR",
+      "logger": "codec",
+      "message": "payload decoded",
+      "durationMs": 593,
+      "requestId": "b9a5a377fe432eed"
+    },
+    {
+      "ts": "2026-01-25T23:08:00Z",
+      "level": "ERROR",
+      "logger": "sandbox",
+      "message": "upstream timeout",
+      "durationMs": 1965,
+      "requestId": "f991b50a0d8bbd0f"
+    },
+    {
+      "ts": "2026-10-23T20:22:00Z",
+      "level": "DEBUG",
+      "logger": "profiles",
+      "message": "upstream timeout",
+      "durationMs": 1091,
+      "requestId": "6e5aad01ec3e8ec8"
+    },
+    {
+      "ts": "2026-03-03T21:02:00Z",
+      "level": "ERROR",
+      "logger": "profiles",
+      "message": "request completed",
+      "durationMs": 2009,
+      "requestId": "d0bc55761fc766e3"
+    },
+    {
+      "ts": "2026-05-12T23:21:00Z",
+      "level": "DEBUG",
+      "logger": "profiles",
+      "message": "configuration reloaded",
+      "durationMs": 248,
+      "requestId": "87c14e5649aabe2b"
+    },
+    {
+      "ts": "2026-03-18T12:03:00Z",
+      "level": "INFO",
+      "logger": "sandbox",
+      "message": "payload decoded",
+      "durationMs": 2366,
+      "requestId": "60426ce87ef4e490"
+    },
+    {
+      "ts": "2026-03-09T03:02:00Z",
+      "level": "INFO",
+      "logger": "http",
+      "message": "payload decoded",
+      "durationMs": 1917,
+      "requestId": "b44c7e22a3b46893"
+    }
+  ]
+}

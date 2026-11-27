@@ -1,0 +1,18 @@
+{
+  "source": "nattviken-audit",
+  "host": "aix-pro",
+  "format": "json-lines",
+  "from": "2026-08-07T23:49:00Z",
+  "to": "2026-02-12T11:21:00Z",
+  "type": "log-audit-xs",
+  "entries": [
+    {
+      "ts": "2026-12-05T16:09:00Z",
+      "level": "DEBUG",
+      "actor": "Ingrid Pettersson",
+      "message": "Avstämning omfattar användning åtgärd resurser ersätter status användning.",
+      "durationMs": 1241,
+      "correlationId": "aaa62b1e61e78ef9"
+    }
+  ]
+}

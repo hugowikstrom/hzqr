@@ -1,0 +1,182 @@
+{
+  "manifestId": "MAN-2026-8892",
+  "kind": "returns",
+  "carrier": "Schenker",
+  "vehicle": {
+    "registration": "CDH75X",
+    "driver": "Birger Persson"
+  },
+  "departure": "2026-11-13T11:24:00Z",
+  "type": "shipping-returns-m",
+  "consignments": [
+    {
+      "waybill": "WB700000",
+      "receiver": {
+        "name": "Sixten Larsson",
+        "street": "Brunnshusgatan 77",
+        "city": "Kramfors",
+        "zip": "884 81"
+      },
+      "packages": 6,
+      "weightKg": 695.8,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700001",
+      "receiver": {
+        "name": "Anna Nilsson",
+        "street": "Köpmangatan 41",
+        "city": "Piteå",
+        "zip": "858 17"
+      },
+      "packages": 10,
+      "weightKg": 421.4,
+      "service": "farligt gods",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700002",
+      "receiver": {
+        "name": "Emil Persson",
+        "street": "Fiskaregatan 9",
+        "city": "Piteå",
+        "zip": "815 80"
+      },
+      "packages": 4,
+      "weightKg": 190.3,
+      "service": "tempererat",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700003",
+      "receiver": {
+        "name": "Lars Forsberg",
+        "street": "Fiskaregatan 63",
+        "city": "Piteå",
+        "zip": "905 51"
+      },
+      "packages": 1,
+      "weightKg": 668.2,
+      "service": "farligt gods",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700004",
+      "receiver": {
+        "name": "Signe Lindgren",
+        "street": "Kastellgatan 59",
+        "city": "Örnsköldsvik",
+        "zip": "919 52"
+      },
+      "packages": 4,
+      "weightKg": 336.9,
+      "service": "farligt gods",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700005",
+      "receiver": {
+        "name": "Eva Nilsson",
+        "street": "Brunnshusgatan 85",
+        "city": "Umeå",
+        "zip": "824 13"
+      },
+      "packages": 9,
+      "weightKg": 775.7,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700006",
+      "receiver": {
+        "name": "Maria Forsberg",
+        "street": "Brunnshusgatan 15",
+        "city": "Sundsvall",
+        "zip": "891 61"
+      },
+      "packages": 6,
+      "weightKg": 343.4,
+      "service": "farligt gods",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700007",
+      "receiver": {
+        "name": "Alva Lundqvist",
+        "street": "Skeppsbron 35",
+        "city": "Östersund",
+        "zip": "913 30"
+      },
+      "packages": 1,
+      "weightKg": 397.3,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700008",
+      "receiver": {
+        "name": "Astrid Karlsson",
+        "street": "Storgatan 10",
+        "city": "Bollnäs",
+        "zip": "829 25"
+      },
+      "packages": 10,
+      "weightKg": 77.1,
+      "service": "farligt gods",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700009",
+      "receiver": {
+        "name": "Signe Berg",
+        "street": "Nattviksgatan 9",
+        "city": "Sundsvall",
+        "zip": "900 56"
+      },
+      "packages": 6,
+      "weightKg": 639.3,
+      "service": "farligt gods",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700010",
+      "receiver": {
+        "name": "Hugo Lindgren",
+        "street": "Köpmangatan 62",
+        "city": "Kramfors",
+        "zip": "916 32"
+      },
+      "packages": 10,
+      "weightKg": 701.1,
+      "service": "farligt gods",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700011",
+      "receiver": {
+        "name": "Sara Svensson",
+        "street": "Fiskaregatan 90",
+        "city": "Skellefteå",
+        "zip": "848 62"
+      },
+      "packages": 1,
+      "weightKg": 828.1,
+      "service": "farligt gods",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700012",
+      "receiver": {
+        "name": "Eva Forsberg",
+        "street": "Nattviksgatan 45",
+        "city": "Luleå",
+        "zip": "869 89"
+      },
+      "packages": 3,
+      "weightKg": 259.5,
+      "service": "tempererat",
+      "unCode": null
+    }
+  ]
+}

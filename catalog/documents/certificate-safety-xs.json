@@ -1,0 +1,25 @@
+{
+  "certificateId": "CERT-46900",
+  "kind": "safety",
+  "subject": {
+    "name": "Eva Olsson",
+    "personalReference": "PN-6586"
+  },
+  "issuer": {
+    "name": "Nattviken Certifiering AB",
+    "accreditation": "SWEDAC 1234"
+  },
+  "issued": "2026-05-01",
+  "expires": "2029-05-26",
+  "signature": "c17fca26e42b02245e653b8c364f9e53",
+  "type": "certificate-safety-xs",
+  "attestations": [
+    {
+      "clause": 1,
+      "standard": "SS-EN 41854:2023",
+      "statement": "Villkor tidplan åtgärd ansvarig underlag arbete uppföljning ingår arbete giltig undantag uppföljning bilaga tillsammans.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Anna Olsson"
+    }
+  ]
+}

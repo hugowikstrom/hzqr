@@ -1,0 +1,1754 @@
+{
+  "scheduleFor": "maintenance",
+  "owner": "Nattviken",
+  "timezone": "Europe/Stockholm",
+  "week": 5,
+  "published": "2026-03-04",
+  "type": "schedule-maintenance-xl",
+  "slots": [
+    {
+      "day": "tors",
+      "start": "08:15",
+      "end": "08:30",
+      "title": "Match",
+      "resource": "Spår 2",
+      "staff": null
+    },
+    {
+      "day": "sön",
+      "start": "15:30",
+      "end": "06:45",
+      "title": "Pass",
+      "resource": "Spår 2",
+      "staff": "Maria Larsson"
+    },
+    {
+      "day": "mån",
+      "start": "14:15",
+      "end": "07:30",
+      "title": "Sändning",
+      "resource": "Verkstad",
+      "staff": "Elin Lindgren"
+    },
+    {
+      "day": "mån",
+      "start": "18:00",
+      "end": "18:00",
+      "title": "Service",
+      "resource": "Sal A",
+      "staff": null
+    },
+    {
+      "day": "fre",
+      "start": "06:45",
+      "end": "20:15",
+      "title": "Öppet",
+      "resource": "Verkstad",
+      "staff": null
+    },
+    {
+      "day": "fre",
+      "start": "11:15",
+      "end": "20:45",
+      "title": "Lektion",
+      "resource": "Studio",
+      "staff": null
+    },
+    {
+      "day": "fre",
+      "start": "10:15",
+      "end": "18:00",
+      "title": "Pass",
+      "resource": "Verkstad",
+      "staff": null
+    },
+    {
+      "day": "lör",
+      "start": "18:15",
+      "end": "13:45",
+      "title": "Avgång",
+      "resource": "Spår 2",
+      "staff": "Astrid Eriksson"
+    },
+    {
+      "day": "tis",
+      "start": "17:45",
+      "end": "18:45",
+      "title": "Sändning",
+      "resource": "Spår 2",
+      "staff": "Alva Lundqvist"
+    },
+    {
+      "day": "ons",
+      "start": "14:00",
+      "end": "10:15",
+      "title": "Sändning",
+      "resource": "Studio",
+      "staff": null
+    },
+    {
+      "day": "tors",
+      "start": "15:30",
+      "end": "19:45",
+      "title": "Pass",
+      "resource": "Sal A",
+      "staff": null
+    },
+    {
+      "day": "fre",
+      "start": "20:30",
+      "end": "15:45",
+      "title": "Pass",
+      "resource": "Spår 2",
+      "staff": "Erik Svensson"
+    },
+    {
+      "day": "fre",
+      "start": "06:45",
+      "end": "18:45",
+      "title": "Öppet",
+      "resource": "Sal A",
+      "staff": "Sixten Svensson"
+    },
+    {
+      "day": "tis",
+      "start": "14:45",
+      "end": "12:00",
+      "title": "Lektion",
+      "resource": "Kaj 1",
+      "staff": null
+    },
+    {
+      "day": "mån",
+      "start": "13:15",
+      "end": "18:15",
+      "title": "Sändning",
+      "resource": "Sal A",
+      "staff": null
+    },
+    {
+      "day": "fre",
+      "start": "21:45",
+      "end": "08:00",
+      "title": "Avgång",
+      "resource": "Verkstad",
+      "staff": "Maja Karlsson"
+    },
+    {
+      "day": "tis",
+      "start": "12:45",
+      "end": "22:00",
+      "title": "Match",
+      "resource": "Spår 2",
+      "staff": "Johan Larsson"
+    },
+    {
+      "day": "tis",
+      "start": "08:30",
+      "end": "06:45",
+      "title": "Match",
+      "resource": "Sal A",
+      "staff": null
+    },
+    {
+      "day": "lör",
+      "start": "16:00",
+      "end": "07:30",
+      "title": "Pass",
+      "resource": "Kaj 1",
+      "staff": null
+    },
+    {
+      "day": "mån",
+      "start": "20:45",
+      "end": "18:30",
+      "title": "Sändning",
+      "resource": "Verkstad",
+      "staff": "Sara Pettersson"
+    },
+    {
+      "day": "sön",
+      "start": "20:45",
+      "end": "18:45",
+      "title": "Sändning",
+      "resource": "Spår 2",
+      "staff": "Maria Svensson"
+    },
+    {
+      "day": "ons",
+      "start": "12:45",
+      "end": "17:15",
+      "title": "Avgång",
+      "resource": "Spår 2",
+      "staff": null
+    },
+    {
+      "day": "tors",
+      "start": "12:45",
+      "end": "20:00",
+      "title": "Pass",
+      "resource": "Kaj 1",
+      "staff": null
+    },
+    {
+      "day": "ons",
+      "start": "10:00",
+      "end": "07:00",
+      "title": "Sändning",
+      "resource": "Studio",
+      "staff": null
+    },
+    {
+      "day": "ons",
+      "start": "16:45",
+      "end": "21:00",
+      "title": "Pass",
+      "resource": "Spår 2",
+      "staff": "Gustav Lundqvist"
+    },
+    {
+      "day": "tors",
+      "start": "19:30",
+      "end": "19:15",
+      "title": "Avgång",
+      "resource": "Spår 2",
+      "staff": "Emil Sandberg"
+    },
+    {
+      "day": "ons",
+      "start": "17:45",
+      "end": "17:30",
+      "title": "Service",
+      "resource": "Sal A",
+      "staff": "Astrid Sandberg"
+    },
+    {
+      "day": "lör",
+      "start": "16:00",
+      "end": "18:30",
+      "title": "Lektion",
+      "resource": "Kaj 1",
+      "staff": null
+    },
+    {
+      "day": "tors",
+      "start": "16:00",
+      "end": "15:30",
+      "title": "Avgång",
+      "resource": "Studio",
+      "staff": null
+    },
+    {
+      "day": "tis",
+      "start": "07:00",
+      "end": "11:00",
+      "title": "Öppet",
+      "resource": "Kaj 1",
+      "staff": "Sara Gustafsson"
+    },
+    {
+      "day": "tis",
+      "start": "13:45",
+      "end": "09:00",
+      "title": "Service",
+      "resource": "Spår 2",
+      "staff": "Erik Nilsson"
+    },
+    {
+      "day": "tis",
+      "start": "16:45",
+      "end": "20:45",
+      "title": "Service",
+      "resource": "Kaj 1",
+      "staff": "Lars Nilsson"
+    },
+    {
+      "day": "ons",
+      "start": "18:00",
+      "end": "18:30",
+      "title": "Sändning",
+      "resource": "Spår 2",
+      "staff": "Astrid Andersson"
+    },
+    {
+      "day": "mån",
+      "start": "21:45",
+      "end": "09:30",
+      "title": "Sändning",
+      "resource": "Sal A",
+      "staff": "Elin Nilsson"
+    },
+    {
+      "day": "lör",
+      "start": "21:15",
+      "end": "16:30",
+      "title": "Match",
+      "resource": "Sal A",
+      "staff": "Astrid Forsberg"
+    },
+    {
+      "day": "mån",
+      "start": "17:45",
+      "end": "16:15",
+      "title": "Avgång",
+      "resource": "Studio",
+      "staff": "Johan Jonsson"
+    },
+    {
+      "day": "tors",
+      "start": "07:00",
+      "end": "23:45",
+      "title": "Match",
+      "resource": "Verkstad",
+      "staff": "Signe Olsson"
+    },
+    {
+      "day": "mån",
+      "start": "22:15",
+      "end": "14:45",
+      "title": "Avgång",
+      "resource": "Kaj 1",
+      "staff": null
+    },
+    {
+      "day": "ons",
+      "start": "15:45",
+      "end": "23:15",
+      "title": "Avgång",
+      "resource": "Kaj 1",
+      "staff": "Olof Larsson"
+    },
+    {
+      "day": "mån",
+      "start": "13:45",
+      "end": "21:30",
+      "title": "Pass",
+      "resource": "Studio",
+      "staff": null
+    },
+    {
+      "day": "ons",
+      "start": "19:15",
+      "end": "20:00",
+      "title": "Match",
+      "resource": "Kaj 1",
+      "staff": "Erik Berg"
+    },
+    {
+      "day": "lör",
+      "start": "05:15",
+      "end": "20:30",
+      "title": "Öppet",
+      "resource": "Verkstad",
+      "staff": null
+    },
+    {
+      "day": "tors",
+      "start": "12:15",
+      "end": "18:45",
+      "title": "Match",
+      "resource": "Kaj 1",
+      "staff": null
+    },
+    {
+      "day": "tors",
+      "start": "10:15",
+      "end": "19:45",
+      "title": "Lektion",
+      "resource": "Spår 2",
+      "staff": null
+    },
+    {
+      "day": "fre",
+      "start": "22:15",
+      "end": "09:00",
+      "title": "Sändning",
+      "resource": "Spår 2",
+      "staff": "Sara Karlsson"
+    },
+    {
+      "day": "tors",
+      "start": "18:00",
+      "end": "22:30",
+      "title": "Sändning",
+      "resource": "Studio",
+      "staff": null
+    },
+    {
+      "day": "tors",
+      "start": "10:15",
+      "end": "16:30",
+      "title": "Service",
+      "resource": "Spår 2",
+      "staff": "Linnea Pettersson"
+    },
+    {
+      "day": "ons",
+      "start": "12:45",
+      "end": "18:45",
+      "title": "Service",
+      "resource": "Sal A",
+      "staff": "Eva Gustafsson"
+    },
+    {
+      "day": "tors",
+      "start": "20:45",
+      "end": "23:15",
+      "title": "Service",
+      "resource": "Kaj 1",
+      "staff": "Emil Johansson"
+    },
+    {
+      "day": "lör",
+      "start": "18:00",
+      "end": "16:00",
+      "title": "Sändning",
+      "resource": "Verkstad",
+      "staff": "Maria Andersson"
+    },
+    {
+      "day": "mån",
+      "start": "08:30",
+      "end": "08:45",
+      "title": "Avgång",
+      "resource": "Sal A",
+      "staff": null
+    },
+    {
+      "day": "tis",
+      "start": "16:30",
+      "end": "07:00",
+      "title": "Pass",
+      "resource": "Spår 2",
+      "staff": null
+    },
+    {
+      "day": "mån",
+      "start": "10:15",
+      "end": "12:15",
+      "title": "Sändning",
+      "resource": "Sal A",
+      "staff": null
+    },
+    {
+      "day": "fre",
+      "start": "17:00",
+      "end": "21:45",
+      "title": "Sändning",
+      "resource": "Kaj 1",
+      "staff": "Per Larsson"
+    },
+    {
+      "day": "tors",
+      "start": "07:15",
+      "end": "13:15",
+      "title": "Pass",
+      "resource": "Spår 2",
+      "staff": "Nils Andersson"
+    },
+    {
+      "day": "mån",
+      "start": "06:15",
+      "end": "09:45",
+      "title": "Sändning",
+      "resource": "Studio",
+      "staff": null
+    },
+    {
+      "day": "tis",
+      "start": "05:00",
+      "end": "23:00",
+      "title": "Lektion",
+      "resource": "Kaj 1",
+      "staff": "Johan Berg"
+    },
+    {
+      "day": "tis",
+      "start": "13:30",
+      "end": "15:45",
+      "title": "Öppet",
+      "resource": "Kaj 1",
+      "staff": "Erik Jonsson"
+    },
+    {
+      "day": "fre",
+      "start": "20:30",
+      "end": "22:30",
+      "title": "Match",
+      "resource": "Kaj 1",
+      "staff": null
+    },
+    {
+      "day": "lör",
+      "start": "17:00",
+      "end": "14:15",
+      "title": "Avgång",
+      "resource": "Spår 2",
+      "staff": null
+    },
+    {
+      "day": "sön",
+      "start": "15:30",
+      "end": "20:30",
+      "title": "Service",
+      "resource": "Verkstad",
+      "staff": "Ingrid Gustafsson"
+    },
+    {
+      "day": "tors",
+      "start": "18:00",
+      "end": "23:00",
+      "title": "Pass",
+      "resource": "Studio",
+      "staff": null
+    },
+    {
+      "day": "tors",
+      "start": "13:45",
+      "end": "12:15",
+      "title": "Service",
+      "resource": "Studio",
+      "staff": "Birger Sandberg"
+    },
+    {
+      "day": "fre",
+      "start": "06:15",
+      "end": "07:45",
+      "title": "Öppet",
+      "resource": "Kaj 1",
+      "staff": null
+    },
+    {
+      "day": "mån",
+      "start": "15:30",
+      "end": "10:30",
+      "title": "Match",
+      "resource": "Verkstad",
+      "staff": "Signe Johansson"
+    },
+    {
+      "day": "tors",
+      "start": "07:15",
+      "end": "22:15",
+      "title": "Service",
+      "resource": "Verkstad",
+      "staff": null
+    },
+    {
+      "day": "fre",
+      "start": "10:45",
+      "end": "07:15",
+      "title": "Pass",
+      "resource": "Verkstad",
+      "staff": null
+    },
+    {
+      "day": "tis",
+      "start": "10:15",
+      "end": "06:45",
+      "title": "Service",
+      "resource": "Sal A",
+      "staff": "Emil Jonsson"
+    },
+    {
+      "day": "sön",
+      "start": "15:00",
+      "end": "11:30",
+      "title": "Öppet",
+      "resource": "Verkstad",
+      "staff": null
+    },
+    {
+      "day": "fre",
+      "start": "08:45",
+      "end": "19:15",
+      "title": "Avgång",
+      "resource": "Spår 2",
+      "staff": "Olof Gustafsson"
+    },
+    {
+      "day": "mån",
+      "start": "07:00",
+      "end": "18:45",
+      "title": "Service",
+      "resource": "Studio",
+      "staff": null
+    },
+    {
+      "day": "tors",
+      "start": "10:15",
+      "end": "10:15",
+      "title": "Avgång",
+      "resource": "Studio",
+      "staff": null
+    },
+    {
+      "day": "fre",
+      "start": "07:30",
+      "end": "11:30",
+      "title": "Pass",
+      "resource": "Sal A",
+      "staff": "Nils Sandberg"
+    },
+    {
+      "day": "tis",
+      "start": "18:30",
+      "end": "13:15",
+      "title": "Sändning",
+      "resource": "Studio",
+      "staff": null
+    },
+    {
+      "day": "lör",
+      "start": "10:30",
+      "end": "21:45",
+      "title": "Service",
+      "resource": "Sal A",
+      "staff": null
+    },
+    {
+      "day": "fre",
+      "start": "05:00",
+      "end": "14:45",
+      "title": "Match",
+      "resource": "Sal A",
+      "staff": null
+    },
+    {
+      "day": "fre",
+      "start": "13:45",
+      "end": "06:30",
+      "title": "Service",
+      "resource": "Sal A",
+      "staff": "Per Holm"
+    },
+    {
+      "day": "ons",
+      "start": "20:00",
+      "end": "13:15",
+      "title": "Öppet",
+      "resource": "Verkstad",
+      "staff": "Anna Pettersson"
+    },
+    {
+      "day": "tis",
+      "start": "21:30",
+      "end": "17:00",
+      "title": "Lektion",
+      "resource": "Kaj 1",
+      "staff": "Per Karlsson"
+    },
+    {
+      "day": "mån",
+      "start": "09:00",
+      "end": "17:15",
+      "title": "Sändning",
+      "resource": "Verkstad",
+      "staff": "Linnea Lundqvist"
+    },
+    {
+      "day": "lör",
+      "start": "21:30",
+      "end": "08:30",
+      "title": "Pass",
+      "resource": "Kaj 1",
+      "staff": "Emil Andersson"
+    },
+    {
+      "day": "mån",
+      "start": "13:00",
+      "end": "13:45",
+      "title": "Match",
+      "resource": "Sal A",
+      "staff": null
+    },
+    {
+      "day": "mån",
+      "start": "09:15",
+      "end": "13:45",
+      "title": "Match",
+      "resource": "Kaj 1",
+      "staff": null
+    },
+    {
+      "day": "fre",
+      "start": "19:45",
+      "end": "22:30",
+      "title": "Match",
+      "resource": "Sal A",
+      "staff": null
+    },
+    {
+      "day": "sön",
+      "start": "15:15",
+      "end": "10:15",
+      "title": "Öppet",
+      "resource": "Sal A",
+      "staff": null
+    },
+    {
+      "day": "tis",
+      "start": "18:15",
+      "end": "17:45",
+      "title": "Lektion",
+      "resource": "Kaj 1",
+      "staff": "Maria Gustafsson"
+    },
+    {
+      "day": "tis",
+      "start": "05:45",
+      "end": "14:30",
+      "title": "Öppet",
+      "resource": "Sal A",
+      "staff": null
+    },
+    {
+      "day": "mån",
+      "start": "17:30",
+      "end": "18:00",
+      "title": "Öppet",
+      "resource": "Verkstad",
+      "staff": "Maja Gustafsson"
+    },
+    {
+      "day": "fre",
+      "start": "18:15",
+      "end": "11:00",
+      "title": "Sändning",
+      "resource": "Studio",
+      "staff": "Nils Lundqvist"
+    },
+    {
+      "day": "fre",
+      "start": "10:15",
+      "end": "18:15",
+      "title": "Lektion",
+      "resource": "Studio",
+      "staff": null
+    },
+    {
+      "day": "lör",
+      "start": "21:30",
+      "end": "17:00",
+      "title": "Lektion",
+      "resource": "Verkstad",
+      "staff": "Hugo Karlsson"
+    },
+    {
+      "day": "ons",
+      "start": "10:00",
+      "end": "14:00",
+      "title": "Service",
+      "resource": "Kaj 1",
+      "staff": "Signe Olsson"
+    },
+    {
+      "day": "fre",
+      "start": "22:30",
+      "end": "08:30",
+      "title": "Lektion",
+      "resource": "Studio",
+      "staff": "Gustav Eriksson"
+    },
+    {
+      "day": "lör",
+      "start": "20:00",
+      "end": "06:30",
+      "title": "Avgång",
+      "resource": "Kaj 1",
+      "staff": null
+    },
+    {
+      "day": "mån",
+      "start": "16:15",
+      "end": "13:30",
+      "title": "Pass",
+      "resource": "Spår 2",
+      "staff": null
+    },
+    {
+      "day": "fre",
+      "start": "05:15",
+      "end": "11:45",
+      "title": "Pass",
+      "resource": "Verkstad",
+      "staff": "Hugo Lundqvist"
+    },
+    {
+      "day": "ons",
+      "start": "10:45",
+      "end": "08:45",
+      "title": "Pass",
+      "resource": "Sal A",
+      "staff": "Axel Sandberg"
+    },
+    {
+      "day": "sön",
+      "start": "20:15",
+      "end": "09:30",
+      "title": "Pass",
+      "resource": "Spår 2",
+      "staff": "Hugo Berg"
+    },
+    {
+      "day": "mån",
+      "start": "05:00",
+      "end": "07:00",
+      "title": "Öppet",
+      "resource": "Verkstad",
+      "staff": null
+    },
+    {
+      "day": "ons",
+      "start": "10:30",
+      "end": "13:45",
+      "title": "Öppet",
+      "resource": "Spår 2",
+      "staff": "Eva Johansson"
+    },
+    {
+      "day": "sön",
+      "start": "15:00",
+      "end": "13:30",
+      "title": "Öppet",
+      "resource": "Sal A",
+      "staff": "Gustav Gustafsson"
+    },
+    {
+      "day": "fre",
+      "start": "07:15",
+      "end": "18:00",
+      "title": "Sändning",
+      "resource": "Verkstad",
+      "staff": "Ingrid Pettersson"
+    },
+    {
+      "day": "lör",
+      "start": "14:00",
+      "end": "15:15",
+      "title": "Sändning",
+      "resource": "Studio",
+      "staff": "Karin Olsson"
+    },
+    {
+      "day": "sön",
+      "start": "05:30",
+      "end": "13:45",
+      "title": "Lektion",
+      "resource": "Verkstad",
+      "staff": null
+    },
+    {
+      "day": "ons",
+      "start": "16:15",
+      "end": "06:45",
+      "title": "Avgång",
+      "resource": "Spår 2",
+      "staff": null
+    },
+    {
+      "day": "ons",
+      "start": "17:45",
+      "end": "11:15",
+      "title": "Match",
+      "resource": "Kaj 1",
+      "staff": "Gustav Holm"
+    },
+    {
+      "day": "tis",
+      "start": "10:30",
+      "end": "19:00",
+      "title": "Service",
+      "resource": "Kaj 1",
+      "staff": null
+    },
+    {
+      "day": "lör",
+      "start": "10:00",
+      "end": "08:15",
+      "title": "Avgång",
+      "resource": "Studio",
+      "staff": null
+    },
+    {
+      "day": "tors",
+      "start": "05:30",
+      "end": "14:00",
+      "title": "Lektion",
+      "resource": "Kaj 1",
+      "staff": "Lars Nilsson"
+    },
+    {
+      "day": "lör",
+      "start": "05:30",
+      "end": "20:00",
+      "title": "Sändning",
+      "resource": "Verkstad",
+      "staff": null
+    },
+    {
+      "day": "sön",
+      "start": "18:45",
+      "end": "10:30",
+      "title": "Avgång",
+      "resource": "Kaj 1",
+      "staff": "Birger Johansson"
+    },
+    {
+      "day": "tors",
+      "start": "21:45",
+      "end": "22:15",
+      "title": "Service",
+      "resource": "Studio",
+      "staff": null
+    },
+    {
+      "day": "mån",
+      "start": "10:45",
+      "end": "09:30",
+      "title": "Öppet",
+      "resource": "Sal A",
+      "staff": "Ingrid Pettersson"
+    },
+    {
+      "day": "fre",
+      "start": "21:15",
+      "end": "07:45",
+      "title": "Sändning",
+      "resource": "Spår 2",
+      "staff": "Linnea Pettersson"
+    },
+    {
+      "day": "sön",
+      "start": "10:00",
+      "end": "20:00",
+      "title": "Service",
+      "resource": "Verkstad",
+      "staff": null
+    },
+    {
+      "day": "tors",
+      "start": "21:30",
+      "end": "06:00",
+      "title": "Service",
+      "resource": "Kaj 1",
+      "staff": "Astrid Forsberg"
+    },
+    {
+      "day": "mån",
+      "start": "20:45",
+      "end": "18:30",
+      "title": "Lektion",
+      "resource": "Studio",
+      "staff": "Per Olsson"
+    },
+    {
+      "day": "tors",
+      "start": "22:00",
+      "end": "11:45",
+      "title": "Sändning",
+      "resource": "Sal A",
+      "staff": "Signe Lundqvist"
+    },
+    {
+      "day": "tis",
+      "start": "13:30",
+      "end": "18:45",
+      "title": "Pass",
+      "resource": "Verkstad",
+      "staff": "Anna Gustafsson"
+    },
+    {
+      "day": "tors",
+      "start": "19:15",
+      "end": "13:30",
+      "title": "Lektion",
+      "resource": "Kaj 1",
+      "staff": null
+    },
+    {
+      "day": "lör",
+      "start": "08:00",
+      "end": "16:45",
+      "title": "Öppet",
+      "resource": "Verkstad",
+      "staff": "Gustav Gustafsson"
+    },
+    {
+      "day": "fre",
+      "start": "18:45",
+      "end": "20:45",
+      "title": "Pass",
+      "resource": "Studio",
+      "staff": "Maria Berg"
+    },
+    {
+      "day": "tors",
+      "start": "16:30",
+      "end": "06:45",
+      "title": "Service",
+      "resource": "Sal A",
+      "staff": "Astrid Sandberg"
+    },
+    {
+      "day": "mån",
+      "start": "11:45",
+      "end": "07:00",
+      "title": "Sändning",
+      "resource": "Studio",
+      "staff": null
+    },
+    {
+      "day": "sön",
+      "start": "13:45",
+      "end": "19:15",
+      "title": "Pass",
+      "resource": "Verkstad",
+      "staff": "Karin Nilsson"
+    },
+    {
+      "day": "tis",
+      "start": "12:45",
+      "end": "11:30",
+      "title": "Öppet",
+      "resource": "Kaj 1",
+      "staff": null
+    },
+    {
+      "day": "ons",
+      "start": "10:30",
+      "end": "13:30",
+      "title": "Öppet",
+      "resource": "Verkstad",
+      "staff": null
+    },
+    {
+      "day": "tis",
+      "start": "17:30",
+      "end": "21:45",
+      "title": "Lektion",
+      "resource": "Kaj 1",
+      "staff": "Ingrid Berg"
+    },
+    {
+      "day": "lör",
+      "start": "16:15",
+      "end": "10:30",
+      "title": "Service",
+      "resource": "Studio",
+      "staff": null
+    },
+    {
+      "day": "fre",
+      "start": "15:00",
+      "end": "17:30",
+      "title": "Pass",
+      "resource": "Studio",
+      "staff": "Johan Lundqvist"
+    },
+    {
+      "day": "lör",
+      "start": "21:00",
+      "end": "23:00",
+      "title": "Öppet",
+      "resource": "Verkstad",
+      "staff": null
+    },
+    {
+      "day": "mån",
+      "start": "13:45",
+      "end": "17:30",
+      "title": "Match",
+      "resource": "Verkstad",
+      "staff": null
+    },
+    {
+      "day": "ons",
+      "start": "20:15",
+      "end": "20:45",
+      "title": "Lektion",
+      "resource": "Sal A",
+      "staff": "Olof Lundqvist"
+    },
+    {
+      "day": "tis",
+      "start": "06:45",
+      "end": "18:00",
+      "title": "Match",
+      "resource": "Verkstad",
+      "staff": null
+    },
+    {
+      "day": "fre",
+      "start": "19:45",
+      "end": "15:45",
+      "title": "Pass",
+      "resource": "Kaj 1",
+      "staff": "Birger Lundqvist"
+    },
+    {
+      "day": "tis",
+      "start": "09:30",
+      "end": "06:45",
+      "title": "Match",
+      "resource": "Spår 2",
+      "staff": "Anna Pettersson"
+    },
+    {
+      "day": "tis",
+      "start": "17:30",
+      "end": "06:30",
+      "title": "Lektion",
+      "resource": "Spår 2",
+      "staff": "Sixten Gustafsson"
+    },
+    {
+      "day": "tors",
+      "start": "10:30",
+      "end": "16:15",
+      "title": "Service",
+      "resource": "Verkstad",
+      "staff": "Sixten Johansson"
+    },
+    {
+      "day": "lör",
+      "start": "07:00",
+      "end": "14:00",
+      "title": "Lektion",
+      "resource": "Studio",
+      "staff": "Lars Persson"
+    },
+    {
+      "day": "fre",
+      "start": "17:45",
+      "end": "08:00",
+      "title": "Sändning",
+      "resource": "Kaj 1",
+      "staff": null
+    },
+    {
+      "day": "lör",
+      "start": "05:45",
+      "end": "11:15",
+      "title": "Öppet",
+      "resource": "Sal A",
+      "staff": "Sara Nilsson"
+    },
+    {
+      "day": "lör",
+      "start": "15:30",
+      "end": "19:15",
+      "title": "Service",
+      "resource": "Studio",
+      "staff": "Lars Persson"
+    },
+    {
+      "day": "mån",
+      "start": "05:45",
+      "end": "16:30",
+      "title": "Öppet",
+      "resource": "Sal A",
+      "staff": null
+    },
+    {
+      "day": "tors",
+      "start": "15:30",
+      "end": "06:15",
+      "title": "Sändning",
+      "resource": "Kaj 1",
+      "staff": "Sara Nilsson"
+    },
+    {
+      "day": "lör",
+      "start": "18:45",
+      "end": "17:00",
+      "title": "Sändning",
+      "resource": "Kaj 1",
+      "staff": null
+    },
+    {
+      "day": "lör",
+      "start": "07:30",
+      "end": "15:30",
+      "title": "Avgång",
+      "resource": "Spår 2",
+      "staff": null
+    },
+    {
+      "day": "sön",
+      "start": "06:15",
+      "end": "06:30",
+      "title": "Öppet",
+      "resource": "Verkstad",
+      "staff": null
+    },
+    {
+      "day": "sön",
+      "start": "12:00",
+      "end": "17:00",
+      "title": "Lektion",
+      "resource": "Verkstad",
+      "staff": null
+    },
+    {
+      "day": "tis",
+      "start": "20:30",
+      "end": "15:00",
+      "title": "Öppet",
+      "resource": "Verkstad",
+      "staff": null
+    },
+    {
+      "day": "tis",
+      "start": "22:30",
+      "end": "08:45",
+      "title": "Sändning",
+      "resource": "Kaj 1",
+      "staff": null
+    },
+    {
+      "day": "lör",
+      "start": "10:00",
+      "end": "16:45",
+      "title": "Lektion",
+      "resource": "Kaj 1",
+      "staff": "Astrid Svensson"
+    },
+    {
+      "day": "lör",
+      "start": "06:45",
+      "end": "22:15",
+      "title": "Service",
+      "resource": "Studio",
+      "staff": null
+    },
+    {
+      "day": "tors",
+      "start": "20:45",
+      "end": "09:15",
+      "title": "Pass",
+      "resource": "Sal A",
+      "staff": "Elin Berg"
+    },
+    {
+      "day": "fre",
+      "start": "21:00",
+      "end": "16:45",
+      "title": "Service",
+      "resource": "Studio",
+      "staff": "Signe Andersson"
+    },
+    {
+      "day": "tis",
+      "start": "12:00",
+      "end": "22:45",
+      "title": "Öppet",
+      "resource": "Studio",
+      "staff": "Tove Johansson"
+    },
+    {
+      "day": "tors",
+      "start": "18:00",
+      "end": "23:00",
+      "title": "Sändning",
+      "resource": "Verkstad",
+      "staff": "Elin Karlsson"
+    },
+    {
+      "day": "tors",
+      "start": "21:15",
+      "end": "06:00",
+      "title": "Sändning",
+      "resource": "Studio",
+      "staff": null
+    },
+    {
+      "day": "mån",
+      "start": "14:45",
+      "end": "18:15",
+      "title": "Match",
+      "resource": "Verkstad",
+      "staff": "Elin Berg"
+    },
+    {
+      "day": "tors",
+      "start": "16:00",
+      "end": "18:45",
+      "title": "Öppet",
+      "resource": "Spår 2",
+      "staff": "Axel Olsson"
+    },
+    {
+      "day": "tis",
+      "start": "14:00",
+      "end": "19:45",
+      "title": "Service",
+      "resource": "Studio",
+      "staff": "Eva Olsson"
+    },
+    {
+      "day": "tis",
+      "start": "19:15",
+      "end": "12:45",
+      "title": "Sändning",
+      "resource": "Studio",
+      "staff": null
+    },
+    {
+      "day": "lör",
+      "start": "11:15",
+      "end": "13:45",
+      "title": "Lektion",
+      "resource": "Kaj 1",
+      "staff": null
+    },
+    {
+      "day": "lör",
+      "start": "15:15",
+      "end": "11:15",
+      "title": "Match",
+      "resource": "Verkstad",
+      "staff": "Ingrid Pettersson"
+    },
+    {
+      "day": "mån",
+      "start": "05:00",
+      "end": "23:15",
+      "title": "Sändning",
+      "resource": "Spår 2",
+      "staff": "Lars Nilsson"
+    },
+    {
+      "day": "lör",
+      "start": "15:15",
+      "end": "15:45",
+      "title": "Service",
+      "resource": "Verkstad",
+      "staff": "Maja Lundqvist"
+    },
+    {
+      "day": "sön",
+      "start": "10:45",
+      "end": "13:15",
+      "title": "Match",
+      "resource": "Studio",
+      "staff": "Axel Jonsson"
+    },
+    {
+      "day": "ons",
+      "start": "11:00",
+      "end": "22:15",
+      "title": "Lektion",
+      "resource": "Kaj 1",
+      "staff": "Sara Nilsson"
+    },
+    {
+      "day": "tis",
+      "start": "11:15",
+      "end": "21:00",
+      "title": "Sändning",
+      "resource": "Kaj 1",
+      "staff": null
+    },
+    {
+      "day": "sön",
+      "start": "07:15",
+      "end": "21:15",
+      "title": "Match",
+      "resource": "Sal A",
+      "staff": null
+    },
+    {
+      "day": "fre",
+      "start": "08:30",
+      "end": "19:30",
+      "title": "Sändning",
+      "resource": "Kaj 1",
+      "staff": "Sixten Gustafsson"
+    },
+    {
+      "day": "tors",
+      "start": "16:30",
+      "end": "15:30",
+      "title": "Pass",
+      "resource": "Studio",
+      "staff": "Hugo Eriksson"
+    },
+    {
+      "day": "sön",
+      "start": "05:00",
+      "end": "07:15",
+      "title": "Match",
+      "resource": "Kaj 1",
+      "staff": "Per Sandberg"
+    },
+    {
+      "day": "fre",
+      "start": "12:00",
+      "end": "11:15",
+      "title": "Pass",
+      "resource": "Verkstad",
+      "staff": "Axel Pettersson"
+    },
+    {
+      "day": "lör",
+      "start": "20:30",
+      "end": "08:15",
+      "title": "Lektion",
+      "resource": "Studio",
+      "staff": "Elin Forsberg"
+    },
+    {
+      "day": "ons",
+      "start": "09:45",
+      "end": "21:30",
+      "title": "Sändning",
+      "resource": "Verkstad",
+      "staff": null
+    },
+    {
+      "day": "tis",
+      "start": "08:45",
+      "end": "11:15",
+      "title": "Avgång",
+      "resource": "Studio",
+      "staff": "Birger Eriksson"
+    },
+    {
+      "day": "lör",
+      "start": "12:30",
+      "end": "19:30",
+      "title": "Öppet",
+      "resource": "Spår 2",
+      "staff": "Nils Lindgren"
+    },
+    {
+      "day": "lör",
+      "start": "09:15",
+      "end": "21:00",
+      "title": "Sändning",
+      "resource": "Kaj 1",
+      "staff": null
+    },
+    {
+      "day": "tis",
+      "start": "06:45",
+      "end": "12:45",
+      "title": "Sändning",
+      "resource": "Verkstad",
+      "staff": null
+    },
+    {
+      "day": "lör",
+      "start": "10:15",
+      "end": "14:45",
+      "title": "Öppet",
+      "resource": "Sal A",
+      "staff": null
+    },
+    {
+      "day": "lör",
+      "start": "22:30",
+      "end": "07:45",
+      "title": "Service",
+      "resource": "Studio",
+      "staff": "Axel Andersson"
+    },
+    {
+      "day": "mån",
+      "start": "19:30",
+      "end": "16:00",
+      "title": "Service",
+      "resource": "Spår 2",
+      "staff": "Alva Jonsson"
+    },
+    {
+      "day": "tis",
+      "start": "08:15",
+      "end": "18:00",
+      "title": "Sändning",
+      "resource": "Studio",
+      "staff": null
+    },
+    {
+      "day": "ons",
+      "start": "14:30",
+      "end": "17:45",
+      "title": "Avgång",
+      "resource": "Sal A",
+      "staff": null
+    },
+    {
+      "day": "lör",
+      "start": "14:15",
+      "end": "07:15",
+      "title": "Sändning",
+      "resource": "Spår 2",
+      "staff": "Karin Andersson"
+    },
+    {
+      "day": "lör",
+      "start": "16:30",
+      "end": "23:45",
+      "title": "Match",
+      "resource": "Spår 2",
+      "staff": "Hugo Lundqvist"
+    },
+    {
+      "day": "mån",
+      "start": "19:30",
+      "end": "10:30",
+      "title": "Lektion",
+      "resource": "Verkstad",
+      "staff": "Signe Larsson"
+    },
+    {
+      "day": "fre",
+      "start": "22:00",
+      "end": "08:00",
+      "title": "Lektion",
+      "resource": "Spår 2",
+      "staff": null
+    },
+    {
+      "day": "sön",
+      "start": "18:00",
+      "end": "19:15",
+      "title": "Lektion",
+      "resource": "Spår 2",
+      "staff": "Maja Jonsson"
+    },
+    {
+      "day": "tors",
+      "start": "06:00",
+      "end": "14:30",
+      "title": "Öppet",
+      "resource": "Studio",
+      "staff": "Olof Pettersson"
+    },
+    {
+      "day": "sön",
+      "start": "10:15",
+      "end": "15:00",
+      "title": "Avgång",
+      "resource": "Verkstad",
+      "staff": "Elin Karlsson"
+    },
+    {
+      "day": "tis",
+      "start": "18:45",
+      "end": "22:30",
+      "title": "Match",
+      "resource": "Studio",
+      "staff": null
+    },
+    {
+      "day": "tors",
+      "start": "08:00",
+      "end": "13:15",
+      "title": "Öppet",
+      "resource": "Spår 2",
+      "staff": "Ingrid Nilsson"
+    },
+    {
+      "day": "tors",
+      "start": "07:00",
+      "end": "20:45",
+      "title": "Match",
+      "resource": "Sal A",
+      "staff": "Gustav Karlsson"
+    },
+    {
+      "day": "mån",
+      "start": "22:30",
+      "end": "22:00",
+      "title": "Service",
+      "resource": "Studio",
+      "staff": "Ingrid Olsson"
+    },
+    {
+      "day": "fre",
+      "start": "18:30",
+      "end": "18:45",
+      "title": "Match",
+      "resource": "Sal A",
+      "staff": "Hugo Eriksson"
+    },
+    {
+      "day": "fre",
+      "start": "06:45",
+      "end": "17:45",
+      "title": "Service",
+      "resource": "Verkstad",
+      "staff": "Eva Persson"
+    },
+    {
+      "day": "tors",
+      "start": "09:45",
+      "end": "19:45",
+      "title": "Sändning",
+      "resource": "Verkstad",
+      "staff": "Per Larsson"
+    },
+    {
+      "day": "lör",
+      "start": "09:30",
+      "end": "09:00",
+      "title": "Sändning",
+      "resource": "Sal A",
+      "staff": null
+    },
+    {
+      "day": "tis",
+      "start": "18:45",
+      "end": "21:30",
+      "title": "Pass",
+      "resource": "Spår 2",
+      "staff": null
+    },
+    {
+      "day": "ons",
+      "start": "20:15",
+      "end": "18:30",
+      "title": "Service",
+      "resource": "Sal A",
+      "staff": "Lars Andersson"
+    },
+    {
+      "day": "tors",
+      "start": "06:15",
+      "end": "09:45",
+      "title": "Avgång",
+      "resource": "Sal A",
+      "staff": "Johan Gustafsson"
+    },
+    {
+      "day": "tors",
+      "start": "21:15",
+      "end": "16:00",
+      "title": "Sändning",
+      "resource": "Kaj 1",
+      "staff": "Sixten Forsberg"
+    },
+    {
+      "day": "tors",
+      "start": "14:30",
+      "end": "16:15",
+      "title": "Pass",
+      "resource": "Studio",
+      "staff": "Signe Nilsson"
+    },
+    {
+      "day": "tis",
+      "start": "21:00",
+      "end": "10:30",
+      "title": "Match",
+      "resource": "Sal A",
+      "staff": "Lars Berg"
+    },
+    {
+      "day": "sön",
+      "start": "07:00",
+      "end": "18:00",
+      "title": "Avgång",
+      "resource": "Studio",
+      "staff": null
+    },
+    {
+      "day": "tors",
+      "start": "22:45",
+      "end": "21:30",
+      "title": "Pass",
+      "resource": "Spår 2",
+      "staff": "Karin Jonsson"
+    },
+    {
+      "day": "tors",
+      "start": "12:15",
+      "end": "23:30",
+      "title": "Öppet",
+      "resource": "Spår 2",
+      "staff": "Signe Lindgren"
+    },
+    {
+      "day": "ons",
+      "start": "05:30",
+      "end": "22:45",
+      "title": "Pass",
+      "resource": "Spår 2",
+      "staff": "Alva Larsson"
+    },
+    {
+      "day": "sön",
+      "start": "19:45",
+      "end": "07:15",
+      "title": "Avgång",
+      "resource": "Studio",
+      "staff": "Alva Olsson"
+    },
+    {
+      "day": "lör",
+      "start": "22:45",
+      "end": "15:30",
+      "title": "Lektion",
+      "resource": "Studio",
+      "staff": null
+    },
+    {
+      "day": "fre",
+      "start": "06:00",
+      "end": "08:45",
+      "title": "Service",
+      "resource": "Verkstad",
+      "staff": "Axel Svensson"
+    },
+    {
+      "day": "lör",
+      "start": "16:45",
+      "end": "08:15",
+      "title": "Match",
+      "resource": "Verkstad",
+      "staff": "Karin Lindgren"
+    },
+    {
+      "day": "mån",
+      "start": "12:15",
+      "end": "18:45",
+      "title": "Lektion",
+      "resource": "Verkstad",
+      "staff": "Lars Pettersson"
+    },
+    {
+      "day": "tors",
+      "start": "21:00",
+      "end": "20:00",
+      "title": "Sändning",
+      "resource": "Spår 2",
+      "staff": "Astrid Sandberg"
+    },
+    {
+      "day": "mån",
+      "start": "13:15",
+      "end": "08:45",
+      "title": "Service",
+      "resource": "Kaj 1",
+      "staff": null
+    },
+    {
+      "day": "sön",
+      "start": "17:30",
+      "end": "10:15",
+      "title": "Pass",
+      "resource": "Sal A",
+      "staff": "Sixten Eriksson"
+    },
+    {
+      "day": "tis",
+      "start": "08:00",
+      "end": "22:45",
+      "title": "Öppet",
+      "resource": "Spår 2",
+      "staff": "Nils Forsberg"
+    }
+  ]
+}

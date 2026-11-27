@@ -1,0 +1,94 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "ZYYHJ9",
+  "typ": "manual-safety-s",
+  "namn": "manual-safety-s",
+  "beskrivning": "Catalogue type manual-safety-s",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "product",
+        "typ": "str"
+      },
+      {
+        "namn": "chapter",
+        "typ": "enum",
+        "tabell": [
+          "safety"
+        ]
+      },
+      {
+        "namn": "revision",
+        "typ": "str"
+      },
+      {
+        "namn": "language",
+        "typ": "enum",
+        "tabell": [
+          "sv"
+        ]
+      },
+      {
+        "namn": "pages",
+        "typ": "int"
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "manual-safety-s"
+        ]
+      },
+      {
+        "namn": "steps",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "step",
+            "typ": "int"
+          },
+          {
+            "namn": "text",
+            "typ": "str"
+          },
+          {
+            "namn": "warning",
+            "typ": "str"
+          },
+          {
+            "namn": "tool",
+            "typ": "enum",
+            "tabell": [
+              "insexnyckel 4 mm",
+              "momentnyckel",
+              "skruvmejsel"
+            ]
+          },
+          {
+            "namn": "durationMinutes",
+            "typ": "int"
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 4890
+    }
+  ],
+  "matt": {
+    "halletByte": 201,
+    "kanonByte": 213,
+    "utanOrdbokByte": 492,
+    "originalByte": 1276
+  },
+  "skapad": "2026-11-27"
+}

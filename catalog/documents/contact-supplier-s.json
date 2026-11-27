@@ -1,0 +1,54 @@
+{
+  "listName": "Supplierkontakter",
+  "owner": "Astrid Andersson",
+  "updated": "2026-03-26",
+  "organisation": "Nattviken Teknik AB",
+  "type": "contact-supplier-s",
+  "contacts": [
+    {
+      "id": 2000,
+      "name": "Hugo Holm",
+      "role": "Jour",
+      "email": "hugo.holm@example.se",
+      "phone": "+4672-388 78 47",
+      "city": "Sollefteå",
+      "preferred": false
+    },
+    {
+      "id": 2001,
+      "name": "Karin Karlsson",
+      "role": "Support",
+      "email": "karin.karlsson@example.se",
+      "phone": "+4671-747 12 58",
+      "city": "Härnösand",
+      "preferred": true
+    },
+    {
+      "id": 2002,
+      "name": "Emil Berg",
+      "role": "Jour",
+      "email": "emil.berg@example.se",
+      "phone": "+4670-142 90 55",
+      "city": "Piteå",
+      "preferred": false
+    },
+    {
+      "id": 2003,
+      "name": "Gustav Jonsson",
+      "role": "Ekonomi",
+      "email": "gustav.jonsson@example.se",
+      "phone": "+4672-703 42 64",
+      "city": "Bollnäs",
+      "preferred": true
+    },
+    {
+      "id": 2004,
+      "name": "Birger Pettersson",
+      "role": "Ekonomi",
+      "email": "birger.pettersson@example.se",
+      "phone": "+4673-608 39 41",
+      "city": "Timrå",
+      "preferred": false
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "recordId": "RX-677970",
+  "kind": "discharge",
+  "patient": {
+    "reference": "PAT-41920",
+    "initials": "E.H.",
+    "birthYear": 1950
+  },
+  "clinic": "Härnösands vårdcentral",
+  "prescriber": "Dr. Larsson",
+  "issued": "2026-01-03",
+  "type": "prescription-discharge-s",
+  "entries": [
+    {
+      "item": 1,
+      "substance": "Amoxicillin",
+      "strength": "100 mg",
+      "form": "kapsel",
+      "dosage": "Kommentar arbete åtgärd planering.",
+      "quantity": 151,
+      "icd10": "M54.5"
+    },
+    {
+      "item": 2,
+      "substance": "Amoxicillin",
+      "strength": "5 mg",
+      "form": "tablett",
+      "dosage": "Ersätter uppföljning förslag uppföljning omfattar förvaring arbete.",
+      "quantity": 102,
+      "icd10": "M54.5"
+    },
+    {
+      "item": 3,
+      "substance": "Amoxicillin",
+      "strength": "500 mg",
+      "form": "tablett",
+      "dosage": "Avstämning ersätter ingår projekt tidplan gäller status resurser planering uppföljning.",
+      "quantity": 77,
+      "icd10": "E11.9"
+    },
+    {
+      "item": 4,
+      "substance": "Amoxicillin",
+      "strength": "10 mg",
+      "form": "tablett",
+      "dosage": "Tillsammans förvaring tillsammans rapport status bilaga granskning ersätter.",
+      "quantity": 189,
+      "icd10": "E11.9"
+    }
+  ]
+}

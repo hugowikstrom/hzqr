@@ -1,0 +1,176 @@
+{
+  "ticketId": "TKT-281080",
+  "kind": "season",
+  "holder": {
+    "name": "Tove Olsson",
+    "birthYear": 1952
+  },
+  "issued": "2026-10-22T10:18:00Z",
+  "validUntil": "2027-02-15T09:10:00Z",
+  "priceSek": 496.74,
+  "class": "standard",
+  "transferable": false,
+  "type": "ticket-season-m",
+  "segments": [
+    {
+      "leg": 1,
+      "from": "Piteå",
+      "to": "Östersund",
+      "departure": "2026-08-10T08:38:00Z",
+      "arrival": "2026-11-13T14:19:00Z",
+      "seat": "42C",
+      "carrier": "SJ",
+      "gate": null
+    },
+    {
+      "leg": 2,
+      "from": "Bollnäs",
+      "to": "Piteå",
+      "departure": "2026-09-18T23:54:00Z",
+      "arrival": "2026-10-02T13:38:00Z",
+      "seat": "25C",
+      "carrier": "Ybuss",
+      "gate": "B"
+    },
+    {
+      "leg": 3,
+      "from": "Luleå",
+      "to": "Östersund",
+      "departure": "2026-06-26T22:33:00Z",
+      "arrival": "2026-12-13T06:22:00Z",
+      "seat": "10E",
+      "carrier": "Destination Gotland",
+      "gate": "B"
+    },
+    {
+      "leg": 4,
+      "from": "Östersund",
+      "to": "Luleå",
+      "departure": "2026-06-08T20:00:00Z",
+      "arrival": "2026-04-07T12:16:00Z",
+      "seat": "13E",
+      "carrier": "SJ",
+      "gate": null
+    },
+    {
+      "leg": 5,
+      "from": "Umeå",
+      "to": "Umeå",
+      "departure": "2026-01-15T23:14:00Z",
+      "arrival": "2026-02-19T18:13:00Z",
+      "seat": "19F",
+      "carrier": "SJ",
+      "gate": null
+    },
+    {
+      "leg": 6,
+      "from": "Östersund",
+      "to": "Östersund",
+      "departure": "2026-06-14T01:10:00Z",
+      "arrival": "2026-11-23T07:37:00Z",
+      "seat": "2B",
+      "carrier": "Norrtåg",
+      "gate": "A"
+    },
+    {
+      "leg": 7,
+      "from": "Piteå",
+      "to": "Umeå",
+      "departure": "2026-03-06T05:51:00Z",
+      "arrival": "2026-06-23T12:02:00Z",
+      "seat": "20A",
+      "carrier": "Norrtåg",
+      "gate": "A"
+    },
+    {
+      "leg": 8,
+      "from": "Piteå",
+      "to": "Bollnäs",
+      "departure": "2026-06-14T08:37:00Z",
+      "arrival": "2026-10-14T18:29:00Z",
+      "seat": "11A",
+      "carrier": "Destination Gotland",
+      "gate": null
+    },
+    {
+      "leg": 9,
+      "from": "Piteå",
+      "to": "Kramfors",
+      "departure": "2026-08-15T18:19:00Z",
+      "arrival": "2026-10-14T05:06:00Z",
+      "seat": "41C",
+      "carrier": "Ybuss",
+      "gate": "C"
+    },
+    {
+      "leg": 10,
+      "from": "Örnsköldsvik",
+      "to": "Sollefteå",
+      "departure": "2026-09-04T14:18:00Z",
+      "arrival": "2026-02-14T23:43:00Z",
+      "seat": "35D",
+      "carrier": "Norrtåg",
+      "gate": null
+    },
+    {
+      "leg": 11,
+      "from": "Örnsköldsvik",
+      "to": "Timrå",
+      "departure": "2026-10-27T20:36:00Z",
+      "arrival": "2026-05-11T21:40:00Z",
+      "seat": "20C",
+      "carrier": "Destination Gotland",
+      "gate": "A"
+    },
+    {
+      "leg": 12,
+      "from": "Sollefteå",
+      "to": "Piteå",
+      "departure": "2026-03-21T13:42:00Z",
+      "arrival": "2026-07-25T08:40:00Z",
+      "seat": "11A",
+      "carrier": "SJ",
+      "gate": null
+    },
+    {
+      "leg": 13,
+      "from": "Kramfors",
+      "to": "Sundsvall",
+      "departure": "2026-08-12T10:17:00Z",
+      "arrival": "2026-07-15T11:06:00Z",
+      "seat": "19A",
+      "carrier": "Ybuss",
+      "gate": null
+    },
+    {
+      "leg": 14,
+      "from": "Kramfors",
+      "to": "Bollnäs",
+      "departure": "2026-10-27T22:48:00Z",
+      "arrival": "2026-07-03T14:52:00Z",
+      "seat": "8F",
+      "carrier": "Ybuss",
+      "gate": "B"
+    },
+    {
+      "leg": 15,
+      "from": "Härnösand",
+      "to": "Sundsvall",
+      "departure": "2026-11-21T13:20:00Z",
+      "arrival": "2026-12-07T12:35:00Z",
+      "seat": "24F",
+      "carrier": "Ybuss",
+      "gate": null
+    },
+    {
+      "leg": 16,
+      "from": "Härnösand",
+      "to": "Umeå",
+      "departure": "2026-03-18T04:47:00Z",
+      "arrival": "2026-06-24T11:50:00Z",
+      "seat": "33A",
+      "carrier": "Ybuss",
+      "gate": "B"
+    }
+  ]
+}

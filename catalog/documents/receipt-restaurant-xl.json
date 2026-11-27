@@ -1,0 +1,1793 @@
+{
+  "receiptNumber": "KV-408965",
+  "type": "receipt-restaurant-xl",
+  "merchant": {
+    "name": "Preem Nattviken",
+    "orgNumber": "556677-8899",
+    "address": "Nybrogatan 84",
+    "city": "Piteå"
+  },
+  "soldAt": "2026-02-18T20:21:00Z",
+  "cashier": "Axel Gustafsson",
+  "paymentMethod": "swish",
+  "vatSummary": [
+    {
+      "rate": 25,
+      "vatSek": 94.6
+    },
+    {
+      "rate": 12,
+      "vatSek": 118.27
+    }
+  ],
+  "lines": [
+    {
+      "line": 1,
+      "article": "Kaffe",
+      "quantity": 5,
+      "unitPriceSek": 460.55,
+      "vatRate": 6,
+      "discountSek": 6.9
+    },
+    {
+      "line": 2,
+      "article": "Alvedon",
+      "quantity": 1,
+      "unitPriceSek": 446.35,
+      "vatRate": 6,
+      "discountSek": 5.17
+    },
+    {
+      "line": 3,
+      "article": "Bröd",
+      "quantity": 4,
+      "unitPriceSek": 477.6,
+      "vatRate": 25,
+      "discountSek": 11.2
+    },
+    {
+      "line": 4,
+      "article": "Alvedon",
+      "quantity": 2,
+      "unitPriceSek": 329.38,
+      "vatRate": 25,
+      "discountSek": 2.42
+    },
+    {
+      "line": 5,
+      "article": "Kaffe",
+      "quantity": 4,
+      "unitPriceSek": 177.2,
+      "vatRate": 6,
+      "discountSek": 1.23
+    },
+    {
+      "line": 6,
+      "article": "Kaffe",
+      "quantity": 2,
+      "unitPriceSek": 570.61,
+      "vatRate": 25,
+      "discountSek": 16.42
+    },
+    {
+      "line": 7,
+      "article": "Kaffe",
+      "quantity": 4,
+      "unitPriceSek": 642.14,
+      "vatRate": 12,
+      "discountSek": 19.89
+    },
+    {
+      "line": 8,
+      "article": "P-avgift",
+      "quantity": 2,
+      "unitPriceSek": 106.84,
+      "vatRate": 6,
+      "discountSek": 12.29
+    },
+    {
+      "line": 9,
+      "article": "P-avgift",
+      "quantity": 5,
+      "unitPriceSek": 537.86,
+      "vatRate": 25,
+      "discountSek": 1.19
+    },
+    {
+      "line": 10,
+      "article": "P-avgift",
+      "quantity": 6,
+      "unitPriceSek": 101.09,
+      "vatRate": 25,
+      "discountSek": 14.5
+    },
+    {
+      "line": 11,
+      "article": "Kaffe",
+      "quantity": 2,
+      "unitPriceSek": 109.08,
+      "vatRate": 12,
+      "discountSek": 12.54
+    },
+    {
+      "line": 12,
+      "article": "Alvedon",
+      "quantity": 5,
+      "unitPriceSek": 542.62,
+      "vatRate": 25,
+      "discountSek": 16.7
+    },
+    {
+      "line": 13,
+      "article": "Kaffe",
+      "quantity": 6,
+      "unitPriceSek": 155.45,
+      "vatRate": 12,
+      "discountSek": 3.04
+    },
+    {
+      "line": 14,
+      "article": "Mjölk",
+      "quantity": 3,
+      "unitPriceSek": 492.05,
+      "vatRate": 12,
+      "discountSek": 4.17
+    },
+    {
+      "line": 15,
+      "article": "Bensin 95",
+      "quantity": 3,
+      "unitPriceSek": 274.93,
+      "vatRate": 12,
+      "discountSek": 2.93
+    },
+    {
+      "line": 16,
+      "article": "P-avgift",
+      "quantity": 3,
+      "unitPriceSek": 557.93,
+      "vatRate": 12,
+      "discountSek": 10.68
+    },
+    {
+      "line": 17,
+      "article": "Kaffe",
+      "quantity": 6,
+      "unitPriceSek": 171.49,
+      "vatRate": 6,
+      "discountSek": 11.84
+    },
+    {
+      "line": 18,
+      "article": "Mjölk",
+      "quantity": 2,
+      "unitPriceSek": 337.9,
+      "vatRate": 25,
+      "discountSek": 11.55
+    },
+    {
+      "line": 19,
+      "article": "Kaffe",
+      "quantity": 4,
+      "unitPriceSek": 649.33,
+      "vatRate": 6,
+      "discountSek": 19.65
+    },
+    {
+      "line": 20,
+      "article": "Bensin 95",
+      "quantity": 1,
+      "unitPriceSek": 618.31,
+      "vatRate": 12,
+      "discountSek": 4.79
+    },
+    {
+      "line": 21,
+      "article": "Mjölk",
+      "quantity": 6,
+      "unitPriceSek": 599.3,
+      "vatRate": 12,
+      "discountSek": 2.42
+    },
+    {
+      "line": 22,
+      "article": "Kaffe",
+      "quantity": 3,
+      "unitPriceSek": 541.02,
+      "vatRate": 25,
+      "discountSek": 3.5
+    },
+    {
+      "line": 23,
+      "article": "Bröd",
+      "quantity": 6,
+      "unitPriceSek": 55.67,
+      "vatRate": 6,
+      "discountSek": 3.21
+    },
+    {
+      "line": 24,
+      "article": "P-avgift",
+      "quantity": 3,
+      "unitPriceSek": 170.14,
+      "vatRate": 12,
+      "discountSek": 4.3
+    },
+    {
+      "line": 25,
+      "article": "Alvedon",
+      "quantity": 3,
+      "unitPriceSek": 574.1,
+      "vatRate": 12,
+      "discountSek": 10.57
+    },
+    {
+      "line": 26,
+      "article": "Alvedon",
+      "quantity": 6,
+      "unitPriceSek": 415.92,
+      "vatRate": 25,
+      "discountSek": 6.2
+    },
+    {
+      "line": 27,
+      "article": "Mjölk",
+      "quantity": 3,
+      "unitPriceSek": 442.16,
+      "vatRate": 12,
+      "discountSek": 15.42
+    },
+    {
+      "line": 28,
+      "article": "Bensin 95",
+      "quantity": 4,
+      "unitPriceSek": 190.76,
+      "vatRate": 6,
+      "discountSek": 18.99
+    },
+    {
+      "line": 29,
+      "article": "Alvedon",
+      "quantity": 6,
+      "unitPriceSek": 51.28,
+      "vatRate": 25,
+      "discountSek": 1.99
+    },
+    {
+      "line": 30,
+      "article": "Bröd",
+      "quantity": 3,
+      "unitPriceSek": 477.28,
+      "vatRate": 12,
+      "discountSek": 0.96
+    },
+    {
+      "line": 31,
+      "article": "Kaffe",
+      "quantity": 5,
+      "unitPriceSek": 143.83,
+      "vatRate": 12,
+      "discountSek": 8.49
+    },
+    {
+      "line": 32,
+      "article": "Bensin 95",
+      "quantity": 4,
+      "unitPriceSek": 580.59,
+      "vatRate": 25,
+      "discountSek": 2.62
+    },
+    {
+      "line": 33,
+      "article": "Mjölk",
+      "quantity": 3,
+      "unitPriceSek": 137.11,
+      "vatRate": 6,
+      "discountSek": 6.79
+    },
+    {
+      "line": 34,
+      "article": "Alvedon",
+      "quantity": 2,
+      "unitPriceSek": 532.71,
+      "vatRate": 6,
+      "discountSek": 0.81
+    },
+    {
+      "line": 35,
+      "article": "Mjölk",
+      "quantity": 4,
+      "unitPriceSek": 495.16,
+      "vatRate": 25,
+      "discountSek": 13.84
+    },
+    {
+      "line": 36,
+      "article": "Alvedon",
+      "quantity": 5,
+      "unitPriceSek": 92.15,
+      "vatRate": 25,
+      "discountSek": 10.06
+    },
+    {
+      "line": 37,
+      "article": "Bensin 95",
+      "quantity": 6,
+      "unitPriceSek": 58.93,
+      "vatRate": 12,
+      "discountSek": 2.44
+    },
+    {
+      "line": 38,
+      "article": "Mjölk",
+      "quantity": 1,
+      "unitPriceSek": 574.5,
+      "vatRate": 12,
+      "discountSek": 5.53
+    },
+    {
+      "line": 39,
+      "article": "Bröd",
+      "quantity": 5,
+      "unitPriceSek": 20.43,
+      "vatRate": 12,
+      "discountSek": 6.96
+    },
+    {
+      "line": 40,
+      "article": "P-avgift",
+      "quantity": 6,
+      "unitPriceSek": 615.3,
+      "vatRate": 6,
+      "discountSek": 12.68
+    },
+    {
+      "line": 41,
+      "article": "Bensin 95",
+      "quantity": 5,
+      "unitPriceSek": 336.04,
+      "vatRate": 12,
+      "discountSek": 19.1
+    },
+    {
+      "line": 42,
+      "article": "Bensin 95",
+      "quantity": 6,
+      "unitPriceSek": 151.58,
+      "vatRate": 6,
+      "discountSek": 1.08
+    },
+    {
+      "line": 43,
+      "article": "P-avgift",
+      "quantity": 5,
+      "unitPriceSek": 194.19,
+      "vatRate": 12,
+      "discountSek": 16.01
+    },
+    {
+      "line": 44,
+      "article": "Bensin 95",
+      "quantity": 6,
+      "unitPriceSek": 408.9,
+      "vatRate": 12,
+      "discountSek": 17.16
+    },
+    {
+      "line": 45,
+      "article": "Mjölk",
+      "quantity": 1,
+      "unitPriceSek": 30.82,
+      "vatRate": 12,
+      "discountSek": 11.77
+    },
+    {
+      "line": 46,
+      "article": "Kaffe",
+      "quantity": 4,
+      "unitPriceSek": 637.16,
+      "vatRate": 12,
+      "discountSek": 4.24
+    },
+    {
+      "line": 47,
+      "article": "Bröd",
+      "quantity": 1,
+      "unitPriceSek": 529.51,
+      "vatRate": 6,
+      "discountSek": 14.27
+    },
+    {
+      "line": 48,
+      "article": "Bröd",
+      "quantity": 2,
+      "unitPriceSek": 402.31,
+      "vatRate": 25,
+      "discountSek": 11.14
+    },
+    {
+      "line": 49,
+      "article": "P-avgift",
+      "quantity": 3,
+      "unitPriceSek": 54.82,
+      "vatRate": 12,
+      "discountSek": 4.13
+    },
+    {
+      "line": 50,
+      "article": "Bröd",
+      "quantity": 1,
+      "unitPriceSek": 424.91,
+      "vatRate": 12,
+      "discountSek": 3.03
+    },
+    {
+      "line": 51,
+      "article": "Bröd",
+      "quantity": 4,
+      "unitPriceSek": 146.73,
+      "vatRate": 25,
+      "discountSek": 8.8
+    },
+    {
+      "line": 52,
+      "article": "P-avgift",
+      "quantity": 2,
+      "unitPriceSek": 489.35,
+      "vatRate": 25,
+      "discountSek": 0.9
+    },
+    {
+      "line": 53,
+      "article": "Bensin 95",
+      "quantity": 5,
+      "unitPriceSek": 361.7,
+      "vatRate": 6,
+      "discountSek": 9.73
+    },
+    {
+      "line": 54,
+      "article": "Bröd",
+      "quantity": 5,
+      "unitPriceSek": 435.31,
+      "vatRate": 6,
+      "discountSek": 9.29
+    },
+    {
+      "line": 55,
+      "article": "Bensin 95",
+      "quantity": 5,
+      "unitPriceSek": 450.29,
+      "vatRate": 6,
+      "discountSek": 17.62
+    },
+    {
+      "line": 56,
+      "article": "Bröd",
+      "quantity": 6,
+      "unitPriceSek": 101.87,
+      "vatRate": 25,
+      "discountSek": 4.44
+    },
+    {
+      "line": 57,
+      "article": "Mjölk",
+      "quantity": 1,
+      "unitPriceSek": 126.51,
+      "vatRate": 6,
+      "discountSek": 7.35
+    },
+    {
+      "line": 58,
+      "article": "Kaffe",
+      "quantity": 1,
+      "unitPriceSek": 464.96,
+      "vatRate": 12,
+      "discountSek": 10.54
+    },
+    {
+      "line": 59,
+      "article": "P-avgift",
+      "quantity": 4,
+      "unitPriceSek": 320.43,
+      "vatRate": 6,
+      "discountSek": 7.6
+    },
+    {
+      "line": 60,
+      "article": "Bröd",
+      "quantity": 3,
+      "unitPriceSek": 494.5,
+      "vatRate": 6,
+      "discountSek": 14.3
+    },
+    {
+      "line": 61,
+      "article": "Bensin 95",
+      "quantity": 1,
+      "unitPriceSek": 418.93,
+      "vatRate": 6,
+      "discountSek": 4.53
+    },
+    {
+      "line": 62,
+      "article": "Bröd",
+      "quantity": 2,
+      "unitPriceSek": 298.76,
+      "vatRate": 12,
+      "discountSek": 16.95
+    },
+    {
+      "line": 63,
+      "article": "Bröd",
+      "quantity": 6,
+      "unitPriceSek": 219.21,
+      "vatRate": 6,
+      "discountSek": 6.64
+    },
+    {
+      "line": 64,
+      "article": "Bensin 95",
+      "quantity": 6,
+      "unitPriceSek": 293.58,
+      "vatRate": 25,
+      "discountSek": 7.59
+    },
+    {
+      "line": 65,
+      "article": "Kaffe",
+      "quantity": 2,
+      "unitPriceSek": 174.93,
+      "vatRate": 12,
+      "discountSek": 5.16
+    },
+    {
+      "line": 66,
+      "article": "Mjölk",
+      "quantity": 1,
+      "unitPriceSek": 16.83,
+      "vatRate": 6,
+      "discountSek": 8.26
+    },
+    {
+      "line": 67,
+      "article": "Mjölk",
+      "quantity": 1,
+      "unitPriceSek": 261.35,
+      "vatRate": 6,
+      "discountSek": 1.14
+    },
+    {
+      "line": 68,
+      "article": "Alvedon",
+      "quantity": 3,
+      "unitPriceSek": 385.74,
+      "vatRate": 12,
+      "discountSek": 6.0
+    },
+    {
+      "line": 69,
+      "article": "P-avgift",
+      "quantity": 4,
+      "unitPriceSek": 482.47,
+      "vatRate": 25,
+      "discountSek": 7.14
+    },
+    {
+      "line": 70,
+      "article": "Mjölk",
+      "quantity": 1,
+      "unitPriceSek": 615.94,
+      "vatRate": 25,
+      "discountSek": 3.15
+    },
+    {
+      "line": 71,
+      "article": "Bensin 95",
+      "quantity": 5,
+      "unitPriceSek": 629.07,
+      "vatRate": 25,
+      "discountSek": 7.6
+    },
+    {
+      "line": 72,
+      "article": "Alvedon",
+      "quantity": 3,
+      "unitPriceSek": 554.7,
+      "vatRate": 25,
+      "discountSek": 9.16
+    },
+    {
+      "line": 73,
+      "article": "Kaffe",
+      "quantity": 4,
+      "unitPriceSek": 467.49,
+      "vatRate": 12,
+      "discountSek": 3.22
+    },
+    {
+      "line": 74,
+      "article": "Bröd",
+      "quantity": 5,
+      "unitPriceSek": 259.21,
+      "vatRate": 6,
+      "discountSek": 12.81
+    },
+    {
+      "line": 75,
+      "article": "Alvedon",
+      "quantity": 1,
+      "unitPriceSek": 182.31,
+      "vatRate": 25,
+      "discountSek": 18.45
+    },
+    {
+      "line": 76,
+      "article": "P-avgift",
+      "quantity": 4,
+      "unitPriceSek": 300.45,
+      "vatRate": 12,
+      "discountSek": 19.11
+    },
+    {
+      "line": 77,
+      "article": "Bensin 95",
+      "quantity": 4,
+      "unitPriceSek": 557.61,
+      "vatRate": 25,
+      "discountSek": 18.89
+    },
+    {
+      "line": 78,
+      "article": "Alvedon",
+      "quantity": 4,
+      "unitPriceSek": 470.05,
+      "vatRate": 25,
+      "discountSek": 8.89
+    },
+    {
+      "line": 79,
+      "article": "P-avgift",
+      "quantity": 1,
+      "unitPriceSek": 259.69,
+      "vatRate": 12,
+      "discountSek": 13.45
+    },
+    {
+      "line": 80,
+      "article": "Bensin 95",
+      "quantity": 6,
+      "unitPriceSek": 413.79,
+      "vatRate": 25,
+      "discountSek": 14.23
+    },
+    {
+      "line": 81,
+      "article": "Bensin 95",
+      "quantity": 6,
+      "unitPriceSek": 617.82,
+      "vatRate": 12,
+      "discountSek": 5.63
+    },
+    {
+      "line": 82,
+      "article": "P-avgift",
+      "quantity": 6,
+      "unitPriceSek": 315.2,
+      "vatRate": 25,
+      "discountSek": 10.71
+    },
+    {
+      "line": 83,
+      "article": "P-avgift",
+      "quantity": 3,
+      "unitPriceSek": 9.7,
+      "vatRate": 25,
+      "discountSek": 16.45
+    },
+    {
+      "line": 84,
+      "article": "Bröd",
+      "quantity": 4,
+      "unitPriceSek": 360.78,
+      "vatRate": 25,
+      "discountSek": 5.28
+    },
+    {
+      "line": 85,
+      "article": "Mjölk",
+      "quantity": 5,
+      "unitPriceSek": 334.63,
+      "vatRate": 6,
+      "discountSek": 10.2
+    },
+    {
+      "line": 86,
+      "article": "Kaffe",
+      "quantity": 5,
+      "unitPriceSek": 198.31,
+      "vatRate": 6,
+      "discountSek": 4.66
+    },
+    {
+      "line": 87,
+      "article": "P-avgift",
+      "quantity": 4,
+      "unitPriceSek": 234.88,
+      "vatRate": 25,
+      "discountSek": 14.96
+    },
+    {
+      "line": 88,
+      "article": "Bröd",
+      "quantity": 4,
+      "unitPriceSek": 340.37,
+      "vatRate": 12,
+      "discountSek": 14.15
+    },
+    {
+      "line": 89,
+      "article": "Mjölk",
+      "quantity": 3,
+      "unitPriceSek": 73.22,
+      "vatRate": 25,
+      "discountSek": 10.52
+    },
+    {
+      "line": 90,
+      "article": "Bensin 95",
+      "quantity": 6,
+      "unitPriceSek": 151.85,
+      "vatRate": 6,
+      "discountSek": 17.97
+    },
+    {
+      "line": 91,
+      "article": "Mjölk",
+      "quantity": 5,
+      "unitPriceSek": 526.86,
+      "vatRate": 25,
+      "discountSek": 7.59
+    },
+    {
+      "line": 92,
+      "article": "Bensin 95",
+      "quantity": 5,
+      "unitPriceSek": 185.89,
+      "vatRate": 25,
+      "discountSek": 7.17
+    },
+    {
+      "line": 93,
+      "article": "Bensin 95",
+      "quantity": 6,
+      "unitPriceSek": 198.89,
+      "vatRate": 12,
+      "discountSek": 15.69
+    },
+    {
+      "line": 94,
+      "article": "Bensin 95",
+      "quantity": 1,
+      "unitPriceSek": 301.63,
+      "vatRate": 6,
+      "discountSek": 0.95
+    },
+    {
+      "line": 95,
+      "article": "Bröd",
+      "quantity": 1,
+      "unitPriceSek": 362.62,
+      "vatRate": 25,
+      "discountSek": 13.46
+    },
+    {
+      "line": 96,
+      "article": "Mjölk",
+      "quantity": 2,
+      "unitPriceSek": 558.81,
+      "vatRate": 25,
+      "discountSek": 19.31
+    },
+    {
+      "line": 97,
+      "article": "Mjölk",
+      "quantity": 1,
+      "unitPriceSek": 554.26,
+      "vatRate": 6,
+      "discountSek": 7.61
+    },
+    {
+      "line": 98,
+      "article": "Alvedon",
+      "quantity": 1,
+      "unitPriceSek": 13.89,
+      "vatRate": 6,
+      "discountSek": 16.14
+    },
+    {
+      "line": 99,
+      "article": "Mjölk",
+      "quantity": 4,
+      "unitPriceSek": 24.92,
+      "vatRate": 12,
+      "discountSek": 12.03
+    },
+    {
+      "line": 100,
+      "article": "Bröd",
+      "quantity": 6,
+      "unitPriceSek": 12.91,
+      "vatRate": 25,
+      "discountSek": 19.31
+    },
+    {
+      "line": 101,
+      "article": "Alvedon",
+      "quantity": 5,
+      "unitPriceSek": 341.02,
+      "vatRate": 25,
+      "discountSek": 4.56
+    },
+    {
+      "line": 102,
+      "article": "Kaffe",
+      "quantity": 3,
+      "unitPriceSek": 566.94,
+      "vatRate": 12,
+      "discountSek": 12.27
+    },
+    {
+      "line": 103,
+      "article": "P-avgift",
+      "quantity": 2,
+      "unitPriceSek": 579.74,
+      "vatRate": 12,
+      "discountSek": 9.84
+    },
+    {
+      "line": 104,
+      "article": "Mjölk",
+      "quantity": 4,
+      "unitPriceSek": 607.92,
+      "vatRate": 6,
+      "discountSek": 10.57
+    },
+    {
+      "line": 105,
+      "article": "Bröd",
+      "quantity": 4,
+      "unitPriceSek": 618.57,
+      "vatRate": 25,
+      "discountSek": 16.47
+    },
+    {
+      "line": 106,
+      "article": "Bröd",
+      "quantity": 6,
+      "unitPriceSek": 343.52,
+      "vatRate": 25,
+      "discountSek": 6.71
+    },
+    {
+      "line": 107,
+      "article": "P-avgift",
+      "quantity": 1,
+      "unitPriceSek": 410.52,
+      "vatRate": 12,
+      "discountSek": 17.94
+    },
+    {
+      "line": 108,
+      "article": "Mjölk",
+      "quantity": 3,
+      "unitPriceSek": 451.64,
+      "vatRate": 6,
+      "discountSek": 7.43
+    },
+    {
+      "line": 109,
+      "article": "Bröd",
+      "quantity": 5,
+      "unitPriceSek": 106.64,
+      "vatRate": 25,
+      "discountSek": 13.84
+    },
+    {
+      "line": 110,
+      "article": "P-avgift",
+      "quantity": 5,
+      "unitPriceSek": 104.97,
+      "vatRate": 25,
+      "discountSek": 9.92
+    },
+    {
+      "line": 111,
+      "article": "Mjölk",
+      "quantity": 2,
+      "unitPriceSek": 65.16,
+      "vatRate": 12,
+      "discountSek": 8.07
+    },
+    {
+      "line": 112,
+      "article": "Alvedon",
+      "quantity": 2,
+      "unitPriceSek": 45.74,
+      "vatRate": 12,
+      "discountSek": 2.54
+    },
+    {
+      "line": 113,
+      "article": "P-avgift",
+      "quantity": 1,
+      "unitPriceSek": 621.93,
+      "vatRate": 12,
+      "discountSek": 13.81
+    },
+    {
+      "line": 114,
+      "article": "P-avgift",
+      "quantity": 3,
+      "unitPriceSek": 474.72,
+      "vatRate": 25,
+      "discountSek": 5.45
+    },
+    {
+      "line": 115,
+      "article": "Alvedon",
+      "quantity": 1,
+      "unitPriceSek": 233.54,
+      "vatRate": 25,
+      "discountSek": 12.35
+    },
+    {
+      "line": 116,
+      "article": "Kaffe",
+      "quantity": 3,
+      "unitPriceSek": 398.33,
+      "vatRate": 6,
+      "discountSek": 11.83
+    },
+    {
+      "line": 117,
+      "article": "Kaffe",
+      "quantity": 6,
+      "unitPriceSek": 525.59,
+      "vatRate": 25,
+      "discountSek": 11.71
+    },
+    {
+      "line": 118,
+      "article": "Kaffe",
+      "quantity": 6,
+      "unitPriceSek": 30.95,
+      "vatRate": 25,
+      "discountSek": 15.41
+    },
+    {
+      "line": 119,
+      "article": "Bröd",
+      "quantity": 5,
+      "unitPriceSek": 590.94,
+      "vatRate": 25,
+      "discountSek": 17.92
+    },
+    {
+      "line": 120,
+      "article": "P-avgift",
+      "quantity": 6,
+      "unitPriceSek": 242.09,
+      "vatRate": 6,
+      "discountSek": 17.86
+    },
+    {
+      "line": 121,
+      "article": "Bröd",
+      "quantity": 2,
+      "unitPriceSek": 482.12,
+      "vatRate": 25,
+      "discountSek": 8.04
+    },
+    {
+      "line": 122,
+      "article": "Kaffe",
+      "quantity": 1,
+      "unitPriceSek": 288.66,
+      "vatRate": 25,
+      "discountSek": 13.1
+    },
+    {
+      "line": 123,
+      "article": "P-avgift",
+      "quantity": 2,
+      "unitPriceSek": 305.71,
+      "vatRate": 6,
+      "discountSek": 12.79
+    },
+    {
+      "line": 124,
+      "article": "Alvedon",
+      "quantity": 1,
+      "unitPriceSek": 77.49,
+      "vatRate": 12,
+      "discountSek": 2.4
+    },
+    {
+      "line": 125,
+      "article": "Bensin 95",
+      "quantity": 6,
+      "unitPriceSek": 237.78,
+      "vatRate": 12,
+      "discountSek": 13.88
+    },
+    {
+      "line": 126,
+      "article": "Bensin 95",
+      "quantity": 2,
+      "unitPriceSek": 295.93,
+      "vatRate": 25,
+      "discountSek": 14.26
+    },
+    {
+      "line": 127,
+      "article": "P-avgift",
+      "quantity": 1,
+      "unitPriceSek": 583.2,
+      "vatRate": 12,
+      "discountSek": 8.07
+    },
+    {
+      "line": 128,
+      "article": "Alvedon",
+      "quantity": 5,
+      "unitPriceSek": 480.97,
+      "vatRate": 6,
+      "discountSek": 2.0
+    },
+    {
+      "line": 129,
+      "article": "Kaffe",
+      "quantity": 1,
+      "unitPriceSek": 348.06,
+      "vatRate": 25,
+      "discountSek": 11.33
+    },
+    {
+      "line": 130,
+      "article": "Bröd",
+      "quantity": 5,
+      "unitPriceSek": 31.87,
+      "vatRate": 12,
+      "discountSek": 7.42
+    },
+    {
+      "line": 131,
+      "article": "Bensin 95",
+      "quantity": 3,
+      "unitPriceSek": 25.42,
+      "vatRate": 12,
+      "discountSek": 7.03
+    },
+    {
+      "line": 132,
+      "article": "Bensin 95",
+      "quantity": 5,
+      "unitPriceSek": 149.1,
+      "vatRate": 12,
+      "discountSek": 18.01
+    },
+    {
+      "line": 133,
+      "article": "Bröd",
+      "quantity": 4,
+      "unitPriceSek": 172.62,
+      "vatRate": 6,
+      "discountSek": 8.81
+    },
+    {
+      "line": 134,
+      "article": "P-avgift",
+      "quantity": 4,
+      "unitPriceSek": 580.11,
+      "vatRate": 6,
+      "discountSek": 12.86
+    },
+    {
+      "line": 135,
+      "article": "Alvedon",
+      "quantity": 2,
+      "unitPriceSek": 491.64,
+      "vatRate": 12,
+      "discountSek": 7.13
+    },
+    {
+      "line": 136,
+      "article": "Kaffe",
+      "quantity": 2,
+      "unitPriceSek": 624.71,
+      "vatRate": 25,
+      "discountSek": 0.38
+    },
+    {
+      "line": 137,
+      "article": "P-avgift",
+      "quantity": 1,
+      "unitPriceSek": 546.29,
+      "vatRate": 12,
+      "discountSek": 0.65
+    },
+    {
+      "line": 138,
+      "article": "Bröd",
+      "quantity": 3,
+      "unitPriceSek": 84.01,
+      "vatRate": 12,
+      "discountSek": 9.6
+    },
+    {
+      "line": 139,
+      "article": "P-avgift",
+      "quantity": 3,
+      "unitPriceSek": 438.16,
+      "vatRate": 25,
+      "discountSek": 3.96
+    },
+    {
+      "line": 140,
+      "article": "Bensin 95",
+      "quantity": 1,
+      "unitPriceSek": 185.59,
+      "vatRate": 25,
+      "discountSek": 0.42
+    },
+    {
+      "line": 141,
+      "article": "Kaffe",
+      "quantity": 5,
+      "unitPriceSek": 214.98,
+      "vatRate": 25,
+      "discountSek": 5.22
+    },
+    {
+      "line": 142,
+      "article": "Mjölk",
+      "quantity": 1,
+      "unitPriceSek": 373.45,
+      "vatRate": 25,
+      "discountSek": 5.74
+    },
+    {
+      "line": 143,
+      "article": "Kaffe",
+      "quantity": 5,
+      "unitPriceSek": 507.99,
+      "vatRate": 25,
+      "discountSek": 2.94
+    },
+    {
+      "line": 144,
+      "article": "Kaffe",
+      "quantity": 1,
+      "unitPriceSek": 162.09,
+      "vatRate": 12,
+      "discountSek": 2.14
+    },
+    {
+      "line": 145,
+      "article": "Bröd",
+      "quantity": 3,
+      "unitPriceSek": 42.22,
+      "vatRate": 12,
+      "discountSek": 11.1
+    },
+    {
+      "line": 146,
+      "article": "Bröd",
+      "quantity": 4,
+      "unitPriceSek": 218.78,
+      "vatRate": 25,
+      "discountSek": 1.26
+    },
+    {
+      "line": 147,
+      "article": "Bensin 95",
+      "quantity": 4,
+      "unitPriceSek": 583.43,
+      "vatRate": 6,
+      "discountSek": 19.84
+    },
+    {
+      "line": 148,
+      "article": "Kaffe",
+      "quantity": 6,
+      "unitPriceSek": 564.44,
+      "vatRate": 12,
+      "discountSek": 9.16
+    },
+    {
+      "line": 149,
+      "article": "Mjölk",
+      "quantity": 5,
+      "unitPriceSek": 486.03,
+      "vatRate": 25,
+      "discountSek": 19.3
+    },
+    {
+      "line": 150,
+      "article": "Bensin 95",
+      "quantity": 6,
+      "unitPriceSek": 163.96,
+      "vatRate": 25,
+      "discountSek": 6.56
+    },
+    {
+      "line": 151,
+      "article": "Mjölk",
+      "quantity": 5,
+      "unitPriceSek": 221.9,
+      "vatRate": 12,
+      "discountSek": 11.13
+    },
+    {
+      "line": 152,
+      "article": "Alvedon",
+      "quantity": 5,
+      "unitPriceSek": 646.21,
+      "vatRate": 25,
+      "discountSek": 12.54
+    },
+    {
+      "line": 153,
+      "article": "Bröd",
+      "quantity": 5,
+      "unitPriceSek": 43.87,
+      "vatRate": 6,
+      "discountSek": 14.29
+    },
+    {
+      "line": 154,
+      "article": "Mjölk",
+      "quantity": 4,
+      "unitPriceSek": 253.29,
+      "vatRate": 12,
+      "discountSek": 19.29
+    },
+    {
+      "line": 155,
+      "article": "Kaffe",
+      "quantity": 2,
+      "unitPriceSek": 508.36,
+      "vatRate": 6,
+      "discountSek": 8.64
+    },
+    {
+      "line": 156,
+      "article": "Kaffe",
+      "quantity": 3,
+      "unitPriceSek": 32.15,
+      "vatRate": 12,
+      "discountSek": 3.87
+    },
+    {
+      "line": 157,
+      "article": "Bröd",
+      "quantity": 3,
+      "unitPriceSek": 543.4,
+      "vatRate": 25,
+      "discountSek": 3.74
+    },
+    {
+      "line": 158,
+      "article": "Bröd",
+      "quantity": 5,
+      "unitPriceSek": 628.96,
+      "vatRate": 12,
+      "discountSek": 8.07
+    },
+    {
+      "line": 159,
+      "article": "Bröd",
+      "quantity": 1,
+      "unitPriceSek": 373.49,
+      "vatRate": 6,
+      "discountSek": 6.53
+    },
+    {
+      "line": 160,
+      "article": "Bensin 95",
+      "quantity": 3,
+      "unitPriceSek": 119.65,
+      "vatRate": 25,
+      "discountSek": 13.36
+    },
+    {
+      "line": 161,
+      "article": "Bensin 95",
+      "quantity": 4,
+      "unitPriceSek": 30.65,
+      "vatRate": 6,
+      "discountSek": 12.64
+    },
+    {
+      "line": 162,
+      "article": "Kaffe",
+      "quantity": 5,
+      "unitPriceSek": 143.41,
+      "vatRate": 6,
+      "discountSek": 6.37
+    },
+    {
+      "line": 163,
+      "article": "P-avgift",
+      "quantity": 5,
+      "unitPriceSek": 641.11,
+      "vatRate": 6,
+      "discountSek": 13.64
+    },
+    {
+      "line": 164,
+      "article": "Kaffe",
+      "quantity": 1,
+      "unitPriceSek": 581.8,
+      "vatRate": 12,
+      "discountSek": 18.14
+    },
+    {
+      "line": 165,
+      "article": "Kaffe",
+      "quantity": 2,
+      "unitPriceSek": 629.31,
+      "vatRate": 12,
+      "discountSek": 13.44
+    },
+    {
+      "line": 166,
+      "article": "Kaffe",
+      "quantity": 6,
+      "unitPriceSek": 482.05,
+      "vatRate": 12,
+      "discountSek": 8.7
+    },
+    {
+      "line": 167,
+      "article": "Kaffe",
+      "quantity": 5,
+      "unitPriceSek": 270.96,
+      "vatRate": 12,
+      "discountSek": 18.85
+    },
+    {
+      "line": 168,
+      "article": "Mjölk",
+      "quantity": 5,
+      "unitPriceSek": 46.01,
+      "vatRate": 12,
+      "discountSek": 18.01
+    },
+    {
+      "line": 169,
+      "article": "Alvedon",
+      "quantity": 1,
+      "unitPriceSek": 267.48,
+      "vatRate": 6,
+      "discountSek": 3.06
+    },
+    {
+      "line": 170,
+      "article": "Bröd",
+      "quantity": 6,
+      "unitPriceSek": 10.95,
+      "vatRate": 6,
+      "discountSek": 11.89
+    },
+    {
+      "line": 171,
+      "article": "Mjölk",
+      "quantity": 6,
+      "unitPriceSek": 646.42,
+      "vatRate": 6,
+      "discountSek": 16.57
+    },
+    {
+      "line": 172,
+      "article": "Alvedon",
+      "quantity": 4,
+      "unitPriceSek": 457.06,
+      "vatRate": 25,
+      "discountSek": 12.91
+    },
+    {
+      "line": 173,
+      "article": "Alvedon",
+      "quantity": 2,
+      "unitPriceSek": 386.2,
+      "vatRate": 25,
+      "discountSek": 4.86
+    },
+    {
+      "line": 174,
+      "article": "Bröd",
+      "quantity": 3,
+      "unitPriceSek": 210.61,
+      "vatRate": 12,
+      "discountSek": 12.45
+    },
+    {
+      "line": 175,
+      "article": "Bröd",
+      "quantity": 5,
+      "unitPriceSek": 572.43,
+      "vatRate": 25,
+      "discountSek": 9.83
+    },
+    {
+      "line": 176,
+      "article": "Alvedon",
+      "quantity": 6,
+      "unitPriceSek": 146.87,
+      "vatRate": 25,
+      "discountSek": 8.4
+    },
+    {
+      "line": 177,
+      "article": "Kaffe",
+      "quantity": 1,
+      "unitPriceSek": 449.78,
+      "vatRate": 6,
+      "discountSek": 18.33
+    },
+    {
+      "line": 178,
+      "article": "Alvedon",
+      "quantity": 5,
+      "unitPriceSek": 187.68,
+      "vatRate": 6,
+      "discountSek": 19.6
+    },
+    {
+      "line": 179,
+      "article": "Bröd",
+      "quantity": 2,
+      "unitPriceSek": 143.3,
+      "vatRate": 12,
+      "discountSek": 4.04
+    },
+    {
+      "line": 180,
+      "article": "Bensin 95",
+      "quantity": 3,
+      "unitPriceSek": 583.24,
+      "vatRate": 12,
+      "discountSek": 6.76
+    },
+    {
+      "line": 181,
+      "article": "Mjölk",
+      "quantity": 2,
+      "unitPriceSek": 599.59,
+      "vatRate": 12,
+      "discountSek": 3.34
+    },
+    {
+      "line": 182,
+      "article": "Kaffe",
+      "quantity": 5,
+      "unitPriceSek": 522.51,
+      "vatRate": 25,
+      "discountSek": 15.89
+    },
+    {
+      "line": 183,
+      "article": "Bensin 95",
+      "quantity": 2,
+      "unitPriceSek": 242.68,
+      "vatRate": 12,
+      "discountSek": 19.13
+    },
+    {
+      "line": 184,
+      "article": "Bröd",
+      "quantity": 5,
+      "unitPriceSek": 354.23,
+      "vatRate": 6,
+      "discountSek": 2.01
+    },
+    {
+      "line": 185,
+      "article": "Kaffe",
+      "quantity": 1,
+      "unitPriceSek": 620.92,
+      "vatRate": 12,
+      "discountSek": 18.34
+    },
+    {
+      "line": 186,
+      "article": "Kaffe",
+      "quantity": 4,
+      "unitPriceSek": 555.05,
+      "vatRate": 6,
+      "discountSek": 15.39
+    },
+    {
+      "line": 187,
+      "article": "P-avgift",
+      "quantity": 3,
+      "unitPriceSek": 543.58,
+      "vatRate": 25,
+      "discountSek": 0.37
+    },
+    {
+      "line": 188,
+      "article": "Alvedon",
+      "quantity": 3,
+      "unitPriceSek": 84.74,
+      "vatRate": 12,
+      "discountSek": 2.25
+    },
+    {
+      "line": 189,
+      "article": "Bensin 95",
+      "quantity": 4,
+      "unitPriceSek": 495.27,
+      "vatRate": 12,
+      "discountSek": 10.51
+    },
+    {
+      "line": 190,
+      "article": "Mjölk",
+      "quantity": 2,
+      "unitPriceSek": 492.68,
+      "vatRate": 6,
+      "discountSek": 3.09
+    },
+    {
+      "line": 191,
+      "article": "Mjölk",
+      "quantity": 4,
+      "unitPriceSek": 287.26,
+      "vatRate": 6,
+      "discountSek": 2.31
+    },
+    {
+      "line": 192,
+      "article": "Bensin 95",
+      "quantity": 2,
+      "unitPriceSek": 176.15,
+      "vatRate": 12,
+      "discountSek": 15.68
+    },
+    {
+      "line": 193,
+      "article": "Bröd",
+      "quantity": 2,
+      "unitPriceSek": 503.55,
+      "vatRate": 6,
+      "discountSek": 16.02
+    },
+    {
+      "line": 194,
+      "article": "Kaffe",
+      "quantity": 4,
+      "unitPriceSek": 416.23,
+      "vatRate": 25,
+      "discountSek": 18.29
+    },
+    {
+      "line": 195,
+      "article": "Kaffe",
+      "quantity": 1,
+      "unitPriceSek": 496.41,
+      "vatRate": 25,
+      "discountSek": 6.76
+    },
+    {
+      "line": 196,
+      "article": "Mjölk",
+      "quantity": 5,
+      "unitPriceSek": 462.35,
+      "vatRate": 12,
+      "discountSek": 12.69
+    },
+    {
+      "line": 197,
+      "article": "Kaffe",
+      "quantity": 6,
+      "unitPriceSek": 186.03,
+      "vatRate": 25,
+      "discountSek": 14.27
+    },
+    {
+      "line": 198,
+      "article": "Bröd",
+      "quantity": 5,
+      "unitPriceSek": 360.67,
+      "vatRate": 25,
+      "discountSek": 7.49
+    },
+    {
+      "line": 199,
+      "article": "Mjölk",
+      "quantity": 5,
+      "unitPriceSek": 477.19,
+      "vatRate": 12,
+      "discountSek": 16.31
+    },
+    {
+      "line": 200,
+      "article": "Bensin 95",
+      "quantity": 1,
+      "unitPriceSek": 100.98,
+      "vatRate": 25,
+      "discountSek": 11.26
+    },
+    {
+      "line": 201,
+      "article": "Mjölk",
+      "quantity": 5,
+      "unitPriceSek": 231.1,
+      "vatRate": 25,
+      "discountSek": 3.59
+    },
+    {
+      "line": 202,
+      "article": "Mjölk",
+      "quantity": 4,
+      "unitPriceSek": 422.2,
+      "vatRate": 6,
+      "discountSek": 19.79
+    },
+    {
+      "line": 203,
+      "article": "Mjölk",
+      "quantity": 3,
+      "unitPriceSek": 210.99,
+      "vatRate": 6,
+      "discountSek": 14.69
+    },
+    {
+      "line": 204,
+      "article": "Kaffe",
+      "quantity": 1,
+      "unitPriceSek": 268.99,
+      "vatRate": 12,
+      "discountSek": 3.55
+    },
+    {
+      "line": 205,
+      "article": "Mjölk",
+      "quantity": 4,
+      "unitPriceSek": 477.42,
+      "vatRate": 25,
+      "discountSek": 8.21
+    },
+    {
+      "line": 206,
+      "article": "Kaffe",
+      "quantity": 2,
+      "unitPriceSek": 278.58,
+      "vatRate": 25,
+      "discountSek": 14.56
+    },
+    {
+      "line": 207,
+      "article": "Bröd",
+      "quantity": 1,
+      "unitPriceSek": 548.95,
+      "vatRate": 6,
+      "discountSek": 15.61
+    },
+    {
+      "line": 208,
+      "article": "Alvedon",
+      "quantity": 1,
+      "unitPriceSek": 80.56,
+      "vatRate": 12,
+      "discountSek": 16.26
+    },
+    {
+      "line": 209,
+      "article": "Mjölk",
+      "quantity": 2,
+      "unitPriceSek": 407.9,
+      "vatRate": 12,
+      "discountSek": 10.94
+    },
+    {
+      "line": 210,
+      "article": "Bröd",
+      "quantity": 4,
+      "unitPriceSek": 412.38,
+      "vatRate": 25,
+      "discountSek": 3.73
+    },
+    {
+      "line": 211,
+      "article": "Kaffe",
+      "quantity": 5,
+      "unitPriceSek": 101.89,
+      "vatRate": 6,
+      "discountSek": 13.05
+    },
+    {
+      "line": 212,
+      "article": "Kaffe",
+      "quantity": 2,
+      "unitPriceSek": 166.2,
+      "vatRate": 25,
+      "discountSek": 8.61
+    },
+    {
+      "line": 213,
+      "article": "Bensin 95",
+      "quantity": 5,
+      "unitPriceSek": 76.73,
+      "vatRate": 6,
+      "discountSek": 9.25
+    },
+    {
+      "line": 214,
+      "article": "Bensin 95",
+      "quantity": 3,
+      "unitPriceSek": 414.22,
+      "vatRate": 12,
+      "discountSek": 16.52
+    },
+    {
+      "line": 215,
+      "article": "Alvedon",
+      "quantity": 6,
+      "unitPriceSek": 213.7,
+      "vatRate": 12,
+      "discountSek": 17.38
+    },
+    {
+      "line": 216,
+      "article": "Bensin 95",
+      "quantity": 3,
+      "unitPriceSek": 512.14,
+      "vatRate": 25,
+      "discountSek": 9.35
+    },
+    {
+      "line": 217,
+      "article": "P-avgift",
+      "quantity": 1,
+      "unitPriceSek": 253.93,
+      "vatRate": 25,
+      "discountSek": 9.63
+    },
+    {
+      "line": 218,
+      "article": "Mjölk",
+      "quantity": 1,
+      "unitPriceSek": 558.1,
+      "vatRate": 25,
+      "discountSek": 7.7
+    },
+    {
+      "line": 219,
+      "article": "Mjölk",
+      "quantity": 6,
+      "unitPriceSek": 95.8,
+      "vatRate": 25,
+      "discountSek": 12.15
+    },
+    {
+      "line": 220,
+      "article": "Kaffe",
+      "quantity": 6,
+      "unitPriceSek": 484.85,
+      "vatRate": 25,
+      "discountSek": 1.88
+    },
+    {
+      "line": 221,
+      "article": "P-avgift",
+      "quantity": 3,
+      "unitPriceSek": 74.5,
+      "vatRate": 6,
+      "discountSek": 17.89
+    }
+  ]
+}

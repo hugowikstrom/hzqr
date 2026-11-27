@@ -1,0 +1,27 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "9MKYGW",
+  "typ": "contract-purchase-l",
+  "namn": "contract-purchase-l",
+  "beskrivning": "Catalogue type contract-purchase-l",
+  "kodek": "B",
+  "schema": null,
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 32768
+    }
+  ],
+  "matt": {
+    "halletByte": 1420,
+    "kanonByte": 1404,
+    "utanOrdbokByte": 1995,
+    "originalByte": 10678
+  },
+  "skapad": "2026-11-27"
+}

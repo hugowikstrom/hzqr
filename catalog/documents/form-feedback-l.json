@@ -1,0 +1,570 @@
+{
+  "formId": "FRM-7017",
+  "kind": "feedback",
+  "title": "Kommentar förslag giltig hantering avstämning resurser.",
+  "version": "4.7",
+  "submittedAt": "2026-06-18T11:50:00Z",
+  "type": "form-feedback-l",
+  "fields": [
+    {
+      "name": "field_1",
+      "label": "Bilaga uppföljning användning gäller avstämning kommentar.",
+      "type": "select",
+      "required": true,
+      "options": [],
+      "value": null
+    },
+    {
+      "name": "field_2",
+      "label": "Kvalitet underlag.",
+      "type": "scale",
+      "required": false,
+      "options": [
+        "ja",
+        "nej",
+        "annat",
+        "kanske"
+      ],
+      "value": 4
+    },
+    {
+      "name": "field_3",
+      "label": "Tillsammans ersätter rapport åtgärd.",
+      "type": "select",
+      "required": false,
+      "options": [
+        "nej",
+        "annat",
+        "ja"
+      ],
+      "value": "Tidplan kvalitet."
+    },
+    {
+      "name": "field_4",
+      "label": "Villkor ersätter.",
+      "type": "checkbox",
+      "required": false,
+      "options": [
+        "vet ej",
+        "nej"
+      ],
+      "value": "Tidplan."
+    },
+    {
+      "name": "field_5",
+      "label": "Sammanfattning ersätter leverans uppföljning projekt gäller.",
+      "type": "checkbox",
+      "required": false,
+      "options": [
+        "annat",
+        "ja",
+        "nej"
+      ],
+      "value": 1
+    },
+    {
+      "name": "field_6",
+      "label": "Arbete undantag sammanfattning.",
+      "type": "date",
+      "required": true,
+      "options": [
+        "nej",
+        "vet ej",
+        "ja",
+        "kanske"
+      ],
+      "value": 1
+    },
+    {
+      "name": "field_7",
+      "label": "Avstämning granskning.",
+      "type": "date",
+      "required": false,
+      "options": [],
+      "value": "Ansvarig."
+    },
+    {
+      "name": "field_8",
+      "label": "Ingår resurser.",
+      "type": "number",
+      "required": false,
+      "options": [
+        "kanske"
+      ],
+      "value": "Ansvarig arbete."
+    },
+    {
+      "name": "field_9",
+      "label": "Arbete hantering användning kommentar undantag.",
+      "type": "date",
+      "required": true,
+      "options": [],
+      "value": true
+    },
+    {
+      "name": "field_10",
+      "label": "Kommentar status undantag sammanfattning projekt hantering.",
+      "type": "number",
+      "required": true,
+      "options": [
+        "ja",
+        "kanske",
+        "vet ej",
+        "annat"
+      ],
+      "value": true
+    },
+    {
+      "name": "field_11",
+      "label": "Tidplan underlag kommentar.",
+      "type": "number",
+      "required": false,
+      "options": [
+        "nej",
+        "ja"
+      ],
+      "value": true
+    },
+    {
+      "name": "field_12",
+      "label": "Resurser ansvarig projekt ersätter åtgärd.",
+      "type": "checkbox",
+      "required": true,
+      "options": [
+        "nej"
+      ],
+      "value": "Underlag förslag."
+    },
+    {
+      "name": "field_13",
+      "label": "Avstämning omfattar underlag förslag granskning.",
+      "type": "checkbox",
+      "required": false,
+      "options": [
+        "vet ej"
+      ],
+      "value": "Giltig avstämning."
+    },
+    {
+      "name": "field_14",
+      "label": "Giltig omfattar.",
+      "type": "select",
+      "required": true,
+      "options": [
+        "vet ej",
+        "ja"
+      ],
+      "value": true
+    },
+    {
+      "name": "field_15",
+      "label": "Granskning granskning kvalitet status.",
+      "type": "select",
+      "required": true,
+      "options": [
+        "nej",
+        "annat",
+        "ja",
+        "kanske"
+      ],
+      "value": true
+    },
+    {
+      "name": "field_16",
+      "label": "Leverans ansvarig användning undantag ingår förvaring.",
+      "type": "scale",
+      "required": false,
+      "options": [],
+      "value": 2
+    },
+    {
+      "name": "field_17",
+      "label": "Åtgärd tidplan arbete.",
+      "type": "date",
+      "required": true,
+      "options": [
+        "nej",
+        "annat",
+        "kanske"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_18",
+      "label": "Ersätter tidplan giltig.",
+      "type": "number",
+      "required": true,
+      "options": [
+        "annat"
+      ],
+      "value": "Rapport giltig villkor."
+    },
+    {
+      "name": "field_19",
+      "label": "Avstämning status ersätter.",
+      "type": "scale",
+      "required": true,
+      "options": [
+        "kanske",
+        "nej"
+      ],
+      "value": 1
+    },
+    {
+      "name": "field_20",
+      "label": "Rapport användning resurser.",
+      "type": "select",
+      "required": false,
+      "options": [],
+      "value": true
+    },
+    {
+      "name": "field_21",
+      "label": "Åtgärd omfattar gäller.",
+      "type": "checkbox",
+      "required": false,
+      "options": [
+        "nej"
+      ],
+      "value": 5
+    },
+    {
+      "name": "field_22",
+      "label": "Kommentar sammanfattning förvaring arbete.",
+      "type": "date",
+      "required": true,
+      "options": [],
+      "value": 1
+    },
+    {
+      "name": "field_23",
+      "label": "Avstämning tidplan.",
+      "type": "date",
+      "required": false,
+      "options": [
+        "kanske",
+        "annat",
+        "vet ej"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_24",
+      "label": "Granskning arbete förvaring avstämning.",
+      "type": "number",
+      "required": true,
+      "options": [
+        "annat",
+        "vet ej",
+        "kanske",
+        "ja"
+      ],
+      "value": true
+    },
+    {
+      "name": "field_25",
+      "label": "Användning ersätter arbete.",
+      "type": "text",
+      "required": true,
+      "options": [
+        "ja",
+        "annat"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_26",
+      "label": "Omfattar status resurser uppföljning.",
+      "type": "select",
+      "required": true,
+      "options": [
+        "kanske",
+        "nej",
+        "vet ej"
+      ],
+      "value": "Arbete avstämning rapport hantering."
+    },
+    {
+      "name": "field_27",
+      "label": "Villkor giltig gäller uppföljning.",
+      "type": "date",
+      "required": false,
+      "options": [
+        "vet ej",
+        "ja",
+        "annat"
+      ],
+      "value": true
+    },
+    {
+      "name": "field_28",
+      "label": "Avstämning arbete underlag planering hantering.",
+      "type": "number",
+      "required": false,
+      "options": [
+        "vet ej",
+        "kanske",
+        "nej"
+      ],
+      "value": 2
+    },
+    {
+      "name": "field_29",
+      "label": "Resurser granskning.",
+      "type": "text",
+      "required": true,
+      "options": [
+        "annat"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_30",
+      "label": "Förslag rapport.",
+      "type": "scale",
+      "required": false,
+      "options": [
+        "vet ej",
+        "ja",
+        "nej"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_31",
+      "label": "Planering åtgärd omfattar granskning.",
+      "type": "scale",
+      "required": false,
+      "options": [],
+      "value": true
+    },
+    {
+      "name": "field_32",
+      "label": "Uppföljning uppföljning.",
+      "type": "checkbox",
+      "required": false,
+      "options": [
+        "annat",
+        "nej"
+      ],
+      "value": "Tillsammans."
+    },
+    {
+      "name": "field_33",
+      "label": "Omfattar villkor underlag förvaring villkor omfattar.",
+      "type": "scale",
+      "required": false,
+      "options": [
+        "kanske",
+        "ja",
+        "vet ej"
+      ],
+      "value": "Hantering avstämning kvalitet ansvarig."
+    },
+    {
+      "name": "field_34",
+      "label": "Tillsammans projekt ersätter villkor förslag underlag.",
+      "type": "checkbox",
+      "required": true,
+      "options": [
+        "kanske",
+        "annat"
+      ],
+      "value": "Hantering arbete."
+    },
+    {
+      "name": "field_35",
+      "label": "Användning bilaga ingår åtgärd sammanfattning tillsammans.",
+      "type": "checkbox",
+      "required": false,
+      "options": [
+        "annat",
+        "vet ej"
+      ],
+      "value": 5
+    },
+    {
+      "name": "field_36",
+      "label": "Avstämning projekt ingår omfattar gäller villkor.",
+      "type": "text",
+      "required": true,
+      "options": [],
+      "value": null
+    },
+    {
+      "name": "field_37",
+      "label": "Projekt kvalitet ansvarig.",
+      "type": "number",
+      "required": false,
+      "options": [
+        "ja",
+        "kanske"
+      ],
+      "value": "Förslag användning."
+    },
+    {
+      "name": "field_38",
+      "label": "Status omfattar kvalitet tidplan bilaga.",
+      "type": "checkbox",
+      "required": true,
+      "options": [
+        "kanske",
+        "ja",
+        "nej",
+        "annat"
+      ],
+      "value": true
+    },
+    {
+      "name": "field_39",
+      "label": "Omfattar status förslag bilaga villkor hantering.",
+      "type": "checkbox",
+      "required": false,
+      "options": [
+        "kanske",
+        "nej",
+        "vet ej"
+      ],
+      "value": "Omfattar tillsammans ersätter."
+    },
+    {
+      "name": "field_40",
+      "label": "Bilaga villkor rapport.",
+      "type": "text",
+      "required": true,
+      "options": [],
+      "value": 2
+    },
+    {
+      "name": "field_41",
+      "label": "Leverans planering undantag omfattar.",
+      "type": "date",
+      "required": true,
+      "options": [
+        "vet ej",
+        "annat",
+        "nej"
+      ],
+      "value": "Status granskning hantering."
+    },
+    {
+      "name": "field_42",
+      "label": "Omfattar underlag resurser gäller omfattar tidplan.",
+      "type": "checkbox",
+      "required": true,
+      "options": [
+        "annat",
+        "ja",
+        "kanske"
+      ],
+      "value": 1
+    },
+    {
+      "name": "field_43",
+      "label": "Tillsammans bilaga åtgärd rapport rapport.",
+      "type": "date",
+      "required": true,
+      "options": [
+        "vet ej",
+        "nej"
+      ],
+      "value": true
+    },
+    {
+      "name": "field_44",
+      "label": "Villkor användning förslag bilaga kvalitet.",
+      "type": "number",
+      "required": false,
+      "options": [
+        "annat",
+        "ja"
+      ],
+      "value": 3
+    },
+    {
+      "name": "field_45",
+      "label": "Hantering ansvarig underlag bilaga.",
+      "type": "number",
+      "required": true,
+      "options": [
+        "kanske"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_46",
+      "label": "Ansvarig underlag villkor sammanfattning ingår.",
+      "type": "number",
+      "required": false,
+      "options": [],
+      "value": "Undantag förvaring."
+    },
+    {
+      "name": "field_47",
+      "label": "Villkor underlag ansvarig gäller gäller.",
+      "type": "checkbox",
+      "required": false,
+      "options": [],
+      "value": 5
+    },
+    {
+      "name": "field_48",
+      "label": "Förslag rapport rapport granskning omfattar gäller.",
+      "type": "date",
+      "required": true,
+      "options": [
+        "vet ej",
+        "kanske",
+        "ja"
+      ],
+      "value": true
+    },
+    {
+      "name": "field_49",
+      "label": "Underlag ingår förslag avstämning användning.",
+      "type": "select",
+      "required": false,
+      "options": [
+        "annat",
+        "vet ej"
+      ],
+      "value": true
+    },
+    {
+      "name": "field_50",
+      "label": "Planering arbete arbete villkor.",
+      "type": "text",
+      "required": false,
+      "options": [
+        "vet ej",
+        "ja"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_51",
+      "label": "Status förslag undantag status.",
+      "type": "date",
+      "required": true,
+      "options": [
+        "nej",
+        "vet ej",
+        "ja",
+        "kanske"
+      ],
+      "value": "Förslag avstämning."
+    },
+    {
+      "name": "field_52",
+      "label": "Ansvarig arbete sammanfattning.",
+      "type": "select",
+      "required": false,
+      "options": [
+        "vet ej",
+        "ja",
+        "nej"
+      ],
+      "value": 5
+    }
+  ]
+}

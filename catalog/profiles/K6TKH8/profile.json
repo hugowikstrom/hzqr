@@ -1,0 +1,96 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "K6TKH8",
+  "typ": "checklist-handover-s",
+  "namn": "checklist-handover-s",
+  "beskrivning": "Catalogue type checklist-handover-s",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "checklistId",
+        "typ": "monster",
+        "monster": "CHK-{tal}"
+      },
+      {
+        "namn": "kind",
+        "typ": "enum",
+        "tabell": [
+          "handover"
+        ]
+      },
+      {
+        "namn": "performedBy",
+        "typ": "str"
+      },
+      {
+        "namn": "performedAt",
+        "typ": "datumMin"
+      },
+      {
+        "namn": "site",
+        "typ": "str"
+      },
+      {
+        "namn": "signedOff",
+        "typ": "bool"
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "checklist-handover-s"
+        ]
+      },
+      {
+        "namn": "checks",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "no",
+            "typ": "int"
+          },
+          {
+            "namn": "item",
+            "typ": "str"
+          },
+          {
+            "namn": "status",
+            "typ": "enum",
+            "tabell": [
+              "anmärkning",
+              "ej tillämpligt",
+              "ok"
+            ]
+          },
+          {
+            "namn": "comment",
+            "typ": "str"
+          },
+          {
+            "namn": "photoRequired",
+            "typ": "bool"
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 2457
+    }
+  ],
+  "matt": {
+    "halletByte": 136,
+    "kanonByte": 163,
+    "utanOrdbokByte": 404,
+    "originalByte": 1005
+  },
+  "skapad": "2026-11-27"
+}

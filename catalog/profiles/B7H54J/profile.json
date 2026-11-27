@@ -1,0 +1,113 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "B7H54J",
+  "typ": "inventory-location-m",
+  "namn": "inventory-location-m",
+  "beskrivning": "Catalogue type inventory-location-m",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "warehouse",
+        "typ": "monster",
+        "monster": "Nattviken Lager {tal}"
+      },
+      {
+        "namn": "view",
+        "typ": "enum",
+        "tabell": [
+          "location"
+        ]
+      },
+      {
+        "namn": "countedAt",
+        "typ": "datumMin"
+      },
+      {
+        "namn": "countedBy",
+        "typ": "str"
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "inventory-location-m"
+        ]
+      },
+      {
+        "namn": "items",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "sku",
+            "typ": "enum",
+            "tabell": [
+              "SKU-10000",
+              "SKU-10001",
+              "SKU-10002",
+              "SKU-10003",
+              "SKU-10004",
+              "SKU-10005",
+              "SKU-10006",
+              "SKU-10007",
+              "SKU-10008",
+              "SKU-10009",
+              "SKU-10010",
+              "SKU-10011",
+              "SKU-10012",
+              "SKU-10013",
+              "SKU-10014",
+              "SKU-10015",
+              "SKU-10016",
+              "SKU-10017",
+              "SKU-10018",
+              "SKU-10019",
+              "SKU-10020",
+              "SKU-10021",
+              "SKU-10022",
+              "SKU-10023"
+            ]
+          },
+          {
+            "namn": "name",
+            "typ": "str"
+          },
+          {
+            "namn": "shelf",
+            "typ": "str"
+          },
+          {
+            "namn": "quantity",
+            "typ": "int"
+          },
+          {
+            "namn": "unitCostSek",
+            "typ": "decimal2"
+          },
+          {
+            "namn": "batch",
+            "typ": "str"
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 4895
+    }
+  ],
+  "matt": {
+    "halletByte": 305,
+    "kanonByte": 313,
+    "utanOrdbokByte": 556,
+    "originalByte": 2644
+  },
+  "skapad": "2026-11-27"
+}

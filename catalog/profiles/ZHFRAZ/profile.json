@@ -1,0 +1,27 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "ZHFRAZ",
+  "typ": "report-audit-s",
+  "namn": "report-audit-s",
+  "beskrivning": "Catalogue type report-audit-s",
+  "kodek": "B",
+  "schema": null,
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 5433
+    }
+  ],
+  "matt": {
+    "halletByte": 222,
+    "kanonByte": 211,
+    "utanOrdbokByte": 471,
+    "originalByte": 1243
+  },
+  "skapad": "2026-11-27"
+}

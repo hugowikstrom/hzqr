@@ -1,0 +1,18 @@
+{
+  "source": "nattviken-security",
+  "host": "aix-pro",
+  "format": "json-lines",
+  "from": "2026-07-13T10:08:00Z",
+  "to": "2026-12-13T05:01:00Z",
+  "type": "log-security-xs",
+  "entries": [
+    {
+      "ts": "2026-03-10T22:13:00Z",
+      "level": "ERROR",
+      "actor": "system",
+      "message": "Avstämning ansvarig projekt projekt hantering.",
+      "durationMs": 479,
+      "correlationId": "f976bd16c1f3bbe4"
+    }
+  ]
+}

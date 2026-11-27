@@ -1,0 +1,198 @@
+{
+  "repository": "hugowikstrom/hzqr",
+  "branch": "master",
+  "commits": [
+    {
+      "sha": "66770e56e1e8636b10434470a0be9def585f4617",
+      "author": {
+        "name": "Sixten Gustafsson",
+        "email": "dev@example.se"
+      },
+      "date": "2026-11-14T09:19:00Z",
+      "message": "Refactor schema suggestion",
+      "filesChanged": 2,
+      "insertions": 124,
+      "deletions": 11
+    },
+    {
+      "sha": "fe45aae42c13deec734ede1aff6838ba95fe87e8",
+      "author": {
+        "name": "Emil Jonsson",
+        "email": "dev@example.se"
+      },
+      "date": "2026-10-18T02:07:00Z",
+      "message": "Add dictionary versioning",
+      "filesChanged": 6,
+      "insertions": 137,
+      "deletions": 99
+    },
+    {
+      "sha": "443c05075e1e1c3a0de838cd9ff512d85e744ca4",
+      "author": {
+        "name": "Sara Holm",
+        "email": "dev@example.se"
+      },
+      "date": "2026-11-18T14:43:00Z",
+      "message": "Fix the Base45 decoder",
+      "filesChanged": 1,
+      "insertions": 135,
+      "deletions": 14
+    },
+    {
+      "sha": "9d97d907f38a19c451016db2354b45d85f2105d5",
+      "author": {
+        "name": "Eva Svensson",
+        "email": "dev@example.se"
+      },
+      "date": "2026-02-03T05:51:00Z",
+      "message": "Harden the Base45 decoder",
+      "filesChanged": 5,
+      "insertions": 46,
+      "deletions": 41
+    },
+    {
+      "sha": "a15c8c0204e1ef50f649fac9e5830b7227212e53",
+      "author": {
+        "name": "Erik Holm",
+        "email": "dev@example.se"
+      },
+      "date": "2026-09-15T02:43:00Z",
+      "message": "Simplify profile export",
+      "filesChanged": 9,
+      "insertions": 211,
+      "deletions": 13
+    },
+    {
+      "sha": "1bb5a2b1f802175a3c10c066818d030329bec85e",
+      "author": {
+        "name": "Gustav Jonsson",
+        "email": "dev@example.se"
+      },
+      "date": "2026-08-12T13:55:00Z",
+      "message": "Refactor the C++ CLI",
+      "filesChanged": 5,
+      "insertions": 56,
+      "deletions": 119
+    },
+    {
+      "sha": "0cdebf79cf470373c26a70c0c3e74eca8a462bc8",
+      "author": {
+        "name": "Axel Berg",
+        "email": "dev@example.se"
+      },
+      "date": "2026-09-10T11:20:00Z",
+      "message": "Document profile export",
+      "filesChanged": 9,
+      "insertions": 146,
+      "deletions": 83
+    },
+    {
+      "sha": "18eb7932f92aef1f0d1558c2348f5feea4e5b284",
+      "author": {
+        "name": "Maria Nilsson",
+        "email": "dev@example.se"
+      },
+      "date": "2026-05-15T22:25:00Z",
+      "message": "Add dictionary versioning",
+      "filesChanged": 6,
+      "insertions": 108,
+      "deletions": 16
+    },
+    {
+      "sha": "d37aadc8c1ccd8559095bcef0d2f81d285abbf4f",
+      "author": {
+        "name": "Johan Persson",
+        "email": "dev@example.se"
+      },
+      "date": "2026-09-06T11:39:00Z",
+      "message": "Harden schema suggestion",
+      "filesChanged": 1,
+      "insertions": 211,
+      "deletions": 10
+    },
+    {
+      "sha": "c864582eb715d886cbbf444b233c6edd234f5eab",
+      "author": {
+        "name": "Elin Jonsson",
+        "email": "dev@example.se"
+      },
+      "date": "2026-09-10T23:56:00Z",
+      "message": "Fix the C++ CLI",
+      "filesChanged": 5,
+      "insertions": 192,
+      "deletions": 97
+    },
+    {
+      "sha": "2f196ee165da208c8c52fc8f6ff99dea5dbc406c",
+      "author": {
+        "name": "Maja Olsson",
+        "email": "dev@example.se"
+      },
+      "date": "2026-08-14T18:11:00Z",
+      "message": "Harden the Base45 decoder",
+      "filesChanged": 8,
+      "insertions": 213,
+      "deletions": 90
+    },
+    {
+      "sha": "787af508b56be3f14da3a60195b4ff31f9468a12",
+      "author": {
+        "name": "Tove Berg",
+        "email": "dev@example.se"
+      },
+      "date": "2026-03-19T18:35:00Z",
+      "message": "Document schema suggestion",
+      "filesChanged": 1,
+      "insertions": 219,
+      "deletions": 73
+    },
+    {
+      "sha": "f00e43fbd2519de089cf765fa08b824ee00f0a59",
+      "author": {
+        "name": "Emil Jonsson",
+        "email": "dev@example.se"
+      },
+      "date": "2026-01-22T17:29:00Z",
+      "message": "Document error messages",
+      "filesChanged": 8,
+      "insertions": 129,
+      "deletions": 24
+    },
+    {
+      "sha": "cd325e4170412e919ad357e322077bd8285927b2",
+      "author": {
+        "name": "Lars Andersson",
+        "email": "dev@example.se"
+      },
+      "date": "2026-09-18T08:12:00Z",
+      "message": "Simplify the C++ CLI",
+      "filesChanged": 6,
+      "insertions": 32,
+      "deletions": 7
+    },
+    {
+      "sha": "ae80952d71c2f043586152e64e5c4ccfc8b42bf0",
+      "author": {
+        "name": "Per Karlsson",
+        "email": "dev@example.se"
+      },
+      "date": "2026-01-11T22:07:00Z",
+      "message": "Simplify the C++ CLI",
+      "filesChanged": 2,
+      "insertions": 35,
+      "deletions": 72
+    },
+    {
+      "sha": "4e6a6dae5f96326f1683ee19257366e84bceee20",
+      "author": {
+        "name": "Sixten Sandberg",
+        "email": "dev@example.se"
+      },
+      "date": "2026-01-10T17:40:00Z",
+      "message": "Harden error messages",
+      "filesChanged": 8,
+      "insertions": 125,
+      "deletions": 7
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "bookingReference": "QR7K2M",
+  "status": "confirmed",
+  "booked": "2026-09-09T11:39:00Z",
+  "passengers": [
+    {
+      "firstName": "Linnea",
+      "lastName": "Olsson",
+      "type": "adult",
+      "seat": "1C",
+      "baggage": {
+        "checkedKg": 23,
+        "cabinKg": 8
+      }
+    },
+    {
+      "firstName": "Nils",
+      "lastName": "Berg",
+      "type": "adult",
+      "seat": "24E",
+      "baggage": {
+        "checkedKg": 23,
+        "cabinKg": 8
+      }
+    },
+    {
+      "firstName": "Hugo",
+      "lastName": "Nilsson",
+      "type": "adult",
+      "seat": "4D",
+      "baggage": {
+        "checkedKg": 23,
+        "cabinKg": 8
+      }
+    }
+  ],
+  "segments": [
+    {
+      "flightNumber": "SK1234",
+      "carrier": "SAS",
+      "from": {
+        "iata": "ADL",
+        "name": "Höga Kusten Airport",
+        "terminal": "1"
+      },
+      "to": {
+        "iata": "ARN",
+        "name": "Stockholm Arlanda",
+        "terminal": "4"
+      },
+      "departure": "2026-02-05T02:38:00Z",
+      "arrival": "2026-02-17T13:21:00Z",
+      "aircraft": "CRJ900",
+      "durationMinutes": 65
+    },
+    {
+      "flightNumber": "SK2567",
+      "carrier": "SAS",
+      "from": {
+        "iata": "ARN",
+        "name": "Stockholm Arlanda",
+        "terminal": "5"
+      },
+      "to": {
+        "iata": "CPH",
+        "name": "København Kastrup",
+        "terminal": "3"
+      },
+      "departure": "2026-12-10T22:17:00Z",
+      "arrival": "2026-10-05T03:57:00Z",
+      "aircraft": "A320neo",
+      "durationMinutes": 80
+    }
+  ],
+  "fare": {
+    "baseSek": 2840.0,
+    "taxesSek": 612.0,
+    "totalSek": 3452.0,
+    "class": "economy",
+    "refundable": false
+  }
+}

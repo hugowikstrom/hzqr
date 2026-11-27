@@ -1,0 +1,101 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "8NJ3W5",
+  "typ": "program-school-s",
+  "namn": "program-school-s",
+  "beskrivning": "Catalogue type program-school-s",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "event",
+        "typ": "monster",
+        "monster": "Nattviken School {tal}"
+      },
+      {
+        "namn": "venue",
+        "typ": "str"
+      },
+      {
+        "namn": "city",
+        "typ": "enum",
+        "tabell": [
+          "Härnösand"
+        ]
+      },
+      {
+        "namn": "startDate",
+        "typ": "str"
+      },
+      {
+        "namn": "endDate",
+        "typ": "str"
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "program-school-s"
+        ]
+      },
+      {
+        "namn": "sessions",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "slot",
+            "typ": "int"
+          },
+          {
+            "namn": "title",
+            "typ": "str"
+          },
+          {
+            "namn": "speaker",
+            "typ": "str"
+          },
+          {
+            "namn": "room",
+            "typ": "enum",
+            "tabell": [
+              "Foajén",
+              "Sal A",
+              "Sal B",
+              "Stora salen"
+            ]
+          },
+          {
+            "namn": "start",
+            "typ": "str"
+          },
+          {
+            "namn": "durationMinutes",
+            "typ": "int"
+          },
+          {
+            "namn": "abstract",
+            "typ": "str"
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 3392
+    }
+  ],
+  "matt": {
+    "halletByte": 167,
+    "kanonByte": 167,
+    "utanOrdbokByte": 449,
+    "originalByte": 973
+  },
+  "skapad": "2026-11-27"
+}

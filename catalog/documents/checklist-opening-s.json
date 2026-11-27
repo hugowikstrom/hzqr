@@ -1,0 +1,53 @@
+{
+  "checklistId": "CHK-2341",
+  "kind": "opening",
+  "performedBy": "Tove Lundqvist",
+  "performedAt": "2026-05-11T09:47:00Z",
+  "site": "Kontoret",
+  "signedOff": false,
+  "type": "checklist-opening-s",
+  "checks": [
+    {
+      "no": 1,
+      "item": "Ingår förslag projekt.",
+      "status": "anmärkning",
+      "comment": null,
+      "photoRequired": false
+    },
+    {
+      "no": 2,
+      "item": "Förslag förvaring gäller projekt förvaring ansvarig status ansvarig.",
+      "status": "ej tillämpligt",
+      "comment": null,
+      "photoRequired": false
+    },
+    {
+      "no": 3,
+      "item": "Förslag uppföljning undantag villkor ansvarig undantag tidplan sammanfattning uppföljning.",
+      "status": "ok",
+      "comment": null,
+      "photoRequired": false
+    },
+    {
+      "no": 4,
+      "item": "Tillsammans ingår ansvarig kvalitet.",
+      "status": "ok",
+      "comment": "Giltig tillsammans avstämning arbete rapport ersätter status.",
+      "photoRequired": false
+    },
+    {
+      "no": 5,
+      "item": "Användning åtgärd arbete.",
+      "status": "ok",
+      "comment": null,
+      "photoRequired": false
+    },
+    {
+      "no": 6,
+      "item": "Projekt gäller arbete kvalitet ersätter sammanfattning.",
+      "status": "ok",
+      "comment": "Giltig bilaga åtgärd arbete status omfattar ersätter rapport leverans rapport sammanfattning projekt.",
+      "photoRequired": true
+    }
+  ]
+}

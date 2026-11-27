@@ -1,0 +1,129 @@
+{
+  "documentType": "payment-instruction",
+  "method": "bankgiro",
+  "payee": {
+    "name": "Nattviken Teknik AB",
+    "orgNumber": "556677-8899",
+    "vatNumber": "SE556677889901"
+  },
+  "reference": "OCR1313831084",
+  "currency": "SEK",
+  "issued": "2026-07-07",
+  "dueDate": "2026-07-14",
+  "totalSek": 31137.74,
+  "type": "payment-bankgiro-m",
+  "instructions": [
+    {
+      "step": 1,
+      "instruction": "Hantering arbete kvalitet underlag villkor kommentar granskning planering omfattar uppföljning.",
+      "field": "meddelande",
+      "value": "291-7465",
+      "mandatory": true
+    },
+    {
+      "step": 2,
+      "instruction": "Status tillsammans granskning bilaga gäller ansvarig arbete förslag ansvarig omfattar kommentar kvalitet rapport projekt åtgärd kvalitet.",
+      "field": "förfallodatum",
+      "value": "865-1673",
+      "mandatory": false
+    },
+    {
+      "step": 3,
+      "instruction": "Villkor kvalitet kvalitet sammanfattning status rapport.",
+      "field": "belopp",
+      "value": "158-7556",
+      "mandatory": true
+    },
+    {
+      "step": 4,
+      "instruction": "Kommentar villkor projekt giltig omfattar arbete kommentar hantering åtgärd.",
+      "field": "belopp",
+      "value": "345-8818",
+      "mandatory": true
+    },
+    {
+      "step": 5,
+      "instruction": "Kommentar bilaga sammanfattning status användning gäller villkor granskning status resurser förslag underlag användning sammanfattning underlag omfattar.",
+      "field": "belopp",
+      "value": "148-9850",
+      "mandatory": true
+    },
+    {
+      "step": 6,
+      "instruction": "Villkor förvaring gäller ansvarig ingår underlag resurser gäller resurser rapport ansvarig leverans projekt villkor.",
+      "field": "mottagare",
+      "value": "969-4893",
+      "mandatory": false
+    },
+    {
+      "step": 7,
+      "instruction": "Arbete ersätter sammanfattning undantag ansvarig ingår rapport tidplan rapport rapport kommentar undantag kommentar tidplan villkor uppföljning.",
+      "field": "mottagare",
+      "value": "368-9579",
+      "mandatory": false
+    },
+    {
+      "step": 8,
+      "instruction": "Projekt kommentar gäller kommentar resurser användning giltig.",
+      "field": "förfallodatum",
+      "value": "278-3247",
+      "mandatory": true
+    },
+    {
+      "step": 9,
+      "instruction": "Underlag status rapport underlag rapport förslag.",
+      "field": "belopp",
+      "value": "662-9915",
+      "mandatory": true
+    },
+    {
+      "step": 10,
+      "instruction": "Projekt uppföljning hantering ersätter gäller projekt förvaring planering.",
+      "field": "meddelande",
+      "value": "748-3268",
+      "mandatory": true
+    },
+    {
+      "step": 11,
+      "instruction": "Planering projekt leverans kvalitet förvaring resurser uppföljning.",
+      "field": "OCR",
+      "value": "584-5102",
+      "mandatory": true
+    },
+    {
+      "step": 12,
+      "instruction": "Förslag uppföljning ansvarig kommentar ansvarig projekt bilaga planering rapport uppföljning åtgärd ansvarig resurser avstämning uppföljning.",
+      "field": "OCR",
+      "value": "236-1746",
+      "mandatory": false
+    },
+    {
+      "step": 13,
+      "instruction": "Planering omfattar villkor ingår resurser ingår tidplan hantering hantering granskning resurser ansvarig projekt rapport gäller.",
+      "field": "OCR",
+      "value": "885-3924",
+      "mandatory": true
+    },
+    {
+      "step": 14,
+      "instruction": "Rapport resurser granskning status ansvarig underlag kommentar leverans projekt ersätter avstämning resurser.",
+      "field": "meddelande",
+      "value": "672-2233",
+      "mandatory": false
+    },
+    {
+      "step": 15,
+      "instruction": "Villkor användning undantag uppföljning kvalitet kommentar kommentar kommentar förslag gäller kommentar status leverans.",
+      "field": "mottagare",
+      "value": "566-1059",
+      "mandatory": true
+    },
+    {
+      "step": 16,
+      "instruction": "Omfattar leverans avstämning undantag projekt underlag villkor planering ersätter.",
+      "field": "OCR",
+      "value": "469-2042",
+      "mandatory": true
+    }
+  ]
+}

@@ -1,0 +1,387 @@
+{
+  "calendar": "Nattviken drift",
+  "timezone": "Europe/Stockholm",
+  "events": [
+    {
+      "uid": "evt-5000@example.se",
+      "summary": "Besiktning",
+      "start": "2026-05-09T14:00:00Z",
+      "end": "2026-08-10T15:42:00Z",
+      "location": "Kundplats",
+      "attendees": [
+        "maja.johansson@example.se",
+        "maja.jonsson@example.se",
+        "sara.holm@example.se",
+        "sara.jonsson@example.se"
+      ],
+      "recurring": false,
+      "status": "tentative"
+    },
+    {
+      "uid": "evt-5001@example.se",
+      "summary": "Besiktning",
+      "start": "2026-09-14T01:08:00Z",
+      "end": "2026-07-18T17:01:00Z",
+      "location": "Teams",
+      "attendees": [
+        "maja.sandberg@example.se"
+      ],
+      "recurring": false,
+      "status": "tentative"
+    },
+    {
+      "uid": "evt-5002@example.se",
+      "summary": "Service",
+      "start": "2026-08-12T22:41:00Z",
+      "end": "2026-11-22T14:09:00Z",
+      "location": "Verkstaden",
+      "attendees": [
+        "sixten.lundqvist@example.se"
+      ],
+      "recurring": false,
+      "status": "tentative"
+    },
+    {
+      "uid": "evt-5003@example.se",
+      "summary": "Service",
+      "start": "2026-10-04T04:33:00Z",
+      "end": "2026-12-12T23:33:00Z",
+      "location": "Teams",
+      "attendees": [
+        "gustav.lindgren@example.se",
+        "sara.svensson@example.se"
+      ],
+      "recurring": false,
+      "status": "confirmed"
+    },
+    {
+      "uid": "evt-5004@example.se",
+      "summary": "Planering",
+      "start": "2026-07-12T08:18:00Z",
+      "end": "2026-09-01T23:39:00Z",
+      "location": "Mötesrum Vågen",
+      "attendees": [
+        "tove.persson@example.se",
+        "alva.eriksson@example.se",
+        "ingrid.sandberg@example.se",
+        "hugo.svensson@example.se"
+      ],
+      "recurring": false,
+      "status": "confirmed"
+    },
+    {
+      "uid": "evt-5005@example.se",
+      "summary": "Leveransmöte",
+      "start": "2026-03-18T16:34:00Z",
+      "end": "2026-04-26T03:38:00Z",
+      "location": "Teams",
+      "attendees": [
+        "lars.jonsson@example.se"
+      ],
+      "recurring": true,
+      "status": "confirmed"
+    },
+    {
+      "uid": "evt-5006@example.se",
+      "summary": "Backup-fönster",
+      "start": "2026-09-10T22:22:00Z",
+      "end": "2026-11-08T02:35:00Z",
+      "location": "Mötesrum Vågen",
+      "attendees": [
+        "emil.olsson@example.se",
+        "olof.lindgren@example.se",
+        "johan.sandberg@example.se"
+      ],
+      "recurring": true,
+      "status": "confirmed"
+    },
+    {
+      "uid": "evt-5007@example.se",
+      "summary": "Service",
+      "start": "2026-05-02T01:40:00Z",
+      "end": "2026-08-23T23:50:00Z",
+      "location": "Kundplats",
+      "attendees": [
+        "signe.andersson@example.se",
+        "lars.lindgren@example.se",
+        "anna.andersson@example.se"
+      ],
+      "recurring": false,
+      "status": "confirmed"
+    },
+    {
+      "uid": "evt-5008@example.se",
+      "summary": "Backup-fönster",
+      "start": "2026-07-01T09:55:00Z",
+      "end": "2026-09-13T07:55:00Z",
+      "location": "Mötesrum Vågen",
+      "attendees": [
+        "erik.johansson@example.se",
+        "eva.johansson@example.se",
+        "elin.forsberg@example.se",
+        "sara.olsson@example.se"
+      ],
+      "recurring": true,
+      "status": "confirmed"
+    },
+    {
+      "uid": "evt-5009@example.se",
+      "summary": "Service",
+      "start": "2026-03-24T13:10:00Z",
+      "end": "2026-05-21T06:24:00Z",
+      "location": "Teams",
+      "attendees": [
+        "sixten.sandberg@example.se",
+        "olof.persson@example.se",
+        "axel.forsberg@example.se"
+      ],
+      "recurring": false,
+      "status": "confirmed"
+    },
+    {
+      "uid": "evt-5010@example.se",
+      "summary": "Besiktning",
+      "start": "2026-02-05T23:18:00Z",
+      "end": "2026-11-14T21:54:00Z",
+      "location": "Teams",
+      "attendees": [
+        "birger.sandberg@example.se",
+        "linnea.pettersson@example.se"
+      ],
+      "recurring": true,
+      "status": "confirmed"
+    },
+    {
+      "uid": "evt-5011@example.se",
+      "summary": "Besiktning",
+      "start": "2026-01-19T10:40:00Z",
+      "end": "2026-02-09T21:23:00Z",
+      "location": "Mötesrum Vågen",
+      "attendees": [
+        "astrid.svensson@example.se",
+        "eva.nilsson@example.se"
+      ],
+      "recurring": true,
+      "status": "confirmed"
+    },
+    {
+      "uid": "evt-5012@example.se",
+      "summary": "Avstämning",
+      "start": "2026-12-25T16:32:00Z",
+      "end": "2026-06-24T14:44:00Z",
+      "location": "Verkstaden",
+      "attendees": [
+        "signe.persson@example.se",
+        "astrid.jonsson@example.se"
+      ],
+      "recurring": false,
+      "status": "confirmed"
+    },
+    {
+      "uid": "evt-5013@example.se",
+      "summary": "Avstämning",
+      "start": "2026-12-03T10:01:00Z",
+      "end": "2026-11-23T20:01:00Z",
+      "location": "Teams",
+      "attendees": [
+        "birger.andersson@example.se",
+        "linnea.gustafsson@example.se",
+        "sara.larsson@example.se"
+      ],
+      "recurring": true,
+      "status": "tentative"
+    },
+    {
+      "uid": "evt-5014@example.se",
+      "summary": "Service",
+      "start": "2026-06-15T04:27:00Z",
+      "end": "2026-12-06T09:44:00Z",
+      "location": "Teams",
+      "attendees": [
+        "lars.pettersson@example.se",
+        "per.persson@example.se"
+      ],
+      "recurring": false,
+      "status": "tentative"
+    },
+    {
+      "uid": "evt-5015@example.se",
+      "summary": "Leveransmöte",
+      "start": "2026-03-08T15:09:00Z",
+      "end": "2026-01-07T01:41:00Z",
+      "location": "Verkstaden",
+      "attendees": [
+        "gustav.gustafsson@example.se",
+        "sixten.lundqvist@example.se",
+        "lars.larsson@example.se"
+      ],
+      "recurring": false,
+      "status": "tentative"
+    },
+    {
+      "uid": "evt-5016@example.se",
+      "summary": "Backup-fönster",
+      "start": "2026-08-19T08:21:00Z",
+      "end": "2026-08-03T12:56:00Z",
+      "location": "Kundplats",
+      "attendees": [
+        "ingrid.pettersson@example.se"
+      ],
+      "recurring": true,
+      "status": "tentative"
+    },
+    {
+      "uid": "evt-5017@example.se",
+      "summary": "Service",
+      "start": "2026-05-23T03:15:00Z",
+      "end": "2026-04-07T05:46:00Z",
+      "location": "Mötesrum Vågen",
+      "attendees": [
+        "signe.lindgren@example.se",
+        "maja.pettersson@example.se",
+        "johan.pettersson@example.se",
+        "hugo.holm@example.se"
+      ],
+      "recurring": false,
+      "status": "tentative"
+    },
+    {
+      "uid": "evt-5018@example.se",
+      "summary": "Backup-fönster",
+      "start": "2026-03-04T12:19:00Z",
+      "end": "2026-08-06T16:18:00Z",
+      "location": "Mötesrum Vågen",
+      "attendees": [
+        "johan.karlsson@example.se",
+        "ingrid.nilsson@example.se",
+        "astrid.persson@example.se",
+        "karin.forsberg@example.se"
+      ],
+      "recurring": false,
+      "status": "confirmed"
+    },
+    {
+      "uid": "evt-5019@example.se",
+      "summary": "Besiktning",
+      "start": "2026-09-08T16:59:00Z",
+      "end": "2026-11-04T04:11:00Z",
+      "location": "Verkstaden",
+      "attendees": [
+        "sara.jonsson@example.se"
+      ],
+      "recurring": false,
+      "status": "confirmed"
+    },
+    {
+      "uid": "evt-5020@example.se",
+      "summary": "Backup-fönster",
+      "start": "2026-11-18T20:55:00Z",
+      "end": "2026-02-24T18:22:00Z",
+      "location": "Verkstaden",
+      "attendees": [
+        "maria.svensson@example.se",
+        "axel.andersson@example.se"
+      ],
+      "recurring": false,
+      "status": "tentative"
+    },
+    {
+      "uid": "evt-5021@example.se",
+      "summary": "Service",
+      "start": "2026-11-11T19:26:00Z",
+      "end": "2026-06-17T23:55:00Z",
+      "location": "Mötesrum Vågen",
+      "attendees": [
+        "karin.forsberg@example.se",
+        "ingrid.eriksson@example.se"
+      ],
+      "recurring": false,
+      "status": "tentative"
+    },
+    {
+      "uid": "evt-5022@example.se",
+      "summary": "Service",
+      "start": "2026-06-28T16:07:00Z",
+      "end": "2026-12-16T21:29:00Z",
+      "location": "Kundplats",
+      "attendees": [
+        "nils.holm@example.se",
+        "maria.svensson@example.se",
+        "eva.holm@example.se"
+      ],
+      "recurring": false,
+      "status": "confirmed"
+    },
+    {
+      "uid": "evt-5023@example.se",
+      "summary": "Utbildning",
+      "start": "2026-09-04T02:30:00Z",
+      "end": "2026-09-10T18:43:00Z",
+      "location": "Verkstaden",
+      "attendees": [
+        "emil.sandberg@example.se",
+        "erik.eriksson@example.se",
+        "eva.persson@example.se"
+      ],
+      "recurring": false,
+      "status": "confirmed"
+    },
+    {
+      "uid": "evt-5024@example.se",
+      "summary": "Besiktning",
+      "start": "2026-08-08T16:41:00Z",
+      "end": "2026-01-15T14:03:00Z",
+      "location": "Teams",
+      "attendees": [
+        "maria.lundqvist@example.se",
+        "hugo.jonsson@example.se",
+        "astrid.forsberg@example.se"
+      ],
+      "recurring": false,
+      "status": "tentative"
+    },
+    {
+      "uid": "evt-5025@example.se",
+      "summary": "Planering",
+      "start": "2026-11-19T06:48:00Z",
+      "end": "2026-03-17T23:27:00Z",
+      "location": "Teams",
+      "attendees": [
+        "birger.eriksson@example.se",
+        "signe.jonsson@example.se",
+        "emil.forsberg@example.se"
+      ],
+      "recurring": true,
+      "status": "confirmed"
+    },
+    {
+      "uid": "evt-5026@example.se",
+      "summary": "Planering",
+      "start": "2026-08-14T11:59:00Z",
+      "end": "2026-04-11T06:20:00Z",
+      "location": "Teams",
+      "attendees": [
+        "maria.olsson@example.se",
+        "elin.svensson@example.se",
+        "johan.larsson@example.se"
+      ],
+      "recurring": false,
+      "status": "confirmed"
+    },
+    {
+      "uid": "evt-5027@example.se",
+      "summary": "Backup-fönster",
+      "start": "2026-09-05T05:06:00Z",
+      "end": "2026-05-09T02:35:00Z",
+      "location": "Verkstaden",
+      "attendees": [
+        "nils.johansson@example.se",
+        "karin.nilsson@example.se",
+        "gustav.johansson@example.se",
+        "eva.lindgren@example.se"
+      ],
+      "recurring": true,
+      "status": "tentative"
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "EHFX9M",
+  "typ": "invoice-selfbilling-xs",
+  "namn": "invoice-selfbilling-xs",
+  "beskrivning": "Catalogue type invoice-selfbilling-xs",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "invoiceNumber",
+        "typ": "str"
+      },
+      {
+        "namn": "kind",
+        "typ": "enum",
+        "tabell": [
+          "selfbilling"
+        ]
+      },
+      {
+        "namn": "issued",
+        "typ": "str"
+      },
+      {
+        "namn": "due",
+        "typ": "str"
+      },
+      {
+        "namn": "seller",
+        "typ": "objekt",
+        "falt": [
+          {
+            "namn": "name",
+            "typ": "enum",
+            "tabell": [
+              "Nattviken Teknik AB"
+            ]
+          },
+          {
+            "namn": "orgNumber",
+            "typ": "enum",
+            "tabell": [
+              "556677-8899"
+            ]
+          },
+          {
+            "namn": "address",
+            "typ": "objekt",
+            "falt": [
+              {
+                "namn": "street",
+                "typ": "str"
+              },
+              {
+                "namn": "zip",
+                "typ": "enum",
+                "tabell": [
+                  "871 31"
+                ]
+              },
+              {
+                "namn": "city",
+                "typ": "enum",
+                "tabell": [
+                  "Härnösand"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "namn": "buyer",
+        "typ": "objekt",
+        "falt": [
+          {
+            "namn": "name",
+            "typ": "str"
+          },
+          {
+            "namn": "address",
+            "typ": "objekt",
+            "falt": [
+              {
+                "namn": "street",
+                "typ": "str"
+              },
+              {
+                "namn": "city",
+                "typ": "str"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "namn": "paymentTerms",
+        "typ": "monster",
+        "monster": "{tal} dagar netto"
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "invoice-selfbilling-xs"
+        ]
+      },
+      {
+        "namn": "lines",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "line",
+            "typ": "int"
+          },
+          {
+            "namn": "description",
+            "typ": "str"
+          },
+          {
+            "namn": "quantity",
+            "typ": "int"
+          },
+          {
+            "namn": "unitPriceSek",
+            "typ": "decimal2"
+          },
+          {
+            "namn": "vatRate",
+            "typ": "int"
+          },
+          {
+            "namn": "accountCode",
+            "typ": "int"
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 838
+    }
+  ],
+  "matt": {
+    "halletByte": 89,
+    "kanonByte": 84,
+    "utanOrdbokByte": 304,
+    "originalByte": 499
+  },
+  "skapad": "2026-11-27"
+}

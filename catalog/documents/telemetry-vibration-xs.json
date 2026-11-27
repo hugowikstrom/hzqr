@@ -1,0 +1,23 @@
+{
+  "deviceId": "dev-1984",
+  "metric": "vibration",
+  "interval": "PT10M",
+  "unit": "V",
+  "location": {
+    "lat": 63.0675,
+    "lon": 18.3325
+  },
+  "type": "telemetry-vibration-xs",
+  "samples": [
+    {
+      "t": 29400000,
+      "v": 7.59,
+      "q": "bad"
+    },
+    {
+      "t": 29400005,
+      "v": 87.9,
+      "q": "est"
+    }
+  ]
+}

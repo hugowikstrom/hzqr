@@ -1,0 +1,86 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "XNFFBQ",
+  "typ": "route-driving-l",
+  "namn": "route-driving-l",
+  "beskrivning": "Catalogue type route-driving-l",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "routeName",
+        "typ": "str"
+      },
+      {
+        "namn": "profile",
+        "typ": "enum",
+        "tabell": [
+          "driving"
+        ]
+      },
+      {
+        "namn": "lengthKm",
+        "typ": "decimal2"
+      },
+      {
+        "namn": "ascentM",
+        "typ": "int"
+      },
+      {
+        "namn": "difficulty",
+        "typ": "str"
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "route-driving-l"
+        ]
+      },
+      {
+        "namn": "waypoints",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "seq",
+            "typ": "int"
+          },
+          {
+            "namn": "lat",
+            "typ": "tal"
+          },
+          {
+            "namn": "lon",
+            "typ": "tal"
+          },
+          {
+            "namn": "elevationM",
+            "typ": "int"
+          },
+          {
+            "namn": "note",
+            "typ": "str"
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 18975
+    }
+  ],
+  "matt": {
+    "halletByte": 1092,
+    "kanonByte": 1080,
+    "utanOrdbokByte": 1482,
+    "originalByte": 7323
+  },
+  "skapad": "2026-11-27"
+}

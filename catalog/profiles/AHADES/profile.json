@@ -1,0 +1,27 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "AHADES",
+  "typ": "menu-allergen-xl",
+  "namn": "menu-allergen-xl",
+  "beskrivning": "Catalogue type menu-allergen-xl",
+  "kodek": "B",
+  "schema": null,
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 32768
+    }
+  ],
+  "matt": {
+    "halletByte": 2950,
+    "kanonByte": 2978,
+    "utanOrdbokByte": 3731,
+    "originalByte": 25880
+  },
+  "skapad": "2026-11-27"
+}

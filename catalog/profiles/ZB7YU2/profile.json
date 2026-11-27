@@ -1,0 +1,130 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "ZB7YU2",
+  "typ": "shipping-pallet-s",
+  "namn": "shipping-pallet-s",
+  "beskrivning": "Catalogue type shipping-pallet-s",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "manifestId",
+        "typ": "str"
+      },
+      {
+        "namn": "kind",
+        "typ": "enum",
+        "tabell": [
+          "pallet"
+        ]
+      },
+      {
+        "namn": "carrier",
+        "typ": "str"
+      },
+      {
+        "namn": "vehicle",
+        "typ": "objekt",
+        "falt": [
+          {
+            "namn": "registration",
+            "typ": "str"
+          },
+          {
+            "namn": "driver",
+            "typ": "str"
+          }
+        ]
+      },
+      {
+        "namn": "departure",
+        "typ": "datumMin"
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "shipping-pallet-s"
+        ]
+      },
+      {
+        "namn": "consignments",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "waybill",
+            "typ": "enum",
+            "tabell": [
+              "WB700000",
+              "WB700001",
+              "WB700002",
+              "WB700003"
+            ]
+          },
+          {
+            "namn": "receiver",
+            "typ": "objekt",
+            "falt": [
+              {
+                "namn": "name",
+                "typ": "str"
+              },
+              {
+                "namn": "street",
+                "typ": "str"
+              },
+              {
+                "namn": "city",
+                "typ": "str"
+              },
+              {
+                "namn": "zip",
+                "typ": "str"
+              }
+            ]
+          },
+          {
+            "namn": "packages",
+            "typ": "int"
+          },
+          {
+            "namn": "weightKg",
+            "typ": "decimal2"
+          },
+          {
+            "namn": "service",
+            "typ": "enum",
+            "tabell": [
+              "express",
+              "farligt gods",
+              "standard",
+              "tempererat"
+            ]
+          },
+          {
+            "namn": "unCode",
+            "typ": "str"
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 1872
+    }
+  ],
+  "matt": {
+    "halletByte": 150,
+    "kanonByte": 161,
+    "utanOrdbokByte": 402,
+    "originalByte": 943
+  },
+  "skapad": "2026-11-27"
+}

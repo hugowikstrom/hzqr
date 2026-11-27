@@ -1,0 +1,17 @@
+{
+  "appName": "Nattviken Admin",
+  "version": "3.7.7",
+  "environment": "development",
+  "features": {
+    "darkMode": false,
+    "betaSearch": true,
+    "offlineCache": true
+  },
+  "limits": {
+    "uploadMb": 10,
+    "sessionMinutes": 60,
+    "retries": 2
+  },
+  "locale": "sv-SE",
+  "timezone": "Europe/Stockholm"
+}

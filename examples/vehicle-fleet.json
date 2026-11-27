@@ -1,0 +1,1670 @@
+{
+  "operator": "Nattviken Logistik AB",
+  "reportDate": "2026-07-06",
+  "vehicles": [
+    {
+      "registration": "CDG12Y",
+      "make": "MAN",
+      "model": "R450",
+      "year": 2019,
+      "fuel": "diesel",
+      "odometerKm": 931357,
+      "nextServiceKm": 25282,
+      "inspectionDue": "2027-11-25",
+      "driver": "Axel Olsson",
+      "status": "avställd",
+      "costs": {
+        "fuelSekYtd": 33114.57,
+        "serviceSekYtd": 90662.61
+      }
+    },
+    {
+      "registration": "FDE53Y",
+      "make": "MAN",
+      "model": "TGX",
+      "year": 2012,
+      "fuel": "diesel",
+      "odometerKm": 412755,
+      "nextServiceKm": 7232,
+      "inspectionDue": "2027-09-03",
+      "driver": "Axel Berg",
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 181821.39,
+        "serviceSekYtd": 423.75
+      }
+    },
+    {
+      "registration": "EEE791",
+      "make": "Scania",
+      "model": "Sprinter",
+      "year": 2014,
+      "fuel": "diesel",
+      "odometerKm": 430957,
+      "nextServiceKm": 28231,
+      "inspectionDue": "2027-05-19",
+      "driver": "Ingrid Gustafsson",
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 129124.9,
+        "serviceSekYtd": 73297.71
+      }
+    },
+    {
+      "registration": "ACB702",
+      "make": "MAN",
+      "model": "R450",
+      "year": 2019,
+      "fuel": "hvo",
+      "odometerKm": 767239,
+      "nextServiceKm": 14143,
+      "inspectionDue": "2027-03-23",
+      "driver": "Sara Lundqvist",
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 30238.37,
+        "serviceSekYtd": 80398.31
+      }
+    },
+    {
+      "registration": "DDB121",
+      "make": "MAN",
+      "model": "FH16",
+      "year": 2024,
+      "fuel": "hvo",
+      "odometerKm": 170093,
+      "nextServiceKm": 31484,
+      "inspectionDue": "2027-01-27",
+      "driver": null,
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 88709.37,
+        "serviceSekYtd": 88579.13
+      }
+    },
+    {
+      "registration": "CDE191",
+      "make": "Toyota",
+      "model": "TGX",
+      "year": 2014,
+      "fuel": "hvo",
+      "odometerKm": 337905,
+      "nextServiceKm": 18796,
+      "inspectionDue": "2027-12-10",
+      "driver": null,
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 275467.29,
+        "serviceSekYtd": 66988.17
+      }
+    },
+    {
+      "registration": "DAA28X",
+      "make": "Volvo",
+      "model": "TGX",
+      "year": 2020,
+      "fuel": "el",
+      "odometerKm": 99895,
+      "nextServiceKm": 14608,
+      "inspectionDue": "2027-04-06",
+      "driver": null,
+      "status": "verkstad",
+      "costs": {
+        "fuelSekYtd": 134881.47,
+        "serviceSekYtd": 63693.47
+      }
+    },
+    {
+      "registration": "DHE831",
+      "make": "Toyota",
+      "model": "Hilux",
+      "year": 2012,
+      "fuel": "hvo",
+      "odometerKm": 626658,
+      "nextServiceKm": 31266,
+      "inspectionDue": "2027-04-18",
+      "driver": null,
+      "status": "verkstad",
+      "costs": {
+        "fuelSekYtd": 163362.54,
+        "serviceSekYtd": 12150.75
+      }
+    },
+    {
+      "registration": "DBD822",
+      "make": "Scania",
+      "model": "Hilux",
+      "year": 2016,
+      "fuel": "hybrid",
+      "odometerKm": 202158,
+      "nextServiceKm": 24961,
+      "inspectionDue": "2027-06-13",
+      "driver": null,
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 292895.6,
+        "serviceSekYtd": 18386.15
+      }
+    },
+    {
+      "registration": "FBH28Y",
+      "make": "Volvo",
+      "model": "Hilux",
+      "year": 2021,
+      "fuel": "diesel",
+      "odometerKm": 762126,
+      "nextServiceKm": 25093,
+      "inspectionDue": "2027-09-28",
+      "driver": "Signe Svensson",
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 97523.65,
+        "serviceSekYtd": 44951.31
+      }
+    },
+    {
+      "registration": "DDE801",
+      "make": "MAN",
+      "model": "Sprinter",
+      "year": 2022,
+      "fuel": "diesel",
+      "odometerKm": 721466,
+      "nextServiceKm": 25986,
+      "inspectionDue": "2027-04-21",
+      "driver": "Elin Holm",
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 43405.09,
+        "serviceSekYtd": 65623.1
+      }
+    },
+    {
+      "registration": "CGF36Z",
+      "make": "Mercedes",
+      "model": "Sprinter",
+      "year": 2026,
+      "fuel": "el",
+      "odometerKm": 824896,
+      "nextServiceKm": 15302,
+      "inspectionDue": "2027-12-05",
+      "driver": "Nils Eriksson",
+      "status": "verkstad",
+      "costs": {
+        "fuelSekYtd": 273444.04,
+        "serviceSekYtd": 18524.62
+      }
+    },
+    {
+      "registration": "ADA763",
+      "make": "Toyota",
+      "model": "TGX",
+      "year": 2014,
+      "fuel": "diesel",
+      "odometerKm": 322303,
+      "nextServiceKm": 29879,
+      "inspectionDue": "2027-03-17",
+      "driver": null,
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 160245.72,
+        "serviceSekYtd": 565.04
+      }
+    },
+    {
+      "registration": "DBC17X",
+      "make": "Mercedes",
+      "model": "FH16",
+      "year": 2017,
+      "fuel": "hybrid",
+      "odometerKm": 700995,
+      "nextServiceKm": 8120,
+      "inspectionDue": "2027-06-05",
+      "driver": "Olof Olsson",
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 356306.8,
+        "serviceSekYtd": 34764.96
+      }
+    },
+    {
+      "registration": "AGC122",
+      "make": "Volvo",
+      "model": "Hilux",
+      "year": 2023,
+      "fuel": "el",
+      "odometerKm": 38932,
+      "nextServiceKm": 38289,
+      "inspectionDue": "2027-03-12",
+      "driver": "Alva Svensson",
+      "status": "verkstad",
+      "costs": {
+        "fuelSekYtd": 364618.26,
+        "serviceSekYtd": 11026.08
+      }
+    },
+    {
+      "registration": "CAF863",
+      "make": "Volvo",
+      "model": "FH16",
+      "year": 2018,
+      "fuel": "diesel",
+      "odometerKm": 845005,
+      "nextServiceKm": 24403,
+      "inspectionDue": "2027-11-26",
+      "driver": "Johan Jonsson",
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 163826.14,
+        "serviceSekYtd": 86696.93
+      }
+    },
+    {
+      "registration": "CAC622",
+      "make": "Toyota",
+      "model": "Sprinter",
+      "year": 2014,
+      "fuel": "hybrid",
+      "odometerKm": 214624,
+      "nextServiceKm": 22862,
+      "inspectionDue": "2027-08-13",
+      "driver": "Tove Nilsson",
+      "status": "avställd",
+      "costs": {
+        "fuelSekYtd": 338929.3,
+        "serviceSekYtd": 88315.55
+      }
+    },
+    {
+      "registration": "GHC861",
+      "make": "Volvo",
+      "model": "Hilux",
+      "year": 2026,
+      "fuel": "diesel",
+      "odometerKm": 585614,
+      "nextServiceKm": 29695,
+      "inspectionDue": "2027-10-26",
+      "driver": null,
+      "status": "verkstad",
+      "costs": {
+        "fuelSekYtd": 186743.79,
+        "serviceSekYtd": 21156.24
+      }
+    },
+    {
+      "registration": "DDD31Y",
+      "make": "MAN",
+      "model": "Sprinter",
+      "year": 2017,
+      "fuel": "el",
+      "odometerKm": 824152,
+      "nextServiceKm": 16025,
+      "inspectionDue": "2027-03-15",
+      "driver": "Hugo Olsson",
+      "status": "verkstad",
+      "costs": {
+        "fuelSekYtd": 91810.12,
+        "serviceSekYtd": 50314.38
+      }
+    },
+    {
+      "registration": "AHF601",
+      "make": "Scania",
+      "model": "TGX",
+      "year": 2013,
+      "fuel": "el",
+      "odometerKm": 836689,
+      "nextServiceKm": 21489,
+      "inspectionDue": "2027-07-12",
+      "driver": "Maja Sandberg",
+      "status": "verkstad",
+      "costs": {
+        "fuelSekYtd": 329169.78,
+        "serviceSekYtd": 7357.04
+      }
+    },
+    {
+      "registration": "FFE93Z",
+      "make": "Scania",
+      "model": "Sprinter",
+      "year": 2024,
+      "fuel": "el",
+      "odometerKm": 545837,
+      "nextServiceKm": 34429,
+      "inspectionDue": "2027-01-16",
+      "driver": "Birger Andersson",
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 112425.58,
+        "serviceSekYtd": 18999.61
+      }
+    },
+    {
+      "registration": "BFB99Y",
+      "make": "Toyota",
+      "model": "TGX",
+      "year": 2016,
+      "fuel": "hybrid",
+      "odometerKm": 396899,
+      "nextServiceKm": 36489,
+      "inspectionDue": "2027-11-13",
+      "driver": "Nils Lundqvist",
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 238721.49,
+        "serviceSekYtd": 42911.18
+      }
+    },
+    {
+      "registration": "GAD381",
+      "make": "MAN",
+      "model": "Hilux",
+      "year": 2024,
+      "fuel": "hvo",
+      "odometerKm": 371288,
+      "nextServiceKm": 25720,
+      "inspectionDue": "2027-10-28",
+      "driver": "Tove Forsberg",
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 189119.13,
+        "serviceSekYtd": 77912.5
+      }
+    },
+    {
+      "registration": "EAC90Y",
+      "make": "Scania",
+      "model": "Hilux",
+      "year": 2026,
+      "fuel": "diesel",
+      "odometerKm": 682902,
+      "nextServiceKm": 6879,
+      "inspectionDue": "2027-03-17",
+      "driver": null,
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 113723.59,
+        "serviceSekYtd": 35265.41
+      }
+    },
+    {
+      "registration": "BCD76Y",
+      "make": "Mercedes",
+      "model": "R450",
+      "year": 2022,
+      "fuel": "el",
+      "odometerKm": 52624,
+      "nextServiceKm": 34909,
+      "inspectionDue": "2027-08-04",
+      "driver": "Linnea Eriksson",
+      "status": "verkstad",
+      "costs": {
+        "fuelSekYtd": 243546.1,
+        "serviceSekYtd": 17593.02
+      }
+    },
+    {
+      "registration": "CHG783",
+      "make": "Toyota",
+      "model": "FH16",
+      "year": 2015,
+      "fuel": "hvo",
+      "odometerKm": 234178,
+      "nextServiceKm": 35536,
+      "inspectionDue": "2027-09-05",
+      "driver": "Nils Svensson",
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 63371.36,
+        "serviceSekYtd": 12266.91
+      }
+    },
+    {
+      "registration": "AFC311",
+      "make": "Volvo",
+      "model": "R450",
+      "year": 2022,
+      "fuel": "diesel",
+      "odometerKm": 410269,
+      "nextServiceKm": 13178,
+      "inspectionDue": "2027-11-08",
+      "driver": "Tove Svensson",
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 318025.09,
+        "serviceSekYtd": 45492.98
+      }
+    },
+    {
+      "registration": "DBD86Z",
+      "make": "Mercedes",
+      "model": "FH16",
+      "year": 2012,
+      "fuel": "el",
+      "odometerKm": 785145,
+      "nextServiceKm": 28094,
+      "inspectionDue": "2027-01-03",
+      "driver": "Per Olsson",
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 35899.27,
+        "serviceSekYtd": 46028.41
+      }
+    },
+    {
+      "registration": "DBD71Z",
+      "make": "Scania",
+      "model": "R450",
+      "year": 2015,
+      "fuel": "diesel",
+      "odometerKm": 179943,
+      "nextServiceKm": 11348,
+      "inspectionDue": "2027-12-14",
+      "driver": "Gustav Karlsson",
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 106607.44,
+        "serviceSekYtd": 41693.9
+      }
+    },
+    {
+      "registration": "BDF41Y",
+      "make": "Scania",
+      "model": "FH16",
+      "year": 2022,
+      "fuel": "diesel",
+      "odometerKm": 794765,
+      "nextServiceKm": 39357,
+      "inspectionDue": "2027-08-23",
+      "driver": "Signe Svensson",
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 184954.53,
+        "serviceSekYtd": 37858.34
+      }
+    },
+    {
+      "registration": "DEA37Y",
+      "make": "MAN",
+      "model": "TGX",
+      "year": 2022,
+      "fuel": "diesel",
+      "odometerKm": 287344,
+      "nextServiceKm": 22484,
+      "inspectionDue": "2027-10-22",
+      "driver": "Elin Lundqvist",
+      "status": "verkstad",
+      "costs": {
+        "fuelSekYtd": 95079.16,
+        "serviceSekYtd": 84518.0
+      }
+    },
+    {
+      "registration": "FAC793",
+      "make": "Toyota",
+      "model": "TGX",
+      "year": 2016,
+      "fuel": "hybrid",
+      "odometerKm": 394527,
+      "nextServiceKm": 20959,
+      "inspectionDue": "2027-01-27",
+      "driver": "Signe Johansson",
+      "status": "avställd",
+      "costs": {
+        "fuelSekYtd": 99868.58,
+        "serviceSekYtd": 70383.02
+      }
+    },
+    {
+      "registration": "ECC35Y",
+      "make": "Volvo",
+      "model": "R450",
+      "year": 2013,
+      "fuel": "hybrid",
+      "odometerKm": 136071,
+      "nextServiceKm": 14872,
+      "inspectionDue": "2027-02-02",
+      "driver": "Maria Sandberg",
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 374464.09,
+        "serviceSekYtd": 70404.52
+      }
+    },
+    {
+      "registration": "HDB62Z",
+      "make": "Mercedes",
+      "model": "TGX",
+      "year": 2019,
+      "fuel": "diesel",
+      "odometerKm": 736496,
+      "nextServiceKm": 24925,
+      "inspectionDue": "2027-10-22",
+      "driver": "Sara Larsson",
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 180607.37,
+        "serviceSekYtd": 66126.48
+      }
+    },
+    {
+      "registration": "AHH61Z",
+      "make": "MAN",
+      "model": "FH16",
+      "year": 2018,
+      "fuel": "diesel",
+      "odometerKm": 484632,
+      "nextServiceKm": 37774,
+      "inspectionDue": "2027-09-01",
+      "driver": "Sara Lundqvist",
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 70793.68,
+        "serviceSekYtd": 24027.65
+      }
+    },
+    {
+      "registration": "GCG30X",
+      "make": "MAN",
+      "model": "TGX",
+      "year": 2023,
+      "fuel": "el",
+      "odometerKm": 37219,
+      "nextServiceKm": 16735,
+      "inspectionDue": "2027-04-02",
+      "driver": null,
+      "status": "verkstad",
+      "costs": {
+        "fuelSekYtd": 359944.37,
+        "serviceSekYtd": 51994.59
+      }
+    },
+    {
+      "registration": "DHB51X",
+      "make": "MAN",
+      "model": "R450",
+      "year": 2016,
+      "fuel": "hvo",
+      "odometerKm": 20236,
+      "nextServiceKm": 19626,
+      "inspectionDue": "2027-03-05",
+      "driver": "Elin Gustafsson",
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 88384.95,
+        "serviceSekYtd": 12978.63
+      }
+    },
+    {
+      "registration": "EEF12Z",
+      "make": "Toyota",
+      "model": "R450",
+      "year": 2013,
+      "fuel": "el",
+      "odometerKm": 273230,
+      "nextServiceKm": 37434,
+      "inspectionDue": "2027-12-21",
+      "driver": "Karin Gustafsson",
+      "status": "verkstad",
+      "costs": {
+        "fuelSekYtd": 303057.45,
+        "serviceSekYtd": 80869.2
+      }
+    },
+    {
+      "registration": "HDA432",
+      "make": "Toyota",
+      "model": "TGX",
+      "year": 2022,
+      "fuel": "hybrid",
+      "odometerKm": 665513,
+      "nextServiceKm": 21881,
+      "inspectionDue": "2027-02-10",
+      "driver": null,
+      "status": "verkstad",
+      "costs": {
+        "fuelSekYtd": 58724.1,
+        "serviceSekYtd": 85470.84
+      }
+    },
+    {
+      "registration": "DDD561",
+      "make": "Toyota",
+      "model": "Sprinter",
+      "year": 2017,
+      "fuel": "el",
+      "odometerKm": 72523,
+      "nextServiceKm": 6502,
+      "inspectionDue": "2027-03-05",
+      "driver": null,
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 257581.39,
+        "serviceSekYtd": 59625.68
+      }
+    },
+    {
+      "registration": "DHF411",
+      "make": "Volvo",
+      "model": "Hilux",
+      "year": 2022,
+      "fuel": "hybrid",
+      "odometerKm": 575068,
+      "nextServiceKm": 25219,
+      "inspectionDue": "2027-01-14",
+      "driver": null,
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 283271.58,
+        "serviceSekYtd": 90121.85
+      }
+    },
+    {
+      "registration": "HFG53X",
+      "make": "Volvo",
+      "model": "Sprinter",
+      "year": 2012,
+      "fuel": "el",
+      "odometerKm": 529697,
+      "nextServiceKm": 5508,
+      "inspectionDue": "2027-07-03",
+      "driver": "Karin Svensson",
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 278963.82,
+        "serviceSekYtd": 54047.98
+      }
+    },
+    {
+      "registration": "DGG682",
+      "make": "Toyota",
+      "model": "Hilux",
+      "year": 2015,
+      "fuel": "diesel",
+      "odometerKm": 750227,
+      "nextServiceKm": 12955,
+      "inspectionDue": "2027-08-21",
+      "driver": null,
+      "status": "avställd",
+      "costs": {
+        "fuelSekYtd": 198755.54,
+        "serviceSekYtd": 22756.78
+      }
+    },
+    {
+      "registration": "GBD78X",
+      "make": "Volvo",
+      "model": "Sprinter",
+      "year": 2019,
+      "fuel": "diesel",
+      "odometerKm": 4989,
+      "nextServiceKm": 28324,
+      "inspectionDue": "2027-11-12",
+      "driver": "Linnea Berg",
+      "status": "verkstad",
+      "costs": {
+        "fuelSekYtd": 359811.22,
+        "serviceSekYtd": 29580.29
+      }
+    },
+    {
+      "registration": "DBF73Z",
+      "make": "Mercedes",
+      "model": "TGX",
+      "year": 2020,
+      "fuel": "diesel",
+      "odometerKm": 585850,
+      "nextServiceKm": 37430,
+      "inspectionDue": "2027-05-20",
+      "driver": null,
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 300986.39,
+        "serviceSekYtd": 86565.18
+      }
+    },
+    {
+      "registration": "EBD90X",
+      "make": "Volvo",
+      "model": "TGX",
+      "year": 2020,
+      "fuel": "hybrid",
+      "odometerKm": 265536,
+      "nextServiceKm": 12346,
+      "inspectionDue": "2027-11-26",
+      "driver": null,
+      "status": "verkstad",
+      "costs": {
+        "fuelSekYtd": 14337.84,
+        "serviceSekYtd": 11678.44
+      }
+    },
+    {
+      "registration": "EAH812",
+      "make": "Mercedes",
+      "model": "Hilux",
+      "year": 2026,
+      "fuel": "diesel",
+      "odometerKm": 698511,
+      "nextServiceKm": 33989,
+      "inspectionDue": "2027-05-06",
+      "driver": "Erik Lindgren",
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 118791.26,
+        "serviceSekYtd": 16577.02
+      }
+    },
+    {
+      "registration": "HBE392",
+      "make": "Mercedes",
+      "model": "Sprinter",
+      "year": 2016,
+      "fuel": "diesel",
+      "odometerKm": 365509,
+      "nextServiceKm": 34520,
+      "inspectionDue": "2027-11-15",
+      "driver": null,
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 153839.8,
+        "serviceSekYtd": 49088.55
+      }
+    },
+    {
+      "registration": "HDE323",
+      "make": "Volvo",
+      "model": "Sprinter",
+      "year": 2016,
+      "fuel": "el",
+      "odometerKm": 866880,
+      "nextServiceKm": 26920,
+      "inspectionDue": "2027-07-11",
+      "driver": null,
+      "status": "avställd",
+      "costs": {
+        "fuelSekYtd": 160907.66,
+        "serviceSekYtd": 17278.37
+      }
+    },
+    {
+      "registration": "EFC791",
+      "make": "Mercedes",
+      "model": "FH16",
+      "year": 2017,
+      "fuel": "diesel",
+      "odometerKm": 546669,
+      "nextServiceKm": 17090,
+      "inspectionDue": "2027-09-08",
+      "driver": "Hugo Eriksson",
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 81358.58,
+        "serviceSekYtd": 42433.18
+      }
+    },
+    {
+      "registration": "GCH45Y",
+      "make": "Toyota",
+      "model": "Sprinter",
+      "year": 2021,
+      "fuel": "diesel",
+      "odometerKm": 369223,
+      "nextServiceKm": 29480,
+      "inspectionDue": "2027-08-17",
+      "driver": null,
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 48131.74,
+        "serviceSekYtd": 14891.22
+      }
+    },
+    {
+      "registration": "DFB64Z",
+      "make": "Mercedes",
+      "model": "TGX",
+      "year": 2024,
+      "fuel": "diesel",
+      "odometerKm": 199003,
+      "nextServiceKm": 30745,
+      "inspectionDue": "2027-05-09",
+      "driver": "Axel Olsson",
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 291592.81,
+        "serviceSekYtd": 41410.82
+      }
+    },
+    {
+      "registration": "DCG28X",
+      "make": "Scania",
+      "model": "Hilux",
+      "year": 2013,
+      "fuel": "diesel",
+      "odometerKm": 45637,
+      "nextServiceKm": 18891,
+      "inspectionDue": "2027-07-20",
+      "driver": "Maja Berg",
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 166525.32,
+        "serviceSekYtd": 60941.51
+      }
+    },
+    {
+      "registration": "HGB492",
+      "make": "Scania",
+      "model": "R450",
+      "year": 2012,
+      "fuel": "diesel",
+      "odometerKm": 310072,
+      "nextServiceKm": 1132,
+      "inspectionDue": "2027-01-07",
+      "driver": null,
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 82372.99,
+        "serviceSekYtd": 51428.34
+      }
+    },
+    {
+      "registration": "FAH30X",
+      "make": "Mercedes",
+      "model": "R450",
+      "year": 2012,
+      "fuel": "diesel",
+      "odometerKm": 615656,
+      "nextServiceKm": 24207,
+      "inspectionDue": "2027-08-08",
+      "driver": null,
+      "status": "avställd",
+      "costs": {
+        "fuelSekYtd": 208122.27,
+        "serviceSekYtd": 81434.97
+      }
+    },
+    {
+      "registration": "GHG71Y",
+      "make": "MAN",
+      "model": "Sprinter",
+      "year": 2015,
+      "fuel": "hvo",
+      "odometerKm": 97520,
+      "nextServiceKm": 16090,
+      "inspectionDue": "2027-04-19",
+      "driver": "Signe Pettersson",
+      "status": "verkstad",
+      "costs": {
+        "fuelSekYtd": 68530.43,
+        "serviceSekYtd": 21108.52
+      }
+    },
+    {
+      "registration": "FBC48Z",
+      "make": "Mercedes",
+      "model": "FH16",
+      "year": 2025,
+      "fuel": "diesel",
+      "odometerKm": 770734,
+      "nextServiceKm": 5572,
+      "inspectionDue": "2027-08-03",
+      "driver": "Nils Olsson",
+      "status": "verkstad",
+      "costs": {
+        "fuelSekYtd": 159027.58,
+        "serviceSekYtd": 25807.56
+      }
+    },
+    {
+      "registration": "HAD372",
+      "make": "MAN",
+      "model": "Sprinter",
+      "year": 2018,
+      "fuel": "hvo",
+      "odometerKm": 624209,
+      "nextServiceKm": 27647,
+      "inspectionDue": "2027-06-20",
+      "driver": null,
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 359525.65,
+        "serviceSekYtd": 70100.77
+      }
+    },
+    {
+      "registration": "GEC64Z",
+      "make": "MAN",
+      "model": "Hilux",
+      "year": 2012,
+      "fuel": "el",
+      "odometerKm": 935854,
+      "nextServiceKm": 22983,
+      "inspectionDue": "2027-02-08",
+      "driver": null,
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 343958.02,
+        "serviceSekYtd": 45859.9
+      }
+    },
+    {
+      "registration": "GEF76Y",
+      "make": "Scania",
+      "model": "R450",
+      "year": 2017,
+      "fuel": "el",
+      "odometerKm": 883436,
+      "nextServiceKm": 7801,
+      "inspectionDue": "2027-02-11",
+      "driver": null,
+      "status": "avställd",
+      "costs": {
+        "fuelSekYtd": 143763.12,
+        "serviceSekYtd": 58345.58
+      }
+    },
+    {
+      "registration": "GFD401",
+      "make": "Volvo",
+      "model": "Sprinter",
+      "year": 2014,
+      "fuel": "hybrid",
+      "odometerKm": 842187,
+      "nextServiceKm": 13026,
+      "inspectionDue": "2027-07-17",
+      "driver": null,
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 260898.62,
+        "serviceSekYtd": 33292.76
+      }
+    },
+    {
+      "registration": "EHC39X",
+      "make": "Mercedes",
+      "model": "Sprinter",
+      "year": 2025,
+      "fuel": "diesel",
+      "odometerKm": 525623,
+      "nextServiceKm": 35644,
+      "inspectionDue": "2027-03-04",
+      "driver": "Hugo Lundqvist",
+      "status": "avställd",
+      "costs": {
+        "fuelSekYtd": 312223.26,
+        "serviceSekYtd": 26810.59
+      }
+    },
+    {
+      "registration": "HGD903",
+      "make": "Volvo",
+      "model": "FH16",
+      "year": 2017,
+      "fuel": "el",
+      "odometerKm": 28375,
+      "nextServiceKm": 14387,
+      "inspectionDue": "2027-02-13",
+      "driver": "Maja Karlsson",
+      "status": "verkstad",
+      "costs": {
+        "fuelSekYtd": 245836.96,
+        "serviceSekYtd": 36387.45
+      }
+    },
+    {
+      "registration": "GEA86X",
+      "make": "Scania",
+      "model": "R450",
+      "year": 2026,
+      "fuel": "el",
+      "odometerKm": 760870,
+      "nextServiceKm": 39805,
+      "inspectionDue": "2027-12-28",
+      "driver": null,
+      "status": "verkstad",
+      "costs": {
+        "fuelSekYtd": 117356.82,
+        "serviceSekYtd": 52959.96
+      }
+    },
+    {
+      "registration": "AHB94Z",
+      "make": "Mercedes",
+      "model": "Sprinter",
+      "year": 2024,
+      "fuel": "hybrid",
+      "odometerKm": 271933,
+      "nextServiceKm": 3876,
+      "inspectionDue": "2027-03-14",
+      "driver": "Alva Larsson",
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 112729.67,
+        "serviceSekYtd": 1576.1
+      }
+    },
+    {
+      "registration": "CHB443",
+      "make": "MAN",
+      "model": "Sprinter",
+      "year": 2025,
+      "fuel": "hybrid",
+      "odometerKm": 640484,
+      "nextServiceKm": 24375,
+      "inspectionDue": "2027-03-06",
+      "driver": "Karin Nilsson",
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 329878.97,
+        "serviceSekYtd": 13094.2
+      }
+    },
+    {
+      "registration": "DHF251",
+      "make": "Toyota",
+      "model": "FH16",
+      "year": 2025,
+      "fuel": "el",
+      "odometerKm": 701713,
+      "nextServiceKm": 34563,
+      "inspectionDue": "2027-05-05",
+      "driver": "Olof Holm",
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 219589.5,
+        "serviceSekYtd": 46049.61
+      }
+    },
+    {
+      "registration": "GEE853",
+      "make": "MAN",
+      "model": "FH16",
+      "year": 2012,
+      "fuel": "diesel",
+      "odometerKm": 363423,
+      "nextServiceKm": 34836,
+      "inspectionDue": "2027-12-27",
+      "driver": "Ingrid Olsson",
+      "status": "verkstad",
+      "costs": {
+        "fuelSekYtd": 369975.45,
+        "serviceSekYtd": 14761.89
+      }
+    },
+    {
+      "registration": "HGB592",
+      "make": "Volvo",
+      "model": "FH16",
+      "year": 2017,
+      "fuel": "diesel",
+      "odometerKm": 33146,
+      "nextServiceKm": 5856,
+      "inspectionDue": "2027-05-26",
+      "driver": "Per Sandberg",
+      "status": "verkstad",
+      "costs": {
+        "fuelSekYtd": 154525.84,
+        "serviceSekYtd": 49909.95
+      }
+    },
+    {
+      "registration": "EDD411",
+      "make": "Scania",
+      "model": "Sprinter",
+      "year": 2013,
+      "fuel": "diesel",
+      "odometerKm": 37882,
+      "nextServiceKm": 3216,
+      "inspectionDue": "2027-06-26",
+      "driver": "Karin Olsson",
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 312980.11,
+        "serviceSekYtd": 67936.58
+      }
+    },
+    {
+      "registration": "HCA81Z",
+      "make": "Toyota",
+      "model": "R450",
+      "year": 2024,
+      "fuel": "hvo",
+      "odometerKm": 169402,
+      "nextServiceKm": 8698,
+      "inspectionDue": "2027-11-19",
+      "driver": "Erik Larsson",
+      "status": "avställd",
+      "costs": {
+        "fuelSekYtd": 150936.49,
+        "serviceSekYtd": 26728.34
+      }
+    },
+    {
+      "registration": "DAA801",
+      "make": "Toyota",
+      "model": "TGX",
+      "year": 2014,
+      "fuel": "el",
+      "odometerKm": 857297,
+      "nextServiceKm": 37037,
+      "inspectionDue": "2027-01-24",
+      "driver": null,
+      "status": "avställd",
+      "costs": {
+        "fuelSekYtd": 337790.5,
+        "serviceSekYtd": 83749.88
+      }
+    },
+    {
+      "registration": "CCF75Y",
+      "make": "Toyota",
+      "model": "TGX",
+      "year": 2024,
+      "fuel": "hvo",
+      "odometerKm": 284910,
+      "nextServiceKm": 31734,
+      "inspectionDue": "2027-03-08",
+      "driver": "Lars Eriksson",
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 194904.83,
+        "serviceSekYtd": 90655.27
+      }
+    },
+    {
+      "registration": "HEC98Y",
+      "make": "MAN",
+      "model": "R450",
+      "year": 2019,
+      "fuel": "diesel",
+      "odometerKm": 477367,
+      "nextServiceKm": 7189,
+      "inspectionDue": "2027-06-25",
+      "driver": null,
+      "status": "verkstad",
+      "costs": {
+        "fuelSekYtd": 170772.84,
+        "serviceSekYtd": 63522.64
+      }
+    },
+    {
+      "registration": "EEB65X",
+      "make": "MAN",
+      "model": "Sprinter",
+      "year": 2016,
+      "fuel": "diesel",
+      "odometerKm": 686398,
+      "nextServiceKm": 33202,
+      "inspectionDue": "2027-08-04",
+      "driver": "Sixten Larsson",
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 308828.08,
+        "serviceSekYtd": 72087.47
+      }
+    },
+    {
+      "registration": "HGD591",
+      "make": "Toyota",
+      "model": "Hilux",
+      "year": 2013,
+      "fuel": "hybrid",
+      "odometerKm": 38626,
+      "nextServiceKm": 14719,
+      "inspectionDue": "2027-03-10",
+      "driver": null,
+      "status": "avställd",
+      "costs": {
+        "fuelSekYtd": 187944.09,
+        "serviceSekYtd": 7550.81
+      }
+    },
+    {
+      "registration": "HBE62Y",
+      "make": "Volvo",
+      "model": "TGX",
+      "year": 2017,
+      "fuel": "el",
+      "odometerKm": 500984,
+      "nextServiceKm": 11882,
+      "inspectionDue": "2027-06-03",
+      "driver": "Birger Olsson",
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 29761.93,
+        "serviceSekYtd": 91873.37
+      }
+    },
+    {
+      "registration": "HFE582",
+      "make": "MAN",
+      "model": "FH16",
+      "year": 2021,
+      "fuel": "diesel",
+      "odometerKm": 406555,
+      "nextServiceKm": 21431,
+      "inspectionDue": "2027-02-25",
+      "driver": "Per Johansson",
+      "status": "verkstad",
+      "costs": {
+        "fuelSekYtd": 232772.72,
+        "serviceSekYtd": 82858.83
+      }
+    },
+    {
+      "registration": "AGB153",
+      "make": "Toyota",
+      "model": "Hilux",
+      "year": 2024,
+      "fuel": "el",
+      "odometerKm": 777397,
+      "nextServiceKm": 39404,
+      "inspectionDue": "2027-04-08",
+      "driver": "Alva Lindgren",
+      "status": "avställd",
+      "costs": {
+        "fuelSekYtd": 169312.66,
+        "serviceSekYtd": 1895.13
+      }
+    },
+    {
+      "registration": "FBF78Y",
+      "make": "Scania",
+      "model": "FH16",
+      "year": 2023,
+      "fuel": "diesel",
+      "odometerKm": 871663,
+      "nextServiceKm": 33127,
+      "inspectionDue": "2027-12-02",
+      "driver": "Tove Forsberg",
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 152566.42,
+        "serviceSekYtd": 77267.62
+      }
+    },
+    {
+      "registration": "EHH422",
+      "make": "Scania",
+      "model": "Sprinter",
+      "year": 2021,
+      "fuel": "diesel",
+      "odometerKm": 829307,
+      "nextServiceKm": 29777,
+      "inspectionDue": "2027-07-04",
+      "driver": "Emil Nilsson",
+      "status": "verkstad",
+      "costs": {
+        "fuelSekYtd": 113080.8,
+        "serviceSekYtd": 11714.44
+      }
+    },
+    {
+      "registration": "CEH873",
+      "make": "Volvo",
+      "model": "Hilux",
+      "year": 2022,
+      "fuel": "hybrid",
+      "odometerKm": 69345,
+      "nextServiceKm": 29081,
+      "inspectionDue": "2027-10-23",
+      "driver": "Elin Sandberg",
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 106188.74,
+        "serviceSekYtd": 34080.89
+      }
+    },
+    {
+      "registration": "HHD92Z",
+      "make": "Toyota",
+      "model": "R450",
+      "year": 2016,
+      "fuel": "hybrid",
+      "odometerKm": 20354,
+      "nextServiceKm": 39518,
+      "inspectionDue": "2027-05-07",
+      "driver": "Astrid Eriksson",
+      "status": "verkstad",
+      "costs": {
+        "fuelSekYtd": 224349.69,
+        "serviceSekYtd": 42846.63
+      }
+    },
+    {
+      "registration": "GBG88Z",
+      "make": "Toyota",
+      "model": "Sprinter",
+      "year": 2016,
+      "fuel": "diesel",
+      "odometerKm": 615849,
+      "nextServiceKm": 7320,
+      "inspectionDue": "2027-02-09",
+      "driver": "Per Andersson",
+      "status": "avställd",
+      "costs": {
+        "fuelSekYtd": 32491.13,
+        "serviceSekYtd": 71210.01
+      }
+    },
+    {
+      "registration": "DEF963",
+      "make": "Scania",
+      "model": "FH16",
+      "year": 2013,
+      "fuel": "hybrid",
+      "odometerKm": 182767,
+      "nextServiceKm": 28778,
+      "inspectionDue": "2027-01-23",
+      "driver": null,
+      "status": "avställd",
+      "costs": {
+        "fuelSekYtd": 368567.64,
+        "serviceSekYtd": 34281.38
+      }
+    },
+    {
+      "registration": "DGF521",
+      "make": "Volvo",
+      "model": "Sprinter",
+      "year": 2026,
+      "fuel": "diesel",
+      "odometerKm": 937719,
+      "nextServiceKm": 3390,
+      "inspectionDue": "2027-01-12",
+      "driver": "Ingrid Jonsson",
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 315372.6,
+        "serviceSekYtd": 24589.48
+      }
+    },
+    {
+      "registration": "DAA62Z",
+      "make": "Volvo",
+      "model": "Hilux",
+      "year": 2022,
+      "fuel": "diesel",
+      "odometerKm": 81819,
+      "nextServiceKm": 20094,
+      "inspectionDue": "2027-10-13",
+      "driver": null,
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 373422.24,
+        "serviceSekYtd": 24051.26
+      }
+    },
+    {
+      "registration": "GHG76Z",
+      "make": "Mercedes",
+      "model": "Hilux",
+      "year": 2013,
+      "fuel": "el",
+      "odometerKm": 666757,
+      "nextServiceKm": 9330,
+      "inspectionDue": "2027-03-24",
+      "driver": "Signe Sandberg",
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 244645.28,
+        "serviceSekYtd": 1607.2
+      }
+    },
+    {
+      "registration": "FGE27X",
+      "make": "Toyota",
+      "model": "TGX",
+      "year": 2019,
+      "fuel": "hybrid",
+      "odometerKm": 568527,
+      "nextServiceKm": 20033,
+      "inspectionDue": "2027-01-15",
+      "driver": null,
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 50358.43,
+        "serviceSekYtd": 75578.86
+      }
+    },
+    {
+      "registration": "CBE712",
+      "make": "Toyota",
+      "model": "Sprinter",
+      "year": 2026,
+      "fuel": "diesel",
+      "odometerKm": 701870,
+      "nextServiceKm": 6615,
+      "inspectionDue": "2027-07-01",
+      "driver": "Anna Eriksson",
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 58812.43,
+        "serviceSekYtd": 87152.11
+      }
+    },
+    {
+      "registration": "HDC36X",
+      "make": "Mercedes",
+      "model": "R450",
+      "year": 2023,
+      "fuel": "el",
+      "odometerKm": 742298,
+      "nextServiceKm": 32766,
+      "inspectionDue": "2027-12-05",
+      "driver": "Astrid Holm",
+      "status": "avställd",
+      "costs": {
+        "fuelSekYtd": 135293.75,
+        "serviceSekYtd": 44941.62
+      }
+    },
+    {
+      "registration": "GGA69Z",
+      "make": "MAN",
+      "model": "R450",
+      "year": 2025,
+      "fuel": "el",
+      "odometerKm": 247844,
+      "nextServiceKm": 13389,
+      "inspectionDue": "2027-11-15",
+      "driver": "Elin Berg",
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 155681.09,
+        "serviceSekYtd": 42892.44
+      }
+    },
+    {
+      "registration": "HDB602",
+      "make": "Volvo",
+      "model": "Sprinter",
+      "year": 2018,
+      "fuel": "diesel",
+      "odometerKm": 453828,
+      "nextServiceKm": 3907,
+      "inspectionDue": "2027-07-01",
+      "driver": null,
+      "status": "avställd",
+      "costs": {
+        "fuelSekYtd": 127885.45,
+        "serviceSekYtd": 84898.92
+      }
+    },
+    {
+      "registration": "HAE752",
+      "make": "Mercedes",
+      "model": "R450",
+      "year": 2015,
+      "fuel": "diesel",
+      "odometerKm": 465120,
+      "nextServiceKm": 8477,
+      "inspectionDue": "2027-12-28",
+      "driver": null,
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 224323.14,
+        "serviceSekYtd": 22498.78
+      }
+    },
+    {
+      "registration": "FEA262",
+      "make": "Toyota",
+      "model": "R450",
+      "year": 2017,
+      "fuel": "hvo",
+      "odometerKm": 179551,
+      "nextServiceKm": 17127,
+      "inspectionDue": "2027-11-21",
+      "driver": "Anna Johansson",
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 169197.57,
+        "serviceSekYtd": 70571.04
+      }
+    },
+    {
+      "registration": "HBC71Y",
+      "make": "Scania",
+      "model": "FH16",
+      "year": 2016,
+      "fuel": "el",
+      "odometerKm": 429554,
+      "nextServiceKm": 31008,
+      "inspectionDue": "2027-08-16",
+      "driver": "Nils Lundqvist",
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 287496.24,
+        "serviceSekYtd": 85182.39
+      }
+    },
+    {
+      "registration": "CFF283",
+      "make": "Scania",
+      "model": "TGX",
+      "year": 2019,
+      "fuel": "diesel",
+      "odometerKm": 738390,
+      "nextServiceKm": 27782,
+      "inspectionDue": "2027-09-25",
+      "driver": "Astrid Nilsson",
+      "status": "verkstad",
+      "costs": {
+        "fuelSekYtd": 77814.63,
+        "serviceSekYtd": 62507.55
+      }
+    },
+    {
+      "registration": "CDE962",
+      "make": "MAN",
+      "model": "FH16",
+      "year": 2026,
+      "fuel": "diesel",
+      "odometerKm": 366130,
+      "nextServiceKm": 17620,
+      "inspectionDue": "2027-10-10",
+      "driver": "Nils Larsson",
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 133026.04,
+        "serviceSekYtd": 89161.32
+      }
+    },
+    {
+      "registration": "HBG46X",
+      "make": "Toyota",
+      "model": "TGX",
+      "year": 2022,
+      "fuel": "diesel",
+      "odometerKm": 275997,
+      "nextServiceKm": 39065,
+      "inspectionDue": "2027-01-10",
+      "driver": "Eva Eriksson",
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 87325.78,
+        "serviceSekYtd": 35297.67
+      }
+    },
+    {
+      "registration": "FCA933",
+      "make": "Volvo",
+      "model": "Hilux",
+      "year": 2015,
+      "fuel": "el",
+      "odometerKm": 203475,
+      "nextServiceKm": 11395,
+      "inspectionDue": "2027-06-16",
+      "driver": null,
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 273394.86,
+        "serviceSekYtd": 27679.24
+      }
+    },
+    {
+      "registration": "BHC22X",
+      "make": "MAN",
+      "model": "TGX",
+      "year": 2015,
+      "fuel": "el",
+      "odometerKm": 881387,
+      "nextServiceKm": 33378,
+      "inspectionDue": "2027-12-22",
+      "driver": "Sixten Nilsson",
+      "status": "avställd",
+      "costs": {
+        "fuelSekYtd": 93597.97,
+        "serviceSekYtd": 85369.53
+      }
+    },
+    {
+      "registration": "HCB50Y",
+      "make": "Toyota",
+      "model": "Sprinter",
+      "year": 2015,
+      "fuel": "diesel",
+      "odometerKm": 421819,
+      "nextServiceKm": 19244,
+      "inspectionDue": "2027-11-27",
+      "driver": null,
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 226249.67,
+        "serviceSekYtd": 84739.27
+      }
+    },
+    {
+      "registration": "DAB551",
+      "make": "Mercedes",
+      "model": "TGX",
+      "year": 2018,
+      "fuel": "el",
+      "odometerKm": 785929,
+      "nextServiceKm": 5848,
+      "inspectionDue": "2027-02-07",
+      "driver": "Emil Lindgren",
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 315303.17,
+        "serviceSekYtd": 4963.18
+      }
+    },
+    {
+      "registration": "BHE981",
+      "make": "Mercedes",
+      "model": "R450",
+      "year": 2023,
+      "fuel": "diesel",
+      "odometerKm": 718353,
+      "nextServiceKm": 33058,
+      "inspectionDue": "2027-03-26",
+      "driver": null,
+      "status": "i drift",
+      "costs": {
+        "fuelSekYtd": 256558.33,
+        "serviceSekYtd": 8983.36
+      }
+    }
+  ]
+}

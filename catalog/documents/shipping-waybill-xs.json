@@ -1,0 +1,26 @@
+{
+  "manifestId": "MAN-2026-4702",
+  "kind": "waybill",
+  "carrier": "DHL",
+  "vehicle": {
+    "registration": "CEH60X",
+    "driver": "Karin Sandberg"
+  },
+  "departure": "2026-04-04T05:52:00Z",
+  "type": "shipping-waybill-xs",
+  "consignments": [
+    {
+      "waybill": "WB700000",
+      "receiver": {
+        "name": "Lars Jonsson",
+        "street": "Köpmangatan 7",
+        "city": "Kramfors",
+        "zip": "823 63"
+      },
+      "packages": 8,
+      "weightKg": 623.8,
+      "service": "tempererat",
+      "unCode": null
+    }
+  ]
+}

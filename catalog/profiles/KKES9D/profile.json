@@ -1,0 +1,96 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "KKES9D",
+  "typ": "checklist-preflight-m",
+  "namn": "checklist-preflight-m",
+  "beskrivning": "Catalogue type checklist-preflight-m",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "checklistId",
+        "typ": "monster",
+        "monster": "CHK-{tal}"
+      },
+      {
+        "namn": "kind",
+        "typ": "enum",
+        "tabell": [
+          "preflight"
+        ]
+      },
+      {
+        "namn": "performedBy",
+        "typ": "str"
+      },
+      {
+        "namn": "performedAt",
+        "typ": "datumMin"
+      },
+      {
+        "namn": "site",
+        "typ": "str"
+      },
+      {
+        "namn": "signedOff",
+        "typ": "bool"
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "checklist-preflight-m"
+        ]
+      },
+      {
+        "namn": "checks",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "no",
+            "typ": "int"
+          },
+          {
+            "namn": "item",
+            "typ": "str"
+          },
+          {
+            "namn": "status",
+            "typ": "enum",
+            "tabell": [
+              "anmärkning",
+              "ej tillämpligt",
+              "ok"
+            ]
+          },
+          {
+            "namn": "comment",
+            "typ": "str"
+          },
+          {
+            "namn": "photoRequired",
+            "typ": "bool"
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 9030
+    }
+  ],
+  "matt": {
+    "halletByte": 341,
+    "kanonByte": 319,
+    "utanOrdbokByte": 695,
+    "originalByte": 2986
+  },
+  "skapad": "2026-11-27"
+}

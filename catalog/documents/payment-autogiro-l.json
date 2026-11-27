@@ -1,0 +1,360 @@
+{
+  "documentType": "payment-instruction",
+  "method": "autogiro",
+  "payee": {
+    "name": "Nattviken Teknik AB",
+    "orgNumber": "556677-8899",
+    "vatNumber": "SE556677889901"
+  },
+  "reference": "OCR9310291572",
+  "currency": "SEK",
+  "issued": "2026-04-21",
+  "dueDate": "2026-07-06",
+  "totalSek": 1916.97,
+  "type": "payment-autogiro-l",
+  "instructions": [
+    {
+      "step": 1,
+      "instruction": "Omfattar förslag arbete sammanfattning planering ersätter förslag kommentar.",
+      "field": "förfallodatum",
+      "value": "621-7196",
+      "mandatory": true
+    },
+    {
+      "step": 2,
+      "instruction": "Användning planering leverans arbete ingår gäller undantag status arbete sammanfattning.",
+      "field": "OCR",
+      "value": "501-1220",
+      "mandatory": false
+    },
+    {
+      "step": 3,
+      "instruction": "Undantag status bilaga resurser granskning leverans resurser giltig tillsammans ansvarig förvaring granskning rapport undantag.",
+      "field": "mottagare",
+      "value": "138-6118",
+      "mandatory": true
+    },
+    {
+      "step": 4,
+      "instruction": "Projekt användning tidplan giltig giltig omfattar sammanfattning omfattar hantering förvaring gäller förvaring.",
+      "field": "belopp",
+      "value": "670-6128",
+      "mandatory": true
+    },
+    {
+      "step": 5,
+      "instruction": "Underlag rapport kvalitet bilaga bilaga granskning villkor undantag hantering rapport ansvarig uppföljning.",
+      "field": "förfallodatum",
+      "value": "428-5394",
+      "mandatory": true
+    },
+    {
+      "step": 6,
+      "instruction": "Leverans status villkor hantering förslag hantering kommentar sammanfattning ingår underlag hantering avstämning undantag ansvarig arbete åtgärd.",
+      "field": "förfallodatum",
+      "value": "340-8490",
+      "mandatory": false
+    },
+    {
+      "step": 7,
+      "instruction": "Resurser gäller sammanfattning arbete projekt förslag granskning leverans kommentar villkor sammanfattning omfattar uppföljning bilaga.",
+      "field": "belopp",
+      "value": "535-7299",
+      "mandatory": true
+    },
+    {
+      "step": 8,
+      "instruction": "Användning granskning kvalitet granskning planering förslag åtgärd användning förvaring användning rapport ersätter kvalitet omfattar tillsammans uppföljning.",
+      "field": "belopp",
+      "value": "919-3222",
+      "mandatory": true
+    },
+    {
+      "step": 9,
+      "instruction": "Kvalitet planering ansvarig förvaring giltig projekt bilaga arbete åtgärd ersätter underlag.",
+      "field": "belopp",
+      "value": "895-4262",
+      "mandatory": false
+    },
+    {
+      "step": 10,
+      "instruction": "Ingår rapport uppföljning gäller hantering villkor kommentar sammanfattning avstämning.",
+      "field": "belopp",
+      "value": "872-1386",
+      "mandatory": true
+    },
+    {
+      "step": 11,
+      "instruction": "Undantag förslag omfattar kvalitet bilaga omfattar granskning åtgärd giltig gäller ersätter planering.",
+      "field": "OCR",
+      "value": "524-3534",
+      "mandatory": true
+    },
+    {
+      "step": 12,
+      "instruction": "Villkor omfattar resurser ansvarig förvaring granskning hantering status tidplan kommentar gäller.",
+      "field": "meddelande",
+      "value": "258-4249",
+      "mandatory": false
+    },
+    {
+      "step": 13,
+      "instruction": "Sammanfattning tillsammans tillsammans rapport projekt kvalitet ansvarig uppföljning kommentar rapport ersätter.",
+      "field": "belopp",
+      "value": "498-6659",
+      "mandatory": true
+    },
+    {
+      "step": 14,
+      "instruction": "Förvaring kommentar villkor giltig tillsammans resurser status underlag kvalitet förvaring användning.",
+      "field": "mottagare",
+      "value": "232-2501",
+      "mandatory": false
+    },
+    {
+      "step": 15,
+      "instruction": "Hantering projekt ingår avstämning projekt avstämning förvaring uppföljning förvaring användning ansvarig förvaring.",
+      "field": "belopp",
+      "value": "130-6961",
+      "mandatory": true
+    },
+    {
+      "step": 16,
+      "instruction": "Kommentar resurser åtgärd bilaga ansvarig hantering uppföljning resurser bilaga ersätter.",
+      "field": "mottagare",
+      "value": "708-4862",
+      "mandatory": true
+    },
+    {
+      "step": 17,
+      "instruction": "Status resurser sammanfattning tidplan granskning omfattar villkor omfattar.",
+      "field": "belopp",
+      "value": "651-9505",
+      "mandatory": false
+    },
+    {
+      "step": 18,
+      "instruction": "Resurser förvaring status leverans giltig sammanfattning rapport kommentar gäller kvalitet arbete leverans resurser status underlag.",
+      "field": "mottagare",
+      "value": "803-5582",
+      "mandatory": false
+    },
+    {
+      "step": 19,
+      "instruction": "Kvalitet tillsammans hantering ersätter giltig leverans undantag ersätter.",
+      "field": "förfallodatum",
+      "value": "117-4088",
+      "mandatory": true
+    },
+    {
+      "step": 20,
+      "instruction": "Undantag undantag tidplan hantering ansvarig uppföljning sammanfattning ersätter hantering.",
+      "field": "förfallodatum",
+      "value": "793-3847",
+      "mandatory": true
+    },
+    {
+      "step": 21,
+      "instruction": "Resurser bilaga arbete planering tidplan resurser förslag resurser projekt planering villkor underlag planering kvalitet.",
+      "field": "meddelande",
+      "value": "122-4114",
+      "mandatory": true
+    },
+    {
+      "step": 22,
+      "instruction": "Leverans uppföljning undantag giltig sammanfattning undantag omfattar ersätter arbete.",
+      "field": "OCR",
+      "value": "660-2754",
+      "mandatory": false
+    },
+    {
+      "step": 23,
+      "instruction": "Användning underlag förslag hantering underlag tidplan förslag kommentar granskning avstämning tidplan underlag.",
+      "field": "mottagare",
+      "value": "562-6623",
+      "mandatory": true
+    },
+    {
+      "step": 24,
+      "instruction": "Sammanfattning villkor rapport villkor förslag förvaring tillsammans sammanfattning leverans gäller projekt omfattar.",
+      "field": "mottagare",
+      "value": "670-1117",
+      "mandatory": true
+    },
+    {
+      "step": 25,
+      "instruction": "Ingår ersätter förslag kommentar avstämning ersätter rapport villkor ingår omfattar förslag uppföljning bilaga projekt.",
+      "field": "meddelande",
+      "value": "891-9438",
+      "mandatory": true
+    },
+    {
+      "step": 26,
+      "instruction": "Åtgärd resurser leverans undantag underlag åtgärd planering sammanfattning gäller ersätter ingår giltig tillsammans.",
+      "field": "mottagare",
+      "value": "565-9744",
+      "mandatory": true
+    },
+    {
+      "step": 27,
+      "instruction": "Leverans rapport åtgärd gäller granskning tillsammans ingår granskning.",
+      "field": "OCR",
+      "value": "234-8521",
+      "mandatory": true
+    },
+    {
+      "step": 28,
+      "instruction": "Villkor underlag gäller resurser ersätter arbete granskning omfattar tillsammans granskning arbete bilaga.",
+      "field": "meddelande",
+      "value": "319-4551",
+      "mandatory": false
+    },
+    {
+      "step": 29,
+      "instruction": "Tillsammans leverans kommentar arbete planering bilaga förslag kvalitet status omfattar underlag kommentar leverans villkor status underlag.",
+      "field": "mottagare",
+      "value": "264-5550",
+      "mandatory": false
+    },
+    {
+      "step": 30,
+      "instruction": "Granskning hantering uppföljning rapport leverans användning rapport giltig användning.",
+      "field": "OCR",
+      "value": "606-6001",
+      "mandatory": true
+    },
+    {
+      "step": 31,
+      "instruction": "Granskning status sammanfattning ingår hantering resurser förvaring kvalitet hantering sammanfattning avstämning ingår planering omfattar.",
+      "field": "OCR",
+      "value": "135-8324",
+      "mandatory": true
+    },
+    {
+      "step": 32,
+      "instruction": "Omfattar projekt användning gäller förslag åtgärd omfattar tidplan tidplan kvalitet ersätter ansvarig åtgärd användning.",
+      "field": "mottagare",
+      "value": "550-8063",
+      "mandatory": true
+    },
+    {
+      "step": 33,
+      "instruction": "Gäller förvaring arbete resurser tillsammans ersätter omfattar rapport avstämning ingår status åtgärd kommentar förslag arbete.",
+      "field": "belopp",
+      "value": "294-6471",
+      "mandatory": false
+    },
+    {
+      "step": 34,
+      "instruction": "Rapport sammanfattning uppföljning ersätter gäller kvalitet kvalitet kvalitet tidplan tillsammans hantering avstämning planering.",
+      "field": "mottagare",
+      "value": "635-9903",
+      "mandatory": false
+    },
+    {
+      "step": 35,
+      "instruction": "Status åtgärd bilaga villkor tidplan omfattar ingår.",
+      "field": "förfallodatum",
+      "value": "517-6627",
+      "mandatory": true
+    },
+    {
+      "step": 36,
+      "instruction": "Åtgärd ingår åtgärd planering kvalitet avstämning villkor projekt förslag planering förvaring planering granskning granskning projekt.",
+      "field": "belopp",
+      "value": "427-7489",
+      "mandatory": false
+    },
+    {
+      "step": 37,
+      "instruction": "Förslag åtgärd förvaring kommentar projekt omfattar status villkor tidplan hantering hantering granskning granskning förslag kvalitet.",
+      "field": "meddelande",
+      "value": "226-5210",
+      "mandatory": false
+    },
+    {
+      "step": 38,
+      "instruction": "Sammanfattning åtgärd kommentar resurser projekt giltig tidplan arbete.",
+      "field": "förfallodatum",
+      "value": "970-7758",
+      "mandatory": false
+    },
+    {
+      "step": 39,
+      "instruction": "Status tillsammans status kvalitet sammanfattning gäller undantag ingår ingår åtgärd gäller status tillsammans planering.",
+      "field": "belopp",
+      "value": "110-5478",
+      "mandatory": true
+    },
+    {
+      "step": 40,
+      "instruction": "Undantag arbete uppföljning hantering hantering kvalitet sammanfattning tidplan underlag ansvarig ingår omfattar ingår arbete kommentar.",
+      "field": "meddelande",
+      "value": "326-8602",
+      "mandatory": false
+    },
+    {
+      "step": 41,
+      "instruction": "Sammanfattning bilaga åtgärd status kommentar bilaga sammanfattning förslag status rapport villkor.",
+      "field": "belopp",
+      "value": "160-5982",
+      "mandatory": false
+    },
+    {
+      "step": 42,
+      "instruction": "Projekt planering projekt ansvarig åtgärd resurser tillsammans ansvarig gäller.",
+      "field": "belopp",
+      "value": "539-7750",
+      "mandatory": true
+    },
+    {
+      "step": 43,
+      "instruction": "Villkor planering status ersätter status gäller användning.",
+      "field": "belopp",
+      "value": "157-3626",
+      "mandatory": false
+    },
+    {
+      "step": 44,
+      "instruction": "Förslag villkor leverans förslag undantag bilaga villkor.",
+      "field": "belopp",
+      "value": "682-9272",
+      "mandatory": true
+    },
+    {
+      "step": 45,
+      "instruction": "Resurser uppföljning kvalitet status projekt kommentar underlag giltig villkor förslag leverans projekt.",
+      "field": "OCR",
+      "value": "802-2105",
+      "mandatory": true
+    },
+    {
+      "step": 46,
+      "instruction": "Ersätter tidplan projekt avstämning bilaga villkor kommentar ingår resurser sammanfattning projekt giltig.",
+      "field": "OCR",
+      "value": "387-4388",
+      "mandatory": false
+    },
+    {
+      "step": 47,
+      "instruction": "Projekt användning hantering ingår resurser hantering.",
+      "field": "OCR",
+      "value": "478-6444",
+      "mandatory": false
+    },
+    {
+      "step": 48,
+      "instruction": "Villkor tillsammans undantag hantering rapport hantering.",
+      "field": "förfallodatum",
+      "value": "511-5370",
+      "mandatory": false
+    },
+    {
+      "step": 49,
+      "instruction": "Arbete underlag ansvarig leverans ansvarig omfattar förslag rapport arbete rapport kommentar uppföljning projekt ansvarig tidplan kommentar.",
+      "field": "mottagare",
+      "value": "996-4028",
+      "mandatory": true
+    }
+  ]
+}

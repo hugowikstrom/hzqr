@@ -1,0 +1,24 @@
+{
+  "documentType": "payment-instruction",
+  "method": "card",
+  "payee": {
+    "name": "Nattviken Teknik AB",
+    "orgNumber": "556677-8899",
+    "vatNumber": "SE556677889901"
+  },
+  "reference": "OCR1797527069",
+  "currency": "SEK",
+  "issued": "2026-01-17",
+  "dueDate": "2026-07-19",
+  "totalSek": 9313.7,
+  "type": "payment-card-xs",
+  "instructions": [
+    {
+      "step": 1,
+      "instruction": "Användning planering omfattar underlag tillsammans ersätter förvaring tillsammans sammanfattning.",
+      "field": "förfallodatum",
+      "value": "**** **** **** 7847",
+      "mandatory": false
+    }
+  ]
+}

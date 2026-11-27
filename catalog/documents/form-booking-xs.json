@@ -1,0 +1,21 @@
+{
+  "formId": "FRM-4919",
+  "kind": "booking",
+  "title": "Rapport projekt granskning resurser.",
+  "version": "2.7",
+  "submittedAt": null,
+  "type": "form-booking-xs",
+  "fields": [
+    {
+      "name": "field_1",
+      "label": "Arbete omfattar bilaga förvaring.",
+      "type": "checkbox",
+      "required": true,
+      "options": [
+        "annat",
+        "kanske"
+      ],
+      "value": true
+    }
+  ]
+}

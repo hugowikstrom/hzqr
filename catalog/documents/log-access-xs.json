@@ -1,0 +1,18 @@
+{
+  "source": "nattviken-access",
+  "host": "aix-pro",
+  "format": "json-lines",
+  "from": "2026-12-19T15:41:00Z",
+  "to": "2026-02-15T15:39:00Z",
+  "type": "log-access-xs",
+  "entries": [
+    {
+      "ts": "2026-02-12T14:50:00Z",
+      "level": "INFO",
+      "actor": "cron",
+      "message": "Bilaga kommentar kommentar förvaring.",
+      "durationMs": 1323,
+      "correlationId": "b97296a710cf636a"
+    }
+  ]
+}

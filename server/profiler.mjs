@@ -44,10 +44,15 @@ export function fårSkriva(ip) {
   return true;
 }
 
+let storlekCache = { tid: 0, byte: 0 };
+
 function katalogStorlek(dir) {
+  const nu = Date.now();
+  if (nu - storlekCache.tid < 60_000) return storlekCache.byte;
   let n = 0;
   for (const e of fs.readdirSync(dir, { withFileTypes: true, recursive: true }))
     if (e.isFile()) { try { n += fs.statSync(path.join(e.parentPath, e.name)).size; } catch {} }
+  storlekCache = { tid: nu, byte: n };
   return n;
 }
 
@@ -131,7 +136,11 @@ async function kravJsRundtur(tolkade, jsKodek) {
 // Brotli: rått prefix (senaste 110 KB). zstd: --train, rått prefix som reserv.
 async function byggOrdbok(dir, kodek, transformerade, version) {
   const malFil = version <= 1 ? "ordbok.bin" : `ordbok-v${version}.bin`;
-  const mal = path.join(dir, malFil);
+  return byggOrdbokTill(path.join(dir, malFil), kodek, transformerade);
+}
+
+async function byggOrdbokTill(mal, kodek, transformerade) {
+  const dir = path.dirname(mal);
   if (kodek === "Z") {
     const tDir = path.join(dir, "ttmp");
     fs.mkdirSync(tDir, { recursive: true });
@@ -154,10 +163,24 @@ async function byggOrdbok(dir, kodek, transformerade, version) {
   return mal;
 }
 
-async function snittPayload(transformerade, kodek, ordbokVag) {
-  let summa = 0;
-  for (const b of transformerade) summa += (await packa(b, kodek, ordbokVag)).length;
-  return Math.round(summa / transformerade.length);
+// Uppskattad payloadstorlek — mätt på ett HÅLLET prov.
+//
+// Att mäta ett prov mot en ordbok som innehåller provet ordagrant ger
+// meningslösa siffror (uppmätt: 14 byte mot 881 för samma profil), eftersom
+// brotli bara behöver peka in i ordboken. Därför byggs en tillfällig ordbok
+// av alla prov utom det sista, och det sista mäts mot den. Det är vad en
+// användare faktiskt kan vänta sig av ny data i samma format.
+async function uppskattadPayload(dir, transformerade, kodek) {
+  if (transformerade.length < 2) return null;
+  const tmp = path.join(dir, `.holdout-${process.pid}`);
+  try {
+    await byggOrdbokTill(tmp, kodek, transformerade.slice(0, -1));
+    return (await packa(transformerade[transformerade.length - 1], kodek, tmp)).length;
+  } catch {
+    return null;
+  } finally {
+    fs.rmSync(tmp, { force: true });
+  }
 }
 
 // ------------------------------------------------------------------- profiler
@@ -221,7 +244,7 @@ export async function skapaProfil({ namn, beskrivning = "", kodek = "B", prover,
       namn, beskrivning, kodek, schema: spec, harJsKodek: !!jsKodek,
       skapad: new Date().toISOString(), antalProver: tolkade.length,
       ordbokVersion: 1,
-      snittPayload: await snittPayload(transformerade, kodek, ordbokVag),
+      snittPayload: await uppskattadPayload(dir, transformerade, kodek),
     };
     fs.writeFileSync(path.join(dir, "meta.json"), JSON.stringify(meta, null, 2));
     return { id, ...meta };
@@ -273,7 +296,7 @@ export async function utokaProfil(id, prover) {
 
   meta.ordbokVersion = nyVersion;
   meta.antalProver = allaTolkade.length;
-  meta.snittPayload = await snittPayload(transformerade, meta.kodek, ordbokVag);
+  meta.snittPayload = await uppskattadPayload(dir, transformerade, meta.kodek);
   fs.writeFileSync(path.join(dir, "meta.json"), JSON.stringify(meta, null, 2));
   return { id, ...meta };
 }

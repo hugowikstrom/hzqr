@@ -1,0 +1,33 @@
+{
+  "receiptNumber": "KV-893175",
+  "type": "receipt-restaurant-xs",
+  "merchant": {
+    "name": "Preem Nattviken",
+    "orgNumber": "556677-8899",
+    "address": "Brunnshusgatan 12",
+    "city": "Umeå"
+  },
+  "soldAt": "2026-01-11T03:26:00Z",
+  "cashier": "Eva Persson",
+  "paymentMethod": "kort",
+  "vatSummary": [
+    {
+      "rate": 25,
+      "vatSek": 470.86
+    },
+    {
+      "rate": 12,
+      "vatSek": 155.62
+    }
+  ],
+  "lines": [
+    {
+      "line": 1,
+      "article": "Bröd",
+      "quantity": 5,
+      "unitPriceSek": 398.13,
+      "vatRate": 25,
+      "discountSek": 0.28
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "manifestId": "MAN-2026-9406",
+  "kind": "cold",
+  "carrier": "Schenker",
+  "vehicle": {
+    "registration": "BDH91Z",
+    "driver": "Sixten Svensson"
+  },
+  "departure": "2026-12-22T03:14:00Z",
+  "type": "shipping-cold-s",
+  "consignments": [
+    {
+      "waybill": "WB700000",
+      "receiver": {
+        "name": "Linnea Berg",
+        "street": "Storgatan 65",
+        "city": "Örnsköldsvik",
+        "zip": "945 16"
+      },
+      "packages": 5,
+      "weightKg": 724.7,
+      "service": "farligt gods",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700001",
+      "receiver": {
+        "name": "Tove Jonsson",
+        "street": "Nybrogatan 66",
+        "city": "Piteå",
+        "zip": "907 58"
+      },
+      "packages": 6,
+      "weightKg": 349.1,
+      "service": "farligt gods",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700002",
+      "receiver": {
+        "name": "Elin Karlsson",
+        "street": "Skeppsbron 79",
+        "city": "Härnösand",
+        "zip": "816 64"
+      },
+      "packages": 9,
+      "weightKg": 697.8,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700003",
+      "receiver": {
+        "name": "Sara Nilsson",
+        "street": "Köpmangatan 53",
+        "city": "Kramfors",
+        "zip": "818 83"
+      },
+      "packages": 4,
+      "weightKg": 871.7,
+      "service": "express",
+      "unCode": null
+    }
+  ]
+}

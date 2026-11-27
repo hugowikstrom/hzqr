@@ -1,0 +1,33 @@
+{
+  "receiptNumber": "KV-465416",
+  "type": "receipt-retail-xs",
+  "merchant": {
+    "name": "Apoteket Nattviken",
+    "orgNumber": "556677-8899",
+    "address": "Skeppsbron 31",
+    "city": "Umeå"
+  },
+  "soldAt": "2026-04-01T23:14:00Z",
+  "cashier": "Maria Eriksson",
+  "paymentMethod": "kontant",
+  "vatSummary": [
+    {
+      "rate": 25,
+      "vatSek": 621.32
+    },
+    {
+      "rate": 12,
+      "vatSek": 152.68
+    }
+  ],
+  "lines": [
+    {
+      "line": 1,
+      "article": "Bröd",
+      "quantity": 5,
+      "unitPriceSek": 288.42,
+      "vatRate": 6,
+      "discountSek": 1.56
+    }
+  ]
+}

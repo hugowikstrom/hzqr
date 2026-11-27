@@ -1,0 +1,25 @@
+{
+  "certificateId": "CERT-55929",
+  "kind": "membership",
+  "subject": {
+    "name": "Astrid Gustafsson",
+    "personalReference": "PN-7458"
+  },
+  "issuer": {
+    "name": "Nattviken Certifiering AB",
+    "accreditation": "SWEDAC 1234"
+  },
+  "issued": "2026-04-20",
+  "expires": "2029-07-18",
+  "signature": "ac9b546a3f4f52e890e1c20f01233edc",
+  "type": "certificate-membership-xs",
+  "attestations": [
+    {
+      "clause": 1,
+      "standard": "ISO 28226:2015",
+      "statement": "Ersätter arbete tidplan åtgärd status villkor giltig rapport.",
+      "result": "godkänd",
+      "verifiedBy": "Karin Lundqvist"
+    }
+  ]
+}

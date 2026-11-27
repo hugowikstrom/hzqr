@@ -1,0 +1,116 @@
+{
+  "certificateId": "CERT-16466",
+  "kind": "calibration",
+  "subject": {
+    "name": "Signe Lundqvist",
+    "personalReference": "PN-6154"
+  },
+  "issuer": {
+    "name": "Nattviken Certifiering AB",
+    "accreditation": "SWEDAC 1234"
+  },
+  "issued": "2026-05-04",
+  "expires": "2029-10-10",
+  "signature": "9dc3bbc48b7adb06025aa15e8d6bdce4",
+  "type": "certificate-calibration-m",
+  "attestations": [
+    {
+      "clause": 1,
+      "standard": "SS-EN 58413:2019",
+      "statement": "Uppföljning ansvarig ingår arbete status hantering gäller förvaring ansvarig.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Alva Forsberg"
+    },
+    {
+      "clause": 2,
+      "standard": "EN 80935:2025",
+      "statement": "Ersätter ingår uppföljning underlag villkor resurser planering ersätter.",
+      "result": "godkänd",
+      "verifiedBy": "Axel Gustafsson"
+    },
+    {
+      "clause": 3,
+      "standard": "EN 66306:2015",
+      "statement": "Leverans uppföljning gäller projekt kvalitet villkor leverans användning hantering underlag projekt avstämning.",
+      "result": "godkänd",
+      "verifiedBy": "Axel Eriksson"
+    },
+    {
+      "clause": 4,
+      "standard": "SS-EN 31030:2017",
+      "statement": "Ersätter leverans förslag avstämning villkor leverans resurser leverans.",
+      "result": "godkänd",
+      "verifiedBy": "Birger Holm"
+    },
+    {
+      "clause": 5,
+      "standard": "SS-EN 52315:2021",
+      "statement": "Planering villkor undantag planering hantering planering hantering uppföljning förvaring användning resurser förslag gäller status ingår tillsammans planering.",
+      "result": "godkänd",
+      "verifiedBy": "Sara Pettersson"
+    },
+    {
+      "clause": 6,
+      "standard": "EN 49227:2022",
+      "statement": "Ingår uppföljning sammanfattning status granskning förvaring tillsammans projekt bilaga förslag status underlag användning ersätter.",
+      "result": "godkänd",
+      "verifiedBy": "Ingrid Olsson"
+    },
+    {
+      "clause": 7,
+      "standard": "EN 42076:2012",
+      "statement": "Tidplan status granskning villkor ersätter förvaring omfattar sammanfattning status villkor bilaga.",
+      "result": "godkänd",
+      "verifiedBy": "Per Lindgren"
+    },
+    {
+      "clause": 8,
+      "standard": "SS-EN 66579:2026",
+      "statement": "Ersätter granskning granskning omfattar förslag användning undantag sammanfattning omfattar hantering åtgärd arbete planering arbete planering ingår.",
+      "result": "godkänd",
+      "verifiedBy": "Eva Forsberg"
+    },
+    {
+      "clause": 9,
+      "standard": "ISO 43250:2023",
+      "statement": "Leverans bilaga gäller sammanfattning tillsammans arbete villkor undantag underlag gäller tidplan åtgärd omfattar tidplan.",
+      "result": "godkänd",
+      "verifiedBy": "Olof Karlsson"
+    },
+    {
+      "clause": 10,
+      "standard": "ISO 22732:2024",
+      "statement": "Förvaring kommentar projekt gäller förslag ersätter rapport uppföljning.",
+      "result": "godkänd",
+      "verifiedBy": "Linnea Olsson"
+    },
+    {
+      "clause": 11,
+      "standard": "SS-EN 35815:2023",
+      "statement": "Förvaring ersätter status tillsammans resurser arbete rapport tillsammans kvalitet undantag.",
+      "result": "godkänd",
+      "verifiedBy": "Karin Johansson"
+    },
+    {
+      "clause": 12,
+      "standard": "ISO 90725:2014",
+      "statement": "Användning ingår gäller uppföljning planering underlag avstämning giltig.",
+      "result": "godkänd",
+      "verifiedBy": "Ingrid Eriksson"
+    },
+    {
+      "clause": 13,
+      "standard": "ISO 41454:2016",
+      "statement": "Kvalitet åtgärd avstämning planering underlag kommentar leverans resurser undantag leverans villkor.",
+      "result": "godkänd",
+      "verifiedBy": "Olof Berg"
+    },
+    {
+      "clause": 14,
+      "standard": "ISO 35802:2013",
+      "statement": "Projekt sammanfattning avstämning projekt ersätter användning hantering gäller ansvarig förvaring bilaga leverans.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Johan Andersson"
+    }
+  ]
+}

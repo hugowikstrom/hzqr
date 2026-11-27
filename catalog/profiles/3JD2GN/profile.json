@@ -1,0 +1,95 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "3JD2GN",
+  "typ": "catalog-clearance-s",
+  "namn": "catalog-clearance-s",
+  "beskrivning": "Catalogue type catalog-clearance-s",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "catalogue",
+        "typ": "enum",
+        "tabell": [
+          "Nattviken Clearance 2026"
+        ]
+      },
+      {
+        "namn": "currency",
+        "typ": "enum",
+        "tabell": [
+          "SEK"
+        ]
+      },
+      {
+        "namn": "published",
+        "typ": "str"
+      },
+      {
+        "namn": "validUntil",
+        "typ": "str"
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "catalog-clearance-s"
+        ]
+      },
+      {
+        "namn": "products",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "sku",
+            "typ": "enum",
+            "tabell": [
+              "ART-20000",
+              "ART-20001",
+              "ART-20002",
+              "ART-20003"
+            ]
+          },
+          {
+            "namn": "name",
+            "typ": "str"
+          },
+          {
+            "namn": "priceSek",
+            "typ": "decimal2"
+          },
+          {
+            "namn": "inStock",
+            "typ": "bool"
+          },
+          {
+            "namn": "description",
+            "typ": "str"
+          },
+          {
+            "namn": "weightKg",
+            "typ": "decimal2"
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 3459
+    }
+  ],
+  "matt": {
+    "halletByte": 189,
+    "kanonByte": 181,
+    "utanOrdbokByte": 439,
+    "originalByte": 1051
+  },
+  "skapad": "2026-11-27"
+}

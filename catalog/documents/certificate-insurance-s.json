@@ -1,0 +1,39 @@
+{
+  "certificateId": "CERT-78108",
+  "kind": "insurance",
+  "subject": {
+    "name": "Ingrid Eriksson",
+    "personalReference": "PN-1391"
+  },
+  "issuer": {
+    "name": "Nattviken Certifiering AB",
+    "accreditation": "SWEDAC 1234"
+  },
+  "issued": "2026-03-27",
+  "expires": "2029-02-21",
+  "signature": "8cd570c7407fe36ec0c5ceea8e4beaeb",
+  "type": "certificate-insurance-s",
+  "attestations": [
+    {
+      "clause": 1,
+      "standard": "SS-EN 62025:2017",
+      "statement": "Förvaring arbete leverans planering status underlag förvaring projekt omfattar tidplan projekt rapport sammanfattning rapport förslag leverans förvaring.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Astrid Lindgren"
+    },
+    {
+      "clause": 2,
+      "standard": "ISO 98748:2014",
+      "statement": "Uppföljning förslag användning tidplan leverans tidplan ansvarig underlag ansvarig tillsammans status tidplan planering gäller användning avstämning förslag.",
+      "result": "godkänd",
+      "verifiedBy": "Sara Larsson"
+    },
+    {
+      "clause": 3,
+      "standard": "ISO 42213:2015",
+      "statement": "Ansvarig avstämning förslag planering förvaring gäller arbete resurser ingår undantag ansvarig rapport rapport rapport gäller kommentar gäller.",
+      "result": "godkänd",
+      "verifiedBy": "Karin Sandberg"
+    }
+  ]
+}

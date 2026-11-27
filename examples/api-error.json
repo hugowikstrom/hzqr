@@ -1,0 +1,19 @@
+{
+  "error": {
+    "code": "VALIDATION_FAILED",
+    "status": 422,
+    "message": "The request body did not pass validation.",
+    "fields": [
+      {
+        "field": "email",
+        "issue": "malformed"
+      },
+      {
+        "field": "age",
+        "issue": "out_of_range"
+      }
+    ],
+    "traceId": "4f8a2b1c9d3e4f5a",
+    "timestamp": "2026-02-27T22:36:00Z"
+  }
+}

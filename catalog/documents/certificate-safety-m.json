@@ -1,0 +1,116 @@
+{
+  "certificateId": "CERT-57763",
+  "kind": "safety",
+  "subject": {
+    "name": "Erik Andersson",
+    "personalReference": "PN-8544"
+  },
+  "issuer": {
+    "name": "Nattviken Certifiering AB",
+    "accreditation": "SWEDAC 1234"
+  },
+  "issued": "2026-10-11",
+  "expires": "2029-08-15",
+  "signature": "b3ffdbe4c670c6dad80bfbcddc59b656",
+  "type": "certificate-safety-m",
+  "attestations": [
+    {
+      "clause": 1,
+      "standard": "EN 17410:2012",
+      "statement": "Undantag granskning status hantering resurser förvaring tidplan rapport leverans avstämning åtgärd förvaring giltig villkor sammanfattning ansvarig tidplan åtgärd.",
+      "result": "godkänd",
+      "verifiedBy": "Lars Eriksson"
+    },
+    {
+      "clause": 2,
+      "standard": "EN 64331:2020",
+      "statement": "Omfattar arbete sammanfattning planering förvaring ingår ansvarig villkor avstämning ingår villkor ersätter kvalitet avstämning åtgärd kvalitet.",
+      "result": "godkänd",
+      "verifiedBy": "Hugo Berg"
+    },
+    {
+      "clause": 3,
+      "standard": "EN 66100:2013",
+      "statement": "Förslag kvalitet ingår rapport omfattar rapport ansvarig arbete rapport underlag.",
+      "result": "godkänd",
+      "verifiedBy": "Per Eriksson"
+    },
+    {
+      "clause": 4,
+      "standard": "EN 7655:2022",
+      "statement": "Bilaga status kommentar ingår ersätter bilaga ersätter ansvarig rapport hantering bilaga sammanfattning projekt hantering rapport.",
+      "result": "godkänd",
+      "verifiedBy": "Alva Andersson"
+    },
+    {
+      "clause": 5,
+      "standard": "EN 20367:2025",
+      "statement": "Avstämning åtgärd giltig ansvarig planering undantag ansvarig kvalitet kvalitet avstämning hantering tillsammans status leverans undantag tillsammans projekt användning.",
+      "result": "godkänd",
+      "verifiedBy": "Olof Johansson"
+    },
+    {
+      "clause": 6,
+      "standard": "ISO 84090:2018",
+      "statement": "Leverans kommentar tidplan status hantering rapport uppföljning ingår.",
+      "result": "godkänd",
+      "verifiedBy": "Per Olsson"
+    },
+    {
+      "clause": 7,
+      "standard": "EN 60010:2024",
+      "statement": "Kvalitet rapport giltig granskning ansvarig villkor ansvarig leverans ersätter omfattar.",
+      "result": "godkänd",
+      "verifiedBy": "Linnea Karlsson"
+    },
+    {
+      "clause": 8,
+      "standard": "EN 23248:2022",
+      "statement": "Arbete ingår avstämning arbete villkor kommentar gäller kvalitet villkor projekt granskning ansvarig.",
+      "result": "godkänd",
+      "verifiedBy": "Gustav Forsberg"
+    },
+    {
+      "clause": 9,
+      "standard": "SS-EN 21262:2024",
+      "statement": "Hantering sammanfattning leverans projekt rapport granskning leverans avstämning undantag omfattar.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Gustav Sandberg"
+    },
+    {
+      "clause": 10,
+      "standard": "EN 52514:2019",
+      "statement": "Kvalitet leverans planering tillsammans åtgärd kommentar sammanfattning kvalitet tidplan rapport hantering sammanfattning sammanfattning ansvarig villkor.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Maria Lindgren"
+    },
+    {
+      "clause": 11,
+      "standard": "SS-EN 36939:2016",
+      "statement": "Kommentar planering leverans avstämning ansvarig rapport uppföljning gäller.",
+      "result": "godkänd",
+      "verifiedBy": "Karin Svensson"
+    },
+    {
+      "clause": 12,
+      "standard": "EN 11963:2012",
+      "statement": "Ersätter leverans avstämning omfattar ersätter kvalitet ersätter resurser åtgärd avstämning status.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Sara Persson"
+    },
+    {
+      "clause": 13,
+      "standard": "SS-EN 29308:2022",
+      "statement": "Tidplan omfattar giltig ingår rapport granskning villkor rapport status kvalitet uppföljning.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Signe Persson"
+    },
+    {
+      "clause": 14,
+      "standard": "SS-EN 50812:2019",
+      "statement": "Granskning granskning giltig resurser avstämning status undantag status avstämning undantag.",
+      "result": "godkänd",
+      "verifiedBy": "Johan Sandberg"
+    }
+  ]
+}

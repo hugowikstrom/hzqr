@@ -1,0 +1,39 @@
+{
+  "certificateId": "CERT-70389",
+  "kind": "quality",
+  "subject": {
+    "name": "Per Nilsson",
+    "personalReference": "PN-5642"
+  },
+  "issuer": {
+    "name": "Nattviken Certifiering AB",
+    "accreditation": "SWEDAC 1234"
+  },
+  "issued": "2026-12-06",
+  "expires": "2029-03-28",
+  "signature": "19b881efa64311149ebe6674beb73626",
+  "type": "certificate-quality-s",
+  "attestations": [
+    {
+      "clause": 1,
+      "standard": "SS-EN 4711:2023",
+      "statement": "Projekt resurser ersätter projekt resurser omfattar ansvarig kommentar ansvarig undantag kvalitet uppföljning bilaga användning tidplan underlag.",
+      "result": "godkänd",
+      "verifiedBy": "Hugo Larsson"
+    },
+    {
+      "clause": 2,
+      "standard": "EN 1127:2026",
+      "statement": "Sammanfattning kommentar förslag leverans gäller omfattar tidplan rapport.",
+      "result": "godkänd",
+      "verifiedBy": "Nils Pettersson"
+    },
+    {
+      "clause": 3,
+      "standard": "ISO 79196:2024",
+      "statement": "Bilaga granskning ansvarig status kommentar förvaring kommentar åtgärd undantag avstämning villkor.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Emil Sandberg"
+    }
+  ]
+}

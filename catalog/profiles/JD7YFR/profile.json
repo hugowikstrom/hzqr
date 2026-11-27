@@ -1,0 +1,93 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "JD7YFR",
+  "typ": "contact-staff-xs",
+  "namn": "contact-staff-xs",
+  "beskrivning": "Catalogue type contact-staff-xs",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "listName",
+        "typ": "enum",
+        "tabell": [
+          "Staffkontakter"
+        ]
+      },
+      {
+        "namn": "owner",
+        "typ": "str"
+      },
+      {
+        "namn": "updated",
+        "typ": "str"
+      },
+      {
+        "namn": "organisation",
+        "typ": "enum",
+        "tabell": [
+          "Nattviken Teknik AB"
+        ]
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "contact-staff-xs"
+        ]
+      },
+      {
+        "namn": "contacts",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "id",
+            "typ": "int"
+          },
+          {
+            "namn": "name",
+            "typ": "str"
+          },
+          {
+            "namn": "role",
+            "typ": "str"
+          },
+          {
+            "namn": "email",
+            "typ": "str"
+          },
+          {
+            "namn": "phone",
+            "typ": "str"
+          },
+          {
+            "namn": "city",
+            "typ": "str"
+          },
+          {
+            "namn": "preferred",
+            "typ": "bool"
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 630
+    }
+  ],
+  "matt": {
+    "halletByte": 91,
+    "kanonByte": 53,
+    "utanOrdbokByte": 206,
+    "originalByte": 310
+  },
+  "skapad": "2026-11-27"
+}

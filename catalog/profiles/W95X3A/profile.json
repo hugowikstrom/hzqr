@@ -1,0 +1,90 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "W95X3A",
+  "typ": "product-care-s",
+  "namn": "product-care-s",
+  "beskrivning": "Catalogue type product-care-s",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "sku",
+        "typ": "monster",
+        "monster": "ART-{tal}"
+      },
+      {
+        "namn": "name",
+        "typ": "str"
+      },
+      {
+        "namn": "section",
+        "typ": "enum",
+        "tabell": [
+          "care"
+        ]
+      },
+      {
+        "namn": "brand",
+        "typ": "enum",
+        "tabell": [
+          "Nattviken"
+        ]
+      },
+      {
+        "namn": "updated",
+        "typ": "str"
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "product-care-s"
+        ]
+      },
+      {
+        "namn": "entries",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "key",
+            "typ": "str"
+          },
+          {
+            "namn": "label",
+            "typ": "str"
+          },
+          {
+            "namn": "value",
+            "typ": "str"
+          },
+          {
+            "namn": "detail",
+            "typ": "str"
+          },
+          {
+            "namn": "sortOrder",
+            "typ": "int"
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 3822
+    }
+  ],
+  "matt": {
+    "halletByte": 195,
+    "kanonByte": 176,
+    "utanOrdbokByte": 460,
+    "originalByte": 1090
+  },
+  "skapad": "2026-11-27"
+}

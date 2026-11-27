@@ -1,0 +1,26 @@
+{
+  "ticketId": "TKT-247303",
+  "kind": "season",
+  "holder": {
+    "name": "Lars Svensson",
+    "birthYear": 1998
+  },
+  "issued": "2026-04-23T12:51:00Z",
+  "validUntil": "2027-10-21T12:31:00Z",
+  "priceSek": 403.9,
+  "class": "first",
+  "transferable": false,
+  "type": "ticket-season-xs",
+  "segments": [
+    {
+      "leg": 1,
+      "from": "Piteå",
+      "to": "Skellefteå",
+      "departure": "2026-01-10T09:58:00Z",
+      "arrival": "2026-01-25T21:04:00Z",
+      "seat": "36F",
+      "carrier": "SJ",
+      "gate": "A"
+    }
+  ]
+}

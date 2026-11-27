@@ -1,0 +1,42 @@
+{
+  "source": "nattviken-maintenance",
+  "host": "aix-pro",
+  "format": "json-lines",
+  "from": "2026-02-06T11:12:00Z",
+  "to": "2026-10-14T12:55:00Z",
+  "type": "log-maintenance-s",
+  "entries": [
+    {
+      "ts": "2026-04-11T15:57:00Z",
+      "level": "WARN",
+      "actor": "Per Nilsson",
+      "message": "Avstämning förvaring arbete åtgärd avstämning underlag ansvarig undantag bilaga.",
+      "durationMs": 1008,
+      "correlationId": "a1ee9e6a3a87038f"
+    },
+    {
+      "ts": "2026-02-26T05:18:00Z",
+      "level": "ERROR",
+      "actor": "Astrid Pettersson",
+      "message": "Giltig uppföljning ingår gäller planering tidplan resurser arbete planering förslag.",
+      "durationMs": 1459,
+      "correlationId": "397c05f566c4f377"
+    },
+    {
+      "ts": "2026-01-15T08:51:00Z",
+      "level": "ERROR",
+      "actor": "Signe Larsson",
+      "message": "Leverans giltig giltig planering tillsammans undantag ansvarig ingår granskning.",
+      "durationMs": 941,
+      "correlationId": "556f46e7b985b371"
+    },
+    {
+      "ts": "2026-11-22T06:03:00Z",
+      "level": "DEBUG",
+      "actor": "system",
+      "message": "Kommentar ingår giltig undantag ansvarig.",
+      "durationMs": 804,
+      "correlationId": "b1900f745dc8df66"
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "receiptNumber": "KV-922463",
+  "type": "receipt-restaurant-m",
+  "merchant": {
+    "name": "Apoteket Nattviken",
+    "orgNumber": "556677-8899",
+    "address": "Nybrogatan 4",
+    "city": "Örnsköldsvik"
+  },
+  "soldAt": "2026-02-26T09:14:00Z",
+  "cashier": "Hugo Gustafsson",
+  "paymentMethod": "swish",
+  "vatSummary": [
+    {
+      "rate": 25,
+      "vatSek": 655.13
+    },
+    {
+      "rate": 12,
+      "vatSek": 180.99
+    }
+  ],
+  "lines": [
+    {
+      "line": 1,
+      "article": "Bensin 95",
+      "quantity": 4,
+      "unitPriceSek": 40.63,
+      "vatRate": 25,
+      "discountSek": 17.86
+    },
+    {
+      "line": 2,
+      "article": "P-avgift",
+      "quantity": 4,
+      "unitPriceSek": 15.84,
+      "vatRate": 12,
+      "discountSek": 10.61
+    },
+    {
+      "line": 3,
+      "article": "Kaffe",
+      "quantity": 2,
+      "unitPriceSek": 378.2,
+      "vatRate": 25,
+      "discountSek": 2.04
+    },
+    {
+      "line": 4,
+      "article": "Bröd",
+      "quantity": 4,
+      "unitPriceSek": 18.26,
+      "vatRate": 12,
+      "discountSek": 9.83
+    },
+    {
+      "line": 5,
+      "article": "Kaffe",
+      "quantity": 1,
+      "unitPriceSek": 346.21,
+      "vatRate": 25,
+      "discountSek": 18.24
+    },
+    {
+      "line": 6,
+      "article": "Bröd",
+      "quantity": 2,
+      "unitPriceSek": 230.82,
+      "vatRate": 6,
+      "discountSek": 11.09
+    },
+    {
+      "line": 7,
+      "article": "Bröd",
+      "quantity": 1,
+      "unitPriceSek": 73.75,
+      "vatRate": 6,
+      "discountSek": 4.71
+    },
+    {
+      "line": 8,
+      "article": "Bröd",
+      "quantity": 2,
+      "unitPriceSek": 321.47,
+      "vatRate": 12,
+      "discountSek": 1.82
+    },
+    {
+      "line": 9,
+      "article": "Mjölk",
+      "quantity": 2,
+      "unitPriceSek": 482.13,
+      "vatRate": 25,
+      "discountSek": 9.2
+    },
+    {
+      "line": 10,
+      "article": "Bröd",
+      "quantity": 4,
+      "unitPriceSek": 343.67,
+      "vatRate": 25,
+      "discountSek": 1.95
+    },
+    {
+      "line": 11,
+      "article": "Mjölk",
+      "quantity": 4,
+      "unitPriceSek": 633.3,
+      "vatRate": 12,
+      "discountSek": 15.6
+    },
+    {
+      "line": 12,
+      "article": "Alvedon",
+      "quantity": 5,
+      "unitPriceSek": 82.12,
+      "vatRate": 6,
+      "discountSek": 13.48
+    },
+    {
+      "line": 13,
+      "article": "Bröd",
+      "quantity": 6,
+      "unitPriceSek": 153.62,
+      "vatRate": 12,
+      "discountSek": 12.82
+    },
+    {
+      "line": 14,
+      "article": "P-avgift",
+      "quantity": 3,
+      "unitPriceSek": 56.3,
+      "vatRate": 12,
+      "discountSek": 2.34
+    },
+    {
+      "line": 15,
+      "article": "Alvedon",
+      "quantity": 4,
+      "unitPriceSek": 183.95,
+      "vatRate": 25,
+      "discountSek": 5.69
+    },
+    {
+      "line": 16,
+      "article": "Mjölk",
+      "quantity": 1,
+      "unitPriceSek": 509.45,
+      "vatRate": 6,
+      "discountSek": 13.92
+    },
+    {
+      "line": 17,
+      "article": "Bröd",
+      "quantity": 4,
+      "unitPriceSek": 162.53,
+      "vatRate": 12,
+      "discountSek": 11.72
+    },
+    {
+      "line": 18,
+      "article": "Mjölk",
+      "quantity": 5,
+      "unitPriceSek": 284.24,
+      "vatRate": 12,
+      "discountSek": 10.5
+    },
+    {
+      "line": 19,
+      "article": "Mjölk",
+      "quantity": 6,
+      "unitPriceSek": 139.08,
+      "vatRate": 6,
+      "discountSek": 0.22
+    },
+    {
+      "line": 20,
+      "article": "Kaffe",
+      "quantity": 5,
+      "unitPriceSek": 491.19,
+      "vatRate": 25,
+      "discountSek": 17.65
+    },
+    {
+      "line": 21,
+      "article": "Mjölk",
+      "quantity": 4,
+      "unitPriceSek": 546.91,
+      "vatRate": 6,
+      "discountSek": 9.45
+    },
+    {
+      "line": 22,
+      "article": "P-avgift",
+      "quantity": 3,
+      "unitPriceSek": 521.39,
+      "vatRate": 6,
+      "discountSek": 17.13
+    },
+    {
+      "line": 23,
+      "article": "P-avgift",
+      "quantity": 2,
+      "unitPriceSek": 235.91,
+      "vatRate": 25,
+      "discountSek": 17.87
+    }
+  ]
+}

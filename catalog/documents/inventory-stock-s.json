@@ -1,0 +1,65 @@
+{
+  "warehouse": "Nattviken Lager 1",
+  "view": "stock",
+  "countedAt": "2026-05-07T01:39:00Z",
+  "countedBy": "Lars Gustafsson",
+  "type": "inventory-stock-s",
+  "items": [
+    {
+      "sku": "SKU-10000",
+      "name": "Skruv M6",
+      "shelf": "A-21",
+      "quantity": 1603,
+      "unitCostSek": 401.32,
+      "batch": null
+    },
+    {
+      "sku": "SKU-10001",
+      "name": "Rör 1.5mm²",
+      "shelf": "D-29",
+      "quantity": 4040,
+      "unitCostSek": 30.39,
+      "batch": null
+    },
+    {
+      "sku": "SKU-10002",
+      "name": "Band 22mm",
+      "shelf": "E-21",
+      "quantity": 4590,
+      "unitCostSek": 733.12,
+      "batch": null
+    },
+    {
+      "sku": "SKU-10003",
+      "name": "Band 4m",
+      "shelf": "E-23",
+      "quantity": 1568,
+      "unitCostSek": 749.98,
+      "batch": null
+    },
+    {
+      "sku": "SKU-10004",
+      "name": "Skruv 22mm",
+      "shelf": "D-38",
+      "quantity": 277,
+      "unitCostSek": 552.81,
+      "batch": null
+    },
+    {
+      "sku": "SKU-10005",
+      "name": "Rör M6",
+      "shelf": "E-05",
+      "quantity": 998,
+      "unitCostSek": 184.3,
+      "batch": null
+    },
+    {
+      "sku": "SKU-10006",
+      "name": "Band M8",
+      "shelf": "A-32",
+      "quantity": 4049,
+      "unitCostSek": 842.86,
+      "batch": null
+    }
+  ]
+}

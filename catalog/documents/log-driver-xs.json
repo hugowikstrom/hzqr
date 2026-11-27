@@ -1,0 +1,18 @@
+{
+  "source": "nattviken-driver",
+  "host": "aix-pro",
+  "format": "json-lines",
+  "from": "2026-03-25T10:47:00Z",
+  "to": "2026-04-01T21:22:00Z",
+  "type": "log-driver-xs",
+  "entries": [
+    {
+      "ts": "2026-10-14T00:56:00Z",
+      "level": "DEBUG",
+      "actor": "system",
+      "message": "Ansvarig tidplan förslag arbete villkor resurser resurser förslag.",
+      "durationMs": 2243,
+      "correlationId": "a29fad13e4e8004d"
+    }
+  ]
+}

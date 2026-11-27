@@ -1,0 +1,353 @@
+{
+  "documentType": "payment-instruction",
+  "method": "installment",
+  "payee": {
+    "name": "Nattviken Teknik AB",
+    "orgNumber": "556677-8899",
+    "vatNumber": "SE556677889901"
+  },
+  "reference": "OCR2216363706",
+  "currency": "SEK",
+  "issued": "2026-12-28",
+  "dueDate": "2026-01-04",
+  "totalSek": 38370.97,
+  "type": "payment-installment-l",
+  "instructions": [
+    {
+      "step": 1,
+      "instruction": "Planering projekt användning uppföljning sammanfattning ansvarig gäller tidplan bilaga bilaga arbete granskning granskning ingår status.",
+      "field": "OCR",
+      "value": "17 månader",
+      "mandatory": true
+    },
+    {
+      "step": 2,
+      "instruction": "Kommentar underlag status ansvarig uppföljning åtgärd gäller.",
+      "field": "meddelande",
+      "value": "14 månader",
+      "mandatory": true
+    },
+    {
+      "step": 3,
+      "instruction": "Avstämning granskning granskning arbete hantering ansvarig kvalitet bilaga granskning förvaring leverans arbete förslag planering.",
+      "field": "meddelande",
+      "value": "18 månader",
+      "mandatory": true
+    },
+    {
+      "step": 4,
+      "instruction": "Förslag rapport uppföljning ingår tillsammans bilaga ansvarig bilaga gäller arbete ersätter arbete rapport.",
+      "field": "meddelande",
+      "value": "19 månader",
+      "mandatory": true
+    },
+    {
+      "step": 5,
+      "instruction": "Förvaring undantag villkor uppföljning uppföljning uppföljning villkor förvaring kommentar förslag ersätter ansvarig ingår bilaga undantag.",
+      "field": "OCR",
+      "value": "15 månader",
+      "mandatory": true
+    },
+    {
+      "step": 6,
+      "instruction": "Bilaga förslag leverans användning gäller förvaring planering förvaring förslag ersätter hantering status arbete.",
+      "field": "meddelande",
+      "value": "24 månader",
+      "mandatory": true
+    },
+    {
+      "step": 7,
+      "instruction": "Förvaring förvaring tillsammans undantag ingår ingår.",
+      "field": "OCR",
+      "value": "10 månader",
+      "mandatory": false
+    },
+    {
+      "step": 8,
+      "instruction": "Förvaring hantering giltig sammanfattning kommentar hantering sammanfattning avstämning projekt hantering uppföljning ansvarig kommentar förslag rapport planering.",
+      "field": "OCR",
+      "value": "19 månader",
+      "mandatory": true
+    },
+    {
+      "step": 9,
+      "instruction": "Arbete giltig resurser resurser hantering ansvarig tidplan ansvarig undantag tillsammans kvalitet arbete villkor villkor leverans.",
+      "field": "OCR",
+      "value": "5 månader",
+      "mandatory": true
+    },
+    {
+      "step": 10,
+      "instruction": "Arbete projekt tidplan ersätter ingår hantering arbete användning användning undantag underlag giltig förslag förslag.",
+      "field": "förfallodatum",
+      "value": "17 månader",
+      "mandatory": true
+    },
+    {
+      "step": 11,
+      "instruction": "Kommentar hantering rapport undantag kommentar uppföljning rapport villkor hantering tidplan.",
+      "field": "OCR",
+      "value": "18 månader",
+      "mandatory": true
+    },
+    {
+      "step": 12,
+      "instruction": "Villkor sammanfattning leverans tidplan projekt kvalitet ansvarig bilaga villkor ansvarig avstämning.",
+      "field": "mottagare",
+      "value": "24 månader",
+      "mandatory": false
+    },
+    {
+      "step": 13,
+      "instruction": "Tillsammans undantag giltig status omfattar arbete hantering.",
+      "field": "belopp",
+      "value": "16 månader",
+      "mandatory": true
+    },
+    {
+      "step": 14,
+      "instruction": "Arbete förvaring ingår projekt förslag bilaga ansvarig avstämning status rapport sammanfattning kommentar sammanfattning gäller.",
+      "field": "förfallodatum",
+      "value": "19 månader",
+      "mandatory": true
+    },
+    {
+      "step": 15,
+      "instruction": "Förvaring planering tidplan rapport undantag undantag ansvarig planering.",
+      "field": "förfallodatum",
+      "value": "17 månader",
+      "mandatory": true
+    },
+    {
+      "step": 16,
+      "instruction": "Ersätter kommentar ansvarig sammanfattning giltig åtgärd bilaga förslag förslag användning arbete hantering rapport ingår.",
+      "field": "meddelande",
+      "value": "16 månader",
+      "mandatory": true
+    },
+    {
+      "step": 17,
+      "instruction": "Bilaga undantag resurser undantag ansvarig förvaring sammanfattning hantering åtgärd.",
+      "field": "OCR",
+      "value": "10 månader",
+      "mandatory": true
+    },
+    {
+      "step": 18,
+      "instruction": "Användning förslag sammanfattning arbete användning leverans omfattar undantag status gäller.",
+      "field": "meddelande",
+      "value": "4 månader",
+      "mandatory": false
+    },
+    {
+      "step": 19,
+      "instruction": "Bilaga gäller tidplan leverans ersätter åtgärd kommentar ersätter användning sammanfattning tillsammans status förslag planering.",
+      "field": "OCR",
+      "value": "14 månader",
+      "mandatory": true
+    },
+    {
+      "step": 20,
+      "instruction": "Avstämning förvaring bilaga giltig kvalitet undantag tidplan ingår villkor leverans leverans granskning kvalitet villkor gäller.",
+      "field": "belopp",
+      "value": "6 månader",
+      "mandatory": true
+    },
+    {
+      "step": 21,
+      "instruction": "Förvaring ansvarig förslag åtgärd status leverans rapport.",
+      "field": "meddelande",
+      "value": "13 månader",
+      "mandatory": false
+    },
+    {
+      "step": 22,
+      "instruction": "Leverans omfattar uppföljning ingår omfattar förvaring uppföljning projekt planering.",
+      "field": "mottagare",
+      "value": "3 månader",
+      "mandatory": true
+    },
+    {
+      "step": 23,
+      "instruction": "Bilaga hantering tillsammans användning hantering hantering underlag uppföljning planering förvaring projekt avstämning gäller arbete status.",
+      "field": "belopp",
+      "value": "11 månader",
+      "mandatory": true
+    },
+    {
+      "step": 24,
+      "instruction": "Planering villkor planering kommentar bilaga uppföljning rapport.",
+      "field": "meddelande",
+      "value": "24 månader",
+      "mandatory": true
+    },
+    {
+      "step": 25,
+      "instruction": "Arbete förslag arbete rapport underlag kommentar.",
+      "field": "meddelande",
+      "value": "18 månader",
+      "mandatory": true
+    },
+    {
+      "step": 26,
+      "instruction": "Ingår bilaga undantag omfattar ansvarig ersätter arbete giltig underlag.",
+      "field": "OCR",
+      "value": "3 månader",
+      "mandatory": true
+    },
+    {
+      "step": 27,
+      "instruction": "Gäller resurser gäller projekt avstämning leverans sammanfattning kommentar ersätter.",
+      "field": "meddelande",
+      "value": "10 månader",
+      "mandatory": true
+    },
+    {
+      "step": 28,
+      "instruction": "Ersätter sammanfattning kommentar kommentar underlag projekt planering uppföljning.",
+      "field": "belopp",
+      "value": "12 månader",
+      "mandatory": true
+    },
+    {
+      "step": 29,
+      "instruction": "Planering planering granskning rapport kvalitet leverans rapport förslag resurser status leverans underlag.",
+      "field": "förfallodatum",
+      "value": "22 månader",
+      "mandatory": true
+    },
+    {
+      "step": 30,
+      "instruction": "Underlag bilaga giltig omfattar kvalitet villkor underlag omfattar.",
+      "field": "förfallodatum",
+      "value": "17 månader",
+      "mandatory": false
+    },
+    {
+      "step": 31,
+      "instruction": "Underlag arbete undantag omfattar status granskning ingår status ingår resurser hantering.",
+      "field": "förfallodatum",
+      "value": "14 månader",
+      "mandatory": true
+    },
+    {
+      "step": 32,
+      "instruction": "Tidplan användning bilaga tillsammans ansvarig förslag giltig gäller förslag undantag.",
+      "field": "OCR",
+      "value": "5 månader",
+      "mandatory": true
+    },
+    {
+      "step": 33,
+      "instruction": "Omfattar förslag förvaring uppföljning uppföljning status kvalitet omfattar användning status kommentar rapport resurser ingår gäller.",
+      "field": "belopp",
+      "value": "23 månader",
+      "mandatory": true
+    },
+    {
+      "step": 34,
+      "instruction": "Tillsammans förvaring avstämning förslag omfattar arbete villkor kvalitet leverans hantering kommentar.",
+      "field": "förfallodatum",
+      "value": "11 månader",
+      "mandatory": true
+    },
+    {
+      "step": 35,
+      "instruction": "Resurser uppföljning sammanfattning resurser tidplan status resurser.",
+      "field": "förfallodatum",
+      "value": "16 månader",
+      "mandatory": true
+    },
+    {
+      "step": 36,
+      "instruction": "Sammanfattning kvalitet arbete tidplan tidplan resurser ingår hantering arbete gäller användning förvaring förslag.",
+      "field": "mottagare",
+      "value": "17 månader",
+      "mandatory": true
+    },
+    {
+      "step": 37,
+      "instruction": "Bilaga villkor kvalitet ansvarig projekt gäller underlag planering åtgärd avstämning bilaga villkor tidplan giltig avstämning avstämning.",
+      "field": "OCR",
+      "value": "4 månader",
+      "mandatory": true
+    },
+    {
+      "step": 38,
+      "instruction": "Resurser underlag avstämning gäller projekt kvalitet hantering giltig status förslag giltig bilaga villkor.",
+      "field": "förfallodatum",
+      "value": "21 månader",
+      "mandatory": true
+    },
+    {
+      "step": 39,
+      "instruction": "Arbete resurser kommentar ansvarig undantag granskning.",
+      "field": "mottagare",
+      "value": "5 månader",
+      "mandatory": true
+    },
+    {
+      "step": 40,
+      "instruction": "Projekt ingår förslag leverans arbete arbete undantag uppföljning kvalitet sammanfattning resurser.",
+      "field": "mottagare",
+      "value": "23 månader",
+      "mandatory": true
+    },
+    {
+      "step": 41,
+      "instruction": "Uppföljning granskning leverans kvalitet ersätter gäller underlag gäller kommentar arbete resurser ansvarig resurser.",
+      "field": "meddelande",
+      "value": "4 månader",
+      "mandatory": true
+    },
+    {
+      "step": 42,
+      "instruction": "Kvalitet hantering användning åtgärd undantag underlag ansvarig användning kvalitet uppföljning ingår granskning omfattar planering villkor leverans.",
+      "field": "mottagare",
+      "value": "5 månader",
+      "mandatory": false
+    },
+    {
+      "step": 43,
+      "instruction": "Planering gäller arbete villkor sammanfattning tidplan undantag arbete hantering resurser åtgärd omfattar.",
+      "field": "mottagare",
+      "value": "8 månader",
+      "mandatory": true
+    },
+    {
+      "step": 44,
+      "instruction": "Villkor uppföljning ansvarig uppföljning arbete arbete tillsammans gäller ersätter uppföljning granskning förvaring planering.",
+      "field": "meddelande",
+      "value": "19 månader",
+      "mandatory": false
+    },
+    {
+      "step": 45,
+      "instruction": "Hantering uppföljning bilaga tidplan planering rapport uppföljning kommentar bilaga bilaga omfattar underlag.",
+      "field": "belopp",
+      "value": "19 månader",
+      "mandatory": true
+    },
+    {
+      "step": 46,
+      "instruction": "Avstämning tillsammans gäller uppföljning sammanfattning leverans giltig förvaring sammanfattning användning ersätter ansvarig.",
+      "field": "meddelande",
+      "value": "12 månader",
+      "mandatory": true
+    },
+    {
+      "step": 47,
+      "instruction": "Ingår ersätter villkor omfattar ansvarig ersätter.",
+      "field": "mottagare",
+      "value": "13 månader",
+      "mandatory": true
+    },
+    {
+      "step": 48,
+      "instruction": "Uppföljning användning användning gäller projekt projekt gäller giltig ingår gäller projekt förslag åtgärd avstämning.",
+      "field": "mottagare",
+      "value": "24 månader",
+      "mandatory": false
+    }
+  ]
+}

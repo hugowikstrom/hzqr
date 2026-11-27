@@ -1,0 +1,33 @@
+{
+  "receiptNumber": "KV-558751",
+  "type": "receipt-refund-xs",
+  "merchant": {
+    "name": "Krogen Nattviken",
+    "orgNumber": "556677-8899",
+    "address": "Varvsgatan 72",
+    "city": "Piteå"
+  },
+  "soldAt": "2026-10-15T04:53:00Z",
+  "cashier": "Elin Lundqvist",
+  "paymentMethod": "kort",
+  "vatSummary": [
+    {
+      "rate": 25,
+      "vatSek": 598.5
+    },
+    {
+      "rate": 12,
+      "vatSek": 121.77
+    }
+  ],
+  "lines": [
+    {
+      "line": 1,
+      "article": "Kaffe",
+      "quantity": 5,
+      "unitPriceSek": 236.17,
+      "vatRate": 6,
+      "discountSek": 13.46
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "certificateId": "CERT-87632",
+  "kind": "safety",
+  "subject": {
+    "name": "Gustav Holm",
+    "personalReference": "PN-8875"
+  },
+  "issuer": {
+    "name": "Nattviken Certifiering AB",
+    "accreditation": "SWEDAC 1234"
+  },
+  "issued": "2026-01-15",
+  "expires": "2029-07-09",
+  "signature": "5b6df3c88579d7f892bf387e5fbe9454",
+  "type": "certificate-safety-s",
+  "attestations": [
+    {
+      "clause": 1,
+      "standard": "EN 14631:2024",
+      "statement": "Bilaga tidplan förvaring ingår kvalitet status granskning projekt giltig projekt förslag leverans hantering sammanfattning kommentar leverans förslag omfattar.",
+      "result": "godkänd",
+      "verifiedBy": "Astrid Persson"
+    },
+    {
+      "clause": 2,
+      "standard": "ISO 31381:2012",
+      "statement": "Förslag hantering rapport resurser arbete förslag förslag villkor bilaga projekt underlag uppföljning sammanfattning.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Hugo Svensson"
+    },
+    {
+      "clause": 3,
+      "standard": "SS-EN 38260:2017",
+      "statement": "Projekt åtgärd förvaring ersätter villkor tillsammans avstämning projekt.",
+      "result": "godkänd",
+      "verifiedBy": "Ingrid Gustafsson"
+    }
+  ]
+}

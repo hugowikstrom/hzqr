@@ -1,0 +1,33 @@
+{
+  "receiptNumber": "KV-837388",
+  "type": "receipt-parking-xs",
+  "merchant": {
+    "name": "Apoteket Nattviken",
+    "orgNumber": "556677-8899",
+    "address": "Kastellgatan 41",
+    "city": "Örnsköldsvik"
+  },
+  "soldAt": "2026-10-20T08:19:00Z",
+  "cashier": "Tove Svensson",
+  "paymentMethod": "kontant",
+  "vatSummary": [
+    {
+      "rate": 25,
+      "vatSek": 608.4
+    },
+    {
+      "rate": 12,
+      "vatSek": 204.66
+    }
+  ],
+  "lines": [
+    {
+      "line": 1,
+      "article": "Bensin 95",
+      "quantity": 4,
+      "unitPriceSek": 579.02,
+      "vatRate": 6,
+      "discountSek": 10.14
+    }
+  ]
+}

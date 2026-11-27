@@ -1,0 +1,93 @@
+{
+  "invoiceNumber": "INV-2026-0442",
+  "issued": "2026-12-12",
+  "due": "2026-09-17",
+  "seller": {
+    "name": "Nattviken Teknik AB",
+    "orgNumber": "556677-8899",
+    "address": {
+      "street": "Nybrogatan 39",
+      "zip": "871 31",
+      "city": "Härnösand"
+    },
+    "vatNumber": "SE556677889901"
+  },
+  "buyer": {
+    "name": "Lars Olsson",
+    "email": "lars.olsson@example.se",
+    "address": {
+      "street": "Nattviksgatan 74",
+      "zip": "852 29",
+      "city": "Bollnäs"
+    }
+  },
+  "lines": [
+    {
+      "description": "Utbildning feb",
+      "quantity": 5,
+      "unitPriceSek": 707.58,
+      "vatRate": 25
+    },
+    {
+      "description": "Konsulttimmar apr",
+      "quantity": 6,
+      "unitPriceSek": 1569.9,
+      "vatRate": 25
+    },
+    {
+      "description": "Support feb",
+      "quantity": 4,
+      "unitPriceSek": 631.67,
+      "vatRate": 25
+    },
+    {
+      "description": "Utbildning apr",
+      "quantity": 16,
+      "unitPriceSek": 1381.5,
+      "vatRate": 25
+    },
+    {
+      "description": "Support feb",
+      "quantity": 3,
+      "unitPriceSek": 289.62,
+      "vatRate": 25
+    },
+    {
+      "description": "Konsulttimmar feb",
+      "quantity": 32,
+      "unitPriceSek": 1004.28,
+      "vatRate": 25
+    },
+    {
+      "description": "Utbildning mar",
+      "quantity": 8,
+      "unitPriceSek": 1769.33,
+      "vatRate": 25
+    },
+    {
+      "description": "Utbildning feb",
+      "quantity": 10,
+      "unitPriceSek": 960.36,
+      "vatRate": 25
+    },
+    {
+      "description": "Utbildning jan",
+      "quantity": 17,
+      "unitPriceSek": 426.67,
+      "vatRate": 25
+    },
+    {
+      "description": "Support feb",
+      "quantity": 10,
+      "unitPriceSek": 1734.25,
+      "vatRate": 25
+    }
+  ],
+  "totals": {
+    "netSek": 48200.0,
+    "vatSek": 12050.0,
+    "grossSek": 60250.0
+  },
+  "paymentTerms": "30 dagar netto",
+  "reference": "Projekt Nattviken 2026"
+}

@@ -1,0 +1,209 @@
+{
+  "receiptNumber": "KV-546138",
+  "type": "receipt-refund-m",
+  "merchant": {
+    "name": "Apoteket Nattviken",
+    "orgNumber": "556677-8899",
+    "address": "Nybrogatan 24",
+    "city": "Piteå"
+  },
+  "soldAt": "2026-02-06T00:17:00Z",
+  "cashier": "Eva Andersson",
+  "paymentMethod": "swish",
+  "vatSummary": [
+    {
+      "rate": 25,
+      "vatSek": 64.97
+    },
+    {
+      "rate": 12,
+      "vatSek": 141.22
+    }
+  ],
+  "lines": [
+    {
+      "line": 1,
+      "article": "Alvedon",
+      "quantity": 5,
+      "unitPriceSek": 304.88,
+      "vatRate": 12,
+      "discountSek": 12.26
+    },
+    {
+      "line": 2,
+      "article": "P-avgift",
+      "quantity": 1,
+      "unitPriceSek": 113.54,
+      "vatRate": 6,
+      "discountSek": 8.15
+    },
+    {
+      "line": 3,
+      "article": "Kaffe",
+      "quantity": 4,
+      "unitPriceSek": 593.8,
+      "vatRate": 25,
+      "discountSek": 0.31
+    },
+    {
+      "line": 4,
+      "article": "Bensin 95",
+      "quantity": 6,
+      "unitPriceSek": 314.61,
+      "vatRate": 12,
+      "discountSek": 12.76
+    },
+    {
+      "line": 5,
+      "article": "Mjölk",
+      "quantity": 3,
+      "unitPriceSek": 142.28,
+      "vatRate": 12,
+      "discountSek": 4.65
+    },
+    {
+      "line": 6,
+      "article": "Bröd",
+      "quantity": 2,
+      "unitPriceSek": 365.47,
+      "vatRate": 12,
+      "discountSek": 14.36
+    },
+    {
+      "line": 7,
+      "article": "Alvedon",
+      "quantity": 5,
+      "unitPriceSek": 145.42,
+      "vatRate": 6,
+      "discountSek": 0.43
+    },
+    {
+      "line": 8,
+      "article": "Mjölk",
+      "quantity": 2,
+      "unitPriceSek": 632.33,
+      "vatRate": 6,
+      "discountSek": 7.78
+    },
+    {
+      "line": 9,
+      "article": "Bröd",
+      "quantity": 1,
+      "unitPriceSek": 101.62,
+      "vatRate": 25,
+      "discountSek": 19.26
+    },
+    {
+      "line": 10,
+      "article": "Alvedon",
+      "quantity": 2,
+      "unitPriceSek": 320.12,
+      "vatRate": 12,
+      "discountSek": 3.21
+    },
+    {
+      "line": 11,
+      "article": "Kaffe",
+      "quantity": 4,
+      "unitPriceSek": 530.77,
+      "vatRate": 25,
+      "discountSek": 18.28
+    },
+    {
+      "line": 12,
+      "article": "Bensin 95",
+      "quantity": 6,
+      "unitPriceSek": 14.37,
+      "vatRate": 25,
+      "discountSek": 4.82
+    },
+    {
+      "line": 13,
+      "article": "Mjölk",
+      "quantity": 1,
+      "unitPriceSek": 468.15,
+      "vatRate": 25,
+      "discountSek": 14.39
+    },
+    {
+      "line": 14,
+      "article": "Mjölk",
+      "quantity": 5,
+      "unitPriceSek": 507.33,
+      "vatRate": 25,
+      "discountSek": 11.54
+    },
+    {
+      "line": 15,
+      "article": "P-avgift",
+      "quantity": 6,
+      "unitPriceSek": 348.94,
+      "vatRate": 12,
+      "discountSek": 8.61
+    },
+    {
+      "line": 16,
+      "article": "Kaffe",
+      "quantity": 2,
+      "unitPriceSek": 370.88,
+      "vatRate": 25,
+      "discountSek": 14.27
+    },
+    {
+      "line": 17,
+      "article": "Kaffe",
+      "quantity": 3,
+      "unitPriceSek": 320.22,
+      "vatRate": 25,
+      "discountSek": 12.16
+    },
+    {
+      "line": 18,
+      "article": "Mjölk",
+      "quantity": 2,
+      "unitPriceSek": 343.99,
+      "vatRate": 6,
+      "discountSek": 4.04
+    },
+    {
+      "line": 19,
+      "article": "Alvedon",
+      "quantity": 4,
+      "unitPriceSek": 161.05,
+      "vatRate": 25,
+      "discountSek": 7.09
+    },
+    {
+      "line": 20,
+      "article": "Bensin 95",
+      "quantity": 4,
+      "unitPriceSek": 441.69,
+      "vatRate": 6,
+      "discountSek": 13.04
+    },
+    {
+      "line": 21,
+      "article": "Bensin 95",
+      "quantity": 5,
+      "unitPriceSek": 180.18,
+      "vatRate": 25,
+      "discountSek": 13.14
+    },
+    {
+      "line": 22,
+      "article": "Mjölk",
+      "quantity": 3,
+      "unitPriceSek": 465.08,
+      "vatRate": 12,
+      "discountSek": 0.55
+    },
+    {
+      "line": 23,
+      "article": "Alvedon",
+      "quantity": 1,
+      "unitPriceSek": 73.15,
+      "vatRate": 25,
+      "discountSek": 9.02
+    }
+  ]
+}

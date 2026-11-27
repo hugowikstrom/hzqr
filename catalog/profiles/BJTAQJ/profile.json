@@ -1,0 +1,147 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "BJTAQJ",
+  "typ": "prescription-allergy-s",
+  "namn": "prescription-allergy-s",
+  "beskrivning": "Catalogue type prescription-allergy-s",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "recordId",
+        "typ": "monster",
+        "monster": "RX-{tal}"
+      },
+      {
+        "namn": "kind",
+        "typ": "enum",
+        "tabell": [
+          "allergy"
+        ]
+      },
+      {
+        "namn": "patient",
+        "typ": "objekt",
+        "falt": [
+          {
+            "namn": "reference",
+            "typ": "monster",
+            "monster": "PAT-{tal}"
+          },
+          {
+            "namn": "initials",
+            "typ": "str"
+          },
+          {
+            "namn": "birthYear",
+            "typ": "int"
+          }
+        ]
+      },
+      {
+        "namn": "clinic",
+        "typ": "enum",
+        "tabell": [
+          "Härnösands vårdcentral"
+        ]
+      },
+      {
+        "namn": "prescriber",
+        "typ": "str"
+      },
+      {
+        "namn": "issued",
+        "typ": "str"
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "prescription-allergy-s"
+        ]
+      },
+      {
+        "namn": "entries",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "item",
+            "typ": "int"
+          },
+          {
+            "namn": "substance",
+            "typ": "enum",
+            "tabell": [
+              "Amoxicillin",
+              "Ibuprofen",
+              "Levotyroxin",
+              "Metformin",
+              "Paracetamol",
+              "Simvastatin"
+            ]
+          },
+          {
+            "namn": "strength",
+            "typ": "enum",
+            "tabell": [
+              "10 mg",
+              "100 mg",
+              "25 mg",
+              "5 mg",
+              "50 mg",
+              "500 mg"
+            ]
+          },
+          {
+            "namn": "form",
+            "typ": "enum",
+            "tabell": [
+              "injektion",
+              "kapsel",
+              "mixtur",
+              "tablett"
+            ]
+          },
+          {
+            "namn": "dosage",
+            "typ": "str"
+          },
+          {
+            "namn": "quantity",
+            "typ": "int"
+          },
+          {
+            "namn": "icd10",
+            "typ": "enum",
+            "tabell": [
+              "E11.9",
+              "I10",
+              "J06.9",
+              "M54.5",
+              "R51",
+              "Z00.0"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 2023
+    }
+  ],
+  "matt": {
+    "halletByte": 142,
+    "kanonByte": 147,
+    "utanOrdbokByte": 421,
+    "originalByte": 987
+  },
+  "skapad": "2026-11-27"
+}

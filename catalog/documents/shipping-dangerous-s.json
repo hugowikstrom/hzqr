@@ -1,0 +1,65 @@
+{
+  "manifestId": "MAN-2026-5869",
+  "kind": "dangerous",
+  "carrier": "Schenker",
+  "vehicle": {
+    "registration": "CDI77Z",
+    "driver": "Hugo Andersson"
+  },
+  "departure": "2026-01-24T08:56:00Z",
+  "type": "shipping-dangerous-s",
+  "consignments": [
+    {
+      "waybill": "WB700000",
+      "receiver": {
+        "name": "Lars Andersson",
+        "street": "Fiskaregatan 45",
+        "city": "Luleå",
+        "zip": "869 31"
+      },
+      "packages": 2,
+      "weightKg": 440.2,
+      "service": "standard",
+      "unCode": "UN2574"
+    },
+    {
+      "waybill": "WB700001",
+      "receiver": {
+        "name": "Nils Sandberg",
+        "street": "Nattviksgatan 54",
+        "city": "Härnösand",
+        "zip": "869 20"
+      },
+      "packages": 9,
+      "weightKg": 903.0,
+      "service": "standard",
+      "unCode": "UN3173"
+    },
+    {
+      "waybill": "WB700002",
+      "receiver": {
+        "name": "Alva Jonsson",
+        "street": "Kastellgatan 16",
+        "city": "Östersund",
+        "zip": "958 27"
+      },
+      "packages": 9,
+      "weightKg": 176.5,
+      "service": "farligt gods",
+      "unCode": "UN1706"
+    },
+    {
+      "waybill": "WB700003",
+      "receiver": {
+        "name": "Maria Holm",
+        "street": "Storgatan 63",
+        "city": "Sollefteå",
+        "zip": "855 82"
+      },
+      "packages": 4,
+      "weightKg": 393.1,
+      "service": "standard",
+      "unCode": "UN3081"
+    }
+  ]
+}

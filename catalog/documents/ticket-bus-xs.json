@@ -1,0 +1,26 @@
+{
+  "ticketId": "TKT-333126",
+  "kind": "bus",
+  "holder": {
+    "name": "Johan Olsson",
+    "birthYear": 1964
+  },
+  "issued": "2026-11-10T03:51:00Z",
+  "validUntil": "2027-11-09T12:28:00Z",
+  "priceSek": 1480.06,
+  "class": "standard",
+  "transferable": true,
+  "type": "ticket-bus-xs",
+  "segments": [
+    {
+      "leg": 1,
+      "from": "Sollefteå",
+      "to": "Örnsköldsvik",
+      "departure": "2026-01-12T06:53:00Z",
+      "arrival": "2026-11-28T22:50:00Z",
+      "seat": "8F",
+      "carrier": "SJ",
+      "gate": "B"
+    }
+  ]
+}

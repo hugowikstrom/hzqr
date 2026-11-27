@@ -1,0 +1,133 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "C7YPAN",
+  "typ": "credential-staffcard-l",
+  "namn": "credential-staffcard-l",
+  "beskrivning": "Catalogue type credential-staffcard-l",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "credentialId",
+        "typ": "monster",
+        "monster": "CRD-{tal}"
+      },
+      {
+        "namn": "kind",
+        "typ": "enum",
+        "tabell": [
+          "staffcard"
+        ]
+      },
+      {
+        "namn": "holder",
+        "typ": "objekt",
+        "falt": [
+          {
+            "namn": "name",
+            "typ": "str"
+          },
+          {
+            "namn": "reference",
+            "typ": "monster",
+            "monster": "ID-{tal}"
+          },
+          {
+            "namn": "photoHash",
+            "typ": "str"
+          }
+        ]
+      },
+      {
+        "namn": "issuer",
+        "typ": "enum",
+        "tabell": [
+          "Nattviken Teknik AB"
+        ]
+      },
+      {
+        "namn": "issued",
+        "typ": "str"
+      },
+      {
+        "namn": "expires",
+        "typ": "str"
+      },
+      {
+        "namn": "revoked",
+        "typ": "bool"
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "credential-staffcard-l"
+        ]
+      },
+      {
+        "namn": "grants",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "resource",
+            "typ": "enum",
+            "tabell": [
+              "Garage",
+              "Huvudentré",
+              "Kontor",
+              "Laboratorium",
+              "Lager",
+              "Serverrum",
+              "Verkstad"
+            ]
+          },
+          {
+            "namn": "level",
+            "typ": "enum",
+            "tabell": [
+              "eskorterad",
+              "full",
+              "läs",
+              "skriv"
+            ]
+          },
+          {
+            "namn": "validFrom",
+            "typ": "str"
+          },
+          {
+            "namn": "validTo",
+            "typ": "str"
+          },
+          {
+            "namn": "schedule",
+            "typ": "enum",
+            "tabell": [
+              "dygnet runt",
+              "kontorstid",
+              "vardagar 06-18"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 12540
+    }
+  ],
+  "matt": {
+    "halletByte": 499,
+    "kanonByte": 513,
+    "utanOrdbokByte": 903,
+    "originalByte": 8474
+  },
+  "skapad": "2026-11-27"
+}

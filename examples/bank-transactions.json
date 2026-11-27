@@ -1,0 +1,239 @@
+{
+  "account": {
+    "iban": "SE45 5000 0000 0583 9825 7466",
+    "currency": "SEK",
+    "holder": "Sixten Larsson",
+    "type": "checking"
+  },
+  "period": {
+    "from": "2026-10-01",
+    "to": "2026-10-31"
+  },
+  "openingBalanceSek": 24150.42,
+  "transactions": [
+    {
+      "id": "TX900000",
+      "date": "2026-10-24",
+      "counterparty": "Hyra Nattviken Fastigheter",
+      "amountSek": -977.27,
+      "category": "housing",
+      "pending": false
+    },
+    {
+      "id": "TX900001",
+      "date": "2026-04-10",
+      "counterparty": "Clas Ohlson",
+      "amountSek": -2697.52,
+      "category": "salary",
+      "pending": false
+    },
+    {
+      "id": "TX900002",
+      "date": "2026-09-26",
+      "counterparty": "Clas Ohlson",
+      "amountSek": -1693.65,
+      "category": "health",
+      "pending": false
+    },
+    {
+      "id": "TX900003",
+      "date": "2026-11-26",
+      "counterparty": "Systembolaget",
+      "amountSek": -2324.08,
+      "category": "salary",
+      "pending": false
+    },
+    {
+      "id": "TX900004",
+      "date": "2026-12-10",
+      "counterparty": "Preem",
+      "amountSek": 640.44,
+      "category": "leisure",
+      "pending": false
+    },
+    {
+      "id": "TX900005",
+      "date": "2026-03-05",
+      "counterparty": "Preem",
+      "amountSek": -2229.85,
+      "category": "transport",
+      "pending": false
+    },
+    {
+      "id": "TX900006",
+      "date": "2026-02-26",
+      "counterparty": "Systembolaget",
+      "amountSek": -2643.17,
+      "category": "health",
+      "pending": false
+    },
+    {
+      "id": "TX900007",
+      "date": "2026-01-05",
+      "counterparty": "ICA Kvantum",
+      "amountSek": -3734.68,
+      "category": "health",
+      "pending": false
+    },
+    {
+      "id": "TX900008",
+      "date": "2026-10-16",
+      "counterparty": "Hyra Nattviken Fastigheter",
+      "amountSek": -1044.72,
+      "category": "housing",
+      "pending": false
+    },
+    {
+      "id": "TX900009",
+      "date": "2026-07-06",
+      "counterparty": "Apoteket",
+      "amountSek": 396.69,
+      "category": "leisure",
+      "pending": false
+    },
+    {
+      "id": "TX900010",
+      "date": "2026-06-22",
+      "counterparty": "Apoteket",
+      "amountSek": -1977.68,
+      "category": "groceries",
+      "pending": false
+    },
+    {
+      "id": "TX900011",
+      "date": "2026-06-09",
+      "counterparty": "ICA Kvantum",
+      "amountSek": 741.93,
+      "category": "salary",
+      "pending": false
+    },
+    {
+      "id": "TX900012",
+      "date": "2026-12-22",
+      "counterparty": "Spotify",
+      "amountSek": -1806.5,
+      "category": "transport",
+      "pending": false
+    },
+    {
+      "id": "TX900013",
+      "date": "2026-07-02",
+      "counterparty": "Preem",
+      "amountSek": -300.61,
+      "category": "transport",
+      "pending": false
+    },
+    {
+      "id": "TX900014",
+      "date": "2026-01-27",
+      "counterparty": "ICA Kvantum",
+      "amountSek": -3266.9,
+      "category": "housing",
+      "pending": false
+    },
+    {
+      "id": "TX900015",
+      "date": "2026-11-15",
+      "counterparty": "Systembolaget",
+      "amountSek": -801.67,
+      "category": "transport",
+      "pending": false
+    },
+    {
+      "id": "TX900016",
+      "date": "2026-04-14",
+      "counterparty": "ICA Kvantum",
+      "amountSek": -3791.2,
+      "category": "leisure",
+      "pending": false
+    },
+    {
+      "id": "TX900017",
+      "date": "2026-03-13",
+      "counterparty": "Spotify",
+      "amountSek": -1910.45,
+      "category": "leisure",
+      "pending": false
+    },
+    {
+      "id": "TX900018",
+      "date": "2026-02-26",
+      "counterparty": "Hyra Nattviken Fastigheter",
+      "amountSek": -1482.72,
+      "category": "health",
+      "pending": false
+    },
+    {
+      "id": "TX900019",
+      "date": "2026-03-19",
+      "counterparty": "Hyra Nattviken Fastigheter",
+      "amountSek": -2622.6,
+      "category": "health",
+      "pending": false
+    },
+    {
+      "id": "TX900020",
+      "date": "2026-05-03",
+      "counterparty": "Spotify",
+      "amountSek": -1814.82,
+      "category": "transport",
+      "pending": false
+    },
+    {
+      "id": "TX900021",
+      "date": "2026-08-05",
+      "counterparty": "Spotify",
+      "amountSek": -3176.62,
+      "category": "transport",
+      "pending": false
+    },
+    {
+      "id": "TX900022",
+      "date": "2026-09-06",
+      "counterparty": "ICA Kvantum",
+      "amountSek": -3424.25,
+      "category": "leisure",
+      "pending": false
+    },
+    {
+      "id": "TX900023",
+      "date": "2026-05-06",
+      "counterparty": "Clas Ohlson",
+      "amountSek": -2233.07,
+      "category": "leisure",
+      "pending": false
+    },
+    {
+      "id": "TX900024",
+      "date": "2026-06-08",
+      "counterparty": "ICA Kvantum",
+      "amountSek": -2605.85,
+      "category": "housing",
+      "pending": false
+    },
+    {
+      "id": "TX900025",
+      "date": "2026-10-07",
+      "counterparty": "Elnät Härnösand",
+      "amountSek": -1817.98,
+      "category": "groceries",
+      "pending": false
+    },
+    {
+      "id": "TX900026",
+      "date": "2026-08-25",
+      "counterparty": "SJ",
+      "amountSek": 740.37,
+      "category": "groceries",
+      "pending": false
+    },
+    {
+      "id": "TX900027",
+      "date": "2026-11-28",
+      "counterparty": "Apoteket",
+      "amountSek": -428.7,
+      "category": "salary",
+      "pending": false
+    }
+  ]
+}

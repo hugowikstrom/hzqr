@@ -1,0 +1,66 @@
+{
+  "invoiceNumber": "INV-2026-6764",
+  "kind": "standard",
+  "issued": "2026-10-15",
+  "due": "2026-02-14",
+  "seller": {
+    "name": "Nattviken Teknik AB",
+    "orgNumber": "556677-8899",
+    "address": {
+      "street": "Fiskaregatan 54",
+      "zip": "871 31",
+      "city": "Härnösand"
+    }
+  },
+  "buyer": {
+    "name": "Hugo Holm",
+    "address": {
+      "street": "Fiskaregatan 33",
+      "city": "Kramfors"
+    }
+  },
+  "paymentTerms": "20 dagar netto",
+  "type": "invoice-standard-s",
+  "lines": [
+    {
+      "line": 1,
+      "description": "Installation maj",
+      "quantity": 1,
+      "unitPriceSek": 280.55,
+      "vatRate": 25,
+      "accountCode": 3869
+    },
+    {
+      "line": 2,
+      "description": "Installation jan",
+      "quantity": 35,
+      "unitPriceSek": 822.13,
+      "vatRate": 6,
+      "accountCode": 3224
+    },
+    {
+      "line": 3,
+      "description": "Installation mar",
+      "quantity": 11,
+      "unitPriceSek": 603.67,
+      "vatRate": 0,
+      "accountCode": 3416
+    },
+    {
+      "line": 4,
+      "description": "Installation maj",
+      "quantity": 32,
+      "unitPriceSek": 1711.81,
+      "vatRate": 6,
+      "accountCode": 3630
+    },
+    {
+      "line": 5,
+      "description": "Konsulttimmar mar",
+      "quantity": 27,
+      "unitPriceSek": 371.59,
+      "vatRate": 12,
+      "accountCode": 3808
+    }
+  ]
+}

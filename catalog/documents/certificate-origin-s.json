@@ -1,0 +1,46 @@
+{
+  "certificateId": "CERT-41703",
+  "kind": "origin",
+  "subject": {
+    "name": "Johan Svensson",
+    "personalReference": "PN-3179"
+  },
+  "issuer": {
+    "name": "Nattviken Certifiering AB",
+    "accreditation": "SWEDAC 1234"
+  },
+  "issued": "2026-06-07",
+  "expires": "2029-10-08",
+  "signature": "01813482c363b16584bf636e253d208b",
+  "type": "certificate-origin-s",
+  "attestations": [
+    {
+      "clause": 1,
+      "standard": "SS-EN 46137:2017",
+      "statement": "Status planering förvaring giltig förvaring underlag planering förvaring hantering tillsammans.",
+      "result": "godkänd",
+      "verifiedBy": "Maja Berg"
+    },
+    {
+      "clause": 2,
+      "standard": "EN 53075:2012",
+      "statement": "Åtgärd omfattar ingår status granskning rapport uppföljning ersätter förvaring.",
+      "result": "godkänd",
+      "verifiedBy": "Johan Lindgren"
+    },
+    {
+      "clause": 3,
+      "standard": "ISO 78971:2022",
+      "statement": "Resurser rapport undantag rapport underlag förvaring undantag bilaga granskning gäller arbete användning gäller förslag.",
+      "result": "godkänd",
+      "verifiedBy": "Erik Eriksson"
+    },
+    {
+      "clause": 4,
+      "standard": "SS-EN 13043:2021",
+      "statement": "Rapport undantag arbete hantering tidplan status leverans gäller användning avstämning granskning undantag leverans sammanfattning planering omfattar ersätter.",
+      "result": "godkänd",
+      "verifiedBy": "Sara Johansson"
+    }
+  ]
+}

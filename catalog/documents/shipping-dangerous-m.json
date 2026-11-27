@@ -1,0 +1,182 @@
+{
+  "manifestId": "MAN-2026-3255",
+  "kind": "dangerous",
+  "carrier": "Schenker",
+  "vehicle": {
+    "registration": "CFH72X",
+    "driver": "Lars Nilsson"
+  },
+  "departure": "2026-07-06T13:14:00Z",
+  "type": "shipping-dangerous-m",
+  "consignments": [
+    {
+      "waybill": "WB700000",
+      "receiver": {
+        "name": "Per Larsson",
+        "street": "Skeppsbron 51",
+        "city": "Piteå",
+        "zip": "883 20"
+      },
+      "packages": 1,
+      "weightKg": 628.6,
+      "service": "express",
+      "unCode": "UN1440"
+    },
+    {
+      "waybill": "WB700001",
+      "receiver": {
+        "name": "Sixten Persson",
+        "street": "Brunnshusgatan 36",
+        "city": "Sollefteå",
+        "zip": "876 26"
+      },
+      "packages": 1,
+      "weightKg": 82.5,
+      "service": "tempererat",
+      "unCode": "UN1752"
+    },
+    {
+      "waybill": "WB700002",
+      "receiver": {
+        "name": "Elin Svensson",
+        "street": "Nattviksgatan 58",
+        "city": "Umeå",
+        "zip": "898 77"
+      },
+      "packages": 1,
+      "weightKg": 18.3,
+      "service": "farligt gods",
+      "unCode": "UN2003"
+    },
+    {
+      "waybill": "WB700003",
+      "receiver": {
+        "name": "Karin Persson",
+        "street": "Köpmangatan 56",
+        "city": "Sundsvall",
+        "zip": "859 85"
+      },
+      "packages": 2,
+      "weightKg": 747.7,
+      "service": "tempererat",
+      "unCode": "UN1004"
+    },
+    {
+      "waybill": "WB700004",
+      "receiver": {
+        "name": "Linnea Persson",
+        "street": "Brunnshusgatan 75",
+        "city": "Kramfors",
+        "zip": "861 71"
+      },
+      "packages": 1,
+      "weightKg": 102.8,
+      "service": "standard",
+      "unCode": "UN2177"
+    },
+    {
+      "waybill": "WB700005",
+      "receiver": {
+        "name": "Anna Olsson",
+        "street": "Storgatan 51",
+        "city": "Bollnäs",
+        "zip": "947 58"
+      },
+      "packages": 11,
+      "weightKg": 864.1,
+      "service": "farligt gods",
+      "unCode": "UN1738"
+    },
+    {
+      "waybill": "WB700006",
+      "receiver": {
+        "name": "Birger Lundqvist",
+        "street": "Kastellgatan 59",
+        "city": "Timrå",
+        "zip": "876 61"
+      },
+      "packages": 6,
+      "weightKg": 629.4,
+      "service": "express",
+      "unCode": "UN1104"
+    },
+    {
+      "waybill": "WB700007",
+      "receiver": {
+        "name": "Astrid Svensson",
+        "street": "Brunnshusgatan 78",
+        "city": "Sollefteå",
+        "zip": "861 24"
+      },
+      "packages": 12,
+      "weightKg": 402.8,
+      "service": "express",
+      "unCode": "UN1944"
+    },
+    {
+      "waybill": "WB700008",
+      "receiver": {
+        "name": "Erik Lindgren",
+        "street": "Varvsgatan 55",
+        "city": "Umeå",
+        "zip": "865 39"
+      },
+      "packages": 1,
+      "weightKg": 245.8,
+      "service": "tempererat",
+      "unCode": "UN1689"
+    },
+    {
+      "waybill": "WB700009",
+      "receiver": {
+        "name": "Signe Jonsson",
+        "street": "Fiskaregatan 12",
+        "city": "Umeå",
+        "zip": "898 50"
+      },
+      "packages": 5,
+      "weightKg": 574.9,
+      "service": "farligt gods",
+      "unCode": "UN2189"
+    },
+    {
+      "waybill": "WB700010",
+      "receiver": {
+        "name": "Per Pettersson",
+        "street": "Varvsgatan 32",
+        "city": "Piteå",
+        "zip": "860 40"
+      },
+      "packages": 9,
+      "weightKg": 244.2,
+      "service": "express",
+      "unCode": "UN2823"
+    },
+    {
+      "waybill": "WB700011",
+      "receiver": {
+        "name": "Erik Nilsson",
+        "street": "Kastellgatan 61",
+        "city": "Piteå",
+        "zip": "821 30"
+      },
+      "packages": 8,
+      "weightKg": 932.4,
+      "service": "tempererat",
+      "unCode": "UN1175"
+    },
+    {
+      "waybill": "WB700012",
+      "receiver": {
+        "name": "Tove Lundqvist",
+        "street": "Brunnshusgatan 6",
+        "city": "Örnsköldsvik",
+        "zip": "946 75"
+      },
+      "packages": 12,
+      "weightKg": 320.7,
+      "service": "tempererat",
+      "unCode": "UN1317"
+    }
+  ]
+}

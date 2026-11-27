@@ -1,0 +1,24 @@
+{
+  "recordId": "RX-817556",
+  "kind": "dosage",
+  "patient": {
+    "reference": "PAT-37417",
+    "initials": "L.P.",
+    "birthYear": 1973
+  },
+  "clinic": "Härnösands vårdcentral",
+  "prescriber": "Dr. Svensson",
+  "issued": "2026-06-04",
+  "type": "prescription-dosage-xs",
+  "entries": [
+    {
+      "item": 1,
+      "substance": "Simvastatin",
+      "strength": "50 mg",
+      "form": "tablett",
+      "dosage": "Avstämning tidplan åtgärd förvaring status sammanfattning.",
+      "quantity": 31,
+      "icd10": "R51"
+    }
+  ]
+}

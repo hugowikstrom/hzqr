@@ -1,0 +1,101 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "45S7WK",
+  "typ": "contact-support-s",
+  "namn": "contact-support-s",
+  "beskrivning": "Catalogue type contact-support-s",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "listName",
+        "typ": "enum",
+        "tabell": [
+          "Supportkontakter"
+        ]
+      },
+      {
+        "namn": "owner",
+        "typ": "str"
+      },
+      {
+        "namn": "updated",
+        "typ": "str"
+      },
+      {
+        "namn": "organisation",
+        "typ": "enum",
+        "tabell": [
+          "Nattviken Teknik AB"
+        ]
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "contact-support-s"
+        ]
+      },
+      {
+        "namn": "contacts",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "id",
+            "typ": "int"
+          },
+          {
+            "namn": "name",
+            "typ": "str"
+          },
+          {
+            "namn": "role",
+            "typ": "enum",
+            "tabell": [
+              "Ekonomi",
+              "Inköp",
+              "Jour",
+              "Support",
+              "Teknik",
+              "VD"
+            ]
+          },
+          {
+            "namn": "email",
+            "typ": "str"
+          },
+          {
+            "namn": "phone",
+            "typ": "str"
+          },
+          {
+            "namn": "city",
+            "typ": "str"
+          },
+          {
+            "namn": "preferred",
+            "typ": "bool"
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 2254
+    }
+  ],
+  "matt": {
+    "halletByte": 161,
+    "kanonByte": 146,
+    "utanOrdbokByte": 349,
+    "originalByte": 901
+  },
+  "skapad": "2026-11-27"
+}

@@ -1,0 +1,56 @@
+{
+  "formId": "FRM-5224",
+  "kind": "feedback",
+  "title": "Granskning bilaga ingår.",
+  "version": "5.4",
+  "submittedAt": "2026-06-06T15:53:00Z",
+  "type": "form-feedback-s",
+  "fields": [
+    {
+      "name": "field_1",
+      "label": "Uppföljning förslag sammanfattning ersätter arbete.",
+      "type": "text",
+      "required": false,
+      "options": [],
+      "value": null
+    },
+    {
+      "name": "field_2",
+      "label": "Ersätter leverans projekt omfattar.",
+      "type": "checkbox",
+      "required": true,
+      "options": [],
+      "value": "Giltig arbete undantag villkor."
+    },
+    {
+      "name": "field_3",
+      "label": "Rapport tidplan leverans projekt underlag.",
+      "type": "number",
+      "required": true,
+      "options": [
+        "ja",
+        "nej"
+      ],
+      "value": true
+    },
+    {
+      "name": "field_4",
+      "label": "Giltig bilaga förvaring åtgärd.",
+      "type": "checkbox",
+      "required": false,
+      "options": [],
+      "value": null
+    },
+    {
+      "name": "field_5",
+      "label": "Planering resurser uppföljning tillsammans arbete.",
+      "type": "select",
+      "required": true,
+      "options": [
+        "kanske",
+        "annat"
+      ],
+      "value": true
+    }
+  ]
+}

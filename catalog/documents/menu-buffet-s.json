@@ -1,0 +1,53 @@
+{
+  "restaurant": "Krogen Nattviken",
+  "menu": "buffet",
+  "validFrom": "2026-06-13",
+  "currency": "SEK",
+  "address": {
+    "street": "Brunnshusgatan 28",
+    "city": "Härnösand"
+  },
+  "type": "menu-buffet-s",
+  "items": [
+    {
+      "no": 1,
+      "name": "Ostbricka dagens",
+      "description": "Bilaga projekt förvaring uppföljning leverans ansvarig tillsammans förslag giltig planering giltig.",
+      "priceSek": 320.9,
+      "allergens": [
+        "selleri"
+      ],
+      "vegetarian": true
+    },
+    {
+      "no": 2,
+      "name": "Varmrätter",
+      "description": "Användning projekt arbete gäller tidplan underlag.",
+      "priceSek": 247.96,
+      "allergens": [],
+      "vegetarian": true
+    },
+    {
+      "no": 3,
+      "name": "Ostbricka",
+      "description": "Kommentar hantering åtgärd villkor hantering undantag tillsammans tidplan ansvarig tidplan.",
+      "priceSek": 293.39,
+      "allergens": [
+        "ägg",
+        "nötter"
+      ],
+      "vegetarian": true
+    },
+    {
+      "no": 4,
+      "name": "Varmrätter dagens",
+      "description": "Underlag avstämning kvalitet förslag kommentar åtgärd leverans.",
+      "priceSek": 234.29,
+      "allergens": [
+        "fisk",
+        "selleri"
+      ],
+      "vegetarian": false
+    }
+  ]
+}

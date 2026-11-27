@@ -1,0 +1,325 @@
+{
+  "documentType": "payment-instruction",
+  "method": "crypto",
+  "payee": {
+    "name": "Nattviken Teknik AB",
+    "orgNumber": "556677-8899",
+    "vatNumber": "SE556677889901"
+  },
+  "reference": "OCR9589496222",
+  "currency": "SEK",
+  "issued": "2026-05-10",
+  "dueDate": "2026-09-15",
+  "totalSek": 32504.07,
+  "type": "payment-crypto-l",
+  "instructions": [
+    {
+      "step": 1,
+      "instruction": "Ansvarig underlag rapport rapport tillsammans ersätter underlag kvalitet avstämning arbete ingår tidplan leverans hantering tillsammans.",
+      "field": "förfallodatum",
+      "value": "2a0d5f4d923f57ddcf4cb4f63c0f180cb0",
+      "mandatory": true
+    },
+    {
+      "step": 2,
+      "instruction": "Ingår bilaga arbete ingår giltig resurser granskning förvaring ersätter resurser hantering omfattar leverans.",
+      "field": "meddelande",
+      "value": "eb0e813887092de2bcaef96d35e7515719",
+      "mandatory": false
+    },
+    {
+      "step": 3,
+      "instruction": "Avstämning avstämning sammanfattning kommentar status omfattar ersätter gäller.",
+      "field": "mottagare",
+      "value": "a1b768a9378c1394de09ed38b1342b739f",
+      "mandatory": true
+    },
+    {
+      "step": 4,
+      "instruction": "Rapport rapport leverans gäller ersätter bilaga förvaring.",
+      "field": "mottagare",
+      "value": "daaebfb5e4b509f91b595518674a0531c8",
+      "mandatory": false
+    },
+    {
+      "step": 5,
+      "instruction": "Resurser arbete ansvarig gäller villkor giltig ingår ingår leverans avstämning resurser hantering gäller underlag.",
+      "field": "meddelande",
+      "value": "17921193ebc65c472985172a1ff2561cee",
+      "mandatory": true
+    },
+    {
+      "step": 6,
+      "instruction": "Omfattar åtgärd planering leverans åtgärd förslag resurser resurser.",
+      "field": "meddelande",
+      "value": "e623ffd20c72100a0c89a2fd17584b59ae",
+      "mandatory": true
+    },
+    {
+      "step": 7,
+      "instruction": "Sammanfattning ansvarig resurser åtgärd leverans underlag tidplan kommentar leverans.",
+      "field": "meddelande",
+      "value": "f364ae6cbeaa74eb6504cf7d203fa0a4ae",
+      "mandatory": false
+    },
+    {
+      "step": 8,
+      "instruction": "Åtgärd leverans kommentar villkor avstämning rapport leverans avstämning arbete förslag bilaga avstämning underlag gäller giltig status.",
+      "field": "mottagare",
+      "value": "088d54cfebfb93a972668944dba2583a37",
+      "mandatory": false
+    },
+    {
+      "step": 9,
+      "instruction": "Kvalitet hantering omfattar ansvarig gäller omfattar avstämning resurser.",
+      "field": "OCR",
+      "value": "21add309e3d5086914612fd9d0864adb7e",
+      "mandatory": true
+    },
+    {
+      "step": 10,
+      "instruction": "Projekt rapport ingår användning åtgärd sammanfattning hantering sammanfattning leverans.",
+      "field": "meddelande",
+      "value": "e623bad6b0c9abe6266abf4c0aa1329c72",
+      "mandatory": true
+    },
+    {
+      "step": 11,
+      "instruction": "Bilaga leverans granskning avstämning användning ansvarig hantering användning ansvarig gäller leverans gäller avstämning resurser.",
+      "field": "belopp",
+      "value": "db43c76875b1c2852f14da6a044a38b479",
+      "mandatory": true
+    },
+    {
+      "step": 12,
+      "instruction": "Kvalitet ingår bilaga kvalitet underlag arbete kommentar gäller.",
+      "field": "OCR",
+      "value": "612f00a5d1b071ec5364709f69b0c0e357",
+      "mandatory": true
+    },
+    {
+      "step": 13,
+      "instruction": "Undantag åtgärd rapport gäller giltig bilaga undantag.",
+      "field": "förfallodatum",
+      "value": "12aa4b15c8b375b1908d5a07e381a7ae30",
+      "mandatory": true
+    },
+    {
+      "step": 14,
+      "instruction": "Användning ansvarig ansvarig arbete sammanfattning arbete undantag planering avstämning planering kommentar användning undantag ingår.",
+      "field": "belopp",
+      "value": "d915f1c0a2e2fa0d0d84e13a71574786ca",
+      "mandatory": true
+    },
+    {
+      "step": 15,
+      "instruction": "Resurser underlag ersätter förslag avstämning hantering granskning villkor ansvarig arbete kommentar ingår granskning.",
+      "field": "förfallodatum",
+      "value": "890be447f0cb8619d45a50b3e357bd3c8f",
+      "mandatory": true
+    },
+    {
+      "step": 16,
+      "instruction": "Bilaga resurser giltig rapport resurser tillsammans.",
+      "field": "mottagare",
+      "value": "ebabe02804616a5bf551c17fa9d0c4850b",
+      "mandatory": false
+    },
+    {
+      "step": 17,
+      "instruction": "Hantering leverans omfattar åtgärd användning ansvarig projekt hantering resurser kvalitet.",
+      "field": "mottagare",
+      "value": "c5a7f7306b55e7c65d26010582524f9253",
+      "mandatory": true
+    },
+    {
+      "step": 18,
+      "instruction": "Ansvarig sammanfattning uppföljning förvaring villkor ansvarig förslag leverans tillsammans uppföljning avstämning status arbete villkor undantag.",
+      "field": "mottagare",
+      "value": "5ec1ac86c26a01d09d15dc923088ad31c5",
+      "mandatory": false
+    },
+    {
+      "step": 19,
+      "instruction": "Rapport bilaga omfattar gäller ingår ersätter åtgärd sammanfattning kvalitet status kvalitet.",
+      "field": "förfallodatum",
+      "value": "c6954f66cbd0bd29340ad6fac26541c14b",
+      "mandatory": true
+    },
+    {
+      "step": 20,
+      "instruction": "Underlag avstämning gäller förslag sammanfattning underlag kvalitet.",
+      "field": "förfallodatum",
+      "value": "5e0132b173605f42333dc209290d406846",
+      "mandatory": true
+    },
+    {
+      "step": 21,
+      "instruction": "Resurser giltig rapport undantag arbete arbete villkor resurser uppföljning förslag ersätter giltig.",
+      "field": "mottagare",
+      "value": "e6a6b2886a770ac89107e4c8459bcc94c3",
+      "mandatory": true
+    },
+    {
+      "step": 22,
+      "instruction": "Rapport ersätter sammanfattning gäller åtgärd kommentar ersätter granskning hantering uppföljning.",
+      "field": "OCR",
+      "value": "e67bd810f607177a532a343bb991f55da6",
+      "mandatory": true
+    },
+    {
+      "step": 23,
+      "instruction": "Tidplan rapport ingår bilaga förvaring leverans rapport kvalitet arbete sammanfattning gäller bilaga underlag bilaga hantering.",
+      "field": "belopp",
+      "value": "507263f9b92c2d46764070ac6c00a4be18",
+      "mandatory": true
+    },
+    {
+      "step": 24,
+      "instruction": "Ingår ingår ansvarig status status åtgärd hantering granskning förslag ingår tidplan rapport villkor granskning.",
+      "field": "meddelande",
+      "value": "266981cb839541287974b11a224fd4bd9e",
+      "mandatory": false
+    },
+    {
+      "step": 25,
+      "instruction": "Bilaga undantag projekt planering bilaga bilaga undantag underlag ingår avstämning giltig planering ersätter.",
+      "field": "förfallodatum",
+      "value": "68c8187f4c0477b49117a6c168dedda9e8",
+      "mandatory": true
+    },
+    {
+      "step": 26,
+      "instruction": "Arbete avstämning planering undantag bilaga ingår tillsammans förvaring underlag tillsammans åtgärd förvaring gäller tillsammans avstämning undantag.",
+      "field": "meddelande",
+      "value": "6fe4935e74612add0587b4112693441674",
+      "mandatory": false
+    },
+    {
+      "step": 27,
+      "instruction": "Arbete arbete åtgärd status kommentar arbete hantering.",
+      "field": "belopp",
+      "value": "dee5892b6cd3a66509de77c3001fbb68dc",
+      "mandatory": true
+    },
+    {
+      "step": 28,
+      "instruction": "Ingår status underlag planering ingår kommentar hantering giltig resurser undantag bilaga gäller.",
+      "field": "meddelande",
+      "value": "59e1cc1997425f8e152e817cab66b0fcb6",
+      "mandatory": false
+    },
+    {
+      "step": 29,
+      "instruction": "Förvaring resurser förvaring arbete gäller villkor sammanfattning tidplan förvaring bilaga villkor användning giltig arbete.",
+      "field": "meddelande",
+      "value": "7359c078b7513c15efd7b1d2f2684fbe38",
+      "mandatory": true
+    },
+    {
+      "step": 30,
+      "instruction": "Giltig avstämning rapport resurser leverans planering bilaga leverans avstämning användning status tidplan granskning projekt.",
+      "field": "OCR",
+      "value": "64feb7920296f0153e76bfbb41363d6db3",
+      "mandatory": true
+    },
+    {
+      "step": 31,
+      "instruction": "Status rapport kvalitet kommentar projekt tillsammans projekt ansvarig hantering uppföljning.",
+      "field": "OCR",
+      "value": "0144cd95c22fcec0a4e162f97ddd493ee0",
+      "mandatory": false
+    },
+    {
+      "step": 32,
+      "instruction": "Uppföljning användning förslag status avstämning gäller avstämning.",
+      "field": "förfallodatum",
+      "value": "e2d866a9b2c0f35d08a86e672565e7aeef",
+      "mandatory": false
+    },
+    {
+      "step": 33,
+      "instruction": "Förvaring leverans hantering giltig status bilaga status status ersätter ansvarig arbete tidplan.",
+      "field": "belopp",
+      "value": "6b8ee3e82185984a47c91478c444d8fff9",
+      "mandatory": true
+    },
+    {
+      "step": 34,
+      "instruction": "Projekt omfattar projekt uppföljning uppföljning ersätter ansvarig kvalitet kvalitet tidplan avstämning kommentar status planering bilaga.",
+      "field": "meddelande",
+      "value": "6f1c4a0a0bb3be5f8e7123deaa1e3679c8",
+      "mandatory": false
+    },
+    {
+      "step": 35,
+      "instruction": "Förslag uppföljning resurser förvaring kvalitet bilaga rapport omfattar bilaga resurser tillsammans åtgärd bilaga.",
+      "field": "förfallodatum",
+      "value": "4a70fea68aa09e671b13501c44ecec82b0",
+      "mandatory": true
+    },
+    {
+      "step": 36,
+      "instruction": "Tidplan uppföljning hantering åtgärd underlag ingår projekt undantag omfattar giltig.",
+      "field": "meddelande",
+      "value": "634e1cd878ffd7bb04d4e16efb8a48bfdc",
+      "mandatory": false
+    },
+    {
+      "step": 37,
+      "instruction": "Uppföljning resurser status gäller arbete villkor planering underlag underlag planering förslag förvaring undantag rapport tidplan.",
+      "field": "förfallodatum",
+      "value": "5910fdc007d7e1494d42aa9134106741a2",
+      "mandatory": false
+    },
+    {
+      "step": 38,
+      "instruction": "Granskning bilaga tidplan undantag tidplan omfattar ingår hantering avstämning omfattar status åtgärd.",
+      "field": "belopp",
+      "value": "647fcc7f8a7a1399085ac1c459e5f4cebf",
+      "mandatory": true
+    },
+    {
+      "step": 39,
+      "instruction": "Kvalitet rapport åtgärd undantag undantag undantag giltig ingår.",
+      "field": "belopp",
+      "value": "88b642479d51aac773e3971a8cc66ba549",
+      "mandatory": true
+    },
+    {
+      "step": 40,
+      "instruction": "Planering ingår sammanfattning förslag bilaga användning förslag resurser sammanfattning tidplan arbete bilaga.",
+      "field": "meddelande",
+      "value": "02b9390a74ad8a59655eae4391822fc197",
+      "mandatory": true
+    },
+    {
+      "step": 41,
+      "instruction": "Ansvarig ansvarig planering tidplan planering gäller uppföljning kommentar tillsammans avstämning omfattar granskning gäller resurser tidplan kommentar.",
+      "field": "mottagare",
+      "value": "cfa70141e8118ccf837568b1ac847a0642",
+      "mandatory": false
+    },
+    {
+      "step": 42,
+      "instruction": "Sammanfattning avstämning tillsammans uppföljning avstämning granskning resurser kommentar uppföljning villkor tillsammans undantag villkor bilaga.",
+      "field": "belopp",
+      "value": "bfe7946ecc5f4bec415fd35800d15df270",
+      "mandatory": true
+    },
+    {
+      "step": 43,
+      "instruction": "Hantering underlag användning användning uppföljning granskning sammanfattning tillsammans.",
+      "field": "meddelande",
+      "value": "463bec8a9f32ae8bee972f3d70d9f87f64",
+      "mandatory": false
+    },
+    {
+      "step": 44,
+      "instruction": "Gäller rapport kvalitet planering planering sammanfattning hantering användning gäller ingår åtgärd avstämning förslag hantering underlag omfattar.",
+      "field": "OCR",
+      "value": "5f5793b5f183c7aecebd95c0e4893a3b82",
+      "mandatory": true
+    }
+  ]
+}

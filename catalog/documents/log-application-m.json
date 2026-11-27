@@ -1,0 +1,130 @@
+{
+  "source": "nattviken-application",
+  "host": "aix-pro",
+  "format": "json-lines",
+  "from": "2026-12-09T17:06:00Z",
+  "to": "2026-03-13T15:34:00Z",
+  "type": "log-application-m",
+  "entries": [
+    {
+      "ts": "2026-10-11T21:31:00Z",
+      "level": "DEBUG",
+      "actor": "cron",
+      "message": "Rapport hantering gäller förslag resurser.",
+      "durationMs": 727,
+      "correlationId": "f363b5a9d826a9e0"
+    },
+    {
+      "ts": "2026-01-24T16:48:00Z",
+      "level": "INFO",
+      "actor": "Erik Nilsson",
+      "message": "Granskning villkor planering sammanfattning granskning giltig bilaga förslag.",
+      "durationMs": 129,
+      "correlationId": "87b897649ee56395"
+    },
+    {
+      "ts": "2026-10-16T20:09:00Z",
+      "level": "ERROR",
+      "actor": "Astrid Holm",
+      "message": "Ersätter omfattar granskning sammanfattning sammanfattning.",
+      "durationMs": 1724,
+      "correlationId": "ef233a5b5f8c1cc0"
+    },
+    {
+      "ts": "2026-02-11T08:06:00Z",
+      "level": "INFO",
+      "actor": "Axel Karlsson",
+      "message": "Undantag arbete ansvarig arbete tidplan förvaring hantering arbete leverans.",
+      "durationMs": 406,
+      "correlationId": "545b43ea9f5b740e"
+    },
+    {
+      "ts": "2026-09-17T22:05:00Z",
+      "level": "DEBUG",
+      "actor": "Ingrid Olsson",
+      "message": "Arbete arbete gäller kommentar status kommentar hantering underlag kvalitet.",
+      "durationMs": 661,
+      "correlationId": "2a0e1ad647853107"
+    },
+    {
+      "ts": "2026-06-27T16:53:00Z",
+      "level": "WARN",
+      "actor": "Sixten Nilsson",
+      "message": "Ansvarig ersätter ersätter gäller tidplan rapport.",
+      "durationMs": 1686,
+      "correlationId": "0535b328529861e8"
+    },
+    {
+      "ts": "2026-04-05T18:51:00Z",
+      "level": "ERROR",
+      "actor": "Olof Lundqvist",
+      "message": "Gäller avstämning leverans arbete underlag.",
+      "durationMs": 671,
+      "correlationId": "f2d06ac3e58f166d"
+    },
+    {
+      "ts": "2026-11-01T14:09:00Z",
+      "level": "INFO",
+      "actor": "Sixten Eriksson",
+      "message": "Bilaga tillsammans omfattar åtgärd planering planering projekt kommentar hantering.",
+      "durationMs": 418,
+      "correlationId": "9451a342ebda98f1"
+    },
+    {
+      "ts": "2026-01-06T06:45:00Z",
+      "level": "WARN",
+      "actor": "Hugo Sandberg",
+      "message": "Ersätter ingår åtgärd uppföljning rapport.",
+      "durationMs": 1585,
+      "correlationId": "1f45c92dcbb0ed9a"
+    },
+    {
+      "ts": "2026-10-10T17:00:00Z",
+      "level": "ERROR",
+      "actor": "system",
+      "message": "Åtgärd gäller förvaring villkor status förslag gäller arbete.",
+      "durationMs": 431,
+      "correlationId": "2f1d04431b16e205"
+    },
+    {
+      "ts": "2026-08-15T21:18:00Z",
+      "level": "ERROR",
+      "actor": "Olof Johansson",
+      "message": "Ersätter avstämning omfattar hantering användning förslag.",
+      "durationMs": 1070,
+      "correlationId": "a5e8b809ed3f487f"
+    },
+    {
+      "ts": "2026-08-26T23:41:00Z",
+      "level": "DEBUG",
+      "actor": "system",
+      "message": "Omfattar tillsammans planering hantering tillsammans användning omfattar bilaga giltig hantering.",
+      "durationMs": 1084,
+      "correlationId": "586744f88e368c32"
+    },
+    {
+      "ts": "2026-05-17T13:26:00Z",
+      "level": "DEBUG",
+      "actor": "Johan Persson",
+      "message": "Rapport åtgärd undantag ersätter.",
+      "durationMs": 1179,
+      "correlationId": "0ee8884eee29a7d8"
+    },
+    {
+      "ts": "2026-01-13T15:19:00Z",
+      "level": "ERROR",
+      "actor": "cron",
+      "message": "Giltig avstämning förvaring kvalitet status ansvarig granskning tillsammans bilaga villkor.",
+      "durationMs": 2027,
+      "correlationId": "cd09e117837afb1a"
+    },
+    {
+      "ts": "2026-08-14T02:48:00Z",
+      "level": "DEBUG",
+      "actor": "cron",
+      "message": "Ansvarig uppföljning ersätter undantag bilaga gäller status leverans ingår.",
+      "durationMs": 515,
+      "correlationId": "00d04f75a76528d2"
+    }
+  ]
+}

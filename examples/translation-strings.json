@@ -1,0 +1,324 @@
+{
+  "project": "hzqr",
+  "sourceLocale": "en",
+  "locales": [
+    "sv",
+    "en",
+    "fi",
+    "no"
+  ],
+  "strings": [
+    {
+      "key": "decode.title.0",
+      "en": "Leverans bilaga förslag.",
+      "sv": "Åtgärd granskning kommentar arbete tillsammans.",
+      "fi": "Åtgärd arbete bilaga.",
+      "no": "Kommentar tillsammans.",
+      "context": "email"
+    },
+    {
+      "key": "download.error.1",
+      "en": "Möte status bilaga planering underlag.",
+      "sv": "Rapport ansvarig bilaga granskning underlag.",
+      "fi": "Kvalitet rapport sammanfattning sammanfattning projekt.",
+      "no": "Status granskning status möte.",
+      "context": "email"
+    },
+    {
+      "key": "scanner.hint.2",
+      "en": "Kommentar beslut.",
+      "sv": "Kommentar projekt status åtgärd uppföljning kvalitet.",
+      "fi": "Kvalitet status.",
+      "no": "Uppföljning ansvarig kommentar tidplan underlag kommentar.",
+      "context": "ui"
+    },
+    {
+      "key": "camera.error.3",
+      "en": "Bilaga kvalitet ansvarig tidplan arbete.",
+      "sv": "Ansvarig status tillsammans rapport granskning beslut.",
+      "fi": "Kommentar planering möte kommentar åtgärd projekt.",
+      "no": "Möte avstämning avstämning uppföljning projekt.",
+      "context": "email"
+    },
+    {
+      "key": "extend.hint.4",
+      "en": "Förslag status förslag rapport ansvarig.",
+      "sv": "Uppföljning underlag beslut planering möte.",
+      "fi": "Avstämning åtgärd rapport uppföljning rapport avstämning.",
+      "no": "Ansvarig uppföljning.",
+      "context": "docs"
+    },
+    {
+      "key": "delete.title.5",
+      "en": "Förslag tillsammans leverans åtgärd.",
+      "sv": "Sammanfattning sammanfattning rapport leverans tillsammans möte.",
+      "fi": "Avstämning avstämning.",
+      "no": "Förslag kommentar arbete.",
+      "context": "docs"
+    },
+    {
+      "key": "delete.button.6",
+      "en": "Underlag kommentar granskning.",
+      "sv": "Uppföljning tillsammans.",
+      "fi": "Beslut avstämning underlag granskning tidplan.",
+      "no": "Status beslut.",
+      "context": "email"
+    },
+    {
+      "key": "manage.error.7",
+      "en": "Sammanfattning arbete granskning projekt åtgärd tidplan.",
+      "sv": "Granskning projekt.",
+      "fi": "Kvalitet möte förslag åtgärd kvalitet rapport.",
+      "no": "Bilaga tidplan arbete.",
+      "context": "api"
+    },
+    {
+      "key": "settings.error.8",
+      "en": "Kvalitet projekt.",
+      "sv": "Tidplan arbete.",
+      "fi": "Ansvarig arbete rapport kommentar ansvarig leverans.",
+      "no": "Planering bilaga rapport rapport rapport möte.",
+      "context": "api"
+    },
+    {
+      "key": "cancel.error.9",
+      "en": "Projekt resurser resurser sammanfattning.",
+      "sv": "Status kvalitet möte beslut.",
+      "fi": "Arbete granskning förslag förslag.",
+      "no": "Beslut uppföljning kommentar åtgärd underlag.",
+      "context": "ui"
+    },
+    {
+      "key": "manage.label.10",
+      "en": "Förslag åtgärd tidplan beslut.",
+      "sv": "Tidplan kvalitet beslut.",
+      "fi": "Uppföljning kvalitet sammanfattning förslag.",
+      "no": "Kommentar avstämning möte beslut beslut granskning.",
+      "context": "ui"
+    },
+    {
+      "key": "payload.title.11",
+      "en": "Projekt tidplan möte beslut möte tidplan.",
+      "sv": "Avstämning underlag möte bilaga ansvarig status.",
+      "fi": "Arbete avstämning resurser resurser status.",
+      "no": "Avstämning status beslut arbete underlag.",
+      "context": "ui"
+    },
+    {
+      "key": "help.button.12",
+      "en": "Uppföljning arbete avstämning förslag kvalitet leverans.",
+      "sv": "Tillsammans planering.",
+      "fi": "Leverans uppföljning resurser möte tidplan kommentar.",
+      "no": "Leverans tidplan kommentar avstämning arbete.",
+      "context": "ui"
+    },
+    {
+      "key": "error.error.13",
+      "en": "Kvalitet möte projekt tillsammans sammanfattning.",
+      "sv": "Kommentar förslag resurser.",
+      "fi": "Arbete uppföljning avstämning förslag tillsammans.",
+      "no": "Kommentar granskning möte underlag åtgärd.",
+      "context": "api"
+    },
+    {
+      "key": "success.error.14",
+      "en": "Tidplan ansvarig möte tidplan resurser.",
+      "sv": "Underlag åtgärd projekt.",
+      "fi": "Tidplan tillsammans avstämning.",
+      "no": "Kommentar arbete status rapport.",
+      "context": "api"
+    },
+    {
+      "key": "confirm.label.15",
+      "en": "Underlag underlag förslag bilaga.",
+      "sv": "Bilaga bilaga leverans.",
+      "fi": "Sammanfattning avstämning ansvarig status avstämning.",
+      "no": "Projekt tidplan bilaga tillsammans arbete.",
+      "context": "api"
+    },
+    {
+      "key": "profile.error.16",
+      "en": "Granskning kvalitet planering resurser projekt underlag.",
+      "sv": "Leverans leverans avstämning.",
+      "fi": "Tidplan granskning rapport granskning uppföljning.",
+      "no": "Bilaga arbete projekt kommentar.",
+      "context": "ui"
+    },
+    {
+      "key": "decode.title.17",
+      "en": "Leverans arbete tidplan.",
+      "sv": "Underlag kommentar sammanfattning förslag bilaga.",
+      "fi": "Kvalitet ansvarig projekt förslag.",
+      "no": "Arbete granskning.",
+      "context": "docs"
+    },
+    {
+      "key": "decode.error.18",
+      "en": "Rapport rapport granskning kvalitet rapport.",
+      "sv": "Underlag kommentar.",
+      "fi": "Rapport underlag.",
+      "no": "Status beslut.",
+      "context": "api"
+    },
+    {
+      "key": "camera.button.19",
+      "en": "Projekt tillsammans projekt.",
+      "sv": "Planering avstämning.",
+      "fi": "Åtgärd uppföljning åtgärd granskning kommentar.",
+      "no": "Sammanfattning möte möte kvalitet.",
+      "context": "ui"
+    },
+    {
+      "key": "cancel.error.20",
+      "en": "Planering tidplan granskning sammanfattning åtgärd rapport.",
+      "sv": "Kvalitet tidplan.",
+      "fi": "Beslut ansvarig åtgärd arbete.",
+      "no": "Resurser uppföljning möte.",
+      "context": "api"
+    },
+    {
+      "key": "dictionary.label.21",
+      "en": "Leverans uppföljning förslag underlag avstämning.",
+      "sv": "Tillsammans avstämning.",
+      "fi": "Åtgärd möte.",
+      "no": "Uppföljning underlag.",
+      "context": "email"
+    },
+    {
+      "key": "payload.label.22",
+      "en": "Sammanfattning möte ansvarig granskning avstämning granskning.",
+      "sv": "Resurser granskning möte.",
+      "fi": "Underlag underlag rapport leverans bilaga beslut.",
+      "no": "Tillsammans rapport.",
+      "context": "docs"
+    },
+    {
+      "key": "decode.hint.23",
+      "en": "Kommentar ansvarig projekt.",
+      "sv": "Uppföljning ansvarig.",
+      "fi": "Sammanfattning leverans förslag.",
+      "no": "Planering rapport.",
+      "context": "docs"
+    },
+    {
+      "key": "error.button.24",
+      "en": "Sammanfattning kvalitet.",
+      "sv": "Planering resurser förslag beslut.",
+      "fi": "Rapport ansvarig möte förslag beslut förslag.",
+      "no": "Kommentar underlag projekt granskning beslut åtgärd.",
+      "context": "email"
+    },
+    {
+      "key": "encode.title.25",
+      "en": "Granskning tillsammans beslut planering.",
+      "sv": "Ansvarig sammanfattning beslut.",
+      "fi": "Leverans planering.",
+      "no": "Bilaga leverans status granskning ansvarig rapport.",
+      "context": "api"
+    },
+    {
+      "key": "encode.hint.26",
+      "en": "Status arbete avstämning resurser planering.",
+      "sv": "Arbete sammanfattning sammanfattning.",
+      "fi": "Underlag resurser möte uppföljning ansvarig bilaga.",
+      "no": "Förslag uppföljning sammanfattning tidplan.",
+      "context": "email"
+    },
+    {
+      "key": "dictionary.error.27",
+      "en": "Granskning möte beslut kvalitet ansvarig granskning.",
+      "sv": "Projekt tidplan.",
+      "fi": "Underlag åtgärd.",
+      "no": "Bilaga kommentar rapport bilaga förslag.",
+      "context": "email"
+    },
+    {
+      "key": "settings.button.28",
+      "en": "Beslut sammanfattning.",
+      "sv": "Kvalitet kommentar förslag status bilaga.",
+      "fi": "Kvalitet åtgärd avstämning resurser kvalitet.",
+      "no": "Projekt rapport sammanfattning projekt status arbete.",
+      "context": "email"
+    },
+    {
+      "key": "camera.title.29",
+      "en": "Ansvarig kvalitet status.",
+      "sv": "Förslag arbete avstämning avstämning.",
+      "fi": "Granskning beslut.",
+      "no": "Sammanfattning status.",
+      "context": "docs"
+    },
+    {
+      "key": "encode.error.30",
+      "en": "Ansvarig åtgärd resurser kommentar leverans projekt.",
+      "sv": "Möte underlag sammanfattning.",
+      "fi": "Projekt möte tillsammans.",
+      "no": "Granskning granskning granskning möte sammanfattning resurser.",
+      "context": "ui"
+    },
+    {
+      "key": "encode.hint.31",
+      "en": "Planering möte.",
+      "sv": "Tillsammans resurser kommentar beslut resurser.",
+      "fi": "Status underlag planering status.",
+      "no": "Avstämning planering granskning.",
+      "context": "email"
+    },
+    {
+      "key": "loading.error.32",
+      "en": "Planering förslag.",
+      "sv": "Rapport resurser.",
+      "fi": "Status beslut ansvarig.",
+      "no": "Tidplan möte sammanfattning avstämning status bilaga.",
+      "context": "docs"
+    },
+    {
+      "key": "analyze.label.33",
+      "en": "Kommentar ansvarig ansvarig granskning ansvarig.",
+      "sv": "Rapport åtgärd avstämning.",
+      "fi": "Arbete uppföljning.",
+      "no": "Projekt granskning status underlag.",
+      "context": "api"
+    },
+    {
+      "key": "profile.button.34",
+      "en": "Leverans projekt kommentar avstämning.",
+      "sv": "Tillsammans projekt underlag bilaga.",
+      "fi": "Rapport bilaga granskning projekt.",
+      "no": "Rapport avstämning granskning granskning.",
+      "context": "api"
+    },
+    {
+      "key": "payload.button.35",
+      "en": "Granskning kvalitet underlag underlag resurser leverans.",
+      "sv": "Förslag åtgärd bilaga resurser möte projekt.",
+      "fi": "Kommentar förslag åtgärd projekt.",
+      "no": "Tidplan projekt underlag sammanfattning status.",
+      "context": "ui"
+    },
+    {
+      "key": "settings.title.36",
+      "en": "Avstämning åtgärd status beslut åtgärd arbete.",
+      "sv": "Åtgärd beslut kvalitet status åtgärd åtgärd.",
+      "fi": "Projekt status.",
+      "no": "Projekt avstämning.",
+      "context": "ui"
+    },
+    {
+      "key": "settings.hint.37",
+      "en": "Leverans avstämning leverans uppföljning status möte.",
+      "sv": "Resurser sammanfattning ansvarig bilaga uppföljning.",
+      "fi": "Status åtgärd underlag status uppföljning avstämning.",
+      "no": "Projekt ansvarig förslag.",
+      "context": "email"
+    },
+    {
+      "key": "cancel.button.38",
+      "en": "Tillsammans bilaga resurser underlag bilaga.",
+      "sv": "Leverans tidplan leverans.",
+      "fi": "Planering tidplan beslut möte möte sammanfattning.",
+      "no": "Rapport åtgärd.",
+      "context": "api"
+    }
+  ]
+}

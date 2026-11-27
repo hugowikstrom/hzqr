@@ -1,0 +1,66 @@
+{
+  "invoiceNumber": "INV-2026-2214",
+  "kind": "reminder",
+  "issued": "2026-02-24",
+  "due": "2026-07-28",
+  "seller": {
+    "name": "Nattviken Teknik AB",
+    "orgNumber": "556677-8899",
+    "address": {
+      "street": "Nybrogatan 58",
+      "zip": "871 31",
+      "city": "Härnösand"
+    }
+  },
+  "buyer": {
+    "name": "Maria Gustafsson",
+    "address": {
+      "street": "Fiskaregatan 32",
+      "city": "Sollefteå"
+    }
+  },
+  "paymentTerms": "10 dagar netto",
+  "type": "invoice-reminder-s",
+  "lines": [
+    {
+      "line": 1,
+      "description": "Licens maj",
+      "quantity": 29,
+      "unitPriceSek": 847.31,
+      "vatRate": 12,
+      "accountCode": 3498
+    },
+    {
+      "line": 2,
+      "description": "Installation jan",
+      "quantity": 16,
+      "unitPriceSek": 1098.09,
+      "vatRate": 25,
+      "accountCode": 3755
+    },
+    {
+      "line": 3,
+      "description": "Konsulttimmar mar",
+      "quantity": 22,
+      "unitPriceSek": 560.15,
+      "vatRate": 25,
+      "accountCode": 3538
+    },
+    {
+      "line": 4,
+      "description": "Licens feb",
+      "quantity": 20,
+      "unitPriceSek": 1333.24,
+      "vatRate": 12,
+      "accountCode": 3168
+    },
+    {
+      "line": 5,
+      "description": "Konsulttimmar maj",
+      "quantity": 5,
+      "unitPriceSek": 854.61,
+      "vatRate": 6,
+      "accountCode": 3788
+    }
+  ]
+}

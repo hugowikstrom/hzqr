@@ -1,0 +1,150 @@
+{
+  "recordId": "RX-611170",
+  "kind": "referral",
+  "patient": {
+    "reference": "PAT-31405",
+    "initials": "E.H.",
+    "birthYear": 1959
+  },
+  "clinic": "Härnösands vårdcentral",
+  "prescriber": "Dr. Lundqvist",
+  "issued": "2026-12-15",
+  "type": "prescription-referral-m",
+  "entries": [
+    {
+      "item": 1,
+      "substance": "Levotyroxin",
+      "strength": "25 mg",
+      "form": "mixtur",
+      "dosage": "Förvaring gäller användning status gäller undantag underlag resurser underlag avstämning.",
+      "quantity": 41,
+      "icd10": "M54.5"
+    },
+    {
+      "item": 2,
+      "substance": "Ibuprofen",
+      "strength": "10 mg",
+      "form": "tablett",
+      "dosage": "Villkor leverans sammanfattning planering villkor kommentar åtgärd ingår avstämning.",
+      "quantity": 191,
+      "icd10": "Z00.0"
+    },
+    {
+      "item": 3,
+      "substance": "Paracetamol",
+      "strength": "25 mg",
+      "form": "kapsel",
+      "dosage": "Granskning leverans ingår arbete rapport sammanfattning.",
+      "quantity": 108,
+      "icd10": "Z00.0"
+    },
+    {
+      "item": 4,
+      "substance": "Simvastatin",
+      "strength": "10 mg",
+      "form": "tablett",
+      "dosage": "Rapport sammanfattning arbete kvalitet gäller.",
+      "quantity": 99,
+      "icd10": "I10"
+    },
+    {
+      "item": 5,
+      "substance": "Simvastatin",
+      "strength": "500 mg",
+      "form": "mixtur",
+      "dosage": "Status användning kvalitet leverans giltig.",
+      "quantity": 92,
+      "icd10": "Z00.0"
+    },
+    {
+      "item": 6,
+      "substance": "Simvastatin",
+      "strength": "500 mg",
+      "form": "injektion",
+      "dosage": "Projekt ansvarig uppföljning rapport status uppföljning tidplan bilaga bilaga.",
+      "quantity": 24,
+      "icd10": "M54.5"
+    },
+    {
+      "item": 7,
+      "substance": "Paracetamol",
+      "strength": "5 mg",
+      "form": "tablett",
+      "dosage": "Kommentar användning användning rapport ingår.",
+      "quantity": 91,
+      "icd10": "E11.9"
+    },
+    {
+      "item": 8,
+      "substance": "Metformin",
+      "strength": "25 mg",
+      "form": "injektion",
+      "dosage": "Resurser resurser villkor projekt.",
+      "quantity": 85,
+      "icd10": "J06.9"
+    },
+    {
+      "item": 9,
+      "substance": "Amoxicillin",
+      "strength": "50 mg",
+      "form": "tablett",
+      "dosage": "Planering resurser villkor underlag.",
+      "quantity": 31,
+      "icd10": "J06.9"
+    },
+    {
+      "item": 10,
+      "substance": "Levotyroxin",
+      "strength": "25 mg",
+      "form": "kapsel",
+      "dosage": "Åtgärd bilaga villkor användning åtgärd status omfattar undantag bilaga hantering.",
+      "quantity": 52,
+      "icd10": "Z00.0"
+    },
+    {
+      "item": 11,
+      "substance": "Simvastatin",
+      "strength": "100 mg",
+      "form": "mixtur",
+      "dosage": "Giltig status användning arbete undantag.",
+      "quantity": 127,
+      "icd10": "M54.5"
+    },
+    {
+      "item": 12,
+      "substance": "Paracetamol",
+      "strength": "5 mg",
+      "form": "injektion",
+      "dosage": "Sammanfattning tillsammans giltig kvalitet avstämning kommentar villkor förslag förvaring omfattar.",
+      "quantity": 138,
+      "icd10": "Z00.0"
+    },
+    {
+      "item": 13,
+      "substance": "Paracetamol",
+      "strength": "25 mg",
+      "form": "tablett",
+      "dosage": "Ersätter åtgärd bilaga kommentar granskning.",
+      "quantity": 171,
+      "icd10": "J06.9"
+    },
+    {
+      "item": 14,
+      "substance": "Amoxicillin",
+      "strength": "25 mg",
+      "form": "mixtur",
+      "dosage": "Omfattar förvaring planering villkor granskning hantering hantering användning uppföljning avstämning.",
+      "quantity": 188,
+      "icd10": "M54.5"
+    },
+    {
+      "item": 15,
+      "substance": "Levotyroxin",
+      "strength": "100 mg",
+      "form": "mixtur",
+      "dosage": "Uppföljning ansvarig ansvarig underlag avstämning tillsammans bilaga ansvarig granskning leverans.",
+      "quantity": 158,
+      "icd10": "M54.5"
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "formId": "FRM-3046",
+  "kind": "consent",
+  "title": "Arbete tillsammans avstämning användning rapport åtgärd.",
+  "version": "2.5",
+  "submittedAt": "2026-03-22T02:32:00Z",
+  "type": "form-consent-m",
+  "fields": [
+    {
+      "name": "field_1",
+      "label": "Granskning resurser uppföljning leverans bilaga.",
+      "type": "number",
+      "required": true,
+      "options": [],
+      "value": 1
+    },
+    {
+      "name": "field_2",
+      "label": "Kommentar bilaga.",
+      "type": "checkbox",
+      "required": false,
+      "options": [
+        "kanske"
+      ],
+      "value": "Planering projekt villkor undantag."
+    },
+    {
+      "name": "field_3",
+      "label": "Ingår gäller ansvarig hantering kvalitet sammanfattning.",
+      "type": "checkbox",
+      "required": true,
+      "options": [
+        "annat",
+        "kanske"
+      ],
+      "value": "Status tillsammans arbete."
+    },
+    {
+      "name": "field_4",
+      "label": "Projekt uppföljning granskning planering leverans.",
+      "type": "number",
+      "required": false,
+      "options": [
+        "annat",
+        "kanske",
+        "vet ej",
+        "nej"
+      ],
+      "value": "Planering giltig hantering."
+    },
+    {
+      "name": "field_5",
+      "label": "Gäller åtgärd omfattar ansvarig villkor.",
+      "type": "scale",
+      "required": false,
+      "options": [
+        "kanske",
+        "annat"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_6",
+      "label": "Gäller uppföljning förslag planering.",
+      "type": "text",
+      "required": false,
+      "options": [
+        "kanske",
+        "nej",
+        "vet ej"
+      ],
+      "value": 1
+    },
+    {
+      "name": "field_7",
+      "label": "Sammanfattning granskning uppföljning.",
+      "type": "text",
+      "required": false,
+      "options": [],
+      "value": "Underlag gäller planering gäller."
+    },
+    {
+      "name": "field_8",
+      "label": "Gäller status ersätter villkor bilaga resurser.",
+      "type": "scale",
+      "required": true,
+      "options": [
+        "vet ej",
+        "kanske",
+        "annat",
+        "nej"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_9",
+      "label": "Åtgärd ingår.",
+      "type": "text",
+      "required": true,
+      "options": [],
+      "value": null
+    },
+    {
+      "name": "field_10",
+      "label": "Villkor förslag.",
+      "type": "date",
+      "required": true,
+      "options": [
+        "annat",
+        "ja"
+      ],
+      "value": 2
+    },
+    {
+      "name": "field_11",
+      "label": "Ersätter gäller.",
+      "type": "select",
+      "required": true,
+      "options": [
+        "annat",
+        "vet ej",
+        "kanske"
+      ],
+      "value": "Villkor giltig."
+    },
+    {
+      "name": "field_12",
+      "label": "Användning förvaring användning.",
+      "type": "scale",
+      "required": false,
+      "options": [
+        "nej",
+        "vet ej",
+        "annat"
+      ],
+      "value": "Projekt granskning."
+    },
+    {
+      "name": "field_13",
+      "label": "Arbete ersätter arbete ingår.",
+      "type": "scale",
+      "required": true,
+      "options": [
+        "ja",
+        "nej",
+        "annat"
+      ],
+      "value": "Tidplan ingår."
+    },
+    {
+      "name": "field_14",
+      "label": "Tidplan villkor status leverans.",
+      "type": "number",
+      "required": false,
+      "options": [
+        "ja",
+        "vet ej",
+        "annat"
+      ],
+      "value": "Status."
+    },
+    {
+      "name": "field_15",
+      "label": "Rapport sammanfattning ersätter arbete granskning.",
+      "type": "checkbox",
+      "required": true,
+      "options": [
+        "kanske",
+        "annat",
+        "vet ej",
+        "ja"
+      ],
+      "value": "Tillsammans avstämning tidplan."
+    },
+    {
+      "name": "field_16",
+      "label": "Projekt leverans hantering sammanfattning.",
+      "type": "checkbox",
+      "required": false,
+      "options": [
+        "ja"
+      ],
+      "value": 5
+    }
+  ]
+}

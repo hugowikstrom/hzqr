@@ -1,0 +1,24 @@
+{
+  "recordId": "RX-922163",
+  "kind": "allergy",
+  "patient": {
+    "reference": "PAT-27719",
+    "initials": "S.J.",
+    "birthYear": 1998
+  },
+  "clinic": "Härnösands vårdcentral",
+  "prescriber": "Dr. Persson",
+  "issued": "2026-07-06",
+  "type": "prescription-allergy-xs",
+  "entries": [
+    {
+      "item": 1,
+      "substance": "Amoxicillin",
+      "strength": "100 mg",
+      "form": "mixtur",
+      "dosage": "Status bilaga avstämning ansvarig tillsammans användning rapport projekt tidplan giltig.",
+      "quantity": 25,
+      "icd10": "J06.9"
+    }
+  ]
+}

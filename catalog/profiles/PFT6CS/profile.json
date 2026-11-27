@@ -1,0 +1,96 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "PFT6CS",
+  "typ": "log-transaction-xs",
+  "namn": "log-transaction-xs",
+  "beskrivning": "Catalogue type log-transaction-xs",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "source",
+        "typ": "enum",
+        "tabell": [
+          "nattviken-transaction"
+        ]
+      },
+      {
+        "namn": "host",
+        "typ": "enum",
+        "tabell": [
+          "aix-pro"
+        ]
+      },
+      {
+        "namn": "format",
+        "typ": "enum",
+        "tabell": [
+          "json-lines"
+        ]
+      },
+      {
+        "namn": "from",
+        "typ": "datumMin"
+      },
+      {
+        "namn": "to",
+        "typ": "datumMin"
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "log-transaction-xs"
+        ]
+      },
+      {
+        "namn": "entries",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "ts",
+            "typ": "datumMin"
+          },
+          {
+            "namn": "level",
+            "typ": "str"
+          },
+          {
+            "namn": "actor",
+            "typ": "str"
+          },
+          {
+            "namn": "message",
+            "typ": "str"
+          },
+          {
+            "namn": "durationMs",
+            "typ": "int"
+          },
+          {
+            "namn": "correlationId",
+            "typ": "str"
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 725
+    }
+  ],
+  "matt": {
+    "halletByte": 102,
+    "kanonByte": 110,
+    "utanOrdbokByte": 260,
+    "originalByte": 386
+  },
+  "skapad": "2026-11-27"
+}

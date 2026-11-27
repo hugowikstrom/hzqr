@@ -1,0 +1,51 @@
+{
+  "recordId": "RX-362143",
+  "kind": "dosage",
+  "patient": {
+    "reference": "PAT-32621",
+    "initials": "A.N.",
+    "birthYear": 2018
+  },
+  "clinic": "Härnösands vårdcentral",
+  "prescriber": "Dr. Andersson",
+  "issued": "2026-12-15",
+  "type": "prescription-dosage-s",
+  "entries": [
+    {
+      "item": 1,
+      "substance": "Simvastatin",
+      "strength": "10 mg",
+      "form": "kapsel",
+      "dosage": "Planering uppföljning förslag sammanfattning uppföljning avstämning förslag.",
+      "quantity": 176,
+      "icd10": "Z00.0"
+    },
+    {
+      "item": 2,
+      "substance": "Simvastatin",
+      "strength": "25 mg",
+      "form": "kapsel",
+      "dosage": "Omfattar arbete status kvalitet omfattar arbete åtgärd uppföljning ersätter underlag.",
+      "quantity": 122,
+      "icd10": "E11.9"
+    },
+    {
+      "item": 3,
+      "substance": "Paracetamol",
+      "strength": "500 mg",
+      "form": "mixtur",
+      "dosage": "Status planering underlag projekt.",
+      "quantity": 109,
+      "icd10": "R51"
+    },
+    {
+      "item": 4,
+      "substance": "Amoxicillin",
+      "strength": "500 mg",
+      "form": "injektion",
+      "dosage": "Ingår gäller leverans kvalitet.",
+      "quantity": 25,
+      "icd10": "I10"
+    }
+  ]
+}

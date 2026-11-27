@@ -1,0 +1,48 @@
+{
+  "restaurant": "Krogen Nattviken",
+  "menu": "tasting",
+  "validFrom": "2026-05-23",
+  "currency": "SEK",
+  "address": {
+    "street": "Storgatan 75",
+    "city": "Härnösand"
+  },
+  "type": "menu-tasting-s",
+  "items": [
+    {
+      "no": 1,
+      "name": "Dessert",
+      "description": "Granskning underlag förslag status gäller uppföljning.",
+      "priceSek": 350.18,
+      "allergens": [],
+      "vegetarian": false
+    },
+    {
+      "no": 2,
+      "name": "Dessert dagens",
+      "description": "Uppföljning hantering ansvarig avstämning sammanfattning sammanfattning granskning kvalitet.",
+      "priceSek": 145.42,
+      "allergens": [],
+      "vegetarian": true
+    },
+    {
+      "no": 3,
+      "name": "Huvudrätt dagens",
+      "description": "Status omfattar granskning åtgärd ansvarig kommentar giltig tidplan kommentar arbete giltig gäller ansvarig avstämning.",
+      "priceSek": 83.3,
+      "allergens": [],
+      "vegetarian": false
+    },
+    {
+      "no": 4,
+      "name": "Huvudrätt med rotfrukter",
+      "description": "Ersätter avstämning förslag bilaga ersätter villkor kvalitet användning uppföljning åtgärd gäller resurser avstämning.",
+      "priceSek": 438.93,
+      "allergens": [
+        "selleri",
+        "fisk"
+      ],
+      "vegetarian": true
+    }
+  ]
+}

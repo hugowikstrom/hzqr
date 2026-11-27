@@ -1,0 +1,56 @@
+{
+  "ticketId": "TKT-710346",
+  "kind": "season",
+  "holder": {
+    "name": "Astrid Berg",
+    "birthYear": 1954
+  },
+  "issued": "2026-02-25T17:54:00Z",
+  "validUntil": "2027-09-09T03:13:00Z",
+  "priceSek": 918.16,
+  "class": "plus",
+  "transferable": false,
+  "type": "ticket-season-s",
+  "segments": [
+    {
+      "leg": 1,
+      "from": "Härnösand",
+      "to": "Östersund",
+      "departure": "2026-11-19T15:14:00Z",
+      "arrival": "2026-03-11T20:54:00Z",
+      "seat": "33A",
+      "carrier": "Norrtåg",
+      "gate": "A"
+    },
+    {
+      "leg": 2,
+      "from": "Sollefteå",
+      "to": "Timrå",
+      "departure": "2026-01-04T04:48:00Z",
+      "arrival": "2026-07-21T10:47:00Z",
+      "seat": "25C",
+      "carrier": "SJ",
+      "gate": null
+    },
+    {
+      "leg": 3,
+      "from": "Timrå",
+      "to": "Örnsköldsvik",
+      "departure": "2026-11-25T01:19:00Z",
+      "arrival": "2026-08-01T00:32:00Z",
+      "seat": "19D",
+      "carrier": "Destination Gotland",
+      "gate": "C"
+    },
+    {
+      "leg": 4,
+      "from": "Örnsköldsvik",
+      "to": "Luleå",
+      "departure": "2026-04-04T12:31:00Z",
+      "arrival": "2026-05-23T15:45:00Z",
+      "seat": "16D",
+      "carrier": "Ybuss",
+      "gate": "B"
+    }
+  ]
+}

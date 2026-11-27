@@ -1,0 +1,102 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "2ACEGZ",
+  "typ": "product-compliance-m",
+  "namn": "product-compliance-m",
+  "beskrivning": "Catalogue type product-compliance-m",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "sku",
+        "typ": "monster",
+        "monster": "ART-{tal}"
+      },
+      {
+        "namn": "name",
+        "typ": "str"
+      },
+      {
+        "namn": "section",
+        "typ": "enum",
+        "tabell": [
+          "compliance"
+        ]
+      },
+      {
+        "namn": "brand",
+        "typ": "enum",
+        "tabell": [
+          "Nattviken"
+        ]
+      },
+      {
+        "namn": "updated",
+        "typ": "str"
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "product-compliance-m"
+        ]
+      },
+      {
+        "namn": "entries",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "key",
+            "typ": "enum",
+            "tabell": [
+              "certifiering",
+              "effekt",
+              "färg",
+              "garanti",
+              "kapacitet",
+              "material",
+              "mått",
+              "spänning",
+              "ursprung",
+              "vikt"
+            ]
+          },
+          {
+            "namn": "label",
+            "typ": "str"
+          },
+          {
+            "namn": "value",
+            "typ": "str"
+          },
+          {
+            "namn": "detail",
+            "typ": "str"
+          },
+          {
+            "namn": "sortOrder",
+            "typ": "int"
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 12754
+    }
+  ],
+  "matt": {
+    "halletByte": 485,
+    "kanonByte": 469,
+    "utanOrdbokByte": 895,
+    "originalByte": 3354
+  },
+  "skapad": "2026-11-27"
+}

@@ -1,0 +1,1527 @@
+{
+  "school": "Murbergsskolan",
+  "term": "HT2026",
+  "exported": "2026-01-22",
+  "students": [
+    {
+      "studentId": "ELEV-4000",
+      "name": "Axel Larsson",
+      "class": "8C",
+      "grades": [
+        {
+          "subject": "Teknik",
+          "grade": "C",
+          "teacher": "Signe Sandberg"
+        },
+        {
+          "subject": "Svenska",
+          "grade": "F",
+          "teacher": "Elin Nilsson"
+        },
+        {
+          "subject": "Kemi",
+          "grade": "E",
+          "teacher": "Karin Johansson"
+        },
+        {
+          "subject": "Matematik",
+          "grade": "D",
+          "teacher": "Hugo Karlsson"
+        },
+        {
+          "subject": "Biologi",
+          "grade": "E",
+          "teacher": "Maria Forsberg"
+        },
+        {
+          "subject": "Engelska",
+          "grade": "F",
+          "teacher": "Sixten Larsson"
+        }
+      ],
+      "attendancePct": 84.2
+    },
+    {
+      "studentId": "ELEV-4001",
+      "name": "Sara Svensson",
+      "class": "9B",
+      "grades": [
+        {
+          "subject": "Idrott och hälsa",
+          "grade": "D",
+          "teacher": "Alva Lindgren"
+        },
+        {
+          "subject": "Fysik",
+          "grade": "D",
+          "teacher": "Tove Karlsson"
+        },
+        {
+          "subject": "Musik",
+          "grade": "B",
+          "teacher": "Hugo Svensson"
+        },
+        {
+          "subject": "Matematik",
+          "grade": "F",
+          "teacher": "Gustav Lundqvist"
+        },
+        {
+          "subject": "Geografi",
+          "grade": "B",
+          "teacher": "Anna Karlsson"
+        },
+        {
+          "subject": "Svenska",
+          "grade": "A",
+          "teacher": "Axel Nilsson"
+        }
+      ],
+      "attendancePct": 80.0
+    },
+    {
+      "studentId": "ELEV-4002",
+      "name": "Lars Forsberg",
+      "class": "8B",
+      "grades": [
+        {
+          "subject": "Teknik",
+          "grade": "D",
+          "teacher": "Birger Lundqvist"
+        },
+        {
+          "subject": "Matematik",
+          "grade": "D",
+          "teacher": "Alva Persson"
+        },
+        {
+          "subject": "Historia",
+          "grade": "E",
+          "teacher": "Sara Karlsson"
+        },
+        {
+          "subject": "Engelska",
+          "grade": "E",
+          "teacher": "Tove Svensson"
+        },
+        {
+          "subject": "Fysik",
+          "grade": "F",
+          "teacher": "Birger Johansson"
+        },
+        {
+          "subject": "Slöjd",
+          "grade": "A",
+          "teacher": "Gustav Pettersson"
+        }
+      ],
+      "attendancePct": 96.9
+    },
+    {
+      "studentId": "ELEV-4003",
+      "name": "Johan Sandberg",
+      "class": "8B",
+      "grades": [
+        {
+          "subject": "Slöjd",
+          "grade": "B",
+          "teacher": "Emil Forsberg"
+        },
+        {
+          "subject": "Teknik",
+          "grade": "C",
+          "teacher": "Gustav Pettersson"
+        },
+        {
+          "subject": "Matematik",
+          "grade": "C",
+          "teacher": "Gustav Forsberg"
+        },
+        {
+          "subject": "Historia",
+          "grade": "E",
+          "teacher": "Karin Larsson"
+        },
+        {
+          "subject": "Kemi",
+          "grade": "A",
+          "teacher": "Nils Berg"
+        },
+        {
+          "subject": "Idrott och hälsa",
+          "grade": "B",
+          "teacher": "Eva Holm"
+        }
+      ],
+      "attendancePct": 75.8
+    },
+    {
+      "studentId": "ELEV-4004",
+      "name": "Maja Lundqvist",
+      "class": "8B",
+      "grades": [
+        {
+          "subject": "Kemi",
+          "grade": "F",
+          "teacher": "Anna Andersson"
+        },
+        {
+          "subject": "Biologi",
+          "grade": "D",
+          "teacher": "Sara Lundqvist"
+        },
+        {
+          "subject": "Historia",
+          "grade": "D",
+          "teacher": "Birger Olsson"
+        },
+        {
+          "subject": "Teknik",
+          "grade": "E",
+          "teacher": "Axel Persson"
+        },
+        {
+          "subject": "Fysik",
+          "grade": "F",
+          "teacher": "Maria Lindgren"
+        },
+        {
+          "subject": "Svenska",
+          "grade": "A",
+          "teacher": "Erik Olsson"
+        }
+      ],
+      "attendancePct": 76.9
+    },
+    {
+      "studentId": "ELEV-4005",
+      "name": "Emil Svensson",
+      "class": "8A",
+      "grades": [
+        {
+          "subject": "Biologi",
+          "grade": "A",
+          "teacher": "Eva Jonsson"
+        },
+        {
+          "subject": "Musik",
+          "grade": "B",
+          "teacher": "Erik Johansson"
+        },
+        {
+          "subject": "Engelska",
+          "grade": "C",
+          "teacher": "Lars Larsson"
+        },
+        {
+          "subject": "Matematik",
+          "grade": "F",
+          "teacher": "Lars Sandberg"
+        },
+        {
+          "subject": "Fysik",
+          "grade": "D",
+          "teacher": "Erik Sandberg"
+        },
+        {
+          "subject": "Idrott och hälsa",
+          "grade": "A",
+          "teacher": "Ingrid Forsberg"
+        }
+      ],
+      "attendancePct": 99.3
+    },
+    {
+      "studentId": "ELEV-4006",
+      "name": "Astrid Nilsson",
+      "class": "7C",
+      "grades": [
+        {
+          "subject": "Idrott och hälsa",
+          "grade": "D",
+          "teacher": "Ingrid Larsson"
+        },
+        {
+          "subject": "Kemi",
+          "grade": "E",
+          "teacher": "Maja Svensson"
+        },
+        {
+          "subject": "Fysik",
+          "grade": "C",
+          "teacher": "Maria Persson"
+        },
+        {
+          "subject": "Historia",
+          "grade": "B",
+          "teacher": "Maria Holm"
+        },
+        {
+          "subject": "Teknik",
+          "grade": "E",
+          "teacher": "Alva Svensson"
+        },
+        {
+          "subject": "Svenska",
+          "grade": "D",
+          "teacher": "Per Karlsson"
+        }
+      ],
+      "attendancePct": 74.0
+    },
+    {
+      "studentId": "ELEV-4007",
+      "name": "Hugo Forsberg",
+      "class": "7B",
+      "grades": [
+        {
+          "subject": "Matematik",
+          "grade": "B",
+          "teacher": "Linnea Lindgren"
+        },
+        {
+          "subject": "Musik",
+          "grade": "A",
+          "teacher": "Astrid Eriksson"
+        },
+        {
+          "subject": "Idrott och hälsa",
+          "grade": "E",
+          "teacher": "Erik Gustafsson"
+        },
+        {
+          "subject": "Slöjd",
+          "grade": "F",
+          "teacher": "Anna Lindgren"
+        },
+        {
+          "subject": "Biologi",
+          "grade": "A",
+          "teacher": "Per Forsberg"
+        },
+        {
+          "subject": "Svenska",
+          "grade": "E",
+          "teacher": "Per Lundqvist"
+        }
+      ],
+      "attendancePct": 86.7
+    },
+    {
+      "studentId": "ELEV-4008",
+      "name": "Tove Lundqvist",
+      "class": "7B",
+      "grades": [
+        {
+          "subject": "Svenska",
+          "grade": "F",
+          "teacher": "Olof Svensson"
+        },
+        {
+          "subject": "Matematik",
+          "grade": "F",
+          "teacher": "Sara Andersson"
+        },
+        {
+          "subject": "Engelska",
+          "grade": "B",
+          "teacher": "Astrid Karlsson"
+        },
+        {
+          "subject": "Geografi",
+          "grade": "D",
+          "teacher": "Linnea Forsberg"
+        },
+        {
+          "subject": "Musik",
+          "grade": "F",
+          "teacher": "Alva Lindgren"
+        },
+        {
+          "subject": "Slöjd",
+          "grade": "B",
+          "teacher": "Alva Larsson"
+        }
+      ],
+      "attendancePct": 87.4
+    },
+    {
+      "studentId": "ELEV-4009",
+      "name": "Alva Lundqvist",
+      "class": "7B",
+      "grades": [
+        {
+          "subject": "Musik",
+          "grade": "D",
+          "teacher": "Nils Pettersson"
+        },
+        {
+          "subject": "Engelska",
+          "grade": "A",
+          "teacher": "Tove Svensson"
+        },
+        {
+          "subject": "Fysik",
+          "grade": "C",
+          "teacher": "Maja Sandberg"
+        },
+        {
+          "subject": "Svenska",
+          "grade": "B",
+          "teacher": "Maria Karlsson"
+        },
+        {
+          "subject": "Biologi",
+          "grade": "C",
+          "teacher": "Axel Forsberg"
+        },
+        {
+          "subject": "Historia",
+          "grade": "F",
+          "teacher": "Tove Berg"
+        }
+      ],
+      "attendancePct": 94.1
+    },
+    {
+      "studentId": "ELEV-4010",
+      "name": "Birger Sandberg",
+      "class": "8C",
+      "grades": [
+        {
+          "subject": "Slöjd",
+          "grade": "E",
+          "teacher": "Ingrid Pettersson"
+        },
+        {
+          "subject": "Matematik",
+          "grade": "F",
+          "teacher": "Alva Larsson"
+        },
+        {
+          "subject": "Engelska",
+          "grade": "E",
+          "teacher": "Elin Nilsson"
+        },
+        {
+          "subject": "Geografi",
+          "grade": "C",
+          "teacher": "Anna Gustafsson"
+        },
+        {
+          "subject": "Musik",
+          "grade": "F",
+          "teacher": "Per Larsson"
+        },
+        {
+          "subject": "Historia",
+          "grade": "E",
+          "teacher": "Axel Gustafsson"
+        }
+      ],
+      "attendancePct": 88.6
+    },
+    {
+      "studentId": "ELEV-4011",
+      "name": "Anna Forsberg",
+      "class": "7B",
+      "grades": [
+        {
+          "subject": "Kemi",
+          "grade": "C",
+          "teacher": "Signe Holm"
+        },
+        {
+          "subject": "Engelska",
+          "grade": "E",
+          "teacher": "Maria Persson"
+        },
+        {
+          "subject": "Idrott och hälsa",
+          "grade": "A",
+          "teacher": "Emil Sandberg"
+        },
+        {
+          "subject": "Geografi",
+          "grade": "F",
+          "teacher": "Maja Nilsson"
+        },
+        {
+          "subject": "Fysik",
+          "grade": "B",
+          "teacher": "Axel Pettersson"
+        },
+        {
+          "subject": "Biologi",
+          "grade": "C",
+          "teacher": "Lars Svensson"
+        }
+      ],
+      "attendancePct": 88.0
+    },
+    {
+      "studentId": "ELEV-4012",
+      "name": "Ingrid Sandberg",
+      "class": "7C",
+      "grades": [
+        {
+          "subject": "Geografi",
+          "grade": "E",
+          "teacher": "Astrid Nilsson"
+        },
+        {
+          "subject": "Fysik",
+          "grade": "B",
+          "teacher": "Ingrid Jonsson"
+        },
+        {
+          "subject": "Musik",
+          "grade": "E",
+          "teacher": "Linnea Pettersson"
+        },
+        {
+          "subject": "Engelska",
+          "grade": "F",
+          "teacher": "Nils Pettersson"
+        },
+        {
+          "subject": "Svenska",
+          "grade": "C",
+          "teacher": "Nils Jonsson"
+        },
+        {
+          "subject": "Biologi",
+          "grade": "F",
+          "teacher": "Lars Gustafsson"
+        }
+      ],
+      "attendancePct": 73.9
+    },
+    {
+      "studentId": "ELEV-4013",
+      "name": "Anna Svensson",
+      "class": "7A",
+      "grades": [
+        {
+          "subject": "Teknik",
+          "grade": "D",
+          "teacher": "Tove Jonsson"
+        },
+        {
+          "subject": "Historia",
+          "grade": "E",
+          "teacher": "Sixten Berg"
+        },
+        {
+          "subject": "Slöjd",
+          "grade": "C",
+          "teacher": "Sixten Andersson"
+        },
+        {
+          "subject": "Svenska",
+          "grade": "B",
+          "teacher": "Axel Lundqvist"
+        },
+        {
+          "subject": "Musik",
+          "grade": "C",
+          "teacher": "Astrid Forsberg"
+        },
+        {
+          "subject": "Engelska",
+          "grade": "D",
+          "teacher": "Ingrid Olsson"
+        }
+      ],
+      "attendancePct": 92.7
+    },
+    {
+      "studentId": "ELEV-4014",
+      "name": "Johan Berg",
+      "class": "8B",
+      "grades": [
+        {
+          "subject": "Biologi",
+          "grade": "E",
+          "teacher": "Sara Johansson"
+        },
+        {
+          "subject": "Fysik",
+          "grade": "C",
+          "teacher": "Maja Pettersson"
+        },
+        {
+          "subject": "Geografi",
+          "grade": "A",
+          "teacher": "Karin Sandberg"
+        },
+        {
+          "subject": "Engelska",
+          "grade": "F",
+          "teacher": "Karin Lindgren"
+        },
+        {
+          "subject": "Teknik",
+          "grade": "A",
+          "teacher": "Gustav Svensson"
+        },
+        {
+          "subject": "Musik",
+          "grade": "A",
+          "teacher": "Nils Jonsson"
+        }
+      ],
+      "attendancePct": 77.9
+    },
+    {
+      "studentId": "ELEV-4015",
+      "name": "Olof Lundqvist",
+      "class": "7A",
+      "grades": [
+        {
+          "subject": "Matematik",
+          "grade": "D",
+          "teacher": "Linnea Olsson"
+        },
+        {
+          "subject": "Svenska",
+          "grade": "D",
+          "teacher": "Axel Holm"
+        },
+        {
+          "subject": "Biologi",
+          "grade": "F",
+          "teacher": "Olof Forsberg"
+        },
+        {
+          "subject": "Musik",
+          "grade": "F",
+          "teacher": "Lars Persson"
+        },
+        {
+          "subject": "Engelska",
+          "grade": "B",
+          "teacher": "Emil Pettersson"
+        },
+        {
+          "subject": "Historia",
+          "grade": "F",
+          "teacher": "Axel Jonsson"
+        }
+      ],
+      "attendancePct": 88.3
+    },
+    {
+      "studentId": "ELEV-4016",
+      "name": "Johan Sandberg",
+      "class": "7B",
+      "grades": [
+        {
+          "subject": "Idrott och hälsa",
+          "grade": "A",
+          "teacher": "Tove Larsson"
+        },
+        {
+          "subject": "Fysik",
+          "grade": "A",
+          "teacher": "Lars Persson"
+        },
+        {
+          "subject": "Engelska",
+          "grade": "A",
+          "teacher": "Maja Pettersson"
+        },
+        {
+          "subject": "Svenska",
+          "grade": "A",
+          "teacher": "Eva Olsson"
+        },
+        {
+          "subject": "Teknik",
+          "grade": "D",
+          "teacher": "Karin Eriksson"
+        },
+        {
+          "subject": "Historia",
+          "grade": "C",
+          "teacher": "Sixten Karlsson"
+        }
+      ],
+      "attendancePct": 96.5
+    },
+    {
+      "studentId": "ELEV-4017",
+      "name": "Olof Andersson",
+      "class": "7C",
+      "grades": [
+        {
+          "subject": "Teknik",
+          "grade": "F",
+          "teacher": "Maja Lindgren"
+        },
+        {
+          "subject": "Fysik",
+          "grade": "A",
+          "teacher": "Ingrid Pettersson"
+        },
+        {
+          "subject": "Musik",
+          "grade": "F",
+          "teacher": "Elin Eriksson"
+        },
+        {
+          "subject": "Idrott och hälsa",
+          "grade": "A",
+          "teacher": "Tove Sandberg"
+        },
+        {
+          "subject": "Svenska",
+          "grade": "D",
+          "teacher": "Anna Lundqvist"
+        },
+        {
+          "subject": "Biologi",
+          "grade": "F",
+          "teacher": "Eva Lundqvist"
+        }
+      ],
+      "attendancePct": 74.3
+    },
+    {
+      "studentId": "ELEV-4018",
+      "name": "Hugo Nilsson",
+      "class": "7A",
+      "grades": [
+        {
+          "subject": "Musik",
+          "grade": "D",
+          "teacher": "Alva Andersson"
+        },
+        {
+          "subject": "Matematik",
+          "grade": "A",
+          "teacher": "Olof Johansson"
+        },
+        {
+          "subject": "Geografi",
+          "grade": "E",
+          "teacher": "Lars Sandberg"
+        },
+        {
+          "subject": "Historia",
+          "grade": "E",
+          "teacher": "Lars Svensson"
+        },
+        {
+          "subject": "Biologi",
+          "grade": "D",
+          "teacher": "Maja Johansson"
+        },
+        {
+          "subject": "Idrott och hälsa",
+          "grade": "C",
+          "teacher": "Signe Svensson"
+        }
+      ],
+      "attendancePct": 94.5
+    },
+    {
+      "studentId": "ELEV-4019",
+      "name": "Gustav Andersson",
+      "class": "8A",
+      "grades": [
+        {
+          "subject": "Musik",
+          "grade": "F",
+          "teacher": "Sara Jonsson"
+        },
+        {
+          "subject": "Slöjd",
+          "grade": "B",
+          "teacher": "Lars Eriksson"
+        },
+        {
+          "subject": "Matematik",
+          "grade": "E",
+          "teacher": "Olof Karlsson"
+        },
+        {
+          "subject": "Teknik",
+          "grade": "B",
+          "teacher": "Karin Olsson"
+        },
+        {
+          "subject": "Geografi",
+          "grade": "D",
+          "teacher": "Olof Svensson"
+        },
+        {
+          "subject": "Idrott och hälsa",
+          "grade": "A",
+          "teacher": "Birger Olsson"
+        }
+      ],
+      "attendancePct": 88.8
+    },
+    {
+      "studentId": "ELEV-4020",
+      "name": "Maria Pettersson",
+      "class": "7C",
+      "grades": [
+        {
+          "subject": "Engelska",
+          "grade": "F",
+          "teacher": "Linnea Sandberg"
+        },
+        {
+          "subject": "Teknik",
+          "grade": "F",
+          "teacher": "Erik Forsberg"
+        },
+        {
+          "subject": "Historia",
+          "grade": "B",
+          "teacher": "Anna Olsson"
+        },
+        {
+          "subject": "Matematik",
+          "grade": "B",
+          "teacher": "Sixten Persson"
+        },
+        {
+          "subject": "Musik",
+          "grade": "E",
+          "teacher": "Birger Larsson"
+        },
+        {
+          "subject": "Slöjd",
+          "grade": "B",
+          "teacher": "Olof Sandberg"
+        }
+      ],
+      "attendancePct": 97.3
+    },
+    {
+      "studentId": "ELEV-4021",
+      "name": "Olof Andersson",
+      "class": "8A",
+      "grades": [
+        {
+          "subject": "Teknik",
+          "grade": "B",
+          "teacher": "Olof Karlsson"
+        },
+        {
+          "subject": "Historia",
+          "grade": "D",
+          "teacher": "Sara Larsson"
+        },
+        {
+          "subject": "Geografi",
+          "grade": "C",
+          "teacher": "Elin Persson"
+        },
+        {
+          "subject": "Musik",
+          "grade": "B",
+          "teacher": "Signe Pettersson"
+        },
+        {
+          "subject": "Fysik",
+          "grade": "E",
+          "teacher": "Ingrid Andersson"
+        },
+        {
+          "subject": "Engelska",
+          "grade": "E",
+          "teacher": "Maja Eriksson"
+        }
+      ],
+      "attendancePct": 73.6
+    },
+    {
+      "studentId": "ELEV-4022",
+      "name": "Olof Larsson",
+      "class": "9C",
+      "grades": [
+        {
+          "subject": "Engelska",
+          "grade": "E",
+          "teacher": "Elin Larsson"
+        },
+        {
+          "subject": "Slöjd",
+          "grade": "D",
+          "teacher": "Signe Lindgren"
+        },
+        {
+          "subject": "Kemi",
+          "grade": "D",
+          "teacher": "Maja Larsson"
+        },
+        {
+          "subject": "Teknik",
+          "grade": "E",
+          "teacher": "Olof Larsson"
+        },
+        {
+          "subject": "Biologi",
+          "grade": "D",
+          "teacher": "Sixten Nilsson"
+        },
+        {
+          "subject": "Historia",
+          "grade": "C",
+          "teacher": "Johan Lundqvist"
+        }
+      ],
+      "attendancePct": 80.2
+    },
+    {
+      "studentId": "ELEV-4023",
+      "name": "Tove Eriksson",
+      "class": "8C",
+      "grades": [
+        {
+          "subject": "Historia",
+          "grade": "B",
+          "teacher": "Axel Larsson"
+        },
+        {
+          "subject": "Idrott och hälsa",
+          "grade": "B",
+          "teacher": "Maria Eriksson"
+        },
+        {
+          "subject": "Kemi",
+          "grade": "E",
+          "teacher": "Eva Svensson"
+        },
+        {
+          "subject": "Geografi",
+          "grade": "F",
+          "teacher": "Lars Andersson"
+        },
+        {
+          "subject": "Teknik",
+          "grade": "D",
+          "teacher": "Per Eriksson"
+        },
+        {
+          "subject": "Engelska",
+          "grade": "A",
+          "teacher": "Tove Persson"
+        }
+      ],
+      "attendancePct": 76.4
+    },
+    {
+      "studentId": "ELEV-4024",
+      "name": "Gustav Johansson",
+      "class": "8B",
+      "grades": [
+        {
+          "subject": "Historia",
+          "grade": "E",
+          "teacher": "Alva Olsson"
+        },
+        {
+          "subject": "Kemi",
+          "grade": "F",
+          "teacher": "Eva Lundqvist"
+        },
+        {
+          "subject": "Slöjd",
+          "grade": "E",
+          "teacher": "Signe Svensson"
+        },
+        {
+          "subject": "Musik",
+          "grade": "D",
+          "teacher": "Emil Holm"
+        },
+        {
+          "subject": "Teknik",
+          "grade": "F",
+          "teacher": "Maria Eriksson"
+        },
+        {
+          "subject": "Fysik",
+          "grade": "F",
+          "teacher": "Sixten Olsson"
+        }
+      ],
+      "attendancePct": 97.6
+    },
+    {
+      "studentId": "ELEV-4025",
+      "name": "Maria Persson",
+      "class": "9C",
+      "grades": [
+        {
+          "subject": "Historia",
+          "grade": "D",
+          "teacher": "Elin Holm"
+        },
+        {
+          "subject": "Fysik",
+          "grade": "C",
+          "teacher": "Per Karlsson"
+        },
+        {
+          "subject": "Slöjd",
+          "grade": "A",
+          "teacher": "Eva Sandberg"
+        },
+        {
+          "subject": "Biologi",
+          "grade": "D",
+          "teacher": "Hugo Lundqvist"
+        },
+        {
+          "subject": "Geografi",
+          "grade": "A",
+          "teacher": "Nils Gustafsson"
+        },
+        {
+          "subject": "Kemi",
+          "grade": "F",
+          "teacher": "Eva Olsson"
+        }
+      ],
+      "attendancePct": 76.5
+    },
+    {
+      "studentId": "ELEV-4026",
+      "name": "Maja Lundqvist",
+      "class": "7C",
+      "grades": [
+        {
+          "subject": "Kemi",
+          "grade": "D",
+          "teacher": "Alva Sandberg"
+        },
+        {
+          "subject": "Matematik",
+          "grade": "E",
+          "teacher": "Alva Pettersson"
+        },
+        {
+          "subject": "Biologi",
+          "grade": "F",
+          "teacher": "Ingrid Lundqvist"
+        },
+        {
+          "subject": "Teknik",
+          "grade": "E",
+          "teacher": "Tove Sandberg"
+        },
+        {
+          "subject": "Geografi",
+          "grade": "A",
+          "teacher": "Linnea Olsson"
+        },
+        {
+          "subject": "Historia",
+          "grade": "C",
+          "teacher": "Maria Jonsson"
+        }
+      ],
+      "attendancePct": 76.5
+    },
+    {
+      "studentId": "ELEV-4027",
+      "name": "Erik Olsson",
+      "class": "7B",
+      "grades": [
+        {
+          "subject": "Idrott och hälsa",
+          "grade": "D",
+          "teacher": "Olof Larsson"
+        },
+        {
+          "subject": "Biologi",
+          "grade": "A",
+          "teacher": "Maja Andersson"
+        },
+        {
+          "subject": "Historia",
+          "grade": "C",
+          "teacher": "Maja Andersson"
+        },
+        {
+          "subject": "Fysik",
+          "grade": "D",
+          "teacher": "Hugo Lundqvist"
+        },
+        {
+          "subject": "Slöjd",
+          "grade": "D",
+          "teacher": "Anna Forsberg"
+        },
+        {
+          "subject": "Musik",
+          "grade": "A",
+          "teacher": "Lars Jonsson"
+        }
+      ],
+      "attendancePct": 81.3
+    },
+    {
+      "studentId": "ELEV-4028",
+      "name": "Nils Jonsson",
+      "class": "9A",
+      "grades": [
+        {
+          "subject": "Slöjd",
+          "grade": "E",
+          "teacher": "Nils Johansson"
+        },
+        {
+          "subject": "Engelska",
+          "grade": "C",
+          "teacher": "Karin Svensson"
+        },
+        {
+          "subject": "Biologi",
+          "grade": "E",
+          "teacher": "Karin Pettersson"
+        },
+        {
+          "subject": "Matematik",
+          "grade": "F",
+          "teacher": "Eva Persson"
+        },
+        {
+          "subject": "Teknik",
+          "grade": "A",
+          "teacher": "Gustav Gustafsson"
+        },
+        {
+          "subject": "Geografi",
+          "grade": "D",
+          "teacher": "Emil Lundqvist"
+        }
+      ],
+      "attendancePct": 79.4
+    },
+    {
+      "studentId": "ELEV-4029",
+      "name": "Ingrid Lindgren",
+      "class": "8A",
+      "grades": [
+        {
+          "subject": "Fysik",
+          "grade": "E",
+          "teacher": "Gustav Pettersson"
+        },
+        {
+          "subject": "Biologi",
+          "grade": "A",
+          "teacher": "Maria Eriksson"
+        },
+        {
+          "subject": "Matematik",
+          "grade": "C",
+          "teacher": "Per Johansson"
+        },
+        {
+          "subject": "Kemi",
+          "grade": "A",
+          "teacher": "Maja Olsson"
+        },
+        {
+          "subject": "Historia",
+          "grade": "A",
+          "teacher": "Birger Berg"
+        },
+        {
+          "subject": "Engelska",
+          "grade": "D",
+          "teacher": "Tove Johansson"
+        }
+      ],
+      "attendancePct": 89.2
+    },
+    {
+      "studentId": "ELEV-4030",
+      "name": "Birger Berg",
+      "class": "8A",
+      "grades": [
+        {
+          "subject": "Musik",
+          "grade": "B",
+          "teacher": "Elin Persson"
+        },
+        {
+          "subject": "Kemi",
+          "grade": "B",
+          "teacher": "Karin Forsberg"
+        },
+        {
+          "subject": "Matematik",
+          "grade": "B",
+          "teacher": "Maja Holm"
+        },
+        {
+          "subject": "Historia",
+          "grade": "F",
+          "teacher": "Axel Andersson"
+        },
+        {
+          "subject": "Teknik",
+          "grade": "C",
+          "teacher": "Sara Larsson"
+        },
+        {
+          "subject": "Engelska",
+          "grade": "E",
+          "teacher": "Sixten Forsberg"
+        }
+      ],
+      "attendancePct": 89.3
+    },
+    {
+      "studentId": "ELEV-4031",
+      "name": "Tove Olsson",
+      "class": "9A",
+      "grades": [
+        {
+          "subject": "Slöjd",
+          "grade": "E",
+          "teacher": "Erik Nilsson"
+        },
+        {
+          "subject": "Teknik",
+          "grade": "F",
+          "teacher": "Signe Svensson"
+        },
+        {
+          "subject": "Engelska",
+          "grade": "B",
+          "teacher": "Elin Karlsson"
+        },
+        {
+          "subject": "Geografi",
+          "grade": "F",
+          "teacher": "Ingrid Larsson"
+        },
+        {
+          "subject": "Matematik",
+          "grade": "C",
+          "teacher": "Astrid Karlsson"
+        },
+        {
+          "subject": "Svenska",
+          "grade": "C",
+          "teacher": "Hugo Pettersson"
+        }
+      ],
+      "attendancePct": 90.3
+    },
+    {
+      "studentId": "ELEV-4032",
+      "name": "Anna Eriksson",
+      "class": "8C",
+      "grades": [
+        {
+          "subject": "Geografi",
+          "grade": "F",
+          "teacher": "Johan Andersson"
+        },
+        {
+          "subject": "Matematik",
+          "grade": "F",
+          "teacher": "Elin Andersson"
+        },
+        {
+          "subject": "Engelska",
+          "grade": "D",
+          "teacher": "Lars Persson"
+        },
+        {
+          "subject": "Historia",
+          "grade": "B",
+          "teacher": "Sixten Holm"
+        },
+        {
+          "subject": "Kemi",
+          "grade": "A",
+          "teacher": "Maja Gustafsson"
+        },
+        {
+          "subject": "Biologi",
+          "grade": "D",
+          "teacher": "Maja Forsberg"
+        }
+      ],
+      "attendancePct": 80.0
+    },
+    {
+      "studentId": "ELEV-4033",
+      "name": "Johan Olsson",
+      "class": "7A",
+      "grades": [
+        {
+          "subject": "Geografi",
+          "grade": "E",
+          "teacher": "Hugo Johansson"
+        },
+        {
+          "subject": "Biologi",
+          "grade": "E",
+          "teacher": "Elin Eriksson"
+        },
+        {
+          "subject": "Engelska",
+          "grade": "F",
+          "teacher": "Elin Larsson"
+        },
+        {
+          "subject": "Svenska",
+          "grade": "A",
+          "teacher": "Gustav Persson"
+        },
+        {
+          "subject": "Matematik",
+          "grade": "D",
+          "teacher": "Gustav Persson"
+        },
+        {
+          "subject": "Musik",
+          "grade": "C",
+          "teacher": "Emil Olsson"
+        }
+      ],
+      "attendancePct": 82.1
+    },
+    {
+      "studentId": "ELEV-4034",
+      "name": "Sara Jonsson",
+      "class": "7A",
+      "grades": [
+        {
+          "subject": "Engelska",
+          "grade": "C",
+          "teacher": "Erik Pettersson"
+        },
+        {
+          "subject": "Svenska",
+          "grade": "E",
+          "teacher": "Anna Nilsson"
+        },
+        {
+          "subject": "Musik",
+          "grade": "A",
+          "teacher": "Gustav Johansson"
+        },
+        {
+          "subject": "Matematik",
+          "grade": "B",
+          "teacher": "Alva Sandberg"
+        },
+        {
+          "subject": "Idrott och hälsa",
+          "grade": "D",
+          "teacher": "Birger Nilsson"
+        },
+        {
+          "subject": "Teknik",
+          "grade": "E",
+          "teacher": "Emil Olsson"
+        }
+      ],
+      "attendancePct": 91.9
+    },
+    {
+      "studentId": "ELEV-4035",
+      "name": "Sixten Johansson",
+      "class": "9A",
+      "grades": [
+        {
+          "subject": "Svenska",
+          "grade": "E",
+          "teacher": "Maja Gustafsson"
+        },
+        {
+          "subject": "Historia",
+          "grade": "E",
+          "teacher": "Astrid Andersson"
+        },
+        {
+          "subject": "Idrott och hälsa",
+          "grade": "E",
+          "teacher": "Johan Gustafsson"
+        },
+        {
+          "subject": "Geografi",
+          "grade": "D",
+          "teacher": "Karin Berg"
+        },
+        {
+          "subject": "Matematik",
+          "grade": "E",
+          "teacher": "Ingrid Larsson"
+        },
+        {
+          "subject": "Teknik",
+          "grade": "B",
+          "teacher": "Alva Berg"
+        }
+      ],
+      "attendancePct": 89.5
+    },
+    {
+      "studentId": "ELEV-4036",
+      "name": "Johan Eriksson",
+      "class": "7A",
+      "grades": [
+        {
+          "subject": "Fysik",
+          "grade": "E",
+          "teacher": "Eva Nilsson"
+        },
+        {
+          "subject": "Teknik",
+          "grade": "A",
+          "teacher": "Maja Berg"
+        },
+        {
+          "subject": "Historia",
+          "grade": "B",
+          "teacher": "Birger Svensson"
+        },
+        {
+          "subject": "Kemi",
+          "grade": "C",
+          "teacher": "Erik Andersson"
+        },
+        {
+          "subject": "Matematik",
+          "grade": "D",
+          "teacher": "Maja Andersson"
+        },
+        {
+          "subject": "Idrott och hälsa",
+          "grade": "A",
+          "teacher": "Lars Persson"
+        }
+      ],
+      "attendancePct": 84.9
+    },
+    {
+      "studentId": "ELEV-4037",
+      "name": "Ingrid Eriksson",
+      "class": "9C",
+      "grades": [
+        {
+          "subject": "Geografi",
+          "grade": "A",
+          "teacher": "Alva Gustafsson"
+        },
+        {
+          "subject": "Kemi",
+          "grade": "D",
+          "teacher": "Eva Sandberg"
+        },
+        {
+          "subject": "Matematik",
+          "grade": "C",
+          "teacher": "Tove Karlsson"
+        },
+        {
+          "subject": "Idrott och hälsa",
+          "grade": "C",
+          "teacher": "Astrid Johansson"
+        },
+        {
+          "subject": "Slöjd",
+          "grade": "E",
+          "teacher": "Emil Svensson"
+        },
+        {
+          "subject": "Svenska",
+          "grade": "D",
+          "teacher": "Ingrid Sandberg"
+        }
+      ],
+      "attendancePct": 92.1
+    },
+    {
+      "studentId": "ELEV-4038",
+      "name": "Emil Pettersson",
+      "class": "8B",
+      "grades": [
+        {
+          "subject": "Geografi",
+          "grade": "E",
+          "teacher": "Olof Persson"
+        },
+        {
+          "subject": "Engelska",
+          "grade": "D",
+          "teacher": "Ingrid Svensson"
+        },
+        {
+          "subject": "Biologi",
+          "grade": "D",
+          "teacher": "Eva Lindgren"
+        },
+        {
+          "subject": "Slöjd",
+          "grade": "E",
+          "teacher": "Linnea Sandberg"
+        },
+        {
+          "subject": "Idrott och hälsa",
+          "grade": "E",
+          "teacher": "Olof Johansson"
+        },
+        {
+          "subject": "Teknik",
+          "grade": "C",
+          "teacher": "Hugo Holm"
+        }
+      ],
+      "attendancePct": 73.6
+    },
+    {
+      "studentId": "ELEV-4039",
+      "name": "Linnea Pettersson",
+      "class": "9C",
+      "grades": [
+        {
+          "subject": "Teknik",
+          "grade": "B",
+          "teacher": "Johan Berg"
+        },
+        {
+          "subject": "Kemi",
+          "grade": "D",
+          "teacher": "Erik Olsson"
+        },
+        {
+          "subject": "Svenska",
+          "grade": "F",
+          "teacher": "Elin Lindgren"
+        },
+        {
+          "subject": "Historia",
+          "grade": "C",
+          "teacher": "Olof Pettersson"
+        },
+        {
+          "subject": "Matematik",
+          "grade": "D",
+          "teacher": "Emil Nilsson"
+        },
+        {
+          "subject": "Idrott och hälsa",
+          "grade": "A",
+          "teacher": "Eva Holm"
+        }
+      ],
+      "attendancePct": 84.2
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "scheduleFor": "opening",
+  "owner": "Nattviken",
+  "timezone": "Europe/Stockholm",
+  "week": 3,
+  "published": "2026-02-20",
+  "type": "schedule-opening-m",
+  "slots": [
+    {
+      "day": "mån",
+      "start": "08:00",
+      "end": "07:15",
+      "title": "Match",
+      "resource": "Sal A",
+      "staff": null
+    },
+    {
+      "day": "tis",
+      "start": "07:00",
+      "end": "20:15",
+      "title": "Sändning",
+      "resource": "Sal A",
+      "staff": "Erik Karlsson"
+    },
+    {
+      "day": "sön",
+      "start": "11:00",
+      "end": "15:30",
+      "title": "Avgång",
+      "resource": "Sal A",
+      "staff": null
+    },
+    {
+      "day": "sön",
+      "start": "18:30",
+      "end": "12:15",
+      "title": "Öppet",
+      "resource": "Spår 2",
+      "staff": null
+    },
+    {
+      "day": "tis",
+      "start": "15:30",
+      "end": "22:15",
+      "title": "Avgång",
+      "resource": "Sal A",
+      "staff": "Ingrid Persson"
+    },
+    {
+      "day": "lör",
+      "start": "16:45",
+      "end": "23:15",
+      "title": "Avgång",
+      "resource": "Kaj 1",
+      "staff": "Alva Olsson"
+    },
+    {
+      "day": "ons",
+      "start": "08:00",
+      "end": "21:45",
+      "title": "Öppet",
+      "resource": "Studio",
+      "staff": "Maja Olsson"
+    },
+    {
+      "day": "sön",
+      "start": "22:00",
+      "end": "21:00",
+      "title": "Avgång",
+      "resource": "Kaj 1",
+      "staff": "Nils Olsson"
+    },
+    {
+      "day": "tors",
+      "start": "07:45",
+      "end": "19:45",
+      "title": "Lektion",
+      "resource": "Verkstad",
+      "staff": "Olof Pettersson"
+    },
+    {
+      "day": "mån",
+      "start": "16:30",
+      "end": "11:45",
+      "title": "Öppet",
+      "resource": "Verkstad",
+      "staff": "Birger Eriksson"
+    },
+    {
+      "day": "fre",
+      "start": "15:15",
+      "end": "09:00",
+      "title": "Service",
+      "resource": "Kaj 1",
+      "staff": "Nils Holm"
+    },
+    {
+      "day": "ons",
+      "start": "20:30",
+      "end": "10:15",
+      "title": "Service",
+      "resource": "Sal A",
+      "staff": "Tove Karlsson"
+    },
+    {
+      "day": "fre",
+      "start": "17:45",
+      "end": "07:15",
+      "title": "Sändning",
+      "resource": "Studio",
+      "staff": "Maja Persson"
+    },
+    {
+      "day": "fre",
+      "start": "18:00",
+      "end": "11:00",
+      "title": "Lektion",
+      "resource": "Kaj 1",
+      "staff": "Lars Sandberg"
+    },
+    {
+      "day": "tis",
+      "start": "13:00",
+      "end": "21:00",
+      "title": "Pass",
+      "resource": "Kaj 1",
+      "staff": null
+    },
+    {
+      "day": "tis",
+      "start": "11:15",
+      "end": "14:30",
+      "title": "Öppet",
+      "resource": "Studio",
+      "staff": null
+    },
+    {
+      "day": "lör",
+      "start": "18:30",
+      "end": "09:15",
+      "title": "Match",
+      "resource": "Verkstad",
+      "staff": "Tove Berg"
+    },
+    {
+      "day": "sön",
+      "start": "17:30",
+      "end": "12:00",
+      "title": "Pass",
+      "resource": "Sal A",
+      "staff": "Gustav Gustafsson"
+    },
+    {
+      "day": "sön",
+      "start": "14:00",
+      "end": "11:15",
+      "title": "Avgång",
+      "resource": "Studio",
+      "staff": null
+    },
+    {
+      "day": "mån",
+      "start": "18:15",
+      "end": "11:30",
+      "title": "Öppet",
+      "resource": "Spår 2",
+      "staff": "Maja Johansson"
+    },
+    {
+      "day": "tis",
+      "start": "06:15",
+      "end": "19:45",
+      "title": "Pass",
+      "resource": "Verkstad",
+      "staff": "Ingrid Nilsson"
+    },
+    {
+      "day": "tors",
+      "start": "21:45",
+      "end": "16:45",
+      "title": "Pass",
+      "resource": "Spår 2",
+      "staff": "Karin Holm"
+    },
+    {
+      "day": "tors",
+      "start": "12:45",
+      "end": "14:45",
+      "title": "Avgång",
+      "resource": "Spår 2",
+      "staff": "Gustav Johansson"
+    },
+    {
+      "day": "sön",
+      "start": "15:15",
+      "end": "13:15",
+      "title": "Pass",
+      "resource": "Verkstad",
+      "staff": "Astrid Berg"
+    }
+  ]
+}

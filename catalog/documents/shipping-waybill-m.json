@@ -1,0 +1,182 @@
+{
+  "manifestId": "MAN-2026-6891",
+  "kind": "waybill",
+  "carrier": "Botnia Frakt AB",
+  "vehicle": {
+    "registration": "BEH11Y",
+    "driver": "Sixten Persson"
+  },
+  "departure": "2026-04-10T09:41:00Z",
+  "type": "shipping-waybill-m",
+  "consignments": [
+    {
+      "waybill": "WB700000",
+      "receiver": {
+        "name": "Signe Andersson",
+        "street": "Nattviksgatan 87",
+        "city": "Härnösand",
+        "zip": "906 81"
+      },
+      "packages": 7,
+      "weightKg": 899.5,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700001",
+      "receiver": {
+        "name": "Anna Nilsson",
+        "street": "Nattviksgatan 40",
+        "city": "Sollefteå",
+        "zip": "982 15"
+      },
+      "packages": 9,
+      "weightKg": 550.7,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700002",
+      "receiver": {
+        "name": "Astrid Olsson",
+        "street": "Skeppsbron 48",
+        "city": "Piteå",
+        "zip": "982 19"
+      },
+      "packages": 3,
+      "weightKg": 312.3,
+      "service": "farligt gods",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700003",
+      "receiver": {
+        "name": "Elin Nilsson",
+        "street": "Nybrogatan 63",
+        "city": "Umeå",
+        "zip": "847 61"
+      },
+      "packages": 7,
+      "weightKg": 455.2,
+      "service": "farligt gods",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700004",
+      "receiver": {
+        "name": "Lars Jonsson",
+        "street": "Kastellgatan 23",
+        "city": "Härnösand",
+        "zip": "833 43"
+      },
+      "packages": 12,
+      "weightKg": 719.6,
+      "service": "farligt gods",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700005",
+      "receiver": {
+        "name": "Lars Svensson",
+        "street": "Storgatan 22",
+        "city": "Skellefteå",
+        "zip": "832 35"
+      },
+      "packages": 4,
+      "weightKg": 98.0,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700006",
+      "receiver": {
+        "name": "Olof Gustafsson",
+        "street": "Fiskaregatan 14",
+        "city": "Härnösand",
+        "zip": "966 76"
+      },
+      "packages": 12,
+      "weightKg": 217.9,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700007",
+      "receiver": {
+        "name": "Eva Forsberg",
+        "street": "Brunnshusgatan 6",
+        "city": "Örnsköldsvik",
+        "zip": "803 32"
+      },
+      "packages": 8,
+      "weightKg": 23.1,
+      "service": "farligt gods",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700008",
+      "receiver": {
+        "name": "Karin Lundqvist",
+        "street": "Nybrogatan 54",
+        "city": "Umeå",
+        "zip": "825 23"
+      },
+      "packages": 7,
+      "weightKg": 370.5,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700009",
+      "receiver": {
+        "name": "Johan Lundqvist",
+        "street": "Nybrogatan 52",
+        "city": "Härnösand",
+        "zip": "967 70"
+      },
+      "packages": 6,
+      "weightKg": 684.9,
+      "service": "tempererat",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700010",
+      "receiver": {
+        "name": "Per Persson",
+        "street": "Fiskaregatan 1",
+        "city": "Östersund",
+        "zip": "904 29"
+      },
+      "packages": 11,
+      "weightKg": 259.5,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700011",
+      "receiver": {
+        "name": "Emil Sandberg",
+        "street": "Köpmangatan 82",
+        "city": "Umeå",
+        "zip": "832 99"
+      },
+      "packages": 1,
+      "weightKg": 159.9,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700012",
+      "receiver": {
+        "name": "Birger Sandberg",
+        "street": "Köpmangatan 63",
+        "city": "Sundsvall",
+        "zip": "812 29"
+      },
+      "packages": 11,
+      "weightKg": 490.2,
+      "service": "standard",
+      "unCode": null
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "restaurant": "Krogen Nattviken",
+  "menu": "tasting",
+  "validFrom": "2026-10-04",
+  "currency": "SEK",
+  "address": {
+    "street": "Skeppsbron 74",
+    "city": "Härnösand"
+  },
+  "type": "menu-tasting-m",
+  "items": [
+    {
+      "no": 1,
+      "name": "Dessert",
+      "description": "Förslag förslag hantering avstämning granskning sammanfattning avstämning bilaga tillsammans.",
+      "priceSek": 67.75,
+      "allergens": [],
+      "vegetarian": false
+    },
+    {
+      "no": 2,
+      "name": "Huvudrätt dagens",
+      "description": "Bilaga villkor ingår granskning avstämning åtgärd användning förslag.",
+      "priceSek": 304.85,
+      "allergens": [],
+      "vegetarian": false
+    },
+    {
+      "no": 3,
+      "name": "Mellanrätt",
+      "description": "Omfattar sammanfattning bilaga gäller förvaring åtgärd tillsammans.",
+      "priceSek": 193.25,
+      "allergens": [
+        "gluten",
+        "selleri",
+        "laktos"
+      ],
+      "vegetarian": true
+    },
+    {
+      "no": 4,
+      "name": "Huvudrätt med rotfrukter",
+      "description": "Uppföljning kommentar kvalitet ansvarig förslag gäller rapport villkor förvaring ingår.",
+      "priceSek": 284.25,
+      "allergens": [
+        "nötter",
+        "gluten"
+      ],
+      "vegetarian": true
+    },
+    {
+      "no": 5,
+      "name": "Förrätt",
+      "description": "Rapport användning rapport arbete tidplan uppföljning arbete förvaring arbete förslag sammanfattning åtgärd.",
+      "priceSek": 193.31,
+      "allergens": [
+        "fisk",
+        "laktos",
+        "selleri"
+      ],
+      "vegetarian": false
+    },
+    {
+      "no": 6,
+      "name": "Mellanrätt dagens",
+      "description": "Kvalitet åtgärd undantag giltig leverans giltig förvaring planering planering status ansvarig kommentar.",
+      "priceSek": 68.01,
+      "allergens": [
+        "laktos",
+        "selleri",
+        "gluten"
+      ],
+      "vegetarian": false
+    },
+    {
+      "no": 7,
+      "name": "Huvudrätt",
+      "description": "Gäller sammanfattning underlag ersätter omfattar leverans förvaring åtgärd projekt sammanfattning.",
+      "priceSek": 181.32,
+      "allergens": [
+        "nötter",
+        "gluten"
+      ],
+      "vegetarian": false
+    },
+    {
+      "no": 8,
+      "name": "Ostar dagens",
+      "description": "Ersätter tillsammans användning tillsammans granskning rapport tillsammans sammanfattning.",
+      "priceSek": 325.6,
+      "allergens": [],
+      "vegetarian": true
+    },
+    {
+      "no": 9,
+      "name": "Ostar dagens",
+      "description": "Rapport hantering status projekt kommentar planering leverans.",
+      "priceSek": 202.15,
+      "allergens": [
+        "fisk"
+      ],
+      "vegetarian": false
+    },
+    {
+      "no": 10,
+      "name": "Mellanrätt dagens",
+      "description": "Planering planering ansvarig sammanfattning hantering bilaga granskning avstämning gäller.",
+      "priceSek": 434.47,
+      "allergens": [
+        "nötter",
+        "laktos"
+      ],
+      "vegetarian": false
+    },
+    {
+      "no": 11,
+      "name": "Ostar",
+      "description": "Granskning projekt arbete bilaga åtgärd hantering.",
+      "priceSek": 207.0,
+      "allergens": [
+        "gluten",
+        "ägg",
+        "laktos"
+      ],
+      "vegetarian": false
+    },
+    {
+      "no": 12,
+      "name": "Ostar dagens",
+      "description": "Ansvarig ingår leverans undantag sammanfattning kommentar sammanfattning uppföljning arbete resurser kvalitet.",
+      "priceSek": 366.64,
+      "allergens": [
+        "selleri"
+      ],
+      "vegetarian": true
+    },
+    {
+      "no": 13,
+      "name": "Ostar på Nattvikens vis",
+      "description": "Underlag undantag leverans ingår förvaring resurser ansvarig omfattar.",
+      "priceSek": 435.95,
+      "allergens": [
+        "ägg",
+        "nötter"
+      ],
+      "vegetarian": false
+    },
+    {
+      "no": 14,
+      "name": "Ostar med rotfrukter",
+      "description": "Leverans hantering planering tidplan avstämning uppföljning ersätter ingår underlag användning resurser användning.",
+      "priceSek": 147.95,
+      "allergens": [
+        "fisk",
+        "ägg",
+        "laktos"
+      ],
+      "vegetarian": true
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "deviceId": "dev-2077",
+  "metric": "weather",
+  "interval": "PT5M",
+  "unit": "mm/s",
+  "location": {
+    "lat": 62.4525,
+    "lon": 17.7364
+  },
+  "type": "telemetry-weather-xs",
+  "samples": [
+    {
+      "t": 29400000,
+      "v": 81.14,
+      "q": "ok"
+    },
+    {
+      "t": 29400005,
+      "v": 31.98,
+      "q": "bad"
+    }
+  ]
+}

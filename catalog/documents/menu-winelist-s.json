@@ -1,0 +1,49 @@
+{
+  "restaurant": "Krogen Nattviken",
+  "menu": "winelist",
+  "validFrom": "2026-05-13",
+  "currency": "SEK",
+  "address": {
+    "street": "Fiskaregatan 51",
+    "city": "Härnösand"
+  },
+  "type": "menu-winelist-s",
+  "items": [
+    {
+      "no": 1,
+      "name": "Barolo med rotfrukter",
+      "description": "Uppföljning projekt ingår åtgärd ingår användning.",
+      "priceSek": 346.35,
+      "allergens": [],
+      "vegetarian": false,
+      "glass": 109.51,
+      "vintage": 2022
+    },
+    {
+      "no": 2,
+      "name": "Barolo dagens",
+      "description": "Leverans åtgärd status arbete kommentar hantering avstämning arbete kvalitet kommentar kvalitet åtgärd tidplan uppföljning.",
+      "priceSek": 465.38,
+      "allergens": [
+        "laktos"
+      ],
+      "vegetarian": true,
+      "glass": 159.75,
+      "vintage": 2023
+    },
+    {
+      "no": 3,
+      "name": "Chablis dagens",
+      "description": "Planering tillsammans underlag planering arbete tillsammans projekt förslag ersätter ingår ingår status användning förslag.",
+      "priceSek": 408.25,
+      "allergens": [
+        "ägg",
+        "selleri",
+        "nötter"
+      ],
+      "vegetarian": true,
+      "glass": 105.41,
+      "vintage": 2017
+    }
+  ]
+}

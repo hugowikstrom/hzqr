@@ -1,0 +1,54 @@
+{
+  "listName": "Businesskontakter",
+  "owner": "Ingrid Persson",
+  "updated": "2026-10-16",
+  "organisation": "Nattviken Teknik AB",
+  "type": "contact-business-s",
+  "contacts": [
+    {
+      "id": 2000,
+      "name": "Elin Pettersson",
+      "role": "Ekonomi",
+      "email": "elin.pettersson@example.se",
+      "phone": "+4674-107 77 17",
+      "city": "Örnsköldsvik",
+      "preferred": true
+    },
+    {
+      "id": 2001,
+      "name": "Per Olsson",
+      "role": "VD",
+      "email": "per.olsson@example.se",
+      "phone": "+4675-570 64 88",
+      "city": "Kramfors",
+      "preferred": true
+    },
+    {
+      "id": 2002,
+      "name": "Maria Nilsson",
+      "role": "Teknik",
+      "email": "maria.nilsson@example.se",
+      "phone": "+4673-197 33 59",
+      "city": "Kramfors",
+      "preferred": false
+    },
+    {
+      "id": 2003,
+      "name": "Emil Johansson",
+      "role": "Support",
+      "email": "emil.johansson@example.se",
+      "phone": "+4677-802 27 20",
+      "city": "Piteå",
+      "preferred": true
+    },
+    {
+      "id": 2004,
+      "name": "Ingrid Olsson",
+      "role": "Support",
+      "email": "ingrid.olsson@example.se",
+      "phone": "+4677-732 75 14",
+      "city": "Härnösand",
+      "preferred": false
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "documentType": "payment-instruction",
+  "method": "swish",
+  "payee": {
+    "name": "Nattviken Teknik AB",
+    "orgNumber": "556677-8899",
+    "vatNumber": "SE556677889901"
+  },
+  "reference": "OCR7128112849",
+  "currency": "SEK",
+  "issued": "2026-09-08",
+  "dueDate": "2026-10-17",
+  "totalSek": 34892.68,
+  "type": "payment-swish-xs",
+  "instructions": [
+    {
+      "step": 1,
+      "instruction": "Arbete uppföljning leverans villkor hantering underlag resurser ersätter förvaring tillsammans åtgärd.",
+      "field": "OCR",
+      "value": "123 514 41 36",
+      "mandatory": false
+    }
+  ]
+}

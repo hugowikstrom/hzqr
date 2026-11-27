@@ -1,0 +1,95 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "EVNKY2",
+  "typ": "program-exhibition-xs",
+  "namn": "program-exhibition-xs",
+  "beskrivning": "Catalogue type program-exhibition-xs",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "event",
+        "typ": "monster",
+        "monster": "Nattviken Exhibition {tal}"
+      },
+      {
+        "namn": "venue",
+        "typ": "str"
+      },
+      {
+        "namn": "city",
+        "typ": "enum",
+        "tabell": [
+          "Härnösand"
+        ]
+      },
+      {
+        "namn": "startDate",
+        "typ": "str"
+      },
+      {
+        "namn": "endDate",
+        "typ": "str"
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "program-exhibition-xs"
+        ]
+      },
+      {
+        "namn": "sessions",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "slot",
+            "typ": "int"
+          },
+          {
+            "namn": "title",
+            "typ": "str"
+          },
+          {
+            "namn": "speaker",
+            "typ": "str"
+          },
+          {
+            "namn": "room",
+            "typ": "str"
+          },
+          {
+            "namn": "start",
+            "typ": "str"
+          },
+          {
+            "namn": "durationMinutes",
+            "typ": "int"
+          },
+          {
+            "namn": "abstract",
+            "typ": "str"
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 985
+    }
+  ],
+  "matt": {
+    "halletByte": 93,
+    "kanonByte": 60,
+    "utanOrdbokByte": 225,
+    "originalByte": 325
+  },
+  "skapad": "2026-11-27"
+}

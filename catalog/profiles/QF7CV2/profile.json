@@ -1,0 +1,118 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "QF7CV2",
+  "typ": "prescription-renewal-xs",
+  "namn": "prescription-renewal-xs",
+  "beskrivning": "Catalogue type prescription-renewal-xs",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "recordId",
+        "typ": "monster",
+        "monster": "RX-{tal}"
+      },
+      {
+        "namn": "kind",
+        "typ": "enum",
+        "tabell": [
+          "renewal"
+        ]
+      },
+      {
+        "namn": "patient",
+        "typ": "objekt",
+        "falt": [
+          {
+            "namn": "reference",
+            "typ": "monster",
+            "monster": "PAT-{tal}"
+          },
+          {
+            "namn": "initials",
+            "typ": "str"
+          },
+          {
+            "namn": "birthYear",
+            "typ": "int"
+          }
+        ]
+      },
+      {
+        "namn": "clinic",
+        "typ": "enum",
+        "tabell": [
+          "Härnösands vårdcentral"
+        ]
+      },
+      {
+        "namn": "prescriber",
+        "typ": "str"
+      },
+      {
+        "namn": "issued",
+        "typ": "str"
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "prescription-renewal-xs"
+        ]
+      },
+      {
+        "namn": "entries",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "item",
+            "typ": "int"
+          },
+          {
+            "namn": "substance",
+            "typ": "str"
+          },
+          {
+            "namn": "strength",
+            "typ": "monster",
+            "monster": "{tal} mg"
+          },
+          {
+            "namn": "form",
+            "typ": "str"
+          },
+          {
+            "namn": "dosage",
+            "typ": "str"
+          },
+          {
+            "namn": "quantity",
+            "typ": "int"
+          },
+          {
+            "namn": "icd10",
+            "typ": "str"
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 806
+    }
+  ],
+  "matt": {
+    "halletByte": 111,
+    "kanonByte": 95,
+    "utanOrdbokByte": 277,
+    "originalByte": 419
+  },
+  "skapad": "2026-11-27"
+}

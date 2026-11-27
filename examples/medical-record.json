@@ -1,0 +1,295 @@
+{
+  "patient": {
+    "id": "PAT-99214",
+    "initials": "A.J.",
+    "birthYear": 1978,
+    "bloodType": "A+",
+    "allergies": [
+      "penicillin"
+    ]
+  },
+  "clinic": "Härnösands vårdcentral",
+  "exported": "2026-12-01T18:44:00Z",
+  "encounters": [
+    {
+      "encounterId": "ENC-3000",
+      "date": "2020-04-15",
+      "type": "recept",
+      "clinician": "Dr. Svensson",
+      "icd10": "Z00.0",
+      "notes": "Underlag rapport kommentar projekt rapport förslag ansvarig beslut status kvalitet planering projekt ansvarig resurser.",
+      "vitals": {
+        "systolic": 119,
+        "diastolic": 75,
+        "pulse": 96,
+        "temperatureC": 36.9
+      }
+    },
+    {
+      "encounterId": "ENC-3001",
+      "date": "2021-01-21",
+      "type": "telefon",
+      "clinician": "Dr. Berg",
+      "icd10": "M54.5",
+      "notes": "Ansvarig bilaga förslag möte arbete granskning uppföljning avstämning arbete leverans projekt åtgärd.",
+      "vitals": {
+        "systolic": 159,
+        "diastolic": 69,
+        "pulse": 68,
+        "temperatureC": 36.3
+      }
+    },
+    {
+      "encounterId": "ENC-3002",
+      "date": "2024-11-07",
+      "type": "telefon",
+      "clinician": "Dr. Sandberg",
+      "icd10": "J06.9",
+      "notes": "Planering avstämning tidplan avstämning planering arbete förslag tillsammans rapport tidplan granskning leverans förslag åtgärd.",
+      "vitals": {
+        "systolic": 161,
+        "diastolic": 65,
+        "pulse": 53,
+        "temperatureC": 36.8
+      }
+    },
+    {
+      "encounterId": "ENC-3003",
+      "date": "2023-01-15",
+      "type": "recept",
+      "clinician": "Dr. Svensson",
+      "icd10": "E11.9",
+      "notes": "Tidplan sammanfattning beslut möte åtgärd rapport kvalitet planering åtgärd bilaga granskning bilaga resurser leverans rapport avstämning planering.",
+      "vitals": {
+        "systolic": 125,
+        "diastolic": 67,
+        "pulse": 62,
+        "temperatureC": 36.5
+      }
+    },
+    {
+      "encounterId": "ENC-3004",
+      "date": "2025-01-09",
+      "type": "telefon",
+      "clinician": "Dr. Gustafsson",
+      "icd10": "R51",
+      "notes": "Kvalitet rapport beslut åtgärd arbete underlag status tillsammans.",
+      "vitals": {
+        "systolic": 160,
+        "diastolic": 77,
+        "pulse": 53,
+        "temperatureC": 39.3
+      }
+    },
+    {
+      "encounterId": "ENC-3005",
+      "date": "2023-08-27",
+      "type": "besök",
+      "clinician": "Dr. Johansson",
+      "icd10": "J06.9",
+      "notes": "Åtgärd sammanfattning kommentar beslut projekt projekt kommentar kvalitet status granskning kvalitet tillsammans arbete status åtgärd.",
+      "vitals": {
+        "systolic": 119,
+        "diastolic": 76,
+        "pulse": 77,
+        "temperatureC": 36.4
+      }
+    },
+    {
+      "encounterId": "ENC-3006",
+      "date": "2022-07-09",
+      "type": "provtagning",
+      "clinician": "Dr. Lundqvist",
+      "icd10": "R51",
+      "notes": "Sammanfattning avstämning leverans beslut leverans planering sammanfattning status tillsammans.",
+      "vitals": {
+        "systolic": 130,
+        "diastolic": 94,
+        "pulse": 89,
+        "temperatureC": 37.1
+      }
+    },
+    {
+      "encounterId": "ENC-3007",
+      "date": "2025-07-12",
+      "type": "provtagning",
+      "clinician": "Dr. Andersson",
+      "icd10": "R51",
+      "notes": "Uppföljning kommentar förslag möte arbete sammanfattning resurser underlag beslut.",
+      "vitals": {
+        "systolic": 116,
+        "diastolic": 73,
+        "pulse": 85,
+        "temperatureC": 36.3
+      }
+    },
+    {
+      "encounterId": "ENC-3008",
+      "date": "2020-05-15",
+      "type": "recept",
+      "clinician": "Dr. Johansson",
+      "icd10": "E11.9",
+      "notes": "Underlag leverans kommentar underlag resurser bilaga granskning bilaga ansvarig möte rapport tillsammans tillsammans.",
+      "vitals": {
+        "systolic": 149,
+        "diastolic": 79,
+        "pulse": 95,
+        "temperatureC": 37.2
+      }
+    },
+    {
+      "encounterId": "ENC-3009",
+      "date": "2021-06-01",
+      "type": "recept",
+      "clinician": "Dr. Karlsson",
+      "icd10": "Z00.0",
+      "notes": "Resurser granskning kvalitet underlag ansvarig granskning åtgärd bilaga resurser status avstämning sammanfattning.",
+      "vitals": {
+        "systolic": 151,
+        "diastolic": 98,
+        "pulse": 59,
+        "temperatureC": 37.7
+      }
+    },
+    {
+      "encounterId": "ENC-3010",
+      "date": "2021-03-22",
+      "type": "telefon",
+      "clinician": "Dr. Svensson",
+      "icd10": "M54.5",
+      "notes": "Underlag planering kommentar åtgärd projekt ansvarig arbete planering kvalitet möte sammanfattning rapport avstämning.",
+      "vitals": {
+        "systolic": 108,
+        "diastolic": 77,
+        "pulse": 62,
+        "temperatureC": 38.8
+      }
+    },
+    {
+      "encounterId": "ENC-3011",
+      "date": "2023-08-12",
+      "type": "recept",
+      "clinician": "Dr. Larsson",
+      "icd10": "M54.5",
+      "notes": "Sammanfattning sammanfattning status planering tillsammans underlag projekt status planering tidplan.",
+      "vitals": {
+        "systolic": 143,
+        "diastolic": 74,
+        "pulse": 102,
+        "temperatureC": 39.0
+      }
+    },
+    {
+      "encounterId": "ENC-3012",
+      "date": "2026-08-14",
+      "type": "recept",
+      "clinician": "Dr. Forsberg",
+      "icd10": "I10",
+      "notes": "Sammanfattning sammanfattning förslag tidplan åtgärd projekt projekt möte sammanfattning avstämning bilaga status underlag granskning beslut arbete.",
+      "vitals": {
+        "systolic": 129,
+        "diastolic": 75,
+        "pulse": 83,
+        "temperatureC": 37.3
+      }
+    },
+    {
+      "encounterId": "ENC-3013",
+      "date": "2020-04-09",
+      "type": "provtagning",
+      "clinician": "Dr. Johansson",
+      "icd10": "Z00.0",
+      "notes": "Leverans sammanfattning leverans uppföljning kvalitet kvalitet kvalitet tidplan status rapport tillsammans underlag.",
+      "vitals": {
+        "systolic": 114,
+        "diastolic": 77,
+        "pulse": 92,
+        "temperatureC": 36.3
+      }
+    },
+    {
+      "encounterId": "ENC-3014",
+      "date": "2026-08-21",
+      "type": "recept",
+      "clinician": "Dr. Olsson",
+      "icd10": "E11.9",
+      "notes": "Uppföljning ansvarig status resurser resurser projekt avstämning kommentar planering underlag tillsammans.",
+      "vitals": {
+        "systolic": 111,
+        "diastolic": 89,
+        "pulse": 80,
+        "temperatureC": 36.9
+      }
+    },
+    {
+      "encounterId": "ENC-3015",
+      "date": "2023-05-03",
+      "type": "telefon",
+      "clinician": "Dr. Johansson",
+      "icd10": "M54.5",
+      "notes": "Avstämning kommentar leverans arbete avstämning planering kvalitet underlag beslut ansvarig rapport bilaga kvalitet.",
+      "vitals": {
+        "systolic": 109,
+        "diastolic": 78,
+        "pulse": 68,
+        "temperatureC": 36.4
+      }
+    },
+    {
+      "encounterId": "ENC-3016",
+      "date": "2025-02-18",
+      "type": "telefon",
+      "clinician": "Dr. Lundqvist",
+      "icd10": "I10",
+      "notes": "Ansvarig planering kvalitet beslut förslag beslut uppföljning kommentar tillsammans uppföljning rapport kommentar förslag tillsammans bilaga kommentar resurser.",
+      "vitals": {
+        "systolic": 164,
+        "diastolic": 66,
+        "pulse": 96,
+        "temperatureC": 37.4
+      }
+    },
+    {
+      "encounterId": "ENC-3017",
+      "date": "2026-01-09",
+      "type": "besök",
+      "clinician": "Dr. Sandberg",
+      "icd10": "M54.5",
+      "notes": "Ansvarig uppföljning rapport granskning kommentar arbete förslag förslag status leverans förslag tidplan resurser granskning uppföljning sammanfattning ansvarig status.",
+      "vitals": {
+        "systolic": 124,
+        "diastolic": 93,
+        "pulse": 95,
+        "temperatureC": 36.4
+      }
+    },
+    {
+      "encounterId": "ENC-3018",
+      "date": "2026-06-25",
+      "type": "telefon",
+      "clinician": "Dr. Andersson",
+      "icd10": "E11.9",
+      "notes": "Arbete resurser tillsammans granskning arbete planering status åtgärd.",
+      "vitals": {
+        "systolic": 146,
+        "diastolic": 93,
+        "pulse": 78,
+        "temperatureC": 36.3
+      }
+    },
+    {
+      "encounterId": "ENC-3019",
+      "date": "2024-06-08",
+      "type": "besök",
+      "clinician": "Dr. Sandberg",
+      "icd10": "R51",
+      "notes": "Leverans arbete förslag ansvarig projekt beslut möte rapport planering resurser ansvarig avstämning.",
+      "vitals": {
+        "systolic": 119,
+        "diastolic": 72,
+        "pulse": 50,
+        "temperatureC": 38.5
+      }
+    }
+  ]
+}

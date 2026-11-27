@@ -1,0 +1,27 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "EDFWPA",
+  "typ": "form-order-l",
+  "namn": "form-order-l",
+  "beskrivning": "Catalogue type form-order-l",
+  "kodek": "B",
+  "schema": null,
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 32768
+    }
+  ],
+  "matt": {
+    "halletByte": 796,
+    "kanonByte": 783,
+    "utanOrdbokByte": 1232,
+    "originalByte": 7693
+  },
+  "skapad": "2026-11-27"
+}

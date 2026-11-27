@@ -1,0 +1,886 @@
+{
+  "certificateId": "CERT-18054",
+  "kind": "vaccination",
+  "subject": {
+    "name": "Sixten Andersson",
+    "personalReference": "PN-8786"
+  },
+  "issuer": {
+    "name": "Nattviken Certifiering AB",
+    "accreditation": "SWEDAC 1234"
+  },
+  "issued": "2026-12-07",
+  "expires": "2029-04-12",
+  "signature": "d2848426d488c5720092b259d3412b7e",
+  "type": "certificate-vaccination-xl",
+  "attestations": [
+    {
+      "clause": 1,
+      "standard": "ISO 11295:2026",
+      "statement": "Omfattar sammanfattning avstämning ingår resurser sammanfattning underlag ansvarig användning sammanfattning.",
+      "result": "godkänd",
+      "verifiedBy": "Maria Eriksson"
+    },
+    {
+      "clause": 2,
+      "standard": "EN 65530:2024",
+      "statement": "Kvalitet hantering status ansvarig granskning leverans omfattar gäller hantering undantag tidplan resurser omfattar avstämning.",
+      "result": "godkänd",
+      "verifiedBy": "Per Forsberg"
+    },
+    {
+      "clause": 3,
+      "standard": "ISO 12013:2025",
+      "statement": "Förslag resurser projekt undantag tillsammans planering hantering avstämning åtgärd.",
+      "result": "godkänd",
+      "verifiedBy": "Birger Pettersson"
+    },
+    {
+      "clause": 4,
+      "standard": "SS-EN 58272:2026",
+      "statement": "Arbete åtgärd omfattar projekt granskning projekt bilaga kvalitet arbete kommentar status leverans ersätter.",
+      "result": "godkänd",
+      "verifiedBy": "Nils Berg"
+    },
+    {
+      "clause": 5,
+      "standard": "SS-EN 22911:2020",
+      "statement": "Undantag projekt giltig resurser undantag rapport projekt resurser gäller villkor tidplan förvaring gäller arbete.",
+      "result": "godkänd",
+      "verifiedBy": "Elin Sandberg"
+    },
+    {
+      "clause": 6,
+      "standard": "ISO 25309:2017",
+      "statement": "Förslag villkor åtgärd förvaring hantering förvaring gäller tillsammans underlag tidplan resurser tidplan projekt avstämning resurser.",
+      "result": "godkänd",
+      "verifiedBy": "Linnea Svensson"
+    },
+    {
+      "clause": 7,
+      "standard": "EN 34678:2014",
+      "statement": "Underlag förslag omfattar kvalitet gäller avstämning ersätter planering ansvarig gäller åtgärd avstämning resurser omfattar bilaga giltig resurser användning.",
+      "result": "godkänd",
+      "verifiedBy": "Signe Olsson"
+    },
+    {
+      "clause": 8,
+      "standard": "EN 47767:2012",
+      "statement": "Kommentar underlag giltig kommentar ansvarig omfattar ingår förslag förvaring ersätter tillsammans kommentar användning förvaring rapport tillsammans uppföljning.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Linnea Andersson"
+    },
+    {
+      "clause": 9,
+      "standard": "SS-EN 93732:2020",
+      "statement": "Villkor kvalitet kvalitet undantag förslag ersätter ersätter rapport granskning undantag granskning.",
+      "result": "godkänd",
+      "verifiedBy": "Hugo Pettersson"
+    },
+    {
+      "clause": 10,
+      "standard": "EN 5639:2015",
+      "statement": "Omfattar villkor undantag ingår ansvarig arbete åtgärd undantag åtgärd hantering förslag omfattar ansvarig tidplan.",
+      "result": "godkänd",
+      "verifiedBy": "Karin Olsson"
+    },
+    {
+      "clause": 11,
+      "standard": "SS-EN 68769:2026",
+      "statement": "Kommentar granskning hantering rapport tidplan uppföljning sammanfattning kommentar rapport projekt giltig ersätter förvaring villkor arbete.",
+      "result": "godkänd",
+      "verifiedBy": "Sixten Eriksson"
+    },
+    {
+      "clause": 12,
+      "standard": "ISO 37619:2012",
+      "statement": "Användning leverans planering kommentar förvaring projekt förslag tillsammans tillsammans status användning.",
+      "result": "godkänd",
+      "verifiedBy": "Emil Persson"
+    },
+    {
+      "clause": 13,
+      "standard": "SS-EN 84915:2021",
+      "statement": "Tillsammans uppföljning arbete ingår villkor ersätter planering ersätter granskning bilaga förslag ansvarig uppföljning förvaring ingår giltig tidplan.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Tove Persson"
+    },
+    {
+      "clause": 14,
+      "standard": "SS-EN 87085:2013",
+      "statement": "Bilaga tidplan ingår ersätter bilaga tillsammans leverans arbete planering tillsammans leverans uppföljning tidplan förvaring omfattar kvalitet bilaga granskning.",
+      "result": "godkänd",
+      "verifiedBy": "Axel Persson"
+    },
+    {
+      "clause": 15,
+      "standard": "ISO 55944:2026",
+      "statement": "Förslag uppföljning tidplan sammanfattning villkor giltig rapport gäller undantag projekt arbete användning.",
+      "result": "godkänd",
+      "verifiedBy": "Per Larsson"
+    },
+    {
+      "clause": 16,
+      "standard": "ISO 29442:2017",
+      "statement": "Kvalitet status gäller villkor sammanfattning undantag tidplan leverans uppföljning ingår förvaring granskning villkor.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Sara Olsson"
+    },
+    {
+      "clause": 17,
+      "standard": "EN 16801:2024",
+      "statement": "Avstämning underlag avstämning förslag resurser undantag projekt underlag åtgärd giltig ersätter uppföljning undantag åtgärd.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Per Lundqvist"
+    },
+    {
+      "clause": 18,
+      "standard": "SS-EN 15501:2013",
+      "statement": "Villkor ersätter leverans villkor åtgärd ersätter undantag ersätter omfattar undantag rapport arbete förvaring bilaga åtgärd villkor giltig förvaring.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Johan Karlsson"
+    },
+    {
+      "clause": 19,
+      "standard": "ISO 24966:2013",
+      "statement": "Projekt leverans uppföljning hantering tidplan undantag förvaring kvalitet.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Karin Andersson"
+    },
+    {
+      "clause": 20,
+      "standard": "EN 33693:2014",
+      "statement": "Undantag sammanfattning förvaring ersätter omfattar hantering status rapport kvalitet.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Elin Lindgren"
+    },
+    {
+      "clause": 21,
+      "standard": "SS-EN 72144:2026",
+      "statement": "Arbete bilaga ingår kvalitet kommentar giltig kommentar bilaga.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Sixten Larsson"
+    },
+    {
+      "clause": 22,
+      "standard": "ISO 5483:2025",
+      "statement": "Projekt status planering åtgärd ansvarig resurser avstämning leverans status användning kvalitet omfattar avstämning projekt.",
+      "result": "godkänd",
+      "verifiedBy": "Linnea Jonsson"
+    },
+    {
+      "clause": 23,
+      "standard": "ISO 53582:2021",
+      "statement": "Kommentar tidplan kvalitet giltig omfattar omfattar användning förslag undantag gäller förslag.",
+      "result": "godkänd",
+      "verifiedBy": "Birger Johansson"
+    },
+    {
+      "clause": 24,
+      "standard": "ISO 24286:2016",
+      "statement": "Sammanfattning giltig användning leverans avstämning kvalitet undantag användning uppföljning gäller.",
+      "result": "godkänd",
+      "verifiedBy": "Anna Gustafsson"
+    },
+    {
+      "clause": 25,
+      "standard": "ISO 85953:2018",
+      "statement": "Kommentar giltig undantag undantag hantering gäller planering kommentar åtgärd.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Alva Berg"
+    },
+    {
+      "clause": 26,
+      "standard": "EN 1770:2013",
+      "statement": "Avstämning förslag ansvarig giltig avstämning rapport förslag resurser ingår uppföljning arbete kommentar giltig planering undantag.",
+      "result": "godkänd",
+      "verifiedBy": "Erik Olsson"
+    },
+    {
+      "clause": 27,
+      "standard": "SS-EN 5054:2017",
+      "statement": "Förvaring arbete status kommentar resurser bilaga förslag ingår sammanfattning.",
+      "result": "godkänd",
+      "verifiedBy": "Maria Larsson"
+    },
+    {
+      "clause": 28,
+      "standard": "SS-EN 74600:2014",
+      "statement": "Avstämning arbete projekt användning användning användning uppföljning ersätter status uppföljning.",
+      "result": "godkänd",
+      "verifiedBy": "Sixten Olsson"
+    },
+    {
+      "clause": 29,
+      "standard": "EN 51878:2019",
+      "statement": "Användning avstämning avstämning projekt rapport tidplan uppföljning användning sammanfattning förslag gäller förslag.",
+      "result": "godkänd",
+      "verifiedBy": "Astrid Berg"
+    },
+    {
+      "clause": 30,
+      "standard": "EN 58825:2014",
+      "statement": "Hantering tidplan villkor bilaga resurser uppföljning bilaga avstämning ingår avstämning.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Nils Karlsson"
+    },
+    {
+      "clause": 31,
+      "standard": "EN 34080:2012",
+      "statement": "Åtgärd förvaring uppföljning arbete underlag åtgärd användning granskning tidplan.",
+      "result": "godkänd",
+      "verifiedBy": "Astrid Forsberg"
+    },
+    {
+      "clause": 32,
+      "standard": "SS-EN 86325:2022",
+      "statement": "Planering gäller giltig arbete förslag avstämning undantag användning användning underlag projekt.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Linnea Gustafsson"
+    },
+    {
+      "clause": 33,
+      "standard": "ISO 49643:2013",
+      "statement": "Giltig tidplan bilaga resurser rapport hantering sammanfattning ingår hantering gäller arbete gäller hantering sammanfattning ersätter arbete.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Karin Gustafsson"
+    },
+    {
+      "clause": 34,
+      "standard": "EN 35739:2024",
+      "statement": "Tillsammans arbete kvalitet ansvarig hantering kommentar förslag ersätter gäller omfattar bilaga sammanfattning arbete användning giltig underlag villkor.",
+      "result": "godkänd",
+      "verifiedBy": "Alva Andersson"
+    },
+    {
+      "clause": 35,
+      "standard": "SS-EN 91918:2025",
+      "statement": "Villkor undantag giltig kommentar kvalitet granskning sammanfattning projekt undantag förvaring granskning åtgärd.",
+      "result": "godkänd",
+      "verifiedBy": "Tove Pettersson"
+    },
+    {
+      "clause": 36,
+      "standard": "ISO 55131:2015",
+      "statement": "Arbete omfattar ansvarig tillsammans hantering ersätter bilaga villkor tillsammans underlag förvaring projekt granskning.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Per Lindgren"
+    },
+    {
+      "clause": 37,
+      "standard": "SS-EN 91439:2016",
+      "statement": "Användning tidplan rapport tidplan användning ansvarig resurser arbete.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Alva Jonsson"
+    },
+    {
+      "clause": 38,
+      "standard": "SS-EN 89592:2014",
+      "statement": "Undantag gäller tillsammans rapport ingår avstämning resurser leverans åtgärd.",
+      "result": "godkänd",
+      "verifiedBy": "Tove Forsberg"
+    },
+    {
+      "clause": 39,
+      "standard": "ISO 75373:2017",
+      "statement": "Undantag sammanfattning underlag bilaga gäller underlag planering underlag projekt förslag granskning förslag gäller villkor avstämning projekt bilaga.",
+      "result": "godkänd",
+      "verifiedBy": "Alva Pettersson"
+    },
+    {
+      "clause": 40,
+      "standard": "ISO 26651:2023",
+      "statement": "Projekt omfattar omfattar resurser kommentar bilaga ersätter undantag tidplan ingår gäller ersätter bilaga.",
+      "result": "godkänd",
+      "verifiedBy": "Anna Johansson"
+    },
+    {
+      "clause": 41,
+      "standard": "SS-EN 40900:2019",
+      "statement": "Leverans granskning ansvarig gäller villkor status användning undantag undantag uppföljning sammanfattning projekt ansvarig.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Alva Johansson"
+    },
+    {
+      "clause": 42,
+      "standard": "SS-EN 97806:2014",
+      "statement": "Användning ersätter förslag projekt förvaring gäller projekt kommentar kommentar hantering hantering arbete tillsammans ersätter projekt underlag ingår.",
+      "result": "godkänd",
+      "verifiedBy": "Alva Pettersson"
+    },
+    {
+      "clause": 43,
+      "standard": "SS-EN 57105:2022",
+      "statement": "Ersätter tidplan ingår rapport ersätter granskning undantag åtgärd tillsammans avstämning ersätter bilaga tidplan tillsammans granskning undantag ingår kvalitet.",
+      "result": "godkänd",
+      "verifiedBy": "Birger Larsson"
+    },
+    {
+      "clause": 44,
+      "standard": "EN 1423:2012",
+      "statement": "Leverans ingår hantering underlag arbete kvalitet åtgärd kommentar ersätter tidplan.",
+      "result": "godkänd",
+      "verifiedBy": "Signe Lundqvist"
+    },
+    {
+      "clause": 45,
+      "standard": "SS-EN 49459:2013",
+      "statement": "Kvalitet hantering avstämning ingår bilaga tillsammans ersätter avstämning.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Anna Pettersson"
+    },
+    {
+      "clause": 46,
+      "standard": "EN 46698:2019",
+      "statement": "Planering avstämning undantag status åtgärd projekt tidplan kommentar förslag åtgärd kommentar förvaring sammanfattning undantag sammanfattning.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Lars Forsberg"
+    },
+    {
+      "clause": 47,
+      "standard": "EN 57074:2015",
+      "statement": "Åtgärd leverans giltig villkor hantering planering avstämning tillsammans.",
+      "result": "godkänd",
+      "verifiedBy": "Lars Lundqvist"
+    },
+    {
+      "clause": 48,
+      "standard": "SS-EN 76048:2018",
+      "statement": "Användning kvalitet gäller kvalitet bilaga användning kommentar ingår tidplan underlag projekt projekt uppföljning ansvarig hantering projekt projekt förslag.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Lars Forsberg"
+    },
+    {
+      "clause": 49,
+      "standard": "ISO 81257:2012",
+      "statement": "Leverans leverans hantering undantag förslag gäller resurser leverans projekt förvaring bilaga gäller.",
+      "result": "godkänd",
+      "verifiedBy": "Erik Nilsson"
+    },
+    {
+      "clause": 50,
+      "standard": "ISO 4054:2022",
+      "statement": "Underlag leverans resurser status hantering rapport bilaga avstämning rapport planering avstämning undantag sammanfattning förvaring ansvarig giltig rapport.",
+      "result": "godkänd",
+      "verifiedBy": "Anna Persson"
+    },
+    {
+      "clause": 51,
+      "standard": "SS-EN 7638:2014",
+      "statement": "Kvalitet uppföljning sammanfattning planering villkor arbete rapport leverans bilaga.",
+      "result": "godkänd",
+      "verifiedBy": "Johan Larsson"
+    },
+    {
+      "clause": 52,
+      "standard": "SS-EN 55369:2023",
+      "statement": "Förslag åtgärd åtgärd ansvarig sammanfattning resurser omfattar tidplan ingår granskning rapport ersätter.",
+      "result": "godkänd",
+      "verifiedBy": "Tove Olsson"
+    },
+    {
+      "clause": 53,
+      "standard": "SS-EN 43557:2016",
+      "statement": "Avstämning avstämning kommentar status uppföljning förslag ingår uppföljning giltig uppföljning.",
+      "result": "godkänd",
+      "verifiedBy": "Sara Gustafsson"
+    },
+    {
+      "clause": 54,
+      "standard": "EN 92059:2024",
+      "statement": "Status projekt rapport resurser omfattar gäller villkor kommentar planering.",
+      "result": "godkänd",
+      "verifiedBy": "Per Lundqvist"
+    },
+    {
+      "clause": 55,
+      "standard": "EN 82698:2017",
+      "statement": "Planering gäller kvalitet ingår projekt planering uppföljning ingår sammanfattning kvalitet granskning villkor tillsammans villkor leverans uppföljning.",
+      "result": "godkänd",
+      "verifiedBy": "Maria Johansson"
+    },
+    {
+      "clause": 56,
+      "standard": "EN 71148:2014",
+      "statement": "Underlag omfattar sammanfattning gäller omfattar ersätter kommentar avstämning.",
+      "result": "godkänd",
+      "verifiedBy": "Astrid Lundqvist"
+    },
+    {
+      "clause": 57,
+      "standard": "ISO 63232:2025",
+      "statement": "Villkor förvaring uppföljning rapport kommentar sammanfattning avstämning leverans hantering sammanfattning giltig ingår status giltig.",
+      "result": "godkänd",
+      "verifiedBy": "Karin Karlsson"
+    },
+    {
+      "clause": 58,
+      "standard": "ISO 22629:2012",
+      "statement": "Status arbete giltig uppföljning granskning rapport rapport gäller åtgärd.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Anna Holm"
+    },
+    {
+      "clause": 59,
+      "standard": "EN 78854:2015",
+      "statement": "Kvalitet användning ingår villkor resurser förslag resurser ansvarig granskning ingår ansvarig gäller.",
+      "result": "godkänd",
+      "verifiedBy": "Axel Holm"
+    },
+    {
+      "clause": 60,
+      "standard": "SS-EN 15986:2015",
+      "statement": "Granskning ersätter projekt sammanfattning gäller avstämning tidplan undantag underlag leverans sammanfattning tillsammans arbete giltig användning.",
+      "result": "godkänd",
+      "verifiedBy": "Olof Gustafsson"
+    },
+    {
+      "clause": 61,
+      "standard": "SS-EN 29778:2013",
+      "statement": "Omfattar bilaga projekt rapport undantag ingår bilaga användning.",
+      "result": "godkänd",
+      "verifiedBy": "Linnea Holm"
+    },
+    {
+      "clause": 62,
+      "standard": "ISO 2742:2012",
+      "statement": "Bilaga giltig ingår ingår kvalitet användning kommentar åtgärd rapport bilaga leverans projekt.",
+      "result": "godkänd",
+      "verifiedBy": "Emil Lundqvist"
+    },
+    {
+      "clause": 63,
+      "standard": "SS-EN 82882:2014",
+      "statement": "Underlag åtgärd granskning tidplan ingår användning sammanfattning planering.",
+      "result": "godkänd",
+      "verifiedBy": "Alva Jonsson"
+    },
+    {
+      "clause": 64,
+      "standard": "SS-EN 18105:2016",
+      "statement": "Åtgärd omfattar granskning leverans omfattar undantag status granskning undantag hantering bilaga undantag leverans.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Per Persson"
+    },
+    {
+      "clause": 65,
+      "standard": "EN 68615:2024",
+      "statement": "Ansvarig sammanfattning användning kommentar arbete ansvarig ingår giltig tillsammans.",
+      "result": "godkänd",
+      "verifiedBy": "Sara Forsberg"
+    },
+    {
+      "clause": 66,
+      "standard": "ISO 72543:2021",
+      "statement": "Leverans kvalitet undantag kommentar leverans avstämning status hantering granskning ingår status förvaring.",
+      "result": "godkänd",
+      "verifiedBy": "Johan Olsson"
+    },
+    {
+      "clause": 67,
+      "standard": "EN 7380:2020",
+      "statement": "Planering ersätter leverans uppföljning resurser ingår kvalitet gäller kvalitet tillsammans planering bilaga.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Emil Sandberg"
+    },
+    {
+      "clause": 68,
+      "standard": "EN 81939:2026",
+      "statement": "Ersätter underlag ingår förvaring sammanfattning bilaga användning sammanfattning gäller ersätter resurser.",
+      "result": "godkänd",
+      "verifiedBy": "Hugo Persson"
+    },
+    {
+      "clause": 69,
+      "standard": "ISO 95501:2024",
+      "statement": "Sammanfattning resurser giltig projekt bilaga status planering giltig.",
+      "result": "godkänd",
+      "verifiedBy": "Karin Nilsson"
+    },
+    {
+      "clause": 70,
+      "standard": "EN 89976:2019",
+      "statement": "Ersätter kommentar uppföljning omfattar förvaring förvaring tillsammans kommentar status projekt.",
+      "result": "godkänd",
+      "verifiedBy": "Alva Lindgren"
+    },
+    {
+      "clause": 71,
+      "standard": "ISO 72543:2024",
+      "statement": "Hantering förslag leverans uppföljning ansvarig resurser undantag ingår kommentar granskning tillsammans underlag villkor ansvarig förvaring undantag sammanfattning åtgärd.",
+      "result": "godkänd",
+      "verifiedBy": "Alva Andersson"
+    },
+    {
+      "clause": 72,
+      "standard": "EN 30417:2015",
+      "statement": "Hantering omfattar ersätter avstämning leverans giltig förslag tillsammans omfattar omfattar giltig granskning åtgärd granskning planering.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Emil Forsberg"
+    },
+    {
+      "clause": 73,
+      "standard": "EN 57813:2026",
+      "statement": "Kommentar gäller hantering åtgärd förvaring granskning tidplan åtgärd.",
+      "result": "godkänd",
+      "verifiedBy": "Axel Jonsson"
+    },
+    {
+      "clause": 74,
+      "standard": "ISO 94990:2024",
+      "statement": "Omfattar tidplan tidplan arbete giltig planering ersätter undantag resurser tillsammans förvaring användning.",
+      "result": "godkänd",
+      "verifiedBy": "Maja Lundqvist"
+    },
+    {
+      "clause": 75,
+      "standard": "ISO 10013:2025",
+      "statement": "Kommentar kommentar kommentar status status rapport giltig avstämning resurser undantag arbete omfattar uppföljning status undantag projekt villkor förvaring.",
+      "result": "godkänd",
+      "verifiedBy": "Anna Forsberg"
+    },
+    {
+      "clause": 76,
+      "standard": "ISO 73114:2026",
+      "statement": "Åtgärd sammanfattning gäller resurser resurser undantag giltig tillsammans förvaring sammanfattning åtgärd förslag gäller kvalitet villkor villkor.",
+      "result": "godkänd",
+      "verifiedBy": "Sara Holm"
+    },
+    {
+      "clause": 77,
+      "standard": "SS-EN 19857:2023",
+      "statement": "Arbete underlag granskning förvaring ansvarig status resurser åtgärd förvaring.",
+      "result": "godkänd",
+      "verifiedBy": "Sara Lundqvist"
+    },
+    {
+      "clause": 78,
+      "standard": "EN 17703:2018",
+      "statement": "Undantag sammanfattning avstämning gäller bilaga giltig planering projekt tidplan status ingår åtgärd.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Hugo Johansson"
+    },
+    {
+      "clause": 79,
+      "standard": "ISO 95022:2024",
+      "statement": "Ingår projekt förvaring ansvarig åtgärd villkor kvalitet gäller förvaring.",
+      "result": "godkänd",
+      "verifiedBy": "Johan Karlsson"
+    },
+    {
+      "clause": 80,
+      "standard": "SS-EN 72408:2014",
+      "statement": "Underlag arbete användning kvalitet kvalitet tillsammans tidplan giltig gäller leverans undantag tidplan ingår arbete rapport undantag.",
+      "result": "godkänd",
+      "verifiedBy": "Olof Johansson"
+    },
+    {
+      "clause": 81,
+      "standard": "EN 39998:2018",
+      "statement": "Granskning hantering förslag ingår planering kommentar tidplan resurser leverans resurser tillsammans ansvarig kommentar.",
+      "result": "godkänd",
+      "verifiedBy": "Linnea Forsberg"
+    },
+    {
+      "clause": 82,
+      "standard": "ISO 40936:2018",
+      "statement": "Status projekt planering arbete åtgärd användning sammanfattning ingår avstämning ingår.",
+      "result": "godkänd",
+      "verifiedBy": "Hugo Andersson"
+    },
+    {
+      "clause": 83,
+      "standard": "SS-EN 90375:2021",
+      "statement": "Granskning gäller resurser arbete åtgärd bilaga hantering sammanfattning kvalitet tidplan planering.",
+      "result": "godkänd",
+      "verifiedBy": "Nils Persson"
+    },
+    {
+      "clause": 84,
+      "standard": "SS-EN 44301:2013",
+      "statement": "Villkor sammanfattning ersätter underlag tillsammans avstämning giltig giltig status bilaga tillsammans avstämning underlag.",
+      "result": "godkänd",
+      "verifiedBy": "Johan Larsson"
+    },
+    {
+      "clause": 85,
+      "standard": "EN 79707:2014",
+      "statement": "Tidplan hantering resurser projekt planering gäller projekt arbete kvalitet tillsammans uppföljning resurser avstämning ingår gäller.",
+      "result": "godkänd",
+      "verifiedBy": "Gustav Johansson"
+    },
+    {
+      "clause": 86,
+      "standard": "EN 37100:2018",
+      "statement": "Arbete gäller ingår sammanfattning åtgärd tidplan uppföljning bilaga gäller ansvarig resurser rapport kommentar projekt gäller kvalitet villkor kommentar.",
+      "result": "godkänd",
+      "verifiedBy": "Maria Larsson"
+    },
+    {
+      "clause": 87,
+      "standard": "ISO 40107:2013",
+      "statement": "Villkor användning tidplan kommentar kommentar sammanfattning giltig uppföljning projekt åtgärd tidplan resurser omfattar projekt ingår ansvarig förvaring villkor.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Per Forsberg"
+    },
+    {
+      "clause": 88,
+      "standard": "EN 5575:2015",
+      "statement": "Användning projekt gäller sammanfattning kvalitet giltig avstämning gäller uppföljning sammanfattning förslag ingår gäller ingår tidplan.",
+      "result": "godkänd",
+      "verifiedBy": "Sara Larsson"
+    },
+    {
+      "clause": 89,
+      "standard": "EN 21040:2023",
+      "statement": "Hantering sammanfattning sammanfattning kvalitet bilaga hantering status rapport förslag granskning uppföljning tillsammans ingår.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Birger Gustafsson"
+    },
+    {
+      "clause": 90,
+      "standard": "SS-EN 37922:2018",
+      "statement": "Giltig åtgärd undantag resurser användning granskning ansvarig förslag hantering åtgärd användning avstämning användning sammanfattning.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Ingrid Larsson"
+    },
+    {
+      "clause": 91,
+      "standard": "EN 72897:2013",
+      "statement": "Rapport avstämning användning omfattar förslag ansvarig kommentar tillsammans uppföljning avstämning leverans resurser bilaga villkor förslag.",
+      "result": "godkänd",
+      "verifiedBy": "Gustav Holm"
+    },
+    {
+      "clause": 92,
+      "standard": "ISO 96525:2013",
+      "statement": "Undantag rapport resurser åtgärd avstämning bilaga giltig giltig förvaring hantering förslag hantering projekt avstämning granskning giltig.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Lars Lundqvist"
+    },
+    {
+      "clause": 93,
+      "standard": "EN 95051:2023",
+      "statement": "Åtgärd användning kommentar ersätter omfattar ersätter planering omfattar undantag uppföljning förslag leverans leverans arbete resurser undantag underlag uppföljning.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Johan Olsson"
+    },
+    {
+      "clause": 94,
+      "standard": "SS-EN 91045:2024",
+      "statement": "Bilaga sammanfattning tidplan underlag omfattar underlag planering kvalitet granskning avstämning hantering kvalitet omfattar bilaga.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Hugo Pettersson"
+    },
+    {
+      "clause": 95,
+      "standard": "ISO 36632:2024",
+      "statement": "Ingår undantag projekt leverans sammanfattning ersätter sammanfattning gäller ingår ersätter tillsammans gäller användning undantag.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Emil Larsson"
+    },
+    {
+      "clause": 96,
+      "standard": "EN 98624:2026",
+      "statement": "Åtgärd användning planering åtgärd status kvalitet förvaring avstämning arbete bilaga status ersätter gäller uppföljning undantag rapport undantag.",
+      "result": "godkänd",
+      "verifiedBy": "Lars Eriksson"
+    },
+    {
+      "clause": 97,
+      "standard": "SS-EN 86013:2018",
+      "statement": "Förvaring kvalitet avstämning rapport arbete bilaga planering tillsammans tidplan ersätter giltig resurser resurser granskning förvaring villkor avstämning.",
+      "result": "godkänd",
+      "verifiedBy": "Per Johansson"
+    },
+    {
+      "clause": 98,
+      "standard": "EN 50023:2017",
+      "statement": "Planering ingår kvalitet ingår leverans leverans omfattar uppföljning undantag omfattar.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Sixten Olsson"
+    },
+    {
+      "clause": 99,
+      "standard": "SS-EN 13684:2014",
+      "statement": "Giltig omfattar giltig tidplan tillsammans förvaring resurser planering uppföljning ingår leverans omfattar tidplan villkor användning.",
+      "result": "godkänd",
+      "verifiedBy": "Maria Pettersson"
+    },
+    {
+      "clause": 100,
+      "standard": "ISO 16480:2018",
+      "statement": "Sammanfattning rapport hantering villkor ingår projekt hantering tidplan.",
+      "result": "godkänd",
+      "verifiedBy": "Olof Lundqvist"
+    },
+    {
+      "clause": 101,
+      "standard": "SS-EN 31592:2015",
+      "statement": "Tillsammans hantering tidplan leverans förslag förvaring bilaga kvalitet omfattar.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Signe Lundqvist"
+    },
+    {
+      "clause": 102,
+      "standard": "ISO 2352:2014",
+      "statement": "Projekt kommentar leverans planering villkor kvalitet status arbete leverans förslag undantag tidplan rapport.",
+      "result": "godkänd",
+      "verifiedBy": "Sara Pettersson"
+    },
+    {
+      "clause": 103,
+      "standard": "SS-EN 57716:2020",
+      "statement": "Status ersätter gäller projekt tillsammans leverans undantag leverans tidplan resurser kvalitet användning omfattar uppföljning.",
+      "result": "godkänd",
+      "verifiedBy": "Gustav Berg"
+    },
+    {
+      "clause": 104,
+      "standard": "ISO 38445:2019",
+      "statement": "Ersätter ingår avstämning omfattar tillsammans hantering tidplan projekt.",
+      "result": "godkänd",
+      "verifiedBy": "Maria Forsberg"
+    },
+    {
+      "clause": 105,
+      "standard": "EN 84017:2017",
+      "statement": "Kvalitet leverans resurser tillsammans arbete bilaga kvalitet villkor hantering kvalitet uppföljning tidplan ansvarig.",
+      "result": "godkänd",
+      "verifiedBy": "Anna Gustafsson"
+    },
+    {
+      "clause": 106,
+      "standard": "ISO 59744:2013",
+      "statement": "Underlag bilaga avstämning ansvarig arbete åtgärd sammanfattning hantering granskning bilaga underlag villkor.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Sixten Lindgren"
+    },
+    {
+      "clause": 107,
+      "standard": "SS-EN 35027:2023",
+      "statement": "Hantering underlag kommentar resurser undantag giltig omfattar ingår gäller giltig underlag användning avstämning bilaga förslag arbete giltig.",
+      "result": "godkänd",
+      "verifiedBy": "Erik Johansson"
+    },
+    {
+      "clause": 108,
+      "standard": "EN 84125:2021",
+      "statement": "Hantering uppföljning status ersätter förvaring villkor rapport sammanfattning ingår ansvarig kvalitet underlag.",
+      "result": "godkänd",
+      "verifiedBy": "Ingrid Karlsson"
+    },
+    {
+      "clause": 109,
+      "standard": "ISO 60003:2019",
+      "statement": "Giltig villkor förslag åtgärd undantag uppföljning gäller resurser.",
+      "result": "godkänd",
+      "verifiedBy": "Sara Jonsson"
+    },
+    {
+      "clause": 110,
+      "standard": "ISO 32942:2020",
+      "statement": "Underlag granskning uppföljning åtgärd rapport planering hantering ingår granskning granskning gäller arbete tidplan användning avstämning gäller kvalitet.",
+      "result": "godkänd",
+      "verifiedBy": "Ingrid Larsson"
+    },
+    {
+      "clause": 111,
+      "standard": "EN 1917:2013",
+      "statement": "Omfattar tillsammans avstämning planering bilaga hantering kvalitet villkor kvalitet avstämning undantag tillsammans.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Erik Andersson"
+    },
+    {
+      "clause": 112,
+      "standard": "ISO 34153:2022",
+      "statement": "Projekt giltig ingår villkor hantering åtgärd gäller villkor.",
+      "result": "godkänd",
+      "verifiedBy": "Olof Berg"
+    },
+    {
+      "clause": 113,
+      "standard": "SS-EN 9556:2017",
+      "statement": "Leverans omfattar resurser tidplan undantag bilaga giltig gäller förslag leverans arbete planering kommentar resurser arbete.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Emil Lundqvist"
+    },
+    {
+      "clause": 114,
+      "standard": "SS-EN 24301:2013",
+      "statement": "Avstämning status rapport avstämning sammanfattning kommentar kvalitet bilaga avstämning ansvarig giltig avstämning avstämning ingår tidplan ingår.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Axel Andersson"
+    },
+    {
+      "clause": 115,
+      "standard": "EN 97763:2024",
+      "statement": "Omfattar arbete omfattar förvaring giltig projekt projekt förvaring villkor gäller tidplan förslag resurser underlag.",
+      "result": "godkänd",
+      "verifiedBy": "Ingrid Sandberg"
+    },
+    {
+      "clause": 116,
+      "standard": "SS-EN 87133:2024",
+      "statement": "Uppföljning status resurser status sammanfattning ersätter ingår sammanfattning rapport avstämning uppföljning underlag sammanfattning.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Elin Berg"
+    },
+    {
+      "clause": 117,
+      "standard": "ISO 37612:2026",
+      "statement": "Ingår leverans status sammanfattning omfattar villkor undantag avstämning åtgärd undantag bilaga tillsammans gäller undantag.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Emil Nilsson"
+    },
+    {
+      "clause": 118,
+      "standard": "SS-EN 52659:2019",
+      "statement": "Uppföljning tillsammans kvalitet ersätter förvaring granskning avstämning projekt projekt.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Elin Eriksson"
+    },
+    {
+      "clause": 119,
+      "standard": "SS-EN 5356:2016",
+      "statement": "Förslag avstämning leverans uppföljning åtgärd ingår arbete uppföljning giltig sammanfattning projekt undantag villkor tidplan.",
+      "result": "godkänd",
+      "verifiedBy": "Eva Lundqvist"
+    },
+    {
+      "clause": 120,
+      "standard": "SS-EN 57064:2024",
+      "statement": "Omfattar giltig planering förvaring kommentar arbete åtgärd förvaring förvaring ansvarig avstämning ersätter ersätter förslag underlag projekt undantag rapport.",
+      "result": "godkänd",
+      "verifiedBy": "Signe Nilsson"
+    },
+    {
+      "clause": 121,
+      "standard": "EN 12010:2018",
+      "statement": "Tidplan giltig resurser bilaga ingår ingår arbete kommentar planering ingår åtgärd sammanfattning tidplan förslag giltig rapport.",
+      "result": "godkänd",
+      "verifiedBy": "Alva Lindgren"
+    },
+    {
+      "clause": 122,
+      "standard": "EN 3174:2018",
+      "statement": "Arbete tidplan tillsammans status granskning rapport projekt förslag underlag uppföljning tidplan villkor.",
+      "result": "godkänd",
+      "verifiedBy": "Alva Berg"
+    },
+    {
+      "clause": 123,
+      "standard": "EN 51440:2014",
+      "statement": "Ansvarig granskning hantering rapport planering arbete ingår avstämning.",
+      "result": "godkänd",
+      "verifiedBy": "Birger Pettersson"
+    },
+    {
+      "clause": 124,
+      "standard": "EN 87824:2016",
+      "statement": "Kvalitet användning granskning granskning förslag förslag arbete bilaga villkor ingår projekt ansvarig status förvaring sammanfattning projekt tidplan.",
+      "result": "godkänd",
+      "verifiedBy": "Axel Svensson"
+    }
+  ]
+}

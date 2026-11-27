@@ -1,0 +1,23 @@
+{
+  "restaurant": "Krogen Nattviken",
+  "menu": "takeaway",
+  "validFrom": "2026-06-22",
+  "currency": "SEK",
+  "address": {
+    "street": "Kastellgatan 42",
+    "city": "Härnösand"
+  },
+  "type": "menu-takeaway-xs",
+  "items": [
+    {
+      "no": 1,
+      "name": "Pizza Nattviken på Nattvikens vis",
+      "description": "Tidplan kommentar planering åtgärd gäller åtgärd ingår uppföljning ansvarig kvalitet uppföljning planering undantag förslag.",
+      "priceSek": 453.58,
+      "allergens": [
+        "laktos"
+      ],
+      "vegetarian": true
+    }
+  ]
+}

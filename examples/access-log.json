@@ -1,0 +1,846 @@
+{
+  "server": "hzqr.nattviken.com",
+  "format": "combined-json",
+  "requests": [
+    {
+      "ts": "2026-10-21T08:44:00Z",
+      "ip": "46.52.173.123",
+      "method": "GET",
+      "path": "/style.css",
+      "status": 200,
+      "bytes": 732,
+      "durationMs": 695,
+      "userAgent": "Mozilla/5.0 (Android 14; Mobile)"
+    },
+    {
+      "ts": "2026-11-16T11:22:00Z",
+      "ip": "145.109.122.174",
+      "method": "GET",
+      "path": "/api/decode",
+      "status": 200,
+      "bytes": 26764,
+      "durationMs": 186,
+      "userAgent": "curl/8.5.0"
+    },
+    {
+      "ts": "2026-01-11T14:28:00Z",
+      "ip": "16.90.1.212",
+      "method": "GET",
+      "path": "/app.js",
+      "status": 200,
+      "bytes": 38799,
+      "durationMs": 545,
+      "userAgent": "curl/8.5.0"
+    },
+    {
+      "ts": "2026-12-26T10:20:00Z",
+      "ip": "78.38.113.87",
+      "method": "POST",
+      "path": "/scan",
+      "status": 200,
+      "bytes": 9957,
+      "durationMs": 27,
+      "userAgent": "Mozilla/5.0 (iPhone; iOS 18)"
+    },
+    {
+      "ts": "2026-08-27T08:25:00Z",
+      "ip": "200.135.220.173",
+      "method": "POST",
+      "path": "/scan",
+      "status": 304,
+      "bytes": 15716,
+      "durationMs": 242,
+      "userAgent": "Mozilla/5.0 (Android 14; Mobile)"
+    },
+    {
+      "ts": "2026-12-06T07:46:00Z",
+      "ip": "87.36.87.220",
+      "method": "GET",
+      "path": "/r/K2M9PX4T",
+      "status": 200,
+      "bytes": 60674,
+      "durationMs": 615,
+      "userAgent": "curl/8.5.0"
+    },
+    {
+      "ts": "2026-12-26T20:24:00Z",
+      "ip": "14.245.135.148",
+      "method": "GET",
+      "path": "/api/encode",
+      "status": 200,
+      "bytes": 52410,
+      "durationMs": 397,
+      "userAgent": "Mozilla/5.0 (Android 14; Mobile)"
+    },
+    {
+      "ts": "2026-06-13T17:34:00Z",
+      "ip": "146.240.239.174",
+      "method": "GET",
+      "path": "/demo",
+      "status": 500,
+      "bytes": 42807,
+      "durationMs": 413,
+      "userAgent": "Mozilla/5.0 (iPhone; iOS 18)"
+    },
+    {
+      "ts": "2026-03-18T05:54:00Z",
+      "ip": "199.3.92.95",
+      "method": "POST",
+      "path": "/scan",
+      "status": 200,
+      "bytes": 34967,
+      "durationMs": 586,
+      "userAgent": "Mozilla/5.0 (Android 14; Mobile)"
+    },
+    {
+      "ts": "2026-12-12T00:43:00Z",
+      "ip": "96.226.113.196",
+      "method": "POST",
+      "path": "/scan",
+      "status": 304,
+      "bytes": 59264,
+      "durationMs": 170,
+      "userAgent": "curl/8.5.0"
+    },
+    {
+      "ts": "2026-07-25T11:04:00Z",
+      "ip": "169.75.15.42",
+      "method": "GET",
+      "path": "/api/decode",
+      "status": 200,
+      "bytes": 57900,
+      "durationMs": 616,
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64)"
+    },
+    {
+      "ts": "2026-07-15T13:51:00Z",
+      "ip": "191.19.157.72",
+      "method": "GET",
+      "path": "/app.js",
+      "status": 200,
+      "bytes": 23019,
+      "durationMs": 713,
+      "userAgent": "Mozilla/5.0 (iPhone; iOS 18)"
+    },
+    {
+      "ts": "2026-07-21T21:28:00Z",
+      "ip": "31.185.9.87",
+      "method": "GET",
+      "path": "/demo",
+      "status": 200,
+      "bytes": 41073,
+      "durationMs": 691,
+      "userAgent": "Mozilla/5.0 (iPhone; iOS 18)"
+    },
+    {
+      "ts": "2026-12-01T19:42:00Z",
+      "ip": "63.231.60.132",
+      "method": "GET",
+      "path": "/style.css",
+      "status": 200,
+      "bytes": 57257,
+      "durationMs": 142,
+      "userAgent": "Mozilla/5.0 (iPhone; iOS 18)"
+    },
+    {
+      "ts": "2026-07-03T14:11:00Z",
+      "ip": "54.175.17.61",
+      "method": "POST",
+      "path": "/app.js",
+      "status": 200,
+      "bytes": 36033,
+      "durationMs": 780,
+      "userAgent": "Mozilla/5.0 (Android 14; Mobile)"
+    },
+    {
+      "ts": "2026-07-16T06:18:00Z",
+      "ip": "218.159.251.96",
+      "method": "POST",
+      "path": "/api/decode",
+      "status": 500,
+      "bytes": 61715,
+      "durationMs": 250,
+      "userAgent": "curl/8.5.0"
+    },
+    {
+      "ts": "2026-04-07T17:11:00Z",
+      "ip": "148.82.38.191",
+      "method": "GET",
+      "path": "/r/K2M9PX4T",
+      "status": 500,
+      "bytes": 61428,
+      "durationMs": 230,
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64)"
+    },
+    {
+      "ts": "2026-09-24T20:34:00Z",
+      "ip": "55.210.252.142",
+      "method": "GET",
+      "path": "/demo",
+      "status": 200,
+      "bytes": 42112,
+      "durationMs": 924,
+      "userAgent": "Mozilla/5.0 (iPhone; iOS 18)"
+    },
+    {
+      "ts": "2026-12-01T13:05:00Z",
+      "ip": "170.165.20.69",
+      "method": "GET",
+      "path": "/api/encode",
+      "status": 500,
+      "bytes": 17597,
+      "durationMs": 104,
+      "userAgent": "curl/8.5.0"
+    },
+    {
+      "ts": "2026-01-20T07:42:00Z",
+      "ip": "34.6.252.77",
+      "method": "POST",
+      "path": "/api/analys",
+      "status": 200,
+      "bytes": 30679,
+      "durationMs": 694,
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64)"
+    },
+    {
+      "ts": "2026-12-17T14:51:00Z",
+      "ip": "97.43.211.18",
+      "method": "POST",
+      "path": "/style.css",
+      "status": 200,
+      "bytes": 40771,
+      "durationMs": 934,
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64)"
+    },
+    {
+      "ts": "2026-09-21T07:24:00Z",
+      "ip": "102.114.190.6",
+      "method": "GET",
+      "path": "/r/K2M9PX4T",
+      "status": 200,
+      "bytes": 1794,
+      "durationMs": 392,
+      "userAgent": "Mozilla/5.0 (Android 14; Mobile)"
+    },
+    {
+      "ts": "2026-03-13T12:05:00Z",
+      "ip": "18.23.111.74",
+      "method": "POST",
+      "path": "/scan",
+      "status": 200,
+      "bytes": 40244,
+      "durationMs": 826,
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64)"
+    },
+    {
+      "ts": "2026-12-11T23:55:00Z",
+      "ip": "20.130.219.102",
+      "method": "GET",
+      "path": "/api/profiler",
+      "status": 500,
+      "bytes": 18459,
+      "durationMs": 298,
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64)"
+    },
+    {
+      "ts": "2026-07-22T12:07:00Z",
+      "ip": "117.5.194.221",
+      "method": "GET",
+      "path": "/scan",
+      "status": 404,
+      "bytes": 41075,
+      "durationMs": 239,
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64)"
+    },
+    {
+      "ts": "2026-08-01T23:02:00Z",
+      "ip": "166.177.170.202",
+      "method": "POST",
+      "path": "/api/analys",
+      "status": 500,
+      "bytes": 23695,
+      "durationMs": 819,
+      "userAgent": "Mozilla/5.0 (Android 14; Mobile)"
+    },
+    {
+      "ts": "2026-08-12T23:10:00Z",
+      "ip": "124.156.73.147",
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "bytes": 21845,
+      "durationMs": 787,
+      "userAgent": "Mozilla/5.0 (iPhone; iOS 18)"
+    },
+    {
+      "ts": "2026-01-14T02:18:00Z",
+      "ip": "174.13.224.11",
+      "method": "GET",
+      "path": "/api/decode",
+      "status": 429,
+      "bytes": 46295,
+      "durationMs": 212,
+      "userAgent": "Mozilla/5.0 (Android 14; Mobile)"
+    },
+    {
+      "ts": "2026-06-10T19:35:00Z",
+      "ip": "47.102.125.198",
+      "method": "POST",
+      "path": "/api/decode",
+      "status": 200,
+      "bytes": 50654,
+      "durationMs": 470,
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64)"
+    },
+    {
+      "ts": "2026-12-10T09:59:00Z",
+      "ip": "182.215.150.55",
+      "method": "GET",
+      "path": "/app.js",
+      "status": 200,
+      "bytes": 4518,
+      "durationMs": 486,
+      "userAgent": "Mozilla/5.0 (iPhone; iOS 18)"
+    },
+    {
+      "ts": "2026-09-18T11:54:00Z",
+      "ip": "70.130.50.29",
+      "method": "GET",
+      "path": "/app.js",
+      "status": 200,
+      "bytes": 49408,
+      "durationMs": 976,
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64)"
+    },
+    {
+      "ts": "2026-02-27T17:21:00Z",
+      "ip": "179.217.247.183",
+      "method": "GET",
+      "path": "/app.js",
+      "status": 200,
+      "bytes": 47759,
+      "durationMs": 780,
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64)"
+    },
+    {
+      "ts": "2026-08-01T06:35:00Z",
+      "ip": "221.114.8.65",
+      "method": "GET",
+      "path": "/app.js",
+      "status": 200,
+      "bytes": 25423,
+      "durationMs": 708,
+      "userAgent": "Mozilla/5.0 (Android 14; Mobile)"
+    },
+    {
+      "ts": "2026-05-09T19:22:00Z",
+      "ip": "56.74.203.49",
+      "method": "GET",
+      "path": "/api/decode",
+      "status": 200,
+      "bytes": 13822,
+      "durationMs": 577,
+      "userAgent": "Mozilla/5.0 (Android 14; Mobile)"
+    },
+    {
+      "ts": "2026-10-05T08:47:00Z",
+      "ip": "197.51.185.132",
+      "method": "GET",
+      "path": "/demo",
+      "status": 200,
+      "bytes": 57409,
+      "durationMs": 779,
+      "userAgent": "curl/8.5.0"
+    },
+    {
+      "ts": "2026-02-25T19:30:00Z",
+      "ip": "82.219.229.167",
+      "method": "GET",
+      "path": "/style.css",
+      "status": 500,
+      "bytes": 15185,
+      "durationMs": 713,
+      "userAgent": "Mozilla/5.0 (Android 14; Mobile)"
+    },
+    {
+      "ts": "2026-06-13T15:49:00Z",
+      "ip": "203.57.191.190",
+      "method": "POST",
+      "path": "/api/analys",
+      "status": 200,
+      "bytes": 39077,
+      "durationMs": 234,
+      "userAgent": "curl/8.5.0"
+    },
+    {
+      "ts": "2026-08-08T09:24:00Z",
+      "ip": "188.37.200.211",
+      "method": "GET",
+      "path": "/api/analys",
+      "status": 200,
+      "bytes": 4170,
+      "durationMs": 419,
+      "userAgent": "Mozilla/5.0 (iPhone; iOS 18)"
+    },
+    {
+      "ts": "2026-08-26T06:19:00Z",
+      "ip": "18.103.123.233",
+      "method": "GET",
+      "path": "/api/analys",
+      "status": 200,
+      "bytes": 11096,
+      "durationMs": 538,
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64)"
+    },
+    {
+      "ts": "2026-08-14T21:51:00Z",
+      "ip": "155.250.71.203",
+      "method": "GET",
+      "path": "/api/decode",
+      "status": 200,
+      "bytes": 8615,
+      "durationMs": 372,
+      "userAgent": "curl/8.5.0"
+    },
+    {
+      "ts": "2026-06-09T13:21:00Z",
+      "ip": "127.43.158.189",
+      "method": "POST",
+      "path": "/r/K2M9PX4T",
+      "status": 500,
+      "bytes": 45937,
+      "durationMs": 810,
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64)"
+    },
+    {
+      "ts": "2026-06-07T18:01:00Z",
+      "ip": "150.114.72.29",
+      "method": "GET",
+      "path": "/api/profiler",
+      "status": 200,
+      "bytes": 38465,
+      "durationMs": 342,
+      "userAgent": "Mozilla/5.0 (Android 14; Mobile)"
+    },
+    {
+      "ts": "2026-03-05T06:57:00Z",
+      "ip": "40.64.8.25",
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "bytes": 44820,
+      "durationMs": 554,
+      "userAgent": "Mozilla/5.0 (iPhone; iOS 18)"
+    },
+    {
+      "ts": "2026-07-28T21:24:00Z",
+      "ip": "58.143.104.213",
+      "method": "POST",
+      "path": "/demo",
+      "status": 200,
+      "bytes": 33346,
+      "durationMs": 360,
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64)"
+    },
+    {
+      "ts": "2026-05-08T23:37:00Z",
+      "ip": "222.55.224.37",
+      "method": "GET",
+      "path": "/api/analys",
+      "status": 304,
+      "bytes": 44194,
+      "durationMs": 953,
+      "userAgent": "Mozilla/5.0 (iPhone; iOS 18)"
+    },
+    {
+      "ts": "2026-01-25T20:56:00Z",
+      "ip": "6.71.107.232",
+      "method": "GET",
+      "path": "/scan",
+      "status": 200,
+      "bytes": 48440,
+      "durationMs": 670,
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64)"
+    },
+    {
+      "ts": "2026-03-12T04:52:00Z",
+      "ip": "118.66.131.32",
+      "method": "GET",
+      "path": "/api/profiler",
+      "status": 404,
+      "bytes": 61521,
+      "durationMs": 841,
+      "userAgent": "Mozilla/5.0 (Android 14; Mobile)"
+    },
+    {
+      "ts": "2026-02-28T12:34:00Z",
+      "ip": "194.76.77.216",
+      "method": "POST",
+      "path": "/",
+      "status": 200,
+      "bytes": 865,
+      "durationMs": 834,
+      "userAgent": "Mozilla/5.0 (iPhone; iOS 18)"
+    },
+    {
+      "ts": "2026-05-15T02:15:00Z",
+      "ip": "155.38.134.77",
+      "method": "GET",
+      "path": "/demo",
+      "status": 200,
+      "bytes": 62628,
+      "durationMs": 196,
+      "userAgent": "Mozilla/5.0 (iPhone; iOS 18)"
+    },
+    {
+      "ts": "2026-09-27T18:15:00Z",
+      "ip": "57.238.209.181",
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "bytes": 54435,
+      "durationMs": 157,
+      "userAgent": "Mozilla/5.0 (Android 14; Mobile)"
+    },
+    {
+      "ts": "2026-07-14T00:29:00Z",
+      "ip": "190.251.179.222",
+      "method": "POST",
+      "path": "/api/decode",
+      "status": 200,
+      "bytes": 61924,
+      "durationMs": 566,
+      "userAgent": "Mozilla/5.0 (Android 14; Mobile)"
+    },
+    {
+      "ts": "2026-04-05T01:50:00Z",
+      "ip": "205.254.197.73",
+      "method": "GET",
+      "path": "/style.css",
+      "status": 200,
+      "bytes": 2969,
+      "durationMs": 865,
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64)"
+    },
+    {
+      "ts": "2026-08-20T19:56:00Z",
+      "ip": "72.204.232.234",
+      "method": "GET",
+      "path": "/api/analys",
+      "status": 200,
+      "bytes": 61170,
+      "durationMs": 299,
+      "userAgent": "curl/8.5.0"
+    },
+    {
+      "ts": "2026-02-14T02:45:00Z",
+      "ip": "195.28.254.117",
+      "method": "GET",
+      "path": "/api/analys",
+      "status": 200,
+      "bytes": 4537,
+      "durationMs": 181,
+      "userAgent": "Mozilla/5.0 (Android 14; Mobile)"
+    },
+    {
+      "ts": "2026-11-12T09:26:00Z",
+      "ip": "17.228.223.216",
+      "method": "GET",
+      "path": "/r/K2M9PX4T",
+      "status": 404,
+      "bytes": 62817,
+      "durationMs": 382,
+      "userAgent": "curl/8.5.0"
+    },
+    {
+      "ts": "2026-08-28T13:03:00Z",
+      "ip": "198.37.83.78",
+      "method": "GET",
+      "path": "/style.css",
+      "status": 404,
+      "bytes": 5023,
+      "durationMs": 240,
+      "userAgent": "Mozilla/5.0 (iPhone; iOS 18)"
+    },
+    {
+      "ts": "2026-07-25T00:43:00Z",
+      "ip": "205.226.134.56",
+      "method": "POST",
+      "path": "/api/analys",
+      "status": 200,
+      "bytes": 36689,
+      "durationMs": 322,
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64)"
+    },
+    {
+      "ts": "2026-01-16T12:41:00Z",
+      "ip": "179.10.69.27",
+      "method": "GET",
+      "path": "/demo",
+      "status": 304,
+      "bytes": 51629,
+      "durationMs": 27,
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64)"
+    },
+    {
+      "ts": "2026-02-11T21:09:00Z",
+      "ip": "31.228.24.44",
+      "method": "POST",
+      "path": "/app.js",
+      "status": 200,
+      "bytes": 60285,
+      "durationMs": 954,
+      "userAgent": "Mozilla/5.0 (iPhone; iOS 18)"
+    },
+    {
+      "ts": "2026-10-14T01:54:00Z",
+      "ip": "195.162.19.121",
+      "method": "GET",
+      "path": "/scan",
+      "status": 200,
+      "bytes": 25212,
+      "durationMs": 941,
+      "userAgent": "Mozilla/5.0 (Android 14; Mobile)"
+    },
+    {
+      "ts": "2026-10-12T08:14:00Z",
+      "ip": "131.163.14.22",
+      "method": "GET",
+      "path": "/app.js",
+      "status": 404,
+      "bytes": 2597,
+      "durationMs": 576,
+      "userAgent": "curl/8.5.0"
+    },
+    {
+      "ts": "2026-02-13T06:13:00Z",
+      "ip": "74.133.209.250",
+      "method": "POST",
+      "path": "/style.css",
+      "status": 429,
+      "bytes": 32479,
+      "durationMs": 158,
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64)"
+    },
+    {
+      "ts": "2026-02-04T22:00:00Z",
+      "ip": "92.7.173.151",
+      "method": "GET",
+      "path": "/api/encode",
+      "status": 200,
+      "bytes": 2557,
+      "durationMs": 939,
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64)"
+    },
+    {
+      "ts": "2026-05-18T18:18:00Z",
+      "ip": "23.102.77.79",
+      "method": "GET",
+      "path": "/app.js",
+      "status": 200,
+      "bytes": 29908,
+      "durationMs": 696,
+      "userAgent": "Mozilla/5.0 (iPhone; iOS 18)"
+    },
+    {
+      "ts": "2026-01-19T21:27:00Z",
+      "ip": "193.35.119.203",
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "bytes": 32460,
+      "durationMs": 528,
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64)"
+    },
+    {
+      "ts": "2026-10-20T03:47:00Z",
+      "ip": "192.158.42.250",
+      "method": "GET",
+      "path": "/api/decode",
+      "status": 500,
+      "bytes": 63570,
+      "durationMs": 14,
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64)"
+    },
+    {
+      "ts": "2026-07-11T06:39:00Z",
+      "ip": "43.191.241.110",
+      "method": "GET",
+      "path": "/api/analys",
+      "status": 200,
+      "bytes": 51386,
+      "durationMs": 631,
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64)"
+    },
+    {
+      "ts": "2026-04-15T08:25:00Z",
+      "ip": "164.247.168.68",
+      "method": "GET",
+      "path": "/style.css",
+      "status": 200,
+      "bytes": 19533,
+      "durationMs": 507,
+      "userAgent": "Mozilla/5.0 (iPhone; iOS 18)"
+    },
+    {
+      "ts": "2026-11-06T23:40:00Z",
+      "ip": "33.120.127.99",
+      "method": "POST",
+      "path": "/demo",
+      "status": 404,
+      "bytes": 32895,
+      "durationMs": 969,
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64)"
+    },
+    {
+      "ts": "2026-11-15T21:58:00Z",
+      "ip": "30.20.217.188",
+      "method": "GET",
+      "path": "/api/encode",
+      "status": 429,
+      "bytes": 23751,
+      "durationMs": 751,
+      "userAgent": "Mozilla/5.0 (Android 14; Mobile)"
+    },
+    {
+      "ts": "2026-11-01T13:07:00Z",
+      "ip": "124.232.15.132",
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "bytes": 40466,
+      "durationMs": 389,
+      "userAgent": "Mozilla/5.0 (Android 14; Mobile)"
+    },
+    {
+      "ts": "2026-07-11T01:46:00Z",
+      "ip": "55.83.64.233",
+      "method": "GET",
+      "path": "/style.css",
+      "status": 429,
+      "bytes": 36669,
+      "durationMs": 862,
+      "userAgent": "Mozilla/5.0 (iPhone; iOS 18)"
+    },
+    {
+      "ts": "2026-07-24T11:13:00Z",
+      "ip": "31.70.248.129",
+      "method": "POST",
+      "path": "/api/decode",
+      "status": 304,
+      "bytes": 21325,
+      "durationMs": 758,
+      "userAgent": "Mozilla/5.0 (Android 14; Mobile)"
+    },
+    {
+      "ts": "2026-08-08T16:37:00Z",
+      "ip": "41.142.169.42",
+      "method": "GET",
+      "path": "/scan",
+      "status": 200,
+      "bytes": 59817,
+      "durationMs": 980,
+      "userAgent": "curl/8.5.0"
+    },
+    {
+      "ts": "2026-02-03T08:17:00Z",
+      "ip": "192.28.228.44",
+      "method": "GET",
+      "path": "/scan",
+      "status": 200,
+      "bytes": 45396,
+      "durationMs": 107,
+      "userAgent": "Mozilla/5.0 (iPhone; iOS 18)"
+    },
+    {
+      "ts": "2026-04-15T07:14:00Z",
+      "ip": "141.162.86.55",
+      "method": "GET",
+      "path": "/api/analys",
+      "status": 404,
+      "bytes": 14009,
+      "durationMs": 620,
+      "userAgent": "Mozilla/5.0 (iPhone; iOS 18)"
+    },
+    {
+      "ts": "2026-10-03T22:16:00Z",
+      "ip": "142.178.153.148",
+      "method": "GET",
+      "path": "/app.js",
+      "status": 200,
+      "bytes": 36815,
+      "durationMs": 123,
+      "userAgent": "curl/8.5.0"
+    },
+    {
+      "ts": "2026-11-28T21:42:00Z",
+      "ip": "208.29.4.107",
+      "method": "GET",
+      "path": "/api/encode",
+      "status": 200,
+      "bytes": 53321,
+      "durationMs": 510,
+      "userAgent": "Mozilla/5.0 (Android 14; Mobile)"
+    },
+    {
+      "ts": "2026-02-23T11:24:00Z",
+      "ip": "50.200.166.114",
+      "method": "GET",
+      "path": "/api/profiler",
+      "status": 200,
+      "bytes": 52054,
+      "durationMs": 624,
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64)"
+    },
+    {
+      "ts": "2026-07-26T08:06:00Z",
+      "ip": "32.46.52.139",
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "bytes": 56519,
+      "durationMs": 580,
+      "userAgent": "Mozilla/5.0 (Android 14; Mobile)"
+    },
+    {
+      "ts": "2026-06-12T03:57:00Z",
+      "ip": "38.15.84.150",
+      "method": "GET",
+      "path": "/api/profiler",
+      "status": 200,
+      "bytes": 10007,
+      "durationMs": 495,
+      "userAgent": "Mozilla/5.0 (Android 14; Mobile)"
+    },
+    {
+      "ts": "2026-11-01T12:34:00Z",
+      "ip": "152.61.230.229",
+      "method": "GET",
+      "path": "/app.js",
+      "status": 200,
+      "bytes": 1411,
+      "durationMs": 215,
+      "userAgent": "Mozilla/5.0 (Android 14; Mobile)"
+    },
+    {
+      "ts": "2026-12-20T18:14:00Z",
+      "ip": "221.117.60.55",
+      "method": "GET",
+      "path": "/api/decode",
+      "status": 304,
+      "bytes": 3924,
+      "durationMs": 379,
+      "userAgent": "Mozilla/5.0 (iPhone; iOS 18)"
+    },
+    {
+      "ts": "2026-01-06T20:26:00Z",
+      "ip": "114.12.95.200",
+      "method": "GET",
+      "path": "/api/decode",
+      "status": 304,
+      "bytes": 15950,
+      "durationMs": 403,
+      "userAgent": "Mozilla/5.0 (iPhone; iOS 18)"
+    }
+  ]
+}

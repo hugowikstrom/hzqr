@@ -1,0 +1,61 @@
+{
+  "formId": "FRM-7058",
+  "kind": "order",
+  "title": "Rapport kommentar underlag bilaga ersätter tillsammans förvaring.",
+  "version": "2.6",
+  "submittedAt": null,
+  "type": "form-order-s",
+  "fields": [
+    {
+      "name": "field_1",
+      "label": "Ansvarig åtgärd kvalitet.",
+      "type": "scale",
+      "required": true,
+      "options": [
+        "vet ej"
+      ],
+      "value": 3
+    },
+    {
+      "name": "field_2",
+      "label": "Granskning projekt.",
+      "type": "select",
+      "required": false,
+      "options": [
+        "ja",
+        "annat"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_3",
+      "label": "Planering avstämning rapport sammanfattning gäller.",
+      "type": "text",
+      "required": true,
+      "options": [
+        "kanske",
+        "vet ej"
+      ],
+      "value": 2
+    },
+    {
+      "name": "field_4",
+      "label": "Omfattar gäller leverans kommentar omfattar.",
+      "type": "scale",
+      "required": true,
+      "options": [
+        "ja",
+        "kanske"
+      ],
+      "value": true
+    },
+    {
+      "name": "field_5",
+      "label": "Ersätter underlag.",
+      "type": "number",
+      "required": false,
+      "options": [],
+      "value": null
+    }
+  ]
+}

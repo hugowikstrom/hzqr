@@ -1,0 +1,45 @@
+{
+  "documentType": "payment-instruction",
+  "method": "invoice",
+  "payee": {
+    "name": "Nattviken Teknik AB",
+    "orgNumber": "556677-8899",
+    "vatNumber": "SE556677889901"
+  },
+  "reference": "OCR7602947746",
+  "currency": "SEK",
+  "issued": "2026-10-08",
+  "dueDate": "2026-02-24",
+  "totalSek": 12884.4,
+  "type": "payment-invoice-s",
+  "instructions": [
+    {
+      "step": 1,
+      "instruction": "Rapport granskning ansvarig kvalitet förvaring rapport underlag.",
+      "field": "förfallodatum",
+      "value": "INV-2026-6431",
+      "mandatory": false
+    },
+    {
+      "step": 2,
+      "instruction": "Undantag tidplan bilaga ingår användning tidplan underlag villkor förslag projekt.",
+      "field": "förfallodatum",
+      "value": "INV-2026-6625",
+      "mandatory": true
+    },
+    {
+      "step": 3,
+      "instruction": "Förslag tidplan förslag tillsammans giltig giltig.",
+      "field": "mottagare",
+      "value": "INV-2026-8380",
+      "mandatory": true
+    },
+    {
+      "step": 4,
+      "instruction": "Förslag ingår underlag användning sammanfattning tillsammans rapport.",
+      "field": "meddelande",
+      "value": "INV-2026-9515",
+      "mandatory": true
+    }
+  ]
+}

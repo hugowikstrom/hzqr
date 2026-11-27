@@ -1,0 +1,26 @@
+{
+  "ticketId": "TKT-839559",
+  "kind": "ferry",
+  "holder": {
+    "name": "Gustav Nilsson",
+    "birthYear": 1990
+  },
+  "issued": "2026-12-24T05:09:00Z",
+  "validUntil": "2027-01-13T14:08:00Z",
+  "priceSek": 1357.8,
+  "class": "first",
+  "transferable": false,
+  "type": "ticket-ferry-xs",
+  "segments": [
+    {
+      "leg": 1,
+      "from": "Östersund",
+      "to": "Skellefteå",
+      "departure": "2026-07-14T14:59:00Z",
+      "arrival": "2026-01-26T08:40:00Z",
+      "seat": "26D",
+      "carrier": "Destination Gotland",
+      "gate": "B"
+    }
+  ]
+}

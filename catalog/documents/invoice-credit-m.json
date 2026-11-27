@@ -1,0 +1,194 @@
+{
+  "invoiceNumber": "INV-2026-4618",
+  "kind": "credit",
+  "issued": "2026-05-16",
+  "due": "2026-04-27",
+  "seller": {
+    "name": "Nattviken Teknik AB",
+    "orgNumber": "556677-8899",
+    "address": {
+      "street": "Köpmangatan 24",
+      "zip": "871 31",
+      "city": "Härnösand"
+    }
+  },
+  "buyer": {
+    "name": "Linnea Olsson",
+    "address": {
+      "street": "Nybrogatan 29",
+      "city": "Sollefteå"
+    }
+  },
+  "paymentTerms": "60 dagar netto",
+  "type": "invoice-credit-m",
+  "lines": [
+    {
+      "line": 1,
+      "description": "Installation maj",
+      "quantity": 19,
+      "unitPriceSek": 807.86,
+      "vatRate": 12,
+      "accountCode": 3316
+    },
+    {
+      "line": 2,
+      "description": "Installation maj",
+      "quantity": 22,
+      "unitPriceSek": 1704.26,
+      "vatRate": 25,
+      "accountCode": 3373
+    },
+    {
+      "line": 3,
+      "description": "Support feb",
+      "quantity": 30,
+      "unitPriceSek": 1061.65,
+      "vatRate": 12,
+      "accountCode": 3270
+    },
+    {
+      "line": 4,
+      "description": "Konsulttimmar feb",
+      "quantity": 21,
+      "unitPriceSek": 642.87,
+      "vatRate": 6,
+      "accountCode": 3385
+    },
+    {
+      "line": 5,
+      "description": "Konsulttimmar mar",
+      "quantity": 40,
+      "unitPriceSek": 1626.74,
+      "vatRate": 6,
+      "accountCode": 3220
+    },
+    {
+      "line": 6,
+      "description": "Support mar",
+      "quantity": 24,
+      "unitPriceSek": 1066.78,
+      "vatRate": 12,
+      "accountCode": 3808
+    },
+    {
+      "line": 7,
+      "description": "Support apr",
+      "quantity": 21,
+      "unitPriceSek": 505.33,
+      "vatRate": 12,
+      "accountCode": 3219
+    },
+    {
+      "line": 8,
+      "description": "Support maj",
+      "quantity": 35,
+      "unitPriceSek": 1179.05,
+      "vatRate": 6,
+      "accountCode": 3579
+    },
+    {
+      "line": 9,
+      "description": "Support jan",
+      "quantity": 31,
+      "unitPriceSek": 986.4,
+      "vatRate": 6,
+      "accountCode": 3723
+    },
+    {
+      "line": 10,
+      "description": "Licens feb",
+      "quantity": 3,
+      "unitPriceSek": 1499.21,
+      "vatRate": 25,
+      "accountCode": 3683
+    },
+    {
+      "line": 11,
+      "description": "Konsulttimmar mar",
+      "quantity": 34,
+      "unitPriceSek": 1262.04,
+      "vatRate": 25,
+      "accountCode": 3419
+    },
+    {
+      "line": 12,
+      "description": "Installation feb",
+      "quantity": 5,
+      "unitPriceSek": 683.86,
+      "vatRate": 12,
+      "accountCode": 3696
+    },
+    {
+      "line": 13,
+      "description": "Support jan",
+      "quantity": 25,
+      "unitPriceSek": 457.29,
+      "vatRate": 0,
+      "accountCode": 3609
+    },
+    {
+      "line": 14,
+      "description": "Konsulttimmar apr",
+      "quantity": 2,
+      "unitPriceSek": 1354.97,
+      "vatRate": 25,
+      "accountCode": 3339
+    },
+    {
+      "line": 15,
+      "description": "Support mar",
+      "quantity": 24,
+      "unitPriceSek": 670.35,
+      "vatRate": 12,
+      "accountCode": 3044
+    },
+    {
+      "line": 16,
+      "description": "Installation maj",
+      "quantity": 18,
+      "unitPriceSek": 799.53,
+      "vatRate": 6,
+      "accountCode": 3144
+    },
+    {
+      "line": 17,
+      "description": "Licens mar",
+      "quantity": 6,
+      "unitPriceSek": 950.97,
+      "vatRate": 25,
+      "accountCode": 3817
+    },
+    {
+      "line": 18,
+      "description": "Installation apr",
+      "quantity": 12,
+      "unitPriceSek": 1021.36,
+      "vatRate": 6,
+      "accountCode": 3796
+    },
+    {
+      "line": 19,
+      "description": "Installation mar",
+      "quantity": 34,
+      "unitPriceSek": 365.02,
+      "vatRate": 6,
+      "accountCode": 3962
+    },
+    {
+      "line": 20,
+      "description": "Licens apr",
+      "quantity": 22,
+      "unitPriceSek": 776.24,
+      "vatRate": 12,
+      "accountCode": 3720
+    },
+    {
+      "line": 21,
+      "description": "Licens mar",
+      "quantity": 35,
+      "unitPriceSek": 782.73,
+      "vatRate": 0,
+      "accountCode": 3210
+    }
+  ]
+}

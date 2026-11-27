@@ -1,0 +1,962 @@
+{
+  "documentType": "payment-instruction",
+  "method": "iban",
+  "payee": {
+    "name": "Nattviken Teknik AB",
+    "orgNumber": "556677-8899",
+    "vatNumber": "SE556677889901"
+  },
+  "reference": "OCR5552458649",
+  "currency": "SEK",
+  "issued": "2026-08-28",
+  "dueDate": "2026-09-23",
+  "totalSek": 12193.84,
+  "type": "payment-iban-xl",
+  "instructions": [
+    {
+      "step": 1,
+      "instruction": "Kvalitet ansvarig ansvarig ersätter hantering gäller status avstämning projekt planering resurser kommentar ingår status förvaring.",
+      "field": "förfallodatum",
+      "value": "SE21 5000 0000 0583 6514 3148",
+      "mandatory": true
+    },
+    {
+      "step": 2,
+      "instruction": "Planering hantering omfattar ingår förvaring arbete åtgärd förvaring tillsammans underlag förslag granskning.",
+      "field": "OCR",
+      "value": "SE84 5000 0000 0583 7075 1367",
+      "mandatory": false
+    },
+    {
+      "step": 3,
+      "instruction": "Åtgärd tillsammans tillsammans ersätter villkor rapport undantag ansvarig underlag tillsammans hantering avstämning ersätter ansvarig tidplan.",
+      "field": "mottagare",
+      "value": "SE52 5000 0000 0583 6429 2541",
+      "mandatory": true
+    },
+    {
+      "step": 4,
+      "instruction": "Arbete ersätter uppföljning giltig sammanfattning rapport omfattar hantering tillsammans.",
+      "field": "belopp",
+      "value": "SE64 5000 0000 0583 4863 5403",
+      "mandatory": false
+    },
+    {
+      "step": 5,
+      "instruction": "Ersätter uppföljning giltig sammanfattning sammanfattning ansvarig förslag förvaring projekt förvaring bilaga giltig hantering.",
+      "field": "OCR",
+      "value": "SE95 5000 0000 0583 1316 4476",
+      "mandatory": true
+    },
+    {
+      "step": 6,
+      "instruction": "Gäller kommentar rapport sammanfattning undantag förvaring underlag ansvarig rapport kvalitet rapport ingår status.",
+      "field": "belopp",
+      "value": "SE23 5000 0000 0583 7598 4398",
+      "mandatory": true
+    },
+    {
+      "step": 7,
+      "instruction": "Underlag villkor rapport förslag omfattar åtgärd omfattar förslag avstämning avstämning leverans tidplan.",
+      "field": "belopp",
+      "value": "SE12 5000 0000 0583 3323 7331",
+      "mandatory": true
+    },
+    {
+      "step": 8,
+      "instruction": "Leverans rapport ersätter villkor giltig gäller avstämning användning underlag gäller gäller rapport leverans användning ansvarig åtgärd.",
+      "field": "belopp",
+      "value": "SE41 5000 0000 0583 9784 8510",
+      "mandatory": false
+    },
+    {
+      "step": 9,
+      "instruction": "Ansvarig bilaga gäller status projekt kvalitet.",
+      "field": "OCR",
+      "value": "SE24 5000 0000 0583 3767 6463",
+      "mandatory": true
+    },
+    {
+      "step": 10,
+      "instruction": "Projekt omfattar resurser uppföljning förvaring kommentar resurser användning resurser avstämning gäller.",
+      "field": "belopp",
+      "value": "SE40 5000 0000 0583 5169 5896",
+      "mandatory": true
+    },
+    {
+      "step": 11,
+      "instruction": "Kommentar leverans rapport förvaring gäller kommentar granskning villkor åtgärd gäller tidplan tillsammans planering användning rapport.",
+      "field": "belopp",
+      "value": "SE34 5000 0000 0583 4465 1824",
+      "mandatory": false
+    },
+    {
+      "step": 12,
+      "instruction": "Uppföljning projekt användning underlag kommentar avstämning ersätter.",
+      "field": "meddelande",
+      "value": "SE54 5000 0000 0583 5052 3661",
+      "mandatory": true
+    },
+    {
+      "step": 13,
+      "instruction": "Arbete projekt villkor kommentar projekt planering.",
+      "field": "belopp",
+      "value": "SE96 5000 0000 0583 7444 4736",
+      "mandatory": false
+    },
+    {
+      "step": 14,
+      "instruction": "Ingår omfattar tillsammans omfattar resurser ansvarig avstämning ansvarig underlag villkor avstämning åtgärd förvaring tidplan.",
+      "field": "förfallodatum",
+      "value": "SE96 5000 0000 0583 7660 9070",
+      "mandatory": false
+    },
+    {
+      "step": 15,
+      "instruction": "Omfattar undantag ingår förvaring sammanfattning hantering underlag bilaga kvalitet arbete leverans rapport användning undantag leverans projekt.",
+      "field": "OCR",
+      "value": "SE94 5000 0000 0583 2486 6920",
+      "mandatory": false
+    },
+    {
+      "step": 16,
+      "instruction": "Underlag förvaring arbete leverans användning omfattar.",
+      "field": "meddelande",
+      "value": "SE86 5000 0000 0583 9328 8900",
+      "mandatory": true
+    },
+    {
+      "step": 17,
+      "instruction": "Giltig arbete gäller användning förvaring kvalitet leverans granskning förslag omfattar omfattar uppföljning leverans.",
+      "field": "mottagare",
+      "value": "SE46 5000 0000 0583 5801 9931",
+      "mandatory": false
+    },
+    {
+      "step": 18,
+      "instruction": "Förslag underlag omfattar leverans underlag hantering.",
+      "field": "OCR",
+      "value": "SE90 5000 0000 0583 3027 8211",
+      "mandatory": true
+    },
+    {
+      "step": 19,
+      "instruction": "Ansvarig rapport bilaga granskning användning tidplan planering ingår.",
+      "field": "OCR",
+      "value": "SE61 5000 0000 0583 5177 9503",
+      "mandatory": true
+    },
+    {
+      "step": 20,
+      "instruction": "Omfattar omfattar rapport omfattar projekt ansvarig projekt förvaring tillsammans.",
+      "field": "förfallodatum",
+      "value": "SE74 5000 0000 0583 7545 2511",
+      "mandatory": false
+    },
+    {
+      "step": 21,
+      "instruction": "Giltig sammanfattning ansvarig resurser uppföljning granskning tidplan arbete granskning omfattar omfattar status hantering granskning underlag leverans.",
+      "field": "belopp",
+      "value": "SE61 5000 0000 0583 5163 5817",
+      "mandatory": false
+    },
+    {
+      "step": 22,
+      "instruction": "Förvaring leverans villkor uppföljning villkor gäller ansvarig kvalitet granskning gäller underlag förslag.",
+      "field": "belopp",
+      "value": "SE93 5000 0000 0583 3103 8662",
+      "mandatory": false
+    },
+    {
+      "step": 23,
+      "instruction": "Ansvarig avstämning åtgärd villkor ersätter avstämning tillsammans hantering kommentar.",
+      "field": "förfallodatum",
+      "value": "SE72 5000 0000 0583 6869 5051",
+      "mandatory": true
+    },
+    {
+      "step": 24,
+      "instruction": "Villkor leverans förvaring undantag hantering omfattar rapport undantag tidplan bilaga ingår tidplan förvaring leverans ersätter ingår.",
+      "field": "mottagare",
+      "value": "SE80 5000 0000 0583 3232 1328",
+      "mandatory": true
+    },
+    {
+      "step": 25,
+      "instruction": "Användning arbete ersätter resurser ingår underlag underlag status arbete gäller uppföljning.",
+      "field": "mottagare",
+      "value": "SE17 5000 0000 0583 1073 7570",
+      "mandatory": false
+    },
+    {
+      "step": 26,
+      "instruction": "Bilaga rapport kommentar undantag arbete arbete resurser tillsammans tidplan status projekt ingår åtgärd förvaring kvalitet omfattar.",
+      "field": "OCR",
+      "value": "SE73 5000 0000 0583 6146 3169",
+      "mandatory": false
+    },
+    {
+      "step": 27,
+      "instruction": "Omfattar arbete status sammanfattning leverans status.",
+      "field": "belopp",
+      "value": "SE44 5000 0000 0583 8780 7018",
+      "mandatory": true
+    },
+    {
+      "step": 28,
+      "instruction": "Status kvalitet tillsammans tidplan omfattar giltig status omfattar åtgärd underlag åtgärd tidplan kommentar.",
+      "field": "OCR",
+      "value": "SE22 5000 0000 0583 9905 6585",
+      "mandatory": false
+    },
+    {
+      "step": 29,
+      "instruction": "Tidplan ingår kvalitet kommentar undantag giltig planering.",
+      "field": "förfallodatum",
+      "value": "SE94 5000 0000 0583 3939 9509",
+      "mandatory": false
+    },
+    {
+      "step": 30,
+      "instruction": "Planering undantag bilaga arbete ersätter giltig kvalitet.",
+      "field": "belopp",
+      "value": "SE70 5000 0000 0583 3481 6284",
+      "mandatory": false
+    },
+    {
+      "step": 31,
+      "instruction": "Ingår granskning omfattar åtgärd tillsammans ansvarig bilaga ersätter omfattar omfattar omfattar ansvarig underlag.",
+      "field": "belopp",
+      "value": "SE92 5000 0000 0583 6984 2797",
+      "mandatory": true
+    },
+    {
+      "step": 32,
+      "instruction": "Åtgärd kommentar förslag granskning kvalitet projekt förslag ingår undantag.",
+      "field": "mottagare",
+      "value": "SE15 5000 0000 0583 8817 5848",
+      "mandatory": true
+    },
+    {
+      "step": 33,
+      "instruction": "Undantag sammanfattning avstämning undantag ingår planering ersätter status planering leverans arbete avstämning resurser avstämning bilaga planering.",
+      "field": "belopp",
+      "value": "SE31 5000 0000 0583 9630 6955",
+      "mandatory": true
+    },
+    {
+      "step": 34,
+      "instruction": "Ersätter status kommentar planering hantering användning avstämning.",
+      "field": "belopp",
+      "value": "SE95 5000 0000 0583 7494 5262",
+      "mandatory": true
+    },
+    {
+      "step": 35,
+      "instruction": "Projekt ersätter resurser gäller rapport tidplan.",
+      "field": "meddelande",
+      "value": "SE99 5000 0000 0583 4533 2933",
+      "mandatory": false
+    },
+    {
+      "step": 36,
+      "instruction": "Gäller kommentar arbete undantag ingår underlag arbete.",
+      "field": "belopp",
+      "value": "SE80 5000 0000 0583 5791 4127",
+      "mandatory": false
+    },
+    {
+      "step": 37,
+      "instruction": "Tillsammans kommentar resurser omfattar hantering tillsammans kommentar ingår villkor ansvarig användning leverans undantag kvalitet.",
+      "field": "mottagare",
+      "value": "SE25 5000 0000 0583 8380 1876",
+      "mandatory": true
+    },
+    {
+      "step": 38,
+      "instruction": "Projekt sammanfattning ansvarig gäller undantag sammanfattning åtgärd.",
+      "field": "förfallodatum",
+      "value": "SE47 5000 0000 0583 3628 6079",
+      "mandatory": false
+    },
+    {
+      "step": 39,
+      "instruction": "Kommentar leverans leverans kommentar användning planering kommentar kvalitet gäller bilaga tillsammans leverans sammanfattning.",
+      "field": "förfallodatum",
+      "value": "SE55 5000 0000 0583 1939 4431",
+      "mandatory": false
+    },
+    {
+      "step": 40,
+      "instruction": "Giltig åtgärd åtgärd sammanfattning användning förvaring bilaga.",
+      "field": "förfallodatum",
+      "value": "SE79 5000 0000 0583 5533 2244",
+      "mandatory": true
+    },
+    {
+      "step": 41,
+      "instruction": "Avstämning giltig undantag rapport bilaga ansvarig bilaga användning tillsammans arbete ansvarig.",
+      "field": "belopp",
+      "value": "SE81 5000 0000 0583 4214 6471",
+      "mandatory": false
+    },
+    {
+      "step": 42,
+      "instruction": "Granskning granskning ansvarig förslag resurser tidplan användning.",
+      "field": "OCR",
+      "value": "SE48 5000 0000 0583 1538 4939",
+      "mandatory": true
+    },
+    {
+      "step": 43,
+      "instruction": "Underlag status granskning ingår bilaga tidplan.",
+      "field": "förfallodatum",
+      "value": "SE77 5000 0000 0583 2072 9551",
+      "mandatory": false
+    },
+    {
+      "step": 44,
+      "instruction": "Rapport bilaga ingår åtgärd ansvarig bilaga uppföljning tillsammans avstämning underlag projekt sammanfattning tillsammans kvalitet ersätter ingår.",
+      "field": "förfallodatum",
+      "value": "SE91 5000 0000 0583 6466 4558",
+      "mandatory": true
+    },
+    {
+      "step": 45,
+      "instruction": "Sammanfattning projekt sammanfattning förvaring omfattar leverans status användning kommentar förvaring tidplan status leverans.",
+      "field": "mottagare",
+      "value": "SE33 5000 0000 0583 6256 4428",
+      "mandatory": true
+    },
+    {
+      "step": 46,
+      "instruction": "Ingår giltig planering tidplan kommentar förslag undantag hantering ansvarig.",
+      "field": "belopp",
+      "value": "SE70 5000 0000 0583 7190 6983",
+      "mandatory": true
+    },
+    {
+      "step": 47,
+      "instruction": "Förvaring projekt tidplan omfattar gäller giltig granskning rapport bilaga gäller.",
+      "field": "belopp",
+      "value": "SE83 5000 0000 0583 9321 2651",
+      "mandatory": true
+    },
+    {
+      "step": 48,
+      "instruction": "Åtgärd avstämning gäller användning tillsammans granskning förvaring kvalitet undantag hantering ansvarig planering sammanfattning gäller.",
+      "field": "OCR",
+      "value": "SE79 5000 0000 0583 4747 6326",
+      "mandatory": false
+    },
+    {
+      "step": 49,
+      "instruction": "Ingår tillsammans arbete underlag rapport ingår ingår leverans underlag förslag gäller ersätter projekt projekt giltig giltig.",
+      "field": "mottagare",
+      "value": "SE62 5000 0000 0583 8104 5949",
+      "mandatory": false
+    },
+    {
+      "step": 50,
+      "instruction": "Sammanfattning undantag tillsammans kommentar giltig giltig förslag förvaring arbete kommentar förvaring gäller förvaring bilaga.",
+      "field": "belopp",
+      "value": "SE71 5000 0000 0583 9098 2555",
+      "mandatory": true
+    },
+    {
+      "step": 51,
+      "instruction": "Tillsammans villkor omfattar ersätter förslag kommentar underlag uppföljning tillsammans förslag ansvarig användning hantering kvalitet.",
+      "field": "förfallodatum",
+      "value": "SE68 5000 0000 0583 9369 2788",
+      "mandatory": false
+    },
+    {
+      "step": 52,
+      "instruction": "Undantag projekt tidplan giltig resurser status förvaring sammanfattning leverans kommentar gäller undantag.",
+      "field": "mottagare",
+      "value": "SE22 5000 0000 0583 7499 3458",
+      "mandatory": true
+    },
+    {
+      "step": 53,
+      "instruction": "Planering giltig arbete rapport resurser rapport kommentar planering tillsammans planering hantering leverans planering åtgärd resurser.",
+      "field": "förfallodatum",
+      "value": "SE18 5000 0000 0583 3968 9194",
+      "mandatory": true
+    },
+    {
+      "step": 54,
+      "instruction": "Omfattar leverans avstämning förvaring bilaga tillsammans underlag sammanfattning tidplan användning.",
+      "field": "meddelande",
+      "value": "SE18 5000 0000 0583 3089 1821",
+      "mandatory": true
+    },
+    {
+      "step": 55,
+      "instruction": "Kvalitet avstämning förvaring resurser bilaga projekt undantag underlag.",
+      "field": "belopp",
+      "value": "SE57 5000 0000 0583 3569 5785",
+      "mandatory": true
+    },
+    {
+      "step": 56,
+      "instruction": "Giltig omfattar gäller leverans förslag ersätter.",
+      "field": "mottagare",
+      "value": "SE72 5000 0000 0583 8217 2716",
+      "mandatory": true
+    },
+    {
+      "step": 57,
+      "instruction": "Förvaring kommentar granskning leverans status tillsammans uppföljning.",
+      "field": "belopp",
+      "value": "SE79 5000 0000 0583 8406 2598",
+      "mandatory": false
+    },
+    {
+      "step": 58,
+      "instruction": "Omfattar gäller förvaring bilaga förslag underlag avstämning.",
+      "field": "OCR",
+      "value": "SE37 5000 0000 0583 4388 6051",
+      "mandatory": false
+    },
+    {
+      "step": 59,
+      "instruction": "Uppföljning kvalitet åtgärd tillsammans tillsammans åtgärd användning projekt bilaga projekt förslag.",
+      "field": "mottagare",
+      "value": "SE94 5000 0000 0583 3188 6149",
+      "mandatory": true
+    },
+    {
+      "step": 60,
+      "instruction": "Undantag leverans omfattar kommentar förvaring omfattar.",
+      "field": "OCR",
+      "value": "SE32 5000 0000 0583 4924 9665",
+      "mandatory": true
+    },
+    {
+      "step": 61,
+      "instruction": "Uppföljning ansvarig sammanfattning undantag förvaring resurser förvaring underlag ingår projekt omfattar gäller åtgärd hantering.",
+      "field": "belopp",
+      "value": "SE93 5000 0000 0583 1389 6822",
+      "mandatory": true
+    },
+    {
+      "step": 62,
+      "instruction": "Projekt tillsammans planering ansvarig kvalitet giltig åtgärd.",
+      "field": "mottagare",
+      "value": "SE80 5000 0000 0583 9102 8869",
+      "mandatory": true
+    },
+    {
+      "step": 63,
+      "instruction": "Leverans resurser sammanfattning underlag giltig åtgärd giltig användning.",
+      "field": "mottagare",
+      "value": "SE75 5000 0000 0583 5578 7066",
+      "mandatory": true
+    },
+    {
+      "step": 64,
+      "instruction": "Användning resurser giltig omfattar kommentar giltig projekt användning giltig.",
+      "field": "belopp",
+      "value": "SE84 5000 0000 0583 9309 7644",
+      "mandatory": false
+    },
+    {
+      "step": 65,
+      "instruction": "Giltig projekt användning avstämning giltig leverans projekt.",
+      "field": "belopp",
+      "value": "SE67 5000 0000 0583 5173 2590",
+      "mandatory": false
+    },
+    {
+      "step": 66,
+      "instruction": "Sammanfattning omfattar hantering förvaring kommentar planering ansvarig resurser sammanfattning förslag giltig.",
+      "field": "OCR",
+      "value": "SE22 5000 0000 0583 7382 3849",
+      "mandatory": false
+    },
+    {
+      "step": 67,
+      "instruction": "Undantag kommentar underlag hantering arbete villkor ansvarig tidplan bilaga villkor.",
+      "field": "OCR",
+      "value": "SE45 5000 0000 0583 9490 5366",
+      "mandatory": true
+    },
+    {
+      "step": 68,
+      "instruction": "Arbete underlag rapport tidplan planering förvaring.",
+      "field": "meddelande",
+      "value": "SE57 5000 0000 0583 9831 9994",
+      "mandatory": true
+    },
+    {
+      "step": 69,
+      "instruction": "Undantag tillsammans kvalitet hantering ansvarig kvalitet tidplan kommentar tidplan giltig förslag sammanfattning planering användning användning.",
+      "field": "meddelande",
+      "value": "SE48 5000 0000 0583 8629 8916",
+      "mandatory": true
+    },
+    {
+      "step": 70,
+      "instruction": "Hantering projekt hantering kvalitet underlag gäller användning sammanfattning uppföljning uppföljning.",
+      "field": "OCR",
+      "value": "SE66 5000 0000 0583 3066 4913",
+      "mandatory": false
+    },
+    {
+      "step": 71,
+      "instruction": "Kvalitet avstämning omfattar uppföljning avstämning avstämning användning villkor granskning giltig villkor.",
+      "field": "mottagare",
+      "value": "SE79 5000 0000 0583 6912 3133",
+      "mandatory": false
+    },
+    {
+      "step": 72,
+      "instruction": "Förvaring sammanfattning projekt uppföljning arbete bilaga status tillsammans ersätter ansvarig leverans planering.",
+      "field": "belopp",
+      "value": "SE86 5000 0000 0583 6465 4115",
+      "mandatory": true
+    },
+    {
+      "step": 73,
+      "instruction": "Planering åtgärd användning gäller tillsammans åtgärd förvaring ersätter leverans granskning leverans ersätter.",
+      "field": "förfallodatum",
+      "value": "SE86 5000 0000 0583 1130 3323",
+      "mandatory": true
+    },
+    {
+      "step": 74,
+      "instruction": "Förvaring rapport tillsammans resurser gäller hantering omfattar ersätter giltig.",
+      "field": "OCR",
+      "value": "SE33 5000 0000 0583 8083 8067",
+      "mandatory": true
+    },
+    {
+      "step": 75,
+      "instruction": "Planering användning ansvarig status avstämning undantag.",
+      "field": "mottagare",
+      "value": "SE54 5000 0000 0583 5206 8837",
+      "mandatory": false
+    },
+    {
+      "step": 76,
+      "instruction": "Gäller ingår gäller kommentar resurser bilaga kommentar förvaring gäller.",
+      "field": "mottagare",
+      "value": "SE66 5000 0000 0583 7997 1122",
+      "mandatory": false
+    },
+    {
+      "step": 77,
+      "instruction": "Uppföljning undantag hantering tidplan undantag tillsammans förvaring resurser.",
+      "field": "mottagare",
+      "value": "SE75 5000 0000 0583 6643 4404",
+      "mandatory": true
+    },
+    {
+      "step": 78,
+      "instruction": "Giltig tidplan tidplan rapport uppföljning kommentar leverans gäller kvalitet planering gäller hantering giltig giltig status.",
+      "field": "mottagare",
+      "value": "SE59 5000 0000 0583 2736 7915",
+      "mandatory": true
+    },
+    {
+      "step": 79,
+      "instruction": "Bilaga gäller undantag status arbete arbete granskning omfattar tillsammans användning åtgärd.",
+      "field": "förfallodatum",
+      "value": "SE11 5000 0000 0583 1465 8982",
+      "mandatory": false
+    },
+    {
+      "step": 80,
+      "instruction": "Hantering underlag villkor resurser hantering giltig användning tillsammans rapport förvaring.",
+      "field": "mottagare",
+      "value": "SE34 5000 0000 0583 1086 7136",
+      "mandatory": true
+    },
+    {
+      "step": 81,
+      "instruction": "Villkor ansvarig ansvarig underlag giltig uppföljning leverans uppföljning hantering förslag ingår resurser tidplan ersätter gäller.",
+      "field": "OCR",
+      "value": "SE15 5000 0000 0583 3262 8544",
+      "mandatory": true
+    },
+    {
+      "step": 82,
+      "instruction": "Omfattar uppföljning ersätter projekt underlag kvalitet bilaga.",
+      "field": "mottagare",
+      "value": "SE30 5000 0000 0583 9953 6038",
+      "mandatory": false
+    },
+    {
+      "step": 83,
+      "instruction": "Bilaga rapport kommentar förslag projekt tillsammans bilaga åtgärd underlag ansvarig åtgärd projekt ingår tidplan tillsammans tillsammans.",
+      "field": "meddelande",
+      "value": "SE78 5000 0000 0583 9958 8250",
+      "mandatory": true
+    },
+    {
+      "step": 84,
+      "instruction": "Arbete uppföljning granskning planering rapport ersätter leverans förvaring.",
+      "field": "belopp",
+      "value": "SE58 5000 0000 0583 9535 3772",
+      "mandatory": true
+    },
+    {
+      "step": 85,
+      "instruction": "Förslag uppföljning projekt leverans ansvarig tidplan leverans ersätter åtgärd rapport.",
+      "field": "OCR",
+      "value": "SE11 5000 0000 0583 8274 8077",
+      "mandatory": true
+    },
+    {
+      "step": 86,
+      "instruction": "Användning uppföljning status ersätter uppföljning omfattar kvalitet status kvalitet leverans.",
+      "field": "OCR",
+      "value": "SE87 5000 0000 0583 9938 8653",
+      "mandatory": true
+    },
+    {
+      "step": 87,
+      "instruction": "Status uppföljning status projekt rapport kvalitet bilaga omfattar uppföljning villkor.",
+      "field": "meddelande",
+      "value": "SE91 5000 0000 0583 1164 3269",
+      "mandatory": false
+    },
+    {
+      "step": 88,
+      "instruction": "Ansvarig gäller underlag hantering resurser uppföljning uppföljning status giltig hantering tillsammans leverans omfattar avstämning.",
+      "field": "meddelande",
+      "value": "SE32 5000 0000 0583 4063 5436",
+      "mandatory": true
+    },
+    {
+      "step": 89,
+      "instruction": "Omfattar förvaring ingår arbete rapport ersätter resurser granskning uppföljning arbete giltig gäller hantering förslag.",
+      "field": "belopp",
+      "value": "SE90 5000 0000 0583 3480 5896",
+      "mandatory": true
+    },
+    {
+      "step": 90,
+      "instruction": "Uppföljning projekt resurser resurser omfattar planering bilaga underlag åtgärd förslag hantering.",
+      "field": "förfallodatum",
+      "value": "SE87 5000 0000 0583 8995 7175",
+      "mandatory": true
+    },
+    {
+      "step": 91,
+      "instruction": "Undantag ansvarig rapport arbete tidplan ingår resurser status omfattar tillsammans.",
+      "field": "förfallodatum",
+      "value": "SE34 5000 0000 0583 1659 3097",
+      "mandatory": true
+    },
+    {
+      "step": 92,
+      "instruction": "Leverans ersätter åtgärd villkor tillsammans gäller rapport.",
+      "field": "mottagare",
+      "value": "SE55 5000 0000 0583 1215 2424",
+      "mandatory": true
+    },
+    {
+      "step": 93,
+      "instruction": "Användning rapport ersätter förvaring omfattar tidplan projekt kommentar underlag uppföljning bilaga åtgärd.",
+      "field": "mottagare",
+      "value": "SE30 5000 0000 0583 9875 4886",
+      "mandatory": true
+    },
+    {
+      "step": 94,
+      "instruction": "Arbete giltig avstämning granskning tillsammans ersätter tidplan omfattar status villkor.",
+      "field": "meddelande",
+      "value": "SE67 5000 0000 0583 1400 4756",
+      "mandatory": false
+    },
+    {
+      "step": 95,
+      "instruction": "Uppföljning underlag undantag underlag villkor rapport kvalitet kommentar status tidplan förvaring planering kommentar projekt ersätter.",
+      "field": "OCR",
+      "value": "SE28 5000 0000 0583 7713 2487",
+      "mandatory": true
+    },
+    {
+      "step": 96,
+      "instruction": "Tidplan uppföljning rapport granskning omfattar kvalitet projekt planering villkor.",
+      "field": "mottagare",
+      "value": "SE98 5000 0000 0583 4912 7201",
+      "mandatory": true
+    },
+    {
+      "step": 97,
+      "instruction": "Förvaring rapport användning underlag status arbete ersätter uppföljning tidplan villkor.",
+      "field": "OCR",
+      "value": "SE83 5000 0000 0583 6542 4204",
+      "mandatory": true
+    },
+    {
+      "step": 98,
+      "instruction": "Giltig förslag sammanfattning status resurser planering planering kommentar kvalitet giltig resurser bilaga sammanfattning.",
+      "field": "förfallodatum",
+      "value": "SE91 5000 0000 0583 9977 3832",
+      "mandatory": true
+    },
+    {
+      "step": 99,
+      "instruction": "Leverans tillsammans avstämning användning åtgärd planering avstämning underlag granskning resurser ersätter.",
+      "field": "förfallodatum",
+      "value": "SE38 5000 0000 0583 7037 7181",
+      "mandatory": false
+    },
+    {
+      "step": 100,
+      "instruction": "Omfattar planering förslag undantag ansvarig undantag hantering giltig.",
+      "field": "mottagare",
+      "value": "SE24 5000 0000 0583 6986 3456",
+      "mandatory": false
+    },
+    {
+      "step": 101,
+      "instruction": "Kommentar hantering sammanfattning underlag åtgärd omfattar kvalitet resurser åtgärd projekt tidplan förslag granskning kvalitet ersätter.",
+      "field": "belopp",
+      "value": "SE22 5000 0000 0583 3793 1460",
+      "mandatory": true
+    },
+    {
+      "step": 102,
+      "instruction": "Resurser undantag arbete resurser bilaga gäller.",
+      "field": "meddelande",
+      "value": "SE45 5000 0000 0583 8099 4602",
+      "mandatory": true
+    },
+    {
+      "step": 103,
+      "instruction": "Uppföljning kvalitet resurser avstämning projekt ingår avstämning undantag åtgärd hantering leverans uppföljning planering ansvarig ersätter projekt.",
+      "field": "mottagare",
+      "value": "SE99 5000 0000 0583 7048 1644",
+      "mandatory": true
+    },
+    {
+      "step": 104,
+      "instruction": "Förslag ansvarig leverans leverans undantag rapport uppföljning förvaring åtgärd omfattar leverans användning villkor.",
+      "field": "förfallodatum",
+      "value": "SE64 5000 0000 0583 9703 6407",
+      "mandatory": true
+    },
+    {
+      "step": 105,
+      "instruction": "Åtgärd förslag användning villkor rapport status förvaring tillsammans.",
+      "field": "belopp",
+      "value": "SE90 5000 0000 0583 1037 6922",
+      "mandatory": true
+    },
+    {
+      "step": 106,
+      "instruction": "Planering kvalitet leverans hantering villkor gäller.",
+      "field": "OCR",
+      "value": "SE57 5000 0000 0583 5248 7881",
+      "mandatory": false
+    },
+    {
+      "step": 107,
+      "instruction": "Användning ersätter åtgärd resurser gäller användning giltig omfattar planering uppföljning status omfattar.",
+      "field": "meddelande",
+      "value": "SE10 5000 0000 0583 1851 8988",
+      "mandatory": true
+    },
+    {
+      "step": 108,
+      "instruction": "Projekt kommentar åtgärd hantering avstämning resurser förvaring bilaga planering sammanfattning.",
+      "field": "belopp",
+      "value": "SE17 5000 0000 0583 2373 8651",
+      "mandatory": true
+    },
+    {
+      "step": 109,
+      "instruction": "Resurser villkor hantering sammanfattning ansvarig förslag.",
+      "field": "belopp",
+      "value": "SE77 5000 0000 0583 7065 4963",
+      "mandatory": true
+    },
+    {
+      "step": 110,
+      "instruction": "Villkor kommentar hantering ansvarig användning status planering projekt.",
+      "field": "meddelande",
+      "value": "SE38 5000 0000 0583 2058 6853",
+      "mandatory": false
+    },
+    {
+      "step": 111,
+      "instruction": "Hantering status ersätter resurser åtgärd ansvarig resurser åtgärd sammanfattning ersätter kommentar undantag underlag tidplan.",
+      "field": "mottagare",
+      "value": "SE26 5000 0000 0583 6860 5910",
+      "mandatory": true
+    },
+    {
+      "step": 112,
+      "instruction": "Planering granskning förvaring granskning status leverans underlag avstämning resurser granskning uppföljning.",
+      "field": "OCR",
+      "value": "SE59 5000 0000 0583 4526 1681",
+      "mandatory": false
+    },
+    {
+      "step": 113,
+      "instruction": "Avstämning planering giltig bilaga planering underlag ingår resurser giltig villkor omfattar villkor underlag tillsammans giltig.",
+      "field": "mottagare",
+      "value": "SE72 5000 0000 0583 7069 7220",
+      "mandatory": true
+    },
+    {
+      "step": 114,
+      "instruction": "Åtgärd giltig arbete sammanfattning planering tidplan status tidplan.",
+      "field": "förfallodatum",
+      "value": "SE56 5000 0000 0583 4562 4767",
+      "mandatory": false
+    },
+    {
+      "step": 115,
+      "instruction": "Resurser sammanfattning förslag bilaga uppföljning tillsammans ansvarig villkor omfattar rapport.",
+      "field": "förfallodatum",
+      "value": "SE14 5000 0000 0583 1494 2904",
+      "mandatory": true
+    },
+    {
+      "step": 116,
+      "instruction": "Avstämning planering uppföljning förvaring giltig granskning hantering sammanfattning kommentar undantag hantering giltig.",
+      "field": "OCR",
+      "value": "SE25 5000 0000 0583 1790 4314",
+      "mandatory": false
+    },
+    {
+      "step": 117,
+      "instruction": "Åtgärd resurser underlag giltig giltig sammanfattning.",
+      "field": "belopp",
+      "value": "SE12 5000 0000 0583 5879 9978",
+      "mandatory": true
+    },
+    {
+      "step": 118,
+      "instruction": "Omfattar kommentar uppföljning tidplan planering resurser ingår hantering villkor kommentar omfattar förslag gäller förslag.",
+      "field": "belopp",
+      "value": "SE44 5000 0000 0583 3192 9332",
+      "mandatory": false
+    },
+    {
+      "step": 119,
+      "instruction": "Gäller omfattar sammanfattning bilaga användning förvaring kvalitet rapport arbete leverans.",
+      "field": "belopp",
+      "value": "SE12 5000 0000 0583 1657 9357",
+      "mandatory": true
+    },
+    {
+      "step": 120,
+      "instruction": "Underlag giltig ingår hantering förslag villkor.",
+      "field": "förfallodatum",
+      "value": "SE18 5000 0000 0583 8396 2876",
+      "mandatory": true
+    },
+    {
+      "step": 121,
+      "instruction": "Granskning planering tidplan ingår underlag sammanfattning giltig åtgärd rapport förvaring tillsammans bilaga rapport status status.",
+      "field": "meddelande",
+      "value": "SE81 5000 0000 0583 1640 9760",
+      "mandatory": true
+    },
+    {
+      "step": 122,
+      "instruction": "Status hantering underlag underlag omfattar kvalitet kvalitet ansvarig hantering projekt omfattar ersätter sammanfattning tidplan tillsammans leverans.",
+      "field": "mottagare",
+      "value": "SE94 5000 0000 0583 2885 8407",
+      "mandatory": false
+    },
+    {
+      "step": 123,
+      "instruction": "Giltig ingår förslag leverans förslag ersätter tidplan status avstämning underlag.",
+      "field": "belopp",
+      "value": "SE29 5000 0000 0583 2430 1049",
+      "mandatory": false
+    },
+    {
+      "step": 124,
+      "instruction": "Kvalitet leverans villkor giltig bilaga ingår avstämning projekt underlag ansvarig kvalitet resurser projekt status giltig.",
+      "field": "OCR",
+      "value": "SE72 5000 0000 0583 9027 8816",
+      "mandatory": false
+    },
+    {
+      "step": 125,
+      "instruction": "Ersätter förvaring användning omfattar projekt ingår åtgärd hantering hantering gäller villkor sammanfattning.",
+      "field": "belopp",
+      "value": "SE56 5000 0000 0583 9826 9018",
+      "mandatory": true
+    },
+    {
+      "step": 126,
+      "instruction": "Ersätter ansvarig underlag planering gäller uppföljning tidplan giltig leverans projekt tidplan användning.",
+      "field": "mottagare",
+      "value": "SE51 5000 0000 0583 3003 2853",
+      "mandatory": false
+    },
+    {
+      "step": 127,
+      "instruction": "Rapport hantering hantering leverans projekt leverans leverans status giltig åtgärd kommentar omfattar status.",
+      "field": "meddelande",
+      "value": "SE67 5000 0000 0583 8233 9430",
+      "mandatory": true
+    },
+    {
+      "step": 128,
+      "instruction": "Gäller avstämning sammanfattning sammanfattning rapport ersätter undantag resurser hantering gäller förslag ingår kommentar förvaring tidplan planering.",
+      "field": "förfallodatum",
+      "value": "SE57 5000 0000 0583 8791 8907",
+      "mandatory": true
+    },
+    {
+      "step": 129,
+      "instruction": "Giltig underlag ansvarig förvaring projekt villkor arbete leverans ersätter villkor.",
+      "field": "meddelande",
+      "value": "SE46 5000 0000 0583 5761 3645",
+      "mandatory": true
+    },
+    {
+      "step": 130,
+      "instruction": "Förslag tillsammans gäller hantering gäller hantering arbete villkor omfattar granskning undantag.",
+      "field": "belopp",
+      "value": "SE59 5000 0000 0583 8278 5900",
+      "mandatory": true
+    },
+    {
+      "step": 131,
+      "instruction": "Tillsammans ingår ingår granskning arbete ersätter sammanfattning resurser.",
+      "field": "mottagare",
+      "value": "SE55 5000 0000 0583 6086 4929",
+      "mandatory": false
+    },
+    {
+      "step": 132,
+      "instruction": "Hantering användning tidplan giltig giltig hantering underlag bilaga gäller.",
+      "field": "belopp",
+      "value": "SE73 5000 0000 0583 4189 9683",
+      "mandatory": false
+    },
+    {
+      "step": 133,
+      "instruction": "Arbete underlag projekt kvalitet granskning hantering rapport villkor tillsammans gäller sammanfattning avstämning tidplan villkor användning åtgärd.",
+      "field": "förfallodatum",
+      "value": "SE30 5000 0000 0583 2683 2077",
+      "mandatory": true
+    },
+    {
+      "step": 134,
+      "instruction": "Undantag status arbete villkor åtgärd uppföljning omfattar giltig ersätter villkor förvaring rapport resurser tidplan.",
+      "field": "mottagare",
+      "value": "SE10 5000 0000 0583 9365 1547",
+      "mandatory": true
+    },
+    {
+      "step": 135,
+      "instruction": "Planering arbete resurser tidplan omfattar ersätter planering leverans planering villkor tidplan tidplan.",
+      "field": "belopp",
+      "value": "SE75 5000 0000 0583 1940 2871",
+      "mandatory": true
+    }
+  ]
+}

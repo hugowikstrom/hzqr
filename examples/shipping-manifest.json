@@ -1,0 +1,572 @@
+{
+  "manifestId": "MAN-2026-1127",
+  "carrier": "Botnia Frakt AB",
+  "vehicle": {
+    "registration": "ABC12X",
+    "type": "lastbil",
+    "driver": "Eva Holm"
+  },
+  "departure": "2026-02-13T18:05:00Z",
+  "consignments": [
+    {
+      "waybill": "WB700000",
+      "receiver": {
+        "name": "Erik Jonsson",
+        "street": "Brunnshusgatan 53",
+        "zip": "939 39",
+        "city": "Örnsköldsvik"
+      },
+      "packages": 11,
+      "weightKg": 852.8,
+      "volumeM3": 2.469,
+      "service": "standard",
+      "delivered": false
+    },
+    {
+      "waybill": "WB700001",
+      "receiver": {
+        "name": "Birger Svensson",
+        "street": "Storgatan 89",
+        "zip": "887 10",
+        "city": "Bollnäs"
+      },
+      "packages": 4,
+      "weightKg": 483.6,
+      "volumeM3": 5.15,
+      "service": "standard",
+      "delivered": false
+    },
+    {
+      "waybill": "WB700002",
+      "receiver": {
+        "name": "Alva Forsberg",
+        "street": "Storgatan 59",
+        "zip": "897 12",
+        "city": "Piteå"
+      },
+      "packages": 7,
+      "weightKg": 659.8,
+      "volumeM3": 5.908,
+      "service": "express",
+      "delivered": true
+    },
+    {
+      "waybill": "WB700003",
+      "receiver": {
+        "name": "Signe Pettersson",
+        "street": "Skeppsbron 66",
+        "zip": "965 59",
+        "city": "Örnsköldsvik"
+      },
+      "packages": 9,
+      "weightKg": 971.5,
+      "volumeM3": 3.599,
+      "service": "express",
+      "delivered": false
+    },
+    {
+      "waybill": "WB700004",
+      "receiver": {
+        "name": "Olof Olsson",
+        "street": "Fiskaregatan 44",
+        "zip": "800 71",
+        "city": "Bollnäs"
+      },
+      "packages": 12,
+      "weightKg": 184.4,
+      "volumeM3": 5.782,
+      "service": "farligt gods",
+      "delivered": true
+    },
+    {
+      "waybill": "WB700005",
+      "receiver": {
+        "name": "Astrid Andersson",
+        "street": "Nybrogatan 13",
+        "zip": "959 36",
+        "city": "Östersund"
+      },
+      "packages": 4,
+      "weightKg": 528.3,
+      "volumeM3": 6.907,
+      "service": "standard",
+      "delivered": true
+    },
+    {
+      "waybill": "WB700006",
+      "receiver": {
+        "name": "Nils Forsberg",
+        "street": "Brunnshusgatan 74",
+        "zip": "899 47",
+        "city": "Skellefteå"
+      },
+      "packages": 8,
+      "weightKg": 837.3,
+      "volumeM3": 3.022,
+      "service": "express",
+      "delivered": true
+    },
+    {
+      "waybill": "WB700007",
+      "receiver": {
+        "name": "Johan Pettersson",
+        "street": "Köpmangatan 38",
+        "zip": "823 87",
+        "city": "Umeå"
+      },
+      "packages": 2,
+      "weightKg": 145.2,
+      "volumeM3": 2.275,
+      "service": "express",
+      "delivered": true
+    },
+    {
+      "waybill": "WB700008",
+      "receiver": {
+        "name": "Maja Andersson",
+        "street": "Köpmangatan 10",
+        "zip": "903 58",
+        "city": "Piteå"
+      },
+      "packages": 9,
+      "weightKg": 258.0,
+      "volumeM3": 4.392,
+      "service": "farligt gods",
+      "delivered": false
+    },
+    {
+      "waybill": "WB700009",
+      "receiver": {
+        "name": "Eva Johansson",
+        "street": "Fiskaregatan 5",
+        "zip": "887 17",
+        "city": "Luleå"
+      },
+      "packages": 8,
+      "weightKg": 956.4,
+      "volumeM3": 2.526,
+      "service": "farligt gods",
+      "delivered": false
+    },
+    {
+      "waybill": "WB700010",
+      "receiver": {
+        "name": "Erik Karlsson",
+        "street": "Nybrogatan 32",
+        "zip": "863 32",
+        "city": "Härnösand"
+      },
+      "packages": 10,
+      "weightKg": 817.6,
+      "volumeM3": 4.212,
+      "service": "express",
+      "delivered": true
+    },
+    {
+      "waybill": "WB700011",
+      "receiver": {
+        "name": "Anna Larsson",
+        "street": "Köpmangatan 90",
+        "zip": "808 13",
+        "city": "Sundsvall"
+      },
+      "packages": 3,
+      "weightKg": 202.4,
+      "volumeM3": 0.101,
+      "service": "standard",
+      "delivered": false
+    },
+    {
+      "waybill": "WB700012",
+      "receiver": {
+        "name": "Anna Jonsson",
+        "street": "Brunnshusgatan 4",
+        "zip": "975 88",
+        "city": "Härnösand"
+      },
+      "packages": 4,
+      "weightKg": 135.6,
+      "volumeM3": 6.339,
+      "service": "express",
+      "delivered": true
+    },
+    {
+      "waybill": "WB700013",
+      "receiver": {
+        "name": "Johan Gustafsson",
+        "street": "Storgatan 37",
+        "zip": "989 24",
+        "city": "Örnsköldsvik"
+      },
+      "packages": 5,
+      "weightKg": 376.7,
+      "volumeM3": 3.014,
+      "service": "express",
+      "delivered": true
+    },
+    {
+      "waybill": "WB700014",
+      "receiver": {
+        "name": "Gustav Olsson",
+        "street": "Köpmangatan 90",
+        "zip": "921 61",
+        "city": "Kramfors"
+      },
+      "packages": 12,
+      "weightKg": 754.6,
+      "volumeM3": 0.608,
+      "service": "express",
+      "delivered": false
+    },
+    {
+      "waybill": "WB700015",
+      "receiver": {
+        "name": "Gustav Johansson",
+        "street": "Nattviksgatan 46",
+        "zip": "810 72",
+        "city": "Timrå"
+      },
+      "packages": 4,
+      "weightKg": 120.5,
+      "volumeM3": 3.428,
+      "service": "standard",
+      "delivered": true
+    },
+    {
+      "waybill": "WB700016",
+      "receiver": {
+        "name": "Signe Sandberg",
+        "street": "Nattviksgatan 22",
+        "zip": "873 71",
+        "city": "Örnsköldsvik"
+      },
+      "packages": 5,
+      "weightKg": 811.5,
+      "volumeM3": 3.888,
+      "service": "express",
+      "delivered": false
+    },
+    {
+      "waybill": "WB700017",
+      "receiver": {
+        "name": "Maja Andersson",
+        "street": "Storgatan 65",
+        "zip": "860 52",
+        "city": "Timrå"
+      },
+      "packages": 5,
+      "weightKg": 256.9,
+      "volumeM3": 5.776,
+      "service": "tempererat",
+      "delivered": false
+    },
+    {
+      "waybill": "WB700018",
+      "receiver": {
+        "name": "Axel Forsberg",
+        "street": "Fiskaregatan 25",
+        "zip": "891 69",
+        "city": "Umeå"
+      },
+      "packages": 9,
+      "weightKg": 299.4,
+      "volumeM3": 5.673,
+      "service": "farligt gods",
+      "delivered": false
+    },
+    {
+      "waybill": "WB700019",
+      "receiver": {
+        "name": "Olof Berg",
+        "street": "Kastellgatan 70",
+        "zip": "813 19",
+        "city": "Bollnäs"
+      },
+      "packages": 1,
+      "weightKg": 327.8,
+      "volumeM3": 0.349,
+      "service": "standard",
+      "delivered": false
+    },
+    {
+      "waybill": "WB700020",
+      "receiver": {
+        "name": "Anna Olsson",
+        "street": "Storgatan 27",
+        "zip": "872 33",
+        "city": "Härnösand"
+      },
+      "packages": 6,
+      "weightKg": 822.1,
+      "volumeM3": 3.497,
+      "service": "tempererat",
+      "delivered": true
+    },
+    {
+      "waybill": "WB700021",
+      "receiver": {
+        "name": "Lars Andersson",
+        "street": "Nattviksgatan 36",
+        "zip": "866 90",
+        "city": "Härnösand"
+      },
+      "packages": 3,
+      "weightKg": 373.7,
+      "volumeM3": 2.312,
+      "service": "farligt gods",
+      "delivered": true
+    },
+    {
+      "waybill": "WB700022",
+      "receiver": {
+        "name": "Maja Lindgren",
+        "street": "Kastellgatan 81",
+        "zip": "971 82",
+        "city": "Kramfors"
+      },
+      "packages": 6,
+      "weightKg": 774.0,
+      "volumeM3": 4.561,
+      "service": "express",
+      "delivered": false
+    },
+    {
+      "waybill": "WB700023",
+      "receiver": {
+        "name": "Sara Persson",
+        "street": "Kastellgatan 58",
+        "zip": "870 30",
+        "city": "Skellefteå"
+      },
+      "packages": 1,
+      "weightKg": 582.1,
+      "volumeM3": 3.464,
+      "service": "express",
+      "delivered": false
+    },
+    {
+      "waybill": "WB700024",
+      "receiver": {
+        "name": "Sara Eriksson",
+        "street": "Skeppsbron 6",
+        "zip": "930 79",
+        "city": "Sollefteå"
+      },
+      "packages": 2,
+      "weightKg": 623.5,
+      "volumeM3": 4.01,
+      "service": "farligt gods",
+      "delivered": false
+    },
+    {
+      "waybill": "WB700025",
+      "receiver": {
+        "name": "Axel Berg",
+        "street": "Brunnshusgatan 78",
+        "zip": "903 47",
+        "city": "Bollnäs"
+      },
+      "packages": 6,
+      "weightKg": 71.8,
+      "volumeM3": 0.859,
+      "service": "express",
+      "delivered": true
+    },
+    {
+      "waybill": "WB700026",
+      "receiver": {
+        "name": "Nils Pettersson",
+        "street": "Storgatan 4",
+        "zip": "876 17",
+        "city": "Timrå"
+      },
+      "packages": 8,
+      "weightKg": 90.4,
+      "volumeM3": 8.223,
+      "service": "express",
+      "delivered": false
+    },
+    {
+      "waybill": "WB700027",
+      "receiver": {
+        "name": "Erik Lindgren",
+        "street": "Nybrogatan 1",
+        "zip": "939 38",
+        "city": "Timrå"
+      },
+      "packages": 11,
+      "weightKg": 671.0,
+      "volumeM3": 2.607,
+      "service": "standard",
+      "delivered": true
+    },
+    {
+      "waybill": "WB700028",
+      "receiver": {
+        "name": "Olof Larsson",
+        "street": "Varvsgatan 5",
+        "zip": "931 74",
+        "city": "Umeå"
+      },
+      "packages": 3,
+      "weightKg": 754.9,
+      "volumeM3": 5.816,
+      "service": "express",
+      "delivered": true
+    },
+    {
+      "waybill": "WB700029",
+      "receiver": {
+        "name": "Gustav Sandberg",
+        "street": "Köpmangatan 55",
+        "zip": "913 67",
+        "city": "Bollnäs"
+      },
+      "packages": 11,
+      "weightKg": 550.3,
+      "volumeM3": 7.058,
+      "service": "tempererat",
+      "delivered": true
+    },
+    {
+      "waybill": "WB700030",
+      "receiver": {
+        "name": "Sixten Nilsson",
+        "street": "Fiskaregatan 50",
+        "zip": "835 83",
+        "city": "Östersund"
+      },
+      "packages": 5,
+      "weightKg": 548.9,
+      "volumeM3": 5.018,
+      "service": "farligt gods",
+      "delivered": true
+    },
+    {
+      "waybill": "WB700031",
+      "receiver": {
+        "name": "Alva Larsson",
+        "street": "Storgatan 88",
+        "zip": "938 33",
+        "city": "Piteå"
+      },
+      "packages": 1,
+      "weightKg": 296.4,
+      "volumeM3": 4.928,
+      "service": "standard",
+      "delivered": false
+    },
+    {
+      "waybill": "WB700032",
+      "receiver": {
+        "name": "Alva Eriksson",
+        "street": "Fiskaregatan 43",
+        "zip": "968 90",
+        "city": "Härnösand"
+      },
+      "packages": 2,
+      "weightKg": 754.5,
+      "volumeM3": 1.118,
+      "service": "tempererat",
+      "delivered": true
+    },
+    {
+      "waybill": "WB700033",
+      "receiver": {
+        "name": "Per Olsson",
+        "street": "Kastellgatan 32",
+        "zip": "820 60",
+        "city": "Luleå"
+      },
+      "packages": 6,
+      "weightKg": 53.0,
+      "volumeM3": 4.64,
+      "service": "standard",
+      "delivered": true
+    },
+    {
+      "waybill": "WB700034",
+      "receiver": {
+        "name": "Erik Svensson",
+        "street": "Varvsgatan 88",
+        "zip": "983 56",
+        "city": "Härnösand"
+      },
+      "packages": 5,
+      "weightKg": 498.2,
+      "volumeM3": 1.232,
+      "service": "farligt gods",
+      "delivered": false
+    },
+    {
+      "waybill": "WB700035",
+      "receiver": {
+        "name": "Birger Johansson",
+        "street": "Storgatan 78",
+        "zip": "955 57",
+        "city": "Piteå"
+      },
+      "packages": 5,
+      "weightKg": 105.0,
+      "volumeM3": 3.728,
+      "service": "tempererat",
+      "delivered": false
+    },
+    {
+      "waybill": "WB700036",
+      "receiver": {
+        "name": "Olof Svensson",
+        "street": "Köpmangatan 59",
+        "zip": "929 15",
+        "city": "Skellefteå"
+      },
+      "packages": 1,
+      "weightKg": 63.8,
+      "volumeM3": 1.769,
+      "service": "farligt gods",
+      "delivered": true
+    },
+    {
+      "waybill": "WB700037",
+      "receiver": {
+        "name": "Johan Holm",
+        "street": "Kastellgatan 8",
+        "zip": "935 66",
+        "city": "Luleå"
+      },
+      "packages": 11,
+      "weightKg": 687.2,
+      "volumeM3": 4.974,
+      "service": "express",
+      "delivered": true
+    },
+    {
+      "waybill": "WB700038",
+      "receiver": {
+        "name": "Astrid Persson",
+        "street": "Storgatan 25",
+        "zip": "803 36",
+        "city": "Skellefteå"
+      },
+      "packages": 3,
+      "weightKg": 445.0,
+      "volumeM3": 8.367,
+      "service": "standard",
+      "delivered": true
+    },
+    {
+      "waybill": "WB700039",
+      "receiver": {
+        "name": "Gustav Svensson",
+        "street": "Nattviksgatan 89",
+        "zip": "928 67",
+        "city": "Luleå"
+      },
+      "packages": 6,
+      "weightKg": 71.4,
+      "volumeM3": 3.265,
+      "service": "farligt gods",
+      "delivered": true
+    }
+  ]
+}

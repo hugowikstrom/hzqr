@@ -1,0 +1,45 @@
+{
+  "documentType": "payment-instruction",
+  "method": "card",
+  "payee": {
+    "name": "Nattviken Teknik AB",
+    "orgNumber": "556677-8899",
+    "vatNumber": "SE556677889901"
+  },
+  "reference": "OCR3637898004",
+  "currency": "SEK",
+  "issued": "2026-02-02",
+  "dueDate": "2026-03-25",
+  "totalSek": 9894.33,
+  "type": "payment-card-s",
+  "instructions": [
+    {
+      "step": 1,
+      "instruction": "Uppföljning kommentar avstämning gäller omfattar förvaring.",
+      "field": "mottagare",
+      "value": "**** **** **** 5265",
+      "mandatory": true
+    },
+    {
+      "step": 2,
+      "instruction": "Villkor planering status undantag uppföljning giltig tidplan leverans planering resurser ersätter ersätter tillsammans leverans förslag.",
+      "field": "mottagare",
+      "value": "**** **** **** 6108",
+      "mandatory": false
+    },
+    {
+      "step": 3,
+      "instruction": "Kommentar avstämning kommentar sammanfattning kommentar åtgärd leverans ansvarig tillsammans tidplan ingår förvaring planering.",
+      "field": "meddelande",
+      "value": "**** **** **** 2054",
+      "mandatory": true
+    },
+    {
+      "step": 4,
+      "instruction": "Kommentar status leverans tillsammans projekt undantag ersätter planering leverans användning.",
+      "field": "förfallodatum",
+      "value": "**** **** **** 8362",
+      "mandatory": false
+    }
+  ]
+}

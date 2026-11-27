@@ -1,0 +1,23 @@
+{
+  "deviceId": "dev-6596",
+  "metric": "flow",
+  "interval": "PT1M",
+  "unit": "kWh",
+  "location": {
+    "lat": 62.3864,
+    "lon": 18.1958
+  },
+  "type": "telemetry-flow-xs",
+  "samples": [
+    {
+      "t": 29400000,
+      "v": 91.16,
+      "q": "ok"
+    },
+    {
+      "t": 29400005,
+      "v": 13.24,
+      "q": "ok"
+    }
+  ]
+}

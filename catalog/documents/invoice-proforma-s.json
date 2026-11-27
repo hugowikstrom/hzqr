@@ -1,0 +1,66 @@
+{
+  "invoiceNumber": "INV-2026-6264",
+  "kind": "proforma",
+  "issued": "2026-11-13",
+  "due": "2026-10-07",
+  "seller": {
+    "name": "Nattviken Teknik AB",
+    "orgNumber": "556677-8899",
+    "address": {
+      "street": "Skeppsbron 89",
+      "zip": "871 31",
+      "city": "Härnösand"
+    }
+  },
+  "buyer": {
+    "name": "Karin Sandberg",
+    "address": {
+      "street": "Fiskaregatan 51",
+      "city": "Skellefteå"
+    }
+  },
+  "paymentTerms": "10 dagar netto",
+  "type": "invoice-proforma-s",
+  "lines": [
+    {
+      "line": 1,
+      "description": "Installation jan",
+      "quantity": 14,
+      "unitPriceSek": 460.44,
+      "vatRate": 6,
+      "accountCode": 3929
+    },
+    {
+      "line": 2,
+      "description": "Licens mar",
+      "quantity": 25,
+      "unitPriceSek": 1422.58,
+      "vatRate": 6,
+      "accountCode": 3755
+    },
+    {
+      "line": 3,
+      "description": "Support maj",
+      "quantity": 18,
+      "unitPriceSek": 1751.74,
+      "vatRate": 12,
+      "accountCode": 3570
+    },
+    {
+      "line": 4,
+      "description": "Konsulttimmar jan",
+      "quantity": 27,
+      "unitPriceSek": 907.14,
+      "vatRate": 12,
+      "accountCode": 3423
+    },
+    {
+      "line": 5,
+      "description": "Installation mar",
+      "quantity": 5,
+      "unitPriceSek": 1657.11,
+      "vatRate": 0,
+      "accountCode": 3971
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "environment": "production",
+  "evaluatedAt": "2026-10-20T18:21:00Z",
+  "flags": {
+    "new_checkout": {
+      "enabled": true,
+      "rollout": 5
+    },
+    "ai_summaries": {
+      "enabled": false,
+      "rollout": 100
+    },
+    "bulk_export": {
+      "enabled": false,
+      "rollout": 5
+    },
+    "dark_mode_v2": {
+      "enabled": false,
+      "rollout": 0
+    },
+    "realtime_sync": {
+      "enabled": false,
+      "rollout": 0
+    },
+    "legacy_import": {
+      "enabled": false,
+      "rollout": 50
+    },
+    "beta_scanner": {
+      "enabled": false,
+      "rollout": 25
+    }
+  }
+}

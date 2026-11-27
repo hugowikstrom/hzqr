@@ -146,12 +146,17 @@ function samlaVarden(prover, hamta) {
   return varden;
 }
 
-function gissaFalt(namn, varden) {
+function gissaFalt(namn, varden, tillatKonst = true) {
   const satta = varden.filter((v) => v !== null && v !== undefined);
   if (!satta.length) return { namn, typ: "str" };
 
   const unika = [...new Set(satta.map((v) => JSON.stringify(v)))];
-  if (unika.length === 1 && varden.length >= 3 && satta.length === varden.length)
+  // konst sparar plats men LÅSER värdet: data som avviker vägras vid kodning.
+  // Tröskeln är därför högt satt, och booleaner undantas helt — att fem prov
+  // i rad råkar vara true betyder ingenting (det inträffar var sextonde gång,
+  // och över tusen katalogtyper inträffar det hela tiden).
+  if (tillatKonst && unika.length === 1 && varden.length >= 8 &&
+      satta.length === varden.length && typeof satta[0] !== "boolean")
     return { namn, typ: "konst", varde: satta[0] };
 
   if (satta.every((v) => typeof v === "boolean")) return { namn, typ: "bool" };
@@ -182,28 +187,28 @@ function gissaFalt(namn, varden) {
   const ettProv = satta[0];
   if (Array.isArray(ettProv) && satta.every(Array.isArray) &&
       satta.flat().every((p) => typeof p === "object" && p !== null && !Array.isArray(p)))
-    return { namn, typ: "lista", falt: gissaFaltlista(satta.flat()) };
+    return { namn, typ: "lista", falt: gissaFaltlista(satta.flat(), tillatKonst) };
 
   if (typeof ettProv === "object" && !Array.isArray(ettProv) &&
       satta.every((v) => typeof v === "object" && !Array.isArray(v)))
-    return { namn, typ: "objekt", falt: gissaFaltlista(satta) };
+    return { namn, typ: "objekt", falt: gissaFaltlista(satta, tillatKonst) };
 
   return null; // blandade typer — ingen deklarativ väg
 }
 
-function gissaFaltlista(objekt) {
+function gissaFaltlista(objekt, tillatKonst = true) {
   const nycklar = [...new Set(objekt.flatMap(Object.keys))];
   const falt = [];
   for (const n of nycklar) {
-    const f = gissaFalt(n, objekt.map((o) => o[n]));
+    const f = gissaFalt(n, objekt.map((o) => o[n]), tillatKonst);
     if (!f) throw new Error(`Field "${n}" has mixed types — cannot suggest a schema`);
     falt.push(f);
   }
   return falt;
 }
 
-export function foreslaSchema(prover) {
-  const spec = { falt: gissaFaltlista(prover) };
+export function foreslaSchema(prover, { tillatKonst = true } = {}) {
+  const spec = { falt: gissaFaltlista(prover, tillatKonst) };
   // konst på toppnivå kräver fler prover än 1 för att vara trovärdigt
   if (prover.length < 2)
     for (const f of spec.falt) if (f.typ === "konst") { f.typ = typeof f.varde === "number" ? "tal" : "str"; delete f.varde; }

@@ -1,0 +1,34 @@
+{
+  "invoiceNumber": "INV-2026-6015",
+  "kind": "reminder",
+  "issued": "2026-01-16",
+  "due": "2026-08-07",
+  "seller": {
+    "name": "Nattviken Teknik AB",
+    "orgNumber": "556677-8899",
+    "address": {
+      "street": "Varvsgatan 53",
+      "zip": "871 31",
+      "city": "Härnösand"
+    }
+  },
+  "buyer": {
+    "name": "Emil Eriksson",
+    "address": {
+      "street": "Nattviksgatan 71",
+      "city": "Luleå"
+    }
+  },
+  "paymentTerms": "60 dagar netto",
+  "type": "invoice-reminder-xs",
+  "lines": [
+    {
+      "line": 1,
+      "description": "Support jan",
+      "quantity": 7,
+      "unitPriceSek": 1449.42,
+      "vatRate": 6,
+      "accountCode": 3719
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "formId": "FRM-4019",
+  "kind": "order",
+  "title": "Kommentar ingår uppföljning.",
+  "version": "4.6",
+  "submittedAt": null,
+  "type": "form-order-xs",
+  "fields": [
+    {
+      "name": "field_1",
+      "label": "Resurser tillsammans kommentar.",
+      "type": "checkbox",
+      "required": true,
+      "options": [
+        "annat",
+        "vet ej",
+        "ja",
+        "kanske"
+      ],
+      "value": 2
+    }
+  ]
+}

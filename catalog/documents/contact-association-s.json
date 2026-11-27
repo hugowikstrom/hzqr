@@ -1,0 +1,54 @@
+{
+  "listName": "Associationkontakter",
+  "owner": "Per Andersson",
+  "updated": "2026-05-19",
+  "organisation": "Nattviken Teknik AB",
+  "type": "contact-association-s",
+  "contacts": [
+    {
+      "id": 2000,
+      "name": "Hugo Gustafsson",
+      "role": "Teknik",
+      "email": "hugo.gustafsson@example.se",
+      "phone": "+4670-412 51 59",
+      "city": "Luleå",
+      "preferred": false
+    },
+    {
+      "id": 2001,
+      "name": "Anna Jonsson",
+      "role": "Teknik",
+      "email": "anna.jonsson@example.se",
+      "phone": "+4671-641 73 95",
+      "city": "Bollnäs",
+      "preferred": true
+    },
+    {
+      "id": 2002,
+      "name": "Olof Olsson",
+      "role": "Ekonomi",
+      "email": "olof.olsson@example.se",
+      "phone": "+4679-383 37 61",
+      "city": "Bollnäs",
+      "preferred": true
+    },
+    {
+      "id": 2003,
+      "name": "Anna Holm",
+      "role": "Inköp",
+      "email": "anna.holm@example.se",
+      "phone": "+4678-194 39 71",
+      "city": "Härnösand",
+      "preferred": true
+    },
+    {
+      "id": 2004,
+      "name": "Maria Andersson",
+      "role": "VD",
+      "email": "maria.andersson@example.se",
+      "phone": "+4676-716 92 65",
+      "city": "Örnsköldsvik",
+      "preferred": false
+    }
+  ]
+}

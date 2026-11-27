@@ -1,0 +1,34 @@
+{
+  "invoiceNumber": "INV-2026-7978",
+  "kind": "export",
+  "issued": "2026-03-16",
+  "due": "2026-01-21",
+  "seller": {
+    "name": "Nattviken Teknik AB",
+    "orgNumber": "556677-8899",
+    "address": {
+      "street": "Nattviksgatan 56",
+      "zip": "871 31",
+      "city": "Härnösand"
+    }
+  },
+  "buyer": {
+    "name": "Emil Nilsson",
+    "address": {
+      "street": "Nattviksgatan 86",
+      "city": "Umeå"
+    }
+  },
+  "paymentTerms": "30 dagar netto",
+  "type": "invoice-export-xs",
+  "lines": [
+    {
+      "line": 1,
+      "description": "Installation feb",
+      "quantity": 38,
+      "unitPriceSek": 1170.29,
+      "vatRate": 25,
+      "accountCode": 3366
+    }
+  ]
+}

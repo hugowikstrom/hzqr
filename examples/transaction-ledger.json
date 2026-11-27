@@ -1,0 +1,2527 @@
+{
+  "fiscalYear": 2026,
+  "company": "Nattviken Teknik AB",
+  "currency": "SEK",
+  "entries": [
+    {
+      "voucher": "VB1000",
+      "date": "2026-01-27",
+      "description": "Möte möte kommentar leverans.",
+      "lines": [
+        {
+          "account": "1930 Bank",
+          "debitSek": 13892.73,
+          "creditSek": 0.0
+        },
+        {
+          "account": "2440 Leverantörsskulder",
+          "debitSek": 33638.3,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VC1001",
+      "date": "2026-11-18",
+      "description": "Ansvarig beslut sammanfattning ansvarig avstämning rapport.",
+      "lines": [
+        {
+          "account": "3010 Försäljning",
+          "debitSek": 28380.99,
+          "creditSek": 0.0
+        },
+        {
+          "account": "2440 Leverantörsskulder",
+          "debitSek": 38804.37,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VF1002",
+      "date": "2026-09-17",
+      "description": "Möte kvalitet projekt beslut beslut sammanfattning.",
+      "lines": [
+        {
+          "account": "2440 Leverantörsskulder",
+          "debitSek": 3937.5,
+          "creditSek": 0.0
+        },
+        {
+          "account": "5010 Lokalhyra",
+          "debitSek": 2761.45,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": false
+    },
+    {
+      "voucher": "VF1003",
+      "date": "2026-10-22",
+      "description": "Bilaga leverans sammanfattning granskning underlag tidplan tidplan.",
+      "lines": [
+        {
+          "account": "7510 Arbetsgivaravgifter",
+          "debitSek": 16327.59,
+          "creditSek": 0.0
+        },
+        {
+          "account": "4010 Inköp",
+          "debitSek": 41712.19,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VF1004",
+      "date": "2026-03-24",
+      "description": "Förslag projekt ansvarig arbete tidplan granskning.",
+      "lines": [
+        {
+          "account": "3010 Försäljning",
+          "debitSek": 39210.69,
+          "creditSek": 0.0
+        },
+        {
+          "account": "6210 Telefon",
+          "debitSek": 10777.31,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VF1005",
+      "date": "2026-05-04",
+      "description": "Underlag bilaga sammanfattning tillsammans leverans granskning arbete.",
+      "lines": [
+        {
+          "account": "1930 Bank",
+          "debitSek": 12110.9,
+          "creditSek": 0.0
+        },
+        {
+          "account": "5010 Lokalhyra",
+          "debitSek": 39922.77,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": false
+    },
+    {
+      "voucher": "VE1006",
+      "date": "2026-02-24",
+      "description": "Möte leverans rapport beslut leverans projekt.",
+      "lines": [
+        {
+          "account": "1930 Bank",
+          "debitSek": 36074.2,
+          "creditSek": 0.0
+        },
+        {
+          "account": "6210 Telefon",
+          "debitSek": 10486.17,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VC1007",
+      "date": "2026-06-25",
+      "description": "Kommentar status resurser möte bilaga.",
+      "lines": [
+        {
+          "account": "3010 Försäljning",
+          "debitSek": 33602.47,
+          "creditSek": 0.0
+        },
+        {
+          "account": "6210 Telefon",
+          "debitSek": 17842.13,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": false
+    },
+    {
+      "voucher": "VE1008",
+      "date": "2026-06-05",
+      "description": "Möte leverans förslag granskning kvalitet ansvarig ansvarig.",
+      "lines": [
+        {
+          "account": "2440 Leverantörsskulder",
+          "debitSek": 41677.74,
+          "creditSek": 0.0
+        },
+        {
+          "account": "1910 Kassa",
+          "debitSek": 35115.36,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VC1009",
+      "date": "2026-06-07",
+      "description": "Sammanfattning avstämning beslut åtgärd.",
+      "lines": [
+        {
+          "account": "2440 Leverantörsskulder",
+          "debitSek": 21426.12,
+          "creditSek": 0.0
+        },
+        {
+          "account": "3010 Försäljning",
+          "debitSek": 35857.8,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VB1010",
+      "date": "2026-08-25",
+      "description": "Projekt beslut ansvarig planering åtgärd tidplan bilaga.",
+      "lines": [
+        {
+          "account": "3010 Försäljning",
+          "debitSek": 792.97,
+          "creditSek": 0.0
+        },
+        {
+          "account": "6210 Telefon",
+          "debitSek": 13887.19,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VB1011",
+      "date": "2026-04-08",
+      "description": "Möte rapport leverans underlag resurser.",
+      "lines": [
+        {
+          "account": "1930 Bank",
+          "debitSek": 11169.54,
+          "creditSek": 0.0
+        },
+        {
+          "account": "6210 Telefon",
+          "debitSek": 11597.0,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": false
+    },
+    {
+      "voucher": "VC1012",
+      "date": "2026-01-16",
+      "description": "Planering ansvarig leverans.",
+      "lines": [
+        {
+          "account": "1930 Bank",
+          "debitSek": 30018.88,
+          "creditSek": 0.0
+        },
+        {
+          "account": "1930 Bank",
+          "debitSek": 28418.51,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": false
+    },
+    {
+      "voucher": "VD1013",
+      "date": "2026-01-24",
+      "description": "Avstämning planering kommentar möte uppföljning.",
+      "lines": [
+        {
+          "account": "1930 Bank",
+          "debitSek": 6498.96,
+          "creditSek": 0.0
+        },
+        {
+          "account": "4010 Inköp",
+          "debitSek": 3661.46,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": false
+    },
+    {
+      "voucher": "VD1014",
+      "date": "2026-09-05",
+      "description": "Arbete beslut kvalitet åtgärd leverans sammanfattning åtgärd.",
+      "lines": [
+        {
+          "account": "3010 Försäljning",
+          "debitSek": 8127.5,
+          "creditSek": 0.0
+        },
+        {
+          "account": "3010 Försäljning",
+          "debitSek": 14487.29,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VC1015",
+      "date": "2026-10-16",
+      "description": "Underlag granskning möte kvalitet leverans kvalitet förslag.",
+      "lines": [
+        {
+          "account": "2440 Leverantörsskulder",
+          "debitSek": 13243.31,
+          "creditSek": 0.0
+        },
+        {
+          "account": "2440 Leverantörsskulder",
+          "debitSek": 39551.74,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VF1016",
+      "date": "2026-08-18",
+      "description": "Underlag planering avstämning underlag.",
+      "lines": [
+        {
+          "account": "5010 Lokalhyra",
+          "debitSek": 25720.23,
+          "creditSek": 0.0
+        },
+        {
+          "account": "4010 Inköp",
+          "debitSek": 35738.02,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": false
+    },
+    {
+      "voucher": "VE1017",
+      "date": "2026-02-25",
+      "description": "Underlag bilaga möte planering åtgärd.",
+      "lines": [
+        {
+          "account": "6210 Telefon",
+          "debitSek": 24538.8,
+          "creditSek": 0.0
+        },
+        {
+          "account": "7510 Arbetsgivaravgifter",
+          "debitSek": 15869.43,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VB1018",
+      "date": "2026-09-20",
+      "description": "Kommentar planering kvalitet.",
+      "lines": [
+        {
+          "account": "4010 Inköp",
+          "debitSek": 37441.73,
+          "creditSek": 0.0
+        },
+        {
+          "account": "6210 Telefon",
+          "debitSek": 19420.15,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VF1019",
+      "date": "2026-06-13",
+      "description": "Granskning tidplan arbete kvalitet arbete.",
+      "lines": [
+        {
+          "account": "3010 Försäljning",
+          "debitSek": 25494.28,
+          "creditSek": 0.0
+        },
+        {
+          "account": "5010 Lokalhyra",
+          "debitSek": 23679.14,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VC1020",
+      "date": "2026-05-07",
+      "description": "Kvalitet sammanfattning arbete.",
+      "lines": [
+        {
+          "account": "5010 Lokalhyra",
+          "debitSek": 1625.37,
+          "creditSek": 0.0
+        },
+        {
+          "account": "7510 Arbetsgivaravgifter",
+          "debitSek": 29354.8,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VE1021",
+      "date": "2026-04-03",
+      "description": "Beslut uppföljning möte tidplan sammanfattning förslag.",
+      "lines": [
+        {
+          "account": "5010 Lokalhyra",
+          "debitSek": 36802.85,
+          "creditSek": 0.0
+        },
+        {
+          "account": "4010 Inköp",
+          "debitSek": 33825.93,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VB1022",
+      "date": "2026-06-16",
+      "description": "Ansvarig granskning förslag bilaga tillsammans åtgärd.",
+      "lines": [
+        {
+          "account": "2440 Leverantörsskulder",
+          "debitSek": 20242.01,
+          "creditSek": 0.0
+        },
+        {
+          "account": "1910 Kassa",
+          "debitSek": 40587.63,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": false
+    },
+    {
+      "voucher": "VB1023",
+      "date": "2026-05-21",
+      "description": "Kvalitet avstämning uppföljning.",
+      "lines": [
+        {
+          "account": "7510 Arbetsgivaravgifter",
+          "debitSek": 33717.52,
+          "creditSek": 0.0
+        },
+        {
+          "account": "7510 Arbetsgivaravgifter",
+          "debitSek": 37903.97,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VD1024",
+      "date": "2026-10-04",
+      "description": "Bilaga tidplan leverans.",
+      "lines": [
+        {
+          "account": "5010 Lokalhyra",
+          "debitSek": 2933.86,
+          "creditSek": 0.0
+        },
+        {
+          "account": "4010 Inköp",
+          "debitSek": 16677.26,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VE1025",
+      "date": "2026-03-12",
+      "description": "Granskning planering tidplan.",
+      "lines": [
+        {
+          "account": "2440 Leverantörsskulder",
+          "debitSek": 25649.76,
+          "creditSek": 0.0
+        },
+        {
+          "account": "6210 Telefon",
+          "debitSek": 19435.25,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VE1026",
+      "date": "2026-06-22",
+      "description": "Bilaga underlag uppföljning planering ansvarig.",
+      "lines": [
+        {
+          "account": "4010 Inköp",
+          "debitSek": 21852.47,
+          "creditSek": 0.0
+        },
+        {
+          "account": "1910 Kassa",
+          "debitSek": 23057.3,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VF1027",
+      "date": "2026-08-03",
+      "description": "Möte möte bilaga förslag status avstämning bilaga.",
+      "lines": [
+        {
+          "account": "7510 Arbetsgivaravgifter",
+          "debitSek": 31280.85,
+          "creditSek": 0.0
+        },
+        {
+          "account": "2440 Leverantörsskulder",
+          "debitSek": 8685.43,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VD1028",
+      "date": "2026-06-15",
+      "description": "Kvalitet resurser tillsammans underlag.",
+      "lines": [
+        {
+          "account": "4010 Inköp",
+          "debitSek": 3015.18,
+          "creditSek": 0.0
+        },
+        {
+          "account": "3010 Försäljning",
+          "debitSek": 33996.11,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": false
+    },
+    {
+      "voucher": "VF1029",
+      "date": "2026-03-16",
+      "description": "Kommentar arbete förslag möte projekt ansvarig.",
+      "lines": [
+        {
+          "account": "7510 Arbetsgivaravgifter",
+          "debitSek": 18073.96,
+          "creditSek": 0.0
+        },
+        {
+          "account": "5010 Lokalhyra",
+          "debitSek": 4749.21,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VD1030",
+      "date": "2026-01-03",
+      "description": "Åtgärd kommentar sammanfattning bilaga.",
+      "lines": [
+        {
+          "account": "1910 Kassa",
+          "debitSek": 28077.22,
+          "creditSek": 0.0
+        },
+        {
+          "account": "7510 Arbetsgivaravgifter",
+          "debitSek": 8016.56,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VF1031",
+      "date": "2026-01-18",
+      "description": "Status uppföljning åtgärd leverans möte.",
+      "lines": [
+        {
+          "account": "7510 Arbetsgivaravgifter",
+          "debitSek": 36359.43,
+          "creditSek": 0.0
+        },
+        {
+          "account": "2440 Leverantörsskulder",
+          "debitSek": 34298.03,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VE1032",
+      "date": "2026-11-11",
+      "description": "Ansvarig kommentar tillsammans.",
+      "lines": [
+        {
+          "account": "7510 Arbetsgivaravgifter",
+          "debitSek": 20141.56,
+          "creditSek": 0.0
+        },
+        {
+          "account": "6210 Telefon",
+          "debitSek": 39201.64,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VF1033",
+      "date": "2026-05-13",
+      "description": "Ansvarig bilaga resurser.",
+      "lines": [
+        {
+          "account": "5010 Lokalhyra",
+          "debitSek": 27576.99,
+          "creditSek": 0.0
+        },
+        {
+          "account": "1930 Bank",
+          "debitSek": 13371.76,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VC1034",
+      "date": "2026-08-06",
+      "description": "Kvalitet resurser ansvarig status kommentar tidplan resurser.",
+      "lines": [
+        {
+          "account": "1910 Kassa",
+          "debitSek": 30078.24,
+          "creditSek": 0.0
+        },
+        {
+          "account": "2440 Leverantörsskulder",
+          "debitSek": 3722.99,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VF1035",
+      "date": "2026-03-24",
+      "description": "Granskning bilaga kvalitet möte.",
+      "lines": [
+        {
+          "account": "1910 Kassa",
+          "debitSek": 33842.4,
+          "creditSek": 0.0
+        },
+        {
+          "account": "4010 Inköp",
+          "debitSek": 1383.98,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VF1036",
+      "date": "2026-10-20",
+      "description": "Tillsammans planering rapport uppföljning arbete.",
+      "lines": [
+        {
+          "account": "5010 Lokalhyra",
+          "debitSek": 40867.99,
+          "creditSek": 0.0
+        },
+        {
+          "account": "1910 Kassa",
+          "debitSek": 4026.0,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": false
+    },
+    {
+      "voucher": "VB1037",
+      "date": "2026-11-17",
+      "description": "Tillsammans projekt rapport bilaga möte åtgärd.",
+      "lines": [
+        {
+          "account": "1930 Bank",
+          "debitSek": 18284.3,
+          "creditSek": 0.0
+        },
+        {
+          "account": "3010 Försäljning",
+          "debitSek": 26425.09,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VB1038",
+      "date": "2026-01-05",
+      "description": "Granskning kommentar tillsammans uppföljning.",
+      "lines": [
+        {
+          "account": "1930 Bank",
+          "debitSek": 29366.65,
+          "creditSek": 0.0
+        },
+        {
+          "account": "7510 Arbetsgivaravgifter",
+          "debitSek": 6855.37,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VE1039",
+      "date": "2026-01-26",
+      "description": "Uppföljning kommentar resurser status leverans arbete.",
+      "lines": [
+        {
+          "account": "1910 Kassa",
+          "debitSek": 22091.3,
+          "creditSek": 0.0
+        },
+        {
+          "account": "6210 Telefon",
+          "debitSek": 25008.14,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": false
+    },
+    {
+      "voucher": "VB1040",
+      "date": "2026-02-04",
+      "description": "Rapport möte leverans granskning status tillsammans.",
+      "lines": [
+        {
+          "account": "2440 Leverantörsskulder",
+          "debitSek": 13218.73,
+          "creditSek": 0.0
+        },
+        {
+          "account": "6210 Telefon",
+          "debitSek": 12037.27,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VA1041",
+      "date": "2026-01-26",
+      "description": "Förslag avstämning ansvarig ansvarig.",
+      "lines": [
+        {
+          "account": "2440 Leverantörsskulder",
+          "debitSek": 11954.9,
+          "creditSek": 0.0
+        },
+        {
+          "account": "3010 Försäljning",
+          "debitSek": 41855.07,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VF1042",
+      "date": "2026-10-11",
+      "description": "Ansvarig arbete tidplan ansvarig beslut resurser åtgärd.",
+      "lines": [
+        {
+          "account": "6210 Telefon",
+          "debitSek": 19987.51,
+          "creditSek": 0.0
+        },
+        {
+          "account": "3010 Försäljning",
+          "debitSek": 28170.36,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": false
+    },
+    {
+      "voucher": "VC1043",
+      "date": "2026-06-15",
+      "description": "Tidplan möte förslag.",
+      "lines": [
+        {
+          "account": "1930 Bank",
+          "debitSek": 35579.35,
+          "creditSek": 0.0
+        },
+        {
+          "account": "1930 Bank",
+          "debitSek": 18718.81,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VE1044",
+      "date": "2026-03-10",
+      "description": "Arbete beslut möte bilaga.",
+      "lines": [
+        {
+          "account": "7510 Arbetsgivaravgifter",
+          "debitSek": 10876.78,
+          "creditSek": 0.0
+        },
+        {
+          "account": "4010 Inköp",
+          "debitSek": 1528.09,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": false
+    },
+    {
+      "voucher": "VD1045",
+      "date": "2026-01-26",
+      "description": "Förslag tidplan tidplan åtgärd projekt projekt bilaga.",
+      "lines": [
+        {
+          "account": "1910 Kassa",
+          "debitSek": 35636.87,
+          "creditSek": 0.0
+        },
+        {
+          "account": "3010 Försäljning",
+          "debitSek": 12724.89,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": false
+    },
+    {
+      "voucher": "VA1046",
+      "date": "2026-03-08",
+      "description": "Tidplan bilaga uppföljning granskning uppföljning resurser.",
+      "lines": [
+        {
+          "account": "7510 Arbetsgivaravgifter",
+          "debitSek": 2508.6,
+          "creditSek": 0.0
+        },
+        {
+          "account": "2440 Leverantörsskulder",
+          "debitSek": 25535.04,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": false
+    },
+    {
+      "voucher": "VD1047",
+      "date": "2026-04-05",
+      "description": "Kommentar tidplan rapport.",
+      "lines": [
+        {
+          "account": "7510 Arbetsgivaravgifter",
+          "debitSek": 3613.75,
+          "creditSek": 0.0
+        },
+        {
+          "account": "4010 Inköp",
+          "debitSek": 37501.11,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VF1048",
+      "date": "2026-08-27",
+      "description": "Åtgärd ansvarig status.",
+      "lines": [
+        {
+          "account": "1910 Kassa",
+          "debitSek": 25153.26,
+          "creditSek": 0.0
+        },
+        {
+          "account": "4010 Inköp",
+          "debitSek": 12803.45,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VC1049",
+      "date": "2026-01-08",
+      "description": "Rapport kvalitet beslut leverans planering beslut.",
+      "lines": [
+        {
+          "account": "2440 Leverantörsskulder",
+          "debitSek": 16168.12,
+          "creditSek": 0.0
+        },
+        {
+          "account": "5010 Lokalhyra",
+          "debitSek": 19742.48,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VE1050",
+      "date": "2026-10-11",
+      "description": "Möte beslut beslut beslut.",
+      "lines": [
+        {
+          "account": "1930 Bank",
+          "debitSek": 4432.71,
+          "creditSek": 0.0
+        },
+        {
+          "account": "1930 Bank",
+          "debitSek": 28766.34,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VB1051",
+      "date": "2026-04-03",
+      "description": "Beslut avstämning tidplan sammanfattning planering.",
+      "lines": [
+        {
+          "account": "6210 Telefon",
+          "debitSek": 23068.06,
+          "creditSek": 0.0
+        },
+        {
+          "account": "6210 Telefon",
+          "debitSek": 2541.09,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VE1052",
+      "date": "2026-01-26",
+      "description": "Granskning förslag tillsammans.",
+      "lines": [
+        {
+          "account": "4010 Inköp",
+          "debitSek": 6231.77,
+          "creditSek": 0.0
+        },
+        {
+          "account": "5010 Lokalhyra",
+          "debitSek": 38010.34,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VC1053",
+      "date": "2026-01-01",
+      "description": "Tillsammans tidplan avstämning projekt.",
+      "lines": [
+        {
+          "account": "2440 Leverantörsskulder",
+          "debitSek": 18107.98,
+          "creditSek": 0.0
+        },
+        {
+          "account": "6210 Telefon",
+          "debitSek": 14214.11,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VE1054",
+      "date": "2026-05-09",
+      "description": "Åtgärd ansvarig ansvarig.",
+      "lines": [
+        {
+          "account": "1910 Kassa",
+          "debitSek": 8794.6,
+          "creditSek": 0.0
+        },
+        {
+          "account": "4010 Inköp",
+          "debitSek": 37574.93,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VA1055",
+      "date": "2026-05-03",
+      "description": "Tillsammans status tillsammans förslag.",
+      "lines": [
+        {
+          "account": "5010 Lokalhyra",
+          "debitSek": 18439.05,
+          "creditSek": 0.0
+        },
+        {
+          "account": "1910 Kassa",
+          "debitSek": 21100.82,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VD1056",
+      "date": "2026-09-05",
+      "description": "Kvalitet arbete arbete kommentar kommentar kommentar.",
+      "lines": [
+        {
+          "account": "3010 Försäljning",
+          "debitSek": 3790.98,
+          "creditSek": 0.0
+        },
+        {
+          "account": "7510 Arbetsgivaravgifter",
+          "debitSek": 22792.84,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VB1057",
+      "date": "2026-09-13",
+      "description": "Resurser rapport förslag avstämning.",
+      "lines": [
+        {
+          "account": "4010 Inköp",
+          "debitSek": 4537.24,
+          "creditSek": 0.0
+        },
+        {
+          "account": "6210 Telefon",
+          "debitSek": 26618.86,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VD1058",
+      "date": "2026-04-01",
+      "description": "Ansvarig granskning projekt tidplan.",
+      "lines": [
+        {
+          "account": "6210 Telefon",
+          "debitSek": 17752.41,
+          "creditSek": 0.0
+        },
+        {
+          "account": "5010 Lokalhyra",
+          "debitSek": 16359.37,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VB1059",
+      "date": "2026-02-02",
+      "description": "Möte granskning arbete arbete.",
+      "lines": [
+        {
+          "account": "3010 Försäljning",
+          "debitSek": 34591.12,
+          "creditSek": 0.0
+        },
+        {
+          "account": "5010 Lokalhyra",
+          "debitSek": 6679.23,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VF1060",
+      "date": "2026-01-28",
+      "description": "Status underlag arbete åtgärd avstämning kvalitet.",
+      "lines": [
+        {
+          "account": "5010 Lokalhyra",
+          "debitSek": 27465.38,
+          "creditSek": 0.0
+        },
+        {
+          "account": "1930 Bank",
+          "debitSek": 18478.53,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": false
+    },
+    {
+      "voucher": "VE1061",
+      "date": "2026-10-05",
+      "description": "Kvalitet uppföljning sammanfattning tillsammans förslag leverans.",
+      "lines": [
+        {
+          "account": "7510 Arbetsgivaravgifter",
+          "debitSek": 2.84,
+          "creditSek": 0.0
+        },
+        {
+          "account": "1930 Bank",
+          "debitSek": 40327.76,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VC1062",
+      "date": "2026-12-23",
+      "description": "Beslut status underlag resurser status.",
+      "lines": [
+        {
+          "account": "1930 Bank",
+          "debitSek": 14526.38,
+          "creditSek": 0.0
+        },
+        {
+          "account": "2440 Leverantörsskulder",
+          "debitSek": 25298.29,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": false
+    },
+    {
+      "voucher": "VA1063",
+      "date": "2026-09-02",
+      "description": "Kvalitet tidplan status.",
+      "lines": [
+        {
+          "account": "1930 Bank",
+          "debitSek": 38255.78,
+          "creditSek": 0.0
+        },
+        {
+          "account": "4010 Inköp",
+          "debitSek": 1119.24,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VE1064",
+      "date": "2026-03-19",
+      "description": "Kvalitet åtgärd bilaga tidplan uppföljning.",
+      "lines": [
+        {
+          "account": "1930 Bank",
+          "debitSek": 20484.85,
+          "creditSek": 0.0
+        },
+        {
+          "account": "5010 Lokalhyra",
+          "debitSek": 22784.87,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": false
+    },
+    {
+      "voucher": "VA1065",
+      "date": "2026-07-28",
+      "description": "Åtgärd tillsammans möte möte underlag åtgärd rapport.",
+      "lines": [
+        {
+          "account": "1910 Kassa",
+          "debitSek": 19155.91,
+          "creditSek": 0.0
+        },
+        {
+          "account": "1930 Bank",
+          "debitSek": 7408.04,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VB1066",
+      "date": "2026-11-26",
+      "description": "Granskning ansvarig planering bilaga.",
+      "lines": [
+        {
+          "account": "3010 Försäljning",
+          "debitSek": 8278.56,
+          "creditSek": 0.0
+        },
+        {
+          "account": "7510 Arbetsgivaravgifter",
+          "debitSek": 22725.26,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VE1067",
+      "date": "2026-11-12",
+      "description": "Bilaga avstämning projekt granskning.",
+      "lines": [
+        {
+          "account": "2440 Leverantörsskulder",
+          "debitSek": 27553.84,
+          "creditSek": 0.0
+        },
+        {
+          "account": "2440 Leverantörsskulder",
+          "debitSek": 27851.56,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VF1068",
+      "date": "2026-07-21",
+      "description": "Kvalitet tillsammans arbete projekt sammanfattning tidplan sammanfattning.",
+      "lines": [
+        {
+          "account": "1930 Bank",
+          "debitSek": 33537.13,
+          "creditSek": 0.0
+        },
+        {
+          "account": "5010 Lokalhyra",
+          "debitSek": 16719.28,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VC1069",
+      "date": "2026-04-10",
+      "description": "Kommentar tillsammans ansvarig bilaga avstämning.",
+      "lines": [
+        {
+          "account": "7510 Arbetsgivaravgifter",
+          "debitSek": 8095.24,
+          "creditSek": 0.0
+        },
+        {
+          "account": "5010 Lokalhyra",
+          "debitSek": 2510.49,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": false
+    },
+    {
+      "voucher": "VF1070",
+      "date": "2026-04-07",
+      "description": "Förslag ansvarig arbete sammanfattning granskning.",
+      "lines": [
+        {
+          "account": "1930 Bank",
+          "debitSek": 29429.72,
+          "creditSek": 0.0
+        },
+        {
+          "account": "2440 Leverantörsskulder",
+          "debitSek": 31133.2,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VC1071",
+      "date": "2026-03-09",
+      "description": "Åtgärd rapport status kommentar status bilaga projekt.",
+      "lines": [
+        {
+          "account": "5010 Lokalhyra",
+          "debitSek": 28359.51,
+          "creditSek": 0.0
+        },
+        {
+          "account": "3010 Försäljning",
+          "debitSek": 29562.31,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": false
+    },
+    {
+      "voucher": "VD1072",
+      "date": "2026-09-22",
+      "description": "Förslag granskning arbete tillsammans tidplan resurser leverans.",
+      "lines": [
+        {
+          "account": "5010 Lokalhyra",
+          "debitSek": 38141.04,
+          "creditSek": 0.0
+        },
+        {
+          "account": "1930 Bank",
+          "debitSek": 3051.95,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": false
+    },
+    {
+      "voucher": "VE1073",
+      "date": "2026-03-06",
+      "description": "Rapport tidplan tidplan planering tillsammans tillsammans rapport.",
+      "lines": [
+        {
+          "account": "1930 Bank",
+          "debitSek": 8071.82,
+          "creditSek": 0.0
+        },
+        {
+          "account": "6210 Telefon",
+          "debitSek": 25358.66,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": false
+    },
+    {
+      "voucher": "VD1074",
+      "date": "2026-08-18",
+      "description": "Förslag möte bilaga tidplan resurser avstämning.",
+      "lines": [
+        {
+          "account": "1930 Bank",
+          "debitSek": 11249.9,
+          "creditSek": 0.0
+        },
+        {
+          "account": "3010 Försäljning",
+          "debitSek": 35668.84,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VA1075",
+      "date": "2026-09-25",
+      "description": "Resurser projekt avstämning.",
+      "lines": [
+        {
+          "account": "4010 Inköp",
+          "debitSek": 14062.14,
+          "creditSek": 0.0
+        },
+        {
+          "account": "2440 Leverantörsskulder",
+          "debitSek": 35844.07,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": false
+    },
+    {
+      "voucher": "VF1076",
+      "date": "2026-07-12",
+      "description": "Leverans sammanfattning projekt.",
+      "lines": [
+        {
+          "account": "5010 Lokalhyra",
+          "debitSek": 11863.6,
+          "creditSek": 0.0
+        },
+        {
+          "account": "3010 Försäljning",
+          "debitSek": 29001.42,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VF1077",
+      "date": "2026-11-05",
+      "description": "Arbete leverans projekt arbete bilaga.",
+      "lines": [
+        {
+          "account": "1930 Bank",
+          "debitSek": 24833.97,
+          "creditSek": 0.0
+        },
+        {
+          "account": "5010 Lokalhyra",
+          "debitSek": 9584.1,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": false
+    },
+    {
+      "voucher": "VE1078",
+      "date": "2026-11-06",
+      "description": "Sammanfattning beslut tidplan.",
+      "lines": [
+        {
+          "account": "5010 Lokalhyra",
+          "debitSek": 9317.07,
+          "creditSek": 0.0
+        },
+        {
+          "account": "3010 Försäljning",
+          "debitSek": 3384.3,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": false
+    },
+    {
+      "voucher": "VD1079",
+      "date": "2026-05-13",
+      "description": "Avstämning planering resurser.",
+      "lines": [
+        {
+          "account": "1910 Kassa",
+          "debitSek": 29834.63,
+          "creditSek": 0.0
+        },
+        {
+          "account": "3010 Försäljning",
+          "debitSek": 1748.73,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VF1080",
+      "date": "2026-08-27",
+      "description": "Underlag kvalitet bilaga projekt.",
+      "lines": [
+        {
+          "account": "1930 Bank",
+          "debitSek": 8118.44,
+          "creditSek": 0.0
+        },
+        {
+          "account": "2440 Leverantörsskulder",
+          "debitSek": 7283.47,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VC1081",
+      "date": "2026-06-12",
+      "description": "Rapport planering kommentar uppföljning sammanfattning.",
+      "lines": [
+        {
+          "account": "1910 Kassa",
+          "debitSek": 14981.11,
+          "creditSek": 0.0
+        },
+        {
+          "account": "7510 Arbetsgivaravgifter",
+          "debitSek": 18676.43,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VB1082",
+      "date": "2026-05-19",
+      "description": "Underlag granskning beslut planering avstämning sammanfattning.",
+      "lines": [
+        {
+          "account": "6210 Telefon",
+          "debitSek": 24973.26,
+          "creditSek": 0.0
+        },
+        {
+          "account": "5010 Lokalhyra",
+          "debitSek": 12988.7,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": false
+    },
+    {
+      "voucher": "VE1083",
+      "date": "2026-05-26",
+      "description": "Tillsammans underlag uppföljning resurser arbete avstämning.",
+      "lines": [
+        {
+          "account": "3010 Försäljning",
+          "debitSek": 1179.35,
+          "creditSek": 0.0
+        },
+        {
+          "account": "4010 Inköp",
+          "debitSek": 30591.63,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VB1084",
+      "date": "2026-01-21",
+      "description": "Planering avstämning ansvarig.",
+      "lines": [
+        {
+          "account": "3010 Försäljning",
+          "debitSek": 39030.46,
+          "creditSek": 0.0
+        },
+        {
+          "account": "4010 Inköp",
+          "debitSek": 9429.65,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VA1085",
+      "date": "2026-04-21",
+      "description": "Förslag rapport granskning granskning.",
+      "lines": [
+        {
+          "account": "7510 Arbetsgivaravgifter",
+          "debitSek": 40262.45,
+          "creditSek": 0.0
+        },
+        {
+          "account": "1930 Bank",
+          "debitSek": 21919.46,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VE1086",
+      "date": "2026-08-23",
+      "description": "Förslag åtgärd förslag status underlag möte.",
+      "lines": [
+        {
+          "account": "5010 Lokalhyra",
+          "debitSek": 17123.77,
+          "creditSek": 0.0
+        },
+        {
+          "account": "2440 Leverantörsskulder",
+          "debitSek": 5728.91,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VE1087",
+      "date": "2026-04-16",
+      "description": "Status sammanfattning kommentar.",
+      "lines": [
+        {
+          "account": "7510 Arbetsgivaravgifter",
+          "debitSek": 15145.02,
+          "creditSek": 0.0
+        },
+        {
+          "account": "7510 Arbetsgivaravgifter",
+          "debitSek": 35356.54,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VB1088",
+      "date": "2026-03-25",
+      "description": "Möte status bilaga planering uppföljning.",
+      "lines": [
+        {
+          "account": "7510 Arbetsgivaravgifter",
+          "debitSek": 8791.15,
+          "creditSek": 0.0
+        },
+        {
+          "account": "6210 Telefon",
+          "debitSek": 13895.31,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": false
+    },
+    {
+      "voucher": "VC1089",
+      "date": "2026-01-23",
+      "description": "Åtgärd åtgärd kommentar.",
+      "lines": [
+        {
+          "account": "7510 Arbetsgivaravgifter",
+          "debitSek": 14040.52,
+          "creditSek": 0.0
+        },
+        {
+          "account": "1930 Bank",
+          "debitSek": 36176.25,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VC1090",
+      "date": "2026-10-21",
+      "description": "Möte uppföljning möte tidplan.",
+      "lines": [
+        {
+          "account": "1910 Kassa",
+          "debitSek": 14131.73,
+          "creditSek": 0.0
+        },
+        {
+          "account": "6210 Telefon",
+          "debitSek": 35264.74,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VF1091",
+      "date": "2026-03-09",
+      "description": "Förslag projekt planering kvalitet.",
+      "lines": [
+        {
+          "account": "1910 Kassa",
+          "debitSek": 30563.9,
+          "creditSek": 0.0
+        },
+        {
+          "account": "1910 Kassa",
+          "debitSek": 34423.37,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VE1092",
+      "date": "2026-03-03",
+      "description": "Möte avstämning uppföljning status.",
+      "lines": [
+        {
+          "account": "7510 Arbetsgivaravgifter",
+          "debitSek": 709.95,
+          "creditSek": 0.0
+        },
+        {
+          "account": "5010 Lokalhyra",
+          "debitSek": 35167.23,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VE1093",
+      "date": "2026-11-27",
+      "description": "Uppföljning uppföljning beslut möte.",
+      "lines": [
+        {
+          "account": "1930 Bank",
+          "debitSek": 7910.09,
+          "creditSek": 0.0
+        },
+        {
+          "account": "2440 Leverantörsskulder",
+          "debitSek": 41944.78,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VF1094",
+      "date": "2026-02-21",
+      "description": "Förslag planering rapport tidplan underlag.",
+      "lines": [
+        {
+          "account": "7510 Arbetsgivaravgifter",
+          "debitSek": 18076.54,
+          "creditSek": 0.0
+        },
+        {
+          "account": "2440 Leverantörsskulder",
+          "debitSek": 2518.03,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VF1095",
+      "date": "2026-04-18",
+      "description": "Bilaga ansvarig uppföljning sammanfattning arbete tillsammans rapport.",
+      "lines": [
+        {
+          "account": "3010 Försäljning",
+          "debitSek": 5158.18,
+          "creditSek": 0.0
+        },
+        {
+          "account": "6210 Telefon",
+          "debitSek": 2004.51,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VD1096",
+      "date": "2026-12-15",
+      "description": "Tidplan arbete förslag resurser arbete.",
+      "lines": [
+        {
+          "account": "3010 Försäljning",
+          "debitSek": 27493.33,
+          "creditSek": 0.0
+        },
+        {
+          "account": "1930 Bank",
+          "debitSek": 38649.95,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VC1097",
+      "date": "2026-03-21",
+      "description": "Ansvarig tillsammans tidplan förslag rapport förslag projekt.",
+      "lines": [
+        {
+          "account": "5010 Lokalhyra",
+          "debitSek": 9981.07,
+          "creditSek": 0.0
+        },
+        {
+          "account": "5010 Lokalhyra",
+          "debitSek": 17273.35,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VE1098",
+      "date": "2026-04-28",
+      "description": "Förslag avstämning status åtgärd rapport bilaga åtgärd.",
+      "lines": [
+        {
+          "account": "1910 Kassa",
+          "debitSek": 19403.55,
+          "creditSek": 0.0
+        },
+        {
+          "account": "5010 Lokalhyra",
+          "debitSek": 38740.55,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VB1099",
+      "date": "2026-07-23",
+      "description": "Resurser arbete åtgärd leverans leverans.",
+      "lines": [
+        {
+          "account": "7510 Arbetsgivaravgifter",
+          "debitSek": 24687.86,
+          "creditSek": 0.0
+        },
+        {
+          "account": "1910 Kassa",
+          "debitSek": 13391.73,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VE1100",
+      "date": "2026-06-15",
+      "description": "Åtgärd granskning status planering bilaga avstämning.",
+      "lines": [
+        {
+          "account": "1910 Kassa",
+          "debitSek": 10671.01,
+          "creditSek": 0.0
+        },
+        {
+          "account": "6210 Telefon",
+          "debitSek": 31887.92,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VD1101",
+      "date": "2026-03-14",
+      "description": "Bilaga status resurser möte resurser arbete.",
+      "lines": [
+        {
+          "account": "1930 Bank",
+          "debitSek": 40982.79,
+          "creditSek": 0.0
+        },
+        {
+          "account": "7510 Arbetsgivaravgifter",
+          "debitSek": 13247.79,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VE1102",
+      "date": "2026-01-01",
+      "description": "Kommentar resurser kommentar avstämning.",
+      "lines": [
+        {
+          "account": "3010 Försäljning",
+          "debitSek": 5337.38,
+          "creditSek": 0.0
+        },
+        {
+          "account": "6210 Telefon",
+          "debitSek": 14127.62,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": false
+    },
+    {
+      "voucher": "VE1103",
+      "date": "2026-01-17",
+      "description": "Beslut granskning sammanfattning underlag arbete avstämning.",
+      "lines": [
+        {
+          "account": "7510 Arbetsgivaravgifter",
+          "debitSek": 41133.51,
+          "creditSek": 0.0
+        },
+        {
+          "account": "5010 Lokalhyra",
+          "debitSek": 4022.1,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VF1104",
+      "date": "2026-03-15",
+      "description": "Arbete tillsammans planering sammanfattning kommentar resurser.",
+      "lines": [
+        {
+          "account": "5010 Lokalhyra",
+          "debitSek": 13646.61,
+          "creditSek": 0.0
+        },
+        {
+          "account": "4010 Inköp",
+          "debitSek": 18865.45,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": false
+    },
+    {
+      "voucher": "VF1105",
+      "date": "2026-10-07",
+      "description": "Bilaga beslut leverans.",
+      "lines": [
+        {
+          "account": "2440 Leverantörsskulder",
+          "debitSek": 26310.79,
+          "creditSek": 0.0
+        },
+        {
+          "account": "5010 Lokalhyra",
+          "debitSek": 25272.15,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": false
+    },
+    {
+      "voucher": "VC1106",
+      "date": "2026-05-27",
+      "description": "Kvalitet planering kommentar underlag beslut möte underlag.",
+      "lines": [
+        {
+          "account": "3010 Försäljning",
+          "debitSek": 25471.03,
+          "creditSek": 0.0
+        },
+        {
+          "account": "4010 Inköp",
+          "debitSek": 32177.82,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VF1107",
+      "date": "2026-03-04",
+      "description": "Uppföljning tillsammans förslag förslag.",
+      "lines": [
+        {
+          "account": "3010 Försäljning",
+          "debitSek": 17201.66,
+          "creditSek": 0.0
+        },
+        {
+          "account": "2440 Leverantörsskulder",
+          "debitSek": 8769.76,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": false
+    },
+    {
+      "voucher": "VE1108",
+      "date": "2026-11-16",
+      "description": "Arbete planering granskning kommentar.",
+      "lines": [
+        {
+          "account": "6210 Telefon",
+          "debitSek": 34011.28,
+          "creditSek": 0.0
+        },
+        {
+          "account": "1910 Kassa",
+          "debitSek": 14317.34,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VC1109",
+      "date": "2026-12-07",
+      "description": "Projekt projekt uppföljning rapport bilaga projekt projekt.",
+      "lines": [
+        {
+          "account": "5010 Lokalhyra",
+          "debitSek": 1320.56,
+          "creditSek": 0.0
+        },
+        {
+          "account": "3010 Försäljning",
+          "debitSek": 19459.17,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": false
+    },
+    {
+      "voucher": "VE1110",
+      "date": "2026-12-05",
+      "description": "Beslut tidplan åtgärd tillsammans.",
+      "lines": [
+        {
+          "account": "1930 Bank",
+          "debitSek": 23998.82,
+          "creditSek": 0.0
+        },
+        {
+          "account": "2440 Leverantörsskulder",
+          "debitSek": 14221.59,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": false
+    },
+    {
+      "voucher": "VA1111",
+      "date": "2026-04-28",
+      "description": "Status bilaga förslag projekt arbete status.",
+      "lines": [
+        {
+          "account": "2440 Leverantörsskulder",
+          "debitSek": 33083.84,
+          "creditSek": 0.0
+        },
+        {
+          "account": "6210 Telefon",
+          "debitSek": 26622.72,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VE1112",
+      "date": "2026-08-04",
+      "description": "Kvalitet planering ansvarig ansvarig status planering.",
+      "lines": [
+        {
+          "account": "6210 Telefon",
+          "debitSek": 19086.58,
+          "creditSek": 0.0
+        },
+        {
+          "account": "3010 Försäljning",
+          "debitSek": 20844.54,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VD1113",
+      "date": "2026-03-19",
+      "description": "Tillsammans bilaga bilaga.",
+      "lines": [
+        {
+          "account": "3010 Försäljning",
+          "debitSek": 7654.64,
+          "creditSek": 0.0
+        },
+        {
+          "account": "7510 Arbetsgivaravgifter",
+          "debitSek": 23300.01,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VA1114",
+      "date": "2026-06-16",
+      "description": "Bilaga ansvarig underlag kommentar beslut.",
+      "lines": [
+        {
+          "account": "4010 Inköp",
+          "debitSek": 16915.83,
+          "creditSek": 0.0
+        },
+        {
+          "account": "3010 Försäljning",
+          "debitSek": 23556.79,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": false
+    },
+    {
+      "voucher": "VD1115",
+      "date": "2026-01-23",
+      "description": "Projekt tillsammans tillsammans avstämning leverans status.",
+      "lines": [
+        {
+          "account": "6210 Telefon",
+          "debitSek": 22993.85,
+          "creditSek": 0.0
+        },
+        {
+          "account": "6210 Telefon",
+          "debitSek": 31538.8,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VC1116",
+      "date": "2026-04-15",
+      "description": "Status granskning arbete kvalitet underlag uppföljning leverans.",
+      "lines": [
+        {
+          "account": "3010 Försäljning",
+          "debitSek": 26400.01,
+          "creditSek": 0.0
+        },
+        {
+          "account": "2440 Leverantörsskulder",
+          "debitSek": 11829.02,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VD1117",
+      "date": "2026-09-22",
+      "description": "Uppföljning planering bilaga.",
+      "lines": [
+        {
+          "account": "7510 Arbetsgivaravgifter",
+          "debitSek": 27834.72,
+          "creditSek": 0.0
+        },
+        {
+          "account": "1930 Bank",
+          "debitSek": 17404.55,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VA1118",
+      "date": "2026-04-12",
+      "description": "Tidplan rapport tillsammans rapport beslut.",
+      "lines": [
+        {
+          "account": "1930 Bank",
+          "debitSek": 5589.65,
+          "creditSek": 0.0
+        },
+        {
+          "account": "3010 Försäljning",
+          "debitSek": 34515.43,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": false
+    },
+    {
+      "voucher": "VB1119",
+      "date": "2026-04-25",
+      "description": "Planering planering kommentar tidplan sammanfattning tidplan.",
+      "lines": [
+        {
+          "account": "3010 Försäljning",
+          "debitSek": 22203.27,
+          "creditSek": 0.0
+        },
+        {
+          "account": "1910 Kassa",
+          "debitSek": 10413.8,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VA1120",
+      "date": "2026-10-27",
+      "description": "Bilaga leverans uppföljning projekt arbete sammanfattning rapport.",
+      "lines": [
+        {
+          "account": "5010 Lokalhyra",
+          "debitSek": 12718.38,
+          "creditSek": 0.0
+        },
+        {
+          "account": "1930 Bank",
+          "debitSek": 22034.65,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VD1121",
+      "date": "2026-03-25",
+      "description": "Ansvarig avstämning kvalitet kvalitet sammanfattning.",
+      "lines": [
+        {
+          "account": "1910 Kassa",
+          "debitSek": 14473.35,
+          "creditSek": 0.0
+        },
+        {
+          "account": "1930 Bank",
+          "debitSek": 3201.69,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": false
+    },
+    {
+      "voucher": "VD1122",
+      "date": "2026-10-11",
+      "description": "Leverans beslut möte uppföljning rapport arbete.",
+      "lines": [
+        {
+          "account": "1930 Bank",
+          "debitSek": 22313.23,
+          "creditSek": 0.0
+        },
+        {
+          "account": "1910 Kassa",
+          "debitSek": 22976.31,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VD1123",
+      "date": "2026-10-07",
+      "description": "Ansvarig underlag rapport uppföljning status planering kommentar.",
+      "lines": [
+        {
+          "account": "3010 Försäljning",
+          "debitSek": 3767.41,
+          "creditSek": 0.0
+        },
+        {
+          "account": "1930 Bank",
+          "debitSek": 19228.78,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VC1124",
+      "date": "2026-10-15",
+      "description": "Leverans förslag arbete.",
+      "lines": [
+        {
+          "account": "2440 Leverantörsskulder",
+          "debitSek": 26457.27,
+          "creditSek": 0.0
+        },
+        {
+          "account": "3010 Försäljning",
+          "debitSek": 25400.21,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": false
+    },
+    {
+      "voucher": "VC1125",
+      "date": "2026-03-08",
+      "description": "Projekt bilaga status resurser sammanfattning arbete resurser.",
+      "lines": [
+        {
+          "account": "7510 Arbetsgivaravgifter",
+          "debitSek": 7615.75,
+          "creditSek": 0.0
+        },
+        {
+          "account": "6210 Telefon",
+          "debitSek": 3903.81,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": false
+    },
+    {
+      "voucher": "VC1126",
+      "date": "2026-07-24",
+      "description": "Status status åtgärd underlag.",
+      "lines": [
+        {
+          "account": "3010 Försäljning",
+          "debitSek": 7031.01,
+          "creditSek": 0.0
+        },
+        {
+          "account": "4010 Inköp",
+          "debitSek": 33668.3,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VA1127",
+      "date": "2026-01-02",
+      "description": "Arbete projekt projekt status tillsammans.",
+      "lines": [
+        {
+          "account": "7510 Arbetsgivaravgifter",
+          "debitSek": 40944.2,
+          "creditSek": 0.0
+        },
+        {
+          "account": "1910 Kassa",
+          "debitSek": 10108.47,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VD1128",
+      "date": "2026-10-09",
+      "description": "Ansvarig åtgärd möte.",
+      "lines": [
+        {
+          "account": "7510 Arbetsgivaravgifter",
+          "debitSek": 30903.0,
+          "creditSek": 0.0
+        },
+        {
+          "account": "3010 Försäljning",
+          "debitSek": 34413.64,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": false
+    },
+    {
+      "voucher": "VA1129",
+      "date": "2026-09-27",
+      "description": "Sammanfattning planering leverans möte förslag projekt rapport.",
+      "lines": [
+        {
+          "account": "1930 Bank",
+          "debitSek": 32967.26,
+          "creditSek": 0.0
+        },
+        {
+          "account": "5010 Lokalhyra",
+          "debitSek": 1041.34,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": false
+    },
+    {
+      "voucher": "VF1130",
+      "date": "2026-04-23",
+      "description": "Status ansvarig resurser rapport resurser förslag arbete.",
+      "lines": [
+        {
+          "account": "6210 Telefon",
+          "debitSek": 34862.62,
+          "creditSek": 0.0
+        },
+        {
+          "account": "3010 Försäljning",
+          "debitSek": 10845.92,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VE1131",
+      "date": "2026-12-02",
+      "description": "Arbete förslag bilaga.",
+      "lines": [
+        {
+          "account": "4010 Inköp",
+          "debitSek": 28329.79,
+          "creditSek": 0.0
+        },
+        {
+          "account": "3010 Försäljning",
+          "debitSek": 1434.71,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VA1132",
+      "date": "2026-03-18",
+      "description": "Åtgärd planering förslag kommentar kvalitet.",
+      "lines": [
+        {
+          "account": "1930 Bank",
+          "debitSek": 16621.24,
+          "creditSek": 0.0
+        },
+        {
+          "account": "5010 Lokalhyra",
+          "debitSek": 7453.37,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": false
+    },
+    {
+      "voucher": "VB1133",
+      "date": "2026-07-07",
+      "description": "Planering bilaga tillsammans ansvarig bilaga resurser.",
+      "lines": [
+        {
+          "account": "5010 Lokalhyra",
+          "debitSek": 32720.89,
+          "creditSek": 0.0
+        },
+        {
+          "account": "7510 Arbetsgivaravgifter",
+          "debitSek": 5240.07,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VF1134",
+      "date": "2026-09-24",
+      "description": "Möte status avstämning tidplan granskning status tillsammans.",
+      "lines": [
+        {
+          "account": "2440 Leverantörsskulder",
+          "debitSek": 27805.96,
+          "creditSek": 0.0
+        },
+        {
+          "account": "1930 Bank",
+          "debitSek": 90.31,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VE1135",
+      "date": "2026-03-11",
+      "description": "Kommentar avstämning möte sammanfattning.",
+      "lines": [
+        {
+          "account": "1930 Bank",
+          "debitSek": 39951.72,
+          "creditSek": 0.0
+        },
+        {
+          "account": "2440 Leverantörsskulder",
+          "debitSek": 29605.08,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": false
+    },
+    {
+      "voucher": "VC1136",
+      "date": "2026-03-07",
+      "description": "Resurser förslag åtgärd.",
+      "lines": [
+        {
+          "account": "3010 Försäljning",
+          "debitSek": 30806.16,
+          "creditSek": 0.0
+        },
+        {
+          "account": "7510 Arbetsgivaravgifter",
+          "debitSek": 24798.85,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": false
+    },
+    {
+      "voucher": "VB1137",
+      "date": "2026-02-02",
+      "description": "Planering möte kvalitet rapport rapport kvalitet.",
+      "lines": [
+        {
+          "account": "2440 Leverantörsskulder",
+          "debitSek": 7832.71,
+          "creditSek": 0.0
+        },
+        {
+          "account": "5010 Lokalhyra",
+          "debitSek": 39528.15,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VF1138",
+      "date": "2026-01-27",
+      "description": "Tidplan avstämning planering.",
+      "lines": [
+        {
+          "account": "3010 Försäljning",
+          "debitSek": 20553.17,
+          "creditSek": 0.0
+        },
+        {
+          "account": "5010 Lokalhyra",
+          "debitSek": 38458.58,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": true
+    },
+    {
+      "voucher": "VE1139",
+      "date": "2026-01-21",
+      "description": "Bilaga möte leverans åtgärd.",
+      "lines": [
+        {
+          "account": "1910 Kassa",
+          "debitSek": 26981.8,
+          "creditSek": 0.0
+        },
+        {
+          "account": "2440 Leverantörsskulder",
+          "debitSek": 2769.19,
+          "creditSek": 0.0
+        }
+      ],
+      "reconciled": false
+    }
+  ]
+}

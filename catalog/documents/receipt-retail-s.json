@@ -1,0 +1,65 @@
+{
+  "receiptNumber": "KV-938933",
+  "type": "receipt-retail-s",
+  "merchant": {
+    "name": "Preem Nattviken",
+    "orgNumber": "556677-8899",
+    "address": "Kastellgatan 84",
+    "city": "Timrå"
+  },
+  "soldAt": "2026-07-16T15:55:00Z",
+  "cashier": "Maja Berg",
+  "paymentMethod": "swish",
+  "vatSummary": [
+    {
+      "rate": 25,
+      "vatSek": 155.37
+    },
+    {
+      "rate": 12,
+      "vatSek": 175.47
+    }
+  ],
+  "lines": [
+    {
+      "line": 1,
+      "article": "P-avgift",
+      "quantity": 5,
+      "unitPriceSek": 518.36,
+      "vatRate": 6,
+      "discountSek": 6.13
+    },
+    {
+      "line": 2,
+      "article": "Bensin 95",
+      "quantity": 6,
+      "unitPriceSek": 174.94,
+      "vatRate": 12,
+      "discountSek": 8.82
+    },
+    {
+      "line": 3,
+      "article": "Mjölk",
+      "quantity": 4,
+      "unitPriceSek": 328.5,
+      "vatRate": 12,
+      "discountSek": 17.76
+    },
+    {
+      "line": 4,
+      "article": "Kaffe",
+      "quantity": 2,
+      "unitPriceSek": 368.65,
+      "vatRate": 25,
+      "discountSek": 9.55
+    },
+    {
+      "line": 5,
+      "article": "P-avgift",
+      "quantity": 4,
+      "unitPriceSek": 588.97,
+      "vatRate": 6,
+      "discountSek": 6.2
+    }
+  ]
+}

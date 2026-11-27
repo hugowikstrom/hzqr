@@ -1,0 +1,26 @@
+{
+  "manifestId": "MAN-2026-8021",
+  "kind": "pickup",
+  "carrier": "Botnia Frakt AB",
+  "vehicle": {
+    "registration": "CFI42Y",
+    "driver": "Sixten Johansson"
+  },
+  "departure": "2026-11-21T02:48:00Z",
+  "type": "shipping-pickup-xs",
+  "consignments": [
+    {
+      "waybill": "WB700000",
+      "receiver": {
+        "name": "Signe Eriksson",
+        "street": "Nybrogatan 9",
+        "city": "Sollefteå",
+        "zip": "861 80"
+      },
+      "packages": 5,
+      "weightKg": 945.4,
+      "service": "standard",
+      "unCode": null
+    }
+  ]
+}

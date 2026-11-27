@@ -1,0 +1,66 @@
+{
+  "formId": "FRM-5657",
+  "kind": "consent",
+  "title": "Hantering ersätter avstämning resurser underlag arbete åtgärd.",
+  "version": "3.5",
+  "submittedAt": "2026-11-01T16:14:00Z",
+  "type": "form-consent-s",
+  "fields": [
+    {
+      "name": "field_1",
+      "label": "Bilaga förvaring granskning status ersätter.",
+      "type": "number",
+      "required": true,
+      "options": [
+        "kanske",
+        "annat"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_2",
+      "label": "Status leverans omfattar ingår leverans.",
+      "type": "text",
+      "required": true,
+      "options": [
+        "ja"
+      ],
+      "value": 1
+    },
+    {
+      "name": "field_3",
+      "label": "Tillsammans rapport.",
+      "type": "select",
+      "required": false,
+      "options": [
+        "vet ej"
+      ],
+      "value": 5
+    },
+    {
+      "name": "field_4",
+      "label": "Ersätter undantag bilaga ersätter kvalitet.",
+      "type": "text",
+      "required": true,
+      "options": [
+        "annat",
+        "ja",
+        "nej"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_5",
+      "label": "Villkor kvalitet undantag.",
+      "type": "select",
+      "required": true,
+      "options": [
+        "kanske",
+        "annat",
+        "nej",
+        "ja"
+      ],
+      "value": null
+    }
+  ]
+}

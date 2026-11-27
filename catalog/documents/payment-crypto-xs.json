@@ -1,0 +1,24 @@
+{
+  "documentType": "payment-instruction",
+  "method": "crypto",
+  "payee": {
+    "name": "Nattviken Teknik AB",
+    "orgNumber": "556677-8899",
+    "vatNumber": "SE556677889901"
+  },
+  "reference": "OCR6920536270",
+  "currency": "SEK",
+  "issued": "2026-08-10",
+  "dueDate": "2026-08-20",
+  "totalSek": 45400.7,
+  "type": "payment-crypto-xs",
+  "instructions": [
+    {
+      "step": 1,
+      "instruction": "Omfattar användning ersätter förslag projekt giltig rapport ersätter avstämning projekt arbete arbete kommentar granskning giltig.",
+      "field": "förfallodatum",
+      "value": "bc1e2bdd6d105aed39399adf42fb5639a8",
+      "mandatory": true
+    }
+  ]
+}

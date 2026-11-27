@@ -1,0 +1,96 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "TRZF8E",
+  "typ": "inventory-count-s",
+  "namn": "inventory-count-s",
+  "beskrivning": "Catalogue type inventory-count-s",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "warehouse",
+        "typ": "monster",
+        "monster": "Nattviken Lager {tal}"
+      },
+      {
+        "namn": "view",
+        "typ": "enum",
+        "tabell": [
+          "count"
+        ]
+      },
+      {
+        "namn": "countedAt",
+        "typ": "datumMin"
+      },
+      {
+        "namn": "countedBy",
+        "typ": "str"
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "inventory-count-s"
+        ]
+      },
+      {
+        "namn": "items",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "sku",
+            "typ": "enum",
+            "tabell": [
+              "SKU-10000",
+              "SKU-10001",
+              "SKU-10002",
+              "SKU-10003",
+              "SKU-10004",
+              "SKU-10005",
+              "SKU-10006"
+            ]
+          },
+          {
+            "namn": "name",
+            "typ": "str"
+          },
+          {
+            "namn": "shelf",
+            "typ": "str"
+          },
+          {
+            "namn": "quantity",
+            "typ": "int"
+          },
+          {
+            "namn": "unitCostSek",
+            "typ": "decimal2"
+          },
+          {
+            "namn": "batch",
+            "typ": "str"
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 1522
+    }
+  ],
+  "matt": {
+    "halletByte": 140,
+    "kanonByte": 125,
+    "utanOrdbokByte": 315,
+    "originalByte": 874
+  },
+  "skapad": "2026-11-27"
+}

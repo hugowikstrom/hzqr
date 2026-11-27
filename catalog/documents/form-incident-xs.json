@@ -1,0 +1,22 @@
+{
+  "formId": "FRM-3910",
+  "kind": "incident",
+  "title": "Giltig kvalitet åtgärd.",
+  "version": "3.8",
+  "submittedAt": null,
+  "type": "form-incident-xs",
+  "fields": [
+    {
+      "name": "field_1",
+      "label": "Avstämning ansvarig tillsammans rapport ansvarig arbete.",
+      "type": "scale",
+      "required": true,
+      "options": [
+        "nej",
+        "annat",
+        "kanske"
+      ],
+      "value": "Bilaga."
+    }
+  ]
+}

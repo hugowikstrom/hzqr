@@ -1,0 +1,66 @@
+{
+  "invoiceNumber": "INV-2026-1265",
+  "kind": "selfbilling",
+  "issued": "2026-11-04",
+  "due": "2026-02-21",
+  "seller": {
+    "name": "Nattviken Teknik AB",
+    "orgNumber": "556677-8899",
+    "address": {
+      "street": "Fiskaregatan 3",
+      "zip": "871 31",
+      "city": "Härnösand"
+    }
+  },
+  "buyer": {
+    "name": "Elin Berg",
+    "address": {
+      "street": "Skeppsbron 31",
+      "city": "Sollefteå"
+    }
+  },
+  "paymentTerms": "30 dagar netto",
+  "type": "invoice-selfbilling-s",
+  "lines": [
+    {
+      "line": 1,
+      "description": "Support apr",
+      "quantity": 21,
+      "unitPriceSek": 1158.96,
+      "vatRate": 6,
+      "accountCode": 3708
+    },
+    {
+      "line": 2,
+      "description": "Support maj",
+      "quantity": 14,
+      "unitPriceSek": 428.66,
+      "vatRate": 12,
+      "accountCode": 3238
+    },
+    {
+      "line": 3,
+      "description": "Installation apr",
+      "quantity": 38,
+      "unitPriceSek": 1183.32,
+      "vatRate": 0,
+      "accountCode": 3759
+    },
+    {
+      "line": 4,
+      "description": "Support feb",
+      "quantity": 26,
+      "unitPriceSek": 998.57,
+      "vatRate": 25,
+      "accountCode": 3056
+    },
+    {
+      "line": 5,
+      "description": "Installation jan",
+      "quantity": 34,
+      "unitPriceSek": 1207.69,
+      "vatRate": 0,
+      "accountCode": 3387
+    }
+  ]
+}

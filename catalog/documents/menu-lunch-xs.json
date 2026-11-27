@@ -1,0 +1,24 @@
+{
+  "restaurant": "Krogen Nattviken",
+  "menu": "lunch",
+  "validFrom": "2026-09-07",
+  "currency": "SEK",
+  "address": {
+    "street": "Kastellgatan 89",
+    "city": "Härnösand"
+  },
+  "type": "menu-lunch-xs",
+  "items": [
+    {
+      "no": 1,
+      "name": "Ärtsoppa med rotfrukter",
+      "description": "Arbete planering rapport förvaring förvaring bilaga åtgärd hantering uppföljning förslag.",
+      "priceSek": 157.46,
+      "allergens": [
+        "nötter",
+        "ägg"
+      ],
+      "vegetarian": false
+    }
+  ]
+}

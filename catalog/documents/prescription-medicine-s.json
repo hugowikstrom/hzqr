@@ -1,0 +1,51 @@
+{
+  "recordId": "RX-967833",
+  "kind": "medicine",
+  "patient": {
+    "reference": "PAT-81474",
+    "initials": "A.H.",
+    "birthYear": 2009
+  },
+  "clinic": "Härnösands vårdcentral",
+  "prescriber": "Dr. Svensson",
+  "issued": "2026-02-02",
+  "type": "prescription-medicine-s",
+  "entries": [
+    {
+      "item": 1,
+      "substance": "Metformin",
+      "strength": "100 mg",
+      "form": "mixtur",
+      "dosage": "Ersätter granskning planering ansvarig uppföljning tillsammans projekt.",
+      "quantity": 46,
+      "icd10": "M54.5"
+    },
+    {
+      "item": 2,
+      "substance": "Amoxicillin",
+      "strength": "5 mg",
+      "form": "tablett",
+      "dosage": "Ansvarig leverans omfattar åtgärd tillsammans sammanfattning villkor ersätter.",
+      "quantity": 187,
+      "icd10": "I10"
+    },
+    {
+      "item": 3,
+      "substance": "Amoxicillin",
+      "strength": "25 mg",
+      "form": "kapsel",
+      "dosage": "Tidplan undantag rapport förvaring granskning gäller sammanfattning kvalitet tidplan.",
+      "quantity": 111,
+      "icd10": "Z00.0"
+    },
+    {
+      "item": 4,
+      "substance": "Simvastatin",
+      "strength": "500 mg",
+      "form": "injektion",
+      "dosage": "Åtgärd giltig ersätter villkor användning avstämning planering.",
+      "quantity": 187,
+      "icd10": "Z00.0"
+    }
+  ]
+}

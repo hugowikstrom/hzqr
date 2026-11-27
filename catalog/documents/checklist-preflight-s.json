@@ -1,0 +1,53 @@
+{
+  "checklistId": "CHK-2175",
+  "kind": "preflight",
+  "performedBy": "Maja Nilsson",
+  "performedAt": "2026-04-01T16:40:00Z",
+  "site": "Kontoret",
+  "signedOff": true,
+  "type": "checklist-preflight-s",
+  "checks": [
+    {
+      "no": 1,
+      "item": "Hantering resurser projekt projekt avstämning granskning.",
+      "status": "ej tillämpligt",
+      "comment": null,
+      "photoRequired": false
+    },
+    {
+      "no": 2,
+      "item": "Granskning användning ansvarig.",
+      "status": "ok",
+      "comment": "Ansvarig avstämning kvalitet förvaring.",
+      "photoRequired": false
+    },
+    {
+      "no": 3,
+      "item": "Leverans kvalitet villkor kommentar resurser kvalitet uppföljning arbete uppföljning.",
+      "status": "ok",
+      "comment": null,
+      "photoRequired": false
+    },
+    {
+      "no": 4,
+      "item": "Villkor villkor granskning gäller.",
+      "status": "anmärkning",
+      "comment": null,
+      "photoRequired": true
+    },
+    {
+      "no": 5,
+      "item": "Giltig arbete resurser.",
+      "status": "ok",
+      "comment": null,
+      "photoRequired": false
+    },
+    {
+      "no": 6,
+      "item": "Bilaga kvalitet användning hantering ingår.",
+      "status": "anmärkning",
+      "comment": "Undantag uppföljning användning tidplan.",
+      "photoRequired": false
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "documentType": "payment-instruction",
+  "method": "installment",
+  "payee": {
+    "name": "Nattviken Teknik AB",
+    "orgNumber": "556677-8899",
+    "vatNumber": "SE556677889901"
+  },
+  "reference": "OCR2576310054",
+  "currency": "SEK",
+  "issued": "2026-12-02",
+  "dueDate": "2026-05-14",
+  "totalSek": 46099.78,
+  "type": "payment-installment-s",
+  "instructions": [
+    {
+      "step": 1,
+      "instruction": "Ersätter bilaga underlag status förvaring kvalitet sammanfattning status status underlag projekt sammanfattning kvalitet giltig granskning.",
+      "field": "förfallodatum",
+      "value": "9 månader",
+      "mandatory": true
+    },
+    {
+      "step": 2,
+      "instruction": "Giltig kommentar leverans ansvarig hantering avstämning projekt.",
+      "field": "mottagare",
+      "value": "8 månader",
+      "mandatory": false
+    },
+    {
+      "step": 3,
+      "instruction": "Uppföljning omfattar åtgärd granskning ingår förslag användning leverans.",
+      "field": "OCR",
+      "value": "15 månader",
+      "mandatory": false
+    },
+    {
+      "step": 4,
+      "instruction": "Användning gäller leverans tillsammans förslag användning förvaring giltig avstämning ingår omfattar ansvarig.",
+      "field": "meddelande",
+      "value": "23 månader",
+      "mandatory": true
+    }
+  ]
+}

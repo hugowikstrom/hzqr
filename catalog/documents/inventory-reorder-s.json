@@ -1,0 +1,65 @@
+{
+  "warehouse": "Nattviken Lager 2",
+  "view": "reorder",
+  "countedAt": "2026-03-24T01:11:00Z",
+  "countedBy": "Elin Olsson",
+  "type": "inventory-reorder-s",
+  "items": [
+    {
+      "sku": "SKU-10000",
+      "name": "Skruv 22mm",
+      "shelf": "D-15",
+      "quantity": 4538,
+      "unitCostSek": 293.3,
+      "batch": null
+    },
+    {
+      "sku": "SKU-10001",
+      "name": "Kabel 22mm",
+      "shelf": "C-26",
+      "quantity": 121,
+      "unitCostSek": 200.96,
+      "batch": null
+    },
+    {
+      "sku": "SKU-10002",
+      "name": "Skruv 1.5mm²",
+      "shelf": "B-10",
+      "quantity": 3565,
+      "unitCostSek": 659.37,
+      "batch": null
+    },
+    {
+      "sku": "SKU-10003",
+      "name": "Band 4m",
+      "shelf": "D-18",
+      "quantity": 2775,
+      "unitCostSek": 454.69,
+      "batch": null
+    },
+    {
+      "sku": "SKU-10004",
+      "name": "Skruv 4m",
+      "shelf": "A-01",
+      "quantity": 4785,
+      "unitCostSek": 6.85,
+      "batch": null
+    },
+    {
+      "sku": "SKU-10005",
+      "name": "Mutter M6",
+      "shelf": "B-37",
+      "quantity": 615,
+      "unitCostSek": 20.73,
+      "batch": null
+    },
+    {
+      "sku": "SKU-10006",
+      "name": "Hake M8",
+      "shelf": "D-32",
+      "quantity": 3794,
+      "unitCostSek": 479.71,
+      "batch": null
+    }
+  ]
+}

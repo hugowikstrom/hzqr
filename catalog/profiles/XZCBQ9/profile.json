@@ -1,0 +1,94 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "XZCBQ9",
+  "typ": "telemetry-gps-m",
+  "namn": "telemetry-gps-m",
+  "beskrivning": "Catalogue type telemetry-gps-m",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "deviceId",
+        "typ": "monster",
+        "monster": "dev-{tal}"
+      },
+      {
+        "namn": "metric",
+        "typ": "enum",
+        "tabell": [
+          "gps"
+        ]
+      },
+      {
+        "namn": "interval",
+        "typ": "str"
+      },
+      {
+        "namn": "unit",
+        "typ": "str"
+      },
+      {
+        "namn": "location",
+        "typ": "objekt",
+        "falt": [
+          {
+            "namn": "lat",
+            "typ": "tal"
+          },
+          {
+            "namn": "lon",
+            "typ": "tal"
+          }
+        ]
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "telemetry-gps-m"
+        ]
+      },
+      {
+        "namn": "samples",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "t",
+            "typ": "int"
+          },
+          {
+            "namn": "v",
+            "typ": "decimal2"
+          },
+          {
+            "namn": "q",
+            "typ": "enum",
+            "tabell": [
+              "bad",
+              "est",
+              "ok"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 5282
+    }
+  ],
+  "matt": {
+    "halletByte": 231,
+    "kanonByte": 223,
+    "utanOrdbokByte": 459,
+    "originalByte": 2071
+  },
+  "skapad": "2026-11-27"
+}

@@ -1,0 +1,429 @@
+{
+  "restaurant": "Krogen Nattviken",
+  "menu": "buffet",
+  "validFrom": "2026-09-24",
+  "currency": "SEK",
+  "address": {
+    "street": "Köpmangatan 65",
+    "city": "Härnösand"
+  },
+  "type": "menu-buffet-l",
+  "items": [
+    {
+      "no": 1,
+      "name": "Bröd på Nattvikens vis",
+      "description": "Bilaga villkor sammanfattning tidplan förvaring status åtgärd förvaring giltig ersätter giltig tillsammans giltig.",
+      "priceSek": 94.86,
+      "allergens": [
+        "fisk",
+        "ägg"
+      ],
+      "vegetarian": false
+    },
+    {
+      "no": 2,
+      "name": "Dessertbord med rotfrukter",
+      "description": "Tillsammans giltig omfattar bilaga giltig undantag giltig kommentar bilaga.",
+      "priceSek": 109.03,
+      "allergens": [
+        "selleri",
+        "gluten",
+        "fisk"
+      ],
+      "vegetarian": true
+    },
+    {
+      "no": 3,
+      "name": "Dessertbord med rotfrukter",
+      "description": "Arbete förslag uppföljning resurser planering ansvarig förvaring status uppföljning resurser ansvarig.",
+      "priceSek": 186.14,
+      "allergens": [],
+      "vegetarian": false
+    },
+    {
+      "no": 4,
+      "name": "Bröd dagens",
+      "description": "Kvalitet bilaga omfattar tillsammans leverans undantag bilaga uppföljning användning kvalitet.",
+      "priceSek": 250.89,
+      "allergens": [
+        "ägg"
+      ],
+      "vegetarian": true
+    },
+    {
+      "no": 5,
+      "name": "Dessertbord på Nattvikens vis",
+      "description": "Tidplan avstämning åtgärd gäller uppföljning leverans leverans ansvarig ingår leverans arbete avstämning.",
+      "priceSek": 406.09,
+      "allergens": [],
+      "vegetarian": false
+    },
+    {
+      "no": 6,
+      "name": "Varmrätter med rotfrukter",
+      "description": "Ansvarig giltig hantering avstämning undantag tillsammans undantag planering användning resurser kommentar förvaring.",
+      "priceSek": 76.31,
+      "allergens": [
+        "nötter",
+        "selleri"
+      ],
+      "vegetarian": false
+    },
+    {
+      "no": 7,
+      "name": "Varmrätter på Nattvikens vis",
+      "description": "Förslag tidplan rapport bilaga avstämning status avstämning projekt gäller förvaring avstämning giltig tidplan användning.",
+      "priceSek": 354.05,
+      "allergens": [],
+      "vegetarian": false
+    },
+    {
+      "no": 8,
+      "name": "Sillbord dagens",
+      "description": "Planering granskning status kommentar rapport kommentar rapport underlag.",
+      "priceSek": 115.6,
+      "allergens": [],
+      "vegetarian": true
+    },
+    {
+      "no": 9,
+      "name": "Dessertbord med rotfrukter",
+      "description": "Arbete ersätter underlag ingår avstämning rapport gäller tidplan sammanfattning status resurser kommentar resurser gäller.",
+      "priceSek": 137.63,
+      "allergens": [
+        "selleri"
+      ],
+      "vegetarian": false
+    },
+    {
+      "no": 10,
+      "name": "Dessertbord på Nattvikens vis",
+      "description": "Rapport undantag underlag rapport resurser avstämning kvalitet tillsammans status åtgärd underlag.",
+      "priceSek": 342.54,
+      "allergens": [
+        "gluten",
+        "laktos",
+        "nötter"
+      ],
+      "vegetarian": false
+    },
+    {
+      "no": 11,
+      "name": "Varmrätter",
+      "description": "Status tillsammans förslag leverans åtgärd giltig ersätter planering.",
+      "priceSek": 345.24,
+      "allergens": [
+        "laktos"
+      ],
+      "vegetarian": true
+    },
+    {
+      "no": 12,
+      "name": "Sillbord på Nattvikens vis",
+      "description": "Bilaga kvalitet tillsammans arbete förslag ersätter rapport ersätter ersätter ersätter omfattar leverans rapport.",
+      "priceSek": 73.72,
+      "allergens": [
+        "ägg",
+        "nötter"
+      ],
+      "vegetarian": true
+    },
+    {
+      "no": 13,
+      "name": "Ostbricka på Nattvikens vis",
+      "description": "Ansvarig villkor undantag projekt tidplan avstämning leverans avstämning projekt omfattar ersätter arbete ingår.",
+      "priceSek": 386.87,
+      "allergens": [
+        "selleri"
+      ],
+      "vegetarian": false
+    },
+    {
+      "no": 14,
+      "name": "Ostbricka dagens",
+      "description": "Användning kommentar leverans ersätter status förvaring leverans åtgärd resurser förslag.",
+      "priceSek": 210.11,
+      "allergens": [
+        "fisk"
+      ],
+      "vegetarian": false
+    },
+    {
+      "no": 15,
+      "name": "Sillbord dagens",
+      "description": "Kommentar uppföljning granskning kvalitet ersätter ingår.",
+      "priceSek": 100.76,
+      "allergens": [
+        "laktos",
+        "gluten",
+        "nötter"
+      ],
+      "vegetarian": false
+    },
+    {
+      "no": 16,
+      "name": "Sillbord med rotfrukter",
+      "description": "Arbete planering hantering gäller tidplan uppföljning projekt gäller planering.",
+      "priceSek": 332.44,
+      "allergens": [
+        "selleri",
+        "laktos",
+        "gluten"
+      ],
+      "vegetarian": false
+    },
+    {
+      "no": 17,
+      "name": "Ostbricka med rotfrukter",
+      "description": "Sammanfattning underlag leverans gäller omfattar granskning bilaga användning status.",
+      "priceSek": 443.99,
+      "allergens": [
+        "laktos",
+        "fisk"
+      ],
+      "vegetarian": false
+    },
+    {
+      "no": 18,
+      "name": "Dessertbord på Nattvikens vis",
+      "description": "Förslag hantering gäller leverans avstämning tillsammans användning.",
+      "priceSek": 282.18,
+      "allergens": [
+        "nötter"
+      ],
+      "vegetarian": true
+    },
+    {
+      "no": 19,
+      "name": "Dessertbord dagens",
+      "description": "Ingår användning projekt kvalitet granskning förvaring undantag åtgärd åtgärd omfattar.",
+      "priceSek": 178.47,
+      "allergens": [
+        "nötter"
+      ],
+      "vegetarian": false
+    },
+    {
+      "no": 20,
+      "name": "Dessertbord med rotfrukter",
+      "description": "Hantering undantag underlag ansvarig underlag användning planering ersätter tidplan.",
+      "priceSek": 366.87,
+      "allergens": [
+        "laktos",
+        "ägg"
+      ],
+      "vegetarian": true
+    },
+    {
+      "no": 21,
+      "name": "Sillbord med rotfrukter",
+      "description": "Förvaring användning bilaga avstämning tidplan leverans undantag resurser ingår kvalitet ersätter planering ersätter ingår.",
+      "priceSek": 390.82,
+      "allergens": [
+        "gluten",
+        "ägg",
+        "nötter"
+      ],
+      "vegetarian": true
+    },
+    {
+      "no": 22,
+      "name": "Dessertbord med rotfrukter",
+      "description": "Bilaga planering status underlag underlag förslag projekt leverans rapport förvaring kommentar resurser.",
+      "priceSek": 405.82,
+      "allergens": [
+        "fisk",
+        "gluten"
+      ],
+      "vegetarian": true
+    },
+    {
+      "no": 23,
+      "name": "Dessertbord",
+      "description": "Undantag giltig projekt omfattar undantag tillsammans uppföljning.",
+      "priceSek": 228.03,
+      "allergens": [
+        "ägg"
+      ],
+      "vegetarian": true
+    },
+    {
+      "no": 24,
+      "name": "Ostbricka med rotfrukter",
+      "description": "Åtgärd tidplan resurser projekt gäller kommentar omfattar sammanfattning förslag omfattar sammanfattning arbete.",
+      "priceSek": 424.5,
+      "allergens": [
+        "fisk",
+        "nötter"
+      ],
+      "vegetarian": false
+    },
+    {
+      "no": 25,
+      "name": "Bröd dagens",
+      "description": "Gäller undantag omfattar förvaring ansvarig rapport ingår projekt användning villkor.",
+      "priceSek": 123.18,
+      "allergens": [
+        "laktos"
+      ],
+      "vegetarian": false
+    },
+    {
+      "no": 26,
+      "name": "Sillbord med rotfrukter",
+      "description": "Åtgärd giltig projekt granskning resurser bilaga rapport.",
+      "priceSek": 305.98,
+      "allergens": [
+        "nötter"
+      ],
+      "vegetarian": false
+    },
+    {
+      "no": 27,
+      "name": "Sillbord dagens",
+      "description": "Granskning åtgärd planering status giltig underlag uppföljning rapport åtgärd.",
+      "priceSek": 197.16,
+      "allergens": [
+        "laktos",
+        "nötter"
+      ],
+      "vegetarian": false
+    },
+    {
+      "no": 28,
+      "name": "Dessertbord",
+      "description": "Rapport bilaga kommentar sammanfattning avstämning resurser projekt ersätter status giltig tillsammans gäller bilaga granskning.",
+      "priceSek": 403.52,
+      "allergens": [
+        "laktos",
+        "fisk"
+      ],
+      "vegetarian": false
+    },
+    {
+      "no": 29,
+      "name": "Ostbricka med rotfrukter",
+      "description": "Förvaring omfattar rapport uppföljning rapport villkor undantag underlag planering avstämning.",
+      "priceSek": 330.31,
+      "allergens": [
+        "nötter",
+        "selleri",
+        "gluten"
+      ],
+      "vegetarian": true
+    },
+    {
+      "no": 30,
+      "name": "Dessertbord",
+      "description": "Undantag status gäller ingår leverans tidplan ersätter bilaga giltig ansvarig granskning arbete.",
+      "priceSek": 432.64,
+      "allergens": [],
+      "vegetarian": false
+    },
+    {
+      "no": 31,
+      "name": "Dessertbord",
+      "description": "Projekt resurser undantag kommentar tillsammans förvaring granskning användning kvalitet arbete ansvarig bilaga ansvarig.",
+      "priceSek": 472.15,
+      "allergens": [
+        "laktos",
+        "ägg"
+      ],
+      "vegetarian": true
+    },
+    {
+      "no": 32,
+      "name": "Ostbricka",
+      "description": "Avstämning användning avstämning gäller tidplan hantering villkor förslag projekt undantag planering uppföljning.",
+      "priceSek": 239.78,
+      "allergens": [
+        "ägg"
+      ],
+      "vegetarian": true
+    },
+    {
+      "no": 33,
+      "name": "Varmrätter med rotfrukter",
+      "description": "Kommentar granskning undantag arbete undantag förvaring planering tillsammans uppföljning förvaring hantering förvaring användning.",
+      "priceSek": 281.01,
+      "allergens": [],
+      "vegetarian": false
+    },
+    {
+      "no": 34,
+      "name": "Bröd med rotfrukter",
+      "description": "Leverans tillsammans kvalitet gäller åtgärd resurser kommentar projekt kommentar sammanfattning villkor rapport hantering granskning.",
+      "priceSek": 383.59,
+      "allergens": [
+        "nötter",
+        "fisk",
+        "selleri"
+      ],
+      "vegetarian": true
+    },
+    {
+      "no": 35,
+      "name": "Sillbord",
+      "description": "Resurser granskning avstämning användning underlag underlag granskning.",
+      "priceSek": 181.43,
+      "allergens": [
+        "ägg",
+        "nötter"
+      ],
+      "vegetarian": false
+    },
+    {
+      "no": 36,
+      "name": "Sillbord med rotfrukter",
+      "description": "Gäller ersätter undantag gäller arbete underlag tillsammans kvalitet omfattar arbete ansvarig kvalitet ingår gäller.",
+      "priceSek": 379.2,
+      "allergens": [],
+      "vegetarian": true
+    },
+    {
+      "no": 37,
+      "name": "Dessertbord",
+      "description": "Underlag användning tillsammans gäller giltig tillsammans undantag uppföljning granskning status arbete hantering tidplan.",
+      "priceSek": 105.55,
+      "allergens": [
+        "gluten",
+        "laktos"
+      ],
+      "vegetarian": false
+    },
+    {
+      "no": 38,
+      "name": "Sillbord dagens",
+      "description": "Sammanfattning sammanfattning kommentar giltig tillsammans villkor undantag ersätter resurser.",
+      "priceSek": 369.58,
+      "allergens": [
+        "nötter",
+        "fisk"
+      ],
+      "vegetarian": true
+    },
+    {
+      "no": 39,
+      "name": "Dessertbord dagens",
+      "description": "Planering granskning användning villkor kommentar villkor ersätter giltig kommentar kommentar tillsammans omfattar.",
+      "priceSek": 411.4,
+      "allergens": [
+        "laktos",
+        "selleri"
+      ],
+      "vegetarian": false
+    },
+    {
+      "no": 40,
+      "name": "Sillbord dagens",
+      "description": "Användning avstämning kommentar villkor förvaring resurser sammanfattning underlag ansvarig.",
+      "priceSek": 279.2,
+      "allergens": [
+        "selleri",
+        "laktos",
+        "gluten"
+      ],
+      "vegetarian": false
+    }
+  ]
+}

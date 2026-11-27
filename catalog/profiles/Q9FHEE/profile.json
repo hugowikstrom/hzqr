@@ -1,0 +1,154 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "Q9FHEE",
+  "typ": "shipping-dangerous-m",
+  "namn": "shipping-dangerous-m",
+  "beskrivning": "Catalogue type shipping-dangerous-m",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "manifestId",
+        "typ": "str"
+      },
+      {
+        "namn": "kind",
+        "typ": "enum",
+        "tabell": [
+          "dangerous"
+        ]
+      },
+      {
+        "namn": "carrier",
+        "typ": "str"
+      },
+      {
+        "namn": "vehicle",
+        "typ": "objekt",
+        "falt": [
+          {
+            "namn": "registration",
+            "typ": "str"
+          },
+          {
+            "namn": "driver",
+            "typ": "str"
+          }
+        ]
+      },
+      {
+        "namn": "departure",
+        "typ": "datumMin"
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "shipping-dangerous-m"
+        ]
+      },
+      {
+        "namn": "consignments",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "waybill",
+            "typ": "enum",
+            "tabell": [
+              "WB700000",
+              "WB700001",
+              "WB700002",
+              "WB700003",
+              "WB700004",
+              "WB700005",
+              "WB700006",
+              "WB700007",
+              "WB700008",
+              "WB700009",
+              "WB700010",
+              "WB700011",
+              "WB700012"
+            ]
+          },
+          {
+            "namn": "receiver",
+            "typ": "objekt",
+            "falt": [
+              {
+                "namn": "name",
+                "typ": "str"
+              },
+              {
+                "namn": "street",
+                "typ": "str"
+              },
+              {
+                "namn": "city",
+                "typ": "enum",
+                "tabell": [
+                  "Bollnäs",
+                  "Härnösand",
+                  "Kramfors",
+                  "Luleå",
+                  "Piteå",
+                  "Skellefteå",
+                  "Sollefteå",
+                  "Sundsvall",
+                  "Timrå",
+                  "Umeå",
+                  "Örnsköldsvik",
+                  "Östersund"
+                ]
+              },
+              {
+                "namn": "zip",
+                "typ": "str"
+              }
+            ]
+          },
+          {
+            "namn": "packages",
+            "typ": "int"
+          },
+          {
+            "namn": "weightKg",
+            "typ": "decimal2"
+          },
+          {
+            "namn": "service",
+            "typ": "enum",
+            "tabell": [
+              "express",
+              "farligt gods",
+              "standard",
+              "tempererat"
+            ]
+          },
+          {
+            "namn": "unCode",
+            "typ": "monster",
+            "monster": "UN{tal}"
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 4648
+    }
+  ],
+  "matt": {
+    "halletByte": 310,
+    "kanonByte": 311,
+    "utanOrdbokByte": 696,
+    "originalByte": 2672
+  },
+  "skapad": "2026-11-27"
+}

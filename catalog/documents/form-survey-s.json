@@ -1,0 +1,64 @@
+{
+  "formId": "FRM-4819",
+  "kind": "survey",
+  "title": "Sammanfattning status uppföljning projekt planering.",
+  "version": "2.0",
+  "submittedAt": null,
+  "type": "form-survey-s",
+  "fields": [
+    {
+      "name": "field_1",
+      "label": "Omfattar giltig.",
+      "type": "checkbox",
+      "required": true,
+      "options": [
+        "ja",
+        "annat",
+        "vet ej"
+      ],
+      "value": 4
+    },
+    {
+      "name": "field_2",
+      "label": "Planering projekt projekt.",
+      "type": "select",
+      "required": false,
+      "options": [
+        "kanske"
+      ],
+      "value": true
+    },
+    {
+      "name": "field_3",
+      "label": "Användning villkor arbete gäller giltig bilaga.",
+      "type": "text",
+      "required": true,
+      "options": [
+        "vet ej",
+        "ja",
+        "nej"
+      ],
+      "value": 5
+    },
+    {
+      "name": "field_4",
+      "label": "Ingår gäller giltig bilaga ingår status.",
+      "type": "text",
+      "required": false,
+      "options": [],
+      "value": 3
+    },
+    {
+      "name": "field_5",
+      "label": "Förslag ersätter.",
+      "type": "scale",
+      "required": true,
+      "options": [
+        "vet ej",
+        "kanske",
+        "annat"
+      ],
+      "value": "Tillsammans kvalitet rapport."
+    }
+  ]
+}

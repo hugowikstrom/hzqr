@@ -1,0 +1,46 @@
+{
+  "checklistId": "CHK-7309",
+  "kind": "handover",
+  "performedBy": "Gustav Forsberg",
+  "performedAt": "2026-07-13T07:24:00Z",
+  "site": "Verkstaden",
+  "signedOff": false,
+  "type": "checklist-handover-s",
+  "checks": [
+    {
+      "no": 1,
+      "item": "Kvalitet förvaring kvalitet tidplan villkor villkor ersätter gäller.",
+      "status": "ok",
+      "comment": null,
+      "photoRequired": false
+    },
+    {
+      "no": 2,
+      "item": "Leverans giltig omfattar giltig tillsammans ersätter planering sammanfattning.",
+      "status": "ok",
+      "comment": null,
+      "photoRequired": false
+    },
+    {
+      "no": 3,
+      "item": "Avstämning ansvarig kvalitet projekt planering hantering planering åtgärd.",
+      "status": "ok",
+      "comment": null,
+      "photoRequired": false
+    },
+    {
+      "no": 4,
+      "item": "Förslag villkor planering villkor granskning tidplan planering omfattar granskning.",
+      "status": "ok",
+      "comment": "Omfattar rapport hantering bilaga bilaga kommentar avstämning användning ansvarig ansvarig arbete.",
+      "photoRequired": true
+    },
+    {
+      "no": 5,
+      "item": "Avstämning giltig tidplan ingår rapport status arbete.",
+      "status": "ok",
+      "comment": null,
+      "photoRequired": true
+    }
+  ]
+}

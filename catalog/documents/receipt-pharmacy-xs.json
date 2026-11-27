@@ -1,0 +1,33 @@
+{
+  "receiptNumber": "KV-574458",
+  "type": "receipt-pharmacy-xs",
+  "merchant": {
+    "name": "Apoteket Nattviken",
+    "orgNumber": "556677-8899",
+    "address": "Nybrogatan 33",
+    "city": "Örnsköldsvik"
+  },
+  "soldAt": "2026-08-13T00:38:00Z",
+  "cashier": "Per Berg",
+  "paymentMethod": "swish",
+  "vatSummary": [
+    {
+      "rate": 25,
+      "vatSek": 375.77
+    },
+    {
+      "rate": 12,
+      "vatSek": 39.01
+    }
+  ],
+  "lines": [
+    {
+      "line": 1,
+      "article": "P-avgift",
+      "quantity": 6,
+      "unitPriceSek": 314.66,
+      "vatRate": 25,
+      "discountSek": 19.64
+    }
+  ]
+}

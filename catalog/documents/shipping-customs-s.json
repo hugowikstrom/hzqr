@@ -1,0 +1,65 @@
+{
+  "manifestId": "MAN-2026-8665",
+  "kind": "customs",
+  "carrier": "Botnia Frakt AB",
+  "vehicle": {
+    "registration": "CFH74Y",
+    "driver": "Per Persson"
+  },
+  "departure": "2026-01-14T12:00:00Z",
+  "type": "shipping-customs-s",
+  "consignments": [
+    {
+      "waybill": "WB700000",
+      "receiver": {
+        "name": "Signe Karlsson",
+        "street": "Storgatan 56",
+        "city": "Timrå",
+        "zip": "804 32"
+      },
+      "packages": 8,
+      "weightKg": 80.6,
+      "service": "farligt gods",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700001",
+      "receiver": {
+        "name": "Johan Sandberg",
+        "street": "Kastellgatan 20",
+        "city": "Örnsköldsvik",
+        "zip": "841 54"
+      },
+      "packages": 4,
+      "weightKg": 251.4,
+      "service": "tempererat",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700002",
+      "receiver": {
+        "name": "Signe Pettersson",
+        "street": "Nybrogatan 14",
+        "city": "Timrå",
+        "zip": "964 83"
+      },
+      "packages": 10,
+      "weightKg": 425.6,
+      "service": "farligt gods",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700003",
+      "receiver": {
+        "name": "Emil Karlsson",
+        "street": "Brunnshusgatan 1",
+        "city": "Sundsvall",
+        "zip": "938 36"
+      },
+      "packages": 6,
+      "weightKg": 122.5,
+      "service": "express",
+      "unCode": null
+    }
+  ]
+}

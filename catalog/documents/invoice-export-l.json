@@ -1,0 +1,578 @@
+{
+  "invoiceNumber": "INV-2026-1738",
+  "kind": "export",
+  "issued": "2026-09-07",
+  "due": "2026-10-04",
+  "seller": {
+    "name": "Nattviken Teknik AB",
+    "orgNumber": "556677-8899",
+    "address": {
+      "street": "Storgatan 44",
+      "zip": "871 31",
+      "city": "Härnösand"
+    }
+  },
+  "buyer": {
+    "name": "Nils Olsson",
+    "address": {
+      "street": "Brunnshusgatan 22",
+      "city": "Kramfors"
+    }
+  },
+  "paymentTerms": "30 dagar netto",
+  "type": "invoice-export-l",
+  "lines": [
+    {
+      "line": 1,
+      "description": "Licens feb",
+      "quantity": 32,
+      "unitPriceSek": 643.5,
+      "vatRate": 25,
+      "accountCode": 3431
+    },
+    {
+      "line": 2,
+      "description": "Konsulttimmar apr",
+      "quantity": 36,
+      "unitPriceSek": 1077.79,
+      "vatRate": 25,
+      "accountCode": 3983
+    },
+    {
+      "line": 3,
+      "description": "Licens apr",
+      "quantity": 3,
+      "unitPriceSek": 332.3,
+      "vatRate": 25,
+      "accountCode": 3490
+    },
+    {
+      "line": 4,
+      "description": "Support mar",
+      "quantity": 39,
+      "unitPriceSek": 603.5,
+      "vatRate": 12,
+      "accountCode": 3950
+    },
+    {
+      "line": 5,
+      "description": "Installation mar",
+      "quantity": 39,
+      "unitPriceSek": 1090.64,
+      "vatRate": 6,
+      "accountCode": 3521
+    },
+    {
+      "line": 6,
+      "description": "Konsulttimmar apr",
+      "quantity": 27,
+      "unitPriceSek": 1615.57,
+      "vatRate": 12,
+      "accountCode": 3855
+    },
+    {
+      "line": 7,
+      "description": "Support maj",
+      "quantity": 13,
+      "unitPriceSek": 633.26,
+      "vatRate": 0,
+      "accountCode": 3907
+    },
+    {
+      "line": 8,
+      "description": "Installation maj",
+      "quantity": 40,
+      "unitPriceSek": 987.99,
+      "vatRate": 0,
+      "accountCode": 3949
+    },
+    {
+      "line": 9,
+      "description": "Licens mar",
+      "quantity": 2,
+      "unitPriceSek": 1005.6,
+      "vatRate": 6,
+      "accountCode": 3014
+    },
+    {
+      "line": 10,
+      "description": "Installation apr",
+      "quantity": 24,
+      "unitPriceSek": 1161.35,
+      "vatRate": 0,
+      "accountCode": 3190
+    },
+    {
+      "line": 11,
+      "description": "Installation apr",
+      "quantity": 38,
+      "unitPriceSek": 583.1,
+      "vatRate": 6,
+      "accountCode": 3848
+    },
+    {
+      "line": 12,
+      "description": "Installation jan",
+      "quantity": 40,
+      "unitPriceSek": 932.65,
+      "vatRate": 6,
+      "accountCode": 3204
+    },
+    {
+      "line": 13,
+      "description": "Support jan",
+      "quantity": 35,
+      "unitPriceSek": 1173.79,
+      "vatRate": 12,
+      "accountCode": 3315
+    },
+    {
+      "line": 14,
+      "description": "Licens feb",
+      "quantity": 13,
+      "unitPriceSek": 767.08,
+      "vatRate": 25,
+      "accountCode": 3777
+    },
+    {
+      "line": 15,
+      "description": "Konsulttimmar jan",
+      "quantity": 1,
+      "unitPriceSek": 1086.78,
+      "vatRate": 0,
+      "accountCode": 3729
+    },
+    {
+      "line": 16,
+      "description": "Licens feb",
+      "quantity": 5,
+      "unitPriceSek": 292.56,
+      "vatRate": 0,
+      "accountCode": 3978
+    },
+    {
+      "line": 17,
+      "description": "Support apr",
+      "quantity": 24,
+      "unitPriceSek": 1337.27,
+      "vatRate": 0,
+      "accountCode": 3872
+    },
+    {
+      "line": 18,
+      "description": "Licens apr",
+      "quantity": 12,
+      "unitPriceSek": 1093.87,
+      "vatRate": 0,
+      "accountCode": 3486
+    },
+    {
+      "line": 19,
+      "description": "Support apr",
+      "quantity": 21,
+      "unitPriceSek": 332.7,
+      "vatRate": 25,
+      "accountCode": 3636
+    },
+    {
+      "line": 20,
+      "description": "Konsulttimmar maj",
+      "quantity": 40,
+      "unitPriceSek": 1691.95,
+      "vatRate": 6,
+      "accountCode": 3007
+    },
+    {
+      "line": 21,
+      "description": "Konsulttimmar jan",
+      "quantity": 19,
+      "unitPriceSek": 386.39,
+      "vatRate": 12,
+      "accountCode": 3997
+    },
+    {
+      "line": 22,
+      "description": "Support apr",
+      "quantity": 3,
+      "unitPriceSek": 531.95,
+      "vatRate": 25,
+      "accountCode": 3574
+    },
+    {
+      "line": 23,
+      "description": "Support jan",
+      "quantity": 21,
+      "unitPriceSek": 1534.83,
+      "vatRate": 6,
+      "accountCode": 3381
+    },
+    {
+      "line": 24,
+      "description": "Support mar",
+      "quantity": 3,
+      "unitPriceSek": 1550.44,
+      "vatRate": 6,
+      "accountCode": 3526
+    },
+    {
+      "line": 25,
+      "description": "Installation maj",
+      "quantity": 29,
+      "unitPriceSek": 397.92,
+      "vatRate": 6,
+      "accountCode": 3233
+    },
+    {
+      "line": 26,
+      "description": "Support mar",
+      "quantity": 6,
+      "unitPriceSek": 858.08,
+      "vatRate": 6,
+      "accountCode": 3291
+    },
+    {
+      "line": 27,
+      "description": "Licens mar",
+      "quantity": 22,
+      "unitPriceSek": 807.59,
+      "vatRate": 25,
+      "accountCode": 3265
+    },
+    {
+      "line": 28,
+      "description": "Konsulttimmar mar",
+      "quantity": 38,
+      "unitPriceSek": 269.62,
+      "vatRate": 0,
+      "accountCode": 3422
+    },
+    {
+      "line": 29,
+      "description": "Installation feb",
+      "quantity": 20,
+      "unitPriceSek": 1373.76,
+      "vatRate": 6,
+      "accountCode": 3748
+    },
+    {
+      "line": 30,
+      "description": "Support apr",
+      "quantity": 33,
+      "unitPriceSek": 1241.74,
+      "vatRate": 6,
+      "accountCode": 3259
+    },
+    {
+      "line": 31,
+      "description": "Installation mar",
+      "quantity": 23,
+      "unitPriceSek": 1574.47,
+      "vatRate": 12,
+      "accountCode": 3779
+    },
+    {
+      "line": 32,
+      "description": "Support feb",
+      "quantity": 8,
+      "unitPriceSek": 969.31,
+      "vatRate": 0,
+      "accountCode": 3192
+    },
+    {
+      "line": 33,
+      "description": "Support maj",
+      "quantity": 8,
+      "unitPriceSek": 1571.27,
+      "vatRate": 12,
+      "accountCode": 3388
+    },
+    {
+      "line": 34,
+      "description": "Konsulttimmar apr",
+      "quantity": 30,
+      "unitPriceSek": 573.13,
+      "vatRate": 25,
+      "accountCode": 3984
+    },
+    {
+      "line": 35,
+      "description": "Konsulttimmar jan",
+      "quantity": 30,
+      "unitPriceSek": 632.47,
+      "vatRate": 0,
+      "accountCode": 3913
+    },
+    {
+      "line": 36,
+      "description": "Support apr",
+      "quantity": 14,
+      "unitPriceSek": 1517.62,
+      "vatRate": 0,
+      "accountCode": 3417
+    },
+    {
+      "line": 37,
+      "description": "Support mar",
+      "quantity": 7,
+      "unitPriceSek": 1151.69,
+      "vatRate": 0,
+      "accountCode": 3056
+    },
+    {
+      "line": 38,
+      "description": "Installation maj",
+      "quantity": 21,
+      "unitPriceSek": 577.56,
+      "vatRate": 0,
+      "accountCode": 3675
+    },
+    {
+      "line": 39,
+      "description": "Support jan",
+      "quantity": 27,
+      "unitPriceSek": 1281.83,
+      "vatRate": 0,
+      "accountCode": 3797
+    },
+    {
+      "line": 40,
+      "description": "Support maj",
+      "quantity": 8,
+      "unitPriceSek": 836.44,
+      "vatRate": 25,
+      "accountCode": 3443
+    },
+    {
+      "line": 41,
+      "description": "Konsulttimmar mar",
+      "quantity": 39,
+      "unitPriceSek": 488.76,
+      "vatRate": 12,
+      "accountCode": 3684
+    },
+    {
+      "line": 42,
+      "description": "Licens feb",
+      "quantity": 10,
+      "unitPriceSek": 1664.11,
+      "vatRate": 12,
+      "accountCode": 3647
+    },
+    {
+      "line": 43,
+      "description": "Support apr",
+      "quantity": 2,
+      "unitPriceSek": 1305.23,
+      "vatRate": 6,
+      "accountCode": 3994
+    },
+    {
+      "line": 44,
+      "description": "Installation feb",
+      "quantity": 13,
+      "unitPriceSek": 691.57,
+      "vatRate": 25,
+      "accountCode": 3162
+    },
+    {
+      "line": 45,
+      "description": "Licens mar",
+      "quantity": 3,
+      "unitPriceSek": 650.35,
+      "vatRate": 0,
+      "accountCode": 3519
+    },
+    {
+      "line": 46,
+      "description": "Licens feb",
+      "quantity": 26,
+      "unitPriceSek": 1771.62,
+      "vatRate": 0,
+      "accountCode": 3569
+    },
+    {
+      "line": 47,
+      "description": "Konsulttimmar maj",
+      "quantity": 8,
+      "unitPriceSek": 1573.15,
+      "vatRate": 12,
+      "accountCode": 3356
+    },
+    {
+      "line": 48,
+      "description": "Konsulttimmar maj",
+      "quantity": 19,
+      "unitPriceSek": 933.04,
+      "vatRate": 12,
+      "accountCode": 3381
+    },
+    {
+      "line": 49,
+      "description": "Konsulttimmar mar",
+      "quantity": 37,
+      "unitPriceSek": 1574.56,
+      "vatRate": 12,
+      "accountCode": 3135
+    },
+    {
+      "line": 50,
+      "description": "Licens maj",
+      "quantity": 39,
+      "unitPriceSek": 1007.08,
+      "vatRate": 6,
+      "accountCode": 3795
+    },
+    {
+      "line": 51,
+      "description": "Support maj",
+      "quantity": 11,
+      "unitPriceSek": 652.19,
+      "vatRate": 25,
+      "accountCode": 3969
+    },
+    {
+      "line": 52,
+      "description": "Support feb",
+      "quantity": 27,
+      "unitPriceSek": 1680.31,
+      "vatRate": 25,
+      "accountCode": 3100
+    },
+    {
+      "line": 53,
+      "description": "Licens feb",
+      "quantity": 28,
+      "unitPriceSek": 538.3,
+      "vatRate": 0,
+      "accountCode": 3792
+    },
+    {
+      "line": 54,
+      "description": "Support jan",
+      "quantity": 24,
+      "unitPriceSek": 1420.59,
+      "vatRate": 0,
+      "accountCode": 3762
+    },
+    {
+      "line": 55,
+      "description": "Licens apr",
+      "quantity": 24,
+      "unitPriceSek": 1058.02,
+      "vatRate": 6,
+      "accountCode": 3790
+    },
+    {
+      "line": 56,
+      "description": "Support apr",
+      "quantity": 34,
+      "unitPriceSek": 1736.52,
+      "vatRate": 6,
+      "accountCode": 3683
+    },
+    {
+      "line": 57,
+      "description": "Licens feb",
+      "quantity": 24,
+      "unitPriceSek": 734.72,
+      "vatRate": 12,
+      "accountCode": 3086
+    },
+    {
+      "line": 58,
+      "description": "Konsulttimmar feb",
+      "quantity": 18,
+      "unitPriceSek": 1205.45,
+      "vatRate": 0,
+      "accountCode": 3128
+    },
+    {
+      "line": 59,
+      "description": "Licens jan",
+      "quantity": 8,
+      "unitPriceSek": 1315.71,
+      "vatRate": 12,
+      "accountCode": 3456
+    },
+    {
+      "line": 60,
+      "description": "Konsulttimmar apr",
+      "quantity": 22,
+      "unitPriceSek": 1714.17,
+      "vatRate": 6,
+      "accountCode": 3605
+    },
+    {
+      "line": 61,
+      "description": "Installation apr",
+      "quantity": 33,
+      "unitPriceSek": 1474.83,
+      "vatRate": 6,
+      "accountCode": 3017
+    },
+    {
+      "line": 62,
+      "description": "Installation jan",
+      "quantity": 6,
+      "unitPriceSek": 1605.73,
+      "vatRate": 6,
+      "accountCode": 3624
+    },
+    {
+      "line": 63,
+      "description": "Konsulttimmar feb",
+      "quantity": 34,
+      "unitPriceSek": 1255.2,
+      "vatRate": 25,
+      "accountCode": 3061
+    },
+    {
+      "line": 64,
+      "description": "Licens jan",
+      "quantity": 35,
+      "unitPriceSek": 955.21,
+      "vatRate": 12,
+      "accountCode": 3289
+    },
+    {
+      "line": 65,
+      "description": "Installation feb",
+      "quantity": 32,
+      "unitPriceSek": 1596.84,
+      "vatRate": 0,
+      "accountCode": 3960
+    },
+    {
+      "line": 66,
+      "description": "Support apr",
+      "quantity": 23,
+      "unitPriceSek": 1752.79,
+      "vatRate": 12,
+      "accountCode": 3651
+    },
+    {
+      "line": 67,
+      "description": "Licens apr",
+      "quantity": 40,
+      "unitPriceSek": 984.34,
+      "vatRate": 6,
+      "accountCode": 3261
+    },
+    {
+      "line": 68,
+      "description": "Support feb",
+      "quantity": 40,
+      "unitPriceSek": 991.85,
+      "vatRate": 6,
+      "accountCode": 3855
+    },
+    {
+      "line": 69,
+      "description": "Konsulttimmar jan",
+      "quantity": 37,
+      "unitPriceSek": 1239.07,
+      "vatRate": 6,
+      "accountCode": 3606
+    }
+  ]
+}

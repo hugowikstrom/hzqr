@@ -1,0 +1,122 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "8EBFY3",
+  "typ": "shipping-dangerous-xs",
+  "namn": "shipping-dangerous-xs",
+  "beskrivning": "Catalogue type shipping-dangerous-xs",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "manifestId",
+        "typ": "str"
+      },
+      {
+        "namn": "kind",
+        "typ": "enum",
+        "tabell": [
+          "dangerous"
+        ]
+      },
+      {
+        "namn": "carrier",
+        "typ": "str"
+      },
+      {
+        "namn": "vehicle",
+        "typ": "objekt",
+        "falt": [
+          {
+            "namn": "registration",
+            "typ": "str"
+          },
+          {
+            "namn": "driver",
+            "typ": "str"
+          }
+        ]
+      },
+      {
+        "namn": "departure",
+        "typ": "datumMin"
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "shipping-dangerous-xs"
+        ]
+      },
+      {
+        "namn": "consignments",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "waybill",
+            "typ": "enum",
+            "tabell": [
+              "WB700000"
+            ]
+          },
+          {
+            "namn": "receiver",
+            "typ": "objekt",
+            "falt": [
+              {
+                "namn": "name",
+                "typ": "str"
+              },
+              {
+                "namn": "street",
+                "typ": "str"
+              },
+              {
+                "namn": "city",
+                "typ": "str"
+              },
+              {
+                "namn": "zip",
+                "typ": "str"
+              }
+            ]
+          },
+          {
+            "namn": "packages",
+            "typ": "int"
+          },
+          {
+            "namn": "weightKg",
+            "typ": "decimal2"
+          },
+          {
+            "namn": "service",
+            "typ": "str"
+          },
+          {
+            "namn": "unCode",
+            "typ": "monster",
+            "monster": "UN{tal}"
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 769
+    }
+  ],
+  "matt": {
+    "halletByte": 82,
+    "kanonByte": 81,
+    "utanOrdbokByte": 267,
+    "originalByte": 405
+  },
+  "skapad": "2026-11-27"
+}

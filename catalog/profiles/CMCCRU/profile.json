@@ -1,0 +1,27 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "CMCCRU",
+  "typ": "form-order-m",
+  "namn": "form-order-m",
+  "beskrivning": "Catalogue type form-order-m",
+  "kodek": "B",
+  "schema": null,
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 13217
+    }
+  ],
+  "matt": {
+    "halletByte": 315,
+    "kanonByte": 333,
+    "utanOrdbokByte": 671,
+    "originalByte": 2733
+  },
+  "skapad": "2026-11-27"
+}

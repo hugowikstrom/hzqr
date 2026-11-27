@@ -1,0 +1,65 @@
+{
+  "warehouse": "Nattviken Lager 1",
+  "view": "batch",
+  "countedAt": "2026-02-27T08:28:00Z",
+  "countedBy": "Erik Persson",
+  "type": "inventory-batch-s",
+  "items": [
+    {
+      "sku": "SKU-10000",
+      "name": "Rör 4m",
+      "shelf": "C-32",
+      "quantity": 2840,
+      "unitCostSek": 49.85,
+      "batch": "B2024-660"
+    },
+    {
+      "sku": "SKU-10001",
+      "name": "Kabel 22mm",
+      "shelf": "C-32",
+      "quantity": 1561,
+      "unitCostSek": 79.36,
+      "batch": "B2026-287"
+    },
+    {
+      "sku": "SKU-10002",
+      "name": "Rör 4m",
+      "shelf": "B-18",
+      "quantity": 874,
+      "unitCostSek": 16.05,
+      "batch": "B2026-495"
+    },
+    {
+      "sku": "SKU-10003",
+      "name": "Mutter 22mm",
+      "shelf": "D-31",
+      "quantity": 169,
+      "unitCostSek": 1.27,
+      "batch": "B2026-120"
+    },
+    {
+      "sku": "SKU-10004",
+      "name": "Hake 22mm",
+      "shelf": "C-36",
+      "quantity": 2714,
+      "unitCostSek": 539.63,
+      "batch": "B2026-854"
+    },
+    {
+      "sku": "SKU-10005",
+      "name": "Band 1.5mm²",
+      "shelf": "A-13",
+      "quantity": 4775,
+      "unitCostSek": 639.85,
+      "batch": "B2026-922"
+    },
+    {
+      "sku": "SKU-10006",
+      "name": "Mutter 1.5mm²",
+      "shelf": "B-09",
+      "quantity": 4175,
+      "unitCostSek": 61.93,
+      "batch": "B2025-716"
+    }
+  ]
+}

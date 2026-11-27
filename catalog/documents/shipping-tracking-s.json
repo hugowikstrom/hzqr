@@ -1,0 +1,65 @@
+{
+  "manifestId": "MAN-2026-4696",
+  "kind": "tracking",
+  "carrier": "DHL",
+  "vehicle": {
+    "registration": "BFI81Z",
+    "driver": "Ingrid Johansson"
+  },
+  "departure": "2026-01-07T04:52:00Z",
+  "type": "shipping-tracking-s",
+  "consignments": [
+    {
+      "waybill": "WB700000",
+      "receiver": {
+        "name": "Sixten Eriksson",
+        "street": "Köpmangatan 14",
+        "city": "Piteå",
+        "zip": "914 19"
+      },
+      "packages": 12,
+      "weightKg": 482.1,
+      "service": "tempererat",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700001",
+      "receiver": {
+        "name": "Per Karlsson",
+        "street": "Skeppsbron 50",
+        "city": "Umeå",
+        "zip": "809 64"
+      },
+      "packages": 11,
+      "weightKg": 371.9,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700002",
+      "receiver": {
+        "name": "Ingrid Jonsson",
+        "street": "Köpmangatan 53",
+        "city": "Umeå",
+        "zip": "813 54"
+      },
+      "packages": 11,
+      "weightKg": 842.3,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700003",
+      "receiver": {
+        "name": "Linnea Persson",
+        "street": "Varvsgatan 63",
+        "city": "Timrå",
+        "zip": "848 17"
+      },
+      "packages": 6,
+      "weightKg": 902.1,
+      "service": "express",
+      "unCode": null
+    }
+  ]
+}

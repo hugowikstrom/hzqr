@@ -1,0 +1,20 @@
+{
+  "formId": "FRM-6746",
+  "kind": "registration",
+  "title": "Bilaga ansvarig gäller tidplan förvaring förvaring hantering.",
+  "version": "2.3",
+  "submittedAt": null,
+  "type": "form-registration-xs",
+  "fields": [
+    {
+      "name": "field_1",
+      "label": "Granskning projekt.",
+      "type": "number",
+      "required": true,
+      "options": [
+        "vet ej"
+      ],
+      "value": 4
+    }
+  ]
+}

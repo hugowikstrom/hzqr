@@ -1,0 +1,1767 @@
+{
+  "exported": "2026-03-01T23:11:00Z",
+  "source": "nattviken-crm",
+  "version": 4,
+  "customers": [
+    {
+      "customerId": 30000,
+      "name": "Sixten Jonsson",
+      "email": "sixten.jonsson@example.se",
+      "phone": "+4674-932 16 98",
+      "type": "private",
+      "address": {
+        "street": "Storgatan 43",
+        "zip": "813 50",
+        "city": "Östersund",
+        "country": "SE"
+      },
+      "registered": "2025-01-05",
+      "segment": "A",
+      "creditLimitSek": 250000,
+      "active": true,
+      "lastOrder": "2026-04-05",
+      "totalOrders": 259,
+      "lifetimeValueSek": 796948.16
+    },
+    {
+      "customerId": 30001,
+      "name": "Johan Johansson",
+      "email": "johan.johansson@example.se",
+      "phone": "+4679-204 72 69",
+      "type": "private",
+      "address": {
+        "street": "Nattviksgatan 79",
+        "zip": "851 52",
+        "city": "Sollefteå",
+        "country": "SE"
+      },
+      "registered": "2024-09-25",
+      "segment": "C",
+      "creditLimitSek": 0,
+      "active": false,
+      "lastOrder": "2026-04-21",
+      "totalOrders": 210,
+      "lifetimeValueSek": 1201722.32
+    },
+    {
+      "customerId": 30002,
+      "name": "Johan Svensson",
+      "email": "johan.svensson@example.se",
+      "phone": "+4678-658 34 33",
+      "type": "private",
+      "address": {
+        "street": "Brunnshusgatan 75",
+        "zip": "926 57",
+        "city": "Sollefteå",
+        "country": "SE"
+      },
+      "registered": "2020-02-14",
+      "segment": "A",
+      "creditLimitSek": 50000,
+      "active": false,
+      "lastOrder": "2026-08-02",
+      "totalOrders": 13,
+      "lifetimeValueSek": 116667.55
+    },
+    {
+      "customerId": 30003,
+      "name": "Sixten Holm",
+      "email": "sixten.holm@example.se",
+      "phone": "+4671-871 46 46",
+      "type": "municipal",
+      "address": {
+        "street": "Storgatan 46",
+        "zip": "857 26",
+        "city": "Kramfors",
+        "country": "SE"
+      },
+      "registered": "2015-01-05",
+      "segment": "B",
+      "creditLimitSek": 100000,
+      "active": true,
+      "lastOrder": "2026-10-17",
+      "totalOrders": 163,
+      "lifetimeValueSek": 758520.82
+    },
+    {
+      "customerId": 30004,
+      "name": "Nils Forsberg",
+      "email": "nils.forsberg@example.se",
+      "phone": "+4671-232 88 19",
+      "type": "company",
+      "address": {
+        "street": "Storgatan 32",
+        "zip": "841 51",
+        "city": "Kramfors",
+        "country": "SE"
+      },
+      "registered": "2026-05-13",
+      "segment": "A",
+      "creditLimitSek": 25000,
+      "active": true,
+      "lastOrder": "2026-07-14",
+      "totalOrders": 71,
+      "lifetimeValueSek": 1290468.35
+    },
+    {
+      "customerId": 30005,
+      "name": "Eva Lindgren",
+      "email": "eva.lindgren@example.se",
+      "phone": "+4675-908 59 18",
+      "type": "company",
+      "address": {
+        "street": "Nattviksgatan 20",
+        "zip": "944 47",
+        "city": "Timrå",
+        "country": "SE"
+      },
+      "registered": "2021-06-03",
+      "segment": "A",
+      "creditLimitSek": 250000,
+      "active": true,
+      "lastOrder": "2026-01-07",
+      "totalOrders": 122,
+      "lifetimeValueSek": 668410.22
+    },
+    {
+      "customerId": 30006,
+      "name": "Sara Forsberg",
+      "email": "sara.forsberg@example.se",
+      "phone": "+4676-357 18 72",
+      "type": "municipal",
+      "address": {
+        "street": "Köpmangatan 47",
+        "zip": "806 20",
+        "city": "Härnösand",
+        "country": "SE"
+      },
+      "registered": "2015-01-22",
+      "segment": "B",
+      "creditLimitSek": 0,
+      "active": false,
+      "lastOrder": "2026-08-07",
+      "totalOrders": 61,
+      "lifetimeValueSek": 1321039.19
+    },
+    {
+      "customerId": 30007,
+      "name": "Elin Persson",
+      "email": "elin.persson@example.se",
+      "phone": "+4679-478 63 78",
+      "type": "private",
+      "address": {
+        "street": "Nattviksgatan 31",
+        "zip": "878 47",
+        "city": "Härnösand",
+        "country": "SE"
+      },
+      "registered": "2023-09-06",
+      "segment": "B",
+      "creditLimitSek": 50000,
+      "active": true,
+      "lastOrder": "2026-11-28",
+      "totalOrders": 272,
+      "lifetimeValueSek": 550237.3
+    },
+    {
+      "customerId": 30008,
+      "name": "Maja Gustafsson",
+      "email": "maja.gustafsson@example.se",
+      "phone": "+4678-633 32 30",
+      "type": "company",
+      "address": {
+        "street": "Varvsgatan 65",
+        "zip": "814 43",
+        "city": "Östersund",
+        "country": "SE"
+      },
+      "registered": "2025-12-01",
+      "segment": "B",
+      "creditLimitSek": 100000,
+      "active": true,
+      "lastOrder": "2026-12-23",
+      "totalOrders": 257,
+      "lifetimeValueSek": 756102.61
+    },
+    {
+      "customerId": 30009,
+      "name": "Linnea Johansson",
+      "email": "linnea.johansson@example.se",
+      "phone": "+4670-628 14 14",
+      "type": "municipal",
+      "address": {
+        "street": "Nattviksgatan 23",
+        "zip": "952 17",
+        "city": "Kramfors",
+        "country": "SE"
+      },
+      "registered": "2016-12-03",
+      "segment": "C",
+      "creditLimitSek": 250000,
+      "active": true,
+      "lastOrder": "2026-09-15",
+      "totalOrders": 400,
+      "lifetimeValueSek": 853418.22
+    },
+    {
+      "customerId": 30010,
+      "name": "Sara Karlsson",
+      "email": "sara.karlsson@example.se",
+      "phone": "+4675-867 17 66",
+      "type": "private",
+      "address": {
+        "street": "Skeppsbron 41",
+        "zip": "900 56",
+        "city": "Östersund",
+        "country": "SE"
+      },
+      "registered": "2023-04-25",
+      "segment": "C",
+      "creditLimitSek": 50000,
+      "active": true,
+      "lastOrder": "2026-09-17",
+      "totalOrders": 149,
+      "lifetimeValueSek": 1156706.74
+    },
+    {
+      "customerId": 30011,
+      "name": "Axel Eriksson",
+      "email": "axel.eriksson@example.se",
+      "phone": "+4674-358 63 42",
+      "type": "municipal",
+      "address": {
+        "street": "Varvsgatan 83",
+        "zip": "809 65",
+        "city": "Sundsvall",
+        "country": "SE"
+      },
+      "registered": "2020-08-23",
+      "segment": "B",
+      "creditLimitSek": 50000,
+      "active": true,
+      "lastOrder": "2026-10-05",
+      "totalOrders": 129,
+      "lifetimeValueSek": 993343.57
+    },
+    {
+      "customerId": 30012,
+      "name": "Per Johansson",
+      "email": "per.johansson@example.se",
+      "phone": "+4674-262 69 20",
+      "type": "private",
+      "address": {
+        "street": "Storgatan 10",
+        "zip": "904 30",
+        "city": "Timrå",
+        "country": "SE"
+      },
+      "registered": "2024-01-02",
+      "segment": "C",
+      "creditLimitSek": 100000,
+      "active": true,
+      "lastOrder": "2026-08-15",
+      "totalOrders": 28,
+      "lifetimeValueSek": 228908.3
+    },
+    {
+      "customerId": 30013,
+      "name": "Karin Eriksson",
+      "email": "karin.eriksson@example.se",
+      "phone": "+4670-851 83 50",
+      "type": "private",
+      "address": {
+        "street": "Varvsgatan 11",
+        "zip": "878 85",
+        "city": "Örnsköldsvik",
+        "country": "SE"
+      },
+      "registered": "2020-02-13",
+      "segment": "A",
+      "creditLimitSek": 100000,
+      "active": true,
+      "lastOrder": "2026-12-16",
+      "totalOrders": 39,
+      "lifetimeValueSek": 158393.31
+    },
+    {
+      "customerId": 30014,
+      "name": "Anna Lundqvist",
+      "email": "anna.lundqvist@example.se",
+      "phone": "+4673-364 19 88",
+      "type": "municipal",
+      "address": {
+        "street": "Nybrogatan 37",
+        "zip": "826 32",
+        "city": "Skellefteå",
+        "country": "SE"
+      },
+      "registered": "2016-04-15",
+      "segment": "B",
+      "creditLimitSek": 50000,
+      "active": false,
+      "lastOrder": "2026-07-05",
+      "totalOrders": 270,
+      "lifetimeValueSek": 1022589.99
+    },
+    {
+      "customerId": 30015,
+      "name": "Erik Eriksson",
+      "email": "erik.eriksson@example.se",
+      "phone": "+4678-431 12 70",
+      "type": "municipal",
+      "address": {
+        "street": "Köpmangatan 4",
+        "zip": "871 69",
+        "city": "Örnsköldsvik",
+        "country": "SE"
+      },
+      "registered": "2018-11-08",
+      "segment": "B",
+      "creditLimitSek": 50000,
+      "active": false,
+      "lastOrder": "2026-07-19",
+      "totalOrders": 85,
+      "lifetimeValueSek": 1157814.46
+    },
+    {
+      "customerId": 30016,
+      "name": "Linnea Andersson",
+      "email": "linnea.andersson@example.se",
+      "phone": "+4672-481 21 72",
+      "type": "company",
+      "address": {
+        "street": "Brunnshusgatan 25",
+        "zip": "848 19",
+        "city": "Kramfors",
+        "country": "SE"
+      },
+      "registered": "2021-05-15",
+      "segment": "C",
+      "creditLimitSek": 0,
+      "active": true,
+      "lastOrder": "2026-03-17",
+      "totalOrders": 71,
+      "lifetimeValueSek": 683585.55
+    },
+    {
+      "customerId": 30017,
+      "name": "Per Forsberg",
+      "email": "per.forsberg@example.se",
+      "phone": "+4678-619 52 89",
+      "type": "company",
+      "address": {
+        "street": "Köpmangatan 78",
+        "zip": "908 65",
+        "city": "Bollnäs",
+        "country": "SE"
+      },
+      "registered": "2024-09-06",
+      "segment": "A",
+      "creditLimitSek": 250000,
+      "active": true,
+      "lastOrder": "2026-12-22",
+      "totalOrders": 49,
+      "lifetimeValueSek": 1341041.64
+    },
+    {
+      "customerId": 30018,
+      "name": "Birger Eriksson",
+      "email": "birger.eriksson@example.se",
+      "phone": "+4673-759 24 25",
+      "type": "company",
+      "address": {
+        "street": "Skeppsbron 80",
+        "zip": "951 15",
+        "city": "Umeå",
+        "country": "SE"
+      },
+      "registered": "2020-06-15",
+      "segment": "A",
+      "creditLimitSek": 250000,
+      "active": false,
+      "lastOrder": "2026-04-17",
+      "totalOrders": 338,
+      "lifetimeValueSek": 1393028.46
+    },
+    {
+      "customerId": 30019,
+      "name": "Anna Sandberg",
+      "email": "anna.sandberg@example.se",
+      "phone": "+4673-243 92 84",
+      "type": "company",
+      "address": {
+        "street": "Fiskaregatan 25",
+        "zip": "861 99",
+        "city": "Skellefteå",
+        "country": "SE"
+      },
+      "registered": "2025-05-07",
+      "segment": "A",
+      "creditLimitSek": 250000,
+      "active": false,
+      "lastOrder": "2026-04-15",
+      "totalOrders": 175,
+      "lifetimeValueSek": 1050896.59
+    },
+    {
+      "customerId": 30020,
+      "name": "Tove Johansson",
+      "email": "tove.johansson@example.se",
+      "phone": "+4673-655 92 25",
+      "type": "municipal",
+      "address": {
+        "street": "Nattviksgatan 2",
+        "zip": "917 25",
+        "city": "Piteå",
+        "country": "SE"
+      },
+      "registered": "2026-10-11",
+      "segment": "A",
+      "creditLimitSek": 100000,
+      "active": true,
+      "lastOrder": "2026-03-09",
+      "totalOrders": 132,
+      "lifetimeValueSek": 267844.74
+    },
+    {
+      "customerId": 30021,
+      "name": "Sara Nilsson",
+      "email": "sara.nilsson@example.se",
+      "phone": "+4678-195 68 56",
+      "type": "municipal",
+      "address": {
+        "street": "Nybrogatan 63",
+        "zip": "928 46",
+        "city": "Luleå",
+        "country": "SE"
+      },
+      "registered": "2016-07-25",
+      "segment": "C",
+      "creditLimitSek": 100000,
+      "active": false,
+      "lastOrder": "2026-03-18",
+      "totalOrders": 50,
+      "lifetimeValueSek": 820493.87
+    },
+    {
+      "customerId": 30022,
+      "name": "Nils Nilsson",
+      "email": "nils.nilsson@example.se",
+      "phone": "+4673-487 48 24",
+      "type": "municipal",
+      "address": {
+        "street": "Nybrogatan 18",
+        "zip": "895 95",
+        "city": "Timrå",
+        "country": "SE"
+      },
+      "registered": "2020-07-10",
+      "segment": "C",
+      "creditLimitSek": 250000,
+      "active": false,
+      "lastOrder": "2026-03-01",
+      "totalOrders": 195,
+      "lifetimeValueSek": 647677.44
+    },
+    {
+      "customerId": 30023,
+      "name": "Alva Berg",
+      "email": "alva.berg@example.se",
+      "phone": "+4679-964 29 22",
+      "type": "company",
+      "address": {
+        "street": "Skeppsbron 31",
+        "zip": "811 72",
+        "city": "Kramfors",
+        "country": "SE"
+      },
+      "registered": "2023-02-21",
+      "segment": "B",
+      "creditLimitSek": 25000,
+      "active": true,
+      "lastOrder": "2026-04-05",
+      "totalOrders": 147,
+      "lifetimeValueSek": 1182865.62
+    },
+    {
+      "customerId": 30024,
+      "name": "Maja Johansson",
+      "email": "maja.johansson@example.se",
+      "phone": "+4676-498 36 21",
+      "type": "municipal",
+      "address": {
+        "street": "Brunnshusgatan 20",
+        "zip": "821 39",
+        "city": "Skellefteå",
+        "country": "SE"
+      },
+      "registered": "2017-05-27",
+      "segment": "B",
+      "creditLimitSek": 50000,
+      "active": true,
+      "lastOrder": "2026-12-16",
+      "totalOrders": 161,
+      "lifetimeValueSek": 1377525.18
+    },
+    {
+      "customerId": 30025,
+      "name": "Signe Pettersson",
+      "email": "signe.pettersson@example.se",
+      "phone": "+4677-612 11 17",
+      "type": "private",
+      "address": {
+        "street": "Varvsgatan 35",
+        "zip": "905 44",
+        "city": "Piteå",
+        "country": "SE"
+      },
+      "registered": "2016-04-08",
+      "segment": "A",
+      "creditLimitSek": 50000,
+      "active": false,
+      "lastOrder": "2026-03-04",
+      "totalOrders": 397,
+      "lifetimeValueSek": 1217741.61
+    },
+    {
+      "customerId": 30026,
+      "name": "Nils Holm",
+      "email": "nils.holm@example.se",
+      "phone": "+4673-532 42 17",
+      "type": "private",
+      "address": {
+        "street": "Fiskaregatan 65",
+        "zip": "831 28",
+        "city": "Umeå",
+        "country": "SE"
+      },
+      "registered": "2017-08-25",
+      "segment": "A",
+      "creditLimitSek": 25000,
+      "active": true,
+      "lastOrder": "2026-11-18",
+      "totalOrders": 186,
+      "lifetimeValueSek": 1258567.73
+    },
+    {
+      "customerId": 30027,
+      "name": "Johan Andersson",
+      "email": "johan.andersson@example.se",
+      "phone": "+4679-480 53 30",
+      "type": "company",
+      "address": {
+        "street": "Varvsgatan 9",
+        "zip": "986 14",
+        "city": "Luleå",
+        "country": "SE"
+      },
+      "registered": "2021-12-15",
+      "segment": "B",
+      "creditLimitSek": 0,
+      "active": true,
+      "lastOrder": "2026-06-01",
+      "totalOrders": 41,
+      "lifetimeValueSek": 1315245.42
+    },
+    {
+      "customerId": 30028,
+      "name": "Erik Lundqvist",
+      "email": "erik.lundqvist@example.se",
+      "phone": "+4677-351 95 24",
+      "type": "private",
+      "address": {
+        "street": "Nybrogatan 44",
+        "zip": "981 83",
+        "city": "Sollefteå",
+        "country": "SE"
+      },
+      "registered": "2018-08-26",
+      "segment": "C",
+      "creditLimitSek": 25000,
+      "active": false,
+      "lastOrder": "2026-07-06",
+      "totalOrders": 185,
+      "lifetimeValueSek": 49280.1
+    },
+    {
+      "customerId": 30029,
+      "name": "Astrid Jonsson",
+      "email": "astrid.jonsson@example.se",
+      "phone": "+4673-474 50 12",
+      "type": "private",
+      "address": {
+        "street": "Kastellgatan 43",
+        "zip": "857 58",
+        "city": "Östersund",
+        "country": "SE"
+      },
+      "registered": "2015-06-02",
+      "segment": "A",
+      "creditLimitSek": 25000,
+      "active": true,
+      "lastOrder": "2026-09-16",
+      "totalOrders": 351,
+      "lifetimeValueSek": 1148211.04
+    },
+    {
+      "customerId": 30030,
+      "name": "Astrid Sandberg",
+      "email": "astrid.sandberg@example.se",
+      "phone": "+4675-435 66 78",
+      "type": "private",
+      "address": {
+        "street": "Nybrogatan 13",
+        "zip": "849 17",
+        "city": "Sollefteå",
+        "country": "SE"
+      },
+      "registered": "2023-06-09",
+      "segment": "B",
+      "creditLimitSek": 50000,
+      "active": true,
+      "lastOrder": "2026-12-24",
+      "totalOrders": 148,
+      "lifetimeValueSek": 303047.63
+    },
+    {
+      "customerId": 30031,
+      "name": "Nils Larsson",
+      "email": "nils.larsson@example.se",
+      "phone": "+4674-509 94 52",
+      "type": "company",
+      "address": {
+        "street": "Köpmangatan 78",
+        "zip": "954 32",
+        "city": "Kramfors",
+        "country": "SE"
+      },
+      "registered": "2024-05-08",
+      "segment": "B",
+      "creditLimitSek": 0,
+      "active": true,
+      "lastOrder": "2026-09-06",
+      "totalOrders": 182,
+      "lifetimeValueSek": 196640.11
+    },
+    {
+      "customerId": 30032,
+      "name": "Elin Nilsson",
+      "email": "elin.nilsson@example.se",
+      "phone": "+4677-250 14 72",
+      "type": "company",
+      "address": {
+        "street": "Varvsgatan 80",
+        "zip": "986 80",
+        "city": "Umeå",
+        "country": "SE"
+      },
+      "registered": "2019-06-27",
+      "segment": "A",
+      "creditLimitSek": 250000,
+      "active": true,
+      "lastOrder": "2026-12-07",
+      "totalOrders": 419,
+      "lifetimeValueSek": 632321.9
+    },
+    {
+      "customerId": 30033,
+      "name": "Axel Forsberg",
+      "email": "axel.forsberg@example.se",
+      "phone": "+4673-656 74 11",
+      "type": "private",
+      "address": {
+        "street": "Brunnshusgatan 89",
+        "zip": "833 67",
+        "city": "Sollefteå",
+        "country": "SE"
+      },
+      "registered": "2015-10-17",
+      "segment": "B",
+      "creditLimitSek": 100000,
+      "active": false,
+      "lastOrder": "2026-09-08",
+      "totalOrders": 42,
+      "lifetimeValueSek": 166447.5
+    },
+    {
+      "customerId": 30034,
+      "name": "Lars Svensson",
+      "email": "lars.svensson@example.se",
+      "phone": "+4672-114 25 39",
+      "type": "municipal",
+      "address": {
+        "street": "Brunnshusgatan 71",
+        "zip": "896 19",
+        "city": "Sollefteå",
+        "country": "SE"
+      },
+      "registered": "2021-02-08",
+      "segment": "A",
+      "creditLimitSek": 250000,
+      "active": false,
+      "lastOrder": "2026-05-20",
+      "totalOrders": 126,
+      "lifetimeValueSek": 1328023.47
+    },
+    {
+      "customerId": 30035,
+      "name": "Linnea Eriksson",
+      "email": "linnea.eriksson@example.se",
+      "phone": "+4675-799 35 24",
+      "type": "private",
+      "address": {
+        "street": "Köpmangatan 74",
+        "zip": "923 19",
+        "city": "Timrå",
+        "country": "SE"
+      },
+      "registered": "2019-07-03",
+      "segment": "B",
+      "creditLimitSek": 0,
+      "active": true,
+      "lastOrder": "2026-10-13",
+      "totalOrders": 135,
+      "lifetimeValueSek": 1292975.62
+    },
+    {
+      "customerId": 30036,
+      "name": "Hugo Karlsson",
+      "email": "hugo.karlsson@example.se",
+      "phone": "+4677-363 95 66",
+      "type": "private",
+      "address": {
+        "street": "Brunnshusgatan 50",
+        "zip": "819 44",
+        "city": "Sollefteå",
+        "country": "SE"
+      },
+      "registered": "2024-09-10",
+      "segment": "C",
+      "creditLimitSek": 25000,
+      "active": true,
+      "lastOrder": "2026-09-05",
+      "totalOrders": 380,
+      "lifetimeValueSek": 1088353.58
+    },
+    {
+      "customerId": 30037,
+      "name": "Astrid Persson",
+      "email": "astrid.persson@example.se",
+      "phone": "+4676-211 36 47",
+      "type": "municipal",
+      "address": {
+        "street": "Kastellgatan 20",
+        "zip": "879 97",
+        "city": "Piteå",
+        "country": "SE"
+      },
+      "registered": "2017-07-07",
+      "segment": "B",
+      "creditLimitSek": 100000,
+      "active": true,
+      "lastOrder": "2026-08-23",
+      "totalOrders": 93,
+      "lifetimeValueSek": 1007163.03
+    },
+    {
+      "customerId": 30038,
+      "name": "Eva Olsson",
+      "email": "eva.olsson@example.se",
+      "phone": "+4675-248 58 37",
+      "type": "private",
+      "address": {
+        "street": "Varvsgatan 57",
+        "zip": "871 25",
+        "city": "Bollnäs",
+        "country": "SE"
+      },
+      "registered": "2018-12-08",
+      "segment": "C",
+      "creditLimitSek": 250000,
+      "active": true,
+      "lastOrder": "2026-06-13",
+      "totalOrders": 109,
+      "lifetimeValueSek": 1210995.44
+    },
+    {
+      "customerId": 30039,
+      "name": "Elin Karlsson",
+      "email": "elin.karlsson@example.se",
+      "phone": "+4670-892 54 79",
+      "type": "company",
+      "address": {
+        "street": "Nybrogatan 81",
+        "zip": "865 83",
+        "city": "Luleå",
+        "country": "SE"
+      },
+      "registered": "2024-08-01",
+      "segment": "A",
+      "creditLimitSek": 0,
+      "active": false,
+      "lastOrder": "2026-12-12",
+      "totalOrders": 176,
+      "lifetimeValueSek": 357605.41
+    },
+    {
+      "customerId": 30040,
+      "name": "Emil Johansson",
+      "email": "emil.johansson@example.se",
+      "phone": "+4673-129 42 31",
+      "type": "private",
+      "address": {
+        "street": "Brunnshusgatan 69",
+        "zip": "925 83",
+        "city": "Timrå",
+        "country": "SE"
+      },
+      "registered": "2024-01-18",
+      "segment": "C",
+      "creditLimitSek": 250000,
+      "active": true,
+      "lastOrder": "2026-06-27",
+      "totalOrders": 230,
+      "lifetimeValueSek": 617507.9
+    },
+    {
+      "customerId": 30041,
+      "name": "Karin Persson",
+      "email": "karin.persson@example.se",
+      "phone": "+4673-890 40 19",
+      "type": "municipal",
+      "address": {
+        "street": "Brunnshusgatan 51",
+        "zip": "835 79",
+        "city": "Härnösand",
+        "country": "SE"
+      },
+      "registered": "2020-12-05",
+      "segment": "B",
+      "creditLimitSek": 0,
+      "active": true,
+      "lastOrder": "2026-04-17",
+      "totalOrders": 185,
+      "lifetimeValueSek": 466698.44
+    },
+    {
+      "customerId": 30042,
+      "name": "Astrid Jonsson",
+      "email": "astrid.jonsson@example.se",
+      "phone": "+4679-600 30 29",
+      "type": "private",
+      "address": {
+        "street": "Kastellgatan 44",
+        "zip": "817 29",
+        "city": "Härnösand",
+        "country": "SE"
+      },
+      "registered": "2020-08-23",
+      "segment": "C",
+      "creditLimitSek": 100000,
+      "active": true,
+      "lastOrder": "2026-03-13",
+      "totalOrders": 175,
+      "lifetimeValueSek": 1377042.22
+    },
+    {
+      "customerId": 30043,
+      "name": "Emil Lundqvist",
+      "email": "emil.lundqvist@example.se",
+      "phone": "+4679-120 49 27",
+      "type": "company",
+      "address": {
+        "street": "Kastellgatan 39",
+        "zip": "843 84",
+        "city": "Sollefteå",
+        "country": "SE"
+      },
+      "registered": "2017-09-14",
+      "segment": "A",
+      "creditLimitSek": 0,
+      "active": true,
+      "lastOrder": "2026-03-22",
+      "totalOrders": 143,
+      "lifetimeValueSek": 708448.21
+    },
+    {
+      "customerId": 30044,
+      "name": "Hugo Larsson",
+      "email": "hugo.larsson@example.se",
+      "phone": "+4674-185 46 56",
+      "type": "private",
+      "address": {
+        "street": "Skeppsbron 16",
+        "zip": "895 10",
+        "city": "Örnsköldsvik",
+        "country": "SE"
+      },
+      "registered": "2024-07-06",
+      "segment": "B",
+      "creditLimitSek": 0,
+      "active": true,
+      "lastOrder": "2026-03-13",
+      "totalOrders": 191,
+      "lifetimeValueSek": 1298965.31
+    },
+    {
+      "customerId": 30045,
+      "name": "Tove Holm",
+      "email": "tove.holm@example.se",
+      "phone": "+4673-409 61 65",
+      "type": "company",
+      "address": {
+        "street": "Fiskaregatan 59",
+        "zip": "934 91",
+        "city": "Sollefteå",
+        "country": "SE"
+      },
+      "registered": "2022-09-21",
+      "segment": "A",
+      "creditLimitSek": 0,
+      "active": true,
+      "lastOrder": "2026-03-24",
+      "totalOrders": 14,
+      "lifetimeValueSek": 868311.75
+    },
+    {
+      "customerId": 30046,
+      "name": "Sixten Berg",
+      "email": "sixten.berg@example.se",
+      "phone": "+4673-136 27 91",
+      "type": "municipal",
+      "address": {
+        "street": "Varvsgatan 68",
+        "zip": "807 76",
+        "city": "Piteå",
+        "country": "SE"
+      },
+      "registered": "2021-01-06",
+      "segment": "B",
+      "creditLimitSek": 100000,
+      "active": false,
+      "lastOrder": "2026-06-02",
+      "totalOrders": 16,
+      "lifetimeValueSek": 905577.77
+    },
+    {
+      "customerId": 30047,
+      "name": "Maja Lindgren",
+      "email": "maja.lindgren@example.se",
+      "phone": "+4671-285 56 20",
+      "type": "municipal",
+      "address": {
+        "street": "Köpmangatan 1",
+        "zip": "927 99",
+        "city": "Östersund",
+        "country": "SE"
+      },
+      "registered": "2018-11-10",
+      "segment": "A",
+      "creditLimitSek": 0,
+      "active": true,
+      "lastOrder": "2026-06-07",
+      "totalOrders": 276,
+      "lifetimeValueSek": 492301.52
+    },
+    {
+      "customerId": 30048,
+      "name": "Nils Lundqvist",
+      "email": "nils.lundqvist@example.se",
+      "phone": "+4670-978 89 44",
+      "type": "municipal",
+      "address": {
+        "street": "Kastellgatan 32",
+        "zip": "857 27",
+        "city": "Sollefteå",
+        "country": "SE"
+      },
+      "registered": "2021-02-15",
+      "segment": "B",
+      "creditLimitSek": 100000,
+      "active": true,
+      "lastOrder": "2026-01-24",
+      "totalOrders": 323,
+      "lifetimeValueSek": 1041427.17
+    },
+    {
+      "customerId": 30049,
+      "name": "Sixten Persson",
+      "email": "sixten.persson@example.se",
+      "phone": "+4678-794 98 25",
+      "type": "municipal",
+      "address": {
+        "street": "Nattviksgatan 7",
+        "zip": "821 86",
+        "city": "Härnösand",
+        "country": "SE"
+      },
+      "registered": "2015-05-06",
+      "segment": "C",
+      "creditLimitSek": 100000,
+      "active": true,
+      "lastOrder": "2026-12-21",
+      "totalOrders": 350,
+      "lifetimeValueSek": 141167.92
+    },
+    {
+      "customerId": 30050,
+      "name": "Birger Sandberg",
+      "email": "birger.sandberg@example.se",
+      "phone": "+4674-567 32 13",
+      "type": "private",
+      "address": {
+        "street": "Varvsgatan 36",
+        "zip": "962 19",
+        "city": "Timrå",
+        "country": "SE"
+      },
+      "registered": "2022-04-16",
+      "segment": "B",
+      "creditLimitSek": 100000,
+      "active": true,
+      "lastOrder": "2026-06-18",
+      "totalOrders": 341,
+      "lifetimeValueSek": 349869.34
+    },
+    {
+      "customerId": 30051,
+      "name": "Emil Lindgren",
+      "email": "emil.lindgren@example.se",
+      "phone": "+4677-151 44 72",
+      "type": "private",
+      "address": {
+        "street": "Brunnshusgatan 16",
+        "zip": "951 45",
+        "city": "Sundsvall",
+        "country": "SE"
+      },
+      "registered": "2023-05-08",
+      "segment": "B",
+      "creditLimitSek": 0,
+      "active": false,
+      "lastOrder": "2026-12-25",
+      "totalOrders": 293,
+      "lifetimeValueSek": 1065837.49
+    },
+    {
+      "customerId": 30052,
+      "name": "Sixten Larsson",
+      "email": "sixten.larsson@example.se",
+      "phone": "+4672-270 76 87",
+      "type": "municipal",
+      "address": {
+        "street": "Brunnshusgatan 41",
+        "zip": "973 47",
+        "city": "Härnösand",
+        "country": "SE"
+      },
+      "registered": "2015-04-19",
+      "segment": "C",
+      "creditLimitSek": 250000,
+      "active": true,
+      "lastOrder": "2026-04-08",
+      "totalOrders": 301,
+      "lifetimeValueSek": 1284110.51
+    },
+    {
+      "customerId": 30053,
+      "name": "Alva Jonsson",
+      "email": "alva.jonsson@example.se",
+      "phone": "+4678-499 67 93",
+      "type": "municipal",
+      "address": {
+        "street": "Nybrogatan 72",
+        "zip": "946 17",
+        "city": "Örnsköldsvik",
+        "country": "SE"
+      },
+      "registered": "2022-12-24",
+      "segment": "A",
+      "creditLimitSek": 50000,
+      "active": true,
+      "lastOrder": "2026-12-14",
+      "totalOrders": 248,
+      "lifetimeValueSek": 747953.47
+    },
+    {
+      "customerId": 30054,
+      "name": "Sara Gustafsson",
+      "email": "sara.gustafsson@example.se",
+      "phone": "+4672-444 39 38",
+      "type": "private",
+      "address": {
+        "street": "Nybrogatan 44",
+        "zip": "956 18",
+        "city": "Timrå",
+        "country": "SE"
+      },
+      "registered": "2023-11-18",
+      "segment": "C",
+      "creditLimitSek": 50000,
+      "active": false,
+      "lastOrder": "2026-05-01",
+      "totalOrders": 246,
+      "lifetimeValueSek": 866777.69
+    },
+    {
+      "customerId": 30055,
+      "name": "Anna Holm",
+      "email": "anna.holm@example.se",
+      "phone": "+4670-935 89 66",
+      "type": "private",
+      "address": {
+        "street": "Fiskaregatan 48",
+        "zip": "835 14",
+        "city": "Kramfors",
+        "country": "SE"
+      },
+      "registered": "2015-07-03",
+      "segment": "C",
+      "creditLimitSek": 0,
+      "active": true,
+      "lastOrder": "2026-05-15",
+      "totalOrders": 223,
+      "lifetimeValueSek": 595193.55
+    },
+    {
+      "customerId": 30056,
+      "name": "Erik Forsberg",
+      "email": "erik.forsberg@example.se",
+      "phone": "+4675-274 71 73",
+      "type": "company",
+      "address": {
+        "street": "Skeppsbron 2",
+        "zip": "818 54",
+        "city": "Timrå",
+        "country": "SE"
+      },
+      "registered": "2016-03-11",
+      "segment": "C",
+      "creditLimitSek": 250000,
+      "active": false,
+      "lastOrder": "2026-08-22",
+      "totalOrders": 203,
+      "lifetimeValueSek": 1011239.19
+    },
+    {
+      "customerId": 30057,
+      "name": "Per Persson",
+      "email": "per.persson@example.se",
+      "phone": "+4670-845 88 63",
+      "type": "municipal",
+      "address": {
+        "street": "Kastellgatan 69",
+        "zip": "858 83",
+        "city": "Örnsköldsvik",
+        "country": "SE"
+      },
+      "registered": "2016-05-13",
+      "segment": "C",
+      "creditLimitSek": 50000,
+      "active": true,
+      "lastOrder": "2026-08-19",
+      "totalOrders": 366,
+      "lifetimeValueSek": 428854.53
+    },
+    {
+      "customerId": 30058,
+      "name": "Nils Persson",
+      "email": "nils.persson@example.se",
+      "phone": "+4671-965 45 95",
+      "type": "private",
+      "address": {
+        "street": "Kastellgatan 47",
+        "zip": "838 69",
+        "city": "Örnsköldsvik",
+        "country": "SE"
+      },
+      "registered": "2017-05-01",
+      "segment": "A",
+      "creditLimitSek": 25000,
+      "active": true,
+      "lastOrder": "2026-06-14",
+      "totalOrders": 383,
+      "lifetimeValueSek": 1278176.31
+    },
+    {
+      "customerId": 30059,
+      "name": "Emil Pettersson",
+      "email": "emil.pettersson@example.se",
+      "phone": "+4670-669 60 30",
+      "type": "company",
+      "address": {
+        "street": "Brunnshusgatan 14",
+        "zip": "954 79",
+        "city": "Umeå",
+        "country": "SE"
+      },
+      "registered": "2017-09-23",
+      "segment": "C",
+      "creditLimitSek": 0,
+      "active": false,
+      "lastOrder": "2026-08-16",
+      "totalOrders": 119,
+      "lifetimeValueSek": 674472.51
+    },
+    {
+      "customerId": 30060,
+      "name": "Maja Nilsson",
+      "email": "maja.nilsson@example.se",
+      "phone": "+4674-271 68 84",
+      "type": "private",
+      "address": {
+        "street": "Nybrogatan 5",
+        "zip": "891 99",
+        "city": "Piteå",
+        "country": "SE"
+      },
+      "registered": "2023-06-04",
+      "segment": "C",
+      "creditLimitSek": 100000,
+      "active": false,
+      "lastOrder": "2026-07-16",
+      "totalOrders": 415,
+      "lifetimeValueSek": 1356187.26
+    },
+    {
+      "customerId": 30061,
+      "name": "Hugo Persson",
+      "email": "hugo.persson@example.se",
+      "phone": "+4679-165 10 80",
+      "type": "private",
+      "address": {
+        "street": "Varvsgatan 8",
+        "zip": "905 35",
+        "city": "Östersund",
+        "country": "SE"
+      },
+      "registered": "2016-12-07",
+      "segment": "B",
+      "creditLimitSek": 100000,
+      "active": false,
+      "lastOrder": "2026-07-19",
+      "totalOrders": 366,
+      "lifetimeValueSek": 785838.45
+    },
+    {
+      "customerId": 30062,
+      "name": "Astrid Svensson",
+      "email": "astrid.svensson@example.se",
+      "phone": "+4679-790 18 78",
+      "type": "private",
+      "address": {
+        "street": "Storgatan 48",
+        "zip": "927 98",
+        "city": "Sollefteå",
+        "country": "SE"
+      },
+      "registered": "2023-02-08",
+      "segment": "C",
+      "creditLimitSek": 250000,
+      "active": true,
+      "lastOrder": "2026-04-19",
+      "totalOrders": 68,
+      "lifetimeValueSek": 673259.04
+    },
+    {
+      "customerId": 30063,
+      "name": "Birger Nilsson",
+      "email": "birger.nilsson@example.se",
+      "phone": "+4675-847 69 22",
+      "type": "private",
+      "address": {
+        "street": "Nattviksgatan 23",
+        "zip": "834 75",
+        "city": "Örnsköldsvik",
+        "country": "SE"
+      },
+      "registered": "2025-06-06",
+      "segment": "A",
+      "creditLimitSek": 50000,
+      "active": true,
+      "lastOrder": "2026-03-07",
+      "totalOrders": 58,
+      "lifetimeValueSek": 221316.35
+    },
+    {
+      "customerId": 30064,
+      "name": "Maria Larsson",
+      "email": "maria.larsson@example.se",
+      "phone": "+4677-760 78 80",
+      "type": "company",
+      "address": {
+        "street": "Nybrogatan 65",
+        "zip": "942 38",
+        "city": "Sollefteå",
+        "country": "SE"
+      },
+      "registered": "2024-08-18",
+      "segment": "A",
+      "creditLimitSek": 25000,
+      "active": false,
+      "lastOrder": "2026-03-13",
+      "totalOrders": 306,
+      "lifetimeValueSek": 1108892.43
+    },
+    {
+      "customerId": 30065,
+      "name": "Birger Persson",
+      "email": "birger.persson@example.se",
+      "phone": "+4671-596 72 74",
+      "type": "company",
+      "address": {
+        "street": "Nattviksgatan 75",
+        "zip": "920 85",
+        "city": "Piteå",
+        "country": "SE"
+      },
+      "registered": "2026-11-07",
+      "segment": "A",
+      "creditLimitSek": 25000,
+      "active": true,
+      "lastOrder": "2026-12-08",
+      "totalOrders": 260,
+      "lifetimeValueSek": 190202.09
+    },
+    {
+      "customerId": 30066,
+      "name": "Maja Olsson",
+      "email": "maja.olsson@example.se",
+      "phone": "+4673-109 30 31",
+      "type": "private",
+      "address": {
+        "street": "Köpmangatan 61",
+        "zip": "946 73",
+        "city": "Sollefteå",
+        "country": "SE"
+      },
+      "registered": "2015-04-08",
+      "segment": "B",
+      "creditLimitSek": 25000,
+      "active": true,
+      "lastOrder": "2026-03-16",
+      "totalOrders": 322,
+      "lifetimeValueSek": 398729.87
+    },
+    {
+      "customerId": 30067,
+      "name": "Eva Lundqvist",
+      "email": "eva.lundqvist@example.se",
+      "phone": "+4671-153 89 74",
+      "type": "municipal",
+      "address": {
+        "street": "Köpmangatan 52",
+        "zip": "885 71",
+        "city": "Sundsvall",
+        "country": "SE"
+      },
+      "registered": "2026-01-07",
+      "segment": "A",
+      "creditLimitSek": 100000,
+      "active": true,
+      "lastOrder": "2026-12-19",
+      "totalOrders": 133,
+      "lifetimeValueSek": 354969.92
+    },
+    {
+      "customerId": 30068,
+      "name": "Alva Olsson",
+      "email": "alva.olsson@example.se",
+      "phone": "+4674-821 40 92",
+      "type": "company",
+      "address": {
+        "street": "Storgatan 22",
+        "zip": "922 80",
+        "city": "Härnösand",
+        "country": "SE"
+      },
+      "registered": "2019-09-11",
+      "segment": "C",
+      "creditLimitSek": 100000,
+      "active": false,
+      "lastOrder": "2026-07-14",
+      "totalOrders": 171,
+      "lifetimeValueSek": 240179.39
+    },
+    {
+      "customerId": 30069,
+      "name": "Ingrid Larsson",
+      "email": "ingrid.larsson@example.se",
+      "phone": "+4674-587 79 38",
+      "type": "private",
+      "address": {
+        "street": "Brunnshusgatan 66",
+        "zip": "961 53",
+        "city": "Timrå",
+        "country": "SE"
+      },
+      "registered": "2023-10-16",
+      "segment": "A",
+      "creditLimitSek": 100000,
+      "active": true,
+      "lastOrder": "2026-08-06",
+      "totalOrders": 2,
+      "lifetimeValueSek": 308643.58
+    },
+    {
+      "customerId": 30070,
+      "name": "Lars Johansson",
+      "email": "lars.johansson@example.se",
+      "phone": "+4674-237 69 95",
+      "type": "company",
+      "address": {
+        "street": "Storgatan 22",
+        "zip": "822 24",
+        "city": "Umeå",
+        "country": "SE"
+      },
+      "registered": "2016-04-27",
+      "segment": "B",
+      "creditLimitSek": 250000,
+      "active": true,
+      "lastOrder": "2026-09-20",
+      "totalOrders": 364,
+      "lifetimeValueSek": 37647.97
+    },
+    {
+      "customerId": 30071,
+      "name": "Johan Karlsson",
+      "email": "johan.karlsson@example.se",
+      "phone": "+4674-857 57 23",
+      "type": "private",
+      "address": {
+        "street": "Köpmangatan 68",
+        "zip": "922 65",
+        "city": "Timrå",
+        "country": "SE"
+      },
+      "registered": "2016-08-21",
+      "segment": "B",
+      "creditLimitSek": 250000,
+      "active": false,
+      "lastOrder": "2026-08-20",
+      "totalOrders": 326,
+      "lifetimeValueSek": 1082072.21
+    },
+    {
+      "customerId": 30072,
+      "name": "Gustav Andersson",
+      "email": "gustav.andersson@example.se",
+      "phone": "+4676-103 89 80",
+      "type": "company",
+      "address": {
+        "street": "Brunnshusgatan 28",
+        "zip": "987 81",
+        "city": "Sundsvall",
+        "country": "SE"
+      },
+      "registered": "2018-04-20",
+      "segment": "B",
+      "creditLimitSek": 25000,
+      "active": false,
+      "lastOrder": "2026-05-16",
+      "totalOrders": 60,
+      "lifetimeValueSek": 65274.36
+    },
+    {
+      "customerId": 30073,
+      "name": "Maja Lundqvist",
+      "email": "maja.lundqvist@example.se",
+      "phone": "+4677-261 59 15",
+      "type": "municipal",
+      "address": {
+        "street": "Fiskaregatan 33",
+        "zip": "861 91",
+        "city": "Piteå",
+        "country": "SE"
+      },
+      "registered": "2019-07-13",
+      "segment": "A",
+      "creditLimitSek": 0,
+      "active": false,
+      "lastOrder": "2026-06-23",
+      "totalOrders": 402,
+      "lifetimeValueSek": 781130.19
+    },
+    {
+      "customerId": 30074,
+      "name": "Gustav Persson",
+      "email": "gustav.persson@example.se",
+      "phone": "+4671-188 10 52",
+      "type": "municipal",
+      "address": {
+        "street": "Köpmangatan 15",
+        "zip": "822 74",
+        "city": "Örnsköldsvik",
+        "country": "SE"
+      },
+      "registered": "2023-09-04",
+      "segment": "A",
+      "creditLimitSek": 25000,
+      "active": false,
+      "lastOrder": "2026-11-18",
+      "totalOrders": 313,
+      "lifetimeValueSek": 1125213.66
+    },
+    {
+      "customerId": 30075,
+      "name": "Birger Olsson",
+      "email": "birger.olsson@example.se",
+      "phone": "+4677-957 32 46",
+      "type": "private",
+      "address": {
+        "street": "Nybrogatan 13",
+        "zip": "953 47",
+        "city": "Timrå",
+        "country": "SE"
+      },
+      "registered": "2024-01-03",
+      "segment": "A",
+      "creditLimitSek": 0,
+      "active": true,
+      "lastOrder": "2026-12-27",
+      "totalOrders": 268,
+      "lifetimeValueSek": 184246.21
+    },
+    {
+      "customerId": 30076,
+      "name": "Linnea Sandberg",
+      "email": "linnea.sandberg@example.se",
+      "phone": "+4674-373 15 71",
+      "type": "municipal",
+      "address": {
+        "street": "Fiskaregatan 47",
+        "zip": "907 67",
+        "city": "Piteå",
+        "country": "SE"
+      },
+      "registered": "2026-05-22",
+      "segment": "B",
+      "creditLimitSek": 0,
+      "active": false,
+      "lastOrder": "2026-10-27",
+      "totalOrders": 226,
+      "lifetimeValueSek": 370213.89
+    },
+    {
+      "customerId": 30077,
+      "name": "Maja Lindgren",
+      "email": "maja.lindgren@example.se",
+      "phone": "+4674-158 19 70",
+      "type": "private",
+      "address": {
+        "street": "Fiskaregatan 60",
+        "zip": "962 50",
+        "city": "Luleå",
+        "country": "SE"
+      },
+      "registered": "2023-08-16",
+      "segment": "A",
+      "creditLimitSek": 0,
+      "active": true,
+      "lastOrder": "2026-07-11",
+      "totalOrders": 211,
+      "lifetimeValueSek": 1393966.8
+    },
+    {
+      "customerId": 30078,
+      "name": "Ingrid Forsberg",
+      "email": "ingrid.forsberg@example.se",
+      "phone": "+4673-406 21 41",
+      "type": "company",
+      "address": {
+        "street": "Köpmangatan 83",
+        "zip": "830 59",
+        "city": "Bollnäs",
+        "country": "SE"
+      },
+      "registered": "2024-04-10",
+      "segment": "B",
+      "creditLimitSek": 250000,
+      "active": true,
+      "lastOrder": "2026-01-20",
+      "totalOrders": 384,
+      "lifetimeValueSek": 361331.47
+    },
+    {
+      "customerId": 30079,
+      "name": "Lars Forsberg",
+      "email": "lars.forsberg@example.se",
+      "phone": "+4677-599 71 38",
+      "type": "company",
+      "address": {
+        "street": "Köpmangatan 19",
+        "zip": "912 18",
+        "city": "Umeå",
+        "country": "SE"
+      },
+      "registered": "2018-11-28",
+      "segment": "A",
+      "creditLimitSek": 0,
+      "active": true,
+      "lastOrder": "2026-03-27",
+      "totalOrders": 97,
+      "lifetimeValueSek": 1160201.38
+    },
+    {
+      "customerId": 30080,
+      "name": "Erik Holm",
+      "email": "erik.holm@example.se",
+      "phone": "+4673-125 64 56",
+      "type": "municipal",
+      "address": {
+        "street": "Nybrogatan 87",
+        "zip": "989 37",
+        "city": "Östersund",
+        "country": "SE"
+      },
+      "registered": "2017-12-15",
+      "segment": "B",
+      "creditLimitSek": 50000,
+      "active": true,
+      "lastOrder": "2026-09-28",
+      "totalOrders": 168,
+      "lifetimeValueSek": 218109.05
+    },
+    {
+      "customerId": 30081,
+      "name": "Nils Jonsson",
+      "email": "nils.jonsson@example.se",
+      "phone": "+4674-633 27 17",
+      "type": "private",
+      "address": {
+        "street": "Nattviksgatan 3",
+        "zip": "900 40",
+        "city": "Kramfors",
+        "country": "SE"
+      },
+      "registered": "2020-06-22",
+      "segment": "A",
+      "creditLimitSek": 25000,
+      "active": true,
+      "lastOrder": "2026-12-24",
+      "totalOrders": 84,
+      "lifetimeValueSek": 802823.33
+    },
+    {
+      "customerId": 30082,
+      "name": "Sara Johansson",
+      "email": "sara.johansson@example.se",
+      "phone": "+4672-764 35 72",
+      "type": "private",
+      "address": {
+        "street": "Kastellgatan 74",
+        "zip": "884 15",
+        "city": "Sollefteå",
+        "country": "SE"
+      },
+      "registered": "2026-08-18",
+      "segment": "A",
+      "creditLimitSek": 100000,
+      "active": false,
+      "lastOrder": "2026-07-27",
+      "totalOrders": 161,
+      "lifetimeValueSek": 41451.47
+    },
+    {
+      "customerId": 30083,
+      "name": "Alva Andersson",
+      "email": "alva.andersson@example.se",
+      "phone": "+4679-278 43 57",
+      "type": "company",
+      "address": {
+        "street": "Fiskaregatan 90",
+        "zip": "868 82",
+        "city": "Östersund",
+        "country": "SE"
+      },
+      "registered": "2024-08-20",
+      "segment": "A",
+      "creditLimitSek": 100000,
+      "active": true,
+      "lastOrder": "2026-04-15",
+      "totalOrders": 180,
+      "lifetimeValueSek": 1290518.66
+    },
+    {
+      "customerId": 30084,
+      "name": "Linnea Karlsson",
+      "email": "linnea.karlsson@example.se",
+      "phone": "+4671-869 57 93",
+      "type": "municipal",
+      "address": {
+        "street": "Skeppsbron 78",
+        "zip": "858 18",
+        "city": "Umeå",
+        "country": "SE"
+      },
+      "registered": "2018-04-02",
+      "segment": "C",
+      "creditLimitSek": 250000,
+      "active": true,
+      "lastOrder": "2026-09-20",
+      "totalOrders": 111,
+      "lifetimeValueSek": 767532.0
+    },
+    {
+      "customerId": 30085,
+      "name": "Sara Olsson",
+      "email": "sara.olsson@example.se",
+      "phone": "+4675-213 88 30",
+      "type": "municipal",
+      "address": {
+        "street": "Kastellgatan 39",
+        "zip": "906 59",
+        "city": "Kramfors",
+        "country": "SE"
+      },
+      "registered": "2016-05-12",
+      "segment": "A",
+      "creditLimitSek": 25000,
+      "active": true,
+      "lastOrder": "2026-02-01",
+      "totalOrders": 4,
+      "lifetimeValueSek": 969340.87
+    },
+    {
+      "customerId": 30086,
+      "name": "Astrid Gustafsson",
+      "email": "astrid.gustafsson@example.se",
+      "phone": "+4675-990 59 18",
+      "type": "municipal",
+      "address": {
+        "street": "Storgatan 59",
+        "zip": "868 98",
+        "city": "Sollefteå",
+        "country": "SE"
+      },
+      "registered": "2015-02-24",
+      "segment": "A",
+      "creditLimitSek": 50000,
+      "active": false,
+      "lastOrder": "2026-12-11",
+      "totalOrders": 378,
+      "lifetimeValueSek": 968217.02
+    },
+    {
+      "customerId": 30087,
+      "name": "Lars Larsson",
+      "email": "lars.larsson@example.se",
+      "phone": "+4674-667 50 27",
+      "type": "municipal",
+      "address": {
+        "street": "Storgatan 72",
+        "zip": "957 42",
+        "city": "Härnösand",
+        "country": "SE"
+      },
+      "registered": "2019-02-09",
+      "segment": "A",
+      "creditLimitSek": 25000,
+      "active": false,
+      "lastOrder": "2026-12-27",
+      "totalOrders": 334,
+      "lifetimeValueSek": 381262.9
+    }
+  ]
+}

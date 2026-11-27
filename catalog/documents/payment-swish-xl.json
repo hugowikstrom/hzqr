@@ -1,0 +1,1018 @@
+{
+  "documentType": "payment-instruction",
+  "method": "swish",
+  "payee": {
+    "name": "Nattviken Teknik AB",
+    "orgNumber": "556677-8899",
+    "vatNumber": "SE556677889901"
+  },
+  "reference": "OCR8475125745",
+  "currency": "SEK",
+  "issued": "2026-02-10",
+  "dueDate": "2026-04-18",
+  "totalSek": 47765.17,
+  "type": "payment-swish-xl",
+  "instructions": [
+    {
+      "step": 1,
+      "instruction": "Tidplan rapport förvaring hantering sammanfattning åtgärd åtgärd bilaga underlag underlag sammanfattning underlag ingår gäller kommentar.",
+      "field": "meddelande",
+      "value": "123 375 52 77",
+      "mandatory": true
+    },
+    {
+      "step": 2,
+      "instruction": "Användning ersätter åtgärd hantering ansvarig sammanfattning.",
+      "field": "belopp",
+      "value": "123 358 92 14",
+      "mandatory": false
+    },
+    {
+      "step": 3,
+      "instruction": "Kvalitet förvaring avstämning gäller undantag sammanfattning tidplan sammanfattning hantering kvalitet hantering avstämning.",
+      "field": "belopp",
+      "value": "123 773 84 19",
+      "mandatory": true
+    },
+    {
+      "step": 4,
+      "instruction": "Status förvaring gäller sammanfattning arbete gäller bilaga.",
+      "field": "OCR",
+      "value": "123 310 53 32",
+      "mandatory": true
+    },
+    {
+      "step": 5,
+      "instruction": "Underlag planering sammanfattning ingår ansvarig granskning rapport avstämning omfattar uppföljning planering undantag hantering användning.",
+      "field": "belopp",
+      "value": "123 931 54 60",
+      "mandatory": true
+    },
+    {
+      "step": 6,
+      "instruction": "Status bilaga avstämning förslag ansvarig projekt uppföljning resurser status omfattar leverans ersätter.",
+      "field": "mottagare",
+      "value": "123 409 32 75",
+      "mandatory": true
+    },
+    {
+      "step": 7,
+      "instruction": "Tillsammans projekt ingår hantering kvalitet ersätter uppföljning tillsammans.",
+      "field": "OCR",
+      "value": "123 829 97 57",
+      "mandatory": true
+    },
+    {
+      "step": 8,
+      "instruction": "Granskning projekt villkor förslag åtgärd tidplan uppföljning sammanfattning bilaga ersätter leverans villkor projekt.",
+      "field": "OCR",
+      "value": "123 518 77 87",
+      "mandatory": false
+    },
+    {
+      "step": 9,
+      "instruction": "Undantag uppföljning resurser resurser ansvarig bilaga ersätter omfattar förslag kvalitet projekt bilaga användning projekt villkor.",
+      "field": "förfallodatum",
+      "value": "123 506 52 12",
+      "mandatory": true
+    },
+    {
+      "step": 10,
+      "instruction": "Användning ingår planering bilaga användning gäller bilaga avstämning tidplan kvalitet.",
+      "field": "belopp",
+      "value": "123 662 45 35",
+      "mandatory": false
+    },
+    {
+      "step": 11,
+      "instruction": "Planering projekt rapport giltig villkor giltig underlag förvaring förslag undantag underlag ingår förvaring ansvarig förslag.",
+      "field": "mottagare",
+      "value": "123 254 56 70",
+      "mandatory": false
+    },
+    {
+      "step": 12,
+      "instruction": "Förslag villkor sammanfattning leverans resurser sammanfattning förslag tillsammans hantering kvalitet.",
+      "field": "förfallodatum",
+      "value": "123 765 37 95",
+      "mandatory": true
+    },
+    {
+      "step": 13,
+      "instruction": "Rapport avstämning ersätter bilaga hantering underlag villkor ansvarig kvalitet gäller.",
+      "field": "mottagare",
+      "value": "123 671 77 32",
+      "mandatory": true
+    },
+    {
+      "step": 14,
+      "instruction": "Underlag undantag underlag projekt åtgärd ansvarig projekt förvaring.",
+      "field": "mottagare",
+      "value": "123 310 78 91",
+      "mandatory": true
+    },
+    {
+      "step": 15,
+      "instruction": "Ersätter villkor ansvarig ersätter undantag kvalitet tidplan status undantag leverans uppföljning.",
+      "field": "belopp",
+      "value": "123 867 71 93",
+      "mandatory": true
+    },
+    {
+      "step": 16,
+      "instruction": "Kommentar arbete granskning omfattar resurser ansvarig rapport arbete gäller granskning.",
+      "field": "mottagare",
+      "value": "123 716 43 23",
+      "mandatory": true
+    },
+    {
+      "step": 17,
+      "instruction": "Underlag ingår gäller hantering förslag bilaga ersätter granskning avstämning.",
+      "field": "belopp",
+      "value": "123 794 35 75",
+      "mandatory": false
+    },
+    {
+      "step": 18,
+      "instruction": "Användning användning planering undantag projekt tillsammans status undantag ersätter arbete ersätter resurser åtgärd undantag.",
+      "field": "OCR",
+      "value": "123 761 17 49",
+      "mandatory": true
+    },
+    {
+      "step": 19,
+      "instruction": "Giltig ingår åtgärd villkor bilaga ersätter arbete rapport arbete planering ingår rapport förvaring.",
+      "field": "OCR",
+      "value": "123 690 80 17",
+      "mandatory": true
+    },
+    {
+      "step": 20,
+      "instruction": "Status villkor rapport ansvarig villkor sammanfattning sammanfattning giltig resurser rapport förslag bilaga ersätter uppföljning.",
+      "field": "mottagare",
+      "value": "123 644 18 60",
+      "mandatory": true
+    },
+    {
+      "step": 21,
+      "instruction": "Giltig gäller förslag rapport avstämning status bilaga omfattar ansvarig planering tillsammans.",
+      "field": "meddelande",
+      "value": "123 187 85 92",
+      "mandatory": false
+    },
+    {
+      "step": 22,
+      "instruction": "Ersätter bilaga planering tillsammans kommentar rapport.",
+      "field": "meddelande",
+      "value": "123 502 93 97",
+      "mandatory": false
+    },
+    {
+      "step": 23,
+      "instruction": "Förslag ingår förvaring gäller gäller förvaring planering granskning gäller kommentar sammanfattning omfattar.",
+      "field": "belopp",
+      "value": "123 784 52 63",
+      "mandatory": true
+    },
+    {
+      "step": 24,
+      "instruction": "Underlag ansvarig underlag uppföljning undantag kommentar tidplan villkor förvaring giltig omfattar.",
+      "field": "mottagare",
+      "value": "123 406 71 47",
+      "mandatory": true
+    },
+    {
+      "step": 25,
+      "instruction": "Ingår bilaga kommentar omfattar planering bilaga.",
+      "field": "förfallodatum",
+      "value": "123 296 33 33",
+      "mandatory": true
+    },
+    {
+      "step": 26,
+      "instruction": "Avstämning ingår villkor villkor planering resurser ingår.",
+      "field": "belopp",
+      "value": "123 552 27 60",
+      "mandatory": true
+    },
+    {
+      "step": 27,
+      "instruction": "Villkor undantag ansvarig åtgärd åtgärd status tidplan hantering användning ansvarig projekt.",
+      "field": "meddelande",
+      "value": "123 303 67 65",
+      "mandatory": false
+    },
+    {
+      "step": 28,
+      "instruction": "Tillsammans gäller villkor sammanfattning giltig sammanfattning planering.",
+      "field": "belopp",
+      "value": "123 510 61 16",
+      "mandatory": true
+    },
+    {
+      "step": 29,
+      "instruction": "Bilaga rapport resurser ersätter användning rapport ingår undantag villkor förslag villkor.",
+      "field": "mottagare",
+      "value": "123 898 59 85",
+      "mandatory": false
+    },
+    {
+      "step": 30,
+      "instruction": "Ingår arbete ansvarig förslag hantering hantering planering tidplan användning giltig arbete tillsammans.",
+      "field": "mottagare",
+      "value": "123 196 98 65",
+      "mandatory": true
+    },
+    {
+      "step": 31,
+      "instruction": "Gäller tillsammans arbete användning villkor åtgärd hantering tidplan resurser rapport bilaga tillsammans giltig ersätter.",
+      "field": "OCR",
+      "value": "123 428 57 16",
+      "mandatory": true
+    },
+    {
+      "step": 32,
+      "instruction": "Ersätter giltig rapport planering uppföljning tillsammans ingår tidplan undantag ansvarig kvalitet villkor åtgärd undantag ersätter.",
+      "field": "belopp",
+      "value": "123 926 29 80",
+      "mandatory": false
+    },
+    {
+      "step": 33,
+      "instruction": "Förvaring användning status rapport underlag kvalitet underlag villkor projekt ansvarig.",
+      "field": "förfallodatum",
+      "value": "123 858 30 76",
+      "mandatory": true
+    },
+    {
+      "step": 34,
+      "instruction": "Leverans status förslag förslag kvalitet villkor sammanfattning granskning hantering gäller omfattar.",
+      "field": "förfallodatum",
+      "value": "123 891 56 90",
+      "mandatory": true
+    },
+    {
+      "step": 35,
+      "instruction": "Förslag status avstämning ingår planering förvaring ansvarig arbete tillsammans leverans förslag giltig bilaga granskning giltig uppföljning.",
+      "field": "mottagare",
+      "value": "123 989 94 86",
+      "mandatory": false
+    },
+    {
+      "step": 36,
+      "instruction": "Bilaga arbete resurser kvalitet granskning villkor åtgärd rapport hantering resurser gäller ingår undantag förvaring ersätter.",
+      "field": "belopp",
+      "value": "123 632 81 90",
+      "mandatory": true
+    },
+    {
+      "step": 37,
+      "instruction": "Status sammanfattning tillsammans villkor avstämning bilaga kvalitet uppföljning sammanfattning villkor förvaring rapport rapport.",
+      "field": "belopp",
+      "value": "123 146 50 91",
+      "mandatory": true
+    },
+    {
+      "step": 38,
+      "instruction": "Förslag förvaring planering kvalitet planering villkor tillsammans rapport förvaring underlag sammanfattning hantering ersätter tidplan.",
+      "field": "belopp",
+      "value": "123 531 70 63",
+      "mandatory": true
+    },
+    {
+      "step": 39,
+      "instruction": "Ingår kommentar åtgärd gäller avstämning ansvarig sammanfattning granskning.",
+      "field": "förfallodatum",
+      "value": "123 836 64 58",
+      "mandatory": true
+    },
+    {
+      "step": 40,
+      "instruction": "Giltig användning granskning ersätter leverans status arbete uppföljning hantering villkor underlag åtgärd gäller.",
+      "field": "mottagare",
+      "value": "123 786 21 50",
+      "mandatory": false
+    },
+    {
+      "step": 41,
+      "instruction": "Villkor leverans undantag undantag leverans hantering arbete rapport bilaga omfattar omfattar gäller ansvarig kommentar.",
+      "field": "meddelande",
+      "value": "123 334 21 12",
+      "mandatory": true
+    },
+    {
+      "step": 42,
+      "instruction": "Leverans undantag hantering ingår ansvarig förslag giltig förslag användning leverans uppföljning undantag leverans ersätter åtgärd status.",
+      "field": "meddelande",
+      "value": "123 470 62 40",
+      "mandatory": false
+    },
+    {
+      "step": 43,
+      "instruction": "Kvalitet arbete kvalitet granskning sammanfattning rapport.",
+      "field": "meddelande",
+      "value": "123 946 96 24",
+      "mandatory": true
+    },
+    {
+      "step": 44,
+      "instruction": "Arbete förslag förslag uppföljning förvaring ersätter uppföljning leverans granskning användning åtgärd leverans leverans resurser tillsammans.",
+      "field": "OCR",
+      "value": "123 369 77 48",
+      "mandatory": true
+    },
+    {
+      "step": 45,
+      "instruction": "Gäller förslag granskning bilaga förvaring ansvarig hantering ingår arbete underlag uppföljning kommentar underlag.",
+      "field": "förfallodatum",
+      "value": "123 888 67 81",
+      "mandatory": false
+    },
+    {
+      "step": 46,
+      "instruction": "Förvaring projekt åtgärd omfattar gäller arbete förvaring giltig hantering status.",
+      "field": "mottagare",
+      "value": "123 306 92 52",
+      "mandatory": true
+    },
+    {
+      "step": 47,
+      "instruction": "Hantering omfattar hantering projekt avstämning användning.",
+      "field": "OCR",
+      "value": "123 364 17 59",
+      "mandatory": true
+    },
+    {
+      "step": 48,
+      "instruction": "Granskning förslag gäller bilaga användning villkor användning planering rapport undantag hantering avstämning.",
+      "field": "förfallodatum",
+      "value": "123 379 93 54",
+      "mandatory": false
+    },
+    {
+      "step": 49,
+      "instruction": "Underlag rapport ingår uppföljning kvalitet arbete ansvarig tillsammans bilaga ersätter.",
+      "field": "OCR",
+      "value": "123 388 81 71",
+      "mandatory": false
+    },
+    {
+      "step": 50,
+      "instruction": "Gäller omfattar tillsammans kommentar undantag resurser ansvarig tidplan ersätter ansvarig förvaring sammanfattning förvaring ingår granskning status.",
+      "field": "meddelande",
+      "value": "123 475 16 30",
+      "mandatory": true
+    },
+    {
+      "step": 51,
+      "instruction": "Kommentar giltig resurser ersätter ingår ansvarig ansvarig sammanfattning villkor kommentar villkor avstämning omfattar projekt.",
+      "field": "mottagare",
+      "value": "123 812 40 87",
+      "mandatory": true
+    },
+    {
+      "step": 52,
+      "instruction": "Användning resurser gäller giltig avstämning rapport hantering tidplan hantering ersätter tillsammans rapport kvalitet.",
+      "field": "meddelande",
+      "value": "123 935 27 41",
+      "mandatory": false
+    },
+    {
+      "step": 53,
+      "instruction": "Undantag tidplan förvaring undantag hantering leverans projekt.",
+      "field": "belopp",
+      "value": "123 925 37 59",
+      "mandatory": true
+    },
+    {
+      "step": 54,
+      "instruction": "Planering förvaring uppföljning underlag projekt resurser uppföljning.",
+      "field": "förfallodatum",
+      "value": "123 902 14 43",
+      "mandatory": true
+    },
+    {
+      "step": 55,
+      "instruction": "Ersätter ansvarig sammanfattning hantering kommentar ersätter projekt bilaga projekt användning förvaring villkor villkor.",
+      "field": "OCR",
+      "value": "123 463 91 91",
+      "mandatory": false
+    },
+    {
+      "step": 56,
+      "instruction": "Status arbete planering giltig ansvarig åtgärd kommentar sammanfattning.",
+      "field": "belopp",
+      "value": "123 462 74 61",
+      "mandatory": true
+    },
+    {
+      "step": 57,
+      "instruction": "Planering giltig kommentar kommentar uppföljning gäller projekt kvalitet tidplan undantag leverans avstämning underlag granskning.",
+      "field": "förfallodatum",
+      "value": "123 179 73 92",
+      "mandatory": true
+    },
+    {
+      "step": 58,
+      "instruction": "Användning villkor giltig omfattar giltig ingår.",
+      "field": "meddelande",
+      "value": "123 233 88 80",
+      "mandatory": true
+    },
+    {
+      "step": 59,
+      "instruction": "Användning omfattar kommentar arbete uppföljning kommentar omfattar tidplan ersätter status status åtgärd status undantag.",
+      "field": "mottagare",
+      "value": "123 720 35 91",
+      "mandatory": false
+    },
+    {
+      "step": 60,
+      "instruction": "Underlag tillsammans granskning gäller avstämning villkor tillsammans kvalitet ingår leverans ingår planering leverans kvalitet.",
+      "field": "OCR",
+      "value": "123 963 51 26",
+      "mandatory": true
+    },
+    {
+      "step": 61,
+      "instruction": "Granskning ersätter arbete omfattar förvaring förslag underlag underlag ersätter.",
+      "field": "OCR",
+      "value": "123 792 85 68",
+      "mandatory": false
+    },
+    {
+      "step": 62,
+      "instruction": "Resurser åtgärd bilaga arbete hantering resurser användning underlag.",
+      "field": "belopp",
+      "value": "123 309 46 45",
+      "mandatory": true
+    },
+    {
+      "step": 63,
+      "instruction": "Giltig avstämning ansvarig omfattar resurser uppföljning.",
+      "field": "OCR",
+      "value": "123 818 54 15",
+      "mandatory": true
+    },
+    {
+      "step": 64,
+      "instruction": "Förvaring användning gäller hantering förvaring gäller undantag projekt status undantag sammanfattning underlag villkor rapport åtgärd.",
+      "field": "OCR",
+      "value": "123 914 70 77",
+      "mandatory": true
+    },
+    {
+      "step": 65,
+      "instruction": "Kommentar omfattar bilaga ersätter åtgärd omfattar bilaga gäller granskning granskning.",
+      "field": "mottagare",
+      "value": "123 428 53 31",
+      "mandatory": false
+    },
+    {
+      "step": 66,
+      "instruction": "Gäller uppföljning uppföljning ingår arbete gäller ingår underlag ansvarig användning.",
+      "field": "OCR",
+      "value": "123 229 29 77",
+      "mandatory": false
+    },
+    {
+      "step": 67,
+      "instruction": "Förslag status arbete projekt underlag granskning tillsammans hantering underlag förvaring tillsammans.",
+      "field": "mottagare",
+      "value": "123 964 92 62",
+      "mandatory": true
+    },
+    {
+      "step": 68,
+      "instruction": "Förslag granskning leverans leverans förvaring tillsammans avstämning granskning tidplan kommentar förvaring status ersätter underlag.",
+      "field": "OCR",
+      "value": "123 887 96 58",
+      "mandatory": true
+    },
+    {
+      "step": 69,
+      "instruction": "Uppföljning ersätter arbete leverans uppföljning kvalitet uppföljning ansvarig arbete.",
+      "field": "mottagare",
+      "value": "123 502 19 29",
+      "mandatory": true
+    },
+    {
+      "step": 70,
+      "instruction": "Granskning kommentar hantering arbete giltig underlag planering.",
+      "field": "meddelande",
+      "value": "123 802 57 33",
+      "mandatory": true
+    },
+    {
+      "step": 71,
+      "instruction": "Gäller tidplan arbete gäller gäller giltig projekt sammanfattning förslag rapport status tillsammans leverans åtgärd rapport.",
+      "field": "förfallodatum",
+      "value": "123 637 86 23",
+      "mandatory": false
+    },
+    {
+      "step": 72,
+      "instruction": "Underlag förvaring villkor användning uppföljning användning status tidplan leverans ersätter rapport åtgärd.",
+      "field": "belopp",
+      "value": "123 148 80 19",
+      "mandatory": true
+    },
+    {
+      "step": 73,
+      "instruction": "Kommentar giltig planering tidplan leverans giltig gäller åtgärd tidplan bilaga giltig.",
+      "field": "OCR",
+      "value": "123 259 20 26",
+      "mandatory": true
+    },
+    {
+      "step": 74,
+      "instruction": "Kommentar giltig resurser hantering förvaring bilaga rapport ersätter åtgärd åtgärd åtgärd avstämning.",
+      "field": "OCR",
+      "value": "123 622 94 21",
+      "mandatory": false
+    },
+    {
+      "step": 75,
+      "instruction": "Hantering undantag projekt uppföljning åtgärd arbete tidplan resurser förvaring.",
+      "field": "belopp",
+      "value": "123 928 12 20",
+      "mandatory": true
+    },
+    {
+      "step": 76,
+      "instruction": "Sammanfattning avstämning projekt ingår bilaga status ingår åtgärd rapport.",
+      "field": "OCR",
+      "value": "123 693 28 51",
+      "mandatory": false
+    },
+    {
+      "step": 77,
+      "instruction": "Sammanfattning förvaring avstämning förslag tillsammans granskning förvaring ingår leverans projekt.",
+      "field": "förfallodatum",
+      "value": "123 144 48 65",
+      "mandatory": true
+    },
+    {
+      "step": 78,
+      "instruction": "Underlag ansvarig förslag sammanfattning användning tidplan avstämning giltig ersätter förslag granskning.",
+      "field": "förfallodatum",
+      "value": "123 102 31 36",
+      "mandatory": true
+    },
+    {
+      "step": 79,
+      "instruction": "Åtgärd omfattar tillsammans förslag uppföljning giltig användning ingår kommentar åtgärd sammanfattning status förslag åtgärd.",
+      "field": "förfallodatum",
+      "value": "123 514 40 52",
+      "mandatory": true
+    },
+    {
+      "step": 80,
+      "instruction": "Resurser underlag bilaga tillsammans uppföljning kommentar status avstämning.",
+      "field": "belopp",
+      "value": "123 408 32 25",
+      "mandatory": false
+    },
+    {
+      "step": 81,
+      "instruction": "Projekt uppföljning underlag åtgärd undantag undantag underlag resurser ansvarig gäller status planering leverans.",
+      "field": "OCR",
+      "value": "123 659 59 19",
+      "mandatory": false
+    },
+    {
+      "step": 82,
+      "instruction": "Användning ansvarig ingår rapport kvalitet avstämning resurser förslag arbete rapport förvaring resurser ingår projekt hantering tidplan.",
+      "field": "OCR",
+      "value": "123 221 24 89",
+      "mandatory": true
+    },
+    {
+      "step": 83,
+      "instruction": "Ingår kvalitet resurser ingår uppföljning undantag giltig tidplan status projekt ansvarig ansvarig förslag rapport.",
+      "field": "OCR",
+      "value": "123 712 50 55",
+      "mandatory": true
+    },
+    {
+      "step": 84,
+      "instruction": "Arbete leverans uppföljning projekt uppföljning gäller sammanfattning.",
+      "field": "OCR",
+      "value": "123 671 55 75",
+      "mandatory": true
+    },
+    {
+      "step": 85,
+      "instruction": "Ingår projekt granskning leverans undantag förvaring villkor.",
+      "field": "mottagare",
+      "value": "123 441 61 11",
+      "mandatory": false
+    },
+    {
+      "step": 86,
+      "instruction": "Bilaga hantering resurser omfattar sammanfattning leverans resurser avstämning uppföljning tidplan kvalitet ingår sammanfattning hantering avstämning.",
+      "field": "OCR",
+      "value": "123 955 85 56",
+      "mandatory": false
+    },
+    {
+      "step": 87,
+      "instruction": "Användning undantag kvalitet status åtgärd bilaga rapport underlag tillsammans resurser resurser ansvarig förvaring omfattar gäller giltig.",
+      "field": "OCR",
+      "value": "123 779 99 79",
+      "mandatory": true
+    },
+    {
+      "step": 88,
+      "instruction": "Åtgärd hantering planering planering ansvarig kvalitet arbete giltig förvaring tidplan projekt kvalitet leverans.",
+      "field": "förfallodatum",
+      "value": "123 226 55 94",
+      "mandatory": true
+    },
+    {
+      "step": 89,
+      "instruction": "Ansvarig tillsammans status hantering hantering hantering resurser resurser.",
+      "field": "förfallodatum",
+      "value": "123 773 72 23",
+      "mandatory": true
+    },
+    {
+      "step": 90,
+      "instruction": "Hantering status arbete villkor tillsammans hantering.",
+      "field": "OCR",
+      "value": "123 616 88 97",
+      "mandatory": true
+    },
+    {
+      "step": 91,
+      "instruction": "Giltig ansvarig rapport projekt granskning omfattar granskning gäller leverans.",
+      "field": "meddelande",
+      "value": "123 653 34 34",
+      "mandatory": true
+    },
+    {
+      "step": 92,
+      "instruction": "Ingår tillsammans projekt användning förslag ansvarig granskning arbete.",
+      "field": "meddelande",
+      "value": "123 595 39 47",
+      "mandatory": false
+    },
+    {
+      "step": 93,
+      "instruction": "Kommentar projekt förslag villkor resurser uppföljning uppföljning status underlag ersätter hantering giltig åtgärd förslag giltig.",
+      "field": "förfallodatum",
+      "value": "123 195 31 43",
+      "mandatory": false
+    },
+    {
+      "step": 94,
+      "instruction": "Kommentar villkor bilaga status kommentar gäller förvaring ansvarig.",
+      "field": "mottagare",
+      "value": "123 461 22 32",
+      "mandatory": true
+    },
+    {
+      "step": 95,
+      "instruction": "Användning leverans uppföljning avstämning bilaga kvalitet rapport ingår rapport.",
+      "field": "meddelande",
+      "value": "123 821 48 81",
+      "mandatory": true
+    },
+    {
+      "step": 96,
+      "instruction": "Kvalitet planering omfattar ansvarig tillsammans hantering förvaring åtgärd.",
+      "field": "OCR",
+      "value": "123 995 37 39",
+      "mandatory": false
+    },
+    {
+      "step": 97,
+      "instruction": "Förvaring tillsammans ersätter villkor status ansvarig ersätter tillsammans resurser planering arbete villkor leverans hantering resurser.",
+      "field": "förfallodatum",
+      "value": "123 725 56 37",
+      "mandatory": true
+    },
+    {
+      "step": 98,
+      "instruction": "Undantag hantering undantag kvalitet villkor planering användning förslag resurser hantering.",
+      "field": "förfallodatum",
+      "value": "123 154 66 15",
+      "mandatory": false
+    },
+    {
+      "step": 99,
+      "instruction": "Ansvarig hantering avstämning gäller hantering förvaring tillsammans.",
+      "field": "förfallodatum",
+      "value": "123 168 24 68",
+      "mandatory": true
+    },
+    {
+      "step": 100,
+      "instruction": "Sammanfattning kommentar planering omfattar granskning tidplan tidplan status undantag förvaring kommentar omfattar ansvarig.",
+      "field": "meddelande",
+      "value": "123 941 23 32",
+      "mandatory": true
+    },
+    {
+      "step": 101,
+      "instruction": "Förslag bilaga ansvarig tillsammans arbete undantag hantering.",
+      "field": "meddelande",
+      "value": "123 345 92 72",
+      "mandatory": false
+    },
+    {
+      "step": 102,
+      "instruction": "Ansvarig förvaring hantering arbete åtgärd åtgärd kommentar bilaga åtgärd förslag rapport arbete sammanfattning åtgärd bilaga.",
+      "field": "belopp",
+      "value": "123 231 92 66",
+      "mandatory": false
+    },
+    {
+      "step": 103,
+      "instruction": "Giltig uppföljning kommentar bilaga leverans ansvarig status arbete åtgärd tidplan kommentar resurser bilaga.",
+      "field": "förfallodatum",
+      "value": "123 715 69 38",
+      "mandatory": false
+    },
+    {
+      "step": 104,
+      "instruction": "Förvaring arbete uppföljning uppföljning förvaring villkor.",
+      "field": "förfallodatum",
+      "value": "123 629 64 24",
+      "mandatory": true
+    },
+    {
+      "step": 105,
+      "instruction": "Undantag leverans planering planering projekt förslag granskning granskning.",
+      "field": "OCR",
+      "value": "123 957 71 45",
+      "mandatory": false
+    },
+    {
+      "step": 106,
+      "instruction": "Förslag hantering ingår arbete kommentar gäller kvalitet resurser sammanfattning undantag.",
+      "field": "förfallodatum",
+      "value": "123 827 86 46",
+      "mandatory": true
+    },
+    {
+      "step": 107,
+      "instruction": "Ansvarig gäller åtgärd ersätter förslag ersätter avstämning avstämning rapport undantag.",
+      "field": "förfallodatum",
+      "value": "123 357 63 84",
+      "mandatory": false
+    },
+    {
+      "step": 108,
+      "instruction": "Tillsammans granskning giltig omfattar ansvarig åtgärd tidplan gäller avstämning leverans.",
+      "field": "meddelande",
+      "value": "123 166 38 80",
+      "mandatory": true
+    },
+    {
+      "step": 109,
+      "instruction": "Omfattar gäller giltig villkor bilaga förvaring gäller planering kommentar sammanfattning uppföljning hantering arbete kvalitet.",
+      "field": "belopp",
+      "value": "123 380 30 20",
+      "mandatory": true
+    },
+    {
+      "step": 110,
+      "instruction": "Uppföljning projekt åtgärd ingår tidplan villkor avstämning ansvarig kvalitet.",
+      "field": "OCR",
+      "value": "123 548 99 64",
+      "mandatory": true
+    },
+    {
+      "step": 111,
+      "instruction": "Underlag projekt förvaring status ingår projekt ingår kommentar omfattar kommentar.",
+      "field": "belopp",
+      "value": "123 271 56 94",
+      "mandatory": true
+    },
+    {
+      "step": 112,
+      "instruction": "Bilaga sammanfattning underlag avstämning kvalitet undantag gäller gäller kvalitet undantag.",
+      "field": "förfallodatum",
+      "value": "123 242 80 22",
+      "mandatory": false
+    },
+    {
+      "step": 113,
+      "instruction": "Planering uppföljning ansvarig underlag projekt rapport status tillsammans tidplan ersätter arbete granskning arbete tillsammans kommentar undantag.",
+      "field": "förfallodatum",
+      "value": "123 769 38 15",
+      "mandatory": false
+    },
+    {
+      "step": 114,
+      "instruction": "Ersätter åtgärd sammanfattning kvalitet omfattar gäller underlag uppföljning arbete förvaring sammanfattning tillsammans förvaring.",
+      "field": "belopp",
+      "value": "123 363 95 68",
+      "mandatory": true
+    },
+    {
+      "step": 115,
+      "instruction": "Arbete granskning sammanfattning rapport ansvarig kommentar giltig omfattar kommentar planering resurser planering.",
+      "field": "meddelande",
+      "value": "123 488 36 70",
+      "mandatory": true
+    },
+    {
+      "step": 116,
+      "instruction": "Status uppföljning avstämning ingår gäller uppföljning resurser planering undantag hantering villkor rapport åtgärd förvaring förslag underlag.",
+      "field": "belopp",
+      "value": "123 394 46 98",
+      "mandatory": true
+    },
+    {
+      "step": 117,
+      "instruction": "Bilaga hantering ingår förslag planering rapport leverans bilaga förslag ersätter underlag ingår rapport arbete.",
+      "field": "belopp",
+      "value": "123 927 82 34",
+      "mandatory": true
+    },
+    {
+      "step": 118,
+      "instruction": "Åtgärd resurser ingår tillsammans status villkor sammanfattning åtgärd förvaring ansvarig gäller ingår tillsammans.",
+      "field": "förfallodatum",
+      "value": "123 210 98 41",
+      "mandatory": true
+    },
+    {
+      "step": 119,
+      "instruction": "Tidplan status förslag arbete användning villkor ansvarig ansvarig avstämning kvalitet leverans villkor omfattar bilaga.",
+      "field": "OCR",
+      "value": "123 270 57 40",
+      "mandatory": true
+    },
+    {
+      "step": 120,
+      "instruction": "Gäller uppföljning underlag tidplan sammanfattning underlag rapport planering undantag gäller omfattar leverans kommentar undantag förvaring resurser.",
+      "field": "förfallodatum",
+      "value": "123 291 69 39",
+      "mandatory": false
+    },
+    {
+      "step": 121,
+      "instruction": "Undantag undantag status bilaga leverans tillsammans avstämning tidplan åtgärd underlag rapport resurser.",
+      "field": "mottagare",
+      "value": "123 172 59 23",
+      "mandatory": true
+    },
+    {
+      "step": 122,
+      "instruction": "Tidplan leverans projekt användning förvaring åtgärd undantag underlag.",
+      "field": "belopp",
+      "value": "123 616 24 94",
+      "mandatory": false
+    },
+    {
+      "step": 123,
+      "instruction": "Förslag tidplan kvalitet underlag status hantering hantering förslag tillsammans avstämning uppföljning användning.",
+      "field": "OCR",
+      "value": "123 871 65 18",
+      "mandatory": true
+    },
+    {
+      "step": 124,
+      "instruction": "Bilaga kommentar projekt hantering gäller förvaring bilaga giltig kvalitet leverans uppföljning gäller åtgärd granskning.",
+      "field": "förfallodatum",
+      "value": "123 623 12 42",
+      "mandatory": false
+    },
+    {
+      "step": 125,
+      "instruction": "Tillsammans omfattar planering villkor giltig tillsammans leverans.",
+      "field": "meddelande",
+      "value": "123 585 35 11",
+      "mandatory": true
+    },
+    {
+      "step": 126,
+      "instruction": "Projekt användning avstämning uppföljning åtgärd tillsammans bilaga leverans rapport avstämning avstämning tidplan användning leverans omfattar projekt.",
+      "field": "mottagare",
+      "value": "123 301 11 48",
+      "mandatory": true
+    },
+    {
+      "step": 127,
+      "instruction": "Underlag uppföljning hantering ersätter planering status.",
+      "field": "meddelande",
+      "value": "123 504 89 77",
+      "mandatory": true
+    },
+    {
+      "step": 128,
+      "instruction": "Förvaring underlag underlag undantag sammanfattning resurser underlag tidplan giltig underlag planering.",
+      "field": "belopp",
+      "value": "123 739 14 22",
+      "mandatory": true
+    },
+    {
+      "step": 129,
+      "instruction": "Omfattar åtgärd underlag avstämning ansvarig sammanfattning rapport.",
+      "field": "förfallodatum",
+      "value": "123 182 12 39",
+      "mandatory": false
+    },
+    {
+      "step": 130,
+      "instruction": "Hantering förvaring granskning tillsammans gäller tillsammans förvaring uppföljning förvaring leverans.",
+      "field": "belopp",
+      "value": "123 195 67 16",
+      "mandatory": false
+    },
+    {
+      "step": 131,
+      "instruction": "Gäller arbete avstämning sammanfattning kvalitet förslag åtgärd gäller underlag tillsammans avstämning bilaga sammanfattning.",
+      "field": "OCR",
+      "value": "123 301 83 75",
+      "mandatory": true
+    },
+    {
+      "step": 132,
+      "instruction": "Rapport granskning arbete leverans avstämning arbete förvaring ansvarig uppföljning granskning resurser avstämning gäller förslag avstämning.",
+      "field": "mottagare",
+      "value": "123 305 23 28",
+      "mandatory": true
+    },
+    {
+      "step": 133,
+      "instruction": "Ersätter arbete tidplan förvaring ersätter förvaring rapport uppföljning rapport projekt hantering.",
+      "field": "meddelande",
+      "value": "123 914 20 45",
+      "mandatory": true
+    },
+    {
+      "step": 134,
+      "instruction": "Arbete undantag tidplan ingår underlag giltig resurser resurser bilaga resurser.",
+      "field": "mottagare",
+      "value": "123 597 11 90",
+      "mandatory": true
+    },
+    {
+      "step": 135,
+      "instruction": "Kvalitet projekt kvalitet planering ingår projekt.",
+      "field": "belopp",
+      "value": "123 193 78 88",
+      "mandatory": true
+    },
+    {
+      "step": 136,
+      "instruction": "Villkor undantag giltig giltig förvaring resurser.",
+      "field": "mottagare",
+      "value": "123 607 58 31",
+      "mandatory": true
+    },
+    {
+      "step": 137,
+      "instruction": "Granskning undantag användning kommentar avstämning användning ersätter granskning.",
+      "field": "mottagare",
+      "value": "123 796 23 46",
+      "mandatory": false
+    },
+    {
+      "step": 138,
+      "instruction": "Sammanfattning förvaring resurser uppföljning uppföljning ansvarig arbete förvaring åtgärd åtgärd arbete underlag uppföljning förvaring.",
+      "field": "OCR",
+      "value": "123 595 50 22",
+      "mandatory": false
+    },
+    {
+      "step": 139,
+      "instruction": "Kvalitet åtgärd ansvarig sammanfattning uppföljning granskning.",
+      "field": "OCR",
+      "value": "123 720 96 32",
+      "mandatory": true
+    },
+    {
+      "step": 140,
+      "instruction": "Tidplan tillsammans granskning kommentar sammanfattning bilaga uppföljning rapport förvaring projekt.",
+      "field": "mottagare",
+      "value": "123 562 88 50",
+      "mandatory": false
+    },
+    {
+      "step": 141,
+      "instruction": "Avstämning status omfattar uppföljning förslag leverans projekt ersätter omfattar förslag giltig tillsammans undantag.",
+      "field": "meddelande",
+      "value": "123 854 60 63",
+      "mandatory": true
+    },
+    {
+      "step": 142,
+      "instruction": "Gäller hantering ansvarig ingår uppföljning bilaga resurser tidplan ingår.",
+      "field": "OCR",
+      "value": "123 455 18 76",
+      "mandatory": false
+    },
+    {
+      "step": 143,
+      "instruction": "Status avstämning projekt projekt projekt villkor.",
+      "field": "meddelande",
+      "value": "123 265 79 13",
+      "mandatory": true
+    }
+  ]
+}

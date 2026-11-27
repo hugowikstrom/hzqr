@@ -1,0 +1,54 @@
+{
+  "listName": "Supportkontakter",
+  "owner": "Hugo Gustafsson",
+  "updated": "2026-05-14",
+  "organisation": "Nattviken Teknik AB",
+  "type": "contact-support-s",
+  "contacts": [
+    {
+      "id": 2000,
+      "name": "Per Karlsson",
+      "role": "Support",
+      "email": "per.karlsson@example.se",
+      "phone": "+4670-217 35 38",
+      "city": "Piteå",
+      "preferred": false
+    },
+    {
+      "id": 2001,
+      "name": "Maria Johansson",
+      "role": "Support",
+      "email": "maria.johansson@example.se",
+      "phone": "+4671-185 21 98",
+      "city": "Kramfors",
+      "preferred": true
+    },
+    {
+      "id": 2002,
+      "name": "Olof Larsson",
+      "role": "Support",
+      "email": "olof.larsson@example.se",
+      "phone": "+4672-692 79 98",
+      "city": "Östersund",
+      "preferred": true
+    },
+    {
+      "id": 2003,
+      "name": "Birger Nilsson",
+      "role": "Support",
+      "email": "birger.nilsson@example.se",
+      "phone": "+4675-815 92 49",
+      "city": "Timrå",
+      "preferred": true
+    },
+    {
+      "id": 2004,
+      "name": "Maria Lindgren",
+      "role": "Inköp",
+      "email": "maria.lindgren@example.se",
+      "phone": "+4675-683 71 96",
+      "city": "Sollefteå",
+      "preferred": true
+    }
+  ]
+}

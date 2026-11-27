@@ -1,0 +1,65 @@
+{
+  "manifestId": "MAN-2026-7935",
+  "kind": "pickup",
+  "carrier": "Botnia Frakt AB",
+  "vehicle": {
+    "registration": "BFH77X",
+    "driver": "Linnea Nilsson"
+  },
+  "departure": "2026-07-03T14:15:00Z",
+  "type": "shipping-pickup-s",
+  "consignments": [
+    {
+      "waybill": "WB700000",
+      "receiver": {
+        "name": "Karin Sandberg",
+        "street": "Kastellgatan 50",
+        "city": "Umeå",
+        "zip": "864 92"
+      },
+      "packages": 9,
+      "weightKg": 186.5,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700001",
+      "receiver": {
+        "name": "Birger Jonsson",
+        "street": "Skeppsbron 29",
+        "city": "Timrå",
+        "zip": "876 64"
+      },
+      "packages": 12,
+      "weightKg": 902.0,
+      "service": "farligt gods",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700002",
+      "receiver": {
+        "name": "Astrid Karlsson",
+        "street": "Storgatan 35",
+        "city": "Sundsvall",
+        "zip": "864 14"
+      },
+      "packages": 1,
+      "weightKg": 760.7,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700003",
+      "receiver": {
+        "name": "Signe Holm",
+        "street": "Nattviksgatan 66",
+        "city": "Luleå",
+        "zip": "818 78"
+      },
+      "packages": 4,
+      "weightKg": 435.7,
+      "service": "farligt gods",
+      "unCode": null
+    }
+  ]
+}

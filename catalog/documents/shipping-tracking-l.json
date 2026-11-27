@@ -1,0 +1,546 @@
+{
+  "manifestId": "MAN-2026-3541",
+  "kind": "tracking",
+  "carrier": "DHL",
+  "vehicle": {
+    "registration": "CDH55Z",
+    "driver": "Ingrid Gustafsson"
+  },
+  "departure": "2026-12-22T17:16:00Z",
+  "type": "shipping-tracking-l",
+  "consignments": [
+    {
+      "waybill": "WB700000",
+      "receiver": {
+        "name": "Alva Lindgren",
+        "street": "Nybrogatan 86",
+        "city": "Bollnäs",
+        "zip": "800 70"
+      },
+      "packages": 5,
+      "weightKg": 619.4,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700001",
+      "receiver": {
+        "name": "Maja Olsson",
+        "street": "Skeppsbron 20",
+        "city": "Luleå",
+        "zip": "893 21"
+      },
+      "packages": 10,
+      "weightKg": 136.2,
+      "service": "tempererat",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700002",
+      "receiver": {
+        "name": "Sixten Pettersson",
+        "street": "Nybrogatan 28",
+        "city": "Härnösand",
+        "zip": "918 54"
+      },
+      "packages": 7,
+      "weightKg": 608.6,
+      "service": "tempererat",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700003",
+      "receiver": {
+        "name": "Tove Eriksson",
+        "street": "Skeppsbron 66",
+        "city": "Piteå",
+        "zip": "900 31"
+      },
+      "packages": 1,
+      "weightKg": 143.4,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700004",
+      "receiver": {
+        "name": "Per Berg",
+        "street": "Varvsgatan 39",
+        "city": "Örnsköldsvik",
+        "zip": "970 47"
+      },
+      "packages": 8,
+      "weightKg": 870.4,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700005",
+      "receiver": {
+        "name": "Maria Svensson",
+        "street": "Nattviksgatan 62",
+        "city": "Piteå",
+        "zip": "910 11"
+      },
+      "packages": 9,
+      "weightKg": 692.2,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700006",
+      "receiver": {
+        "name": "Eva Persson",
+        "street": "Köpmangatan 13",
+        "city": "Piteå",
+        "zip": "953 46"
+      },
+      "packages": 12,
+      "weightKg": 108.1,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700007",
+      "receiver": {
+        "name": "Signe Berg",
+        "street": "Brunnshusgatan 42",
+        "city": "Luleå",
+        "zip": "913 57"
+      },
+      "packages": 11,
+      "weightKg": 830.1,
+      "service": "farligt gods",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700008",
+      "receiver": {
+        "name": "Anna Holm",
+        "street": "Nattviksgatan 28",
+        "city": "Piteå",
+        "zip": "820 69"
+      },
+      "packages": 2,
+      "weightKg": 739.2,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700009",
+      "receiver": {
+        "name": "Karin Sandberg",
+        "street": "Varvsgatan 70",
+        "city": "Timrå",
+        "zip": "851 88"
+      },
+      "packages": 10,
+      "weightKg": 263.4,
+      "service": "tempererat",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700010",
+      "receiver": {
+        "name": "Alva Svensson",
+        "street": "Kastellgatan 67",
+        "city": "Luleå",
+        "zip": "846 96"
+      },
+      "packages": 8,
+      "weightKg": 769.2,
+      "service": "farligt gods",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700011",
+      "receiver": {
+        "name": "Anna Larsson",
+        "street": "Storgatan 28",
+        "city": "Luleå",
+        "zip": "894 43"
+      },
+      "packages": 12,
+      "weightKg": 650.5,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700012",
+      "receiver": {
+        "name": "Linnea Andersson",
+        "street": "Varvsgatan 72",
+        "city": "Piteå",
+        "zip": "807 89"
+      },
+      "packages": 4,
+      "weightKg": 595.7,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700013",
+      "receiver": {
+        "name": "Maja Lundqvist",
+        "street": "Fiskaregatan 34",
+        "city": "Piteå",
+        "zip": "846 11"
+      },
+      "packages": 7,
+      "weightKg": 69.6,
+      "service": "farligt gods",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700014",
+      "receiver": {
+        "name": "Maja Forsberg",
+        "street": "Köpmangatan 1",
+        "city": "Bollnäs",
+        "zip": "935 12"
+      },
+      "packages": 7,
+      "weightKg": 560.9,
+      "service": "farligt gods",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700015",
+      "receiver": {
+        "name": "Per Nilsson",
+        "street": "Storgatan 1",
+        "city": "Umeå",
+        "zip": "858 30"
+      },
+      "packages": 12,
+      "weightKg": 373.3,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700016",
+      "receiver": {
+        "name": "Birger Pettersson",
+        "street": "Varvsgatan 79",
+        "city": "Sollefteå",
+        "zip": "923 68"
+      },
+      "packages": 7,
+      "weightKg": 14.8,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700017",
+      "receiver": {
+        "name": "Per Svensson",
+        "street": "Kastellgatan 69",
+        "city": "Umeå",
+        "zip": "919 49"
+      },
+      "packages": 2,
+      "weightKg": 153.8,
+      "service": "farligt gods",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700018",
+      "receiver": {
+        "name": "Ingrid Holm",
+        "street": "Kastellgatan 78",
+        "city": "Timrå",
+        "zip": "926 47"
+      },
+      "packages": 6,
+      "weightKg": 43.6,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700019",
+      "receiver": {
+        "name": "Sara Karlsson",
+        "street": "Köpmangatan 67",
+        "city": "Kramfors",
+        "zip": "919 49"
+      },
+      "packages": 10,
+      "weightKg": 845.7,
+      "service": "tempererat",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700020",
+      "receiver": {
+        "name": "Nils Jonsson",
+        "street": "Brunnshusgatan 19",
+        "city": "Östersund",
+        "zip": "889 52"
+      },
+      "packages": 3,
+      "weightKg": 393.9,
+      "service": "tempererat",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700021",
+      "receiver": {
+        "name": "Eva Persson",
+        "street": "Brunnshusgatan 66",
+        "city": "Örnsköldsvik",
+        "zip": "987 82"
+      },
+      "packages": 7,
+      "weightKg": 373.7,
+      "service": "farligt gods",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700022",
+      "receiver": {
+        "name": "Sixten Larsson",
+        "street": "Fiskaregatan 23",
+        "city": "Bollnäs",
+        "zip": "950 24"
+      },
+      "packages": 3,
+      "weightKg": 348.8,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700023",
+      "receiver": {
+        "name": "Olof Sandberg",
+        "street": "Skeppsbron 17",
+        "city": "Sollefteå",
+        "zip": "863 19"
+      },
+      "packages": 4,
+      "weightKg": 443.6,
+      "service": "tempererat",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700024",
+      "receiver": {
+        "name": "Ingrid Holm",
+        "street": "Nybrogatan 18",
+        "city": "Bollnäs",
+        "zip": "803 79"
+      },
+      "packages": 5,
+      "weightKg": 400.8,
+      "service": "farligt gods",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700025",
+      "receiver": {
+        "name": "Emil Eriksson",
+        "street": "Fiskaregatan 49",
+        "city": "Härnösand",
+        "zip": "903 22"
+      },
+      "packages": 3,
+      "weightKg": 290.7,
+      "service": "tempererat",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700026",
+      "receiver": {
+        "name": "Astrid Berg",
+        "street": "Skeppsbron 35",
+        "city": "Umeå",
+        "zip": "829 60"
+      },
+      "packages": 5,
+      "weightKg": 648.6,
+      "service": "tempererat",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700027",
+      "receiver": {
+        "name": "Hugo Andersson",
+        "street": "Nybrogatan 33",
+        "city": "Härnösand",
+        "zip": "969 21"
+      },
+      "packages": 1,
+      "weightKg": 185.9,
+      "service": "farligt gods",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700028",
+      "receiver": {
+        "name": "Eva Lundqvist",
+        "street": "Skeppsbron 73",
+        "city": "Timrå",
+        "zip": "916 91"
+      },
+      "packages": 6,
+      "weightKg": 874.0,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700029",
+      "receiver": {
+        "name": "Elin Lindgren",
+        "street": "Varvsgatan 65",
+        "city": "Skellefteå",
+        "zip": "890 57"
+      },
+      "packages": 1,
+      "weightKg": 32.1,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700030",
+      "receiver": {
+        "name": "Tove Svensson",
+        "street": "Nybrogatan 21",
+        "city": "Härnösand",
+        "zip": "860 83"
+      },
+      "packages": 12,
+      "weightKg": 12.2,
+      "service": "tempererat",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700031",
+      "receiver": {
+        "name": "Sara Nilsson",
+        "street": "Nattviksgatan 4",
+        "city": "Härnösand",
+        "zip": "827 88"
+      },
+      "packages": 1,
+      "weightKg": 210.9,
+      "service": "farligt gods",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700032",
+      "receiver": {
+        "name": "Olof Eriksson",
+        "street": "Skeppsbron 42",
+        "city": "Umeå",
+        "zip": "893 22"
+      },
+      "packages": 9,
+      "weightKg": 712.6,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700033",
+      "receiver": {
+        "name": "Astrid Sandberg",
+        "street": "Köpmangatan 12",
+        "city": "Sundsvall",
+        "zip": "935 85"
+      },
+      "packages": 8,
+      "weightKg": 269.0,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700034",
+      "receiver": {
+        "name": "Birger Jonsson",
+        "street": "Nybrogatan 75",
+        "city": "Piteå",
+        "zip": "914 84"
+      },
+      "packages": 8,
+      "weightKg": 171.1,
+      "service": "farligt gods",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700035",
+      "receiver": {
+        "name": "Maria Holm",
+        "street": "Nybrogatan 38",
+        "city": "Luleå",
+        "zip": "933 56"
+      },
+      "packages": 2,
+      "weightKg": 823.4,
+      "service": "farligt gods",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700036",
+      "receiver": {
+        "name": "Sixten Jonsson",
+        "street": "Nybrogatan 25",
+        "city": "Sundsvall",
+        "zip": "960 44"
+      },
+      "packages": 11,
+      "weightKg": 2.3,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700037",
+      "receiver": {
+        "name": "Per Pettersson",
+        "street": "Fiskaregatan 27",
+        "city": "Örnsköldsvik",
+        "zip": "928 64"
+      },
+      "packages": 5,
+      "weightKg": 818.9,
+      "service": "tempererat",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700038",
+      "receiver": {
+        "name": "Signe Berg",
+        "street": "Fiskaregatan 51",
+        "city": "Piteå",
+        "zip": "977 72"
+      },
+      "packages": 3,
+      "weightKg": 553.7,
+      "service": "tempererat",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700039",
+      "receiver": {
+        "name": "Ingrid Eriksson",
+        "street": "Nybrogatan 39",
+        "city": "Piteå",
+        "zip": "822 67"
+      },
+      "packages": 12,
+      "weightKg": 148.5,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700040",
+      "receiver": {
+        "name": "Erik Lundqvist",
+        "street": "Storgatan 9",
+        "city": "Östersund",
+        "zip": "983 34"
+      },
+      "packages": 9,
+      "weightKg": 784.9,
+      "service": "tempererat",
+      "unCode": null
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "invoiceNumber": "INV-2026-4862",
+  "kind": "proforma",
+  "issued": "2026-09-25",
+  "due": "2026-08-13",
+  "seller": {
+    "name": "Nattviken Teknik AB",
+    "orgNumber": "556677-8899",
+    "address": {
+      "street": "Brunnshusgatan 70",
+      "zip": "871 31",
+      "city": "Härnösand"
+    }
+  },
+  "buyer": {
+    "name": "Gustav Nilsson",
+    "address": {
+      "street": "Brunnshusgatan 86",
+      "city": "Härnösand"
+    }
+  },
+  "paymentTerms": "30 dagar netto",
+  "type": "invoice-proforma-xs",
+  "lines": [
+    {
+      "line": 1,
+      "description": "Licens maj",
+      "quantity": 33,
+      "unitPriceSek": 1046.47,
+      "vatRate": 6,
+      "accountCode": 3900
+    }
+  ]
+}

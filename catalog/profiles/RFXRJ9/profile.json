@@ -1,0 +1,101 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "RFXRJ9",
+  "typ": "product-specs-s",
+  "namn": "product-specs-s",
+  "beskrivning": "Catalogue type product-specs-s",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "sku",
+        "typ": "monster",
+        "monster": "ART-{tal}"
+      },
+      {
+        "namn": "name",
+        "typ": "str"
+      },
+      {
+        "namn": "section",
+        "typ": "enum",
+        "tabell": [
+          "specs"
+        ]
+      },
+      {
+        "namn": "brand",
+        "typ": "enum",
+        "tabell": [
+          "Nattviken"
+        ]
+      },
+      {
+        "namn": "updated",
+        "typ": "str"
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "product-specs-s"
+        ]
+      },
+      {
+        "namn": "entries",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "key",
+            "typ": "enum",
+            "tabell": [
+              "certifiering",
+              "effekt",
+              "garanti",
+              "kapacitet",
+              "material",
+              "mått",
+              "spänning",
+              "ursprung",
+              "vikt"
+            ]
+          },
+          {
+            "namn": "label",
+            "typ": "str"
+          },
+          {
+            "namn": "value",
+            "typ": "str"
+          },
+          {
+            "namn": "detail",
+            "typ": "str"
+          },
+          {
+            "namn": "sortOrder",
+            "typ": "int"
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 2275
+    }
+  ],
+  "matt": {
+    "halletByte": 138,
+    "kanonByte": 148,
+    "utanOrdbokByte": 384,
+    "originalByte": 917
+  },
+  "skapad": "2026-11-27"
+}

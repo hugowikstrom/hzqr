@@ -1,0 +1,386 @@
+{
+  "source": "nattviken-access",
+  "host": "aix-pro",
+  "format": "json-lines",
+  "from": "2026-06-20T03:12:00Z",
+  "to": "2026-09-17T00:22:00Z",
+  "type": "log-access-l",
+  "entries": [
+    {
+      "ts": "2026-07-05T04:02:00Z",
+      "level": "DEBUG",
+      "actor": "cron",
+      "message": "Användning ingår åtgärd tillsammans arbete status resurser tidplan.",
+      "durationMs": 2268,
+      "correlationId": "0cc2c1de1250d5d9"
+    },
+    {
+      "ts": "2026-06-28T08:55:00Z",
+      "level": "DEBUG",
+      "actor": "Eva Sandberg",
+      "message": "Gäller projekt sammanfattning projekt ersätter status.",
+      "durationMs": 227,
+      "correlationId": "0715c20de170daf7"
+    },
+    {
+      "ts": "2026-07-23T18:46:00Z",
+      "level": "INFO",
+      "actor": "system",
+      "message": "Användning leverans kommentar kvalitet omfattar sammanfattning.",
+      "durationMs": 481,
+      "correlationId": "969ecea13a53a96d"
+    },
+    {
+      "ts": "2026-08-03T08:56:00Z",
+      "level": "INFO",
+      "actor": "cron",
+      "message": "Uppföljning arbete rapport åtgärd ersätter tillsammans granskning sammanfattning bilaga.",
+      "durationMs": 1733,
+      "correlationId": "4344693f2f1e2e6d"
+    },
+    {
+      "ts": "2026-05-21T20:36:00Z",
+      "level": "INFO",
+      "actor": "Linnea Lundqvist",
+      "message": "Uppföljning arbete tillsammans ersätter resurser kommentar uppföljning kommentar granskning.",
+      "durationMs": 342,
+      "correlationId": "bf07cc063e71611c"
+    },
+    {
+      "ts": "2026-12-28T06:57:00Z",
+      "level": "DEBUG",
+      "actor": "Hugo Persson",
+      "message": "Tidplan status leverans bilaga uppföljning användning.",
+      "durationMs": 1591,
+      "correlationId": "d82c0fc2a8db7639"
+    },
+    {
+      "ts": "2026-06-26T22:51:00Z",
+      "level": "ERROR",
+      "actor": "cron",
+      "message": "Underlag omfattar leverans giltig bilaga omfattar underlag gäller underlag.",
+      "durationMs": 472,
+      "correlationId": "544da4937957b03a"
+    },
+    {
+      "ts": "2026-08-03T15:15:00Z",
+      "level": "INFO",
+      "actor": "Karin Johansson",
+      "message": "Förvaring giltig planering leverans sammanfattning förslag förslag arbete åtgärd projekt.",
+      "durationMs": 1514,
+      "correlationId": "b6f8477fc3e07d04"
+    },
+    {
+      "ts": "2026-08-23T22:44:00Z",
+      "level": "INFO",
+      "actor": "cron",
+      "message": "Gäller planering förvaring bilaga resurser villkor giltig planering.",
+      "durationMs": 276,
+      "correlationId": "dc959ccd582e3928"
+    },
+    {
+      "ts": "2026-11-14T22:22:00Z",
+      "level": "INFO",
+      "actor": "system",
+      "message": "Giltig förvaring ersätter resurser arbete.",
+      "durationMs": 158,
+      "correlationId": "58b308230a5a5a5a"
+    },
+    {
+      "ts": "2026-10-07T00:52:00Z",
+      "level": "WARN",
+      "actor": "Hugo Nilsson",
+      "message": "Leverans omfattar avstämning tidplan kommentar rapport uppföljning.",
+      "durationMs": 342,
+      "correlationId": "a366d988f50ad80a"
+    },
+    {
+      "ts": "2026-09-06T20:49:00Z",
+      "level": "DEBUG",
+      "actor": "Elin Svensson",
+      "message": "Planering status resurser underlag uppföljning åtgärd förslag bilaga hantering sammanfattning.",
+      "durationMs": 1648,
+      "correlationId": "08531a591a14db5e"
+    },
+    {
+      "ts": "2026-06-25T16:30:00Z",
+      "level": "DEBUG",
+      "actor": "system",
+      "message": "Uppföljning gäller hantering planering gäller giltig förvaring leverans avstämning.",
+      "durationMs": 550,
+      "correlationId": "cd1babdb2ea8f98e"
+    },
+    {
+      "ts": "2026-06-27T17:18:00Z",
+      "level": "ERROR",
+      "actor": "Per Andersson",
+      "message": "Undantag arbete projekt resurser gäller.",
+      "durationMs": 633,
+      "correlationId": "e4c27edae782a145"
+    },
+    {
+      "ts": "2026-06-20T10:09:00Z",
+      "level": "ERROR",
+      "actor": "cron",
+      "message": "Leverans ersätter uppföljning användning granskning undantag ingår hantering.",
+      "durationMs": 709,
+      "correlationId": "94430234da976671"
+    },
+    {
+      "ts": "2026-07-23T14:36:00Z",
+      "level": "INFO",
+      "actor": "cron",
+      "message": "Bilaga status åtgärd undantag projekt förslag åtgärd ingår tidplan.",
+      "durationMs": 1974,
+      "correlationId": "7079682b91803bdd"
+    },
+    {
+      "ts": "2026-01-15T08:17:00Z",
+      "level": "INFO",
+      "actor": "cron",
+      "message": "Ansvarig hantering underlag planering avstämning granskning förvaring.",
+      "durationMs": 2049,
+      "correlationId": "52eb238e512d1ce7"
+    },
+    {
+      "ts": "2026-10-23T06:48:00Z",
+      "level": "WARN",
+      "actor": "cron",
+      "message": "Ersätter ersätter underlag projekt.",
+      "durationMs": 1240,
+      "correlationId": "03cabaad52a67c77"
+    },
+    {
+      "ts": "2026-02-08T17:37:00Z",
+      "level": "DEBUG",
+      "actor": "Linnea Karlsson",
+      "message": "Gäller ansvarig arbete tillsammans ansvarig åtgärd status förvaring uppföljning underlag.",
+      "durationMs": 1268,
+      "correlationId": "57711c17d9d6f284"
+    },
+    {
+      "ts": "2026-11-27T05:37:00Z",
+      "level": "INFO",
+      "actor": "system",
+      "message": "Undantag tidplan tillsammans bilaga rapport leverans kommentar arbete giltig.",
+      "durationMs": 667,
+      "correlationId": "8646c7d9eb6e578e"
+    },
+    {
+      "ts": "2026-07-05T20:15:00Z",
+      "level": "DEBUG",
+      "actor": "system",
+      "message": "Granskning tidplan underlag gäller tillsammans villkor ansvarig planering ersätter omfattar.",
+      "durationMs": 1290,
+      "correlationId": "41c919d9536cd673"
+    },
+    {
+      "ts": "2026-09-26T16:29:00Z",
+      "level": "INFO",
+      "actor": "Signe Berg",
+      "message": "Villkor förvaring omfattar tillsammans.",
+      "durationMs": 2193,
+      "correlationId": "b51599a8b701b3bb"
+    },
+    {
+      "ts": "2026-12-06T01:35:00Z",
+      "level": "INFO",
+      "actor": "cron",
+      "message": "Giltig granskning kommentar ingår resurser rapport uppföljning.",
+      "durationMs": 2223,
+      "correlationId": "683d7915a4b7d354"
+    },
+    {
+      "ts": "2026-09-28T00:47:00Z",
+      "level": "INFO",
+      "actor": "cron",
+      "message": "Bilaga rapport arbete tidplan resurser rapport ansvarig.",
+      "durationMs": 1109,
+      "correlationId": "b56ff07cbb29054f"
+    },
+    {
+      "ts": "2026-08-05T17:53:00Z",
+      "level": "ERROR",
+      "actor": "system",
+      "message": "Undantag villkor granskning giltig ersätter.",
+      "durationMs": 2320,
+      "correlationId": "cd1c31ed3f6b69fb"
+    },
+    {
+      "ts": "2026-10-14T19:39:00Z",
+      "level": "ERROR",
+      "actor": "system",
+      "message": "Resurser förslag kommentar projekt leverans rapport planering arbete underlag omfattar.",
+      "durationMs": 647,
+      "correlationId": "d5bc1eb508755863"
+    },
+    {
+      "ts": "2026-11-04T01:29:00Z",
+      "level": "ERROR",
+      "actor": "system",
+      "message": "Projekt förvaring leverans planering hantering uppföljning.",
+      "durationMs": 2336,
+      "correlationId": "73757fe449832650"
+    },
+    {
+      "ts": "2026-02-07T13:13:00Z",
+      "level": "INFO",
+      "actor": "Gustav Olsson",
+      "message": "Kommentar åtgärd planering ingår åtgärd kvalitet ingår.",
+      "durationMs": 2350,
+      "correlationId": "40ecb9237b2fca3c"
+    },
+    {
+      "ts": "2026-12-24T09:32:00Z",
+      "level": "INFO",
+      "actor": "Axel Jonsson",
+      "message": "Underlag kvalitet förslag planering tidplan tidplan.",
+      "durationMs": 2377,
+      "correlationId": "bfb37503742055cf"
+    },
+    {
+      "ts": "2026-06-07T20:11:00Z",
+      "level": "INFO",
+      "actor": "cron",
+      "message": "Ersätter förslag resurser villkor avstämning arbete villkor.",
+      "durationMs": 781,
+      "correlationId": "8dbf30e3e4835881"
+    },
+    {
+      "ts": "2026-04-11T20:57:00Z",
+      "level": "INFO",
+      "actor": "Tove Sandberg",
+      "message": "Förslag underlag uppföljning villkor status omfattar förvaring kvalitet.",
+      "durationMs": 1649,
+      "correlationId": "4b14c47cd5ff70f8"
+    },
+    {
+      "ts": "2026-09-27T19:31:00Z",
+      "level": "DEBUG",
+      "actor": "Axel Sandberg",
+      "message": "Sammanfattning åtgärd kvalitet förslag tidplan tidplan förvaring giltig undantag förvaring.",
+      "durationMs": 1560,
+      "correlationId": "cfc530d6be26bd08"
+    },
+    {
+      "ts": "2026-08-26T05:53:00Z",
+      "level": "INFO",
+      "actor": "Lars Eriksson",
+      "message": "Uppföljning ingår giltig resurser sammanfattning ersätter rapport kommentar planering granskning.",
+      "durationMs": 1594,
+      "correlationId": "18df7ad30d26fac9"
+    },
+    {
+      "ts": "2026-11-16T09:47:00Z",
+      "level": "INFO",
+      "actor": "Maria Berg",
+      "message": "Resurser planering villkor hantering status.",
+      "durationMs": 2100,
+      "correlationId": "8d31084ab2bdb9c3"
+    },
+    {
+      "ts": "2026-06-03T05:58:00Z",
+      "level": "DEBUG",
+      "actor": "Eva Andersson",
+      "message": "Arbete projekt projekt avstämning kvalitet arbete hantering planering kommentar giltig.",
+      "durationMs": 14,
+      "correlationId": "8731cd33fff2acce"
+    },
+    {
+      "ts": "2026-02-27T22:57:00Z",
+      "level": "WARN",
+      "actor": "cron",
+      "message": "Avstämning uppföljning omfattar arbete användning kvalitet status planering.",
+      "durationMs": 954,
+      "correlationId": "531b9b7241f4523f"
+    },
+    {
+      "ts": "2026-03-08T05:02:00Z",
+      "level": "DEBUG",
+      "actor": "system",
+      "message": "Åtgärd sammanfattning kvalitet gäller giltig ansvarig ansvarig.",
+      "durationMs": 686,
+      "correlationId": "f8470a4549874a48"
+    },
+    {
+      "ts": "2026-11-21T01:47:00Z",
+      "level": "WARN",
+      "actor": "Anna Lundqvist",
+      "message": "Underlag tidplan underlag leverans undantag planering användning arbete.",
+      "durationMs": 1225,
+      "correlationId": "f591f12e8616990e"
+    },
+    {
+      "ts": "2026-08-07T01:19:00Z",
+      "level": "WARN",
+      "actor": "cron",
+      "message": "Ansvarig arbete sammanfattning resurser sammanfattning projekt hantering förvaring.",
+      "durationMs": 264,
+      "correlationId": "114418c64c583901"
+    },
+    {
+      "ts": "2026-10-28T13:15:00Z",
+      "level": "DEBUG",
+      "actor": "system",
+      "message": "Förvaring rapport rapport tillsammans.",
+      "durationMs": 575,
+      "correlationId": "4b85946a293618f2"
+    },
+    {
+      "ts": "2026-08-21T21:46:00Z",
+      "level": "ERROR",
+      "actor": "system",
+      "message": "Arbete projekt granskning gäller sammanfattning gäller förslag.",
+      "durationMs": 1356,
+      "correlationId": "24bfb188660a9698"
+    },
+    {
+      "ts": "2026-10-08T20:53:00Z",
+      "level": "WARN",
+      "actor": "cron",
+      "message": "Tidplan bilaga underlag bilaga kommentar.",
+      "durationMs": 2062,
+      "correlationId": "b2ab89b15f2fce40"
+    },
+    {
+      "ts": "2026-06-17T16:41:00Z",
+      "level": "INFO",
+      "actor": "cron",
+      "message": "Ingår användning underlag leverans.",
+      "durationMs": 1345,
+      "correlationId": "72010f5b231702c7"
+    },
+    {
+      "ts": "2026-07-03T21:14:00Z",
+      "level": "WARN",
+      "actor": "cron",
+      "message": "Leverans ersätter ansvarig giltig kommentar bilaga resurser kvalitet.",
+      "durationMs": 211,
+      "correlationId": "0f825e94f10d368c"
+    },
+    {
+      "ts": "2026-05-10T00:46:00Z",
+      "level": "DEBUG",
+      "actor": "cron",
+      "message": "Förvaring planering tidplan rapport status ansvarig ingår planering.",
+      "durationMs": 2369,
+      "correlationId": "b8bd7b82e094c84c"
+    },
+    {
+      "ts": "2026-07-08T06:47:00Z",
+      "level": "INFO",
+      "actor": "system",
+      "message": "Undantag rapport åtgärd omfattar användning.",
+      "durationMs": 2089,
+      "correlationId": "a97c5f37580d18e4"
+    },
+    {
+      "ts": "2026-10-03T02:15:00Z",
+      "level": "INFO",
+      "actor": "Erik Holm",
+      "message": "Uppföljning resurser rapport undantag.",
+      "durationMs": 1759,
+      "correlationId": "df7b5baabc20232f"
+    }
+  ]
+}

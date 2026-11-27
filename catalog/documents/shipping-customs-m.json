@@ -1,0 +1,182 @@
+{
+  "manifestId": "MAN-2026-1230",
+  "kind": "customs",
+  "carrier": "DHL",
+  "vehicle": {
+    "registration": "CDH88Y",
+    "driver": "Maria Andersson"
+  },
+  "departure": "2026-12-12T07:02:00Z",
+  "type": "shipping-customs-m",
+  "consignments": [
+    {
+      "waybill": "WB700000",
+      "receiver": {
+        "name": "Lars Sandberg",
+        "street": "Nybrogatan 19",
+        "city": "Timrå",
+        "zip": "979 78"
+      },
+      "packages": 8,
+      "weightKg": 956.3,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700001",
+      "receiver": {
+        "name": "Sara Lundqvist",
+        "street": "Fiskaregatan 44",
+        "city": "Umeå",
+        "zip": "963 79"
+      },
+      "packages": 7,
+      "weightKg": 106.0,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700002",
+      "receiver": {
+        "name": "Gustav Lundqvist",
+        "street": "Varvsgatan 71",
+        "city": "Härnösand",
+        "zip": "868 98"
+      },
+      "packages": 8,
+      "weightKg": 568.4,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700003",
+      "receiver": {
+        "name": "Hugo Karlsson",
+        "street": "Storgatan 69",
+        "city": "Luleå",
+        "zip": "903 73"
+      },
+      "packages": 2,
+      "weightKg": 450.6,
+      "service": "tempererat",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700004",
+      "receiver": {
+        "name": "Axel Gustafsson",
+        "street": "Nattviksgatan 85",
+        "city": "Luleå",
+        "zip": "925 89"
+      },
+      "packages": 11,
+      "weightKg": 210.7,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700005",
+      "receiver": {
+        "name": "Birger Pettersson",
+        "street": "Nattviksgatan 54",
+        "city": "Sollefteå",
+        "zip": "808 24"
+      },
+      "packages": 2,
+      "weightKg": 642.1,
+      "service": "farligt gods",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700006",
+      "receiver": {
+        "name": "Johan Andersson",
+        "street": "Storgatan 59",
+        "city": "Piteå",
+        "zip": "815 82"
+      },
+      "packages": 6,
+      "weightKg": 466.7,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700007",
+      "receiver": {
+        "name": "Johan Forsberg",
+        "street": "Fiskaregatan 26",
+        "city": "Sundsvall",
+        "zip": "812 52"
+      },
+      "packages": 8,
+      "weightKg": 257.6,
+      "service": "farligt gods",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700008",
+      "receiver": {
+        "name": "Eva Nilsson",
+        "street": "Varvsgatan 25",
+        "city": "Piteå",
+        "zip": "983 62"
+      },
+      "packages": 5,
+      "weightKg": 712.5,
+      "service": "farligt gods",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700009",
+      "receiver": {
+        "name": "Gustav Karlsson",
+        "street": "Skeppsbron 15",
+        "city": "Sollefteå",
+        "zip": "912 43"
+      },
+      "packages": 6,
+      "weightKg": 765.6,
+      "service": "farligt gods",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700010",
+      "receiver": {
+        "name": "Anna Andersson",
+        "street": "Varvsgatan 56",
+        "city": "Umeå",
+        "zip": "825 40"
+      },
+      "packages": 12,
+      "weightKg": 943.0,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700011",
+      "receiver": {
+        "name": "Karin Sandberg",
+        "street": "Skeppsbron 82",
+        "city": "Sollefteå",
+        "zip": "896 24"
+      },
+      "packages": 12,
+      "weightKg": 95.2,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700012",
+      "receiver": {
+        "name": "Ingrid Svensson",
+        "street": "Kastellgatan 67",
+        "city": "Piteå",
+        "zip": "919 31"
+      },
+      "packages": 5,
+      "weightKg": 821.9,
+      "service": "express",
+      "unCode": null
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "source": "nattviken-driver",
+  "host": "aix-pro",
+  "format": "json-lines",
+  "from": "2026-07-27T10:21:00Z",
+  "to": "2026-07-23T14:45:00Z",
+  "type": "log-driver-s",
+  "entries": [
+    {
+      "ts": "2026-07-09T01:17:00Z",
+      "level": "WARN",
+      "actor": "Lars Forsberg",
+      "message": "Arbete användning kvalitet avstämning kvalitet förvaring.",
+      "durationMs": 2106,
+      "correlationId": "365da3e625d9cc8e"
+    },
+    {
+      "ts": "2026-08-22T14:07:00Z",
+      "level": "INFO",
+      "actor": "system",
+      "message": "Kommentar bilaga status kvalitet projekt planering kvalitet projekt.",
+      "durationMs": 1390,
+      "correlationId": "4f070237138067fd"
+    },
+    {
+      "ts": "2026-03-07T03:00:00Z",
+      "level": "WARN",
+      "actor": "Hugo Olsson",
+      "message": "Gäller avstämning leverans ansvarig leverans förvaring.",
+      "durationMs": 1900,
+      "correlationId": "4c8a70d38e2e7a74"
+    },
+    {
+      "ts": "2026-02-10T06:28:00Z",
+      "level": "INFO",
+      "actor": "system",
+      "message": "Kommentar gäller planering hantering kommentar förslag resurser kommentar.",
+      "durationMs": 655,
+      "correlationId": "7c4b60f7b3d8d76f"
+    }
+  ]
+}

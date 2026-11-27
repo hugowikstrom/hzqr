@@ -1,0 +1,25 @@
+{
+  "certificateId": "CERT-33965",
+  "kind": "training",
+  "subject": {
+    "name": "Tove Forsberg",
+    "personalReference": "PN-7310"
+  },
+  "issuer": {
+    "name": "Nattviken Certifiering AB",
+    "accreditation": "SWEDAC 1234"
+  },
+  "issued": "2026-07-12",
+  "expires": "2029-02-15",
+  "signature": "735007dc0f76b4b5cc16acb3bff949a7",
+  "type": "certificate-training-xs",
+  "attestations": [
+    {
+      "clause": 1,
+      "standard": "EN 72726:2014",
+      "statement": "Kommentar ersätter kommentar sammanfattning kvalitet ansvarig projekt åtgärd kvalitet åtgärd förslag ersätter status tidplan resurser ersätter användning.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Elin Persson"
+    }
+  ]
+}

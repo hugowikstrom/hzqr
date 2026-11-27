@@ -1,0 +1,66 @@
+{
+  "invoiceNumber": "INV-2026-4293",
+  "kind": "export",
+  "issued": "2026-09-17",
+  "due": "2026-10-02",
+  "seller": {
+    "name": "Nattviken Teknik AB",
+    "orgNumber": "556677-8899",
+    "address": {
+      "street": "Brunnshusgatan 21",
+      "zip": "871 31",
+      "city": "Härnösand"
+    }
+  },
+  "buyer": {
+    "name": "Astrid Lindgren",
+    "address": {
+      "street": "Brunnshusgatan 3",
+      "city": "Timrå"
+    }
+  },
+  "paymentTerms": "20 dagar netto",
+  "type": "invoice-export-s",
+  "lines": [
+    {
+      "line": 1,
+      "description": "Installation maj",
+      "quantity": 20,
+      "unitPriceSek": 1273.91,
+      "vatRate": 25,
+      "accountCode": 3071
+    },
+    {
+      "line": 2,
+      "description": "Licens jan",
+      "quantity": 8,
+      "unitPriceSek": 1526.99,
+      "vatRate": 0,
+      "accountCode": 3897
+    },
+    {
+      "line": 3,
+      "description": "Konsulttimmar apr",
+      "quantity": 1,
+      "unitPriceSek": 1684.08,
+      "vatRate": 6,
+      "accountCode": 3790
+    },
+    {
+      "line": 4,
+      "description": "Konsulttimmar maj",
+      "quantity": 12,
+      "unitPriceSek": 1191.89,
+      "vatRate": 25,
+      "accountCode": 3289
+    },
+    {
+      "line": 5,
+      "description": "Installation mar",
+      "quantity": 19,
+      "unitPriceSek": 1668.06,
+      "vatRate": 25,
+      "accountCode": 3043
+    }
+  ]
+}

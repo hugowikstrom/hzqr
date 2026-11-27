@@ -1,0 +1,132 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "FJTZ4M",
+  "typ": "ticket-cinema-s",
+  "namn": "ticket-cinema-s",
+  "beskrivning": "Catalogue type ticket-cinema-s",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "ticketId",
+        "typ": "monster",
+        "monster": "TKT-{tal}"
+      },
+      {
+        "namn": "kind",
+        "typ": "enum",
+        "tabell": [
+          "cinema"
+        ]
+      },
+      {
+        "namn": "holder",
+        "typ": "objekt",
+        "falt": [
+          {
+            "namn": "name",
+            "typ": "str"
+          },
+          {
+            "namn": "birthYear",
+            "typ": "int"
+          }
+        ]
+      },
+      {
+        "namn": "issued",
+        "typ": "datumMin"
+      },
+      {
+        "namn": "validUntil",
+        "typ": "datumMin"
+      },
+      {
+        "namn": "priceSek",
+        "typ": "decimal2"
+      },
+      {
+        "namn": "class",
+        "typ": "str"
+      },
+      {
+        "namn": "transferable",
+        "typ": "bool"
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "ticket-cinema-s"
+        ]
+      },
+      {
+        "namn": "segments",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "leg",
+            "typ": "int"
+          },
+          {
+            "namn": "from",
+            "typ": "str"
+          },
+          {
+            "namn": "to",
+            "typ": "str"
+          },
+          {
+            "namn": "departure",
+            "typ": "datumMin"
+          },
+          {
+            "namn": "arrival",
+            "typ": "datumMin"
+          },
+          {
+            "namn": "seat",
+            "typ": "str"
+          },
+          {
+            "namn": "carrier",
+            "typ": "enum",
+            "tabell": [
+              "Destination Gotland",
+              "Norrtåg",
+              "SJ",
+              "Ybuss"
+            ]
+          },
+          {
+            "namn": "gate",
+            "typ": "enum",
+            "tabell": [
+              "A",
+              "B",
+              "C"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 1508
+    }
+  ],
+  "matt": {
+    "halletByte": 144,
+    "kanonByte": 137,
+    "utanOrdbokByte": 390,
+    "originalByte": 889
+  },
+  "skapad": "2026-11-27"
+}

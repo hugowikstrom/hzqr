@@ -1,0 +1,513 @@
+{
+  "listName": "Staffkontakter",
+  "owner": "Birger Karlsson",
+  "updated": "2026-10-23",
+  "organisation": "Nattviken Teknik AB",
+  "type": "contact-staff-l",
+  "contacts": [
+    {
+      "id": 2000,
+      "name": "Lars Jonsson",
+      "role": "Jour",
+      "email": "lars.jonsson@example.se",
+      "phone": "+4674-787 67 83",
+      "city": "Östersund",
+      "preferred": true
+    },
+    {
+      "id": 2001,
+      "name": "Ingrid Lundqvist",
+      "role": "VD",
+      "email": "ingrid.lundqvist@example.se",
+      "phone": "+4678-991 70 82",
+      "city": "Härnösand",
+      "preferred": false
+    },
+    {
+      "id": 2002,
+      "name": "Erik Svensson",
+      "role": "Ekonomi",
+      "email": "erik.svensson@example.se",
+      "phone": "+4673-673 14 54",
+      "city": "Sollefteå",
+      "preferred": true
+    },
+    {
+      "id": 2003,
+      "name": "Sara Sandberg",
+      "role": "Support",
+      "email": "sara.sandberg@example.se",
+      "phone": "+4672-506 26 11",
+      "city": "Härnösand",
+      "preferred": true
+    },
+    {
+      "id": 2004,
+      "name": "Lars Sandberg",
+      "role": "Support",
+      "email": "lars.sandberg@example.se",
+      "phone": "+4674-450 89 19",
+      "city": "Luleå",
+      "preferred": true
+    },
+    {
+      "id": 2005,
+      "name": "Astrid Jonsson",
+      "role": "Jour",
+      "email": "astrid.jonsson@example.se",
+      "phone": "+4675-408 47 50",
+      "city": "Sundsvall",
+      "preferred": true
+    },
+    {
+      "id": 2006,
+      "name": "Sixten Eriksson",
+      "role": "Inköp",
+      "email": "sixten.eriksson@example.se",
+      "phone": "+4677-951 19 59",
+      "city": "Skellefteå",
+      "preferred": false
+    },
+    {
+      "id": 2007,
+      "name": "Erik Berg",
+      "role": "Support",
+      "email": "erik.berg@example.se",
+      "phone": "+4677-191 74 88",
+      "city": "Kramfors",
+      "preferred": false
+    },
+    {
+      "id": 2008,
+      "name": "Axel Lundqvist",
+      "role": "Jour",
+      "email": "axel.lundqvist@example.se",
+      "phone": "+4677-307 67 79",
+      "city": "Sundsvall",
+      "preferred": true
+    },
+    {
+      "id": 2009,
+      "name": "Astrid Forsberg",
+      "role": "Ekonomi",
+      "email": "astrid.forsberg@example.se",
+      "phone": "+4676-807 65 60",
+      "city": "Umeå",
+      "preferred": true
+    },
+    {
+      "id": 2010,
+      "name": "Alva Karlsson",
+      "role": "VD",
+      "email": "alva.karlsson@example.se",
+      "phone": "+4670-962 92 71",
+      "city": "Umeå",
+      "preferred": false
+    },
+    {
+      "id": 2011,
+      "name": "Maria Larsson",
+      "role": "Jour",
+      "email": "maria.larsson@example.se",
+      "phone": "+4670-424 79 51",
+      "city": "Luleå",
+      "preferred": false
+    },
+    {
+      "id": 2012,
+      "name": "Maria Johansson",
+      "role": "Ekonomi",
+      "email": "maria.johansson@example.se",
+      "phone": "+4677-656 39 11",
+      "city": "Kramfors",
+      "preferred": true
+    },
+    {
+      "id": 2013,
+      "name": "Anna Lindgren",
+      "role": "VD",
+      "email": "anna.lindgren@example.se",
+      "phone": "+4676-527 19 37",
+      "city": "Kramfors",
+      "preferred": false
+    },
+    {
+      "id": 2014,
+      "name": "Elin Berg",
+      "role": "Jour",
+      "email": "elin.berg@example.se",
+      "phone": "+4675-465 58 65",
+      "city": "Umeå",
+      "preferred": false
+    },
+    {
+      "id": 2015,
+      "name": "Sixten Gustafsson",
+      "role": "Ekonomi",
+      "email": "sixten.gustafsson@example.se",
+      "phone": "+4678-961 39 45",
+      "city": "Östersund",
+      "preferred": false
+    },
+    {
+      "id": 2016,
+      "name": "Emil Holm",
+      "role": "Inköp",
+      "email": "emil.holm@example.se",
+      "phone": "+4671-971 57 91",
+      "city": "Bollnäs",
+      "preferred": false
+    },
+    {
+      "id": 2017,
+      "name": "Ingrid Svensson",
+      "role": "Inköp",
+      "email": "ingrid.svensson@example.se",
+      "phone": "+4670-726 19 72",
+      "city": "Umeå",
+      "preferred": true
+    },
+    {
+      "id": 2018,
+      "name": "Elin Svensson",
+      "role": "Support",
+      "email": "elin.svensson@example.se",
+      "phone": "+4678-891 20 38",
+      "city": "Östersund",
+      "preferred": true
+    },
+    {
+      "id": 2019,
+      "name": "Lars Gustafsson",
+      "role": "Teknik",
+      "email": "lars.gustafsson@example.se",
+      "phone": "+4678-801 42 21",
+      "city": "Skellefteå",
+      "preferred": true
+    },
+    {
+      "id": 2020,
+      "name": "Alva Persson",
+      "role": "Inköp",
+      "email": "alva.persson@example.se",
+      "phone": "+4676-690 47 30",
+      "city": "Timrå",
+      "preferred": true
+    },
+    {
+      "id": 2021,
+      "name": "Gustav Nilsson",
+      "role": "VD",
+      "email": "gustav.nilsson@example.se",
+      "phone": "+4673-670 84 56",
+      "city": "Sollefteå",
+      "preferred": true
+    },
+    {
+      "id": 2022,
+      "name": "Astrid Gustafsson",
+      "role": "Ekonomi",
+      "email": "astrid.gustafsson@example.se",
+      "phone": "+4674-151 65 19",
+      "city": "Umeå",
+      "preferred": false
+    },
+    {
+      "id": 2023,
+      "name": "Elin Persson",
+      "role": "Teknik",
+      "email": "elin.persson@example.se",
+      "phone": "+4677-938 25 89",
+      "city": "Östersund",
+      "preferred": true
+    },
+    {
+      "id": 2024,
+      "name": "Astrid Forsberg",
+      "role": "Ekonomi",
+      "email": "astrid.forsberg@example.se",
+      "phone": "+4671-625 28 99",
+      "city": "Örnsköldsvik",
+      "preferred": true
+    },
+    {
+      "id": 2025,
+      "name": "Hugo Andersson",
+      "role": "Teknik",
+      "email": "hugo.andersson@example.se",
+      "phone": "+4671-161 62 50",
+      "city": "Luleå",
+      "preferred": true
+    },
+    {
+      "id": 2026,
+      "name": "Johan Nilsson",
+      "role": "Support",
+      "email": "johan.nilsson@example.se",
+      "phone": "+4678-894 18 34",
+      "city": "Skellefteå",
+      "preferred": true
+    },
+    {
+      "id": 2027,
+      "name": "Axel Olsson",
+      "role": "Support",
+      "email": "axel.olsson@example.se",
+      "phone": "+4676-622 80 22",
+      "city": "Härnösand",
+      "preferred": true
+    },
+    {
+      "id": 2028,
+      "name": "Axel Gustafsson",
+      "role": "Inköp",
+      "email": "axel.gustafsson@example.se",
+      "phone": "+4672-627 55 74",
+      "city": "Luleå",
+      "preferred": false
+    },
+    {
+      "id": 2029,
+      "name": "Sara Andersson",
+      "role": "Jour",
+      "email": "sara.andersson@example.se",
+      "phone": "+4679-835 17 47",
+      "city": "Härnösand",
+      "preferred": false
+    },
+    {
+      "id": 2030,
+      "name": "Sixten Persson",
+      "role": "Teknik",
+      "email": "sixten.persson@example.se",
+      "phone": "+4677-997 36 63",
+      "city": "Luleå",
+      "preferred": true
+    },
+    {
+      "id": 2031,
+      "name": "Alva Persson",
+      "role": "Inköp",
+      "email": "alva.persson@example.se",
+      "phone": "+4679-775 31 30",
+      "city": "Örnsköldsvik",
+      "preferred": false
+    },
+    {
+      "id": 2032,
+      "name": "Maja Johansson",
+      "role": "Ekonomi",
+      "email": "maja.johansson@example.se",
+      "phone": "+4673-145 55 57",
+      "city": "Umeå",
+      "preferred": false
+    },
+    {
+      "id": 2033,
+      "name": "Eva Persson",
+      "role": "Jour",
+      "email": "eva.persson@example.se",
+      "phone": "+4675-931 47 98",
+      "city": "Timrå",
+      "preferred": false
+    },
+    {
+      "id": 2034,
+      "name": "Birger Svensson",
+      "role": "Teknik",
+      "email": "birger.svensson@example.se",
+      "phone": "+4671-210 71 97",
+      "city": "Skellefteå",
+      "preferred": true
+    },
+    {
+      "id": 2035,
+      "name": "Gustav Jonsson",
+      "role": "Ekonomi",
+      "email": "gustav.jonsson@example.se",
+      "phone": "+4673-654 85 16",
+      "city": "Luleå",
+      "preferred": false
+    },
+    {
+      "id": 2036,
+      "name": "Tove Pettersson",
+      "role": "Inköp",
+      "email": "tove.pettersson@example.se",
+      "phone": "+4672-480 59 31",
+      "city": "Umeå",
+      "preferred": true
+    },
+    {
+      "id": 2037,
+      "name": "Linnea Jonsson",
+      "role": "Ekonomi",
+      "email": "linnea.jonsson@example.se",
+      "phone": "+4677-362 89 76",
+      "city": "Timrå",
+      "preferred": false
+    },
+    {
+      "id": 2038,
+      "name": "Birger Andersson",
+      "role": "Ekonomi",
+      "email": "birger.andersson@example.se",
+      "phone": "+4678-621 12 63",
+      "city": "Sundsvall",
+      "preferred": true
+    },
+    {
+      "id": 2039,
+      "name": "Per Gustafsson",
+      "role": "Ekonomi",
+      "email": "per.gustafsson@example.se",
+      "phone": "+4673-974 63 46",
+      "city": "Örnsköldsvik",
+      "preferred": false
+    },
+    {
+      "id": 2040,
+      "name": "Johan Andersson",
+      "role": "Jour",
+      "email": "johan.andersson@example.se",
+      "phone": "+4678-708 73 76",
+      "city": "Härnösand",
+      "preferred": true
+    },
+    {
+      "id": 2041,
+      "name": "Linnea Larsson",
+      "role": "Teknik",
+      "email": "linnea.larsson@example.se",
+      "phone": "+4679-282 95 91",
+      "city": "Sollefteå",
+      "preferred": true
+    },
+    {
+      "id": 2042,
+      "name": "Gustav Eriksson",
+      "role": "Ekonomi",
+      "email": "gustav.eriksson@example.se",
+      "phone": "+4679-953 25 77",
+      "city": "Piteå",
+      "preferred": true
+    },
+    {
+      "id": 2043,
+      "name": "Elin Eriksson",
+      "role": "Inköp",
+      "email": "elin.eriksson@example.se",
+      "phone": "+4671-522 78 18",
+      "city": "Umeå",
+      "preferred": false
+    },
+    {
+      "id": 2044,
+      "name": "Maria Holm",
+      "role": "VD",
+      "email": "maria.holm@example.se",
+      "phone": "+4679-686 71 27",
+      "city": "Sundsvall",
+      "preferred": false
+    },
+    {
+      "id": 2045,
+      "name": "Erik Sandberg",
+      "role": "Support",
+      "email": "erik.sandberg@example.se",
+      "phone": "+4675-648 44 89",
+      "city": "Umeå",
+      "preferred": false
+    },
+    {
+      "id": 2046,
+      "name": "Maria Forsberg",
+      "role": "Jour",
+      "email": "maria.forsberg@example.se",
+      "phone": "+4674-160 75 46",
+      "city": "Piteå",
+      "preferred": false
+    },
+    {
+      "id": 2047,
+      "name": "Tove Johansson",
+      "role": "Teknik",
+      "email": "tove.johansson@example.se",
+      "phone": "+4672-738 34 82",
+      "city": "Bollnäs",
+      "preferred": false
+    },
+    {
+      "id": 2048,
+      "name": "Tove Svensson",
+      "role": "Teknik",
+      "email": "tove.svensson@example.se",
+      "phone": "+4672-284 53 20",
+      "city": "Sundsvall",
+      "preferred": true
+    },
+    {
+      "id": 2049,
+      "name": "Gustav Holm",
+      "role": "Teknik",
+      "email": "gustav.holm@example.se",
+      "phone": "+4677-836 66 32",
+      "city": "Timrå",
+      "preferred": false
+    },
+    {
+      "id": 2050,
+      "name": "Nils Eriksson",
+      "role": "Support",
+      "email": "nils.eriksson@example.se",
+      "phone": "+4675-824 68 71",
+      "city": "Sollefteå",
+      "preferred": true
+    },
+    {
+      "id": 2051,
+      "name": "Per Larsson",
+      "role": "Jour",
+      "email": "per.larsson@example.se",
+      "phone": "+4672-411 48 52",
+      "city": "Skellefteå",
+      "preferred": true
+    },
+    {
+      "id": 2052,
+      "name": "Lars Karlsson",
+      "role": "Support",
+      "email": "lars.karlsson@example.se",
+      "phone": "+4670-917 66 87",
+      "city": "Bollnäs",
+      "preferred": true
+    },
+    {
+      "id": 2053,
+      "name": "Maja Lindgren",
+      "role": "VD",
+      "email": "maja.lindgren@example.se",
+      "phone": "+4678-728 49 44",
+      "city": "Kramfors",
+      "preferred": true
+    },
+    {
+      "id": 2054,
+      "name": "Linnea Eriksson",
+      "role": "VD",
+      "email": "linnea.eriksson@example.se",
+      "phone": "+4676-730 62 63",
+      "city": "Timrå",
+      "preferred": false
+    },
+    {
+      "id": 2055,
+      "name": "Erik Andersson",
+      "role": "Support",
+      "email": "erik.andersson@example.se",
+      "phone": "+4675-393 83 97",
+      "city": "Östersund",
+      "preferred": true
+    }
+  ]
+}

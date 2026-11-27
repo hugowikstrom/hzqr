@@ -1,0 +1,50 @@
+{
+  "source": "nattviken-audit",
+  "host": "aix-pro",
+  "format": "json-lines",
+  "from": "2026-12-16T07:10:00Z",
+  "to": "2026-04-23T18:07:00Z",
+  "type": "log-audit-s",
+  "entries": [
+    {
+      "ts": "2026-05-15T04:52:00Z",
+      "level": "DEBUG",
+      "actor": "Astrid Gustafsson",
+      "message": "Sammanfattning kommentar villkor planering hantering förvaring.",
+      "durationMs": 1351,
+      "correlationId": "00b1141dce037029"
+    },
+    {
+      "ts": "2026-01-06T02:13:00Z",
+      "level": "INFO",
+      "actor": "Signe Forsberg",
+      "message": "Uppföljning sammanfattning kvalitet bilaga.",
+      "durationMs": 539,
+      "correlationId": "3240b09efed408cc"
+    },
+    {
+      "ts": "2026-02-21T12:08:00Z",
+      "level": "INFO",
+      "actor": "cron",
+      "message": "Kommentar underlag tidplan sammanfattning avstämning.",
+      "durationMs": 2339,
+      "correlationId": "45d8edc5bee70791"
+    },
+    {
+      "ts": "2026-01-03T17:24:00Z",
+      "level": "DEBUG",
+      "actor": "system",
+      "message": "Förslag förslag tidplan projekt tidplan granskning omfattar ingår.",
+      "durationMs": 1297,
+      "correlationId": "68347bcad31e22b3"
+    },
+    {
+      "ts": "2026-04-28T23:44:00Z",
+      "level": "DEBUG",
+      "actor": "system",
+      "message": "Underlag ersätter rapport bilaga tidplan ingår uppföljning förslag underlag.",
+      "durationMs": 2096,
+      "correlationId": "644d24cde0faa7da"
+    }
+  ]
+}

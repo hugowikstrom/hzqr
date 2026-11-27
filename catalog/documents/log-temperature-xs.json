@@ -1,0 +1,18 @@
+{
+  "source": "nattviken-temperature",
+  "host": "aix-pro",
+  "format": "json-lines",
+  "from": "2026-08-18T00:20:00Z",
+  "to": "2026-08-06T12:44:00Z",
+  "type": "log-temperature-xs",
+  "entries": [
+    {
+      "ts": "2026-02-17T07:39:00Z",
+      "level": "DEBUG",
+      "actor": "Maja Holm",
+      "message": "Villkor tidplan förvaring underlag kommentar giltig kvalitet.",
+      "durationMs": 1118,
+      "correlationId": "01359367268b4e25"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "restaurant": "Krogen Nattviken",
+  "menu": "drinks",
+  "validFrom": "2026-06-05",
+  "currency": "SEK",
+  "address": {
+    "street": "Fiskaregatan 31",
+    "city": "Härnösand"
+  },
+  "type": "menu-drinks-s",
+  "items": [
+    {
+      "no": 1,
+      "name": "Måste",
+      "description": "Förvaring kvalitet undantag hantering åtgärd rapport.",
+      "priceSek": 456.0,
+      "allergens": [],
+      "vegetarian": true
+    },
+    {
+      "no": 2,
+      "name": "Granskottssaft",
+      "description": "Användning tidplan användning förslag granskning ersätter omfattar uppföljning bilaga.",
+      "priceSek": 104.05,
+      "allergens": [
+        "laktos"
+      ],
+      "vegetarian": false
+    },
+    {
+      "no": 3,
+      "name": "Måste med rotfrukter",
+      "description": "Leverans resurser avstämning giltig förvaring granskning resurser åtgärd ingår leverans projekt sammanfattning underlag.",
+      "priceSek": 394.9,
+      "allergens": [
+        "fisk",
+        "selleri"
+      ],
+      "vegetarian": false
+    },
+    {
+      "no": 4,
+      "name": "Lingondricka med rotfrukter",
+      "description": "Underlag villkor undantag användning giltig projekt tidplan.",
+      "priceSek": 226.19,
+      "allergens": [],
+      "vegetarian": true
+    }
+  ]
+}

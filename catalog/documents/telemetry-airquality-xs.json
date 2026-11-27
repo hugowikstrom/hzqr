@@ -1,0 +1,23 @@
+{
+  "deviceId": "dev-3297",
+  "metric": "airquality",
+  "interval": "PT10M",
+  "unit": "kWh",
+  "location": {
+    "lat": 62.8557,
+    "lon": 18.605
+  },
+  "type": "telemetry-airquality-xs",
+  "samples": [
+    {
+      "t": 29400000,
+      "v": 89.1,
+      "q": "est"
+    },
+    {
+      "t": 29400005,
+      "v": 97.84,
+      "q": "est"
+    }
+  ]
+}

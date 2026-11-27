@@ -1,0 +1,526 @@
+{
+  "ticketId": "TKT-957941",
+  "kind": "concert",
+  "holder": {
+    "name": "Karin Nilsson",
+    "birthYear": 2010
+  },
+  "issued": "2026-07-06T23:21:00Z",
+  "validUntil": "2027-12-04T20:33:00Z",
+  "priceSek": 1548.52,
+  "class": "standard",
+  "transferable": true,
+  "type": "ticket-concert-l",
+  "segments": [
+    {
+      "leg": 1,
+      "from": "Sollefteå",
+      "to": "Härnösand",
+      "departure": "2026-05-11T22:34:00Z",
+      "arrival": "2026-01-20T16:32:00Z",
+      "seat": "27A",
+      "carrier": "Destination Gotland",
+      "gate": "C"
+    },
+    {
+      "leg": 2,
+      "from": "Timrå",
+      "to": "Timrå",
+      "departure": "2026-07-20T02:13:00Z",
+      "arrival": "2026-12-16T02:35:00Z",
+      "seat": "22D",
+      "carrier": "Ybuss",
+      "gate": "B"
+    },
+    {
+      "leg": 3,
+      "from": "Umeå",
+      "to": "Timrå",
+      "departure": "2026-02-28T07:57:00Z",
+      "arrival": "2026-02-12T06:37:00Z",
+      "seat": "39E",
+      "carrier": "Destination Gotland",
+      "gate": "B"
+    },
+    {
+      "leg": 4,
+      "from": "Kramfors",
+      "to": "Härnösand",
+      "departure": "2026-12-12T04:32:00Z",
+      "arrival": "2026-10-15T14:27:00Z",
+      "seat": "28E",
+      "carrier": "Norrtåg",
+      "gate": "A"
+    },
+    {
+      "leg": 5,
+      "from": "Bollnäs",
+      "to": "Östersund",
+      "departure": "2026-02-04T11:02:00Z",
+      "arrival": "2026-10-07T01:41:00Z",
+      "seat": "7E",
+      "carrier": "Norrtåg",
+      "gate": "A"
+    },
+    {
+      "leg": 6,
+      "from": "Sollefteå",
+      "to": "Kramfors",
+      "departure": "2026-08-17T23:21:00Z",
+      "arrival": "2026-10-21T20:19:00Z",
+      "seat": "42E",
+      "carrier": "Ybuss",
+      "gate": "A"
+    },
+    {
+      "leg": 7,
+      "from": "Timrå",
+      "to": "Skellefteå",
+      "departure": "2026-01-24T11:19:00Z",
+      "arrival": "2026-09-14T02:15:00Z",
+      "seat": "42A",
+      "carrier": "Norrtåg",
+      "gate": "C"
+    },
+    {
+      "leg": 8,
+      "from": "Piteå",
+      "to": "Östersund",
+      "departure": "2026-04-21T07:44:00Z",
+      "arrival": "2026-08-18T13:19:00Z",
+      "seat": "35C",
+      "carrier": "SJ",
+      "gate": "C"
+    },
+    {
+      "leg": 9,
+      "from": "Sollefteå",
+      "to": "Örnsköldsvik",
+      "departure": "2026-11-23T15:14:00Z",
+      "arrival": "2026-08-19T06:32:00Z",
+      "seat": "42F",
+      "carrier": "SJ",
+      "gate": "B"
+    },
+    {
+      "leg": 10,
+      "from": "Kramfors",
+      "to": "Luleå",
+      "departure": "2026-02-14T21:12:00Z",
+      "arrival": "2026-04-10T17:48:00Z",
+      "seat": "14A",
+      "carrier": "Ybuss",
+      "gate": "B"
+    },
+    {
+      "leg": 11,
+      "from": "Kramfors",
+      "to": "Luleå",
+      "departure": "2026-09-07T19:40:00Z",
+      "arrival": "2026-08-28T07:16:00Z",
+      "seat": "37B",
+      "carrier": "SJ",
+      "gate": "A"
+    },
+    {
+      "leg": 12,
+      "from": "Östersund",
+      "to": "Timrå",
+      "departure": "2026-11-18T10:32:00Z",
+      "arrival": "2026-01-02T13:53:00Z",
+      "seat": "3D",
+      "carrier": "Norrtåg",
+      "gate": "C"
+    },
+    {
+      "leg": 13,
+      "from": "Östersund",
+      "to": "Sollefteå",
+      "departure": "2026-09-06T19:13:00Z",
+      "arrival": "2026-11-03T22:55:00Z",
+      "seat": "1D",
+      "carrier": "Destination Gotland",
+      "gate": "C"
+    },
+    {
+      "leg": 14,
+      "from": "Kramfors",
+      "to": "Skellefteå",
+      "departure": "2026-09-10T07:41:00Z",
+      "arrival": "2026-09-04T22:18:00Z",
+      "seat": "17F",
+      "carrier": "SJ",
+      "gate": null
+    },
+    {
+      "leg": 15,
+      "from": "Härnösand",
+      "to": "Östersund",
+      "departure": "2026-01-27T13:55:00Z",
+      "arrival": "2026-11-13T14:24:00Z",
+      "seat": "32A",
+      "carrier": "Norrtåg",
+      "gate": "A"
+    },
+    {
+      "leg": 16,
+      "from": "Piteå",
+      "to": "Piteå",
+      "departure": "2026-12-19T03:46:00Z",
+      "arrival": "2026-04-21T01:52:00Z",
+      "seat": "6D",
+      "carrier": "SJ",
+      "gate": "A"
+    },
+    {
+      "leg": 17,
+      "from": "Timrå",
+      "to": "Luleå",
+      "departure": "2026-03-27T12:55:00Z",
+      "arrival": "2026-06-24T11:58:00Z",
+      "seat": "33E",
+      "carrier": "Norrtåg",
+      "gate": "B"
+    },
+    {
+      "leg": 18,
+      "from": "Luleå",
+      "to": "Piteå",
+      "departure": "2026-07-22T18:14:00Z",
+      "arrival": "2026-01-27T00:41:00Z",
+      "seat": "31E",
+      "carrier": "Norrtåg",
+      "gate": "C"
+    },
+    {
+      "leg": 19,
+      "from": "Örnsköldsvik",
+      "to": "Bollnäs",
+      "departure": "2026-10-04T15:30:00Z",
+      "arrival": "2026-02-11T05:36:00Z",
+      "seat": "7F",
+      "carrier": "Ybuss",
+      "gate": "C"
+    },
+    {
+      "leg": 20,
+      "from": "Sundsvall",
+      "to": "Piteå",
+      "departure": "2026-04-19T07:45:00Z",
+      "arrival": "2026-01-13T22:23:00Z",
+      "seat": "5F",
+      "carrier": "Norrtåg",
+      "gate": "C"
+    },
+    {
+      "leg": 21,
+      "from": "Sollefteå",
+      "to": "Piteå",
+      "departure": "2026-04-13T07:06:00Z",
+      "arrival": "2026-10-21T19:47:00Z",
+      "seat": "11C",
+      "carrier": "Norrtåg",
+      "gate": "A"
+    },
+    {
+      "leg": 22,
+      "from": "Luleå",
+      "to": "Umeå",
+      "departure": "2026-07-07T20:43:00Z",
+      "arrival": "2026-11-18T02:28:00Z",
+      "seat": "31A",
+      "carrier": "SJ",
+      "gate": null
+    },
+    {
+      "leg": 23,
+      "from": "Kramfors",
+      "to": "Bollnäs",
+      "departure": "2026-10-05T21:35:00Z",
+      "arrival": "2026-06-20T04:54:00Z",
+      "seat": "41B",
+      "carrier": "Ybuss",
+      "gate": "A"
+    },
+    {
+      "leg": 24,
+      "from": "Härnösand",
+      "to": "Härnösand",
+      "departure": "2026-10-17T07:14:00Z",
+      "arrival": "2026-01-09T18:46:00Z",
+      "seat": "32A",
+      "carrier": "Destination Gotland",
+      "gate": "A"
+    },
+    {
+      "leg": 25,
+      "from": "Örnsköldsvik",
+      "to": "Sundsvall",
+      "departure": "2026-01-07T20:44:00Z",
+      "arrival": "2026-06-15T17:48:00Z",
+      "seat": "30C",
+      "carrier": "Norrtåg",
+      "gate": null
+    },
+    {
+      "leg": 26,
+      "from": "Skellefteå",
+      "to": "Sollefteå",
+      "departure": "2026-01-23T11:03:00Z",
+      "arrival": "2026-09-13T21:27:00Z",
+      "seat": "29C",
+      "carrier": "Destination Gotland",
+      "gate": "C"
+    },
+    {
+      "leg": 27,
+      "from": "Piteå",
+      "to": "Örnsköldsvik",
+      "departure": "2026-12-28T06:07:00Z",
+      "arrival": "2026-07-14T21:41:00Z",
+      "seat": "15D",
+      "carrier": "SJ",
+      "gate": null
+    },
+    {
+      "leg": 28,
+      "from": "Timrå",
+      "to": "Piteå",
+      "departure": "2026-05-04T10:21:00Z",
+      "arrival": "2026-05-19T13:18:00Z",
+      "seat": "6A",
+      "carrier": "Destination Gotland",
+      "gate": "B"
+    },
+    {
+      "leg": 29,
+      "from": "Luleå",
+      "to": "Luleå",
+      "departure": "2026-05-05T17:35:00Z",
+      "arrival": "2026-11-22T03:04:00Z",
+      "seat": "40C",
+      "carrier": "Destination Gotland",
+      "gate": "A"
+    },
+    {
+      "leg": 30,
+      "from": "Umeå",
+      "to": "Luleå",
+      "departure": "2026-01-26T10:44:00Z",
+      "arrival": "2026-12-21T16:47:00Z",
+      "seat": "4B",
+      "carrier": "Destination Gotland",
+      "gate": "A"
+    },
+    {
+      "leg": 31,
+      "from": "Sundsvall",
+      "to": "Piteå",
+      "departure": "2026-04-18T20:42:00Z",
+      "arrival": "2026-06-25T07:31:00Z",
+      "seat": "29C",
+      "carrier": "Norrtåg",
+      "gate": null
+    },
+    {
+      "leg": 32,
+      "from": "Piteå",
+      "to": "Timrå",
+      "departure": "2026-05-08T04:56:00Z",
+      "arrival": "2026-03-10T06:42:00Z",
+      "seat": "27A",
+      "carrier": "Norrtåg",
+      "gate": "A"
+    },
+    {
+      "leg": 33,
+      "from": "Umeå",
+      "to": "Sollefteå",
+      "departure": "2026-12-08T08:40:00Z",
+      "arrival": "2026-08-17T17:53:00Z",
+      "seat": "3C",
+      "carrier": "SJ",
+      "gate": null
+    },
+    {
+      "leg": 34,
+      "from": "Kramfors",
+      "to": "Skellefteå",
+      "departure": "2026-04-03T00:47:00Z",
+      "arrival": "2026-09-23T18:26:00Z",
+      "seat": "15D",
+      "carrier": "Norrtåg",
+      "gate": "B"
+    },
+    {
+      "leg": 35,
+      "from": "Luleå",
+      "to": "Luleå",
+      "departure": "2026-04-08T18:06:00Z",
+      "arrival": "2026-07-25T17:58:00Z",
+      "seat": "9F",
+      "carrier": "Norrtåg",
+      "gate": "A"
+    },
+    {
+      "leg": 36,
+      "from": "Örnsköldsvik",
+      "to": "Bollnäs",
+      "departure": "2026-12-18T01:19:00Z",
+      "arrival": "2026-02-10T04:26:00Z",
+      "seat": "39E",
+      "carrier": "Destination Gotland",
+      "gate": "B"
+    },
+    {
+      "leg": 37,
+      "from": "Bollnäs",
+      "to": "Bollnäs",
+      "departure": "2026-01-03T13:28:00Z",
+      "arrival": "2026-06-03T04:19:00Z",
+      "seat": "22B",
+      "carrier": "Destination Gotland",
+      "gate": null
+    },
+    {
+      "leg": 38,
+      "from": "Kramfors",
+      "to": "Skellefteå",
+      "departure": "2026-09-23T10:38:00Z",
+      "arrival": "2026-10-07T21:29:00Z",
+      "seat": "10D",
+      "carrier": "Ybuss",
+      "gate": "C"
+    },
+    {
+      "leg": 39,
+      "from": "Luleå",
+      "to": "Östersund",
+      "departure": "2026-06-19T05:12:00Z",
+      "arrival": "2026-03-10T04:27:00Z",
+      "seat": "24E",
+      "carrier": "Destination Gotland",
+      "gate": "C"
+    },
+    {
+      "leg": 40,
+      "from": "Östersund",
+      "to": "Sundsvall",
+      "departure": "2026-08-17T05:33:00Z",
+      "arrival": "2026-05-27T14:35:00Z",
+      "seat": "39A",
+      "carrier": "Destination Gotland",
+      "gate": "B"
+    },
+    {
+      "leg": 41,
+      "from": "Östersund",
+      "to": "Sollefteå",
+      "departure": "2026-11-15T15:02:00Z",
+      "arrival": "2026-07-13T17:58:00Z",
+      "seat": "36C",
+      "carrier": "Ybuss",
+      "gate": "A"
+    },
+    {
+      "leg": 42,
+      "from": "Timrå",
+      "to": "Kramfors",
+      "departure": "2026-03-28T14:50:00Z",
+      "arrival": "2026-12-13T12:51:00Z",
+      "seat": "31D",
+      "carrier": "Norrtåg",
+      "gate": "B"
+    },
+    {
+      "leg": 43,
+      "from": "Sollefteå",
+      "to": "Östersund",
+      "departure": "2026-08-08T11:37:00Z",
+      "arrival": "2026-10-07T14:55:00Z",
+      "seat": "31C",
+      "carrier": "Norrtåg",
+      "gate": null
+    },
+    {
+      "leg": 44,
+      "from": "Timrå",
+      "to": "Sundsvall",
+      "departure": "2026-07-22T11:12:00Z",
+      "arrival": "2026-08-19T21:52:00Z",
+      "seat": "25D",
+      "carrier": "SJ",
+      "gate": null
+    },
+    {
+      "leg": 45,
+      "from": "Skellefteå",
+      "to": "Östersund",
+      "departure": "2026-08-01T10:03:00Z",
+      "arrival": "2026-11-13T16:50:00Z",
+      "seat": "18E",
+      "carrier": "Destination Gotland",
+      "gate": "C"
+    },
+    {
+      "leg": 46,
+      "from": "Sollefteå",
+      "to": "Piteå",
+      "departure": "2026-10-19T22:07:00Z",
+      "arrival": "2026-04-28T01:15:00Z",
+      "seat": "7C",
+      "carrier": "Norrtåg",
+      "gate": null
+    },
+    {
+      "leg": 47,
+      "from": "Luleå",
+      "to": "Sundsvall",
+      "departure": "2026-10-15T14:08:00Z",
+      "arrival": "2026-01-03T11:12:00Z",
+      "seat": "16F",
+      "carrier": "Norrtåg",
+      "gate": "C"
+    },
+    {
+      "leg": 48,
+      "from": "Timrå",
+      "to": "Kramfors",
+      "departure": "2026-10-18T09:43:00Z",
+      "arrival": "2026-12-16T05:59:00Z",
+      "seat": "17E",
+      "carrier": "Norrtåg",
+      "gate": "B"
+    },
+    {
+      "leg": 49,
+      "from": "Luleå",
+      "to": "Timrå",
+      "departure": "2026-11-11T21:58:00Z",
+      "arrival": "2026-03-26T19:49:00Z",
+      "seat": "11C",
+      "carrier": "Norrtåg",
+      "gate": "C"
+    },
+    {
+      "leg": 50,
+      "from": "Härnösand",
+      "to": "Luleå",
+      "departure": "2026-07-03T19:44:00Z",
+      "arrival": "2026-05-24T07:09:00Z",
+      "seat": "11E",
+      "carrier": "SJ",
+      "gate": "C"
+    },
+    {
+      "leg": 51,
+      "from": "Östersund",
+      "to": "Piteå",
+      "departure": "2026-03-11T15:00:00Z",
+      "arrival": "2026-01-18T08:01:00Z",
+      "seat": "3B",
+      "carrier": "Norrtåg",
+      "gate": "C"
+    }
+  ]
+}

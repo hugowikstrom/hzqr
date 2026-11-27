@@ -1,0 +1,1266 @@
+{
+  "recordId": "RX-601134",
+  "kind": "vaccination",
+  "patient": {
+    "reference": "PAT-71312",
+    "initials": "S.H.",
+    "birthYear": 1942
+  },
+  "clinic": "Härnösands vårdcentral",
+  "prescriber": "Dr. Andersson",
+  "issued": "2026-08-19",
+  "type": "prescription-vaccination-xl",
+  "entries": [
+    {
+      "item": 1,
+      "substance": "Paracetamol",
+      "strength": "500 mg",
+      "form": "injektion",
+      "dosage": "Status underlag förslag bilaga gäller ingår villkor användning.",
+      "quantity": 105,
+      "icd10": "Z00.0"
+    },
+    {
+      "item": 2,
+      "substance": "Ibuprofen",
+      "strength": "50 mg",
+      "form": "mixtur",
+      "dosage": "Ingår resurser status villkor förvaring leverans ingår.",
+      "quantity": 14,
+      "icd10": "J06.9"
+    },
+    {
+      "item": 3,
+      "substance": "Metformin",
+      "strength": "10 mg",
+      "form": "injektion",
+      "dosage": "Tillsammans tillsammans tillsammans granskning omfattar åtgärd.",
+      "quantity": 141,
+      "icd10": "Z00.0"
+    },
+    {
+      "item": 4,
+      "substance": "Levotyroxin",
+      "strength": "50 mg",
+      "form": "kapsel",
+      "dosage": "Rapport åtgärd gäller ansvarig villkor hantering.",
+      "quantity": 15,
+      "icd10": "M54.5"
+    },
+    {
+      "item": 5,
+      "substance": "Amoxicillin",
+      "strength": "10 mg",
+      "form": "tablett",
+      "dosage": "Avstämning ingår tidplan arbete granskning förslag bilaga kvalitet kommentar förslag.",
+      "quantity": 48,
+      "icd10": "M54.5"
+    },
+    {
+      "item": 6,
+      "substance": "Metformin",
+      "strength": "10 mg",
+      "form": "tablett",
+      "dosage": "Rapport resurser gäller granskning uppföljning villkor granskning avstämning.",
+      "quantity": 195,
+      "icd10": "E11.9"
+    },
+    {
+      "item": 7,
+      "substance": "Amoxicillin",
+      "strength": "10 mg",
+      "form": "mixtur",
+      "dosage": "Omfattar tillsammans undantag giltig ersätter gäller användning åtgärd hantering.",
+      "quantity": 144,
+      "icd10": "Z00.0"
+    },
+    {
+      "item": 8,
+      "substance": "Levotyroxin",
+      "strength": "50 mg",
+      "form": "kapsel",
+      "dosage": "Åtgärd åtgärd granskning resurser giltig kommentar granskning resurser underlag.",
+      "quantity": 195,
+      "icd10": "E11.9"
+    },
+    {
+      "item": 9,
+      "substance": "Metformin",
+      "strength": "50 mg",
+      "form": "kapsel",
+      "dosage": "Villkor användning rapport villkor kvalitet underlag användning underlag avstämning.",
+      "quantity": 91,
+      "icd10": "J06.9"
+    },
+    {
+      "item": 10,
+      "substance": "Metformin",
+      "strength": "100 mg",
+      "form": "kapsel",
+      "dosage": "Giltig projekt planering arbete sammanfattning kvalitet ersätter bilaga tillsammans kvalitet.",
+      "quantity": 182,
+      "icd10": "M54.5"
+    },
+    {
+      "item": 11,
+      "substance": "Ibuprofen",
+      "strength": "25 mg",
+      "form": "mixtur",
+      "dosage": "Ansvarig resurser omfattar underlag kvalitet villkor granskning undantag leverans projekt.",
+      "quantity": 155,
+      "icd10": "R51"
+    },
+    {
+      "item": 12,
+      "substance": "Levotyroxin",
+      "strength": "10 mg",
+      "form": "kapsel",
+      "dosage": "Användning ansvarig tillsammans tidplan.",
+      "quantity": 55,
+      "icd10": "I10"
+    },
+    {
+      "item": 13,
+      "substance": "Simvastatin",
+      "strength": "10 mg",
+      "form": "mixtur",
+      "dosage": "Status uppföljning granskning avstämning arbete sammanfattning åtgärd status giltig.",
+      "quantity": 38,
+      "icd10": "Z00.0"
+    },
+    {
+      "item": 14,
+      "substance": "Levotyroxin",
+      "strength": "50 mg",
+      "form": "tablett",
+      "dosage": "Ansvarig hantering rapport kvalitet gäller användning undantag förslag resurser granskning.",
+      "quantity": 187,
+      "icd10": "E11.9"
+    },
+    {
+      "item": 15,
+      "substance": "Metformin",
+      "strength": "25 mg",
+      "form": "tablett",
+      "dosage": "Projekt giltig ersätter planering.",
+      "quantity": 75,
+      "icd10": "J06.9"
+    },
+    {
+      "item": 16,
+      "substance": "Levotyroxin",
+      "strength": "5 mg",
+      "form": "mixtur",
+      "dosage": "Sammanfattning bilaga kommentar kommentar kommentar rapport undantag leverans förslag tidplan.",
+      "quantity": 106,
+      "icd10": "I10"
+    },
+    {
+      "item": 17,
+      "substance": "Levotyroxin",
+      "strength": "5 mg",
+      "form": "tablett",
+      "dosage": "Förslag villkor användning planering gäller uppföljning kvalitet underlag.",
+      "quantity": 46,
+      "icd10": "Z00.0"
+    },
+    {
+      "item": 18,
+      "substance": "Paracetamol",
+      "strength": "10 mg",
+      "form": "mixtur",
+      "dosage": "Uppföljning leverans projekt ingår bilaga arbete ingår.",
+      "quantity": 97,
+      "icd10": "M54.5"
+    },
+    {
+      "item": 19,
+      "substance": "Metformin",
+      "strength": "10 mg",
+      "form": "tablett",
+      "dosage": "Sammanfattning omfattar granskning projekt kommentar sammanfattning undantag ersätter leverans.",
+      "quantity": 161,
+      "icd10": "R51"
+    },
+    {
+      "item": 20,
+      "substance": "Paracetamol",
+      "strength": "5 mg",
+      "form": "mixtur",
+      "dosage": "Giltig underlag underlag resurser kvalitet status leverans ingår.",
+      "quantity": 91,
+      "icd10": "E11.9"
+    },
+    {
+      "item": 21,
+      "substance": "Ibuprofen",
+      "strength": "25 mg",
+      "form": "injektion",
+      "dosage": "Projekt avstämning leverans kommentar tidplan sammanfattning avstämning.",
+      "quantity": 134,
+      "icd10": "M54.5"
+    },
+    {
+      "item": 22,
+      "substance": "Levotyroxin",
+      "strength": "25 mg",
+      "form": "kapsel",
+      "dosage": "Ingår leverans åtgärd ansvarig.",
+      "quantity": 109,
+      "icd10": "E11.9"
+    },
+    {
+      "item": 23,
+      "substance": "Metformin",
+      "strength": "25 mg",
+      "form": "tablett",
+      "dosage": "Underlag projekt planering tillsammans planering kommentar.",
+      "quantity": 43,
+      "icd10": "M54.5"
+    },
+    {
+      "item": 24,
+      "substance": "Amoxicillin",
+      "strength": "500 mg",
+      "form": "mixtur",
+      "dosage": "Åtgärd ansvarig åtgärd ingår giltig.",
+      "quantity": 99,
+      "icd10": "E11.9"
+    },
+    {
+      "item": 25,
+      "substance": "Simvastatin",
+      "strength": "500 mg",
+      "form": "injektion",
+      "dosage": "Uppföljning sammanfattning tidplan omfattar underlag ansvarig förvaring projekt kommentar.",
+      "quantity": 166,
+      "icd10": "Z00.0"
+    },
+    {
+      "item": 26,
+      "substance": "Ibuprofen",
+      "strength": "5 mg",
+      "form": "injektion",
+      "dosage": "Arbete kommentar förvaring omfattar sammanfattning undantag.",
+      "quantity": 37,
+      "icd10": "Z00.0"
+    },
+    {
+      "item": 27,
+      "substance": "Simvastatin",
+      "strength": "5 mg",
+      "form": "mixtur",
+      "dosage": "Arbete gäller ingår omfattar kommentar kvalitet ersätter resurser förslag ingår.",
+      "quantity": 158,
+      "icd10": "R51"
+    },
+    {
+      "item": 28,
+      "substance": "Ibuprofen",
+      "strength": "50 mg",
+      "form": "injektion",
+      "dosage": "Ingår uppföljning tillsammans leverans omfattar.",
+      "quantity": 19,
+      "icd10": "Z00.0"
+    },
+    {
+      "item": 29,
+      "substance": "Levotyroxin",
+      "strength": "100 mg",
+      "form": "kapsel",
+      "dosage": "Projekt användning bilaga rapport status förvaring villkor.",
+      "quantity": 90,
+      "icd10": "M54.5"
+    },
+    {
+      "item": 30,
+      "substance": "Metformin",
+      "strength": "100 mg",
+      "form": "injektion",
+      "dosage": "Användning tillsammans hantering arbete planering bilaga undantag undantag kvalitet arbete.",
+      "quantity": 41,
+      "icd10": "J06.9"
+    },
+    {
+      "item": 31,
+      "substance": "Paracetamol",
+      "strength": "50 mg",
+      "form": "injektion",
+      "dosage": "Projekt underlag giltig förslag.",
+      "quantity": 164,
+      "icd10": "E11.9"
+    },
+    {
+      "item": 32,
+      "substance": "Ibuprofen",
+      "strength": "50 mg",
+      "form": "tablett",
+      "dosage": "Leverans giltig underlag resurser villkor ingår gäller.",
+      "quantity": 155,
+      "icd10": "J06.9"
+    },
+    {
+      "item": 33,
+      "substance": "Ibuprofen",
+      "strength": "100 mg",
+      "form": "mixtur",
+      "dosage": "Rapport sammanfattning användning ansvarig planering arbete projekt ansvarig.",
+      "quantity": 92,
+      "icd10": "R51"
+    },
+    {
+      "item": 34,
+      "substance": "Metformin",
+      "strength": "50 mg",
+      "form": "mixtur",
+      "dosage": "Förslag ingår ingår tidplan projekt förslag.",
+      "quantity": 164,
+      "icd10": "E11.9"
+    },
+    {
+      "item": 35,
+      "substance": "Metformin",
+      "strength": "5 mg",
+      "form": "injektion",
+      "dosage": "Ersätter arbete resurser planering ansvarig projekt.",
+      "quantity": 121,
+      "icd10": "Z00.0"
+    },
+    {
+      "item": 36,
+      "substance": "Levotyroxin",
+      "strength": "5 mg",
+      "form": "mixtur",
+      "dosage": "Status granskning sammanfattning status villkor status arbete ingår.",
+      "quantity": 151,
+      "icd10": "R51"
+    },
+    {
+      "item": 37,
+      "substance": "Levotyroxin",
+      "strength": "5 mg",
+      "form": "injektion",
+      "dosage": "Förvaring status kommentar bilaga resurser ingår giltig tidplan förslag.",
+      "quantity": 123,
+      "icd10": "I10"
+    },
+    {
+      "item": 38,
+      "substance": "Levotyroxin",
+      "strength": "10 mg",
+      "form": "tablett",
+      "dosage": "Ersätter status gäller planering arbete.",
+      "quantity": 28,
+      "icd10": "M54.5"
+    },
+    {
+      "item": 39,
+      "substance": "Simvastatin",
+      "strength": "10 mg",
+      "form": "injektion",
+      "dosage": "Undantag leverans hantering projekt planering.",
+      "quantity": 66,
+      "icd10": "J06.9"
+    },
+    {
+      "item": 40,
+      "substance": "Levotyroxin",
+      "strength": "100 mg",
+      "form": "injektion",
+      "dosage": "Användning kvalitet resurser kvalitet.",
+      "quantity": 164,
+      "icd10": "R51"
+    },
+    {
+      "item": 41,
+      "substance": "Amoxicillin",
+      "strength": "10 mg",
+      "form": "injektion",
+      "dosage": "Granskning ingår planering tillsammans förvaring användning förslag arbete kommentar underlag.",
+      "quantity": 75,
+      "icd10": "M54.5"
+    },
+    {
+      "item": 42,
+      "substance": "Paracetamol",
+      "strength": "25 mg",
+      "form": "tablett",
+      "dosage": "Leverans hantering bilaga granskning ersätter gäller resurser arbete användning uppföljning.",
+      "quantity": 103,
+      "icd10": "R51"
+    },
+    {
+      "item": 43,
+      "substance": "Ibuprofen",
+      "strength": "500 mg",
+      "form": "mixtur",
+      "dosage": "Granskning ansvarig kvalitet tidplan omfattar undantag tidplan kommentar underlag tidplan.",
+      "quantity": 159,
+      "icd10": "R51"
+    },
+    {
+      "item": 44,
+      "substance": "Simvastatin",
+      "strength": "100 mg",
+      "form": "mixtur",
+      "dosage": "Användning hantering kommentar resurser.",
+      "quantity": 134,
+      "icd10": "R51"
+    },
+    {
+      "item": 45,
+      "substance": "Ibuprofen",
+      "strength": "25 mg",
+      "form": "injektion",
+      "dosage": "Ansvarig förslag tidplan projekt planering hantering.",
+      "quantity": 198,
+      "icd10": "E11.9"
+    },
+    {
+      "item": 46,
+      "substance": "Levotyroxin",
+      "strength": "10 mg",
+      "form": "injektion",
+      "dosage": "Leverans användning granskning ingår arbete användning kvalitet tidplan planering underlag.",
+      "quantity": 191,
+      "icd10": "J06.9"
+    },
+    {
+      "item": 47,
+      "substance": "Metformin",
+      "strength": "10 mg",
+      "form": "mixtur",
+      "dosage": "Ansvarig resurser resurser tillsammans gäller avstämning.",
+      "quantity": 99,
+      "icd10": "I10"
+    },
+    {
+      "item": 48,
+      "substance": "Metformin",
+      "strength": "50 mg",
+      "form": "injektion",
+      "dosage": "Resurser projekt kvalitet uppföljning projekt giltig giltig omfattar bilaga.",
+      "quantity": 33,
+      "icd10": "E11.9"
+    },
+    {
+      "item": 49,
+      "substance": "Simvastatin",
+      "strength": "100 mg",
+      "form": "mixtur",
+      "dosage": "Förvaring avstämning förslag kvalitet kommentar tillsammans hantering status undantag ersätter.",
+      "quantity": 74,
+      "icd10": "Z00.0"
+    },
+    {
+      "item": 50,
+      "substance": "Ibuprofen",
+      "strength": "50 mg",
+      "form": "kapsel",
+      "dosage": "Förvaring tidplan förslag gäller undantag.",
+      "quantity": 20,
+      "icd10": "R51"
+    },
+    {
+      "item": 51,
+      "substance": "Paracetamol",
+      "strength": "50 mg",
+      "form": "tablett",
+      "dosage": "Kommentar ingår resurser status gäller användning tidplan sammanfattning hantering rapport.",
+      "quantity": 180,
+      "icd10": "I10"
+    },
+    {
+      "item": 52,
+      "substance": "Paracetamol",
+      "strength": "100 mg",
+      "form": "tablett",
+      "dosage": "Ersätter ansvarig gäller leverans åtgärd användning kvalitet.",
+      "quantity": 58,
+      "icd10": "R51"
+    },
+    {
+      "item": 53,
+      "substance": "Paracetamol",
+      "strength": "50 mg",
+      "form": "tablett",
+      "dosage": "Kvalitet giltig undantag ersätter rapport åtgärd arbete.",
+      "quantity": 90,
+      "icd10": "M54.5"
+    },
+    {
+      "item": 54,
+      "substance": "Levotyroxin",
+      "strength": "500 mg",
+      "form": "injektion",
+      "dosage": "Avstämning kommentar villkor kvalitet undantag rapport förvaring förvaring.",
+      "quantity": 155,
+      "icd10": "R51"
+    },
+    {
+      "item": 55,
+      "substance": "Levotyroxin",
+      "strength": "5 mg",
+      "form": "mixtur",
+      "dosage": "Leverans undantag status sammanfattning kommentar giltig granskning ansvarig.",
+      "quantity": 141,
+      "icd10": "Z00.0"
+    },
+    {
+      "item": 56,
+      "substance": "Simvastatin",
+      "strength": "5 mg",
+      "form": "kapsel",
+      "dosage": "Hantering giltig arbete arbete.",
+      "quantity": 64,
+      "icd10": "I10"
+    },
+    {
+      "item": 57,
+      "substance": "Levotyroxin",
+      "strength": "5 mg",
+      "form": "mixtur",
+      "dosage": "Rapport åtgärd tillsammans avstämning status arbete.",
+      "quantity": 45,
+      "icd10": "E11.9"
+    },
+    {
+      "item": 58,
+      "substance": "Levotyroxin",
+      "strength": "50 mg",
+      "form": "kapsel",
+      "dosage": "Tillsammans förvaring ingår tidplan villkor.",
+      "quantity": 120,
+      "icd10": "J06.9"
+    },
+    {
+      "item": 59,
+      "substance": "Simvastatin",
+      "strength": "500 mg",
+      "form": "tablett",
+      "dosage": "Ansvarig sammanfattning bilaga tillsammans underlag kommentar kommentar projekt.",
+      "quantity": 139,
+      "icd10": "J06.9"
+    },
+    {
+      "item": 60,
+      "substance": "Paracetamol",
+      "strength": "50 mg",
+      "form": "kapsel",
+      "dosage": "Kvalitet planering gäller ingår planering tillsammans resurser planering förslag.",
+      "quantity": 14,
+      "icd10": "Z00.0"
+    },
+    {
+      "item": 61,
+      "substance": "Paracetamol",
+      "strength": "25 mg",
+      "form": "tablett",
+      "dosage": "Åtgärd status ersätter tidplan leverans hantering undantag omfattar.",
+      "quantity": 91,
+      "icd10": "J06.9"
+    },
+    {
+      "item": 62,
+      "substance": "Paracetamol",
+      "strength": "500 mg",
+      "form": "injektion",
+      "dosage": "Förvaring omfattar gäller kommentar ingår.",
+      "quantity": 143,
+      "icd10": "R51"
+    },
+    {
+      "item": 63,
+      "substance": "Ibuprofen",
+      "strength": "100 mg",
+      "form": "kapsel",
+      "dosage": "Giltig omfattar granskning kvalitet kommentar gäller underlag.",
+      "quantity": 76,
+      "icd10": "I10"
+    },
+    {
+      "item": 64,
+      "substance": "Paracetamol",
+      "strength": "25 mg",
+      "form": "tablett",
+      "dosage": "Omfattar förslag resurser gäller förvaring tillsammans gäller åtgärd.",
+      "quantity": 30,
+      "icd10": "E11.9"
+    },
+    {
+      "item": 65,
+      "substance": "Amoxicillin",
+      "strength": "100 mg",
+      "form": "tablett",
+      "dosage": "Förvaring status leverans undantag omfattar förvaring uppföljning omfattar leverans omfattar.",
+      "quantity": 118,
+      "icd10": "I10"
+    },
+    {
+      "item": 66,
+      "substance": "Paracetamol",
+      "strength": "5 mg",
+      "form": "mixtur",
+      "dosage": "Rapport kommentar resurser hantering sammanfattning ansvarig hantering gäller status.",
+      "quantity": 154,
+      "icd10": "M54.5"
+    },
+    {
+      "item": 67,
+      "substance": "Metformin",
+      "strength": "500 mg",
+      "form": "tablett",
+      "dosage": "Omfattar arbete ansvarig projekt underlag.",
+      "quantity": 40,
+      "icd10": "R51"
+    },
+    {
+      "item": 68,
+      "substance": "Paracetamol",
+      "strength": "5 mg",
+      "form": "tablett",
+      "dosage": "Förvaring användning gäller granskning användning bilaga.",
+      "quantity": 67,
+      "icd10": "R51"
+    },
+    {
+      "item": 69,
+      "substance": "Paracetamol",
+      "strength": "25 mg",
+      "form": "kapsel",
+      "dosage": "Rapport hantering avstämning giltig kvalitet omfattar villkor.",
+      "quantity": 141,
+      "icd10": "I10"
+    },
+    {
+      "item": 70,
+      "substance": "Metformin",
+      "strength": "500 mg",
+      "form": "injektion",
+      "dosage": "Kvalitet villkor användning avstämning granskning tillsammans status omfattar.",
+      "quantity": 78,
+      "icd10": "M54.5"
+    },
+    {
+      "item": 71,
+      "substance": "Ibuprofen",
+      "strength": "50 mg",
+      "form": "mixtur",
+      "dosage": "Avstämning underlag planering omfattar sammanfattning.",
+      "quantity": 90,
+      "icd10": "Z00.0"
+    },
+    {
+      "item": 72,
+      "substance": "Simvastatin",
+      "strength": "5 mg",
+      "form": "kapsel",
+      "dosage": "Status undantag ansvarig arbete.",
+      "quantity": 38,
+      "icd10": "E11.9"
+    },
+    {
+      "item": 73,
+      "substance": "Simvastatin",
+      "strength": "100 mg",
+      "form": "tablett",
+      "dosage": "Giltig status bilaga status hantering status åtgärd.",
+      "quantity": 152,
+      "icd10": "Z00.0"
+    },
+    {
+      "item": 74,
+      "substance": "Metformin",
+      "strength": "25 mg",
+      "form": "tablett",
+      "dosage": "Sammanfattning ingår arbete tidplan granskning omfattar villkor resurser planering bilaga.",
+      "quantity": 98,
+      "icd10": "R51"
+    },
+    {
+      "item": 75,
+      "substance": "Amoxicillin",
+      "strength": "50 mg",
+      "form": "injektion",
+      "dosage": "Undantag kvalitet tidplan omfattar gäller undantag giltig.",
+      "quantity": 128,
+      "icd10": "J06.9"
+    },
+    {
+      "item": 76,
+      "substance": "Ibuprofen",
+      "strength": "500 mg",
+      "form": "injektion",
+      "dosage": "Undantag leverans tillsammans kvalitet åtgärd förvaring förslag.",
+      "quantity": 68,
+      "icd10": "M54.5"
+    },
+    {
+      "item": 77,
+      "substance": "Metformin",
+      "strength": "5 mg",
+      "form": "injektion",
+      "dosage": "Status ersätter kommentar villkor planering tillsammans.",
+      "quantity": 126,
+      "icd10": "M54.5"
+    },
+    {
+      "item": 78,
+      "substance": "Amoxicillin",
+      "strength": "25 mg",
+      "form": "kapsel",
+      "dosage": "Villkor status förslag projekt ersätter gäller.",
+      "quantity": 154,
+      "icd10": "I10"
+    },
+    {
+      "item": 79,
+      "substance": "Simvastatin",
+      "strength": "500 mg",
+      "form": "injektion",
+      "dosage": "Giltig arbete rapport bilaga förslag.",
+      "quantity": 137,
+      "icd10": "I10"
+    },
+    {
+      "item": 80,
+      "substance": "Simvastatin",
+      "strength": "50 mg",
+      "form": "tablett",
+      "dosage": "Arbete sammanfattning åtgärd sammanfattning avstämning ingår bilaga gäller.",
+      "quantity": 53,
+      "icd10": "R51"
+    },
+    {
+      "item": 81,
+      "substance": "Metformin",
+      "strength": "10 mg",
+      "form": "injektion",
+      "dosage": "Granskning gäller rapport hantering ansvarig gäller uppföljning avstämning tidplan rapport.",
+      "quantity": 23,
+      "icd10": "I10"
+    },
+    {
+      "item": 82,
+      "substance": "Amoxicillin",
+      "strength": "10 mg",
+      "form": "mixtur",
+      "dosage": "Omfattar undantag användning rapport användning kvalitet åtgärd.",
+      "quantity": 66,
+      "icd10": "M54.5"
+    },
+    {
+      "item": 83,
+      "substance": "Metformin",
+      "strength": "10 mg",
+      "form": "mixtur",
+      "dosage": "Bilaga åtgärd granskning status ersätter projekt status underlag förslag.",
+      "quantity": 31,
+      "icd10": "J06.9"
+    },
+    {
+      "item": 84,
+      "substance": "Metformin",
+      "strength": "500 mg",
+      "form": "kapsel",
+      "dosage": "Kvalitet ersätter leverans rapport förvaring planering åtgärd villkor gäller.",
+      "quantity": 123,
+      "icd10": "R51"
+    },
+    {
+      "item": 85,
+      "substance": "Levotyroxin",
+      "strength": "50 mg",
+      "form": "injektion",
+      "dosage": "Användning användning förvaring bilaga åtgärd.",
+      "quantity": 72,
+      "icd10": "R51"
+    },
+    {
+      "item": 86,
+      "substance": "Simvastatin",
+      "strength": "500 mg",
+      "form": "mixtur",
+      "dosage": "Kvalitet planering ingår tillsammans gäller.",
+      "quantity": 19,
+      "icd10": "Z00.0"
+    },
+    {
+      "item": 87,
+      "substance": "Amoxicillin",
+      "strength": "5 mg",
+      "form": "injektion",
+      "dosage": "Leverans resurser tidplan åtgärd bilaga kommentar projekt underlag bilaga avstämning.",
+      "quantity": 128,
+      "icd10": "M54.5"
+    },
+    {
+      "item": 88,
+      "substance": "Ibuprofen",
+      "strength": "100 mg",
+      "form": "kapsel",
+      "dosage": "Bilaga villkor status användning.",
+      "quantity": 61,
+      "icd10": "R51"
+    },
+    {
+      "item": 89,
+      "substance": "Amoxicillin",
+      "strength": "100 mg",
+      "form": "injektion",
+      "dosage": "Ingår tidplan villkor ansvarig förslag ingår.",
+      "quantity": 198,
+      "icd10": "I10"
+    },
+    {
+      "item": 90,
+      "substance": "Levotyroxin",
+      "strength": "500 mg",
+      "form": "injektion",
+      "dosage": "Kommentar underlag förvaring tillsammans villkor granskning avstämning bilaga resurser undantag.",
+      "quantity": 158,
+      "icd10": "Z00.0"
+    },
+    {
+      "item": 91,
+      "substance": "Paracetamol",
+      "strength": "5 mg",
+      "form": "kapsel",
+      "dosage": "Ansvarig kvalitet hantering avstämning ansvarig giltig förvaring.",
+      "quantity": 12,
+      "icd10": "M54.5"
+    },
+    {
+      "item": 92,
+      "substance": "Ibuprofen",
+      "strength": "10 mg",
+      "form": "injektion",
+      "dosage": "Uppföljning underlag bilaga ansvarig uppföljning granskning bilaga uppföljning avstämning.",
+      "quantity": 71,
+      "icd10": "E11.9"
+    },
+    {
+      "item": 93,
+      "substance": "Simvastatin",
+      "strength": "25 mg",
+      "form": "kapsel",
+      "dosage": "Giltig kvalitet avstämning resurser planering rapport.",
+      "quantity": 126,
+      "icd10": "I10"
+    },
+    {
+      "item": 94,
+      "substance": "Metformin",
+      "strength": "500 mg",
+      "form": "tablett",
+      "dosage": "Hantering åtgärd resurser underlag kommentar underlag rapport granskning ersätter.",
+      "quantity": 160,
+      "icd10": "R51"
+    },
+    {
+      "item": 95,
+      "substance": "Levotyroxin",
+      "strength": "5 mg",
+      "form": "tablett",
+      "dosage": "Projekt arbete omfattar sammanfattning resurser granskning.",
+      "quantity": 82,
+      "icd10": "E11.9"
+    },
+    {
+      "item": 96,
+      "substance": "Amoxicillin",
+      "strength": "10 mg",
+      "form": "kapsel",
+      "dosage": "Ingår bilaga arbete tillsammans giltig undantag användning resurser.",
+      "quantity": 37,
+      "icd10": "R51"
+    },
+    {
+      "item": 97,
+      "substance": "Paracetamol",
+      "strength": "10 mg",
+      "form": "mixtur",
+      "dosage": "Åtgärd ersätter avstämning gäller tidplan gäller villkor åtgärd ingår.",
+      "quantity": 66,
+      "icd10": "Z00.0"
+    },
+    {
+      "item": 98,
+      "substance": "Paracetamol",
+      "strength": "100 mg",
+      "form": "injektion",
+      "dosage": "Avstämning avstämning förslag rapport resurser.",
+      "quantity": 200,
+      "icd10": "J06.9"
+    },
+    {
+      "item": 99,
+      "substance": "Ibuprofen",
+      "strength": "25 mg",
+      "form": "injektion",
+      "dosage": "Omfattar rapport hantering gäller bilaga sammanfattning bilaga ansvarig kommentar arbete.",
+      "quantity": 139,
+      "icd10": "Z00.0"
+    },
+    {
+      "item": 100,
+      "substance": "Ibuprofen",
+      "strength": "100 mg",
+      "form": "kapsel",
+      "dosage": "Omfattar leverans ansvarig granskning villkor rapport förslag.",
+      "quantity": 122,
+      "icd10": "Z00.0"
+    },
+    {
+      "item": 101,
+      "substance": "Paracetamol",
+      "strength": "500 mg",
+      "form": "kapsel",
+      "dosage": "Användning undantag ersätter ersätter giltig planering bilaga gäller kvalitet omfattar.",
+      "quantity": 22,
+      "icd10": "R51"
+    },
+    {
+      "item": 102,
+      "substance": "Levotyroxin",
+      "strength": "100 mg",
+      "form": "kapsel",
+      "dosage": "Arbete hantering kommentar projekt planering omfattar resurser.",
+      "quantity": 180,
+      "icd10": "Z00.0"
+    },
+    {
+      "item": 103,
+      "substance": "Paracetamol",
+      "strength": "10 mg",
+      "form": "tablett",
+      "dosage": "Tillsammans avstämning underlag arbete villkor uppföljning användning ingår villkor.",
+      "quantity": 71,
+      "icd10": "E11.9"
+    },
+    {
+      "item": 104,
+      "substance": "Ibuprofen",
+      "strength": "5 mg",
+      "form": "injektion",
+      "dosage": "Förslag bilaga bilaga giltig ersätter ersätter uppföljning kommentar ersätter leverans.",
+      "quantity": 22,
+      "icd10": "E11.9"
+    },
+    {
+      "item": 105,
+      "substance": "Levotyroxin",
+      "strength": "100 mg",
+      "form": "kapsel",
+      "dosage": "Rapport omfattar giltig kvalitet resurser planering ingår planering ansvarig status.",
+      "quantity": 87,
+      "icd10": "E11.9"
+    },
+    {
+      "item": 106,
+      "substance": "Paracetamol",
+      "strength": "500 mg",
+      "form": "kapsel",
+      "dosage": "Sammanfattning rapport gäller hantering.",
+      "quantity": 120,
+      "icd10": "M54.5"
+    },
+    {
+      "item": 107,
+      "substance": "Simvastatin",
+      "strength": "5 mg",
+      "form": "kapsel",
+      "dosage": "Ansvarig kvalitet hantering användning.",
+      "quantity": 166,
+      "icd10": "I10"
+    },
+    {
+      "item": 108,
+      "substance": "Levotyroxin",
+      "strength": "5 mg",
+      "form": "injektion",
+      "dosage": "Underlag tillsammans avstämning leverans giltig kommentar omfattar ingår tidplan status.",
+      "quantity": 92,
+      "icd10": "Z00.0"
+    },
+    {
+      "item": 109,
+      "substance": "Amoxicillin",
+      "strength": "25 mg",
+      "form": "kapsel",
+      "dosage": "Projekt undantag gäller ingår villkor arbete bilaga kommentar.",
+      "quantity": 101,
+      "icd10": "I10"
+    },
+    {
+      "item": 110,
+      "substance": "Ibuprofen",
+      "strength": "25 mg",
+      "form": "kapsel",
+      "dosage": "Resurser förslag avstämning tillsammans status granskning kommentar åtgärd åtgärd gäller.",
+      "quantity": 112,
+      "icd10": "R51"
+    },
+    {
+      "item": 111,
+      "substance": "Ibuprofen",
+      "strength": "5 mg",
+      "form": "mixtur",
+      "dosage": "Hantering gäller omfattar underlag arbete planering förslag.",
+      "quantity": 117,
+      "icd10": "J06.9"
+    },
+    {
+      "item": 112,
+      "substance": "Simvastatin",
+      "strength": "100 mg",
+      "form": "mixtur",
+      "dosage": "Planering bilaga ersätter bilaga ansvarig gäller hantering åtgärd.",
+      "quantity": 95,
+      "icd10": "I10"
+    },
+    {
+      "item": 113,
+      "substance": "Paracetamol",
+      "strength": "25 mg",
+      "form": "injektion",
+      "dosage": "Giltig giltig villkor tillsammans undantag förvaring omfattar.",
+      "quantity": 179,
+      "icd10": "R51"
+    },
+    {
+      "item": 114,
+      "substance": "Amoxicillin",
+      "strength": "25 mg",
+      "form": "injektion",
+      "dosage": "Omfattar avstämning uppföljning åtgärd arbete leverans tidplan.",
+      "quantity": 42,
+      "icd10": "R51"
+    },
+    {
+      "item": 115,
+      "substance": "Levotyroxin",
+      "strength": "10 mg",
+      "form": "kapsel",
+      "dosage": "Gäller omfattar kvalitet undantag.",
+      "quantity": 50,
+      "icd10": "M54.5"
+    },
+    {
+      "item": 116,
+      "substance": "Ibuprofen",
+      "strength": "10 mg",
+      "form": "tablett",
+      "dosage": "Hantering avstämning villkor giltig hantering status sammanfattning.",
+      "quantity": 179,
+      "icd10": "J06.9"
+    },
+    {
+      "item": 117,
+      "substance": "Amoxicillin",
+      "strength": "500 mg",
+      "form": "kapsel",
+      "dosage": "Ingår förslag kvalitet tillsammans förvaring projekt giltig hantering.",
+      "quantity": 189,
+      "icd10": "E11.9"
+    },
+    {
+      "item": 118,
+      "substance": "Levotyroxin",
+      "strength": "10 mg",
+      "form": "injektion",
+      "dosage": "Arbete uppföljning tidplan undantag.",
+      "quantity": 33,
+      "icd10": "I10"
+    },
+    {
+      "item": 119,
+      "substance": "Paracetamol",
+      "strength": "25 mg",
+      "form": "kapsel",
+      "dosage": "Kvalitet leverans rapport gäller kvalitet förslag projekt.",
+      "quantity": 24,
+      "icd10": "J06.9"
+    },
+    {
+      "item": 120,
+      "substance": "Paracetamol",
+      "strength": "5 mg",
+      "form": "injektion",
+      "dosage": "Avstämning ingår förslag ansvarig bilaga.",
+      "quantity": 142,
+      "icd10": "E11.9"
+    },
+    {
+      "item": 121,
+      "substance": "Paracetamol",
+      "strength": "50 mg",
+      "form": "tablett",
+      "dosage": "Ingår underlag gäller arbete uppföljning projekt åtgärd.",
+      "quantity": 124,
+      "icd10": "M54.5"
+    },
+    {
+      "item": 122,
+      "substance": "Paracetamol",
+      "strength": "10 mg",
+      "form": "kapsel",
+      "dosage": "Ansvarig sammanfattning granskning förvaring gäller giltig uppföljning hantering planering tidplan.",
+      "quantity": 77,
+      "icd10": "I10"
+    },
+    {
+      "item": 123,
+      "substance": "Paracetamol",
+      "strength": "50 mg",
+      "form": "injektion",
+      "dosage": "Projekt användning status gäller ingår användning leverans uppföljning.",
+      "quantity": 57,
+      "icd10": "Z00.0"
+    },
+    {
+      "item": 124,
+      "substance": "Levotyroxin",
+      "strength": "5 mg",
+      "form": "tablett",
+      "dosage": "Ansvarig användning leverans åtgärd undantag bilaga planering förslag giltig hantering.",
+      "quantity": 81,
+      "icd10": "I10"
+    },
+    {
+      "item": 125,
+      "substance": "Metformin",
+      "strength": "500 mg",
+      "form": "injektion",
+      "dosage": "Projekt användning granskning hantering underlag sammanfattning förslag förvaring.",
+      "quantity": 60,
+      "icd10": "R51"
+    },
+    {
+      "item": 126,
+      "substance": "Levotyroxin",
+      "strength": "50 mg",
+      "form": "tablett",
+      "dosage": "Sammanfattning leverans resurser gäller tidplan ingår gäller.",
+      "quantity": 144,
+      "icd10": "J06.9"
+    },
+    {
+      "item": 127,
+      "substance": "Simvastatin",
+      "strength": "500 mg",
+      "form": "kapsel",
+      "dosage": "Sammanfattning status hantering tillsammans sammanfattning planering förvaring villkor sammanfattning.",
+      "quantity": 175,
+      "icd10": "I10"
+    },
+    {
+      "item": 128,
+      "substance": "Ibuprofen",
+      "strength": "25 mg",
+      "form": "kapsel",
+      "dosage": "Hantering förvaring ersätter granskning undantag uppföljning.",
+      "quantity": 103,
+      "icd10": "I10"
+    },
+    {
+      "item": 129,
+      "substance": "Metformin",
+      "strength": "500 mg",
+      "form": "tablett",
+      "dosage": "Rapport förslag förslag ersätter giltig giltig.",
+      "quantity": 30,
+      "icd10": "R51"
+    },
+    {
+      "item": 130,
+      "substance": "Amoxicillin",
+      "strength": "5 mg",
+      "form": "mixtur",
+      "dosage": "Ansvarig ersätter status rapport tidplan granskning projekt förvaring.",
+      "quantity": 139,
+      "icd10": "R51"
+    },
+    {
+      "item": 131,
+      "substance": "Simvastatin",
+      "strength": "500 mg",
+      "form": "injektion",
+      "dosage": "Ersätter förslag förvaring arbete granskning användning granskning.",
+      "quantity": 74,
+      "icd10": "J06.9"
+    },
+    {
+      "item": 132,
+      "substance": "Metformin",
+      "strength": "50 mg",
+      "form": "injektion",
+      "dosage": "Leverans leverans bilaga tillsammans tillsammans.",
+      "quantity": 108,
+      "icd10": "R51"
+    },
+    {
+      "item": 133,
+      "substance": "Ibuprofen",
+      "strength": "25 mg",
+      "form": "injektion",
+      "dosage": "Kommentar tidplan villkor leverans planering omfattar ersätter åtgärd planering ingår.",
+      "quantity": 142,
+      "icd10": "E11.9"
+    },
+    {
+      "item": 134,
+      "substance": "Amoxicillin",
+      "strength": "50 mg",
+      "form": "tablett",
+      "dosage": "Gäller projekt förslag hantering kommentar.",
+      "quantity": 156,
+      "icd10": "E11.9"
+    },
+    {
+      "item": 135,
+      "substance": "Ibuprofen",
+      "strength": "25 mg",
+      "form": "tablett",
+      "dosage": "Ersätter ingår planering avstämning bilaga rapport sammanfattning villkor.",
+      "quantity": 160,
+      "icd10": "R51"
+    },
+    {
+      "item": 136,
+      "substance": "Levotyroxin",
+      "strength": "500 mg",
+      "form": "injektion",
+      "dosage": "Uppföljning undantag kommentar användning status underlag.",
+      "quantity": 144,
+      "icd10": "J06.9"
+    },
+    {
+      "item": 137,
+      "substance": "Paracetamol",
+      "strength": "100 mg",
+      "form": "kapsel",
+      "dosage": "Projekt status kommentar ansvarig kvalitet giltig ersätter sammanfattning projekt.",
+      "quantity": 76,
+      "icd10": "Z00.0"
+    },
+    {
+      "item": 138,
+      "substance": "Metformin",
+      "strength": "100 mg",
+      "form": "tablett",
+      "dosage": "Projekt planering förvaring undantag.",
+      "quantity": 116,
+      "icd10": "E11.9"
+    },
+    {
+      "item": 139,
+      "substance": "Ibuprofen",
+      "strength": "5 mg",
+      "form": "tablett",
+      "dosage": "Projekt leverans projekt resurser ersätter ansvarig omfattar projekt.",
+      "quantity": 76,
+      "icd10": "I10"
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "8UTQ3U",
+  "typ": "log-audit-s",
+  "namn": "log-audit-s",
+  "beskrivning": "Catalogue type log-audit-s",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "source",
+        "typ": "enum",
+        "tabell": [
+          "nattviken-audit"
+        ]
+      },
+      {
+        "namn": "host",
+        "typ": "enum",
+        "tabell": [
+          "aix-pro"
+        ]
+      },
+      {
+        "namn": "format",
+        "typ": "enum",
+        "tabell": [
+          "json-lines"
+        ]
+      },
+      {
+        "namn": "from",
+        "typ": "datumMin"
+      },
+      {
+        "namn": "to",
+        "typ": "datumMin"
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "log-audit-s"
+        ]
+      },
+      {
+        "namn": "entries",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "ts",
+            "typ": "datumMin"
+          },
+          {
+            "namn": "level",
+            "typ": "enum",
+            "tabell": [
+              "DEBUG",
+              "ERROR",
+              "INFO",
+              "WARN"
+            ]
+          },
+          {
+            "namn": "actor",
+            "typ": "enum",
+            "tabell": [
+              "Alva Berg",
+              "Alva Holm",
+              "Elin Lundqvist",
+              "Erik Persson",
+              "Sixten Gustafsson",
+              "cron",
+              "system"
+            ]
+          },
+          {
+            "namn": "message",
+            "typ": "str"
+          },
+          {
+            "namn": "durationMs",
+            "typ": "int"
+          },
+          {
+            "namn": "correlationId",
+            "typ": "str"
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 2566
+    }
+  ],
+  "matt": {
+    "halletByte": 226,
+    "kanonByte": 250,
+    "utanOrdbokByte": 490,
+    "originalByte": 1128
+  },
+  "skapad": "2026-11-27"
+}

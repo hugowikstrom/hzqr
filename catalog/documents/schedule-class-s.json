@@ -1,0 +1,66 @@
+{
+  "scheduleFor": "class",
+  "owner": "Nattviken",
+  "timezone": "Europe/Stockholm",
+  "week": 45,
+  "published": "2026-01-01",
+  "type": "schedule-class-s",
+  "slots": [
+    {
+      "day": "ons",
+      "start": "12:45",
+      "end": "13:30",
+      "title": "Öppet",
+      "resource": "Studio",
+      "staff": "Maja Lundqvist"
+    },
+    {
+      "day": "sön",
+      "start": "15:00",
+      "end": "14:45",
+      "title": "Pass",
+      "resource": "Verkstad",
+      "staff": "Per Nilsson"
+    },
+    {
+      "day": "fre",
+      "start": "12:30",
+      "end": "12:45",
+      "title": "Sändning",
+      "resource": "Spår 2",
+      "staff": "Sara Berg"
+    },
+    {
+      "day": "mån",
+      "start": "17:15",
+      "end": "15:00",
+      "title": "Pass",
+      "resource": "Kaj 1",
+      "staff": "Sixten Persson"
+    },
+    {
+      "day": "lör",
+      "start": "11:00",
+      "end": "09:00",
+      "title": "Service",
+      "resource": "Verkstad",
+      "staff": "Maja Lindgren"
+    },
+    {
+      "day": "fre",
+      "start": "20:00",
+      "end": "12:30",
+      "title": "Pass",
+      "resource": "Sal A",
+      "staff": "Astrid Eriksson"
+    },
+    {
+      "day": "ons",
+      "start": "20:00",
+      "end": "10:30",
+      "title": "Sändning",
+      "resource": "Verkstad",
+      "staff": "Per Larsson"
+    }
+  ]
+}

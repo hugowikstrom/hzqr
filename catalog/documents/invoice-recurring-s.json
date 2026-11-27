@@ -1,0 +1,66 @@
+{
+  "invoiceNumber": "INV-2026-4944",
+  "kind": "recurring",
+  "issued": "2026-01-26",
+  "due": "2026-04-25",
+  "seller": {
+    "name": "Nattviken Teknik AB",
+    "orgNumber": "556677-8899",
+    "address": {
+      "street": "Kastellgatan 21",
+      "zip": "871 31",
+      "city": "Härnösand"
+    }
+  },
+  "buyer": {
+    "name": "Sixten Pettersson",
+    "address": {
+      "street": "Varvsgatan 49",
+      "city": "Umeå"
+    }
+  },
+  "paymentTerms": "20 dagar netto",
+  "type": "invoice-recurring-s",
+  "lines": [
+    {
+      "line": 1,
+      "description": "Konsulttimmar feb",
+      "quantity": 17,
+      "unitPriceSek": 804.03,
+      "vatRate": 0,
+      "accountCode": 3060
+    },
+    {
+      "line": 2,
+      "description": "Support maj",
+      "quantity": 7,
+      "unitPriceSek": 981.19,
+      "vatRate": 12,
+      "accountCode": 3825
+    },
+    {
+      "line": 3,
+      "description": "Licens maj",
+      "quantity": 30,
+      "unitPriceSek": 661.43,
+      "vatRate": 0,
+      "accountCode": 3114
+    },
+    {
+      "line": 4,
+      "description": "Konsulttimmar maj",
+      "quantity": 32,
+      "unitPriceSek": 1487.01,
+      "vatRate": 25,
+      "accountCode": 3272
+    },
+    {
+      "line": 5,
+      "description": "Installation jan",
+      "quantity": 27,
+      "unitPriceSek": 1195.6,
+      "vatRate": 0,
+      "accountCode": 3207
+    }
+  ]
+}

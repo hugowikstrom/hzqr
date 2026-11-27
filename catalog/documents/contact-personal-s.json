@@ -1,0 +1,54 @@
+{
+  "listName": "Personalkontakter",
+  "owner": "Karin Nilsson",
+  "updated": "2026-11-20",
+  "organisation": "Nattviken Teknik AB",
+  "type": "contact-personal-s",
+  "contacts": [
+    {
+      "id": 2000,
+      "name": "Axel Lundqvist",
+      "role": "Jour",
+      "email": "axel.lundqvist@example.se",
+      "phone": "+4673-750 78 64",
+      "city": "Örnsköldsvik",
+      "preferred": false
+    },
+    {
+      "id": 2001,
+      "name": "Elin Jonsson",
+      "role": "Support",
+      "email": "elin.jonsson@example.se",
+      "phone": "+4679-860 29 47",
+      "city": "Umeå",
+      "preferred": false
+    },
+    {
+      "id": 2002,
+      "name": "Signe Svensson",
+      "role": "Support",
+      "email": "signe.svensson@example.se",
+      "phone": "+4679-246 60 95",
+      "city": "Luleå",
+      "preferred": false
+    },
+    {
+      "id": 2003,
+      "name": "Maja Persson",
+      "role": "Inköp",
+      "email": "maja.persson@example.se",
+      "phone": "+4672-299 34 58",
+      "city": "Bollnäs",
+      "preferred": false
+    },
+    {
+      "id": 2004,
+      "name": "Sixten Larsson",
+      "role": "Jour",
+      "email": "sixten.larsson@example.se",
+      "phone": "+4678-917 44 97",
+      "city": "Piteå",
+      "preferred": true
+    }
+  ]
+}

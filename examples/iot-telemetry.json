@@ -1,0 +1,786 @@
+{
+  "fleet": "nattviken-iot",
+  "protocol": "LoRaWAN",
+  "messages": [
+    {
+      "deviceId": "dev-1007",
+      "receivedAt": "2026-08-16T14:36:00Z",
+      "fPort": 5,
+      "rssi": -83,
+      "snr": -9.2,
+      "payload": {
+        "temperatureC": 15.1,
+        "humidityPct": 38.5,
+        "batteryPct": 84
+      },
+      "gateway": "gw-nattviken"
+    },
+    {
+      "deviceId": "dev-1004",
+      "receivedAt": "2026-03-06T01:41:00Z",
+      "fPort": 6,
+      "rssi": -91,
+      "snr": -2.2,
+      "payload": {
+        "temperatureC": -10.2,
+        "humidityPct": 32.1,
+        "batteryPct": 12
+      },
+      "gateway": "gw-nattviken"
+    },
+    {
+      "deviceId": "dev-1002",
+      "receivedAt": "2026-02-15T11:40:00Z",
+      "fPort": 2,
+      "rssi": -49,
+      "snr": 6.4,
+      "payload": {
+        "temperatureC": -17.2,
+        "humidityPct": 89.3,
+        "batteryPct": 9
+      },
+      "gateway": "gw-nattviken"
+    },
+    {
+      "deviceId": "dev-1002",
+      "receivedAt": "2026-08-09T13:04:00Z",
+      "fPort": 10,
+      "rssi": -43,
+      "snr": 8.5,
+      "payload": {
+        "temperatureC": -18.0,
+        "humidityPct": 36.1,
+        "batteryPct": 52
+      },
+      "gateway": "gw-murberget"
+    },
+    {
+      "deviceId": "dev-1004",
+      "receivedAt": "2026-12-12T20:43:00Z",
+      "fPort": 1,
+      "rssi": -74,
+      "snr": 5.5,
+      "payload": {
+        "temperatureC": 22.5,
+        "humidityPct": 39.2,
+        "batteryPct": 57
+      },
+      "gateway": "gw-hamnen"
+    },
+    {
+      "deviceId": "dev-1005",
+      "receivedAt": "2026-09-04T21:53:00Z",
+      "fPort": 3,
+      "rssi": -57,
+      "snr": 2.1,
+      "payload": {
+        "temperatureC": 21.3,
+        "humidityPct": 42.1,
+        "batteryPct": 65
+      },
+      "gateway": "gw-nattviken"
+    },
+    {
+      "deviceId": "dev-1002",
+      "receivedAt": "2026-08-17T12:43:00Z",
+      "fPort": 3,
+      "rssi": -59,
+      "snr": 5.7,
+      "payload": {
+        "temperatureC": -17.0,
+        "humidityPct": 71.5,
+        "batteryPct": 5
+      },
+      "gateway": "gw-hamnen"
+    },
+    {
+      "deviceId": "dev-1000",
+      "receivedAt": "2026-04-07T05:27:00Z",
+      "fPort": 10,
+      "rssi": -109,
+      "snr": -8.0,
+      "payload": {
+        "temperatureC": -2.3,
+        "humidityPct": 31.6,
+        "batteryPct": 24
+      },
+      "gateway": "gw-murberget"
+    },
+    {
+      "deviceId": "dev-1000",
+      "receivedAt": "2026-06-07T11:46:00Z",
+      "fPort": 2,
+      "rssi": -120,
+      "snr": 3.9,
+      "payload": {
+        "temperatureC": 17.4,
+        "humidityPct": 27.0,
+        "batteryPct": 75
+      },
+      "gateway": "gw-murberget"
+    },
+    {
+      "deviceId": "dev-1005",
+      "receivedAt": "2026-01-28T14:01:00Z",
+      "fPort": 4,
+      "rssi": -50,
+      "snr": 6.0,
+      "payload": {
+        "temperatureC": 5.3,
+        "humidityPct": 58.9,
+        "batteryPct": 49
+      },
+      "gateway": "gw-murberget"
+    },
+    {
+      "deviceId": "dev-1004",
+      "receivedAt": "2026-10-10T06:41:00Z",
+      "fPort": 3,
+      "rssi": -59,
+      "snr": -11.1,
+      "payload": {
+        "temperatureC": -4.9,
+        "humidityPct": 36.9,
+        "batteryPct": 45
+      },
+      "gateway": "gw-hamnen"
+    },
+    {
+      "deviceId": "dev-1000",
+      "receivedAt": "2026-08-23T12:15:00Z",
+      "fPort": 4,
+      "rssi": -112,
+      "snr": 5.2,
+      "payload": {
+        "temperatureC": -9.0,
+        "humidityPct": 27.1,
+        "batteryPct": 89
+      },
+      "gateway": "gw-murberget"
+    },
+    {
+      "deviceId": "dev-1002",
+      "receivedAt": "2026-06-19T13:42:00Z",
+      "fPort": 6,
+      "rssi": -68,
+      "snr": 5.1,
+      "payload": {
+        "temperatureC": -19.1,
+        "humidityPct": 64.9,
+        "batteryPct": 61
+      },
+      "gateway": "gw-hamnen"
+    },
+    {
+      "deviceId": "dev-1005",
+      "receivedAt": "2026-06-08T22:01:00Z",
+      "fPort": 1,
+      "rssi": -93,
+      "snr": 2.3,
+      "payload": {
+        "temperatureC": 12.8,
+        "humidityPct": 29.5,
+        "batteryPct": 61
+      },
+      "gateway": "gw-murberget"
+    },
+    {
+      "deviceId": "dev-1001",
+      "receivedAt": "2026-01-10T05:02:00Z",
+      "fPort": 4,
+      "rssi": -42,
+      "snr": -0.5,
+      "payload": {
+        "temperatureC": 2.2,
+        "humidityPct": 59.9,
+        "batteryPct": 24
+      },
+      "gateway": "gw-murberget"
+    },
+    {
+      "deviceId": "dev-1001",
+      "receivedAt": "2026-05-05T13:02:00Z",
+      "fPort": 7,
+      "rssi": -87,
+      "snr": 7.1,
+      "payload": {
+        "temperatureC": 9.7,
+        "humidityPct": 89.5,
+        "batteryPct": 25
+      },
+      "gateway": "gw-hamnen"
+    },
+    {
+      "deviceId": "dev-1007",
+      "receivedAt": "2026-03-16T02:33:00Z",
+      "fPort": 2,
+      "rssi": -53,
+      "snr": 0.9,
+      "payload": {
+        "temperatureC": 6.4,
+        "humidityPct": 80.1,
+        "batteryPct": 9
+      },
+      "gateway": "gw-murberget"
+    },
+    {
+      "deviceId": "dev-1004",
+      "receivedAt": "2026-02-13T21:25:00Z",
+      "fPort": 5,
+      "rssi": -44,
+      "snr": -2.0,
+      "payload": {
+        "temperatureC": -19.8,
+        "humidityPct": 24.9,
+        "batteryPct": 98
+      },
+      "gateway": "gw-murberget"
+    },
+    {
+      "deviceId": "dev-1005",
+      "receivedAt": "2026-12-02T02:23:00Z",
+      "fPort": 10,
+      "rssi": -106,
+      "snr": 9.2,
+      "payload": {
+        "temperatureC": -15.6,
+        "humidityPct": 43.8,
+        "batteryPct": 92
+      },
+      "gateway": "gw-nattviken"
+    },
+    {
+      "deviceId": "dev-1006",
+      "receivedAt": "2026-01-24T20:57:00Z",
+      "fPort": 2,
+      "rssi": -53,
+      "snr": 8.9,
+      "payload": {
+        "temperatureC": 25.0,
+        "humidityPct": 64.5,
+        "batteryPct": 97
+      },
+      "gateway": "gw-hamnen"
+    },
+    {
+      "deviceId": "dev-1007",
+      "receivedAt": "2026-08-17T23:29:00Z",
+      "fPort": 2,
+      "rssi": -113,
+      "snr": -8.5,
+      "payload": {
+        "temperatureC": 2.0,
+        "humidityPct": 54.6,
+        "batteryPct": 18
+      },
+      "gateway": "gw-hamnen"
+    },
+    {
+      "deviceId": "dev-1002",
+      "receivedAt": "2026-02-07T02:18:00Z",
+      "fPort": 6,
+      "rssi": -106,
+      "snr": -13.4,
+      "payload": {
+        "temperatureC": -16.7,
+        "humidityPct": 71.4,
+        "batteryPct": 14
+      },
+      "gateway": "gw-murberget"
+    },
+    {
+      "deviceId": "dev-1005",
+      "receivedAt": "2026-11-28T07:07:00Z",
+      "fPort": 7,
+      "rssi": -54,
+      "snr": -7.8,
+      "payload": {
+        "temperatureC": 7.2,
+        "humidityPct": 32.9,
+        "batteryPct": 11
+      },
+      "gateway": "gw-murberget"
+    },
+    {
+      "deviceId": "dev-1006",
+      "receivedAt": "2026-08-16T11:14:00Z",
+      "fPort": 8,
+      "rssi": -47,
+      "snr": -13.3,
+      "payload": {
+        "temperatureC": -1.6,
+        "humidityPct": 37.9,
+        "batteryPct": 50
+      },
+      "gateway": "gw-nattviken"
+    },
+    {
+      "deviceId": "dev-1007",
+      "receivedAt": "2026-05-21T12:01:00Z",
+      "fPort": 3,
+      "rssi": -92,
+      "snr": 9.2,
+      "payload": {
+        "temperatureC": -13.8,
+        "humidityPct": 53.1,
+        "batteryPct": 62
+      },
+      "gateway": "gw-hamnen"
+    },
+    {
+      "deviceId": "dev-1000",
+      "receivedAt": "2026-03-07T10:33:00Z",
+      "fPort": 4,
+      "rssi": -99,
+      "snr": -16.2,
+      "payload": {
+        "temperatureC": -18.1,
+        "humidityPct": 65.5,
+        "batteryPct": 5
+      },
+      "gateway": "gw-hamnen"
+    },
+    {
+      "deviceId": "dev-1001",
+      "receivedAt": "2026-11-15T20:05:00Z",
+      "fPort": 10,
+      "rssi": -44,
+      "snr": -13.6,
+      "payload": {
+        "temperatureC": 1.0,
+        "humidityPct": 94.2,
+        "batteryPct": 22
+      },
+      "gateway": "gw-murberget"
+    },
+    {
+      "deviceId": "dev-1007",
+      "receivedAt": "2026-02-27T07:40:00Z",
+      "fPort": 8,
+      "rssi": -42,
+      "snr": 5.3,
+      "payload": {
+        "temperatureC": -16.1,
+        "humidityPct": 96.8,
+        "batteryPct": 18
+      },
+      "gateway": "gw-nattviken"
+    },
+    {
+      "deviceId": "dev-1003",
+      "receivedAt": "2026-08-03T09:13:00Z",
+      "fPort": 2,
+      "rssi": -48,
+      "snr": 8.6,
+      "payload": {
+        "temperatureC": 18.7,
+        "humidityPct": 66.2,
+        "batteryPct": 88
+      },
+      "gateway": "gw-murberget"
+    },
+    {
+      "deviceId": "dev-1000",
+      "receivedAt": "2026-01-28T16:35:00Z",
+      "fPort": 8,
+      "rssi": -68,
+      "snr": 4.8,
+      "payload": {
+        "temperatureC": -1.7,
+        "humidityPct": 27.7,
+        "batteryPct": 93
+      },
+      "gateway": "gw-hamnen"
+    },
+    {
+      "deviceId": "dev-1000",
+      "receivedAt": "2026-08-15T02:18:00Z",
+      "fPort": 2,
+      "rssi": -47,
+      "snr": 2.2,
+      "payload": {
+        "temperatureC": -17.8,
+        "humidityPct": 66.0,
+        "batteryPct": 82
+      },
+      "gateway": "gw-murberget"
+    },
+    {
+      "deviceId": "dev-1000",
+      "receivedAt": "2026-04-10T11:27:00Z",
+      "fPort": 9,
+      "rssi": -81,
+      "snr": -11.1,
+      "payload": {
+        "temperatureC": 27.9,
+        "humidityPct": 67.3,
+        "batteryPct": 21
+      },
+      "gateway": "gw-murberget"
+    },
+    {
+      "deviceId": "dev-1001",
+      "receivedAt": "2026-01-16T03:37:00Z",
+      "fPort": 7,
+      "rssi": -47,
+      "snr": -14.1,
+      "payload": {
+        "temperatureC": -6.3,
+        "humidityPct": 34.1,
+        "batteryPct": 37
+      },
+      "gateway": "gw-hamnen"
+    },
+    {
+      "deviceId": "dev-1006",
+      "receivedAt": "2026-02-18T01:19:00Z",
+      "fPort": 3,
+      "rssi": -71,
+      "snr": 2.5,
+      "payload": {
+        "temperatureC": -4.5,
+        "humidityPct": 53.2,
+        "batteryPct": 100
+      },
+      "gateway": "gw-nattviken"
+    },
+    {
+      "deviceId": "dev-1001",
+      "receivedAt": "2026-08-15T04:20:00Z",
+      "fPort": 9,
+      "rssi": -60,
+      "snr": 7.1,
+      "payload": {
+        "temperatureC": 8.3,
+        "humidityPct": 35.4,
+        "batteryPct": 45
+      },
+      "gateway": "gw-nattviken"
+    },
+    {
+      "deviceId": "dev-1002",
+      "receivedAt": "2026-06-15T17:14:00Z",
+      "fPort": 3,
+      "rssi": -42,
+      "snr": 4.7,
+      "payload": {
+        "temperatureC": 5.5,
+        "humidityPct": 81.2,
+        "batteryPct": 98
+      },
+      "gateway": "gw-hamnen"
+    },
+    {
+      "deviceId": "dev-1007",
+      "receivedAt": "2026-04-10T20:32:00Z",
+      "fPort": 9,
+      "rssi": -87,
+      "snr": -15.9,
+      "payload": {
+        "temperatureC": 9.5,
+        "humidityPct": 92.9,
+        "batteryPct": 97
+      },
+      "gateway": "gw-hamnen"
+    },
+    {
+      "deviceId": "dev-1005",
+      "receivedAt": "2026-10-25T13:12:00Z",
+      "fPort": 9,
+      "rssi": -42,
+      "snr": -7.0,
+      "payload": {
+        "temperatureC": 16.6,
+        "humidityPct": 35.8,
+        "batteryPct": 35
+      },
+      "gateway": "gw-hamnen"
+    },
+    {
+      "deviceId": "dev-1000",
+      "receivedAt": "2026-10-21T20:16:00Z",
+      "fPort": 5,
+      "rssi": -75,
+      "snr": 7.3,
+      "payload": {
+        "temperatureC": -4.9,
+        "humidityPct": 61.8,
+        "batteryPct": 92
+      },
+      "gateway": "gw-nattviken"
+    },
+    {
+      "deviceId": "dev-1002",
+      "receivedAt": "2026-03-25T16:36:00Z",
+      "fPort": 7,
+      "rssi": -93,
+      "snr": -4.8,
+      "payload": {
+        "temperatureC": -13.8,
+        "humidityPct": 70.8,
+        "batteryPct": 63
+      },
+      "gateway": "gw-murberget"
+    },
+    {
+      "deviceId": "dev-1007",
+      "receivedAt": "2026-11-16T06:15:00Z",
+      "fPort": 7,
+      "rssi": -69,
+      "snr": -9.9,
+      "payload": {
+        "temperatureC": 4.9,
+        "humidityPct": 66.1,
+        "batteryPct": 94
+      },
+      "gateway": "gw-murberget"
+    },
+    {
+      "deviceId": "dev-1001",
+      "receivedAt": "2026-06-26T01:31:00Z",
+      "fPort": 1,
+      "rssi": -86,
+      "snr": -3.9,
+      "payload": {
+        "temperatureC": 10.8,
+        "humidityPct": 95.4,
+        "batteryPct": 72
+      },
+      "gateway": "gw-murberget"
+    },
+    {
+      "deviceId": "dev-1006",
+      "receivedAt": "2026-03-16T22:32:00Z",
+      "fPort": 3,
+      "rssi": -67,
+      "snr": 8.3,
+      "payload": {
+        "temperatureC": 5.0,
+        "humidityPct": 48.9,
+        "batteryPct": 55
+      },
+      "gateway": "gw-hamnen"
+    },
+    {
+      "deviceId": "dev-1002",
+      "receivedAt": "2026-05-17T04:40:00Z",
+      "fPort": 8,
+      "rssi": -86,
+      "snr": -6.8,
+      "payload": {
+        "temperatureC": -17.7,
+        "humidityPct": 78.1,
+        "batteryPct": 96
+      },
+      "gateway": "gw-murberget"
+    },
+    {
+      "deviceId": "dev-1001",
+      "receivedAt": "2026-03-27T23:28:00Z",
+      "fPort": 3,
+      "rssi": -97,
+      "snr": -13.8,
+      "payload": {
+        "temperatureC": -10.2,
+        "humidityPct": 54.6,
+        "batteryPct": 65
+      },
+      "gateway": "gw-murberget"
+    },
+    {
+      "deviceId": "dev-1006",
+      "receivedAt": "2026-10-24T01:16:00Z",
+      "fPort": 7,
+      "rssi": -87,
+      "snr": 7.2,
+      "payload": {
+        "temperatureC": 2.6,
+        "humidityPct": 94.9,
+        "batteryPct": 72
+      },
+      "gateway": "gw-nattviken"
+    },
+    {
+      "deviceId": "dev-1003",
+      "receivedAt": "2026-02-04T00:56:00Z",
+      "fPort": 5,
+      "rssi": -63,
+      "snr": 4.2,
+      "payload": {
+        "temperatureC": 6.7,
+        "humidityPct": 74.3,
+        "batteryPct": 7
+      },
+      "gateway": "gw-murberget"
+    },
+    {
+      "deviceId": "dev-1006",
+      "receivedAt": "2026-03-12T06:52:00Z",
+      "fPort": 7,
+      "rssi": -75,
+      "snr": 4.6,
+      "payload": {
+        "temperatureC": 4.7,
+        "humidityPct": 27.1,
+        "batteryPct": 32
+      },
+      "gateway": "gw-murberget"
+    },
+    {
+      "deviceId": "dev-1007",
+      "receivedAt": "2026-09-15T03:54:00Z",
+      "fPort": 6,
+      "rssi": -85,
+      "snr": 5.9,
+      "payload": {
+        "temperatureC": 23.1,
+        "humidityPct": 89.8,
+        "batteryPct": 87
+      },
+      "gateway": "gw-hamnen"
+    },
+    {
+      "deviceId": "dev-1005",
+      "receivedAt": "2026-05-18T14:28:00Z",
+      "fPort": 2,
+      "rssi": -43,
+      "snr": -10.6,
+      "payload": {
+        "temperatureC": 17.5,
+        "humidityPct": 73.8,
+        "batteryPct": 34
+      },
+      "gateway": "gw-murberget"
+    },
+    {
+      "deviceId": "dev-1000",
+      "receivedAt": "2026-10-05T23:44:00Z",
+      "fPort": 10,
+      "rssi": -116,
+      "snr": -12.4,
+      "payload": {
+        "temperatureC": 7.7,
+        "humidityPct": 25.4,
+        "batteryPct": 94
+      },
+      "gateway": "gw-nattviken"
+    },
+    {
+      "deviceId": "dev-1004",
+      "receivedAt": "2026-03-23T01:22:00Z",
+      "fPort": 8,
+      "rssi": -45,
+      "snr": -7.9,
+      "payload": {
+        "temperatureC": -5.0,
+        "humidityPct": 96.5,
+        "batteryPct": 62
+      },
+      "gateway": "gw-hamnen"
+    },
+    {
+      "deviceId": "dev-1005",
+      "receivedAt": "2026-08-08T10:14:00Z",
+      "fPort": 8,
+      "rssi": -113,
+      "snr": -4.0,
+      "payload": {
+        "temperatureC": 26.9,
+        "humidityPct": 27.6,
+        "batteryPct": 50
+      },
+      "gateway": "gw-hamnen"
+    },
+    {
+      "deviceId": "dev-1000",
+      "receivedAt": "2026-08-06T01:44:00Z",
+      "fPort": 1,
+      "rssi": -91,
+      "snr": -12.7,
+      "payload": {
+        "temperatureC": 14.8,
+        "humidityPct": 68.8,
+        "batteryPct": 37
+      },
+      "gateway": "gw-murberget"
+    },
+    {
+      "deviceId": "dev-1003",
+      "receivedAt": "2026-01-22T15:04:00Z",
+      "fPort": 8,
+      "rssi": -69,
+      "snr": -1.5,
+      "payload": {
+        "temperatureC": -16.9,
+        "humidityPct": 60.7,
+        "batteryPct": 38
+      },
+      "gateway": "gw-hamnen"
+    },
+    {
+      "deviceId": "dev-1002",
+      "receivedAt": "2026-06-17T08:24:00Z",
+      "fPort": 5,
+      "rssi": -99,
+      "snr": -14.4,
+      "payload": {
+        "temperatureC": -7.4,
+        "humidityPct": 51.9,
+        "batteryPct": 26
+      },
+      "gateway": "gw-murberget"
+    },
+    {
+      "deviceId": "dev-1007",
+      "receivedAt": "2026-03-16T09:12:00Z",
+      "fPort": 1,
+      "rssi": -45,
+      "snr": -12.6,
+      "payload": {
+        "temperatureC": -13.0,
+        "humidityPct": 36.6,
+        "batteryPct": 7
+      },
+      "gateway": "gw-nattviken"
+    },
+    {
+      "deviceId": "dev-1003",
+      "receivedAt": "2026-08-27T05:55:00Z",
+      "fPort": 8,
+      "rssi": -111,
+      "snr": 2.1,
+      "payload": {
+        "temperatureC": -3.5,
+        "humidityPct": 62.6,
+        "batteryPct": 15
+      },
+      "gateway": "gw-murberget"
+    },
+    {
+      "deviceId": "dev-1002",
+      "receivedAt": "2026-09-13T07:21:00Z",
+      "fPort": 3,
+      "rssi": -69,
+      "snr": -12.6,
+      "payload": {
+        "temperatureC": 17.9,
+        "humidityPct": 26.6,
+        "batteryPct": 19
+      },
+      "gateway": "gw-nattviken"
+    },
+    {
+      "deviceId": "dev-1004",
+      "receivedAt": "2026-07-17T02:54:00Z",
+      "fPort": 3,
+      "rssi": -98,
+      "snr": -4.6,
+      "payload": {
+        "temperatureC": -8.3,
+        "humidityPct": 28.3,
+        "batteryPct": 54
+      },
+      "gateway": "gw-hamnen"
+    }
+  ]
+}

@@ -1,0 +1,557 @@
+{
+  "stationId": "VXN-0412",
+  "name": "Nattviken väderstation",
+  "location": {
+    "lat": 62.6323,
+    "lon": 17.9389,
+    "elevationM": 4
+  },
+  "interval": "PT10M",
+  "unitSystem": "metric",
+  "readings": [
+    {
+      "t": "2026-11-20T00:00:00Z",
+      "temperatureC": -7.14,
+      "humidityPct": 91.5,
+      "pressureHpa": 994.6,
+      "windMs": 18.5,
+      "batteryV": 4.18
+    },
+    {
+      "t": "2026-11-20T00:10:00Z",
+      "temperatureC": 1.76,
+      "humidityPct": 84.6,
+      "pressureHpa": 1019.5,
+      "windMs": 17.1,
+      "batteryV": 4.14
+    },
+    {
+      "t": "2026-11-20T00:20:00Z",
+      "temperatureC": -9.08,
+      "humidityPct": 81.8,
+      "pressureHpa": 1011.4,
+      "windMs": 18.0,
+      "batteryV": 3.9
+    },
+    {
+      "t": "2026-11-20T00:30:00Z",
+      "temperatureC": -6.12,
+      "humidityPct": 77.4,
+      "pressureHpa": 995.0,
+      "windMs": 0.8,
+      "batteryV": 3.98
+    },
+    {
+      "t": "2026-11-20T00:40:00Z",
+      "temperatureC": -2.73,
+      "humidityPct": 64.3,
+      "pressureHpa": 985.0,
+      "windMs": 10.9,
+      "batteryV": 3.92
+    },
+    {
+      "t": "2026-11-20T00:50:00Z",
+      "temperatureC": 2.58,
+      "humidityPct": 60.7,
+      "pressureHpa": 1029.2,
+      "windMs": 13.0,
+      "batteryV": 3.86
+    },
+    {
+      "t": "2026-11-20T01:00:00Z",
+      "temperatureC": -13.91,
+      "humidityPct": 57.9,
+      "pressureHpa": 1017.6,
+      "windMs": 5.7,
+      "batteryV": 3.98
+    },
+    {
+      "t": "2026-11-20T01:10:00Z",
+      "temperatureC": -3.82,
+      "humidityPct": 78.7,
+      "pressureHpa": 1001.8,
+      "windMs": 19.7,
+      "batteryV": 3.55
+    },
+    {
+      "t": "2026-11-20T01:20:00Z",
+      "temperatureC": -6.32,
+      "humidityPct": 74.4,
+      "pressureHpa": 989.2,
+      "windMs": 2.7,
+      "batteryV": 3.87
+    },
+    {
+      "t": "2026-11-20T01:30:00Z",
+      "temperatureC": -5.42,
+      "humidityPct": 78.3,
+      "pressureHpa": 1022.4,
+      "windMs": 8.7,
+      "batteryV": 4.08
+    },
+    {
+      "t": "2026-11-20T01:40:00Z",
+      "temperatureC": -7.34,
+      "humidityPct": 62.3,
+      "pressureHpa": 1008.5,
+      "windMs": 12.9,
+      "batteryV": 3.89
+    },
+    {
+      "t": "2026-11-20T01:50:00Z",
+      "temperatureC": -13.4,
+      "humidityPct": 93.9,
+      "pressureHpa": 988.9,
+      "windMs": 11.8,
+      "batteryV": 4.06
+    },
+    {
+      "t": "2026-11-20T02:00:00Z",
+      "temperatureC": 2.52,
+      "humidityPct": 94.2,
+      "pressureHpa": 1015.2,
+      "windMs": 6.1,
+      "batteryV": 3.41
+    },
+    {
+      "t": "2026-11-20T02:10:00Z",
+      "temperatureC": -1.42,
+      "humidityPct": 67.9,
+      "pressureHpa": 1010.7,
+      "windMs": 17.4,
+      "batteryV": 4.18
+    },
+    {
+      "t": "2026-11-20T02:20:00Z",
+      "temperatureC": -1.23,
+      "humidityPct": 91.2,
+      "pressureHpa": 1011.4,
+      "windMs": 17.5,
+      "batteryV": 3.53
+    },
+    {
+      "t": "2026-11-20T02:30:00Z",
+      "temperatureC": -4.71,
+      "humidityPct": 73.4,
+      "pressureHpa": 979.2,
+      "windMs": 17.1,
+      "batteryV": 3.42
+    },
+    {
+      "t": "2026-11-20T02:40:00Z",
+      "temperatureC": -4.9,
+      "humidityPct": 77.7,
+      "pressureHpa": 987.3,
+      "windMs": 16.4,
+      "batteryV": 3.84
+    },
+    {
+      "t": "2026-11-20T02:50:00Z",
+      "temperatureC": 1.94,
+      "humidityPct": 63.7,
+      "pressureHpa": 1026.3,
+      "windMs": 20.9,
+      "batteryV": 3.54
+    },
+    {
+      "t": "2026-11-20T03:00:00Z",
+      "temperatureC": 1.68,
+      "humidityPct": 77.1,
+      "pressureHpa": 1030.3,
+      "windMs": 2.9,
+      "batteryV": 4.08
+    },
+    {
+      "t": "2026-11-20T03:10:00Z",
+      "temperatureC": -13.06,
+      "humidityPct": 62.0,
+      "pressureHpa": 982.2,
+      "windMs": 15.9,
+      "batteryV": 3.63
+    },
+    {
+      "t": "2026-11-20T03:20:00Z",
+      "temperatureC": -8.48,
+      "humidityPct": 70.9,
+      "pressureHpa": 1015.8,
+      "windMs": 4.0,
+      "batteryV": 3.94
+    },
+    {
+      "t": "2026-11-20T03:30:00Z",
+      "temperatureC": -11.71,
+      "humidityPct": 82.4,
+      "pressureHpa": 1014.8,
+      "windMs": 2.1,
+      "batteryV": 3.95
+    },
+    {
+      "t": "2026-11-20T03:40:00Z",
+      "temperatureC": -9.28,
+      "humidityPct": 58.0,
+      "pressureHpa": 1025.8,
+      "windMs": 19.9,
+      "batteryV": 3.63
+    },
+    {
+      "t": "2026-11-20T03:50:00Z",
+      "temperatureC": -1.02,
+      "humidityPct": 59.2,
+      "pressureHpa": 1030.6,
+      "windMs": 16.9,
+      "batteryV": 3.62
+    },
+    {
+      "t": "2026-11-20T04:00:00Z",
+      "temperatureC": -2.15,
+      "humidityPct": 89.6,
+      "pressureHpa": 977.7,
+      "windMs": 10.6,
+      "batteryV": 3.86
+    },
+    {
+      "t": "2026-11-20T04:10:00Z",
+      "temperatureC": -7.26,
+      "humidityPct": 63.7,
+      "pressureHpa": 998.8,
+      "windMs": 20.3,
+      "batteryV": 3.63
+    },
+    {
+      "t": "2026-11-20T04:20:00Z",
+      "temperatureC": -2.27,
+      "humidityPct": 84.8,
+      "pressureHpa": 988.9,
+      "windMs": 4.5,
+      "batteryV": 3.75
+    },
+    {
+      "t": "2026-11-20T04:30:00Z",
+      "temperatureC": -7.7,
+      "humidityPct": 87.3,
+      "pressureHpa": 1015.7,
+      "windMs": 11.7,
+      "batteryV": 3.82
+    },
+    {
+      "t": "2026-11-20T04:40:00Z",
+      "temperatureC": -0.87,
+      "humidityPct": 91.3,
+      "pressureHpa": 990.2,
+      "windMs": 0.6,
+      "batteryV": 4.13
+    },
+    {
+      "t": "2026-11-20T04:50:00Z",
+      "temperatureC": -13.63,
+      "humidityPct": 55.8,
+      "pressureHpa": 1001.6,
+      "windMs": 16.0,
+      "batteryV": 3.96
+    },
+    {
+      "t": "2026-11-20T05:00:00Z",
+      "temperatureC": -6.4,
+      "humidityPct": 94.5,
+      "pressureHpa": 1007.5,
+      "windMs": 9.0,
+      "batteryV": 3.69
+    },
+    {
+      "t": "2026-11-20T05:10:00Z",
+      "temperatureC": -8.53,
+      "humidityPct": 69.0,
+      "pressureHpa": 982.6,
+      "windMs": 3.1,
+      "batteryV": 3.42
+    },
+    {
+      "t": "2026-11-20T05:20:00Z",
+      "temperatureC": -5.32,
+      "humidityPct": 85.7,
+      "pressureHpa": 1033.3,
+      "windMs": 1.7,
+      "batteryV": 4.15
+    },
+    {
+      "t": "2026-11-20T05:30:00Z",
+      "temperatureC": -8.42,
+      "humidityPct": 94.0,
+      "pressureHpa": 988.8,
+      "windMs": 16.1,
+      "batteryV": 3.93
+    },
+    {
+      "t": "2026-11-20T05:40:00Z",
+      "temperatureC": -6.43,
+      "humidityPct": 91.8,
+      "pressureHpa": 1002.4,
+      "windMs": 13.1,
+      "batteryV": 3.69
+    },
+    {
+      "t": "2026-11-20T05:50:00Z",
+      "temperatureC": 0.67,
+      "humidityPct": 80.0,
+      "pressureHpa": 1023.8,
+      "windMs": 20.5,
+      "batteryV": 3.64
+    },
+    {
+      "t": "2026-11-20T06:00:00Z",
+      "temperatureC": -1.04,
+      "humidityPct": 56.6,
+      "pressureHpa": 979.3,
+      "windMs": 4.7,
+      "batteryV": 3.54
+    },
+    {
+      "t": "2026-11-20T06:10:00Z",
+      "temperatureC": 0.4,
+      "humidityPct": 78.7,
+      "pressureHpa": 999.3,
+      "windMs": 8.8,
+      "batteryV": 4.19
+    },
+    {
+      "t": "2026-11-20T06:20:00Z",
+      "temperatureC": -1.55,
+      "humidityPct": 73.4,
+      "pressureHpa": 976.5,
+      "windMs": 10.8,
+      "batteryV": 3.87
+    },
+    {
+      "t": "2026-11-20T06:30:00Z",
+      "temperatureC": -1.72,
+      "humidityPct": 92.4,
+      "pressureHpa": 1010.5,
+      "windMs": 9.7,
+      "batteryV": 3.43
+    },
+    {
+      "t": "2026-11-20T06:40:00Z",
+      "temperatureC": -7.47,
+      "humidityPct": 66.5,
+      "pressureHpa": 981.5,
+      "windMs": 0.5,
+      "batteryV": 3.54
+    },
+    {
+      "t": "2026-11-20T06:50:00Z",
+      "temperatureC": -0.08,
+      "humidityPct": 73.3,
+      "pressureHpa": 992.0,
+      "windMs": 9.3,
+      "batteryV": 3.89
+    },
+    {
+      "t": "2026-11-20T07:00:00Z",
+      "temperatureC": -4.16,
+      "humidityPct": 84.3,
+      "pressureHpa": 1019.2,
+      "windMs": 5.6,
+      "batteryV": 4.18
+    },
+    {
+      "t": "2026-11-20T07:10:00Z",
+      "temperatureC": -0.52,
+      "humidityPct": 61.2,
+      "pressureHpa": 1016.8,
+      "windMs": 12.1,
+      "batteryV": 3.93
+    },
+    {
+      "t": "2026-11-20T07:20:00Z",
+      "temperatureC": 1.14,
+      "humidityPct": 55.4,
+      "pressureHpa": 999.8,
+      "windMs": 0.9,
+      "batteryV": 3.47
+    },
+    {
+      "t": "2026-11-20T07:30:00Z",
+      "temperatureC": -7.07,
+      "humidityPct": 89.1,
+      "pressureHpa": 1012.7,
+      "windMs": 10.4,
+      "batteryV": 3.54
+    },
+    {
+      "t": "2026-11-20T07:40:00Z",
+      "temperatureC": -7.9,
+      "humidityPct": 70.1,
+      "pressureHpa": 990.7,
+      "windMs": 19.7,
+      "batteryV": 3.94
+    },
+    {
+      "t": "2026-11-20T07:50:00Z",
+      "temperatureC": -11.66,
+      "humidityPct": 81.7,
+      "pressureHpa": 985.9,
+      "windMs": 12.5,
+      "batteryV": 3.7
+    },
+    {
+      "t": "2026-11-20T08:00:00Z",
+      "temperatureC": -2.49,
+      "humidityPct": 71.3,
+      "pressureHpa": 1025.3,
+      "windMs": 4.8,
+      "batteryV": 3.88
+    },
+    {
+      "t": "2026-11-20T08:10:00Z",
+      "temperatureC": -5.3,
+      "humidityPct": 98.2,
+      "pressureHpa": 1003.2,
+      "windMs": 10.0,
+      "batteryV": 4.05
+    },
+    {
+      "t": "2026-11-20T08:20:00Z",
+      "temperatureC": -3.78,
+      "humidityPct": 97.9,
+      "pressureHpa": 977.4,
+      "windMs": 1.3,
+      "batteryV": 4.12
+    },
+    {
+      "t": "2026-11-20T08:30:00Z",
+      "temperatureC": -10.29,
+      "humidityPct": 81.5,
+      "pressureHpa": 1007.1,
+      "windMs": 16.7,
+      "batteryV": 3.67
+    },
+    {
+      "t": "2026-11-20T08:40:00Z",
+      "temperatureC": -11.11,
+      "humidityPct": 97.3,
+      "pressureHpa": 1022.8,
+      "windMs": 4.1,
+      "batteryV": 3.56
+    },
+    {
+      "t": "2026-11-20T08:50:00Z",
+      "temperatureC": -12.21,
+      "humidityPct": 95.9,
+      "pressureHpa": 1003.6,
+      "windMs": 13.8,
+      "batteryV": 3.74
+    },
+    {
+      "t": "2026-11-20T09:00:00Z",
+      "temperatureC": 2.65,
+      "humidityPct": 95.2,
+      "pressureHpa": 1030.7,
+      "windMs": 10.6,
+      "batteryV": 3.41
+    },
+    {
+      "t": "2026-11-20T09:10:00Z",
+      "temperatureC": -9.75,
+      "humidityPct": 71.0,
+      "pressureHpa": 985.5,
+      "windMs": 12.5,
+      "batteryV": 4.03
+    },
+    {
+      "t": "2026-11-20T09:20:00Z",
+      "temperatureC": 0.4,
+      "humidityPct": 67.7,
+      "pressureHpa": 1023.8,
+      "windMs": 6.2,
+      "batteryV": 3.69
+    },
+    {
+      "t": "2026-11-20T09:30:00Z",
+      "temperatureC": -13.43,
+      "humidityPct": 57.9,
+      "pressureHpa": 1012.7,
+      "windMs": 14.2,
+      "batteryV": 4.02
+    },
+    {
+      "t": "2026-11-20T09:40:00Z",
+      "temperatureC": 0.18,
+      "humidityPct": 93.4,
+      "pressureHpa": 975.1,
+      "windMs": 14.9,
+      "batteryV": 3.9
+    },
+    {
+      "t": "2026-11-20T09:50:00Z",
+      "temperatureC": -10.77,
+      "humidityPct": 95.6,
+      "pressureHpa": 977.6,
+      "windMs": 2.1,
+      "batteryV": 3.72
+    },
+    {
+      "t": "2026-11-20T10:00:00Z",
+      "temperatureC": 1.95,
+      "humidityPct": 62.6,
+      "pressureHpa": 987.1,
+      "windMs": 6.8,
+      "batteryV": 3.62
+    },
+    {
+      "t": "2026-11-20T10:10:00Z",
+      "temperatureC": -8.33,
+      "humidityPct": 68.0,
+      "pressureHpa": 980.3,
+      "windMs": 15.1,
+      "batteryV": 4.05
+    },
+    {
+      "t": "2026-11-20T10:20:00Z",
+      "temperatureC": -13.77,
+      "humidityPct": 82.0,
+      "pressureHpa": 990.9,
+      "windMs": 15.1,
+      "batteryV": 3.5
+    },
+    {
+      "t": "2026-11-20T10:30:00Z",
+      "temperatureC": -4.72,
+      "humidityPct": 82.0,
+      "pressureHpa": 975.8,
+      "windMs": 10.9,
+      "batteryV": 4.01
+    },
+    {
+      "t": "2026-11-20T10:40:00Z",
+      "temperatureC": -3.15,
+      "humidityPct": 62.7,
+      "pressureHpa": 1014.3,
+      "windMs": 3.9,
+      "batteryV": 3.66
+    },
+    {
+      "t": "2026-11-20T10:50:00Z",
+      "temperatureC": -10.76,
+      "humidityPct": 87.7,
+      "pressureHpa": 1023.4,
+      "windMs": 12.8,
+      "batteryV": 4.02
+    },
+    {
+      "t": "2026-11-20T11:00:00Z",
+      "temperatureC": -11.3,
+      "humidityPct": 62.7,
+      "pressureHpa": 1022.6,
+      "windMs": 3.3,
+      "batteryV": 4.0
+    },
+    {
+      "t": "2026-11-20T11:10:00Z",
+      "temperatureC": -10.35,
+      "humidityPct": 94.7,
+      "pressureHpa": 1032.4,
+      "windMs": 18.6,
+      "batteryV": 4.06
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "source": "nattviken-maintenance",
+  "host": "aix-pro",
+  "format": "json-lines",
+  "from": "2026-05-08T11:22:00Z",
+  "to": "2026-05-22T15:29:00Z",
+  "type": "log-maintenance-xs",
+  "entries": [
+    {
+      "ts": "2026-09-14T02:09:00Z",
+      "level": "DEBUG",
+      "actor": "Maria Svensson",
+      "message": "Planering projekt kvalitet leverans ersätter åtgärd ingår förslag rapport.",
+      "durationMs": 1289,
+      "correlationId": "e70a90c2bbad7cd7"
+    }
+  ]
+}

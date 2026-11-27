@@ -1,0 +1,42 @@
+{
+  "source": "nattviken-temperature",
+  "host": "aix-pro",
+  "format": "json-lines",
+  "from": "2026-10-01T07:28:00Z",
+  "to": "2026-02-07T14:41:00Z",
+  "type": "log-temperature-s",
+  "entries": [
+    {
+      "ts": "2026-06-22T01:15:00Z",
+      "level": "WARN",
+      "actor": "cron",
+      "message": "Åtgärd status resurser avstämning resurser underlag.",
+      "durationMs": 2138,
+      "correlationId": "f1092427daa6cc67"
+    },
+    {
+      "ts": "2026-11-19T00:34:00Z",
+      "level": "INFO",
+      "actor": "system",
+      "message": "Leverans rapport åtgärd tidplan granskning förvaring leverans.",
+      "durationMs": 478,
+      "correlationId": "418ad2ad6534b960"
+    },
+    {
+      "ts": "2026-03-15T22:54:00Z",
+      "level": "DEBUG",
+      "actor": "Sixten Gustafsson",
+      "message": "Underlag användning planering projekt undantag kommentar rapport ingår.",
+      "durationMs": 22,
+      "correlationId": "f5c0c4de4e2e7674"
+    },
+    {
+      "ts": "2026-01-03T14:52:00Z",
+      "level": "INFO",
+      "actor": "cron",
+      "message": "Avstämning användning kvalitet användning sammanfattning.",
+      "durationMs": 945,
+      "correlationId": "e6826bd9f4b63f40"
+    }
+  ]
+}

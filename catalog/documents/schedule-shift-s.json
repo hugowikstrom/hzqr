@@ -1,0 +1,66 @@
+{
+  "scheduleFor": "shift",
+  "owner": "Nattviken",
+  "timezone": "Europe/Stockholm",
+  "week": 16,
+  "published": "2026-05-25",
+  "type": "schedule-shift-s",
+  "slots": [
+    {
+      "day": "lör",
+      "start": "22:30",
+      "end": "18:15",
+      "title": "Pass",
+      "resource": "Sal A",
+      "staff": null
+    },
+    {
+      "day": "sön",
+      "start": "13:15",
+      "end": "19:30",
+      "title": "Lektion",
+      "resource": "Spår 2",
+      "staff": "Hugo Karlsson"
+    },
+    {
+      "day": "tis",
+      "start": "10:15",
+      "end": "06:00",
+      "title": "Pass",
+      "resource": "Kaj 1",
+      "staff": "Maria Pettersson"
+    },
+    {
+      "day": "lör",
+      "start": "18:30",
+      "end": "14:00",
+      "title": "Service",
+      "resource": "Spår 2",
+      "staff": "Ingrid Lindgren"
+    },
+    {
+      "day": "lör",
+      "start": "13:00",
+      "end": "09:30",
+      "title": "Service",
+      "resource": "Sal A",
+      "staff": "Eva Nilsson"
+    },
+    {
+      "day": "fre",
+      "start": "21:30",
+      "end": "18:15",
+      "title": "Lektion",
+      "resource": "Kaj 1",
+      "staff": null
+    },
+    {
+      "day": "lör",
+      "start": "08:45",
+      "end": "15:00",
+      "title": "Service",
+      "resource": "Studio",
+      "staff": null
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "certificateId": "CERT-77195",
+  "kind": "calibration",
+  "subject": {
+    "name": "Nils Svensson",
+    "personalReference": "PN-5591"
+  },
+  "issuer": {
+    "name": "Nattviken Certifiering AB",
+    "accreditation": "SWEDAC 1234"
+  },
+  "issued": "2026-09-09",
+  "expires": "2029-01-26",
+  "signature": "936d2f19ae0532d330b6402c6a4b75ff",
+  "type": "certificate-calibration-s",
+  "attestations": [
+    {
+      "clause": 1,
+      "standard": "EN 82269:2016",
+      "statement": "Avstämning underlag planering uppföljning underlag förslag projekt underlag avstämning gäller rapport giltig.",
+      "result": "godkänd",
+      "verifiedBy": "Gustav Svensson"
+    },
+    {
+      "clause": 2,
+      "standard": "SS-EN 22414:2014",
+      "statement": "Ingår arbete ansvarig villkor projekt ingår sammanfattning giltig ingår omfattar tillsammans underlag granskning villkor förvaring resurser status.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Alva Karlsson"
+    },
+    {
+      "clause": 3,
+      "standard": "SS-EN 54535:2018",
+      "statement": "Giltig ersätter förvaring uppföljning åtgärd bilaga gäller granskning giltig undantag förslag omfattar omfattar ersätter.",
+      "result": "godkänd",
+      "verifiedBy": "Erik Persson"
+    }
+  ]
+}
