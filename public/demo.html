@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hzQR — demo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1><span class="hz">hz</span>QR <span class="demo-tag">demo</span></h1>
+  <p class="under">35 kilobyte JSON in — en enda skanningsbar QR-kod ut. Allt
+  nedan körs live mot servern, ingenting är förinspelat.</p>
+</header>
+
+<div class="rad">
+  <button id="kor-knapp" class="primar">Kör demon</button>
+  <a class="knappa" href="/">Till verktyget</a>
+</div>
+<div id="demo-fel" class="fel" hidden></div>
+
+<main id="steg-lista">
+
+<section class="steg" id="steg-1" hidden>
+  <h2><span class="stegnr">1</span> Datat</h2>
+  <p class="berattelse">Utgångspunkten: en orderlista i JSON på
+  <strong id="s1-byte"></strong> — alldeles för stor för en QR-kod, som rymmer
+  max ~3 kilobyte. Så här ser den ut:</p>
+  <pre id="s1-utdrag"></pre>
+</section>
+
+<section class="steg" id="steg-2" hidden>
+  <h2><span class="stegnr">2</span> Analysen</h2>
+  <p class="berattelse">Servern mäter datat statistiskt och provtrycker varje
+  distributionssätt på riktigt — payloaden byggs och QR-kodaren tillfrågas:</p>
+  <p id="s2-matt" class="not"></p>
+  <table id="s2-tabell">
+    <thead><tr><th>Alternativ</th><th>Payload</th><th>Ryms i en QR?</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <p class="berattelse" id="s2-slutsats"></p>
+</section>
+
+<section class="steg" id="steg-3" hidden>
+  <h2><span class="stegnr">3</span> QR-koden</h2>
+  <p class="berattelse" id="s3-berattelse"></p>
+  <div class="demo-kedja" id="s3-kedja"></div>
+  <img id="s3-qr" alt="QR-kod med hela orderlistan">
+  <p class="not">Skanna den med mobilen — texten som kommer ut klistras in på
+  <a href="/d">avkodningssidan</a>. Eller låt demon göra det själv:</p>
+</section>
+
+<section class="steg" id="steg-4" hidden>
+  <h2><span class="stegnr">4</span> Tillbaka till JSON</h2>
+  <p class="berattelse">Payloaden ur QR-koden skickas till avkodaren, som läser
+  typheadern, hämtar profilens ordbok och schema från servern och packar upp:</p>
+  <p id="s4-resultat"></p>
+  <pre id="s4-utdrag"></pre>
+</section>
+
+<section class="steg" id="steg-5" hidden>
+  <h2><span class="stegnr">5</span> Det var demon</h2>
+  <p class="berattelse">Receptet: nycklar och kända värden skickas aldrig
+  (schemakodning), resten komprimeras med brotli mot en ordbok byggd av
+  exempelfiler, och packas som Base45 i QR-kodens alfanumeriska läge — samma
+  grundidé som EU:s covidbevis, fast hårdare packat. Prova med egen data i
+  <a href="/">verktyget</a>: klistra in, tryck Analysera, välj typ.</p>
+  <div class="rad"><button id="igen-knapp" class="knappa">Kör igen</button></div>
+</section>
+
+</main>
+
+<footer>
+  <p>Demodata: syntetisk orderlista, 49 ordrar. Profilen är byggd av 24
+  systerfiler i samma format.</p>
+</footer>
+
+<script src="demo.js"></script>
+</body>
+</html>

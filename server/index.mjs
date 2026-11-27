@@ -115,7 +115,9 @@ async function byggPayload({ typ, objekt, text, kodek, profilId, lage }) {
     }
     case "profil": {
       const { id, meta, ordbokVag, jsKod } = lasProfil(profilId);
-      const buf = await transformera(objekt, meta, jsKod);
+      const buf = await transformera(objekt, meta, jsKod).catch((e) => {
+        throw new FelMedStatus(400, `Profilen ${id} passar inte datat: ${e.message}`);
+      });
       const pressad = await packa(buf, meta.kodek, ordbokVag);
       return { payload: `HZ1:R${meta.kodek}${id}:${base45Koda(pressad)}`,
                pressadByte: pressad.length, profil: id };
@@ -313,6 +315,7 @@ const server = http.createServer(async (req, res) => {
     if (req.method === "GET" || req.method === "HEAD") {
       let fil = vag;
       if (fil === "/" || fil.toLowerCase() === "/d") fil = "/index.html";
+      if (fil.toLowerCase() === "/demo") fil = "/demo.html";
       if (!/^\/[a-z0-9._-]+$/i.test(fil)) { res.writeHead(404); return res.end("finns inte"); }
       try {
         const data = readFileSync(path.join(PUBLIK, fil));

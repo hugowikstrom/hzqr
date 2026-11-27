@@ -1,0 +1,2246 @@
+{
+  "schemaVersion": "1.2",
+  "exportedBy": "hzqr-demo",
+  "records": [
+    {
+      "orderId": "ORD-2026-100000",
+      "customer": {
+        "name": "Elin Olsson",
+        "city": "Sundsvall",
+        "customerNumber": 88569
+      },
+      "status": "confirmed",
+      "createdAt": "2026-04-08T04:48:00Z",
+      "lines": [
+        {
+          "sku": "SKU-5114",
+          "description": "spännband",
+          "quantity": 136,
+          "unitPriceSek": 342.47
+        }
+      ],
+      "totalSek": 10795.65,
+      "priority": false
+    },
+    {
+      "orderId": "ORD-2026-100001",
+      "customer": {
+        "name": "Eva Olsson",
+        "city": "Kramfors",
+        "customerNumber": 90375
+      },
+      "status": "cancelled",
+      "createdAt": "2026-04-26T11:52:00Z",
+      "lines": [
+        {
+          "sku": "SKU-4483",
+          "description": "mutter M8",
+          "quantity": 119,
+          "unitPriceSek": 330.62
+        },
+        {
+          "sku": "SKU-6551",
+          "description": "bricka 12mm",
+          "quantity": 184,
+          "unitPriceSek": 264.83
+        },
+        {
+          "sku": "SKU-2438",
+          "description": "karbinhake",
+          "quantity": 81,
+          "unitPriceSek": 201.91
+        },
+        {
+          "sku": "SKU-5413",
+          "description": "vajerlås",
+          "quantity": 2,
+          "unitPriceSek": 213.18
+        }
+      ],
+      "totalSek": 7282.5,
+      "priority": true
+    },
+    {
+      "orderId": "ORD-2026-100002",
+      "customer": {
+        "name": "Linnea Svensson",
+        "city": "Sundsvall",
+        "customerNumber": 89365
+      },
+      "status": "delivered",
+      "createdAt": "2026-01-12T04:13:00Z",
+      "lines": [
+        {
+          "sku": "SKU-8237",
+          "description": "lyftögla",
+          "quantity": 46,
+          "unitPriceSek": 472.01
+        },
+        {
+          "sku": "SKU-3883",
+          "description": "skruv M6",
+          "quantity": 29,
+          "unitPriceSek": 12.63
+        }
+      ],
+      "totalSek": 9500.85,
+      "priority": false
+    },
+    {
+      "orderId": "ORD-2026-100003",
+      "customer": {
+        "name": "Maria Olsson",
+        "city": "Kramfors",
+        "customerNumber": 21274
+      },
+      "status": "confirmed",
+      "createdAt": "2026-05-20T00:24:00Z",
+      "lines": [
+        {
+          "sku": "SKU-3225",
+          "description": "vajerlås",
+          "quantity": 104,
+          "unitPriceSek": 101.2
+        },
+        {
+          "sku": "SKU-1907",
+          "description": "vinkeljärn",
+          "quantity": 114,
+          "unitPriceSek": 129.53
+        },
+        {
+          "sku": "SKU-7620",
+          "description": "mutter M8",
+          "quantity": 91,
+          "unitPriceSek": 470.73
+        }
+      ],
+      "totalSek": 9549.06,
+      "priority": true
+    },
+    {
+      "orderId": "ORD-2026-100004",
+      "customer": {
+        "name": "Karin Jonsson",
+        "city": "Timrå",
+        "customerNumber": 88599
+      },
+      "status": "confirmed",
+      "createdAt": "2026-10-14T03:06:00Z",
+      "lines": [
+        {
+          "sku": "SKU-3353",
+          "description": "träskruv 4x40",
+          "quantity": 45,
+          "unitPriceSek": 495.57
+        }
+      ],
+      "totalSek": 8227.0,
+      "priority": true
+    },
+    {
+      "orderId": "ORD-2026-100005",
+      "customer": {
+        "name": "Hugo Larsson",
+        "city": "Timrå",
+        "customerNumber": 75422
+      },
+      "status": "confirmed",
+      "createdAt": "2026-05-04T11:11:00Z",
+      "lines": [
+        {
+          "sku": "SKU-9212",
+          "description": "träskruv 4x40",
+          "quantity": 3,
+          "unitPriceSek": 293.26
+        }
+      ],
+      "totalSek": 1001.17,
+      "priority": true
+    },
+    {
+      "orderId": "ORD-2026-100006",
+      "customer": {
+        "name": "Elin Olsson",
+        "city": "Umeå",
+        "customerNumber": 62351
+      },
+      "status": "delivered",
+      "createdAt": "2026-07-27T11:34:00Z",
+      "lines": [
+        {
+          "sku": "SKU-3969",
+          "description": "skruv M6",
+          "quantity": 96,
+          "unitPriceSek": 361.11
+        }
+      ],
+      "totalSek": 8001.67,
+      "priority": false
+    },
+    {
+      "orderId": "ORD-2026-100007",
+      "customer": {
+        "name": "Per Eriksson",
+        "city": "Timrå",
+        "customerNumber": 95764
+      },
+      "status": "confirmed",
+      "createdAt": "2026-11-24T09:06:00Z",
+      "lines": [
+        {
+          "sku": "SKU-4581",
+          "description": "vinkeljärn",
+          "quantity": 99,
+          "unitPriceSek": 148.89
+        },
+        {
+          "sku": "SKU-2312",
+          "description": "karbinhake",
+          "quantity": 108,
+          "unitPriceSek": 481.94
+        },
+        {
+          "sku": "SKU-5197",
+          "description": "bricka 12mm",
+          "quantity": 129,
+          "unitPriceSek": 147.22
+        }
+      ],
+      "totalSek": 13711.92,
+      "priority": false
+    },
+    {
+      "orderId": "ORD-2026-100008",
+      "customer": {
+        "name": "Axel Svensson",
+        "city": "Sundsvall",
+        "customerNumber": 43663
+      },
+      "status": "delivered",
+      "createdAt": "2026-05-14T21:52:00Z",
+      "lines": [
+        {
+          "sku": "SKU-5625",
+          "description": "spännband",
+          "quantity": 174,
+          "unitPriceSek": 339.5
+        },
+        {
+          "sku": "SKU-8209",
+          "description": "vinkeljärn",
+          "quantity": 98,
+          "unitPriceSek": 169.09
+        }
+      ],
+      "totalSek": 3993.26,
+      "priority": true
+    },
+    {
+      "orderId": "ORD-2026-100009",
+      "customer": {
+        "name": "Olof Jonsson",
+        "city": "Umeå",
+        "customerNumber": 35333
+      },
+      "status": "confirmed",
+      "createdAt": "2026-11-09T21:26:00Z",
+      "lines": [
+        {
+          "sku": "SKU-7688",
+          "description": "distans 10mm",
+          "quantity": 169,
+          "unitPriceSek": 200.55
+        },
+        {
+          "sku": "SKU-2840",
+          "description": "vajerlås",
+          "quantity": 137,
+          "unitPriceSek": 102.05
+        }
+      ],
+      "totalSek": 10465.9,
+      "priority": true
+    },
+    {
+      "orderId": "ORD-2026-100010",
+      "customer": {
+        "name": "Astrid Persson",
+        "city": "Sundsvall",
+        "customerNumber": 44590
+      },
+      "status": "delivered",
+      "createdAt": "2026-08-18T16:40:00Z",
+      "lines": [
+        {
+          "sku": "SKU-4281",
+          "description": "skruv M6",
+          "quantity": 27,
+          "unitPriceSek": 403.38
+        },
+        {
+          "sku": "SKU-2238",
+          "description": "lyftögla",
+          "quantity": 9,
+          "unitPriceSek": 480.61
+        },
+        {
+          "sku": "SKU-7828",
+          "description": "träskruv 4x40",
+          "quantity": 95,
+          "unitPriceSek": 485.43
+        }
+      ],
+      "totalSek": 12546.67,
+      "priority": false
+    },
+    {
+      "orderId": "ORD-2026-100011",
+      "customer": {
+        "name": "Eva Johansson",
+        "city": "Timrå",
+        "customerNumber": 61729
+      },
+      "status": "delivered",
+      "createdAt": "2026-03-09T14:21:00Z",
+      "lines": [
+        {
+          "sku": "SKU-3140",
+          "description": "karbinhake",
+          "quantity": 178,
+          "unitPriceSek": 351.22
+        },
+        {
+          "sku": "SKU-7851",
+          "description": "vajerlås",
+          "quantity": 184,
+          "unitPriceSek": 90.24
+        }
+      ],
+      "totalSek": 5040.85,
+      "priority": false
+    },
+    {
+      "orderId": "ORD-2026-100012",
+      "customer": {
+        "name": "Linnea Gustafsson",
+        "city": "Timrå",
+        "customerNumber": 60155
+      },
+      "status": "confirmed",
+      "createdAt": "2026-08-19T20:56:00Z",
+      "lines": [
+        {
+          "sku": "SKU-3776",
+          "description": "bricka 12mm",
+          "quantity": 137,
+          "unitPriceSek": 120.55
+        },
+        {
+          "sku": "SKU-8534",
+          "description": "vajerlås",
+          "quantity": 4,
+          "unitPriceSek": 58.32
+        },
+        {
+          "sku": "SKU-9095",
+          "description": "bricka 12mm",
+          "quantity": 86,
+          "unitPriceSek": 327.94
+        },
+        {
+          "sku": "SKU-1064",
+          "description": "lyftögla",
+          "quantity": 175,
+          "unitPriceSek": 266.97
+        }
+      ],
+      "totalSek": 12688.48,
+      "priority": false
+    },
+    {
+      "orderId": "ORD-2026-100013",
+      "customer": {
+        "name": "Gustav Eriksson",
+        "city": "Sundsvall",
+        "customerNumber": 27845
+      },
+      "status": "cancelled",
+      "createdAt": "2026-01-13T01:03:00Z",
+      "lines": [
+        {
+          "sku": "SKU-9377",
+          "description": "vinkeljärn",
+          "quantity": 143,
+          "unitPriceSek": 378.0
+        },
+        {
+          "sku": "SKU-3597",
+          "description": "karbinhake",
+          "quantity": 15,
+          "unitPriceSek": 348.07
+        },
+        {
+          "sku": "SKU-7843",
+          "description": "vinkeljärn",
+          "quantity": 49,
+          "unitPriceSek": 59.47
+        }
+      ],
+      "totalSek": 3478.15,
+      "priority": false
+    },
+    {
+      "orderId": "ORD-2026-100014",
+      "customer": {
+        "name": "Olof Johansson",
+        "city": "Sollefteå",
+        "customerNumber": 35983
+      },
+      "status": "cancelled",
+      "createdAt": "2026-03-23T11:41:00Z",
+      "lines": [
+        {
+          "sku": "SKU-2860",
+          "description": "mutter M8",
+          "quantity": 36,
+          "unitPriceSek": 75.95
+        }
+      ],
+      "totalSek": 1775.84,
+      "priority": false
+    },
+    {
+      "orderId": "ORD-2026-100015",
+      "customer": {
+        "name": "Johan Larsson",
+        "city": "Timrå",
+        "customerNumber": 40350
+      },
+      "status": "cancelled",
+      "createdAt": "2026-10-25T19:10:00Z",
+      "lines": [
+        {
+          "sku": "SKU-1865",
+          "description": "distans 10mm",
+          "quantity": 161,
+          "unitPriceSek": 218.63
+        },
+        {
+          "sku": "SKU-6037",
+          "description": "mutter M8",
+          "quantity": 190,
+          "unitPriceSek": 56.46
+        },
+        {
+          "sku": "SKU-9135",
+          "description": "vajerlås",
+          "quantity": 188,
+          "unitPriceSek": 464.97
+        }
+      ],
+      "totalSek": 4660.33,
+      "priority": true
+    },
+    {
+      "orderId": "ORD-2026-100016",
+      "customer": {
+        "name": "Per Gustafsson",
+        "city": "Örnsköldsvik",
+        "customerNumber": 88965
+      },
+      "status": "pending",
+      "createdAt": "2026-03-27T05:49:00Z",
+      "lines": [
+        {
+          "sku": "SKU-7113",
+          "description": "träskruv 4x40",
+          "quantity": 81,
+          "unitPriceSek": 295.06
+        },
+        {
+          "sku": "SKU-7496",
+          "description": "skruv M6",
+          "quantity": 77,
+          "unitPriceSek": 474.35
+        },
+        {
+          "sku": "SKU-3174",
+          "description": "skruv M6",
+          "quantity": 74,
+          "unitPriceSek": 405.03
+        },
+        {
+          "sku": "SKU-5845",
+          "description": "träskruv 4x40",
+          "quantity": 32,
+          "unitPriceSek": 246.73
+        }
+      ],
+      "totalSek": 16042.3,
+      "priority": true
+    },
+    {
+      "orderId": "ORD-2026-100017",
+      "customer": {
+        "name": "Olof Karlsson",
+        "city": "Sollefteå",
+        "customerNumber": 99594
+      },
+      "status": "shipped",
+      "createdAt": "2026-06-22T10:51:00Z",
+      "lines": [
+        {
+          "sku": "SKU-7171",
+          "description": "träskruv 4x40",
+          "quantity": 157,
+          "unitPriceSek": 114.09
+        }
+      ],
+      "totalSek": 3057.41,
+      "priority": true
+    },
+    {
+      "orderId": "ORD-2026-100018",
+      "customer": {
+        "name": "Nils Jonsson",
+        "city": "Örnsköldsvik",
+        "customerNumber": 64932
+      },
+      "status": "cancelled",
+      "createdAt": "2026-12-25T07:11:00Z",
+      "lines": [
+        {
+          "sku": "SKU-1894",
+          "description": "vinkeljärn",
+          "quantity": 62,
+          "unitPriceSek": 324.26
+        },
+        {
+          "sku": "SKU-3684",
+          "description": "lyftögla",
+          "quantity": 25,
+          "unitPriceSek": 217.92
+        },
+        {
+          "sku": "SKU-1470",
+          "description": "vinkeljärn",
+          "quantity": 34,
+          "unitPriceSek": 450.38
+        },
+        {
+          "sku": "SKU-3944",
+          "description": "träskruv 4x40",
+          "quantity": 16,
+          "unitPriceSek": 494.61
+        }
+      ],
+      "totalSek": 5129.25,
+      "priority": false
+    },
+    {
+      "orderId": "ORD-2026-100019",
+      "customer": {
+        "name": "Karin Andersson",
+        "city": "Kramfors",
+        "customerNumber": 14666
+      },
+      "status": "cancelled",
+      "createdAt": "2026-07-15T02:10:00Z",
+      "lines": [
+        {
+          "sku": "SKU-6592",
+          "description": "spännband",
+          "quantity": 34,
+          "unitPriceSek": 239.61
+        },
+        {
+          "sku": "SKU-2490",
+          "description": "distans 10mm",
+          "quantity": 129,
+          "unitPriceSek": 80.78
+        }
+      ],
+      "totalSek": 14686.01,
+      "priority": false
+    },
+    {
+      "orderId": "ORD-2026-100020",
+      "customer": {
+        "name": "Eva Jonsson",
+        "city": "Timrå",
+        "customerNumber": 23167
+      },
+      "status": "delivered",
+      "createdAt": "2026-10-07T05:08:00Z",
+      "lines": [
+        {
+          "sku": "SKU-5070",
+          "description": "mutter M8",
+          "quantity": 176,
+          "unitPriceSek": 129.01
+        },
+        {
+          "sku": "SKU-9451",
+          "description": "vajerlås",
+          "quantity": 140,
+          "unitPriceSek": 39.55
+        },
+        {
+          "sku": "SKU-4940",
+          "description": "vajerlås",
+          "quantity": 59,
+          "unitPriceSek": 343.86
+        },
+        {
+          "sku": "SKU-7897",
+          "description": "spännband",
+          "quantity": 135,
+          "unitPriceSek": 281.14
+        }
+      ],
+      "totalSek": 4870.36,
+      "priority": false
+    },
+    {
+      "orderId": "ORD-2026-100021",
+      "customer": {
+        "name": "Signe Larsson",
+        "city": "Örnsköldsvik",
+        "customerNumber": 34784
+      },
+      "status": "pending",
+      "createdAt": "2026-11-01T01:27:00Z",
+      "lines": [
+        {
+          "sku": "SKU-6164",
+          "description": "vinkeljärn",
+          "quantity": 13,
+          "unitPriceSek": 331.86
+        }
+      ],
+      "totalSek": 3743.09,
+      "priority": false
+    },
+    {
+      "orderId": "ORD-2026-100022",
+      "customer": {
+        "name": "Anna Gustafsson",
+        "city": "Sollefteå",
+        "customerNumber": 48709
+      },
+      "status": "confirmed",
+      "createdAt": "2026-12-12T03:10:00Z",
+      "lines": [
+        {
+          "sku": "SKU-7377",
+          "description": "mutter M8",
+          "quantity": 179,
+          "unitPriceSek": 153.22
+        },
+        {
+          "sku": "SKU-5266",
+          "description": "vinkeljärn",
+          "quantity": 116,
+          "unitPriceSek": 28.82
+        },
+        {
+          "sku": "SKU-1445",
+          "description": "distans 10mm",
+          "quantity": 60,
+          "unitPriceSek": 71.43
+        }
+      ],
+      "totalSek": 1612.48,
+      "priority": false
+    },
+    {
+      "orderId": "ORD-2026-100023",
+      "customer": {
+        "name": "Anna Larsson",
+        "city": "Umeå",
+        "customerNumber": 59186
+      },
+      "status": "confirmed",
+      "createdAt": "2026-09-05T02:01:00Z",
+      "lines": [
+        {
+          "sku": "SKU-3882",
+          "description": "vinkeljärn",
+          "quantity": 57,
+          "unitPriceSek": 172.44
+        }
+      ],
+      "totalSek": 5155.59,
+      "priority": true
+    },
+    {
+      "orderId": "ORD-2026-100024",
+      "customer": {
+        "name": "Anna Olsson",
+        "city": "Härnösand",
+        "customerNumber": 96178
+      },
+      "status": "delivered",
+      "createdAt": "2026-02-23T23:23:00Z",
+      "lines": [
+        {
+          "sku": "SKU-7942",
+          "description": "vajerlås",
+          "quantity": 97,
+          "unitPriceSek": 384.07
+        },
+        {
+          "sku": "SKU-5306",
+          "description": "distans 10mm",
+          "quantity": 183,
+          "unitPriceSek": 173.09
+        },
+        {
+          "sku": "SKU-2911",
+          "description": "träskruv 4x40",
+          "quantity": 136,
+          "unitPriceSek": 122.49
+        },
+        {
+          "sku": "SKU-1544",
+          "description": "vinkeljärn",
+          "quantity": 69,
+          "unitPriceSek": 163.71
+        }
+      ],
+      "totalSek": 2094.25,
+      "priority": false
+    },
+    {
+      "orderId": "ORD-2026-100025",
+      "customer": {
+        "name": "Emil Gustafsson",
+        "city": "Sundsvall",
+        "customerNumber": 37871
+      },
+      "status": "delivered",
+      "createdAt": "2026-11-15T16:01:00Z",
+      "lines": [
+        {
+          "sku": "SKU-2271",
+          "description": "spännband",
+          "quantity": 32,
+          "unitPriceSek": 369.12
+        },
+        {
+          "sku": "SKU-5625",
+          "description": "karbinhake",
+          "quantity": 196,
+          "unitPriceSek": 470.98
+        },
+        {
+          "sku": "SKU-8234",
+          "description": "spännband",
+          "quantity": 194,
+          "unitPriceSek": 161.13
+        }
+      ],
+      "totalSek": 19927.63,
+      "priority": true
+    },
+    {
+      "orderId": "ORD-2026-100026",
+      "customer": {
+        "name": "Nils Olsson",
+        "city": "Timrå",
+        "customerNumber": 37317
+      },
+      "status": "pending",
+      "createdAt": "2026-10-09T14:47:00Z",
+      "lines": [
+        {
+          "sku": "SKU-6545",
+          "description": "lyftögla",
+          "quantity": 22,
+          "unitPriceSek": 348.57
+        },
+        {
+          "sku": "SKU-1779",
+          "description": "lyftögla",
+          "quantity": 22,
+          "unitPriceSek": 317.49
+        },
+        {
+          "sku": "SKU-7717",
+          "description": "vinkeljärn",
+          "quantity": 109,
+          "unitPriceSek": 441.71
+        },
+        {
+          "sku": "SKU-1290",
+          "description": "skruv M6",
+          "quantity": 32,
+          "unitPriceSek": 399.87
+        }
+      ],
+      "totalSek": 4400.45,
+      "priority": true
+    },
+    {
+      "orderId": "ORD-2026-100027",
+      "customer": {
+        "name": "Anna Olsson",
+        "city": "Timrå",
+        "customerNumber": 47602
+      },
+      "status": "confirmed",
+      "createdAt": "2026-03-27T22:18:00Z",
+      "lines": [
+        {
+          "sku": "SKU-7805",
+          "description": "bricka 12mm",
+          "quantity": 80,
+          "unitPriceSek": 421.11
+        },
+        {
+          "sku": "SKU-7858",
+          "description": "spännband",
+          "quantity": 162,
+          "unitPriceSek": 49.05
+        }
+      ],
+      "totalSek": 5416.15,
+      "priority": false
+    },
+    {
+      "orderId": "ORD-2026-100028",
+      "customer": {
+        "name": "Sara Jonsson",
+        "city": "Sundsvall",
+        "customerNumber": 45930
+      },
+      "status": "pending",
+      "createdAt": "2026-01-24T19:53:00Z",
+      "lines": [
+        {
+          "sku": "SKU-5109",
+          "description": "karbinhake",
+          "quantity": 101,
+          "unitPriceSek": 65.09
+        }
+      ],
+      "totalSek": 5850.61,
+      "priority": false
+    },
+    {
+      "orderId": "ORD-2026-100029",
+      "customer": {
+        "name": "Eva Svensson",
+        "city": "Umeå",
+        "customerNumber": 68704
+      },
+      "status": "shipped",
+      "createdAt": "2026-09-09T20:11:00Z",
+      "lines": [
+        {
+          "sku": "SKU-5640",
+          "description": "mutter M8",
+          "quantity": 49,
+          "unitPriceSek": 165.23
+        },
+        {
+          "sku": "SKU-3109",
+          "description": "vajerlås",
+          "quantity": 59,
+          "unitPriceSek": 307.21
+        },
+        {
+          "sku": "SKU-9454",
+          "description": "bricka 12mm",
+          "quantity": 59,
+          "unitPriceSek": 278.34
+        },
+        {
+          "sku": "SKU-3368",
+          "description": "lyftögla",
+          "quantity": 1,
+          "unitPriceSek": 169.54
+        }
+      ],
+      "totalSek": 15718.84,
+      "priority": false
+    },
+    {
+      "orderId": "ORD-2026-100030",
+      "customer": {
+        "name": "Signe Johansson",
+        "city": "Härnösand",
+        "customerNumber": 65324
+      },
+      "status": "pending",
+      "createdAt": "2026-07-15T03:05:00Z",
+      "lines": [
+        {
+          "sku": "SKU-4196",
+          "description": "bricka 12mm",
+          "quantity": 199,
+          "unitPriceSek": 121.61
+        }
+      ],
+      "totalSek": 3873.76,
+      "priority": true
+    },
+    {
+      "orderId": "ORD-2026-100031",
+      "customer": {
+        "name": "Sara Jonsson",
+        "city": "Umeå",
+        "customerNumber": 32705
+      },
+      "status": "cancelled",
+      "createdAt": "2026-11-21T06:05:00Z",
+      "lines": [
+        {
+          "sku": "SKU-6302",
+          "description": "skruv M6",
+          "quantity": 56,
+          "unitPriceSek": 149.59
+        }
+      ],
+      "totalSek": 6728.82,
+      "priority": true
+    },
+    {
+      "orderId": "ORD-2026-100032",
+      "customer": {
+        "name": "Linnea Pettersson",
+        "city": "Umeå",
+        "customerNumber": 72851
+      },
+      "status": "cancelled",
+      "createdAt": "2026-10-12T06:22:00Z",
+      "lines": [
+        {
+          "sku": "SKU-1704",
+          "description": "distans 10mm",
+          "quantity": 179,
+          "unitPriceSek": 456.42
+        },
+        {
+          "sku": "SKU-4793",
+          "description": "vinkeljärn",
+          "quantity": 161,
+          "unitPriceSek": 262.04
+        }
+      ],
+      "totalSek": 8521.88,
+      "priority": false
+    },
+    {
+      "orderId": "ORD-2026-100033",
+      "customer": {
+        "name": "Johan Gustafsson",
+        "city": "Umeå",
+        "customerNumber": 83057
+      },
+      "status": "confirmed",
+      "createdAt": "2026-12-17T17:19:00Z",
+      "lines": [
+        {
+          "sku": "SKU-1268",
+          "description": "lyftögla",
+          "quantity": 152,
+          "unitPriceSek": 172.68
+        }
+      ],
+      "totalSek": 2609.83,
+      "priority": true
+    },
+    {
+      "orderId": "ORD-2026-100034",
+      "customer": {
+        "name": "Maria Svensson",
+        "city": "Umeå",
+        "customerNumber": 98291
+      },
+      "status": "cancelled",
+      "createdAt": "2026-05-27T11:11:00Z",
+      "lines": [
+        {
+          "sku": "SKU-2646",
+          "description": "vajerlås",
+          "quantity": 76,
+          "unitPriceSek": 17.43
+        },
+        {
+          "sku": "SKU-6622",
+          "description": "spännband",
+          "quantity": 51,
+          "unitPriceSek": 318.22
+        },
+        {
+          "sku": "SKU-1659",
+          "description": "mutter M8",
+          "quantity": 161,
+          "unitPriceSek": 47.14
+        }
+      ],
+      "totalSek": 7850.59,
+      "priority": false
+    },
+    {
+      "orderId": "ORD-2026-100035",
+      "customer": {
+        "name": "Olof Gustafsson",
+        "city": "Kramfors",
+        "customerNumber": 59457
+      },
+      "status": "shipped",
+      "createdAt": "2026-02-07T11:08:00Z",
+      "lines": [
+        {
+          "sku": "SKU-5288",
+          "description": "bricka 12mm",
+          "quantity": 2,
+          "unitPriceSek": 184.5
+        }
+      ],
+      "totalSek": 6302.59,
+      "priority": true
+    },
+    {
+      "orderId": "ORD-2026-100036",
+      "customer": {
+        "name": "Signe Johansson",
+        "city": "Sollefteå",
+        "customerNumber": 97047
+      },
+      "status": "shipped",
+      "createdAt": "2026-05-14T04:08:00Z",
+      "lines": [
+        {
+          "sku": "SKU-5704",
+          "description": "skruv M6",
+          "quantity": 141,
+          "unitPriceSek": 254.42
+        },
+        {
+          "sku": "SKU-5296",
+          "description": "mutter M8",
+          "quantity": 64,
+          "unitPriceSek": 206.24
+        }
+      ],
+      "totalSek": 11070.52,
+      "priority": false
+    },
+    {
+      "orderId": "ORD-2026-100037",
+      "customer": {
+        "name": "Nils Olsson",
+        "city": "Kramfors",
+        "customerNumber": 60318
+      },
+      "status": "pending",
+      "createdAt": "2026-06-01T15:14:00Z",
+      "lines": [
+        {
+          "sku": "SKU-2086",
+          "description": "karbinhake",
+          "quantity": 78,
+          "unitPriceSek": 121.59
+        },
+        {
+          "sku": "SKU-9314",
+          "description": "skruv M6",
+          "quantity": 33,
+          "unitPriceSek": 227.41
+        },
+        {
+          "sku": "SKU-2145",
+          "description": "distans 10mm",
+          "quantity": 144,
+          "unitPriceSek": 478.52
+        },
+        {
+          "sku": "SKU-6820",
+          "description": "vajerlås",
+          "quantity": 11,
+          "unitPriceSek": 33.25
+        }
+      ],
+      "totalSek": 16572.8,
+      "priority": true
+    },
+    {
+      "orderId": "ORD-2026-100038",
+      "customer": {
+        "name": "Linnea Nilsson",
+        "city": "Kramfors",
+        "customerNumber": 78768
+      },
+      "status": "delivered",
+      "createdAt": "2026-08-21T22:00:00Z",
+      "lines": [
+        {
+          "sku": "SKU-1731",
+          "description": "lyftögla",
+          "quantity": 57,
+          "unitPriceSek": 78.68
+        },
+        {
+          "sku": "SKU-8068",
+          "description": "mutter M8",
+          "quantity": 33,
+          "unitPriceSek": 485.18
+        }
+      ],
+      "totalSek": 18339.43,
+      "priority": false
+    },
+    {
+      "orderId": "ORD-2026-100039",
+      "customer": {
+        "name": "Nils Gustafsson",
+        "city": "Härnösand",
+        "customerNumber": 14275
+      },
+      "status": "shipped",
+      "createdAt": "2026-01-21T01:43:00Z",
+      "lines": [
+        {
+          "sku": "SKU-7446",
+          "description": "distans 10mm",
+          "quantity": 195,
+          "unitPriceSek": 249.63
+        },
+        {
+          "sku": "SKU-3231",
+          "description": "träskruv 4x40",
+          "quantity": 147,
+          "unitPriceSek": 174.96
+        }
+      ],
+      "totalSek": 17823.49,
+      "priority": true
+    },
+    {
+      "orderId": "ORD-2026-100040",
+      "customer": {
+        "name": "Ingrid Gustafsson",
+        "city": "Timrå",
+        "customerNumber": 58876
+      },
+      "status": "cancelled",
+      "createdAt": "2026-04-22T13:43:00Z",
+      "lines": [
+        {
+          "sku": "SKU-3909",
+          "description": "vajerlås",
+          "quantity": 66,
+          "unitPriceSek": 239.83
+        },
+        {
+          "sku": "SKU-2300",
+          "description": "spännband",
+          "quantity": 182,
+          "unitPriceSek": 206.82
+        },
+        {
+          "sku": "SKU-5264",
+          "description": "lyftögla",
+          "quantity": 78,
+          "unitPriceSek": 240.23
+        }
+      ],
+      "totalSek": 11157.59,
+      "priority": true
+    },
+    {
+      "orderId": "ORD-2026-100041",
+      "customer": {
+        "name": "Sara Nilsson",
+        "city": "Sundsvall",
+        "customerNumber": 98386
+      },
+      "status": "pending",
+      "createdAt": "2026-03-17T07:19:00Z",
+      "lines": [
+        {
+          "sku": "SKU-6273",
+          "description": "spännband",
+          "quantity": 92,
+          "unitPriceSek": 201.15
+        },
+        {
+          "sku": "SKU-5344",
+          "description": "distans 10mm",
+          "quantity": 43,
+          "unitPriceSek": 4.02
+        },
+        {
+          "sku": "SKU-9961",
+          "description": "karbinhake",
+          "quantity": 119,
+          "unitPriceSek": 139.54
+        }
+      ],
+      "totalSek": 16795.3,
+      "priority": false
+    },
+    {
+      "orderId": "ORD-2026-100042",
+      "customer": {
+        "name": "Johan Larsson",
+        "city": "Sollefteå",
+        "customerNumber": 28490
+      },
+      "status": "cancelled",
+      "createdAt": "2026-01-17T12:35:00Z",
+      "lines": [
+        {
+          "sku": "SKU-8652",
+          "description": "vinkeljärn",
+          "quantity": 129,
+          "unitPriceSek": 59.74
+        },
+        {
+          "sku": "SKU-7500",
+          "description": "distans 10mm",
+          "quantity": 198,
+          "unitPriceSek": 212.34
+        }
+      ],
+      "totalSek": 6358.69,
+      "priority": true
+    },
+    {
+      "orderId": "ORD-2026-100043",
+      "customer": {
+        "name": "Maria Johansson",
+        "city": "Sundsvall",
+        "customerNumber": 92403
+      },
+      "status": "confirmed",
+      "createdAt": "2026-07-06T07:45:00Z",
+      "lines": [
+        {
+          "sku": "SKU-4769",
+          "description": "distans 10mm",
+          "quantity": 21,
+          "unitPriceSek": 93.09
+        },
+        {
+          "sku": "SKU-1925",
+          "description": "bricka 12mm",
+          "quantity": 162,
+          "unitPriceSek": 235.89
+        },
+        {
+          "sku": "SKU-4527",
+          "description": "träskruv 4x40",
+          "quantity": 113,
+          "unitPriceSek": 170.28
+        },
+        {
+          "sku": "SKU-1113",
+          "description": "mutter M8",
+          "quantity": 168,
+          "unitPriceSek": 278.53
+        }
+      ],
+      "totalSek": 12757.3,
+      "priority": false
+    },
+    {
+      "orderId": "ORD-2026-100044",
+      "customer": {
+        "name": "Ingrid Eriksson",
+        "city": "Kramfors",
+        "customerNumber": 32103
+      },
+      "status": "cancelled",
+      "createdAt": "2026-03-16T18:23:00Z",
+      "lines": [
+        {
+          "sku": "SKU-8921",
+          "description": "karbinhake",
+          "quantity": 119,
+          "unitPriceSek": 92.46
+        },
+        {
+          "sku": "SKU-9498",
+          "description": "karbinhake",
+          "quantity": 153,
+          "unitPriceSek": 298.3
+        }
+      ],
+      "totalSek": 10738.25,
+      "priority": false
+    },
+    {
+      "orderId": "ORD-2026-100045",
+      "customer": {
+        "name": "Lars Persson",
+        "city": "Härnösand",
+        "customerNumber": 98574
+      },
+      "status": "delivered",
+      "createdAt": "2026-04-04T11:31:00Z",
+      "lines": [
+        {
+          "sku": "SKU-7242",
+          "description": "spännband",
+          "quantity": 81,
+          "unitPriceSek": 414.35
+        }
+      ],
+      "totalSek": 14595.62,
+      "priority": true
+    },
+    {
+      "orderId": "ORD-2026-100046",
+      "customer": {
+        "name": "Lars Svensson",
+        "city": "Örnsköldsvik",
+        "customerNumber": 80909
+      },
+      "status": "pending",
+      "createdAt": "2026-02-05T18:47:00Z",
+      "lines": [
+        {
+          "sku": "SKU-3192",
+          "description": "vinkeljärn",
+          "quantity": 198,
+          "unitPriceSek": 384.74
+        },
+        {
+          "sku": "SKU-1331",
+          "description": "distans 10mm",
+          "quantity": 181,
+          "unitPriceSek": 487.95
+        }
+      ],
+      "totalSek": 19165.63,
+      "priority": true
+    },
+    {
+      "orderId": "ORD-2026-100047",
+      "customer": {
+        "name": "Erik Nilsson",
+        "city": "Sundsvall",
+        "customerNumber": 89081
+      },
+      "status": "confirmed",
+      "createdAt": "2026-04-17T00:11:00Z",
+      "lines": [
+        {
+          "sku": "SKU-5331",
+          "description": "karbinhake",
+          "quantity": 91,
+          "unitPriceSek": 414.5
+        },
+        {
+          "sku": "SKU-6681",
+          "description": "distans 10mm",
+          "quantity": 63,
+          "unitPriceSek": 146.84
+        },
+        {
+          "sku": "SKU-8403",
+          "description": "bricka 12mm",
+          "quantity": 43,
+          "unitPriceSek": 291.28
+        },
+        {
+          "sku": "SKU-1673",
+          "description": "vinkeljärn",
+          "quantity": 103,
+          "unitPriceSek": 457.14
+        }
+      ],
+      "totalSek": 5683.16,
+      "priority": false
+    },
+    {
+      "orderId": "ORD-2026-100048",
+      "customer": {
+        "name": "Ingrid Karlsson",
+        "city": "Kramfors",
+        "customerNumber": 98669
+      },
+      "status": "delivered",
+      "createdAt": "2026-06-21T09:50:00Z",
+      "lines": [
+        {
+          "sku": "SKU-9098",
+          "description": "skruv M6",
+          "quantity": 121,
+          "unitPriceSek": 15.31
+        },
+        {
+          "sku": "SKU-9780",
+          "description": "lyftögla",
+          "quantity": 24,
+          "unitPriceSek": 166.65
+        },
+        {
+          "sku": "SKU-1462",
+          "description": "spännband",
+          "quantity": 183,
+          "unitPriceSek": 463.05
+        },
+        {
+          "sku": "SKU-7112",
+          "description": "skruv M6",
+          "quantity": 45,
+          "unitPriceSek": 186.96
+        }
+      ],
+      "totalSek": 7339.4,
+      "priority": false
+    },
+    {
+      "orderId": "ORD-2026-100049",
+      "customer": {
+        "name": "Sara Larsson",
+        "city": "Kramfors",
+        "customerNumber": 44774
+      },
+      "status": "delivered",
+      "createdAt": "2026-03-20T07:42:00Z",
+      "lines": [
+        {
+          "sku": "SKU-9823",
+          "description": "bricka 12mm",
+          "quantity": 23,
+          "unitPriceSek": 334.46
+        },
+        {
+          "sku": "SKU-2180",
+          "description": "bricka 12mm",
+          "quantity": 175,
+          "unitPriceSek": 101.9
+        },
+        {
+          "sku": "SKU-6637",
+          "description": "spännband",
+          "quantity": 83,
+          "unitPriceSek": 488.49
+        }
+      ],
+      "totalSek": 17171.31,
+      "priority": true
+    },
+    {
+      "orderId": "ORD-2026-100050",
+      "customer": {
+        "name": "Karin Svensson",
+        "city": "Umeå",
+        "customerNumber": 83689
+      },
+      "status": "delivered",
+      "createdAt": "2026-03-27T20:00:00Z",
+      "lines": [
+        {
+          "sku": "SKU-6150",
+          "description": "vinkeljärn",
+          "quantity": 97,
+          "unitPriceSek": 135.02
+        },
+        {
+          "sku": "SKU-3929",
+          "description": "mutter M8",
+          "quantity": 182,
+          "unitPriceSek": 290.04
+        },
+        {
+          "sku": "SKU-1375",
+          "description": "skruv M6",
+          "quantity": 40,
+          "unitPriceSek": 17.44
+        }
+      ],
+      "totalSek": 19741.94,
+      "priority": false
+    },
+    {
+      "orderId": "ORD-2026-100051",
+      "customer": {
+        "name": "Karin Andersson",
+        "city": "Sundsvall",
+        "customerNumber": 47697
+      },
+      "status": "shipped",
+      "createdAt": "2026-10-09T07:20:00Z",
+      "lines": [
+        {
+          "sku": "SKU-2022",
+          "description": "vinkeljärn",
+          "quantity": 65,
+          "unitPriceSek": 216.37
+        },
+        {
+          "sku": "SKU-2851",
+          "description": "lyftögla",
+          "quantity": 22,
+          "unitPriceSek": 403.8
+        }
+      ],
+      "totalSek": 3560.58,
+      "priority": true
+    },
+    {
+      "orderId": "ORD-2026-100052",
+      "customer": {
+        "name": "Ingrid Persson",
+        "city": "Örnsköldsvik",
+        "customerNumber": 57164
+      },
+      "status": "confirmed",
+      "createdAt": "2026-10-27T07:13:00Z",
+      "lines": [
+        {
+          "sku": "SKU-9349",
+          "description": "karbinhake",
+          "quantity": 72,
+          "unitPriceSek": 208.75
+        },
+        {
+          "sku": "SKU-4220",
+          "description": "karbinhake",
+          "quantity": 59,
+          "unitPriceSek": 444.45
+        },
+        {
+          "sku": "SKU-5610",
+          "description": "vajerlås",
+          "quantity": 10,
+          "unitPriceSek": 357.72
+        },
+        {
+          "sku": "SKU-6570",
+          "description": "karbinhake",
+          "quantity": 189,
+          "unitPriceSek": 103.41
+        }
+      ],
+      "totalSek": 11096.42,
+      "priority": true
+    },
+    {
+      "orderId": "ORD-2026-100053",
+      "customer": {
+        "name": "Johan Andersson",
+        "city": "Sundsvall",
+        "customerNumber": 45658
+      },
+      "status": "delivered",
+      "createdAt": "2026-01-03T02:10:00Z",
+      "lines": [
+        {
+          "sku": "SKU-5076",
+          "description": "bricka 12mm",
+          "quantity": 32,
+          "unitPriceSek": 38.18
+        }
+      ],
+      "totalSek": 1625.48,
+      "priority": false
+    },
+    {
+      "orderId": "ORD-2026-100054",
+      "customer": {
+        "name": "Olof Larsson",
+        "city": "Sundsvall",
+        "customerNumber": 68340
+      },
+      "status": "delivered",
+      "createdAt": "2026-10-02T13:11:00Z",
+      "lines": [
+        {
+          "sku": "SKU-4210",
+          "description": "vajerlås",
+          "quantity": 119,
+          "unitPriceSek": 161.0
+        },
+        {
+          "sku": "SKU-2248",
+          "description": "distans 10mm",
+          "quantity": 45,
+          "unitPriceSek": 344.81
+        },
+        {
+          "sku": "SKU-6034",
+          "description": "lyftögla",
+          "quantity": 11,
+          "unitPriceSek": 319.25
+        },
+        {
+          "sku": "SKU-4285",
+          "description": "skruv M6",
+          "quantity": 132,
+          "unitPriceSek": 276.18
+        }
+      ],
+      "totalSek": 14988.71,
+      "priority": true
+    },
+    {
+      "orderId": "ORD-2026-100055",
+      "customer": {
+        "name": "Emil Persson",
+        "city": "Härnösand",
+        "customerNumber": 45378
+      },
+      "status": "cancelled",
+      "createdAt": "2026-07-24T06:07:00Z",
+      "lines": [
+        {
+          "sku": "SKU-3677",
+          "description": "karbinhake",
+          "quantity": 31,
+          "unitPriceSek": 396.25
+        }
+      ],
+      "totalSek": 3695.04,
+      "priority": true
+    },
+    {
+      "orderId": "ORD-2026-100056",
+      "customer": {
+        "name": "Johan Pettersson",
+        "city": "Örnsköldsvik",
+        "customerNumber": 20147
+      },
+      "status": "cancelled",
+      "createdAt": "2026-05-03T07:13:00Z",
+      "lines": [
+        {
+          "sku": "SKU-8220",
+          "description": "lyftögla",
+          "quantity": 117,
+          "unitPriceSek": 310.1
+        }
+      ],
+      "totalSek": 14894.45,
+      "priority": false
+    },
+    {
+      "orderId": "ORD-2026-100057",
+      "customer": {
+        "name": "Astrid Persson",
+        "city": "Sundsvall",
+        "customerNumber": 83351
+      },
+      "status": "delivered",
+      "createdAt": "2026-09-12T15:48:00Z",
+      "lines": [
+        {
+          "sku": "SKU-9386",
+          "description": "lyftögla",
+          "quantity": 28,
+          "unitPriceSek": 439.53
+        },
+        {
+          "sku": "SKU-2119",
+          "description": "bricka 12mm",
+          "quantity": 44,
+          "unitPriceSek": 301.54
+        }
+      ],
+      "totalSek": 17678.81,
+      "priority": true
+    },
+    {
+      "orderId": "ORD-2026-100058",
+      "customer": {
+        "name": "Astrid Gustafsson",
+        "city": "Örnsköldsvik",
+        "customerNumber": 96442
+      },
+      "status": "shipped",
+      "createdAt": "2026-01-10T12:11:00Z",
+      "lines": [
+        {
+          "sku": "SKU-1856",
+          "description": "bricka 12mm",
+          "quantity": 154,
+          "unitPriceSek": 99.69
+        },
+        {
+          "sku": "SKU-9341",
+          "description": "träskruv 4x40",
+          "quantity": 93,
+          "unitPriceSek": 67.21
+        },
+        {
+          "sku": "SKU-3532",
+          "description": "karbinhake",
+          "quantity": 90,
+          "unitPriceSek": 284.82
+        }
+      ],
+      "totalSek": 9290.18,
+      "priority": true
+    },
+    {
+      "orderId": "ORD-2026-100059",
+      "customer": {
+        "name": "Ingrid Larsson",
+        "city": "Kramfors",
+        "customerNumber": 41789
+      },
+      "status": "confirmed",
+      "createdAt": "2026-11-09T08:14:00Z",
+      "lines": [
+        {
+          "sku": "SKU-8904",
+          "description": "lyftögla",
+          "quantity": 33,
+          "unitPriceSek": 238.41
+        }
+      ],
+      "totalSek": 12978.11,
+      "priority": false
+    },
+    {
+      "orderId": "ORD-2026-100060",
+      "customer": {
+        "name": "Johan Nilsson",
+        "city": "Sollefteå",
+        "customerNumber": 49874
+      },
+      "status": "pending",
+      "createdAt": "2026-09-15T08:01:00Z",
+      "lines": [
+        {
+          "sku": "SKU-1233",
+          "description": "spännband",
+          "quantity": 193,
+          "unitPriceSek": 64.6
+        },
+        {
+          "sku": "SKU-9792",
+          "description": "träskruv 4x40",
+          "quantity": 144,
+          "unitPriceSek": 45.98
+        },
+        {
+          "sku": "SKU-7375",
+          "description": "vajerlås",
+          "quantity": 147,
+          "unitPriceSek": 303.25
+        }
+      ],
+      "totalSek": 10765.14,
+      "priority": true
+    },
+    {
+      "orderId": "ORD-2026-100061",
+      "customer": {
+        "name": "Karin Andersson",
+        "city": "Timrå",
+        "customerNumber": 77083
+      },
+      "status": "pending",
+      "createdAt": "2026-08-04T19:56:00Z",
+      "lines": [
+        {
+          "sku": "SKU-5997",
+          "description": "vajerlås",
+          "quantity": 103,
+          "unitPriceSek": 388.64
+        },
+        {
+          "sku": "SKU-9514",
+          "description": "karbinhake",
+          "quantity": 1,
+          "unitPriceSek": 306.58
+        },
+        {
+          "sku": "SKU-8454",
+          "description": "lyftögla",
+          "quantity": 151,
+          "unitPriceSek": 298.68
+        },
+        {
+          "sku": "SKU-5001",
+          "description": "distans 10mm",
+          "quantity": 83,
+          "unitPriceSek": 52.3
+        }
+      ],
+      "totalSek": 13564.69,
+      "priority": true
+    },
+    {
+      "orderId": "ORD-2026-100062",
+      "customer": {
+        "name": "Johan Jonsson",
+        "city": "Sundsvall",
+        "customerNumber": 47282
+      },
+      "status": "cancelled",
+      "createdAt": "2026-04-26T07:36:00Z",
+      "lines": [
+        {
+          "sku": "SKU-1727",
+          "description": "träskruv 4x40",
+          "quantity": 56,
+          "unitPriceSek": 192.01
+        },
+        {
+          "sku": "SKU-8573",
+          "description": "träskruv 4x40",
+          "quantity": 185,
+          "unitPriceSek": 29.48
+        },
+        {
+          "sku": "SKU-4381",
+          "description": "lyftögla",
+          "quantity": 23,
+          "unitPriceSek": 42.71
+        },
+        {
+          "sku": "SKU-4016",
+          "description": "vajerlås",
+          "quantity": 112,
+          "unitPriceSek": 344.95
+        }
+      ],
+      "totalSek": 2973.82,
+      "priority": false
+    },
+    {
+      "orderId": "ORD-2026-100063",
+      "customer": {
+        "name": "Nils Johansson",
+        "city": "Härnösand",
+        "customerNumber": 18978
+      },
+      "status": "shipped",
+      "createdAt": "2026-08-05T07:52:00Z",
+      "lines": [
+        {
+          "sku": "SKU-2131",
+          "description": "spännband",
+          "quantity": 64,
+          "unitPriceSek": 256.78
+        }
+      ],
+      "totalSek": 9490.41,
+      "priority": false
+    },
+    {
+      "orderId": "ORD-2026-100064",
+      "customer": {
+        "name": "Signe Olsson",
+        "city": "Sollefteå",
+        "customerNumber": 89179
+      },
+      "status": "shipped",
+      "createdAt": "2026-12-06T14:08:00Z",
+      "lines": [
+        {
+          "sku": "SKU-3322",
+          "description": "spännband",
+          "quantity": 119,
+          "unitPriceSek": 241.47
+        },
+        {
+          "sku": "SKU-7123",
+          "description": "spännband",
+          "quantity": 90,
+          "unitPriceSek": 38.63
+        }
+      ],
+      "totalSek": 10320.96,
+      "priority": true
+    },
+    {
+      "orderId": "ORD-2026-100065",
+      "customer": {
+        "name": "Axel Svensson",
+        "city": "Kramfors",
+        "customerNumber": 80006
+      },
+      "status": "pending",
+      "createdAt": "2026-08-22T13:34:00Z",
+      "lines": [
+        {
+          "sku": "SKU-4583",
+          "description": "bricka 12mm",
+          "quantity": 114,
+          "unitPriceSek": 295.55
+        }
+      ],
+      "totalSek": 12553.37,
+      "priority": false
+    },
+    {
+      "orderId": "ORD-2026-100066",
+      "customer": {
+        "name": "Anna Nilsson",
+        "city": "Sundsvall",
+        "customerNumber": 19919
+      },
+      "status": "confirmed",
+      "createdAt": "2026-09-21T12:10:00Z",
+      "lines": [
+        {
+          "sku": "SKU-4675",
+          "description": "distans 10mm",
+          "quantity": 99,
+          "unitPriceSek": 325.45
+        },
+        {
+          "sku": "SKU-6851",
+          "description": "bricka 12mm",
+          "quantity": 150,
+          "unitPriceSek": 384.11
+        }
+      ],
+      "totalSek": 12681.58,
+      "priority": true
+    },
+    {
+      "orderId": "ORD-2026-100067",
+      "customer": {
+        "name": "Eva Olsson",
+        "city": "Sollefteå",
+        "customerNumber": 62933
+      },
+      "status": "confirmed",
+      "createdAt": "2026-01-11T17:20:00Z",
+      "lines": [
+        {
+          "sku": "SKU-5416",
+          "description": "distans 10mm",
+          "quantity": 32,
+          "unitPriceSek": 124.04
+        },
+        {
+          "sku": "SKU-5845",
+          "description": "karbinhake",
+          "quantity": 95,
+          "unitPriceSek": 312.5
+        }
+      ],
+      "totalSek": 7845.29,
+      "priority": true
+    },
+    {
+      "orderId": "ORD-2026-100068",
+      "customer": {
+        "name": "Anna Johansson",
+        "city": "Timrå",
+        "customerNumber": 86344
+      },
+      "status": "cancelled",
+      "createdAt": "2026-01-17T23:20:00Z",
+      "lines": [
+        {
+          "sku": "SKU-8588",
+          "description": "skruv M6",
+          "quantity": 189,
+          "unitPriceSek": 23.61
+        },
+        {
+          "sku": "SKU-4049",
+          "description": "mutter M8",
+          "quantity": 74,
+          "unitPriceSek": 460.42
+        },
+        {
+          "sku": "SKU-7170",
+          "description": "distans 10mm",
+          "quantity": 10,
+          "unitPriceSek": 97.41
+        }
+      ],
+      "totalSek": 5421.35,
+      "priority": false
+    },
+    {
+      "orderId": "ORD-2026-100069",
+      "customer": {
+        "name": "Signe Gustafsson",
+        "city": "Sollefteå",
+        "customerNumber": 61955
+      },
+      "status": "pending",
+      "createdAt": "2026-04-20T02:31:00Z",
+      "lines": [
+        {
+          "sku": "SKU-4549",
+          "description": "mutter M8",
+          "quantity": 184,
+          "unitPriceSek": 390.03
+        },
+        {
+          "sku": "SKU-6410",
+          "description": "bricka 12mm",
+          "quantity": 122,
+          "unitPriceSek": 250.54
+        }
+      ],
+      "totalSek": 9064.1,
+      "priority": true
+    },
+    {
+      "orderId": "ORD-2026-100070",
+      "customer": {
+        "name": "Erik Svensson",
+        "city": "Sundsvall",
+        "customerNumber": 61437
+      },
+      "status": "confirmed",
+      "createdAt": "2026-04-09T23:08:00Z",
+      "lines": [
+        {
+          "sku": "SKU-1348",
+          "description": "träskruv 4x40",
+          "quantity": 72,
+          "unitPriceSek": 174.29
+        },
+        {
+          "sku": "SKU-4255",
+          "description": "spännband",
+          "quantity": 114,
+          "unitPriceSek": 283.64
+        }
+      ],
+      "totalSek": 17110.55,
+      "priority": true
+    },
+    {
+      "orderId": "ORD-2026-100071",
+      "customer": {
+        "name": "Astrid Persson",
+        "city": "Kramfors",
+        "customerNumber": 16907
+      },
+      "status": "shipped",
+      "createdAt": "2026-04-21T04:20:00Z",
+      "lines": [
+        {
+          "sku": "SKU-1000",
+          "description": "mutter M8",
+          "quantity": 111,
+          "unitPriceSek": 256.9
+        }
+      ],
+      "totalSek": 6870.26,
+      "priority": false
+    },
+    {
+      "orderId": "ORD-2026-100072",
+      "customer": {
+        "name": "Elin Jonsson",
+        "city": "Timrå",
+        "customerNumber": 58649
+      },
+      "status": "confirmed",
+      "createdAt": "2026-12-03T11:36:00Z",
+      "lines": [
+        {
+          "sku": "SKU-3314",
+          "description": "bricka 12mm",
+          "quantity": 10,
+          "unitPriceSek": 273.24
+        },
+        {
+          "sku": "SKU-7569",
+          "description": "skruv M6",
+          "quantity": 84,
+          "unitPriceSek": 344.17
+        }
+      ],
+      "totalSek": 5817.59,
+      "priority": false
+    },
+    {
+      "orderId": "ORD-2026-100073",
+      "customer": {
+        "name": "Karin Jonsson",
+        "city": "Härnösand",
+        "customerNumber": 42083
+      },
+      "status": "pending",
+      "createdAt": "2026-05-04T17:05:00Z",
+      "lines": [
+        {
+          "sku": "SKU-9544",
+          "description": "bricka 12mm",
+          "quantity": 78,
+          "unitPriceSek": 252.85
+        },
+        {
+          "sku": "SKU-8575",
+          "description": "vinkeljärn",
+          "quantity": 40,
+          "unitPriceSek": 371.61
+        },
+        {
+          "sku": "SKU-6919",
+          "description": "bricka 12mm",
+          "quantity": 84,
+          "unitPriceSek": 485.78
+        },
+        {
+          "sku": "SKU-5242",
+          "description": "spännband",
+          "quantity": 19,
+          "unitPriceSek": 107.36
+        }
+      ],
+      "totalSek": 16667.68,
+      "priority": false
+    },
+    {
+      "orderId": "ORD-2026-100074",
+      "customer": {
+        "name": "Johan Larsson",
+        "city": "Kramfors",
+        "customerNumber": 81078
+      },
+      "status": "cancelled",
+      "createdAt": "2026-05-25T15:55:00Z",
+      "lines": [
+        {
+          "sku": "SKU-1234",
+          "description": "mutter M8",
+          "quantity": 156,
+          "unitPriceSek": 20.85
+        }
+      ],
+      "totalSek": 17527.67,
+      "priority": false
+    },
+    {
+      "orderId": "ORD-2026-100075",
+      "customer": {
+        "name": "Astrid Persson",
+        "city": "Sollefteå",
+        "customerNumber": 38438
+      },
+      "status": "cancelled",
+      "createdAt": "2026-11-24T12:45:00Z",
+      "lines": [
+        {
+          "sku": "SKU-3881",
+          "description": "vinkeljärn",
+          "quantity": 128,
+          "unitPriceSek": 302.43
+        },
+        {
+          "sku": "SKU-6056",
+          "description": "karbinhake",
+          "quantity": 32,
+          "unitPriceSek": 1.43
+        },
+        {
+          "sku": "SKU-1779",
+          "description": "distans 10mm",
+          "quantity": 101,
+          "unitPriceSek": 127.54
+        },
+        {
+          "sku": "SKU-4933",
+          "description": "träskruv 4x40",
+          "quantity": 78,
+          "unitPriceSek": 362.66
+        }
+      ],
+      "totalSek": 18030.78,
+      "priority": true
+    },
+    {
+      "orderId": "ORD-2026-100076",
+      "customer": {
+        "name": "Maria Larsson",
+        "city": "Timrå",
+        "customerNumber": 84896
+      },
+      "status": "shipped",
+      "createdAt": "2026-10-28T06:11:00Z",
+      "lines": [
+        {
+          "sku": "SKU-8043",
+          "description": "mutter M8",
+          "quantity": 54,
+          "unitPriceSek": 25.07
+        },
+        {
+          "sku": "SKU-1756",
+          "description": "skruv M6",
+          "quantity": 84,
+          "unitPriceSek": 16.03
+        }
+      ],
+      "totalSek": 8648.78,
+      "priority": false
+    },
+    {
+      "orderId": "ORD-2026-100077",
+      "customer": {
+        "name": "Olof Nilsson",
+        "city": "Sollefteå",
+        "customerNumber": 39312
+      },
+      "status": "delivered",
+      "createdAt": "2026-04-24T18:17:00Z",
+      "lines": [
+        {
+          "sku": "SKU-2753",
+          "description": "distans 10mm",
+          "quantity": 14,
+          "unitPriceSek": 1.88
+        },
+        {
+          "sku": "SKU-2344",
+          "description": "bricka 12mm",
+          "quantity": 156,
+          "unitPriceSek": 339.53
+        }
+      ],
+      "totalSek": 1009.39,
+      "priority": false
+    },
+    {
+      "orderId": "ORD-2026-100078",
+      "customer": {
+        "name": "Johan Nilsson",
+        "city": "Sollefteå",
+        "customerNumber": 84048
+      },
+      "status": "pending",
+      "createdAt": "2026-10-23T07:22:00Z",
+      "lines": [
+        {
+          "sku": "SKU-7680",
+          "description": "mutter M8",
+          "quantity": 66,
+          "unitPriceSek": 201.81
+        },
+        {
+          "sku": "SKU-8343",
+          "description": "träskruv 4x40",
+          "quantity": 99,
+          "unitPriceSek": 228.99
+        },
+        {
+          "sku": "SKU-5273",
+          "description": "distans 10mm",
+          "quantity": 126,
+          "unitPriceSek": 426.55
+        },
+        {
+          "sku": "SKU-9520",
+          "description": "vinkeljärn",
+          "quantity": 188,
+          "unitPriceSek": 243.94
+        }
+      ],
+      "totalSek": 12826.12,
+      "priority": true
+    }
+  ]
+}

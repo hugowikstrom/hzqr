@@ -52,6 +52,11 @@ function kodaVarde(v, f) {
 
 function kodaObjekt(obj, falt) {
   if (typeof obj !== "object" || obj === null) throw new Error("Väntade objekt");
+  // Konstantfält skickas aldrig — men då MÅSTE värdet stämma, annars skulle
+  // avkodaren tyst återskapa fel värde. Vägra hellre än förvanska.
+  for (const f of falt)
+    if (f.typ === "konst" && JSON.stringify(obj[f.namn]) !== JSON.stringify(f.varde))
+      throw new Error(`${f.namn}: värdet ${JSON.stringify(obj[f.namn])} avviker från schemats konstant ${JSON.stringify(f.varde)}`);
   return falt.filter((f) => f.typ !== "konst").map((f) => kodaVarde(obj[f.namn], f));
 }
 
