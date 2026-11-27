@@ -66,6 +66,46 @@ replacing enum strings with indices and constants with nothing, it removes
 precisely the byte sequences the dictionary was built from, so the literal tail
 that remains compresses against a weaker match set.
 
+## The codec, crossed — the last dimension
+
+E09 compared codecs on untransformed documents; the factorial above held the
+codec fixed. Closing the sweep, on the same 84 held-out documents:
+
+| codec | plain, no dict | plain + dict | shape, no dict | **shape + dict** |
+|---|--:|--:|--:|--:|
+| **brotli -q11** | 739 | **240** | 604 | **224** |
+| zstd -19 | 884 | 256 | 759 | 236 |
+| zstd -22 | 884 | 256 | 759 | 236 |
+| **zlib -9** | 867 | **242** | 734 | **228** |
+
+**The hypothesis failed.** Brotli's lead is widely attributed to its mandatory
+120 kB static dictionary of natural-language and web vocabulary, which a shape
+stream and a value stream contain far less of. If that were the explanation
+the gap should collapse under the transform. It narrowed from +6.9 % to
++5.4 % — 1.5 points, the right direction and nowhere near enough. Whatever
+gives Brotli its lead over Zstandard here is mostly something else, most
+plausibly context modelling and block splitting at quality 11.
+
+**zlib is 1.0 % behind Brotli once a dictionary is present** — 242 bytes
+against 240. This corrects an earlier recommendation in this repository. The
+10 % figure quoted against zlib came from comparing Brotli *with* a dictionary
+against zlib *without* one (E09's `deflate-b45` row); the 10.1 % measured in
+E09's bake-off was against Zstandard, not zlib. Measured properly, same
+documents, same dictionaries, the difference is one per cent.
+
+That changes what zlib is for. It is not a fallback for desperate targets, it
+is a live option:
+
+| | brotli | zlib |
+|---|--:|--:|
+| payload, with dictionary | 240 B | 242 B (+1.0 %) |
+| decoder footprint | ~200 kB, of which 120 kB is a mandatory static dictionary | 121 kB, both directions |
+| dictionary identity in-stream | none — hZqr had to invent a version field | `DICTID`, an Adler-32 of the dictionary (RFC 1950) |
+
+For a printed symbol that must decode on an embedded reader a decade from now,
+one per cent is a reasonable price for a third of the footprint and a built-in
+dictionary check. For phones and servers, Brotli remains right.
+
 ## What this says to do
 
 **Build the simple layer, not the clever one.** With a dictionary present,
@@ -74,9 +114,18 @@ in the table at 278 characters and QR version 8. The elaborate typed encoding
 hzQR's declarative schema types were designed for is measurably worse in
 combination, and it is far more work to implement, specify and version.
 
-The three dimensions in order: the dictionary is worth 68.7 %, the structure
-layer 18.1 % on top of it, and the alphabet 3.0 %. They are not additive and
-should never be quoted as if they were.
+All four dimensions, in order:
+
+| dimension | effect | note |
+|---|--:|---|
+| dictionary | **67.5 %** | larger than the other three combined |
+| structure | 18.3 % alone, **6.7 %** on top of a dictionary | negative on value-heavy documents |
+| codec | **1.0 %** brotli over zlib | 6.9 % over zstd |
+| alphabet | 3.0 % | Base45 to packed base-44 |
+
+They are not additive and should never be quoted as if they were. The
+dictionary has dominated every measurement since E05, and every other layer
+that looked large has shrunk each time it was measured more honestly.
 
 ## What this experiment does not show
 

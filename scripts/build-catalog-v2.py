@@ -17,6 +17,8 @@ Slots are 8 bits: 0..251 fixed, 252..255 escapes (E08).
 """
 import collections, glob, hashlib, json, os, re, shutil, subprocess, sys, statistics
 from concurrent.futures import ThreadPoolExecutor
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "python"))
+import structure as ST
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FHIR, FHIRXML, WEB, WORK = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
@@ -116,6 +118,11 @@ val = [d for i, d in enumerate(held) if i % 2 == 1]
 print(f"\ntraining {len(train)}, selection {len(sel)}, validation {len(val)} "
       f"({len(set(d['kind'] for d in held))} kinds)")
 
+def brotli_len(buf, dp=None):
+    a = ["brotli","-q","11","-c","-"] if not dp else ["brotli","-q","11","-D",dp,"-c","-"]
+    return len(subprocess.run(a, input=buf, capture_output=True).stdout)
+brotli = brotli_len
+
 # ----------------------------------------------------------------- clustering
 TOK = re.compile(rb"[A-Za-z_][A-Za-z0-9_]{2,}")
 def feat(d):
@@ -140,26 +147,66 @@ for i, d in enumerate(train):
     members[min(seeds, key=lambda s: jac(d["f"], train[s]["f"]))].append(i)
 print(f"{len(seeds)} candidate clusters")
 
+# A dictionary is trained on BYTES. Transform the bytes and it stops matching
+# them, so the transform is chosen per cluster and frozen with the dictionary
+# built from its output — never picked per document at encode time.
+_tcache = {}
+def tx(kind, b):
+    k = (kind, id(b))
+    if k not in _tcache:
+        try: _tcache[k] = ST.REGISTRY[kind].encode(b)
+        except Exception: _tcache[k] = None
+    return _tcache[k]
+
+def build_from(blobs):
+    parts, total, idx = [], 0, 0
+    blobs = sorted([b for b in blobs if b], key=len)
+    while blobs and total < DICT_CAP and idx <= 4 * len(blobs):
+        b = blobs[idx % len(blobs)]; idx += 1
+        if total + len(b) > DICT_CAP: b = b[: DICT_CAP - total]
+        parts.append(b); total += len(b)
+    return b"\n".join(parts)[:DICT_CAP]
+
 cands = []
 for ci, s in enumerate(seeds):
     mem = sorted(members[s], key=lambda i: len(train[i]["bytes"]))
-    parts, total, idx = [], 0, 0
-    while mem and total < DICT_CAP and idx <= 4 * len(mem):
-        b = train[mem[idx % len(mem)]]["bytes"]; idx += 1
-        if total + len(b) > DICT_CAP: b = b[: DICT_CAP - total]
-        parts.append(b); total += len(b)
+    docs = [train[i]["bytes"] for i in mem]
+    # candidate transforms: applicable to the cluster's first document, and
+    # verified to round-trip every document we are about to train on
+    cand_kinds = [k for k in ST.applicable(docs[0])
+                  if all(ST.verify(k, d) for d in docs[:8])]
+    inner_tr, inner_te = (docs[:-2], docs[-2:]) if len(docs) > 3 else (docs, docs[:1])
+    best_kind, best_cost, best_blob = "none", None, None
+    for k in cand_kinds:
+        tr = [tx(k, d) for d in inner_tr]
+        if any(x is None for x in tr): continue
+        blob = build_from(tr)
+        dp = os.path.join(WORK, f"probe-{ci:03d}.bin"); open(dp, "wb").write(blob)
+        te = [tx(k, d) for d in inner_te]
+        if any(x is None for x in te): continue
+        cost = sum(brotli_len(x, dp) for x in te)
+        if best_cost is None or cost < best_cost:
+            best_kind, best_cost, best_blob = k, cost, build_from([tx(k, d) for d in docs])
+    if best_blob is None: best_blob = build_from(docs)
     p = os.path.join(WORK, f"v2-{ci:03d}.bin")
-    open(p, "wb").write(b"\n".join(parts)[:DICT_CAP])
-    cands.append({"path": p, "members": len(mem),
+    open(p, "wb").write(best_blob)
+    cands.append({"path": p, "members": len(mem), "structure": best_kind,
                   "kinds": collections.Counter(train[i]["kind"] for i in mem)})
+print("transforms chosen across the candidates: " +
+      ", ".join(f"{k} {n}" for k, n in collections.Counter(c["structure"] for c in cands).most_common()))
 
 # ----------------------------------------------------------------- measure
-def brotli(buf, dp=None):
-    a = ["brotli","-q","11","-c","-"] if not dp else ["brotli","-q","11","-D",dp,"-c","-"]
-    return len(subprocess.run(a, input=buf, capture_output=True).stdout)
+
 def row(d):
-    return {"kind": d["kind"], "raw": len(d["bytes"]), "none": brotli(d["bytes"]),
-            "with": [brotli(d["bytes"], c["path"]) for c in cands]}
+    out = []
+    for c in cands:
+        k = c["structure"]
+        b = d["bytes"] if k == "none" else tx(k, d["bytes"])
+        # a document the cluster's transform cannot handle simply does not
+        # benefit from that cluster — it is not an error, it is a non-match
+        out.append(brotli(b, c["path"]) if b is not None and ST.verify(k, d["bytes"])
+                   else brotli(d["bytes"]))
+    return {"kind": d["kind"], "raw": len(d["bytes"]), "none": brotli(d["bytes"]), "with": out}
 print(f"measuring ({len(sel)} selection + {len(val)} validation) x {len(cands)} ...")
 with ThreadPoolExecutor(max_workers=12) as ex:
     srows = list(ex.map(row, sel))
@@ -272,16 +319,21 @@ for slot, j in enumerate(order):
             "description": (f"Slot {slot}: {cands[j]['members']} training documents, mostly {dom}; "
                             f"serves {len(served)} held-out kind(s): {', '.join(served) or 'none'}"),
             "codec": "B", "schema": None, "hasJsCodec": False, "jsCodec": None, "dictVersion": 1,
+            "structure": {"kind": cands[j].get("structure", "none")},
             "trainingKinds": dict(cands[j]["kinds"].most_common(6)), "servesKinds": served,
             "dictionaries": [{"version": 1, "file": "dict-v1.bin", "bytes": len(data)}],
             "created": "2026-11-27"}
     json.dump(prof, open(os.path.join(d, "profile.json"), "w"), indent=2)
     index.append({"id": pid, "slot": slot, "type": prof["type"], "codec": "B", "dictVersion": 1,
-                  "dictBytes": len(data), "hasSchema": False, "servesKinds": served})
+                  "dictBytes": len(data), "hasSchema": False, "servesKinds": served,
+                  "structure": cands[j].get("structure", "none")})
 json.dump({"format": "hzqr-catalog-2", "base": BASE, "generated": "2026-11-27",
            "dictCapBytes": DICT_CAP, "count": len(index), "hasSignatures": False,
            "slotField": {"bits": 8, "fixed": "0..251", "escapes":
                          {"252": "ESC_14", "253": "ESC_24", "254": "ESC_32", "255": "RESERVED"}},
+           "structureTransforms": "each profile names the transform its dictionary was "
+                                  "trained on; see python/structure.py. Changing it requires "
+                                  "a new dictionary version, as changing the dictionary does.",
            "selection": "greedy facility location on held-out measurements; "
                         f"stopped when a dictionary added < {MIN_SHARE:.1%} of the total gain",
            "profiles": index}, open(os.path.join(PROFILE_DIR, "index.json"), "w"), indent=1)

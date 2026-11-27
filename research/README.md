@@ -22,6 +22,7 @@ is not "I remember measuring that".
 | [E10](E10-structure-values/) | Does the structure layer stack with the dictionary? — worth 18.3 %, not the 35 % reported earlier; columnar grouping adds nothing on FHIR |
 | [E11](E11-typed-schema/) | Encoding values by an inferred schema's logic — 73.3 % alone, but only 14 % on top of a dictionary |
 | [E12](E12-dimensions/) | Structure x dictionary x alphabet, crossed — the better a structure layer is alone, the more the dictionary already did its work |
+| [E13](E13-structure-codec/) | A real reversible structure codec and a transform registry — the honest gain is 8.3 %, not the proxies' 18 % |
 | E03 | Per-field-class binary encoding of FHIR (base64, UUID, system URI, timestamp) — not started; hypothesis stated in E02 |
 | E07 | Does clustering beat type-naming, or is it just bigger dictionaries? — the confound E05 could not separate |
 | E04 | Schema generated from StructureDefinition instead of inferred from samples — not started; E02 showed inference succeeds for 0/32 resource types |
