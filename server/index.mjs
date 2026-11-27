@@ -275,12 +275,18 @@ async function apiAvkoda(req, res) {
 
 // ---------------------------------------------------------------- routing
 const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8",
-               ".css": "text/css; charset=utf-8", ".png": "image/png", ".svg": "image/svg+xml" };
+               ".css": "text/css; charset=utf-8", ".png": "image/png", ".svg": "image/svg+xml",
+               ".webmanifest": "application/manifest+json", ".json": "application/json; charset=utf-8" };
 
 const server = http.createServer(async (req, res) => {
   res.setHeader("X-Content-Type-Options", "nosniff");
+  // media-src/blob: krävs av skannersidan: kamerabilden går visserligen via
+  // srcObject (ingen hämtning), men canvas/ImageBitmap-vägen i fotoläget
+  // faller tillbaka på blob:. Ingen Permissions-Policy sätts någonstans för
+  // hzqr — en sådan rubrik i Caddy hade tyst dödat getUserMedia.
   res.setHeader("Content-Security-Policy",
-    "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'");
+    "default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; " +
+    "style-src 'self'; script-src 'self'; connect-src 'self'");
   try {
     const url = new URL(req.url, "http://x");
     const vag = url.pathname;
@@ -352,6 +358,7 @@ const server = http.createServer(async (req, res) => {
       let fil = vag;
       if (fil === "/" || fil.toLowerCase() === "/d") fil = "/index.html";
       if (fil.toLowerCase() === "/demo") fil = "/demo.html";
+      if (fil.toLowerCase() === "/scan") fil = "/scan.html";
       if (!/^\/[a-z0-9._-]+$/i.test(fil)) { res.writeHead(404); return res.end("not found"); }
       try {
         const data = readFileSync(path.join(PUBLIK, fil));

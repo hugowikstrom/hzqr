@@ -2,7 +2,8 @@
 
 Pack ~35 kB of JSON into a **single QR code**.
 
-Live tool: **https://hzqr.nattviken.com** · Guided demo: **https://hzqr.nattviken.com/demo**
+Live tool: **https://hzqr.nattviken.com** · Guided demo: **/demo** ·
+Mobile scanner: **/scan** (installable PWA — camera scanning, or decode a photo)
 
 A QR code holds at most ~3 kB. hzQR gets an order of magnitude more through it by
 combining schema encoding (keys and known values are never transmitted),

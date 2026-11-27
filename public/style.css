@@ -86,6 +86,21 @@ details summary { cursor: pointer; font-weight: 600; }
 h3 { font-size: 1rem; margin: 1.2rem 0 .4rem; }
 code { font-family: ui-monospace, monospace; }
 
+/* ------------------------------------------------------------ skannersidan */
+body.skanner { max-width: 34rem; }
+#skan-ruta { position: relative; border: 1px solid var(--ram); border-radius: 10px;
+             overflow: hidden; min-height: 14rem; display: flex;
+             align-items: center; justify-content: center; background: #000; }
+#skan-ruta:has(#video[hidden]) { background: var(--bg); }
+#video { width: 100%; max-height: 70vh; object-fit: cover; display: block; }
+#sikte { position: absolute; inset: 12%; border: 3px solid var(--hz);
+         border-radius: 12px; pointer-events: none;
+         box-shadow: 0 0 0 999px rgba(0,0,0,.25); }
+#start-ruta { text-align: center; padding: 2rem 1rem; }
+.filknapp { cursor: pointer; }
+#traff-json { margin-top: .6rem; max-height: 50vh; overflow: auto; }
+#traff { margin-top: 1rem; }
+
 /* ------------------------------------------------------------- demosidan */
 .demo-tag { font-size: 1rem; color: var(--dampad); font-weight: 400; }
 .steg { opacity: 0; transform: translateY(12px);
