@@ -1,0 +1,181 @@
+{
+  "manifestId": "MAN-2026-7880",
+  "kind": "tracking",
+  "vehicle": {
+    "registration": "CDI94",
+    "driver": "Linda Olson"
+  },
+  "departure": "2026-12-22T12:47:00Z",
+  "type": "shipping-tracking-en",
+  "lang": "en",
+  "consignments": [
+    {
+      "waybill": "WB700000",
+      "receiver": {
+        "name": "Ingrid Patterson",
+        "street": "Wellhouse Street 74",
+        "city": "Ostersund"
+      },
+      "packages": 10,
+      "weightKg": 921.3,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700001",
+      "receiver": {
+        "name": "Ingrid Erickson",
+        "street": "Shipyard Street 29",
+        "city": "Solleftea"
+      },
+      "packages": 8,
+      "weightKg": 26.6,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700002",
+      "receiver": {
+        "name": "Linda Olson",
+        "street": "High Street 33",
+        "city": "Timra"
+      },
+      "packages": 9,
+      "weightKg": 455.0,
+      "service": "temperature controlled",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700003",
+      "receiver": {
+        "name": "John Peterson",
+        "street": "Merchant Street 60",
+        "city": "Ostersund"
+      },
+      "packages": 10,
+      "weightKg": 106.8,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700004",
+      "receiver": {
+        "name": "Peter Nelson",
+        "street": "High Street 27",
+        "city": "Solleftea"
+      },
+      "packages": 7,
+      "weightKg": 898.4,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700005",
+      "receiver": {
+        "name": "Lawrence Larson",
+        "street": "Harbour Quay 21",
+        "city": "Solleftea"
+      },
+      "packages": 1,
+      "weightKg": 970.7,
+      "service": "pallet",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700006",
+      "receiver": {
+        "name": "Neil Erickson",
+        "street": "Harbour Quay 73",
+        "city": "Ostersund"
+      },
+      "packages": 1,
+      "weightKg": 510.2,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700007",
+      "receiver": {
+        "name": "Karen Olson",
+        "street": "New Bridge Road 78",
+        "city": "Lulea"
+      },
+      "packages": 12,
+      "weightKg": 342.9,
+      "service": "temperature controlled",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700008",
+      "receiver": {
+        "name": "Neil Gustafson",
+        "street": "Castle Street 69",
+        "city": "Ostersund"
+      },
+      "packages": 6,
+      "weightKg": 905.5,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700009",
+      "receiver": {
+        "name": "Peter Nelson",
+        "street": "Nightbay Road 62",
+        "city": "Timra"
+      },
+      "packages": 11,
+      "weightKg": 562.4,
+      "service": "pallet",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700010",
+      "receiver": {
+        "name": "Lawrence Patterson",
+        "street": "Castle Street 72",
+        "city": "Timra"
+      },
+      "packages": 3,
+      "weightKg": 349.3,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700011",
+      "receiver": {
+        "name": "Peter Anderson",
+        "street": "Nightbay Road 67",
+        "city": "Harnosand"
+      },
+      "packages": 5,
+      "weightKg": 352.7,
+      "service": "pallet",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700012",
+      "receiver": {
+        "name": "Eve Peterson",
+        "street": "Nightbay Road 69",
+        "city": "Lulea"
+      },
+      "packages": 9,
+      "weightKg": 640.6,
+      "service": "dangerous goods",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700013",
+      "receiver": {
+        "name": "Linda Larson",
+        "street": "High Street 57",
+        "city": "Solleftea"
+      },
+      "packages": 8,
+      "weightKg": 570.2,
+      "service": "temperature controlled",
+      "unCode": null
+    }
+  ]
+}

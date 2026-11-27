@@ -1,0 +1,202 @@
+{
+  "invoiceNumber": "INV-2026-1814",
+  "kind": "standard",
+  "issued": "2026-03-26",
+  "due": "2026-11-20",
+  "seller": {
+    "name": "Kramfors AB",
+    "orgNumber": "556677-8899",
+    "address": {
+      "street": "Kastellstraße 59",
+      "city": "Östersund"
+    }
+  },
+  "buyer": {
+    "name": "Maria Schneider",
+    "address": {
+      "street": "Nachtbuchtweg 41",
+      "city": "Örnsköldsvik"
+    }
+  },
+  "paymentTermsDays": 10,
+  "type": "invoice-standard-de",
+  "lang": "de",
+  "lines": [
+    {
+      "line": 1,
+      "description": "Support",
+      "quantity": 30,
+      "unitPriceSek": 1448.45,
+      "vatRate": 25,
+      "accountCode": 3199
+    },
+    {
+      "line": 2,
+      "description": "Lizenz",
+      "quantity": 29,
+      "unitPriceSek": 859.98,
+      "vatRate": 12,
+      "accountCode": 3655
+    },
+    {
+      "line": 3,
+      "description": "Schulung",
+      "quantity": 19,
+      "unitPriceSek": 814.42,
+      "vatRate": 6,
+      "accountCode": 3842
+    },
+    {
+      "line": 4,
+      "description": "Installation",
+      "quantity": 28,
+      "unitPriceSek": 1592.9,
+      "vatRate": 6,
+      "accountCode": 3285
+    },
+    {
+      "line": 5,
+      "description": "Lizenz",
+      "quantity": 10,
+      "unitPriceSek": 1750.79,
+      "vatRate": 6,
+      "accountCode": 3901
+    },
+    {
+      "line": 6,
+      "description": "Installation",
+      "quantity": 14,
+      "unitPriceSek": 1632.11,
+      "vatRate": 0,
+      "accountCode": 3225
+    },
+    {
+      "line": 7,
+      "description": "Support",
+      "quantity": 29,
+      "unitPriceSek": 750.26,
+      "vatRate": 12,
+      "accountCode": 3799
+    },
+    {
+      "line": 8,
+      "description": "Schulung",
+      "quantity": 4,
+      "unitPriceSek": 1703.49,
+      "vatRate": 0,
+      "accountCode": 3463
+    },
+    {
+      "line": 9,
+      "description": "Installation",
+      "quantity": 24,
+      "unitPriceSek": 1060.86,
+      "vatRate": 25,
+      "accountCode": 3769
+    },
+    {
+      "line": 10,
+      "description": "Support",
+      "quantity": 6,
+      "unitPriceSek": 1306.87,
+      "vatRate": 0,
+      "accountCode": 3521
+    },
+    {
+      "line": 11,
+      "description": "Support",
+      "quantity": 20,
+      "unitPriceSek": 748.07,
+      "vatRate": 6,
+      "accountCode": 3153
+    },
+    {
+      "line": 12,
+      "description": "Installation",
+      "quantity": 37,
+      "unitPriceSek": 1790.74,
+      "vatRate": 12,
+      "accountCode": 3107
+    },
+    {
+      "line": 13,
+      "description": "Installation",
+      "quantity": 35,
+      "unitPriceSek": 619.35,
+      "vatRate": 25,
+      "accountCode": 3455
+    },
+    {
+      "line": 14,
+      "description": "Lizenz",
+      "quantity": 13,
+      "unitPriceSek": 979.13,
+      "vatRate": 25,
+      "accountCode": 3125
+    },
+    {
+      "line": 15,
+      "description": "Beratungsstunden",
+      "quantity": 24,
+      "unitPriceSek": 939.43,
+      "vatRate": 6,
+      "accountCode": 3322
+    },
+    {
+      "line": 16,
+      "description": "Beratungsstunden",
+      "quantity": 30,
+      "unitPriceSek": 1509.23,
+      "vatRate": 6,
+      "accountCode": 3527
+    },
+    {
+      "line": 17,
+      "description": "Beratungsstunden",
+      "quantity": 1,
+      "unitPriceSek": 943.19,
+      "vatRate": 25,
+      "accountCode": 3302
+    },
+    {
+      "line": 18,
+      "description": "Lizenz",
+      "quantity": 15,
+      "unitPriceSek": 561.47,
+      "vatRate": 0,
+      "accountCode": 3041
+    },
+    {
+      "line": 19,
+      "description": "Beratungsstunden",
+      "quantity": 22,
+      "unitPriceSek": 1032.74,
+      "vatRate": 25,
+      "accountCode": 3133
+    },
+    {
+      "line": 20,
+      "description": "Schulung",
+      "quantity": 40,
+      "unitPriceSek": 1758.07,
+      "vatRate": 6,
+      "accountCode": 3751
+    },
+    {
+      "line": 21,
+      "description": "Lizenz",
+      "quantity": 18,
+      "unitPriceSek": 1067.87,
+      "vatRate": 0,
+      "accountCode": 3039
+    },
+    {
+      "line": 22,
+      "description": "Support",
+      "quantity": 13,
+      "unitPriceSek": 311.69,
+      "vatRate": 12,
+      "accountCode": 3975
+    }
+  ]
+}

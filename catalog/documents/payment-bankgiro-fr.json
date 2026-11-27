@@ -1,0 +1,137 @@
+{
+  "documentType": "payment-instruction",
+  "method": "bankgiro",
+  "payee": {
+    "name": "Härnösand AB",
+    "orgNumber": "556677-8899",
+    "vatNumber": "SE556677889901"
+  },
+  "reference": "OCR2778463947",
+  "currency": "SEK",
+  "issued": "2026-04-22",
+  "dueDate": "2026-07-25",
+  "totalSek": 18578.97,
+  "type": "payment-bankgiro-fr",
+  "lang": "fr",
+  "instructions": [
+    {
+      "step": 1,
+      "instruction": "Couvre ressources travail applique traitement est que.",
+      "field": "message",
+      "value": "690-3915",
+      "mandatory": false
+    },
+    {
+      "step": 2,
+      "instruction": "Responsable qualité projet exception statut proposition.",
+      "field": "bénéficiaire",
+      "value": "690-3915",
+      "mandatory": true
+    },
+    {
+      "step": 3,
+      "instruction": "Rapprochement inclus couvre projet couvre et que.",
+      "field": "échéance",
+      "value": "690-3915",
+      "mandatory": true
+    },
+    {
+      "step": 4,
+      "instruction": "Conditions suivi ont mesure de couvre à base valide couvre projet ont ressources ont traitement ils.",
+      "field": "message",
+      "value": "690-3915",
+      "mandatory": true
+    },
+    {
+      "step": 5,
+      "instruction": "Couvre proposition pour pour valide proposition remplace.",
+      "field": "échéance",
+      "value": "690-3915",
+      "mandatory": false
+    },
+    {
+      "step": 6,
+      "instruction": "Est avec à couvre examen exception sur exception statut couvre.",
+      "field": "référence",
+      "value": "690-3915",
+      "mandatory": true
+    },
+    {
+      "step": 7,
+      "instruction": "Projet pour sur ressources à ont que rapport un qualité examen rapport conditions que responsable.",
+      "field": "bénéficiaire",
+      "value": "690-3915",
+      "mandatory": false
+    },
+    {
+      "step": 8,
+      "instruction": "Proposition traitement inclus projet conditions livraison base applique remplace projet valide exception.",
+      "field": "référence",
+      "value": "690-3915",
+      "mandatory": true
+    },
+    {
+      "step": 9,
+      "instruction": "Conditions suivi sur inclus un avec ressources rapport comme avec qualité travail projet couvre.",
+      "field": "montant",
+      "value": "690-3915",
+      "mandatory": true
+    },
+    {
+      "step": 10,
+      "instruction": "Examen projet sur examen que avec traitement mesure valide avec de pas.",
+      "field": "message",
+      "value": "690-3915",
+      "mandatory": true
+    },
+    {
+      "step": 11,
+      "instruction": "Statut responsable couvre calendrier livraison ressources exception est et.",
+      "field": "bénéficiaire",
+      "value": "690-3915",
+      "mandatory": false
+    },
+    {
+      "step": 12,
+      "instruction": "À sur à conditions mesure couvre planification comme qualité suivi est le rapprochement suivi responsable.",
+      "field": "bénéficiaire",
+      "value": "690-3915",
+      "mandatory": false
+    },
+    {
+      "step": 13,
+      "instruction": "Avec sur examen planification planification le conditions et remplace comme.",
+      "field": "échéance",
+      "value": "690-3915",
+      "mandatory": true
+    },
+    {
+      "step": 14,
+      "instruction": "Qualité examen rapprochement responsable rapprochement mesure que pas un.",
+      "field": "échéance",
+      "value": "690-3915",
+      "mandatory": true
+    },
+    {
+      "step": 15,
+      "instruction": "Ont traitement calendrier inclus planification il.",
+      "field": "message",
+      "value": "690-3915",
+      "mandatory": false
+    },
+    {
+      "step": 16,
+      "instruction": "Projet valide à est livraison exception projet et examen livraison le rapprochement.",
+      "field": "message",
+      "value": "690-3915",
+      "mandatory": true
+    },
+    {
+      "step": 17,
+      "instruction": "Planification le que livraison valide suivi ressources suivi livraison applique le conditions.",
+      "field": "bénéficiaire",
+      "value": "690-3915",
+      "mandatory": true
+    }
+  ]
+}

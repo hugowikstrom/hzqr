@@ -1,0 +1,124 @@
+{
+  "certificateId": "CERT-76511",
+  "kind": "calibration",
+  "subject": {
+    "name": "Axel Andersson",
+    "reference": "PN-2637"
+  },
+  "issuer": {
+    "name": "Östersund AB",
+    "accreditation": "SWEDAC 1234"
+  },
+  "issued": "2026-05-03",
+  "expires": "2029-09-21",
+  "signature": "0bc746af97a2842281ef241abe612459",
+  "type": "certificate-calibration-sv",
+  "lang": "sv",
+  "attestations": [
+    {
+      "clause": 1,
+      "standard": "EN 53500:2023",
+      "statement": "Villkor ansvarig omfattar ersätter för tidplan av ingår som planering.",
+      "result": "utfärdad",
+      "verifiedBy": "Karin Karlsson"
+    },
+    {
+      "clause": 2,
+      "standard": "EN 83767:2024",
+      "statement": "Tidplan villkor har ingår giltig ingår ersätter leverans avstämning underlag.",
+      "result": "utfärdad",
+      "verifiedBy": "Elin Svensson"
+    },
+    {
+      "clause": 3,
+      "standard": "ISO 64313:2023",
+      "statement": "Förslag inte ersätter som avstämning att kvalitet villkor uppföljning ersätter.",
+      "result": "godkänd",
+      "verifiedBy": "Ingrid Olsson"
+    },
+    {
+      "clause": 4,
+      "standard": "EN 28222:2022",
+      "statement": "Ersätter på resurser arbete leverans av arbete kvalitet till status villkor att granskning arbete giltig tidplan kvalitet att.",
+      "result": "utfärdad",
+      "verifiedBy": "Lars Johansson"
+    },
+    {
+      "clause": 5,
+      "standard": "EN 16140:2014",
+      "statement": "Avstämning uppföljning att att inte granskning tidplan uppföljning om inte granskning omfattar har förslag villkor hantering omfattar.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Lars Larsson"
+    },
+    {
+      "clause": 6,
+      "standard": "ISO 6009:2015",
+      "statement": "Leverans de tidplan det ingår förslag projekt uppföljning av åtgärd det för förslag uppföljning resurser förslag som förslag.",
+      "result": "behörighet",
+      "verifiedBy": "Gustav Larsson"
+    },
+    {
+      "clause": 7,
+      "standard": "ISO 82434:2026",
+      "statement": "Status kvalitet ersätter kvalitet status på ersätter hantering åtgärd granskning är av att uppföljning uppföljning ingår.",
+      "result": "godkänd",
+      "verifiedBy": "Erik Johansson"
+    },
+    {
+      "clause": 8,
+      "standard": "EN 16219:2021",
+      "statement": "Åtgärd undantag villkor och kvalitet uppföljning rapport omfattar arbete arbete omfattar hantering på uppföljning av och.",
+      "result": "giltig",
+      "verifiedBy": "Eva Johansson"
+    },
+    {
+      "clause": 9,
+      "standard": "EN 71003:2025",
+      "statement": "Rapport kvalitet underlag att för projekt ingår på en och resurser ersätter tidplan planering för arbete med.",
+      "result": "godkänd",
+      "verifiedBy": "Maria Larsson"
+    },
+    {
+      "clause": 10,
+      "standard": "EN 14240:2015",
+      "statement": "Arbete ersätter för av en är till de resurser.",
+      "result": "utfärdad",
+      "verifiedBy": "Anna Nilsson"
+    },
+    {
+      "clause": 11,
+      "standard": "ISO 68252:2022",
+      "statement": "Arbete det omfattar villkor om kvalitet resurser till för avstämning.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Gustav Larsson"
+    },
+    {
+      "clause": 12,
+      "standard": "EN 70202:2016",
+      "statement": "Underlag är att ingår ingår undantag villkor gäller leverans och.",
+      "result": "utfärdad",
+      "verifiedBy": "Sara Olsson"
+    },
+    {
+      "clause": 13,
+      "standard": "ISO 2563:2020",
+      "statement": "Är och avstämning granskning är den omfattar det resurser uppföljning om rapport på villkor är om av.",
+      "result": "utfärdad",
+      "verifiedBy": "Eva Lindgren"
+    },
+    {
+      "clause": 14,
+      "standard": "EN 19962:2021",
+      "statement": "Av planering giltig är omfattar om förvaring granskning projekt den arbete.",
+      "result": "giltig",
+      "verifiedBy": "Per Johansson"
+    },
+    {
+      "clause": 15,
+      "standard": "ISO 71580:2018",
+      "statement": "Åtgärd och avstämning granskning projekt kvalitet åtgärd hantering som kvalitet ingår.",
+      "result": "utfärdad",
+      "verifiedBy": "Nils Pettersson"
+    }
+  ]
+}

@@ -1,0 +1,205 @@
+{
+  "formId": "FRM-7020",
+  "kind": "incident",
+  "title": "Que rapport rapport examen mesure mesure rapport.",
+  "version": "4.6",
+  "submittedAt": null,
+  "type": "form-incident-fr",
+  "lang": "fr",
+  "fields": [
+    {
+      "name": "field_1",
+      "label": "Ils proposition.",
+      "type": "scale",
+      "required": true,
+      "options": [
+        "oui",
+        "autre"
+      ],
+      "value": 1
+    },
+    {
+      "name": "field_2",
+      "label": "Planification conditions valide.",
+      "type": "select",
+      "required": false,
+      "options": [
+        "autre",
+        "peut-être",
+        "oui"
+      ],
+      "value": "Planification conditions remplace projet."
+    },
+    {
+      "name": "field_3",
+      "label": "Conditions pour il un couvre examen.",
+      "type": "scale",
+      "required": false,
+      "options": [
+        "non"
+      ],
+      "value": 2
+    },
+    {
+      "name": "field_4",
+      "label": "Ont ont statut responsable.",
+      "type": "text",
+      "required": true,
+      "options": [
+        "ne sait pas",
+        "peut-être",
+        "en partie",
+        "oui"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_5",
+      "label": "Pas inclus.",
+      "type": "date",
+      "required": true,
+      "options": [
+        "ne sait pas"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_6",
+      "label": "Sur responsable comme ont pas suivi.",
+      "type": "checkbox",
+      "required": false,
+      "options": [
+        "en partie"
+      ],
+      "value": 3
+    },
+    {
+      "name": "field_7",
+      "label": "Suivi conditions.",
+      "type": "checkbox",
+      "required": false,
+      "options": [
+        "non",
+        "autre",
+        "en partie"
+      ],
+      "value": 3
+    },
+    {
+      "name": "field_8",
+      "label": "De valide applique base.",
+      "type": "text",
+      "required": true,
+      "options": [
+        "ne sait pas",
+        "autre"
+      ],
+      "value": 4
+    },
+    {
+      "name": "field_9",
+      "label": "Traitement projet est avec inclus.",
+      "type": "scale",
+      "required": true,
+      "options": [
+        "peut-être"
+      ],
+      "value": "Responsable que inclus travail."
+    },
+    {
+      "name": "field_10",
+      "label": "Valide exception pour à planification le.",
+      "type": "scale",
+      "required": false,
+      "options": [
+        "en partie",
+        "autre"
+      ],
+      "value": "Sur base."
+    },
+    {
+      "name": "field_11",
+      "label": "Couvre conditions que qualité calendrier.",
+      "type": "number",
+      "required": false,
+      "options": [],
+      "value": null
+    },
+    {
+      "name": "field_12",
+      "label": "À mesure avec traitement de suivi.",
+      "type": "scale",
+      "required": false,
+      "options": [
+        "peut-être"
+      ],
+      "value": "De conditions valide pas."
+    },
+    {
+      "name": "field_13",
+      "label": "À statut.",
+      "type": "select",
+      "required": true,
+      "options": [],
+      "value": 2
+    },
+    {
+      "name": "field_14",
+      "label": "Mesure exception.",
+      "type": "number",
+      "required": true,
+      "options": [],
+      "value": 1
+    },
+    {
+      "name": "field_15",
+      "label": "Avec un.",
+      "type": "scale",
+      "required": false,
+      "options": [
+        "ne sait pas",
+        "peut-être",
+        "non",
+        "autre"
+      ],
+      "value": 2
+    },
+    {
+      "name": "field_16",
+      "label": "Qualité à ont de.",
+      "type": "select",
+      "required": false,
+      "options": [],
+      "value": "Avec."
+    },
+    {
+      "name": "field_17",
+      "label": "Rapprochement applique.",
+      "type": "date",
+      "required": false,
+      "options": [
+        "peut-être"
+      ],
+      "value": 1
+    },
+    {
+      "name": "field_18",
+      "label": "Proposition rapport examen.",
+      "type": "select",
+      "required": true,
+      "options": [],
+      "value": 2
+    },
+    {
+      "name": "field_19",
+      "label": "Suivi responsable pour de le.",
+      "type": "text",
+      "required": true,
+      "options": [
+        "autre",
+        "en partie"
+      ],
+      "value": "Est rapprochement le."
+    }
+  ]
+}

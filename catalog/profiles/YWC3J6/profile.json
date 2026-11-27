@@ -1,0 +1,101 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "YWC3J6",
+  "typ": "route-delivery-es",
+  "namn": "route-delivery-es",
+  "beskrivning": "Catalogue type route-delivery-es",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "routeName",
+        "typ": "str"
+      },
+      {
+        "namn": "profile",
+        "typ": "enum",
+        "tabell": [
+          "delivery"
+        ]
+      },
+      {
+        "namn": "lengthKm",
+        "typ": "decimal2"
+      },
+      {
+        "namn": "ascentM",
+        "typ": "int"
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "route-delivery-es"
+        ]
+      },
+      {
+        "namn": "lang",
+        "typ": "enum",
+        "tabell": [
+          "es"
+        ]
+      },
+      {
+        "namn": "waypoints",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "seq",
+            "typ": "int"
+          },
+          {
+            "namn": "lat",
+            "typ": "tal"
+          },
+          {
+            "namn": "lon",
+            "typ": "tal"
+          },
+          {
+            "namn": "elevationM",
+            "typ": "int"
+          },
+          {
+            "namn": "label",
+            "typ": "enum",
+            "tabell": [
+              "Desvío",
+              "Inicio",
+              "Meta",
+              "Mirador",
+              "Vado",
+              "Área de descanso"
+            ]
+          },
+          {
+            "namn": "note",
+            "typ": "str"
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 5773
+    }
+  ],
+  "matt": {
+    "halletByte": 2898,
+    "kanonByte": 403,
+    "utanOrdbokByte": 632,
+    "originalByte": 2555
+  },
+  "skapad": "2026-11-27"
+}

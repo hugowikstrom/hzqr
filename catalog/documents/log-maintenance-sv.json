@@ -1,0 +1,136 @@
+{
+  "source": "maintenance",
+  "host": "node-01",
+  "from": "2026-10-17T23:43:00Z",
+  "to": "2026-02-25T19:22:00Z",
+  "type": "log-maintenance-sv",
+  "lang": "sv",
+  "entries": [
+    {
+      "ts": "2026-03-09T15:52:00Z",
+      "level": "WARN",
+      "event": "varning",
+      "actor": "Linnea Persson",
+      "message": "Arbete tidplan ersätter förvaring villkor.",
+      "durationMs": 1307,
+      "correlationId": "5d574aecd2215e29"
+    },
+    {
+      "ts": "2026-05-26T09:23:00Z",
+      "level": "DEBUG",
+      "event": "ändring",
+      "actor": "Elin Svensson",
+      "message": "Tidplan för undantag gäller.",
+      "durationMs": 979,
+      "correlationId": "fd13292ddd7ed2d1"
+    },
+    {
+      "ts": "2026-11-02T18:52:00Z",
+      "level": "INFO",
+      "event": "fel",
+      "actor": "Gustav Johansson",
+      "message": "Ersätter inte ansvarig uppföljning leverans projekt underlag de för.",
+      "durationMs": 1635,
+      "correlationId": "26483c1697579098"
+    },
+    {
+      "ts": "2026-12-18T17:11:00Z",
+      "level": "INFO",
+      "event": "omstart",
+      "actor": "Astrid Olsson",
+      "message": "Granskning status kvalitet leverans av.",
+      "durationMs": 467,
+      "correlationId": "005950df8afd03a5"
+    },
+    {
+      "ts": "2026-09-18T17:29:00Z",
+      "level": "ERROR",
+      "event": "inloggning",
+      "actor": "Eva Karlsson",
+      "message": "Gäller ansvarig underlag ingår hantering avstämning ansvarig.",
+      "durationMs": 87,
+      "correlationId": "d5a97cbdf74a6e8f"
+    },
+    {
+      "ts": "2026-08-16T18:26:00Z",
+      "level": "INFO",
+      "event": "ändring",
+      "actor": "Erik Johansson",
+      "message": "Tidplan med på en av undantag planering är till.",
+      "durationMs": 2373,
+      "correlationId": "9bc8b8cc609609da"
+    },
+    {
+      "ts": "2026-11-16T23:01:00Z",
+      "level": "DEBUG",
+      "event": "radering",
+      "actor": "Anna Gustafsson",
+      "message": "Tidplan som undantag granskning projekt planering granskning för är giltig.",
+      "durationMs": 454,
+      "correlationId": "e98ca51559479ce8"
+    },
+    {
+      "ts": "2026-09-04T18:44:00Z",
+      "level": "DEBUG",
+      "event": "radering",
+      "actor": "Olof Lindgren",
+      "message": "De den en gäller undantag rapport projekt resurser.",
+      "durationMs": 736,
+      "correlationId": "93fab3c0907b86dc"
+    },
+    {
+      "ts": "2026-11-08T07:20:00Z",
+      "level": "ERROR",
+      "event": "fel",
+      "actor": "Sara Andersson",
+      "message": "Granskning omfattar gäller kvalitet är status.",
+      "durationMs": 951,
+      "correlationId": "f997a9fbedfc76e6"
+    },
+    {
+      "ts": "2026-12-24T01:31:00Z",
+      "level": "WARN",
+      "event": "inloggning",
+      "actor": "Eva Svensson",
+      "message": "Förslag att avstämning avstämning tidplan avstämning granskning är leverans.",
+      "durationMs": 815,
+      "correlationId": "ef1c068a83f5bbd1"
+    },
+    {
+      "ts": "2026-05-09T01:39:00Z",
+      "level": "ERROR",
+      "event": "radering",
+      "actor": "Erik Eriksson",
+      "message": "Gäller med villkor på giltig arbete planering undantag.",
+      "durationMs": 303,
+      "correlationId": "b33b2818b6de4e14"
+    },
+    {
+      "ts": "2026-08-03T11:51:00Z",
+      "level": "DEBUG",
+      "event": "omstart",
+      "actor": "Lars Lindgren",
+      "message": "Planering projekt hantering som är leverans ansvarig.",
+      "durationMs": 186,
+      "correlationId": "093ac40c53a14489"
+    },
+    {
+      "ts": "2026-08-07T18:56:00Z",
+      "level": "WARN",
+      "event": "fel",
+      "actor": "Johan Larsson",
+      "message": "Ersätter till tidplan en förvaring.",
+      "durationMs": 2127,
+      "correlationId": "fdeac4bd1ddd0de5"
+    },
+    {
+      "ts": "2026-04-22T17:16:00Z",
+      "level": "ERROR",
+      "event": "inloggning",
+      "actor": "Astrid Eriksson",
+      "message": "Ingår av leverans omfattar ansvarig att uppföljning förslag är granskning.",
+      "durationMs": 1920,
+      "correlationId": "a49d57eb410541cb"
+    }
+  ]
+}

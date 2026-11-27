@@ -1,0 +1,209 @@
+{
+  "receiptNumber": "KV-607188",
+  "type": "receipt-retail-en",
+  "merchant": {
+    "name": "Harnosand retail",
+    "orgNumber": "556677-8899",
+    "address": "New Bridge Road 74",
+    "city": "Harnosand"
+  },
+  "soldAt": "2026-07-02T04:16:00Z",
+  "cashier": "Sarah Nelson",
+  "vatSummary": [
+    {
+      "rate": 25,
+      "vatSek": 438.14
+    },
+    {
+      "rate": 12,
+      "vatSek": 18.67
+    }
+  ],
+  "lang": "en",
+  "lines": [
+    {
+      "line": 1,
+      "article": "Parking fee",
+      "quantity": 3,
+      "unitPriceSek": 248.7,
+      "vatRate": 6,
+      "discountSek": 2.09
+    },
+    {
+      "line": 2,
+      "article": "Parking fee",
+      "quantity": 3,
+      "unitPriceSek": 39.05,
+      "vatRate": 12,
+      "discountSek": 14.14
+    },
+    {
+      "line": 3,
+      "article": "Petrol 95",
+      "quantity": 3,
+      "unitPriceSek": 540.24,
+      "vatRate": 25,
+      "discountSek": 8.4
+    },
+    {
+      "line": 4,
+      "article": "Cheese",
+      "quantity": 6,
+      "unitPriceSek": 427.78,
+      "vatRate": 25,
+      "discountSek": 7.83
+    },
+    {
+      "line": 5,
+      "article": "Milk",
+      "quantity": 1,
+      "unitPriceSek": 137.62,
+      "vatRate": 6,
+      "discountSek": 0.89
+    },
+    {
+      "line": 6,
+      "article": "Parking fee",
+      "quantity": 1,
+      "unitPriceSek": 177.92,
+      "vatRate": 6,
+      "discountSek": 0.14
+    },
+    {
+      "line": 7,
+      "article": "Cheese",
+      "quantity": 4,
+      "unitPriceSek": 379.42,
+      "vatRate": 25,
+      "discountSek": 12.72
+    },
+    {
+      "line": 8,
+      "article": "Paracetamol",
+      "quantity": 5,
+      "unitPriceSek": 81.89,
+      "vatRate": 12,
+      "discountSek": 16.53
+    },
+    {
+      "line": 9,
+      "article": "Milk",
+      "quantity": 5,
+      "unitPriceSek": 528.69,
+      "vatRate": 12,
+      "discountSek": 17.28
+    },
+    {
+      "line": 10,
+      "article": "Coffee",
+      "quantity": 3,
+      "unitPriceSek": 586.65,
+      "vatRate": 6,
+      "discountSek": 6.44
+    },
+    {
+      "line": 11,
+      "article": "Bread",
+      "quantity": 2,
+      "unitPriceSek": 477.26,
+      "vatRate": 6,
+      "discountSek": 9.97
+    },
+    {
+      "line": 12,
+      "article": "Bread",
+      "quantity": 3,
+      "unitPriceSek": 272.99,
+      "vatRate": 25,
+      "discountSek": 19.77
+    },
+    {
+      "line": 13,
+      "article": "Parking fee",
+      "quantity": 4,
+      "unitPriceSek": 29.52,
+      "vatRate": 12,
+      "discountSek": 10.29
+    },
+    {
+      "line": 14,
+      "article": "Coffee",
+      "quantity": 5,
+      "unitPriceSek": 515.78,
+      "vatRate": 6,
+      "discountSek": 6.58
+    },
+    {
+      "line": 15,
+      "article": "Parking fee",
+      "quantity": 6,
+      "unitPriceSek": 282.45,
+      "vatRate": 6,
+      "discountSek": 17.03
+    },
+    {
+      "line": 16,
+      "article": "Petrol 95",
+      "quantity": 1,
+      "unitPriceSek": 586.84,
+      "vatRate": 6,
+      "discountSek": 12.18
+    },
+    {
+      "line": 17,
+      "article": "Paracetamol",
+      "quantity": 4,
+      "unitPriceSek": 366.38,
+      "vatRate": 25,
+      "discountSek": 11.76
+    },
+    {
+      "line": 18,
+      "article": "Paracetamol",
+      "quantity": 6,
+      "unitPriceSek": 533.95,
+      "vatRate": 12,
+      "discountSek": 7.05
+    },
+    {
+      "line": 19,
+      "article": "Coffee",
+      "quantity": 6,
+      "unitPriceSek": 464.13,
+      "vatRate": 25,
+      "discountSek": 1.17
+    },
+    {
+      "line": 20,
+      "article": "Milk",
+      "quantity": 5,
+      "unitPriceSek": 337.0,
+      "vatRate": 25,
+      "discountSek": 4.19
+    },
+    {
+      "line": 21,
+      "article": "Petrol 95",
+      "quantity": 1,
+      "unitPriceSek": 22.55,
+      "vatRate": 6,
+      "discountSek": 7.73
+    },
+    {
+      "line": 22,
+      "article": "Paracetamol",
+      "quantity": 4,
+      "unitPriceSek": 511.35,
+      "vatRate": 12,
+      "discountSek": 13.86
+    },
+    {
+      "line": 23,
+      "article": "Parking fee",
+      "quantity": 4,
+      "unitPriceSek": 273.11,
+      "vatRate": 25,
+      "discountSek": 4.62
+    }
+  ]
+}

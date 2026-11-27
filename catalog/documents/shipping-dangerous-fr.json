@@ -1,0 +1,181 @@
+{
+  "manifestId": "MAN-2026-9737",
+  "kind": "dangerous",
+  "vehicle": {
+    "registration": "ADG15",
+    "driver": "Gustave Thomas"
+  },
+  "departure": "2026-07-21T16:32:00Z",
+  "type": "shipping-dangerous-fr",
+  "lang": "fr",
+  "consignments": [
+    {
+      "waybill": "WB700000",
+      "receiver": {
+        "name": "Gustave Bernard",
+        "street": "Rue du Chantier 53",
+        "city": "Örnsköldsvik"
+      },
+      "packages": 5,
+      "weightKg": 873.4,
+      "service": "standard",
+      "unCode": "UN1082"
+    },
+    {
+      "waybill": "WB700001",
+      "receiver": {
+        "name": "Nicolas Bernard",
+        "street": "Quai du Port 85",
+        "city": "Sundsvall"
+      },
+      "packages": 11,
+      "weightKg": 543.5,
+      "service": "marchandises dangereuses",
+      "unCode": "UN2037"
+    },
+    {
+      "waybill": "WB700002",
+      "receiver": {
+        "name": "Sara Petit",
+        "street": "Grande Rue 90",
+        "city": "Sollefteå"
+      },
+      "packages": 5,
+      "weightKg": 455.5,
+      "service": "standard",
+      "unCode": "UN2973"
+    },
+    {
+      "waybill": "WB700003",
+      "receiver": {
+        "name": "Olivier Durand",
+        "street": "Quai du Port 3",
+        "city": "Sundsvall"
+      },
+      "packages": 9,
+      "weightKg": 799.2,
+      "service": "température dirigée",
+      "unCode": "UN1810"
+    },
+    {
+      "waybill": "WB700004",
+      "receiver": {
+        "name": "Karine Leroy",
+        "street": "Grande Rue 73",
+        "city": "Umeå"
+      },
+      "packages": 10,
+      "weightKg": 906.4,
+      "service": "standard",
+      "unCode": "UN3343"
+    },
+    {
+      "waybill": "WB700005",
+      "receiver": {
+        "name": "Anne Thomas",
+        "street": "Rue du Pont Neuf 14",
+        "city": "Örnsköldsvik"
+      },
+      "packages": 12,
+      "weightKg": 46.3,
+      "service": "palette",
+      "unCode": "UN2928"
+    },
+    {
+      "waybill": "WB700006",
+      "receiver": {
+        "name": "Marie Martin",
+        "street": "Rue de la Baie 58",
+        "city": "Timrå"
+      },
+      "packages": 3,
+      "weightKg": 747.6,
+      "service": "palette",
+      "unCode": "UN3083"
+    },
+    {
+      "waybill": "WB700007",
+      "receiver": {
+        "name": "Karine Martin",
+        "street": "Grande Rue 37",
+        "city": "Luleå"
+      },
+      "packages": 12,
+      "weightKg": 215.3,
+      "service": "palette",
+      "unCode": "UN2411"
+    },
+    {
+      "waybill": "WB700008",
+      "receiver": {
+        "name": "Éric Petit",
+        "street": "Rue du Chantier 53",
+        "city": "Timrå"
+      },
+      "packages": 12,
+      "weightKg": 387.3,
+      "service": "palette",
+      "unCode": "UN2628"
+    },
+    {
+      "waybill": "WB700009",
+      "receiver": {
+        "name": "Éric Petit",
+        "street": "Rue du Chantier 71",
+        "city": "Timrå"
+      },
+      "packages": 3,
+      "weightKg": 104.3,
+      "service": "standard",
+      "unCode": "UN1811"
+    },
+    {
+      "waybill": "WB700010",
+      "receiver": {
+        "name": "Ève Leroy",
+        "street": "Quai du Port 60",
+        "city": "Sundsvall"
+      },
+      "packages": 6,
+      "weightKg": 533.2,
+      "service": "marchandises dangereuses",
+      "unCode": "UN1532"
+    },
+    {
+      "waybill": "WB700011",
+      "receiver": {
+        "name": "Olivier Martin",
+        "street": "Rue du Chantier 55",
+        "city": "Östersund"
+      },
+      "packages": 8,
+      "weightKg": 231.4,
+      "service": "standard",
+      "unCode": "UN2338"
+    },
+    {
+      "waybill": "WB700012",
+      "receiver": {
+        "name": "Laurent Durand",
+        "street": "Rue du Château 86",
+        "city": "Härnösand"
+      },
+      "packages": 8,
+      "weightKg": 175.3,
+      "service": "palette",
+      "unCode": "UN3253"
+    },
+    {
+      "waybill": "WB700013",
+      "receiver": {
+        "name": "Éric Johansson",
+        "street": "Rue de la Baie 72",
+        "city": "Skellefteå"
+      },
+      "packages": 6,
+      "weightKg": 501.7,
+      "service": "température dirigée",
+      "unCode": "UN1084"
+    }
+  ]
+}

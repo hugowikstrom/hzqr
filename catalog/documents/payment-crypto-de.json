@@ -1,0 +1,123 @@
+{
+  "documentType": "payment-instruction",
+  "method": "crypto",
+  "payee": {
+    "name": "Östersund AB",
+    "orgNumber": "556677-8899",
+    "vatNumber": "SE556677889901"
+  },
+  "reference": "OCR5459928856",
+  "currency": "SEK",
+  "issued": "2026-04-27",
+  "dueDate": "2026-05-24",
+  "totalSek": 9424.95,
+  "type": "payment-crypto-de",
+  "lang": "de",
+  "instructions": [
+    {
+      "step": 1,
+      "instruction": "Nicht ressourcen verantwortlich die als maßnahme bedingungen enthalten lieferung nicht lieferung mit sie nachverfolgung enthalten.",
+      "field": "Referenz",
+      "value": "30fd946588bb1879fbd2a468f1306feefb",
+      "mandatory": true
+    },
+    {
+      "step": 2,
+      "instruction": "Dass die und lieferung ist und.",
+      "field": "Referenz",
+      "value": "30fd946588bb1879fbd2a468f1306feefb",
+      "mandatory": true
+    },
+    {
+      "step": 3,
+      "instruction": "Maßnahme nachverfolgung projekt von die prüfung ein bedingungen zeitplan.",
+      "field": "Empfänger",
+      "value": "30fd946588bb1879fbd2a468f1306feefb",
+      "mandatory": true
+    },
+    {
+      "step": 4,
+      "instruction": "Planung qualität verantwortlich und ausnahme von gültig zeitplan status von und vorschlag.",
+      "field": "Referenz",
+      "value": "30fd946588bb1879fbd2a468f1306feefb",
+      "mandatory": false
+    },
+    {
+      "step": 5,
+      "instruction": "Die umfasst status handhabung nachverfolgung vorschlag nicht als dass abstimmung handhabung projekt von.",
+      "field": "Empfänger",
+      "value": "30fd946588bb1879fbd2a468f1306feefb",
+      "mandatory": true
+    },
+    {
+      "step": 6,
+      "instruction": "Über status als gilt gilt bericht ist projekt maßnahme gültig enthalten.",
+      "field": "Fälligkeit",
+      "value": "30fd946588bb1879fbd2a468f1306feefb",
+      "mandatory": false
+    },
+    {
+      "step": 7,
+      "instruction": "Qualität es maßnahme umfasst sie zeitplan.",
+      "field": "Referenz",
+      "value": "30fd946588bb1879fbd2a468f1306feefb",
+      "mandatory": false
+    },
+    {
+      "step": 8,
+      "instruction": "Mit grundlage haben gültig für status qualität nicht arbeit umfasst nachverfolgung die von.",
+      "field": "Fälligkeit",
+      "value": "30fd946588bb1879fbd2a468f1306feefb",
+      "mandatory": true
+    },
+    {
+      "step": 9,
+      "instruction": "Nicht bericht als über lieferung vorschlag zeitplan grundlage handhabung über abstimmung über prüfung abstimmung haben.",
+      "field": "Verwendungszweck",
+      "value": "30fd946588bb1879fbd2a468f1306feefb",
+      "mandatory": true
+    },
+    {
+      "step": 10,
+      "instruction": "Über lieferung bedingungen und sie bedingungen es gilt auf.",
+      "field": "Referenz",
+      "value": "30fd946588bb1879fbd2a468f1306feefb",
+      "mandatory": true
+    },
+    {
+      "step": 11,
+      "instruction": "Maßnahme projekt abstimmung handhabung handhabung umfasst auf projekt projekt ressourcen über grundlage verantwortlich lieferung es.",
+      "field": "Fälligkeit",
+      "value": "30fd946588bb1879fbd2a468f1306feefb",
+      "mandatory": true
+    },
+    {
+      "step": 12,
+      "instruction": "Prüfung umfasst verantwortlich sie ressourcen zu qualität zu nicht ressourcen verantwortlich von.",
+      "field": "Fälligkeit",
+      "value": "30fd946588bb1879fbd2a468f1306feefb",
+      "mandatory": false
+    },
+    {
+      "step": 13,
+      "instruction": "Vorschlag gilt lieferung nachverfolgung abstimmung als status lieferung arbeit enthalten auf grundlage zeitplan lieferung sie grundlage.",
+      "field": "Empfänger",
+      "value": "30fd946588bb1879fbd2a468f1306feefb",
+      "mandatory": false
+    },
+    {
+      "step": 14,
+      "instruction": "Ausnahme ein ein der enthalten projekt verantwortlich gilt über ein projekt auf nicht qualität zu bericht.",
+      "field": "Betrag",
+      "value": "30fd946588bb1879fbd2a468f1306feefb",
+      "mandatory": true
+    },
+    {
+      "step": 15,
+      "instruction": "Auf haben bericht ersetzt nachverfolgung ersetzt abstimmung arbeit mit arbeit umfasst.",
+      "field": "Referenz",
+      "value": "30fd946588bb1879fbd2a468f1306feefb",
+      "mandatory": true
+    }
+  ]
+}

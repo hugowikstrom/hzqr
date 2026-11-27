@@ -1,0 +1,114 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "5VJ2HM",
+  "typ": "contact-supplier-de",
+  "namn": "contact-supplier-de",
+  "beskrivning": "Catalogue type contact-supplier-de",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "listName",
+        "typ": "enum",
+        "tabell": [
+          "supplier"
+        ]
+      },
+      {
+        "namn": "owner",
+        "typ": "str"
+      },
+      {
+        "namn": "updated",
+        "typ": "str"
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "contact-supplier-de"
+        ]
+      },
+      {
+        "namn": "lang",
+        "typ": "enum",
+        "tabell": [
+          "de"
+        ]
+      },
+      {
+        "namn": "contacts",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "id",
+            "typ": "int"
+          },
+          {
+            "namn": "name",
+            "typ": "str"
+          },
+          {
+            "namn": "role",
+            "typ": "enum",
+            "tabell": [
+              "Bereitschaft",
+              "Einkauf",
+              "Finanzen",
+              "Geschäftsführung",
+              "Support",
+              "Technik"
+            ]
+          },
+          {
+            "namn": "email",
+            "typ": "monster",
+            "monster": "user{tal}@example.de"
+          },
+          {
+            "namn": "phone",
+            "typ": "str"
+          },
+          {
+            "namn": "city",
+            "typ": "enum",
+            "tabell": [
+              "Härnösand",
+              "Kramfors",
+              "Luleå",
+              "Skellefteå",
+              "Sollefteå",
+              "Sundsvall",
+              "Timrå",
+              "Umeå",
+              "Örnsköldsvik",
+              "Östersund"
+            ]
+          },
+          {
+            "namn": "preferred",
+            "typ": "bool"
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 5198
+    }
+  ],
+  "matt": {
+    "halletByte": 2141,
+    "kanonByte": 299,
+    "utanOrdbokByte": 637,
+    "originalByte": 2870
+  },
+  "skapad": "2026-11-27"
+}

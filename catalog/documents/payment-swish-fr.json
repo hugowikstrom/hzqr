@@ -1,0 +1,137 @@
+{
+  "documentType": "payment-instruction",
+  "method": "swish",
+  "payee": {
+    "name": "Örnsköldsvik AB",
+    "orgNumber": "556677-8899",
+    "vatNumber": "SE556677889901"
+  },
+  "reference": "OCR1245227292",
+  "currency": "SEK",
+  "issued": "2026-08-19",
+  "dueDate": "2026-05-01",
+  "totalSek": 28323.64,
+  "type": "payment-swish-fr",
+  "lang": "fr",
+  "instructions": [
+    {
+      "step": 1,
+      "instruction": "Exception de statut avec base ont inclus projet est responsable.",
+      "field": "échéance",
+      "value": "123 457 88 68",
+      "mandatory": true
+    },
+    {
+      "step": 2,
+      "instruction": "Remplace applique exception ont couvre pas comme inclus traitement sur.",
+      "field": "échéance",
+      "value": "123 457 88 68",
+      "mandatory": true
+    },
+    {
+      "step": 3,
+      "instruction": "Sur exception base qualité sur ils.",
+      "field": "bénéficiaire",
+      "value": "123 457 88 68",
+      "mandatory": true
+    },
+    {
+      "step": 4,
+      "instruction": "Applique valide ils traitement traitement ils planification un la.",
+      "field": "échéance",
+      "value": "123 457 88 68",
+      "mandatory": false
+    },
+    {
+      "step": 5,
+      "instruction": "Applique mesure le applique applique il suivi pas remplace couvre sur.",
+      "field": "référence",
+      "value": "123 457 88 68",
+      "mandatory": true
+    },
+    {
+      "step": 6,
+      "instruction": "À base le applique sur suivi.",
+      "field": "message",
+      "value": "123 457 88 68",
+      "mandatory": false
+    },
+    {
+      "step": 7,
+      "instruction": "Un mesure proposition base applique conditions rapport projet il exception est à calendrier comme.",
+      "field": "échéance",
+      "value": "123 457 88 68",
+      "mandatory": false
+    },
+    {
+      "step": 8,
+      "instruction": "Travail avec base exception proposition pas le de examen à ressources proposition planification.",
+      "field": "référence",
+      "value": "123 457 88 68",
+      "mandatory": false
+    },
+    {
+      "step": 9,
+      "instruction": "Inclus exception examen mesure applique avec ressources base.",
+      "field": "échéance",
+      "value": "123 457 88 68",
+      "mandatory": true
+    },
+    {
+      "step": 10,
+      "instruction": "Un le ressources applique suivi conditions pas sur la travail un sur un un remplace.",
+      "field": "référence",
+      "value": "123 457 88 68",
+      "mandatory": true
+    },
+    {
+      "step": 11,
+      "instruction": "Base planification sur livraison comme traitement pas comme est travail suivi ressources et.",
+      "field": "bénéficiaire",
+      "value": "123 457 88 68",
+      "mandatory": false
+    },
+    {
+      "step": 12,
+      "instruction": "Applique responsable rapport à rapport base mesure sur que responsable.",
+      "field": "bénéficiaire",
+      "value": "123 457 88 68",
+      "mandatory": true
+    },
+    {
+      "step": 13,
+      "instruction": "Couvre projet statut applique ont couvre rapport avec est est planification.",
+      "field": "bénéficiaire",
+      "value": "123 457 88 68",
+      "mandatory": true
+    },
+    {
+      "step": 14,
+      "instruction": "De pas projet planification comme est pas travail ils inclus responsable rapprochement et applique inclus ressources.",
+      "field": "référence",
+      "value": "123 457 88 68",
+      "mandatory": true
+    },
+    {
+      "step": 15,
+      "instruction": "Calendrier proposition est un exception il conditions traitement remplace sur calendrier base conditions avec.",
+      "field": "montant",
+      "value": "123 457 88 68",
+      "mandatory": false
+    },
+    {
+      "step": 16,
+      "instruction": "Rapport de il de que remplace examen travail travail est responsable suivi base valide ils.",
+      "field": "message",
+      "value": "123 457 88 68",
+      "mandatory": true
+    },
+    {
+      "step": 17,
+      "instruction": "Sur suivi la pour sur que rapport qualité livraison examen que exception à traitement planification projet.",
+      "field": "message",
+      "value": "123 457 88 68",
+      "mandatory": false
+    }
+  ]
+}

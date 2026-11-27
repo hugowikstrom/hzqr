@@ -1,0 +1,103 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "CJJY8C",
+  "typ": "manual-assembly-sv",
+  "namn": "manual-assembly-sv",
+  "beskrivning": "Catalogue type manual-assembly-sv",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "product",
+        "typ": "str"
+      },
+      {
+        "namn": "chapter",
+        "typ": "enum",
+        "tabell": [
+          "assembly"
+        ]
+      },
+      {
+        "namn": "revision",
+        "typ": "str"
+      },
+      {
+        "namn": "language",
+        "typ": "enum",
+        "tabell": [
+          "sv"
+        ]
+      },
+      {
+        "namn": "pages",
+        "typ": "int"
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "manual-assembly-sv"
+        ]
+      },
+      {
+        "namn": "lang",
+        "typ": "enum",
+        "tabell": [
+          "sv"
+        ]
+      },
+      {
+        "namn": "steps",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "step",
+            "typ": "int"
+          },
+          {
+            "namn": "text",
+            "typ": "str"
+          },
+          {
+            "namn": "warning",
+            "typ": "str"
+          },
+          {
+            "namn": "tool",
+            "typ": "enum",
+            "tabell": [
+              "insexnyckel",
+              "momentnyckel",
+              "sexkantsnyckel",
+              "skruvmejsel",
+              "tång"
+            ]
+          },
+          {
+            "namn": "durationMinutes",
+            "typ": "int"
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 14978
+    }
+  ],
+  "matt": {
+    "halletByte": 4630,
+    "kanonByte": 595,
+    "utanOrdbokByte": 961,
+    "originalByte": 3428
+  },
+  "skapad": "2026-11-27"
+}

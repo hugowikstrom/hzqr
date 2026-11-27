@@ -1,0 +1,176 @@
+{
+  "ticketId": "TKT-582517",
+  "kind": "cinema",
+  "holder": {
+    "name": "Eva Persson",
+    "birthYear": 1960
+  },
+  "issued": "2026-12-28T06:32:00Z",
+  "validUntil": "2027-04-11T18:11:00Z",
+  "priceSek": 964.08,
+  "transferable": false,
+  "type": "ticket-cinema-sv",
+  "lang": "sv",
+  "segments": [
+    {
+      "leg": 1,
+      "from": "Härnösand",
+      "to": "Sundsvall",
+      "departure": "2026-03-28T13:08:00Z",
+      "arrival": "2026-10-25T13:19:00Z",
+      "seat": "40C",
+      "label": "Vagn",
+      "gate": null
+    },
+    {
+      "leg": 2,
+      "from": "Sundsvall",
+      "to": "Härnösand",
+      "departure": "2026-07-15T22:08:00Z",
+      "arrival": "2026-11-18T21:08:00Z",
+      "seat": "7E",
+      "label": "Ombordstigning",
+      "gate": "C"
+    },
+    {
+      "leg": 3,
+      "from": "Skellefteå",
+      "to": "Skellefteå",
+      "departure": "2026-01-04T12:30:00Z",
+      "arrival": "2026-08-11T05:57:00Z",
+      "seat": "21B",
+      "label": "Ankomst",
+      "gate": "B"
+    },
+    {
+      "leg": 4,
+      "from": "Härnösand",
+      "to": "Härnösand",
+      "departure": "2026-07-08T11:31:00Z",
+      "arrival": "2026-03-07T19:00:00Z",
+      "seat": "25E",
+      "label": "Perrong",
+      "gate": "A"
+    },
+    {
+      "leg": 5,
+      "from": "Umeå",
+      "to": "Umeå",
+      "departure": "2026-02-04T00:38:00Z",
+      "arrival": "2026-07-05T16:04:00Z",
+      "seat": "22E",
+      "label": "Perrong",
+      "gate": "C"
+    },
+    {
+      "leg": 6,
+      "from": "Örnsköldsvik",
+      "to": "Örnsköldsvik",
+      "departure": "2026-07-25T23:19:00Z",
+      "arrival": "2026-07-13T12:54:00Z",
+      "seat": "15C",
+      "label": "Avgång",
+      "gate": "C"
+    },
+    {
+      "leg": 7,
+      "from": "Luleå",
+      "to": "Örnsköldsvik",
+      "departure": "2026-06-25T14:21:00Z",
+      "arrival": "2026-04-20T03:44:00Z",
+      "seat": "42A",
+      "label": "Avgång",
+      "gate": "C"
+    },
+    {
+      "leg": 8,
+      "from": "Örnsköldsvik",
+      "to": "Sundsvall",
+      "departure": "2026-05-15T16:02:00Z",
+      "arrival": "2026-01-21T09:13:00Z",
+      "seat": "27A",
+      "label": "Ankomst",
+      "gate": null
+    },
+    {
+      "leg": 9,
+      "from": "Sundsvall",
+      "to": "Kramfors",
+      "departure": "2026-05-04T00:06:00Z",
+      "arrival": "2026-12-27T10:27:00Z",
+      "seat": "33D",
+      "label": "Vagn",
+      "gate": "A"
+    },
+    {
+      "leg": 10,
+      "from": "Kramfors",
+      "to": "Sollefteå",
+      "departure": "2026-04-03T04:14:00Z",
+      "arrival": "2026-08-13T20:03:00Z",
+      "seat": "13B",
+      "label": "Perrong",
+      "gate": null
+    },
+    {
+      "leg": 11,
+      "from": "Sollefteå",
+      "to": "Timrå",
+      "departure": "2026-03-13T22:50:00Z",
+      "arrival": "2026-11-25T13:02:00Z",
+      "seat": "25A",
+      "label": "Avgång",
+      "gate": "C"
+    },
+    {
+      "leg": 12,
+      "from": "Örnsköldsvik",
+      "to": "Sollefteå",
+      "departure": "2026-11-20T14:38:00Z",
+      "arrival": "2026-04-15T00:29:00Z",
+      "seat": "25E",
+      "label": "Ankomst",
+      "gate": "B"
+    },
+    {
+      "leg": 13,
+      "from": "Örnsköldsvik",
+      "to": "Luleå",
+      "departure": "2026-10-14T23:36:00Z",
+      "arrival": "2026-05-05T23:28:00Z",
+      "seat": "26F",
+      "label": "Perrong",
+      "gate": "C"
+    },
+    {
+      "leg": 14,
+      "from": "Härnösand",
+      "to": "Östersund",
+      "departure": "2026-09-11T01:10:00Z",
+      "arrival": "2026-09-13T02:41:00Z",
+      "seat": "17C",
+      "label": "Ankomst",
+      "gate": "B"
+    },
+    {
+      "leg": 15,
+      "from": "Skellefteå",
+      "to": "Kramfors",
+      "departure": "2026-07-09T10:44:00Z",
+      "arrival": "2026-12-23T06:31:00Z",
+      "seat": "2A",
+      "label": "Plats",
+      "gate": "A"
+    },
+    {
+      "leg": 16,
+      "from": "Umeå",
+      "to": "Östersund",
+      "departure": "2026-02-25T17:25:00Z",
+      "arrival": "2026-11-06T16:26:00Z",
+      "seat": "28C",
+      "label": "Plats",
+      "gate": null
+    }
+  ]
+}

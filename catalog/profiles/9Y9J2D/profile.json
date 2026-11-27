@@ -1,0 +1,101 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "9Y9J2D",
+  "typ": "route-delivery-fr",
+  "namn": "route-delivery-fr",
+  "beskrivning": "Catalogue type route-delivery-fr",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "routeName",
+        "typ": "str"
+      },
+      {
+        "namn": "profile",
+        "typ": "enum",
+        "tabell": [
+          "delivery"
+        ]
+      },
+      {
+        "namn": "lengthKm",
+        "typ": "decimal2"
+      },
+      {
+        "namn": "ascentM",
+        "typ": "int"
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "route-delivery-fr"
+        ]
+      },
+      {
+        "namn": "lang",
+        "typ": "enum",
+        "tabell": [
+          "fr"
+        ]
+      },
+      {
+        "namn": "waypoints",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "seq",
+            "typ": "int"
+          },
+          {
+            "namn": "lat",
+            "typ": "tal"
+          },
+          {
+            "namn": "lon",
+            "typ": "tal"
+          },
+          {
+            "namn": "elevationM",
+            "typ": "int"
+          },
+          {
+            "namn": "label",
+            "typ": "enum",
+            "tabell": [
+              "Aire de repos",
+              "Arrivée",
+              "Départ",
+              "Embranchement",
+              "Gué",
+              "Point de vue"
+            ]
+          },
+          {
+            "namn": "note",
+            "typ": "str"
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 5583
+    }
+  ],
+  "matt": {
+    "halletByte": 2950,
+    "kanonByte": 417,
+    "utanOrdbokByte": 633,
+    "originalByte": 2622
+  },
+  "skapad": "2026-11-27"
+}

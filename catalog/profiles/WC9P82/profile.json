@@ -1,0 +1,114 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "WC9P82",
+  "typ": "log-temperature-es",
+  "namn": "log-temperature-es",
+  "beskrivning": "Catalogue type log-temperature-es",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "source",
+        "typ": "enum",
+        "tabell": [
+          "temperature"
+        ]
+      },
+      {
+        "namn": "host",
+        "typ": "enum",
+        "tabell": [
+          "node-01"
+        ]
+      },
+      {
+        "namn": "from",
+        "typ": "datumMin"
+      },
+      {
+        "namn": "to",
+        "typ": "datumMin"
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "log-temperature-es"
+        ]
+      },
+      {
+        "namn": "lang",
+        "typ": "enum",
+        "tabell": [
+          "es"
+        ]
+      },
+      {
+        "namn": "entries",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "ts",
+            "typ": "datumMin"
+          },
+          {
+            "namn": "level",
+            "typ": "enum",
+            "tabell": [
+              "DEBUG",
+              "ERROR",
+              "INFO",
+              "WARN"
+            ]
+          },
+          {
+            "namn": "event",
+            "typ": "enum",
+            "tabell": [
+              "aviso",
+              "borrado",
+              "cambio",
+              "error",
+              "inicio de sesión",
+              "reinicio"
+            ]
+          },
+          {
+            "namn": "actor",
+            "typ": "str"
+          },
+          {
+            "namn": "message",
+            "typ": "str"
+          },
+          {
+            "namn": "durationMs",
+            "typ": "int"
+          },
+          {
+            "namn": "correlationId",
+            "typ": "str"
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 8784
+    }
+  ],
+  "matt": {
+    "halletByte": 4134,
+    "kanonByte": 586,
+    "utanOrdbokByte": 978,
+    "originalByte": 3219
+  },
+  "skapad": "2026-11-27"
+}

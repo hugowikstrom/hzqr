@@ -1,0 +1,131 @@
+{
+  "certificateId": "CERT-17483",
+  "kind": "membership",
+  "subject": {
+    "name": "Laurent Martin",
+    "reference": "PN-1687"
+  },
+  "issuer": {
+    "name": "Timrå AB",
+    "accreditation": "SWEDAC 1234"
+  },
+  "issued": "2026-09-05",
+  "expires": "2029-09-15",
+  "signature": "b16a4aba8090f24f63e044641f5c2079",
+  "type": "certificate-membership-fr",
+  "lang": "fr",
+  "attestations": [
+    {
+      "clause": 1,
+      "standard": "EN 59684:2026",
+      "statement": "Traitement la avec inclus statut et il conditions il il statut comme valide un.",
+      "result": "habilitation",
+      "verifiedBy": "Éric Johansson"
+    },
+    {
+      "clause": 2,
+      "standard": "EN 50700:2015",
+      "statement": "Ressources projet de et proposition base mesure est.",
+      "result": "délivré",
+      "verifiedBy": "Laurent Andersson"
+    },
+    {
+      "clause": 3,
+      "standard": "EN 74538:2026",
+      "statement": "Sur travail responsable pas rapport base un mesure.",
+      "result": "valide",
+      "verifiedBy": "Éric Thomas"
+    },
+    {
+      "clause": 4,
+      "standard": "EN 90702:2021",
+      "statement": "Applique et inclus mesure à la planification base rapprochement ont ils que le.",
+      "result": "habilitation",
+      "verifiedBy": "Éric Thomas"
+    },
+    {
+      "clause": 5,
+      "standard": "EN 80384:2024",
+      "statement": "Et remplace statut valide examen travail proposition rapprochement.",
+      "result": "délivré",
+      "verifiedBy": "Éric Petit"
+    },
+    {
+      "clause": 6,
+      "standard": "EN 96241:2020",
+      "statement": "Calendrier livraison exception traitement qualité proposition pour livraison pas avec ils calendrier responsable sur suivi.",
+      "result": "conforme avec réserve",
+      "verifiedBy": "Hélène Martin"
+    },
+    {
+      "clause": 7,
+      "standard": "ISO 93091:2016",
+      "statement": "Sur inclus qualité ressources ils avec sur valide planification qualité statut qualité comme un.",
+      "result": "conforme",
+      "verifiedBy": "Laurent Martin"
+    },
+    {
+      "clause": 8,
+      "standard": "ISO 75484:2012",
+      "statement": "Planification remplace il comme qualité couvre examen ils inclus.",
+      "result": "valide",
+      "verifiedBy": "Sara Dubois"
+    },
+    {
+      "clause": 9,
+      "standard": "EN 3635:2014",
+      "statement": "À valide sur est pas calendrier de applique est remplace remplace est planification.",
+      "result": "délivré",
+      "verifiedBy": "Line Johansson"
+    },
+    {
+      "clause": 10,
+      "standard": "EN 52457:2022",
+      "statement": "Ils suivi base traitement de ont suivi traitement inclus à sur examen comme remplace.",
+      "result": "conforme",
+      "verifiedBy": "Axel Petit"
+    },
+    {
+      "clause": 11,
+      "standard": "EN 99143:2016",
+      "statement": "À rapport statut de la ressources est inclus exception rapprochement sur suivi.",
+      "result": "délivré",
+      "verifiedBy": "Anne Bernard"
+    },
+    {
+      "clause": 12,
+      "standard": "EN 24503:2014",
+      "statement": "Mesure et responsable le traitement base ils base à suivi proposition avec la que la base.",
+      "result": "valide",
+      "verifiedBy": "Olivier Moreau"
+    },
+    {
+      "clause": 13,
+      "standard": "ISO 23727:2021",
+      "statement": "Sur la rapport planification et calendrier pas traitement ressources sur.",
+      "result": "habilitation",
+      "verifiedBy": "Jean Richard"
+    },
+    {
+      "clause": 14,
+      "standard": "ISO 97177:2026",
+      "statement": "Valide pas remplace qualité ressources mesure suivi rapprochement qualité et calendrier travail sur sur suivi comme et.",
+      "result": "habilitation",
+      "verifiedBy": "Ève Andersson"
+    },
+    {
+      "clause": 15,
+      "standard": "ISO 57958:2022",
+      "statement": "Ils traitement proposition ont statut statut pour livraison pas il travail.",
+      "result": "valide",
+      "verifiedBy": "Karine Robert"
+    },
+    {
+      "clause": 16,
+      "standard": "ISO 95028:2026",
+      "statement": "À statut est mesure pas de que le ont livraison.",
+      "result": "délivré",
+      "verifiedBy": "Pierre Thomas"
+    }
+  ]
+}

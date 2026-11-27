@@ -1,0 +1,176 @@
+{
+  "ticketId": "TKT-681588",
+  "kind": "concert",
+  "holder": {
+    "name": "Erik Karlsson",
+    "birthYear": 1984
+  },
+  "issued": "2026-02-02T13:24:00Z",
+  "validUntil": "2027-08-17T17:05:00Z",
+  "priceSek": 996.05,
+  "transferable": false,
+  "type": "ticket-concert-sv",
+  "lang": "sv",
+  "segments": [
+    {
+      "leg": 1,
+      "from": "Sundsvall",
+      "to": "Östersund",
+      "departure": "2026-01-01T05:22:00Z",
+      "arrival": "2026-01-20T00:12:00Z",
+      "seat": "16F",
+      "label": "Ombordstigning",
+      "gate": "B"
+    },
+    {
+      "leg": 2,
+      "from": "Timrå",
+      "to": "Skellefteå",
+      "departure": "2026-09-01T19:42:00Z",
+      "arrival": "2026-04-19T21:54:00Z",
+      "seat": "26A",
+      "label": "Ankomst",
+      "gate": "C"
+    },
+    {
+      "leg": 3,
+      "from": "Skellefteå",
+      "to": "Timrå",
+      "departure": "2026-10-17T08:02:00Z",
+      "arrival": "2026-11-15T08:21:00Z",
+      "seat": "26C",
+      "label": "Ombordstigning",
+      "gate": "B"
+    },
+    {
+      "leg": 4,
+      "from": "Luleå",
+      "to": "Sollefteå",
+      "departure": "2026-08-23T19:10:00Z",
+      "arrival": "2026-07-16T07:24:00Z",
+      "seat": "35C",
+      "label": "Avgång",
+      "gate": "C"
+    },
+    {
+      "leg": 5,
+      "from": "Timrå",
+      "to": "Kramfors",
+      "departure": "2026-01-22T12:32:00Z",
+      "arrival": "2026-04-08T20:00:00Z",
+      "seat": "18D",
+      "label": "Vagn",
+      "gate": "B"
+    },
+    {
+      "leg": 6,
+      "from": "Timrå",
+      "to": "Härnösand",
+      "departure": "2026-09-01T05:12:00Z",
+      "arrival": "2026-04-12T05:45:00Z",
+      "seat": "19F",
+      "label": "Ankomst",
+      "gate": "A"
+    },
+    {
+      "leg": 7,
+      "from": "Härnösand",
+      "to": "Kramfors",
+      "departure": "2026-07-20T23:34:00Z",
+      "arrival": "2026-07-18T13:32:00Z",
+      "seat": "29A",
+      "label": "Ombordstigning",
+      "gate": null
+    },
+    {
+      "leg": 8,
+      "from": "Härnösand",
+      "to": "Skellefteå",
+      "departure": "2026-04-11T21:23:00Z",
+      "arrival": "2026-04-17T20:51:00Z",
+      "seat": "12D",
+      "label": "Vagn",
+      "gate": "B"
+    },
+    {
+      "leg": 9,
+      "from": "Timrå",
+      "to": "Skellefteå",
+      "departure": "2026-03-14T17:22:00Z",
+      "arrival": "2026-12-20T16:55:00Z",
+      "seat": "5B",
+      "label": "Ombordstigning",
+      "gate": "A"
+    },
+    {
+      "leg": 10,
+      "from": "Sollefteå",
+      "to": "Örnsköldsvik",
+      "departure": "2026-04-20T14:32:00Z",
+      "arrival": "2026-06-16T02:34:00Z",
+      "seat": "6D",
+      "label": "Perrong",
+      "gate": "C"
+    },
+    {
+      "leg": 11,
+      "from": "Östersund",
+      "to": "Timrå",
+      "departure": "2026-12-13T16:03:00Z",
+      "arrival": "2026-10-13T18:50:00Z",
+      "seat": "9C",
+      "label": "Vagn",
+      "gate": null
+    },
+    {
+      "leg": 12,
+      "from": "Luleå",
+      "to": "Härnösand",
+      "departure": "2026-10-03T08:11:00Z",
+      "arrival": "2026-05-28T05:06:00Z",
+      "seat": "13F",
+      "label": "Vagn",
+      "gate": "B"
+    },
+    {
+      "leg": 13,
+      "from": "Skellefteå",
+      "to": "Härnösand",
+      "departure": "2026-01-03T05:45:00Z",
+      "arrival": "2026-10-17T20:52:00Z",
+      "seat": "36C",
+      "label": "Vagn",
+      "gate": null
+    },
+    {
+      "leg": 14,
+      "from": "Östersund",
+      "to": "Sollefteå",
+      "departure": "2026-12-04T11:28:00Z",
+      "arrival": "2026-04-09T23:27:00Z",
+      "seat": "35F",
+      "label": "Perrong",
+      "gate": "C"
+    },
+    {
+      "leg": 15,
+      "from": "Skellefteå",
+      "to": "Luleå",
+      "departure": "2026-06-14T16:12:00Z",
+      "arrival": "2026-04-02T02:53:00Z",
+      "seat": "28F",
+      "label": "Perrong",
+      "gate": "A"
+    },
+    {
+      "leg": 16,
+      "from": "Timrå",
+      "to": "Timrå",
+      "departure": "2026-10-16T03:36:00Z",
+      "arrival": "2026-04-23T16:30:00Z",
+      "seat": "29C",
+      "label": "Avgång",
+      "gate": "A"
+    }
+  ]
+}

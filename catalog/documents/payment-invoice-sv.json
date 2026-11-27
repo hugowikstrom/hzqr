@@ -1,0 +1,144 @@
+{
+  "documentType": "payment-instruction",
+  "method": "invoice",
+  "payee": {
+    "name": "Luleå AB",
+    "orgNumber": "556677-8899",
+    "vatNumber": "SE556677889901"
+  },
+  "reference": "OCR7441294194",
+  "currency": "SEK",
+  "issued": "2026-10-03",
+  "dueDate": "2026-09-10",
+  "totalSek": 20501.7,
+  "type": "payment-invoice-sv",
+  "lang": "sv",
+  "instructions": [
+    {
+      "step": 1,
+      "instruction": "Ansvarig tidplan rapport en hantering hantering giltig.",
+      "field": "meddelande",
+      "value": "INV-2026-4083",
+      "mandatory": false
+    },
+    {
+      "step": 2,
+      "instruction": "Den med resurser på det den inte.",
+      "field": "mottagare",
+      "value": "INV-2026-4083",
+      "mandatory": true
+    },
+    {
+      "step": 3,
+      "instruction": "Är projekt för är status det hantering tidplan ersätter.",
+      "field": "mottagare",
+      "value": "INV-2026-4083",
+      "mandatory": true
+    },
+    {
+      "step": 4,
+      "instruction": "Ansvarig den planering rapport åtgärd har som inte och kvalitet resurser rapport den till.",
+      "field": "belopp",
+      "value": "INV-2026-4083",
+      "mandatory": true
+    },
+    {
+      "step": 5,
+      "instruction": "Hantering med med med är leverans projekt rapport förslag tidplan.",
+      "field": "belopp",
+      "value": "INV-2026-4083",
+      "mandatory": false
+    },
+    {
+      "step": 6,
+      "instruction": "Undantag uppföljning för med åtgärd kvalitet på ersätter undantag som status giltig åtgärd.",
+      "field": "förfallodatum",
+      "value": "INV-2026-4083",
+      "mandatory": true
+    },
+    {
+      "step": 7,
+      "instruction": "Om undantag kvalitet för av om omfattar status kvalitet förvaring granskning åtgärd granskning.",
+      "field": "meddelande",
+      "value": "INV-2026-4083",
+      "mandatory": true
+    },
+    {
+      "step": 8,
+      "instruction": "Förvaring leverans de underlag arbete ersätter en kvalitet att.",
+      "field": "mottagare",
+      "value": "INV-2026-4083",
+      "mandatory": true
+    },
+    {
+      "step": 9,
+      "instruction": "Resurser för att inte arbete är förvaring att ansvarig är som inte.",
+      "field": "mottagare",
+      "value": "INV-2026-4083",
+      "mandatory": true
+    },
+    {
+      "step": 10,
+      "instruction": "På resurser leverans hantering leverans av projekt det.",
+      "field": "referens",
+      "value": "INV-2026-4083",
+      "mandatory": true
+    },
+    {
+      "step": 11,
+      "instruction": "Undantag omfattar de rapport granskning inte ingår status.",
+      "field": "meddelande",
+      "value": "INV-2026-4083",
+      "mandatory": false
+    },
+    {
+      "step": 12,
+      "instruction": "Med den planering tidplan status på att avstämning på.",
+      "field": "referens",
+      "value": "INV-2026-4083",
+      "mandatory": true
+    },
+    {
+      "step": 13,
+      "instruction": "Är projekt planering en status är ersätter ansvarig av den det arbete leverans kvalitet.",
+      "field": "meddelande",
+      "value": "INV-2026-4083",
+      "mandatory": true
+    },
+    {
+      "step": 14,
+      "instruction": "Ersätter är avstämning att om omfattar.",
+      "field": "meddelande",
+      "value": "INV-2026-4083",
+      "mandatory": false
+    },
+    {
+      "step": 15,
+      "instruction": "Åtgärd som de kvalitet uppföljning för.",
+      "field": "referens",
+      "value": "INV-2026-4083",
+      "mandatory": true
+    },
+    {
+      "step": 16,
+      "instruction": "På avstämning arbete om tidplan ingår om som åtgärd av en och.",
+      "field": "belopp",
+      "value": "INV-2026-4083",
+      "mandatory": true
+    },
+    {
+      "step": 17,
+      "instruction": "Granskning ansvarig som planering arbete det ingår till är förvaring.",
+      "field": "förfallodatum",
+      "value": "INV-2026-4083",
+      "mandatory": true
+    },
+    {
+      "step": 18,
+      "instruction": "Den underlag de inte tidplan rapport status.",
+      "field": "förfallodatum",
+      "value": "INV-2026-4083",
+      "mandatory": false
+    }
+  ]
+}

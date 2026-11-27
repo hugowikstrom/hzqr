@@ -1,0 +1,144 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "8235NM",
+  "typ": "prescription-medicine-de",
+  "namn": "prescription-medicine-de",
+  "beskrivning": "Catalogue type prescription-medicine-de",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "recordId",
+        "typ": "monster",
+        "monster": "RX-{tal}"
+      },
+      {
+        "namn": "kind",
+        "typ": "enum",
+        "tabell": [
+          "medicine"
+        ]
+      },
+      {
+        "namn": "patient",
+        "typ": "objekt",
+        "falt": [
+          {
+            "namn": "reference",
+            "typ": "monster",
+            "monster": "PAT-{tal}"
+          },
+          {
+            "namn": "birthYear",
+            "typ": "int"
+          }
+        ]
+      },
+      {
+        "namn": "prescriber",
+        "typ": "str"
+      },
+      {
+        "namn": "issued",
+        "typ": "str"
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "prescription-medicine-de"
+        ]
+      },
+      {
+        "namn": "lang",
+        "typ": "enum",
+        "tabell": [
+          "de"
+        ]
+      },
+      {
+        "namn": "entries",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "item",
+            "typ": "int"
+          },
+          {
+            "namn": "substance",
+            "typ": "enum",
+            "tabell": [
+              "Amoxicillin",
+              "Ibuprofen",
+              "Levothyroxine",
+              "Metformin",
+              "Paracetamol",
+              "Simvastatin"
+            ]
+          },
+          {
+            "namn": "strength",
+            "typ": "enum",
+            "tabell": [
+              "10 mg",
+              "100 mg",
+              "25 mg",
+              "5 mg",
+              "50 mg",
+              "500 mg"
+            ]
+          },
+          {
+            "namn": "form",
+            "typ": "enum",
+            "tabell": [
+              "Injektion",
+              "Kapsel",
+              "Lösung",
+              "Salbe",
+              "Tablette"
+            ]
+          },
+          {
+            "namn": "dosage",
+            "typ": "str"
+          },
+          {
+            "namn": "quantity",
+            "typ": "int"
+          },
+          {
+            "namn": "icd10",
+            "typ": "enum",
+            "tabell": [
+              "E11.9",
+              "I10",
+              "J06.9",
+              "M54.5",
+              "R51",
+              "Z00.0"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 6499
+    }
+  ],
+  "matt": {
+    "halletByte": 2621,
+    "kanonByte": 363,
+    "utanOrdbokByte": 795,
+    "originalByte": 2942
+  },
+  "skapad": "2026-11-27"
+}

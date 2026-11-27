@@ -1,0 +1,123 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "PM3MHE",
+  "typ": "recipe-bulk-en",
+  "namn": "recipe-bulk-en",
+  "beskrivning": "Catalogue type recipe-bulk-en",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "title",
+        "typ": "str"
+      },
+      {
+        "namn": "category",
+        "typ": "enum",
+        "tabell": [
+          "bulk"
+        ]
+      },
+      {
+        "namn": "servings",
+        "typ": "int"
+      },
+      {
+        "namn": "prepMinutes",
+        "typ": "int"
+      },
+      {
+        "namn": "cookMinutes",
+        "typ": "int"
+      },
+      {
+        "namn": "ingredients",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "item",
+            "typ": "enum",
+            "tabell": [
+              "butter",
+              "cream",
+              "egg",
+              "flour",
+              "onion",
+              "potato",
+              "salt",
+              "sugar"
+            ]
+          },
+          {
+            "namn": "amount",
+            "typ": "int"
+          },
+          {
+            "namn": "unit",
+            "typ": "enum",
+            "tabell": [
+              "dl",
+              "g",
+              "msk",
+              "st"
+            ]
+          }
+        ]
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "recipe-bulk-en"
+        ]
+      },
+      {
+        "namn": "lang",
+        "typ": "enum",
+        "tabell": [
+          "en"
+        ]
+      },
+      {
+        "namn": "steps",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "step",
+            "typ": "int"
+          },
+          {
+            "namn": "text",
+            "typ": "str"
+          },
+          {
+            "namn": "minutes",
+            "typ": "int"
+          },
+          {
+            "namn": "temperatureC",
+            "typ": "int"
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 11752
+    }
+  ],
+  "matt": {
+    "halletByte": 4253,
+    "kanonByte": 523,
+    "utanOrdbokByte": 799,
+    "originalByte": 3121
+  },
+  "skapad": "2026-11-27"
+}

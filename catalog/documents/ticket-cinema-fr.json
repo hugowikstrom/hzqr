@@ -1,0 +1,176 @@
+{
+  "ticketId": "TKT-464839",
+  "kind": "cinema",
+  "holder": {
+    "name": "Nicolas Petit",
+    "birthYear": 1957
+  },
+  "issued": "2026-05-20T01:18:00Z",
+  "validUntil": "2027-11-08T08:51:00Z",
+  "priceSek": 1629.45,
+  "transferable": true,
+  "type": "ticket-cinema-fr",
+  "lang": "fr",
+  "segments": [
+    {
+      "leg": 1,
+      "from": "Örnsköldsvik",
+      "to": "Umeå",
+      "departure": "2026-03-02T01:01:00Z",
+      "arrival": "2026-07-01T03:14:00Z",
+      "seat": "13B",
+      "label": "Place",
+      "gate": null
+    },
+    {
+      "leg": 2,
+      "from": "Örnsköldsvik",
+      "to": "Örnsköldsvik",
+      "departure": "2026-05-12T05:50:00Z",
+      "arrival": "2026-04-26T22:06:00Z",
+      "seat": "36D",
+      "label": "Quai",
+      "gate": "A"
+    },
+    {
+      "leg": 3,
+      "from": "Härnösand",
+      "to": "Östersund",
+      "departure": "2026-07-06T08:53:00Z",
+      "arrival": "2026-01-08T22:38:00Z",
+      "seat": "40C",
+      "label": "Voiture",
+      "gate": "A"
+    },
+    {
+      "leg": 4,
+      "from": "Skellefteå",
+      "to": "Luleå",
+      "departure": "2026-12-13T15:02:00Z",
+      "arrival": "2026-07-06T21:52:00Z",
+      "seat": "8F",
+      "label": "Embarquement",
+      "gate": null
+    },
+    {
+      "leg": 5,
+      "from": "Luleå",
+      "to": "Timrå",
+      "departure": "2026-08-22T00:16:00Z",
+      "arrival": "2026-06-13T18:14:00Z",
+      "seat": "3C",
+      "label": "Embarquement",
+      "gate": "C"
+    },
+    {
+      "leg": 6,
+      "from": "Skellefteå",
+      "to": "Kramfors",
+      "departure": "2026-10-05T04:40:00Z",
+      "arrival": "2026-05-20T21:52:00Z",
+      "seat": "27D",
+      "label": "Quai",
+      "gate": null
+    },
+    {
+      "leg": 7,
+      "from": "Sundsvall",
+      "to": "Kramfors",
+      "departure": "2026-02-08T00:08:00Z",
+      "arrival": "2026-09-04T04:08:00Z",
+      "seat": "3F",
+      "label": "Quai",
+      "gate": "B"
+    },
+    {
+      "leg": 8,
+      "from": "Skellefteå",
+      "to": "Skellefteå",
+      "departure": "2026-10-14T10:05:00Z",
+      "arrival": "2026-04-27T18:03:00Z",
+      "seat": "33A",
+      "label": "Quai",
+      "gate": "A"
+    },
+    {
+      "leg": 9,
+      "from": "Örnsköldsvik",
+      "to": "Skellefteå",
+      "departure": "2026-06-09T21:51:00Z",
+      "arrival": "2026-10-25T08:39:00Z",
+      "seat": "39C",
+      "label": "Départ",
+      "gate": null
+    },
+    {
+      "leg": 10,
+      "from": "Kramfors",
+      "to": "Härnösand",
+      "departure": "2026-04-09T13:04:00Z",
+      "arrival": "2026-06-26T02:06:00Z",
+      "seat": "10E",
+      "label": "Embarquement",
+      "gate": null
+    },
+    {
+      "leg": 11,
+      "from": "Luleå",
+      "to": "Sollefteå",
+      "departure": "2026-05-26T23:48:00Z",
+      "arrival": "2026-12-07T10:14:00Z",
+      "seat": "13A",
+      "label": "Arrivée",
+      "gate": "C"
+    },
+    {
+      "leg": 12,
+      "from": "Örnsköldsvik",
+      "to": "Sollefteå",
+      "departure": "2026-05-28T07:04:00Z",
+      "arrival": "2026-07-07T23:14:00Z",
+      "seat": "7C",
+      "label": "Arrivée",
+      "gate": "B"
+    },
+    {
+      "leg": 13,
+      "from": "Timrå",
+      "to": "Skellefteå",
+      "departure": "2026-10-04T03:04:00Z",
+      "arrival": "2026-10-04T14:08:00Z",
+      "seat": "13E",
+      "label": "Voiture",
+      "gate": "C"
+    },
+    {
+      "leg": 14,
+      "from": "Kramfors",
+      "to": "Luleå",
+      "departure": "2026-04-01T20:42:00Z",
+      "arrival": "2026-12-02T00:51:00Z",
+      "seat": "38C",
+      "label": "Place",
+      "gate": null
+    },
+    {
+      "leg": 15,
+      "from": "Östersund",
+      "to": "Örnsköldsvik",
+      "departure": "2026-07-16T15:32:00Z",
+      "arrival": "2026-02-08T20:20:00Z",
+      "seat": "27F",
+      "label": "Place",
+      "gate": null
+    },
+    {
+      "leg": 16,
+      "from": "Östersund",
+      "to": "Luleå",
+      "departure": "2026-09-20T09:47:00Z",
+      "arrival": "2026-04-07T08:15:00Z",
+      "seat": "7C",
+      "label": "Embarquement",
+      "gate": "B"
+    }
+  ]
+}

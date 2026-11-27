@@ -1,0 +1,101 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "E7AQQH",
+  "typ": "checklist-opening-es",
+  "namn": "checklist-opening-es",
+  "beskrivning": "Catalogue type checklist-opening-es",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "checklistId",
+        "typ": "monster",
+        "monster": "CHK-{tal}"
+      },
+      {
+        "namn": "kind",
+        "typ": "enum",
+        "tabell": [
+          "opening"
+        ]
+      },
+      {
+        "namn": "performedBy",
+        "typ": "str"
+      },
+      {
+        "namn": "performedAt",
+        "typ": "datumMin"
+      },
+      {
+        "namn": "site",
+        "typ": "str"
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "checklist-opening-es"
+        ]
+      },
+      {
+        "namn": "lang",
+        "typ": "enum",
+        "tabell": [
+          "es"
+        ]
+      },
+      {
+        "namn": "checks",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "no",
+            "typ": "int"
+          },
+          {
+            "namn": "item",
+            "typ": "str"
+          },
+          {
+            "namn": "status",
+            "typ": "enum",
+            "tabell": [
+              "aplazado",
+              "no aplicable",
+              "observación",
+              "ok",
+              "resuelto"
+            ]
+          },
+          {
+            "namn": "comment",
+            "typ": "str"
+          },
+          {
+            "namn": "photoRequired",
+            "typ": "bool"
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 8381
+    }
+  ],
+  "matt": {
+    "halletByte": 2789,
+    "kanonByte": 367,
+    "utanOrdbokByte": 675,
+    "originalByte": 2986
+  },
+  "skapad": "2026-11-27"
+}

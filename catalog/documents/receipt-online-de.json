@@ -1,0 +1,209 @@
+{
+  "receiptNumber": "KV-902301",
+  "type": "receipt-online-de",
+  "merchant": {
+    "name": "Luleå online",
+    "orgNumber": "556677-8899",
+    "address": "Kastellstraße 24",
+    "city": "Örnsköldsvik"
+  },
+  "soldAt": "2026-07-16T09:09:00Z",
+  "cashier": "Karin Becker",
+  "vatSummary": [
+    {
+      "rate": 25,
+      "vatSek": 428.72
+    },
+    {
+      "rate": 12,
+      "vatSek": 46.4
+    }
+  ],
+  "lang": "de",
+  "lines": [
+    {
+      "line": 1,
+      "article": "Paracetamol",
+      "quantity": 4,
+      "unitPriceSek": 570.43,
+      "vatRate": 12,
+      "discountSek": 17.9
+    },
+    {
+      "line": 2,
+      "article": "Paracetamol",
+      "quantity": 5,
+      "unitPriceSek": 566.94,
+      "vatRate": 6,
+      "discountSek": 17.27
+    },
+    {
+      "line": 3,
+      "article": "Parkgebühr",
+      "quantity": 4,
+      "unitPriceSek": 337.79,
+      "vatRate": 12,
+      "discountSek": 11.67
+    },
+    {
+      "line": 4,
+      "article": "Käse",
+      "quantity": 3,
+      "unitPriceSek": 594.98,
+      "vatRate": 6,
+      "discountSek": 14.01
+    },
+    {
+      "line": 5,
+      "article": "Parkgebühr",
+      "quantity": 6,
+      "unitPriceSek": 24.17,
+      "vatRate": 25,
+      "discountSek": 16.85
+    },
+    {
+      "line": 6,
+      "article": "Brot",
+      "quantity": 6,
+      "unitPriceSek": 255.48,
+      "vatRate": 12,
+      "discountSek": 7.11
+    },
+    {
+      "line": 7,
+      "article": "Käse",
+      "quantity": 3,
+      "unitPriceSek": 165.81,
+      "vatRate": 12,
+      "discountSek": 7.24
+    },
+    {
+      "line": 8,
+      "article": "Milch",
+      "quantity": 6,
+      "unitPriceSek": 494.94,
+      "vatRate": 6,
+      "discountSek": 8.39
+    },
+    {
+      "line": 9,
+      "article": "Paracetamol",
+      "quantity": 1,
+      "unitPriceSek": 56.81,
+      "vatRate": 6,
+      "discountSek": 10.81
+    },
+    {
+      "line": 10,
+      "article": "Parkgebühr",
+      "quantity": 2,
+      "unitPriceSek": 37.77,
+      "vatRate": 12,
+      "discountSek": 1.06
+    },
+    {
+      "line": 11,
+      "article": "Käse",
+      "quantity": 1,
+      "unitPriceSek": 526.42,
+      "vatRate": 6,
+      "discountSek": 7.69
+    },
+    {
+      "line": 12,
+      "article": "Paracetamol",
+      "quantity": 3,
+      "unitPriceSek": 77.79,
+      "vatRate": 25,
+      "discountSek": 6.96
+    },
+    {
+      "line": 13,
+      "article": "Benzin 95",
+      "quantity": 5,
+      "unitPriceSek": 491.14,
+      "vatRate": 6,
+      "discountSek": 2.7
+    },
+    {
+      "line": 14,
+      "article": "Kaffee",
+      "quantity": 1,
+      "unitPriceSek": 571.12,
+      "vatRate": 12,
+      "discountSek": 9.71
+    },
+    {
+      "line": 15,
+      "article": "Parkgebühr",
+      "quantity": 3,
+      "unitPriceSek": 77.52,
+      "vatRate": 25,
+      "discountSek": 10.69
+    },
+    {
+      "line": 16,
+      "article": "Benzin 95",
+      "quantity": 6,
+      "unitPriceSek": 647.53,
+      "vatRate": 25,
+      "discountSek": 16.53
+    },
+    {
+      "line": 17,
+      "article": "Benzin 95",
+      "quantity": 4,
+      "unitPriceSek": 532.09,
+      "vatRate": 12,
+      "discountSek": 4.49
+    },
+    {
+      "line": 18,
+      "article": "Milch",
+      "quantity": 4,
+      "unitPriceSek": 436.77,
+      "vatRate": 12,
+      "discountSek": 0.2
+    },
+    {
+      "line": 19,
+      "article": "Benzin 95",
+      "quantity": 4,
+      "unitPriceSek": 213.11,
+      "vatRate": 25,
+      "discountSek": 11.06
+    },
+    {
+      "line": 20,
+      "article": "Parkgebühr",
+      "quantity": 5,
+      "unitPriceSek": 250.61,
+      "vatRate": 25,
+      "discountSek": 10.57
+    },
+    {
+      "line": 21,
+      "article": "Brot",
+      "quantity": 4,
+      "unitPriceSek": 608.39,
+      "vatRate": 6,
+      "discountSek": 10.27
+    },
+    {
+      "line": 22,
+      "article": "Parkgebühr",
+      "quantity": 3,
+      "unitPriceSek": 233.69,
+      "vatRate": 6,
+      "discountSek": 3.06
+    },
+    {
+      "line": 23,
+      "article": "Milch",
+      "quantity": 5,
+      "unitPriceSek": 638.27,
+      "vatRate": 6,
+      "discountSek": 16.04
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "manifestId": "MAN-2026-2649",
+  "kind": "returns",
+  "vehicle": {
+    "registration": "AFH48",
+    "driver": "Axel Johansson"
+  },
+  "departure": "2026-11-05T16:55:00Z",
+  "type": "shipping-returns-de",
+  "lang": "de",
+  "consignments": [
+    {
+      "waybill": "WB700000",
+      "receiver": {
+        "name": "Axel Fischer",
+        "street": "Hauptstraße 32",
+        "city": "Sollefteå"
+      },
+      "packages": 1,
+      "weightKg": 349.4,
+      "service": "temperaturgeführt",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700001",
+      "receiver": {
+        "name": "Peter Schneider",
+        "street": "Kaufmannstraße 2",
+        "city": "Östersund"
+      },
+      "packages": 2,
+      "weightKg": 723.4,
+      "service": "Gefahrgut",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700002",
+      "receiver": {
+        "name": "Johann Andersson",
+        "street": "Kaufmannstraße 61",
+        "city": "Härnösand"
+      },
+      "packages": 10,
+      "weightKg": 71.8,
+      "service": "Express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700003",
+      "receiver": {
+        "name": "Anna Fischer",
+        "street": "Kastellstraße 32",
+        "city": "Timrå"
+      },
+      "packages": 1,
+      "weightKg": 205.0,
+      "service": "Palette",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700004",
+      "receiver": {
+        "name": "Sara Andersson",
+        "street": "Brunnenhausstraße 76",
+        "city": "Härnösand"
+      },
+      "packages": 12,
+      "weightKg": 737.5,
+      "service": "temperaturgeführt",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700005",
+      "receiver": {
+        "name": "Anna Wagner",
+        "street": "Hauptstraße 52",
+        "city": "Umeå"
+      },
+      "packages": 7,
+      "weightKg": 34.3,
+      "service": "Gefahrgut",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700006",
+      "receiver": {
+        "name": "Lena Weber",
+        "street": "Kaufmannstraße 71",
+        "city": "Umeå"
+      },
+      "packages": 3,
+      "weightKg": 311.1,
+      "service": "Gefahrgut",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700007",
+      "receiver": {
+        "name": "Axel Müller",
+        "street": "Hafenkai 27",
+        "city": "Timrå"
+      },
+      "packages": 9,
+      "weightKg": 33.7,
+      "service": "Standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700008",
+      "receiver": {
+        "name": "Lena Karlsson",
+        "street": "Kastellstraße 53",
+        "city": "Sollefteå"
+      },
+      "packages": 7,
+      "weightKg": 371.2,
+      "service": "Gefahrgut",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700009",
+      "receiver": {
+        "name": "Ingrid Wagner",
+        "street": "Kaufmannstraße 79",
+        "city": "Umeå"
+      },
+      "packages": 2,
+      "weightKg": 380.6,
+      "service": "temperaturgeführt",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700010",
+      "receiver": {
+        "name": "Maria Andersson",
+        "street": "Hauptstraße 82",
+        "city": "Skellefteå"
+      },
+      "packages": 6,
+      "weightKg": 814.5,
+      "service": "temperaturgeführt",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700011",
+      "receiver": {
+        "name": "Lars Schneider",
+        "street": "Kaufmannstraße 88",
+        "city": "Kramfors"
+      },
+      "packages": 5,
+      "weightKg": 725.9,
+      "service": "temperaturgeführt",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700012",
+      "receiver": {
+        "name": "Lars Schmidt",
+        "street": "Neubrückenweg 72",
+        "city": "Kramfors"
+      },
+      "packages": 10,
+      "weightKg": 75.9,
+      "service": "Palette",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700013",
+      "receiver": {
+        "name": "Sara Wagner",
+        "street": "Brunnenhausstraße 39",
+        "city": "Kramfors"
+      },
+      "packages": 3,
+      "weightKg": 262.6,
+      "service": "Express",
+      "unCode": null
+    }
+  ]
+}

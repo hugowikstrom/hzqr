@@ -1,0 +1,210 @@
+{
+  "scheduleFor": "maintenance",
+  "timezone": "Europe/Stockholm",
+  "week": 15,
+  "published": "2026-12-02",
+  "type": "schedule-maintenance-fr",
+  "lang": "fr",
+  "slots": [
+    {
+      "day": 2,
+      "start": "06:15",
+      "end": "23:30",
+      "title": "Poste",
+      "resource": "Salle A",
+      "staff": null
+    },
+    {
+      "day": 1,
+      "start": "13:30",
+      "end": "23:00",
+      "title": "Match",
+      "resource": "Salle B",
+      "staff": null
+    },
+    {
+      "day": 5,
+      "start": "07:15",
+      "end": "20:00",
+      "title": "Poste",
+      "resource": "Salle B",
+      "staff": "Ingrid Martin"
+    },
+    {
+      "day": 7,
+      "start": "06:15",
+      "end": "21:45",
+      "title": "Diffusion",
+      "resource": "Atelier",
+      "staff": "Axel Bernard"
+    },
+    {
+      "day": 4,
+      "start": "16:00",
+      "end": "13:45",
+      "title": "Entretien",
+      "resource": "Foyer",
+      "staff": null
+    },
+    {
+      "day": 2,
+      "start": "18:45",
+      "end": "16:30",
+      "title": "Ouvert",
+      "resource": "Grande salle",
+      "staff": "Anne Petit"
+    },
+    {
+      "day": 3,
+      "start": "12:15",
+      "end": "18:00",
+      "title": "Entretien",
+      "resource": "Salle B",
+      "staff": null
+    },
+    {
+      "day": 5,
+      "start": "05:15",
+      "end": "15:45",
+      "title": "Départ",
+      "resource": "Grande salle",
+      "staff": "Ève Bernard"
+    },
+    {
+      "day": 1,
+      "start": "10:00",
+      "end": "08:30",
+      "title": "Départ",
+      "resource": "Atelier",
+      "staff": "Olivier Dubois"
+    },
+    {
+      "day": 5,
+      "start": "16:30",
+      "end": "10:45",
+      "title": "Ouvert",
+      "resource": "Salle B",
+      "staff": "Marie Moreau"
+    },
+    {
+      "day": 3,
+      "start": "19:45",
+      "end": "06:00",
+      "title": "Départ",
+      "resource": "Salle A",
+      "staff": null
+    },
+    {
+      "day": 7,
+      "start": "08:45",
+      "end": "23:15",
+      "title": "Départ",
+      "resource": "Foyer",
+      "staff": "Line Andersson"
+    },
+    {
+      "day": 4,
+      "start": "16:30",
+      "end": "22:00",
+      "title": "Départ",
+      "resource": "Salle B",
+      "staff": "Laurent Moreau"
+    },
+    {
+      "day": 5,
+      "start": "13:00",
+      "end": "19:30",
+      "title": "Départ",
+      "resource": "Salle A",
+      "staff": "Ingrid Bernard"
+    },
+    {
+      "day": 3,
+      "start": "12:15",
+      "end": "20:45",
+      "title": "Cours",
+      "resource": "Salle A",
+      "staff": "Marie Moreau"
+    },
+    {
+      "day": 7,
+      "start": "08:00",
+      "end": "07:30",
+      "title": "Poste",
+      "resource": "Atelier",
+      "staff": null
+    },
+    {
+      "day": 3,
+      "start": "06:30",
+      "end": "16:15",
+      "title": "Diffusion",
+      "resource": "Foyer",
+      "staff": "Hélène Martin"
+    },
+    {
+      "day": 7,
+      "start": "05:30",
+      "end": "11:30",
+      "title": "Entretien",
+      "resource": "Salle A",
+      "staff": "Axel Johansson"
+    },
+    {
+      "day": 2,
+      "start": "17:15",
+      "end": "14:30",
+      "title": "Match",
+      "resource": "Salle A",
+      "staff": "Ingrid Petit"
+    },
+    {
+      "day": 7,
+      "start": "22:15",
+      "end": "15:30",
+      "title": "Ouvert",
+      "resource": "Atelier",
+      "staff": null
+    },
+    {
+      "day": 2,
+      "start": "08:00",
+      "end": "18:00",
+      "title": "Match",
+      "resource": "Foyer",
+      "staff": "Karine Moreau"
+    },
+    {
+      "day": 2,
+      "start": "09:15",
+      "end": "14:00",
+      "title": "Poste",
+      "resource": "Foyer",
+      "staff": null
+    },
+    {
+      "day": 7,
+      "start": "08:00",
+      "end": "16:15",
+      "title": "Ouvert",
+      "resource": "Salle B",
+      "staff": null
+    },
+    {
+      "day": 3,
+      "start": "17:00",
+      "end": "06:45",
+      "title": "Poste",
+      "resource": "Atelier",
+      "staff": "Sara Leroy"
+    },
+    {
+      "day": 2,
+      "start": "21:15",
+      "end": "14:00",
+      "title": "Diffusion",
+      "resource": "Atelier",
+      "staff": "Jean Bernard"
+    }
+  ]
+}

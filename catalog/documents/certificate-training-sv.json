@@ -1,0 +1,124 @@
+{
+  "certificateId": "CERT-86502",
+  "kind": "training",
+  "subject": {
+    "name": "Nils Pettersson",
+    "reference": "PN-5626"
+  },
+  "issuer": {
+    "name": "Sollefteå AB",
+    "accreditation": "SWEDAC 1234"
+  },
+  "issued": "2026-10-12",
+  "expires": "2029-06-05",
+  "signature": "0c2f314e9d40e9a56768990f9b96017d",
+  "type": "certificate-training-sv",
+  "lang": "sv",
+  "attestations": [
+    {
+      "clause": 1,
+      "standard": "EN 89741:2022",
+      "statement": "Om om förvaring ingår är hantering kvalitet att på avstämning på av ingår är.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Astrid Eriksson"
+    },
+    {
+      "clause": 2,
+      "standard": "ISO 53847:2016",
+      "statement": "Kvalitet granskning avstämning giltig leverans villkor är ansvarig leverans om inte.",
+      "result": "godkänd",
+      "verifiedBy": "Johan Eriksson"
+    },
+    {
+      "clause": 3,
+      "standard": "ISO 48802:2015",
+      "statement": "Tidplan tidplan förslag gäller underlag giltig för projekt planering med.",
+      "result": "giltig",
+      "verifiedBy": "Erik Lindgren"
+    },
+    {
+      "clause": 4,
+      "standard": "EN 40343:2016",
+      "statement": "Status rapport tidplan ansvarig rapport den uppföljning undantag ansvarig leverans den av för omfattar att hantering.",
+      "result": "godkänd",
+      "verifiedBy": "Axel Lindgren"
+    },
+    {
+      "clause": 5,
+      "standard": "ISO 91774:2012",
+      "statement": "Det rapport inte hantering den om för som.",
+      "result": "giltig",
+      "verifiedBy": "Sara Andersson"
+    },
+    {
+      "clause": 6,
+      "standard": "EN 2115:2019",
+      "statement": "Med som med som giltig ersätter gäller projekt till rapport giltig för.",
+      "result": "behörighet",
+      "verifiedBy": "Sara Lindgren"
+    },
+    {
+      "clause": 7,
+      "standard": "EN 22764:2023",
+      "statement": "Leverans och giltig kvalitet har tidplan till undantag villkor ansvarig en det förslag avstämning arbete.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Ingrid Nilsson"
+    },
+    {
+      "clause": 8,
+      "standard": "EN 30902:2021",
+      "statement": "Har arbete kvalitet projekt för leverans det att ansvarig.",
+      "result": "behörighet",
+      "verifiedBy": "Astrid Lindgren"
+    },
+    {
+      "clause": 9,
+      "standard": "EN 68844:2018",
+      "statement": "Giltig rapport ersätter den kvalitet om med undantag.",
+      "result": "behörighet",
+      "verifiedBy": "Linnea Lindgren"
+    },
+    {
+      "clause": 10,
+      "standard": "EN 90712:2019",
+      "statement": "Avstämning giltig inte de ansvarig granskning villkor projekt är underlag planering leverans de gäller en förslag.",
+      "result": "godkänd",
+      "verifiedBy": "Linnea Nilsson"
+    },
+    {
+      "clause": 11,
+      "standard": "ISO 3023:2018",
+      "statement": "Som granskning planering ersätter projekt till granskning för till av för förslag avstämning den en kvalitet leverans resurser.",
+      "result": "godkänd",
+      "verifiedBy": "Sara Johansson"
+    },
+    {
+      "clause": 12,
+      "standard": "ISO 99338:2021",
+      "statement": "Villkor som med ansvarig är om arbete gäller.",
+      "result": "utfärdad",
+      "verifiedBy": "Erik Nilsson"
+    },
+    {
+      "clause": 13,
+      "standard": "EN 42752:2013",
+      "statement": "Status gäller att det planering arbete underlag ingår kvalitet på rapport har som till rapport.",
+      "result": "behörighet",
+      "verifiedBy": "Lars Eriksson"
+    },
+    {
+      "clause": 14,
+      "standard": "ISO 66757:2024",
+      "statement": "Granskning hantering granskning giltig underlag förslag är förslag som till arbete villkor resurser kvalitet rapport leverans.",
+      "result": "utfärdad",
+      "verifiedBy": "Maria Andersson"
+    },
+    {
+      "clause": 15,
+      "standard": "ISO 62706:2017",
+      "statement": "Tidplan arbete undantag den granskning status resurser leverans att gäller hantering ersätter det villkor.",
+      "result": "giltig",
+      "verifiedBy": "Ingrid Karlsson"
+    }
+  ]
+}

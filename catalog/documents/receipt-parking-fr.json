@@ -1,0 +1,209 @@
+{
+  "receiptNumber": "KV-243465",
+  "type": "receipt-parking-fr",
+  "merchant": {
+    "name": "Sundsvall parking",
+    "orgNumber": "556677-8899",
+    "address": "Rue du Chantier 47",
+    "city": "Kramfors"
+  },
+  "soldAt": "2026-09-18T08:01:00Z",
+  "cashier": "Ingrid Petit",
+  "vatSummary": [
+    {
+      "rate": 25,
+      "vatSek": 423.39
+    },
+    {
+      "rate": 12,
+      "vatSek": 49.18
+    }
+  ],
+  "lang": "fr",
+  "lines": [
+    {
+      "line": 1,
+      "article": "Essence 95",
+      "quantity": 4,
+      "unitPriceSek": 222.53,
+      "vatRate": 12,
+      "discountSek": 5.92
+    },
+    {
+      "line": 2,
+      "article": "Pain",
+      "quantity": 4,
+      "unitPriceSek": 478.59,
+      "vatRate": 25,
+      "discountSek": 3.72
+    },
+    {
+      "line": 3,
+      "article": "Lait",
+      "quantity": 3,
+      "unitPriceSek": 436.93,
+      "vatRate": 25,
+      "discountSek": 3.36
+    },
+    {
+      "line": 4,
+      "article": "Café",
+      "quantity": 1,
+      "unitPriceSek": 283.67,
+      "vatRate": 12,
+      "discountSek": 11.32
+    },
+    {
+      "line": 5,
+      "article": "Café",
+      "quantity": 1,
+      "unitPriceSek": 210.89,
+      "vatRate": 25,
+      "discountSek": 10.71
+    },
+    {
+      "line": 6,
+      "article": "Paracétamol",
+      "quantity": 6,
+      "unitPriceSek": 125.92,
+      "vatRate": 6,
+      "discountSek": 5.95
+    },
+    {
+      "line": 7,
+      "article": "Pain",
+      "quantity": 4,
+      "unitPriceSek": 642.41,
+      "vatRate": 25,
+      "discountSek": 10.62
+    },
+    {
+      "line": 8,
+      "article": "Pain",
+      "quantity": 4,
+      "unitPriceSek": 613.73,
+      "vatRate": 25,
+      "discountSek": 16.76
+    },
+    {
+      "line": 9,
+      "article": "Fromage",
+      "quantity": 2,
+      "unitPriceSek": 455.57,
+      "vatRate": 6,
+      "discountSek": 8.13
+    },
+    {
+      "line": 10,
+      "article": "Stationnement",
+      "quantity": 6,
+      "unitPriceSek": 354.06,
+      "vatRate": 25,
+      "discountSek": 3.86
+    },
+    {
+      "line": 11,
+      "article": "Essence 95",
+      "quantity": 3,
+      "unitPriceSek": 504.73,
+      "vatRate": 6,
+      "discountSek": 16.78
+    },
+    {
+      "line": 12,
+      "article": "Paracétamol",
+      "quantity": 5,
+      "unitPriceSek": 500.68,
+      "vatRate": 6,
+      "discountSek": 6.97
+    },
+    {
+      "line": 13,
+      "article": "Essence 95",
+      "quantity": 2,
+      "unitPriceSek": 356.18,
+      "vatRate": 25,
+      "discountSek": 8.31
+    },
+    {
+      "line": 14,
+      "article": "Essence 95",
+      "quantity": 6,
+      "unitPriceSek": 252.78,
+      "vatRate": 25,
+      "discountSek": 5.18
+    },
+    {
+      "line": 15,
+      "article": "Essence 95",
+      "quantity": 2,
+      "unitPriceSek": 412.51,
+      "vatRate": 12,
+      "discountSek": 14.25
+    },
+    {
+      "line": 16,
+      "article": "Paracétamol",
+      "quantity": 2,
+      "unitPriceSek": 617.58,
+      "vatRate": 25,
+      "discountSek": 11.6
+    },
+    {
+      "line": 17,
+      "article": "Stationnement",
+      "quantity": 3,
+      "unitPriceSek": 365.35,
+      "vatRate": 25,
+      "discountSek": 7.01
+    },
+    {
+      "line": 18,
+      "article": "Lait",
+      "quantity": 4,
+      "unitPriceSek": 598.57,
+      "vatRate": 6,
+      "discountSek": 15.13
+    },
+    {
+      "line": 19,
+      "article": "Lait",
+      "quantity": 5,
+      "unitPriceSek": 423.55,
+      "vatRate": 6,
+      "discountSek": 10.28
+    },
+    {
+      "line": 20,
+      "article": "Essence 95",
+      "quantity": 5,
+      "unitPriceSek": 106.07,
+      "vatRate": 6,
+      "discountSek": 14.6
+    },
+    {
+      "line": 21,
+      "article": "Essence 95",
+      "quantity": 6,
+      "unitPriceSek": 246.47,
+      "vatRate": 25,
+      "discountSek": 8.95
+    },
+    {
+      "line": 22,
+      "article": "Fromage",
+      "quantity": 6,
+      "unitPriceSek": 250.14,
+      "vatRate": 25,
+      "discountSek": 12.53
+    },
+    {
+      "line": 23,
+      "article": "Fromage",
+      "quantity": 2,
+      "unitPriceSek": 533.21,
+      "vatRate": 12,
+      "discountSek": 4.61
+    }
+  ]
+}

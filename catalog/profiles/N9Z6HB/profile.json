@@ -1,0 +1,103 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "N9Z6HB",
+  "typ": "inventory-location-es",
+  "namn": "inventory-location-es",
+  "beskrivning": "Catalogue type inventory-location-es",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "warehouse",
+        "typ": "str"
+      },
+      {
+        "namn": "view",
+        "typ": "enum",
+        "tabell": [
+          "location"
+        ]
+      },
+      {
+        "namn": "countedAt",
+        "typ": "datumMin"
+      },
+      {
+        "namn": "countedBy",
+        "typ": "str"
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "inventory-location-es"
+        ]
+      },
+      {
+        "namn": "lang",
+        "typ": "enum",
+        "tabell": [
+          "es"
+        ]
+      },
+      {
+        "namn": "items",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "sku",
+            "typ": "monster",
+            "monster": "SKU-{tal}"
+          },
+          {
+            "namn": "name",
+            "typ": "enum",
+            "tabell": [
+              "Arandela",
+              "Cable",
+              "Correa",
+              "Gancho",
+              "Tornillo",
+              "Tubo",
+              "Tuerca"
+            ]
+          },
+          {
+            "namn": "shelf",
+            "typ": "str"
+          },
+          {
+            "namn": "quantity",
+            "typ": "int"
+          },
+          {
+            "namn": "unitCostSek",
+            "typ": "decimal2"
+          },
+          {
+            "namn": "batch",
+            "typ": "str"
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 4561
+    }
+  ],
+  "matt": {
+    "halletByte": 1984,
+    "kanonByte": 291,
+    "utanOrdbokByte": 517,
+    "originalByte": 2578
+  },
+  "skapad": "2026-11-27"
+}

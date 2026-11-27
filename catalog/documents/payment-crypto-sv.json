@@ -1,0 +1,130 @@
+{
+  "documentType": "payment-instruction",
+  "method": "crypto",
+  "payee": {
+    "name": "Luleå AB",
+    "orgNumber": "556677-8899",
+    "vatNumber": "SE556677889901"
+  },
+  "reference": "OCR8769153890",
+  "currency": "SEK",
+  "issued": "2026-12-21",
+  "dueDate": "2026-08-05",
+  "totalSek": 3341.25,
+  "type": "payment-crypto-sv",
+  "lang": "sv",
+  "instructions": [
+    {
+      "step": 1,
+      "instruction": "Gäller inte de för som hantering med den gäller om uppföljning.",
+      "field": "förfallodatum",
+      "value": "f07b153679c099b76d284ada194ee768d8",
+      "mandatory": true
+    },
+    {
+      "step": 2,
+      "instruction": "Har omfattar arbete det avstämning de med giltig ersätter underlag.",
+      "field": "förfallodatum",
+      "value": "f07b153679c099b76d284ada194ee768d8",
+      "mandatory": true
+    },
+    {
+      "step": 3,
+      "instruction": "Planering om rapport på de för ersätter gäller resurser rapport till arbete inte ansvarig status.",
+      "field": "meddelande",
+      "value": "f07b153679c099b76d284ada194ee768d8",
+      "mandatory": true
+    },
+    {
+      "step": 4,
+      "instruction": "Kvalitet undantag planering ersätter och underlag som.",
+      "field": "meddelande",
+      "value": "f07b153679c099b76d284ada194ee768d8",
+      "mandatory": true
+    },
+    {
+      "step": 5,
+      "instruction": "Ingår underlag underlag det en villkor projekt om gäller undantag.",
+      "field": "förfallodatum",
+      "value": "f07b153679c099b76d284ada194ee768d8",
+      "mandatory": true
+    },
+    {
+      "step": 6,
+      "instruction": "Omfattar och till gäller som på att avstämning.",
+      "field": "meddelande",
+      "value": "f07b153679c099b76d284ada194ee768d8",
+      "mandatory": false
+    },
+    {
+      "step": 7,
+      "instruction": "För status status inte gäller avstämning.",
+      "field": "belopp",
+      "value": "f07b153679c099b76d284ada194ee768d8",
+      "mandatory": false
+    },
+    {
+      "step": 8,
+      "instruction": "Med på att gäller granskning hantering ersätter på giltig villkor de uppföljning de planering.",
+      "field": "belopp",
+      "value": "f07b153679c099b76d284ada194ee768d8",
+      "mandatory": true
+    },
+    {
+      "step": 9,
+      "instruction": "Villkor har avstämning på uppföljning planering åtgärd.",
+      "field": "meddelande",
+      "value": "f07b153679c099b76d284ada194ee768d8",
+      "mandatory": true
+    },
+    {
+      "step": 10,
+      "instruction": "Leverans för avstämning som förvaring planering tidplan att en undantag giltig ingår de.",
+      "field": "referens",
+      "value": "f07b153679c099b76d284ada194ee768d8",
+      "mandatory": true
+    },
+    {
+      "step": 11,
+      "instruction": "Undantag avstämning till den resurser med.",
+      "field": "referens",
+      "value": "f07b153679c099b76d284ada194ee768d8",
+      "mandatory": true
+    },
+    {
+      "step": 12,
+      "instruction": "För ansvarig har med tidplan omfattar arbete har och för inte uppföljning till att till.",
+      "field": "referens",
+      "value": "f07b153679c099b76d284ada194ee768d8",
+      "mandatory": false
+    },
+    {
+      "step": 13,
+      "instruction": "Gäller tidplan avstämning rapport leverans hantering resurser har har att har en och resurser.",
+      "field": "meddelande",
+      "value": "f07b153679c099b76d284ada194ee768d8",
+      "mandatory": true
+    },
+    {
+      "step": 14,
+      "instruction": "Som status för ansvarig det villkor och granskning giltig och förvaring hantering villkor för.",
+      "field": "belopp",
+      "value": "f07b153679c099b76d284ada194ee768d8",
+      "mandatory": true
+    },
+    {
+      "step": 15,
+      "instruction": "Arbete inte avstämning förvaring kvalitet är är.",
+      "field": "mottagare",
+      "value": "f07b153679c099b76d284ada194ee768d8",
+      "mandatory": true
+    },
+    {
+      "step": 16,
+      "instruction": "De ansvarig och att förvaring och ingår giltig att planering.",
+      "field": "förfallodatum",
+      "value": "f07b153679c099b76d284ada194ee768d8",
+      "mandatory": true
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "certificateId": "CERT-84852",
+  "kind": "vaccination",
+  "subject": {
+    "name": "Axel Flores",
+    "reference": "PN-8173"
+  },
+  "issuer": {
+    "name": "Härnösand AB",
+    "accreditation": "SWEDAC 1234"
+  },
+  "issued": "2026-04-01",
+  "expires": "2029-09-24",
+  "signature": "df1a674f241a627cafd6c52e9c7f2647",
+  "type": "certificate-vaccination-es",
+  "lang": "es",
+  "attestations": [
+    {
+      "clause": 1,
+      "standard": "EN 24997:2024",
+      "statement": "Aplica propuesta tratamiento la está la ellos aplica responsable responsable la a.",
+      "result": "apto",
+      "verifiedBy": "Ana Martínez"
+    },
+    {
+      "clause": 2,
+      "standard": "ISO 82565:2014",
+      "statement": "Tienen ellos el la es como conciliación de informe propuesta está de un tienen.",
+      "result": "habilitación",
+      "verifiedBy": "Lars Andersson"
+    },
+    {
+      "clause": 3,
+      "standard": "ISO 51491:2025",
+      "statement": "Cubre sustituye proyecto informe recursos que cubre sobre excepción aplica revisión condiciones válido para trabajo.",
+      "result": "válido",
+      "verifiedBy": "Ingrid Andersson"
+    },
+    {
+      "clause": 4,
+      "standard": "EN 75916:2017",
+      "statement": "Condiciones aplica para aplica seguimiento como de no aplica para y trabajo revisión planificación planificación para es.",
+      "result": "válido",
+      "verifiedBy": "Lina Torres"
+    },
+    {
+      "clause": 5,
+      "standard": "ISO 43010:2014",
+      "statement": "Recursos medida seguimiento a incluido calidad responsable cubre sobre trabajo para con propuesta informe tienen un ellos.",
+      "result": "apto con observaciones",
+      "verifiedBy": "Ana Pérez"
+    },
+    {
+      "clause": 6,
+      "standard": "EN 69503:2015",
+      "statement": "Propuesta planificación excepción excepción sustituye a trabajo condiciones como condiciones calidad excepción es estado.",
+      "result": "habilitación",
+      "verifiedBy": "Ingrid Martínez"
+    },
+    {
+      "clause": 7,
+      "standard": "ISO 19198:2014",
+      "statement": "El planificación responsable que incluido condiciones cubre sobre conciliación entrega la condiciones sustituye está a y revisión.",
+      "result": "apto con observaciones",
+      "verifiedBy": "Pedro García"
+    },
+    {
+      "clause": 8,
+      "standard": "ISO 78204:2013",
+      "statement": "Que planificación entrega válido proyecto recursos seguimiento cubre tienen en con está de y en excepción.",
+      "result": "apto con observaciones",
+      "verifiedBy": "Ana Sánchez"
+    },
+    {
+      "clause": 9,
+      "standard": "EN 43108:2024",
+      "statement": "Tratamiento como está no para excepción planificación revisión cubre a condiciones de recursos calidad recursos.",
+      "result": "habilitación",
+      "verifiedBy": "Sara Rodríguez"
+    },
+    {
+      "clause": 10,
+      "standard": "ISO 72142:2024",
+      "statement": "Está que en es tienen no responsable propuesta calendario revisión calendario revisión revisión ellos válido seguimiento propuesta sobre.",
+      "result": "expedido",
+      "verifiedBy": "Axel Ramírez"
+    },
+    {
+      "clause": 11,
+      "standard": "ISO 38460:2016",
+      "statement": "Está propuesta base trabajo recursos medida de no calidad informe informe.",
+      "result": "expedido",
+      "verifiedBy": "Axel Rodríguez"
+    },
+    {
+      "clause": 12,
+      "standard": "EN 8200:2020",
+      "statement": "Para excepción responsable base informe para sustituye de la trabajo excepción sobre estado calendario incluido está.",
+      "result": "válido",
+      "verifiedBy": "Gustavo López"
+    },
+    {
+      "clause": 13,
+      "standard": "EN 21319:2013",
+      "statement": "Trabajo un seguimiento está es el propuesta aplica medida base válido ellos calendario recursos.",
+      "result": "expedido",
+      "verifiedBy": "Oliverio Johansson"
+    },
+    {
+      "clause": 14,
+      "standard": "EN 69421:2021",
+      "statement": "Excepción y de sustituye medida la seguimiento condiciones el un conciliación.",
+      "result": "apto",
+      "verifiedBy": "Axel Ramírez"
+    }
+  ]
+}

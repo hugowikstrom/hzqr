@@ -1,0 +1,103 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "A2Z83Y",
+  "typ": "manual-firstuse-de",
+  "namn": "manual-firstuse-de",
+  "beskrivning": "Catalogue type manual-firstuse-de",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "product",
+        "typ": "str"
+      },
+      {
+        "namn": "chapter",
+        "typ": "enum",
+        "tabell": [
+          "firstuse"
+        ]
+      },
+      {
+        "namn": "revision",
+        "typ": "str"
+      },
+      {
+        "namn": "language",
+        "typ": "enum",
+        "tabell": [
+          "de"
+        ]
+      },
+      {
+        "namn": "pages",
+        "typ": "int"
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "manual-firstuse-de"
+        ]
+      },
+      {
+        "namn": "lang",
+        "typ": "enum",
+        "tabell": [
+          "de"
+        ]
+      },
+      {
+        "namn": "steps",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "step",
+            "typ": "int"
+          },
+          {
+            "namn": "text",
+            "typ": "str"
+          },
+          {
+            "namn": "warning",
+            "typ": "str"
+          },
+          {
+            "namn": "tool",
+            "typ": "enum",
+            "tabell": [
+              "Drehmomentschlüssel",
+              "Inbusschlüssel",
+              "Maulschlüssel",
+              "Schraubendreher",
+              "Zange"
+            ]
+          },
+          {
+            "namn": "durationMinutes",
+            "typ": "int"
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 15077
+    }
+  ],
+  "matt": {
+    "halletByte": 4598,
+    "kanonByte": 641,
+    "utanOrdbokByte": 1027,
+    "originalByte": 3671
+  },
+  "skapad": "2026-11-27"
+}

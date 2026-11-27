@@ -1,0 +1,124 @@
+{
+  "certificateId": "CERT-47179",
+  "kind": "safety",
+  "subject": {
+    "name": "John Nelson",
+    "reference": "PN-1556"
+  },
+  "issuer": {
+    "name": "Lulea AB",
+    "accreditation": "SWEDAC 1234"
+  },
+  "issued": "2026-07-07",
+  "expires": "2029-10-03",
+  "signature": "2c4a32ceda8f883f38e905f2be9a40c5",
+  "type": "certificate-safety-en",
+  "lang": "en",
+  "attestations": [
+    {
+      "clause": 1,
+      "standard": "EN 2466:2018",
+      "statement": "Quality project report it with resources work applies follow-up.",
+      "result": "valid",
+      "verifiedBy": "Peter Peterson"
+    },
+    {
+      "clause": 2,
+      "standard": "EN 47930:2016",
+      "statement": "Valid the about schedule quality review covers status work resources and action.",
+      "result": "issued",
+      "verifiedBy": "Axel Peterson"
+    },
+    {
+      "clause": 3,
+      "standard": "EN 69659:2012",
+      "statement": "Action on a is it follow-up on project responsible and review replaces that and is covers review.",
+      "result": "valid",
+      "verifiedBy": "Neil Nelson"
+    },
+    {
+      "clause": 4,
+      "standard": "ISO 14391:2018",
+      "statement": "For project terms delivery on replaces a reconciliation delivery a included with of.",
+      "result": "authorisation",
+      "verifiedBy": "Mary Larson"
+    },
+    {
+      "clause": 5,
+      "standard": "EN 5448:2025",
+      "statement": "That resources replaces and report planning valid replaces terms action report review review follow-up about.",
+      "result": "valid",
+      "verifiedBy": "Ingrid Erickson"
+    },
+    {
+      "clause": 6,
+      "standard": "EN 1742:2013",
+      "statement": "As they exception action responsible and that covers planning basis not.",
+      "result": "valid",
+      "verifiedBy": "Mary Larson"
+    },
+    {
+      "clause": 7,
+      "standard": "ISO 38420:2022",
+      "statement": "And and handling review replaces delivery quality responsible reconciliation reconciliation responsible and responsible applies that project report schedule.",
+      "result": "approved",
+      "verifiedBy": "Eric Johnson"
+    },
+    {
+      "clause": 8,
+      "standard": "ISO 93459:2020",
+      "statement": "Quality as project handling delivery replaces terms review follow-up basis.",
+      "result": "issued",
+      "verifiedBy": "Ingrid Peterson"
+    },
+    {
+      "clause": 9,
+      "standard": "ISO 81142:2022",
+      "statement": "For for that of to of covers action work of replaces quality they.",
+      "result": "valid",
+      "verifiedBy": "Lawrence Olson"
+    },
+    {
+      "clause": 10,
+      "standard": "ISO 20301:2021",
+      "statement": "It is they terms valid applies project the project is schedule review.",
+      "result": "approved with remarks",
+      "verifiedBy": "Anna Lindgren"
+    },
+    {
+      "clause": 11,
+      "standard": "ISO 72233:2017",
+      "statement": "Is status handling responsible that it for reconciliation.",
+      "result": "valid",
+      "verifiedBy": "Peter Johnson"
+    },
+    {
+      "clause": 12,
+      "standard": "ISO 43825:2020",
+      "statement": "Quality basis status planning planning planning report about to exception proposal handling about review.",
+      "result": "approved with remarks",
+      "verifiedBy": "Lawrence Swanson"
+    },
+    {
+      "clause": 13,
+      "standard": "EN 58030:2017",
+      "statement": "Have exception quality covers it and to work included is as resources have delivery replaces.",
+      "result": "authorisation",
+      "verifiedBy": "Lawrence Anderson"
+    },
+    {
+      "clause": 14,
+      "standard": "ISO 76623:2015",
+      "statement": "Is proposal exception and about on as they.",
+      "result": "approved",
+      "verifiedBy": "Mary Olson"
+    },
+    {
+      "clause": 15,
+      "standard": "ISO 75446:2020",
+      "statement": "Proposal work resources project covers applies and delivery as project handling of action with planning resources of that.",
+      "result": "authorisation",
+      "verifiedBy": "Lawrence Olson"
+    }
+  ]
+}

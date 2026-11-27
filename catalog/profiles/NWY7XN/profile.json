@@ -1,0 +1,117 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "NWY7XN",
+  "typ": "credential-studentid-de",
+  "namn": "credential-studentid-de",
+  "beskrivning": "Catalogue type credential-studentid-de",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "credentialId",
+        "typ": "monster",
+        "monster": "CRD-{tal}"
+      },
+      {
+        "namn": "kind",
+        "typ": "enum",
+        "tabell": [
+          "studentid"
+        ]
+      },
+      {
+        "namn": "holder",
+        "typ": "objekt",
+        "falt": [
+          {
+            "namn": "name",
+            "typ": "str"
+          },
+          {
+            "namn": "reference",
+            "typ": "monster",
+            "monster": "ID-{tal}"
+          }
+        ]
+      },
+      {
+        "namn": "issued",
+        "typ": "str"
+      },
+      {
+        "namn": "expires",
+        "typ": "str"
+      },
+      {
+        "namn": "revoked",
+        "typ": "bool"
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "credential-studentid-de"
+        ]
+      },
+      {
+        "namn": "lang",
+        "typ": "enum",
+        "tabell": [
+          "de"
+        ]
+      },
+      {
+        "namn": "grants",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "resource",
+            "typ": "enum",
+            "tabell": [
+              "Büro",
+              "Garage",
+              "Haupteingang",
+              "Lager",
+              "Serverraum",
+              "Werkstatt"
+            ]
+          },
+          {
+            "namn": "level",
+            "typ": "int"
+          },
+          {
+            "namn": "validFrom",
+            "typ": "str"
+          },
+          {
+            "namn": "validTo",
+            "typ": "str"
+          },
+          {
+            "namn": "note",
+            "typ": "str"
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 6930
+    }
+  ],
+  "matt": {
+    "halletByte": 2069,
+    "kanonByte": 317,
+    "utanOrdbokByte": 595,
+    "originalByte": 2834
+  },
+  "skapad": "2026-11-27"
+}

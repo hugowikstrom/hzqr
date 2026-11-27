@@ -1,22 +1,50 @@
 # The hzQR type catalogue
 
-A standard library of **1000 document types** — the kinds of things people
-actually want behind a QR code: menus, payment instructions, product
-descriptions, tickets, certificates, timetables, prescriptions, checklists,
-contracts and more. Each type ships with a trained dictionary, so a sender can
-pick a catalogue profile instead of training one, and a decoder can fetch it
-straight from this repository.
+A standard library of **1000 document types** in **five languages** — the
+kinds of things people actually put behind a QR code: menus, payment
+instructions, product descriptions, receipts, tickets, certificates,
+timetables, manuals, prescriptions, contracts, checklists and more. Each type
+ships with a trained dictionary, so a sender can pick a catalogue profile
+instead of training one, and a decoder can fetch it from this repository.
 
-    25 families x 8 subtypes x 5 size classes = 1000 types
+    25 families x 8 subtypes x 5 languages = 1000 types
 
-Names read `<family>-<subtype>-<size>`, for example `menu-winelist-m`,
-`payment-swish-xs`, `manual-safety-xl`. Sizes are `xs` (~300 B), `s` (~1.2 kB),
-`m` (~4 kB), `l` (~12 kB), `xl` (~35 kB). All content is fictional.
+Names read `<family>-<subtype>-<lang>`, e.g. `menu-winelist-de`,
+`payment-swish-sv`, `manual-safety-fr`. Languages: `sv` Swedish, `en` English, `de` German, `fr` French, `es` Spanish.
+
+## Why language is a dimension and size is not
+
+Both choices were measured rather than assumed.
+
+**Size does not need its own dictionary.** A dictionary trained on one size
+class lands within 1–4 percentage points of one trained on the target size,
+because a short menu and a long menu share every word. So the catalogue trains
+each dictionary on a *spread* of sizes (xs through xl) and serves the whole
+range from one profile. Verified end-to-end: round-trips are byte-identical at
+both extremes, including sizes no training sample used.
+
+**Language does.** A Swedish-trained dictionary gives a 50 % discount on
+Swedish text but only 20 % on English — more than half the benefit is
+language-specific vocabulary, and only the JSON scaffolding survives the
+switch. Spending the catalogue's slots on languages instead of sizes therefore
+buys real capacity.
+
+The effect is clean enough to be self-selecting. Compressing the same document
+against all five language profiles, the matching language always wins, usually
+by 40 % or more:
+
+| Document | Right language | Best wrong language | No dictionary |
+|---|---:|---:|---:|
+| `menu-lunch-sv` | **476** (sv) | 707 (es) | 840 |
+| `menu-lunch-de` | **481** (de) | 746 (fr) | 894 |
+| `payment-iban-de` | **412** (de) | 636 (sv) | 817 |
+| `ticket-train-sv` | **276** (sv) | 360 (es) | 718 |
 
 ## Layout
 
-    catalog/generate.py          the generator (deterministic)
-    catalog/documents/<type>.json   one canonical document per type
+    catalog/lang.py                 vocabularies for the five languages
+    catalog/generate.py             the generator (deterministic)
+    catalog/documents/<type>.json   one canonical m-sized document per type
     catalog/profiles/index.json     id, type, measurements for all 1000
     catalog/profiles/<ID>/profile.json
     catalog/profiles/<ID>/ordbok-v1.bin
@@ -25,104 +53,102 @@ Names read `<family>-<subtype>-<size>`, for example `menu-winelist-m`,
 payload header `HZ1:R<K><ID>` is already out in printed codes and could not be
 widened. `index.json` maps names to ids both ways.
 
-## How well do the dictionaries work?
+## Results
 
-Measured honestly — every figure below compresses a document the dictionary has
-**never seen** (the canonical document uses a different RNG seed from the five
-training variants).
+Every figure compresses a document the dictionary has **never seen**.
 
 | | |
 |---|---|
-| Types | 1000 |
-| With an inferred schema | 797 (80 %) |
+| Types | 1000 across 5 languages |
+| With an inferred schema | 837 (84 %) |
 | Dictionary size | median 8 kB, capped at 32 kB |
-| Total dictionary storage | 13.3 MB |
-| Payload vs no dictionary | median **50 %**, best 19 %, worst 85 % |
+| Total dictionary storage | 8.9 MB |
+| Payload vs no dictionary | median **55 %**, best 34 %, worst 75 % |
 
-A catalogue profile roughly **halves** the payload compared with plain
-compression. It is not magic: the gain comes from the dictionary already
-containing the type's vocabulary and boilerplate, plus schema encoding deleting
-the key names.
+Per language (median ratio — they land within a couple of points of each other,
+which is what you want from vocabularies of comparable richness):
+
+| German | English | Spanish | French | Swedish |
+|---:|---:|---:|---:|---:|
+| 53 % | 60 % | 57 % | 55 % | 54 % |
 
 ### Where it helps most, and least
 
 | Type | Id | Plain | With profile | Ratio |
 |---|---|---:|---:|---:|
-| `schedule-timetable-xs` | `E6JNKK` | 158 | 30 | 19 % |
-| `schedule-broadcast-xs` | `TREETN` | 159 | 33 | 21 % |
-| `invoice-recurring-xs` | `8E75QE` | 305 | 65 | 21 % |
-| `credential-licence-xs` | `FSW49J` | 248 | 57 | 23 % |
-| `route-cycling-xs` | `S7J6SG` | 162 | 38 | 23 % |
-| `warranty-claim-xl` | `QG4SDS` | 4,199 | 3,546 | 84 % |
-| `report-financial-xl` | `3ACRCE` | 4,323 | 3,655 | 85 % |
-| `contract-nda-xl` | `H5F6FF` | 4,731 | 4,000 | 85 % |
-| `contract-service-xl` | `6PN52U` | 4,714 | 3,988 | 85 % |
-| `report-incident-xl` | `BGU56S` | 4,274 | 3,627 | 85 % |
+| `shipping-cold-fr` | `RPDHSF` | 671 | 228 | 34 % |
+| `shipping-pickup-fr` | `T8EZNG` | 651 | 229 | 35 % |
+| `shipping-waybill-fr` | `QQRN72` | 648 | 229 | 35 % |
+| `shipping-customs-es` | `NNBRNA` | 637 | 226 | 35 % |
+| `shipping-waybill-de` | `NXEAVF` | 634 | 226 | 36 % |
+| `report-annual-en` | `A43297` | 829 | 608 | 73 % |
+| `report-progress-en` | `D3DRNF` | 855 | 628 | 73 % |
+| `report-incident-en` | `J3VS7B` | 864 | 636 | 74 % |
+| `report-environmental-en` | `C6K359` | 855 | 640 | 75 % |
+| `report-audit-en` | `7E6DGV` | 845 | 634 | 75 % |
 
-The pattern is consistent and unsurprising once seen: **small, boilerplate-heavy
-documents gain the most** (a tiny timetable is almost entirely structure the
-dictionary already knows), while **large prose documents gain the least** — the
-`xl` contracts and reports are mostly unique sentences, and no dictionary can
+Small, boilerplate-heavy documents gain the most — a short timetable is almost
+entirely structure the dictionary already knows. Long prose documents gain the
+least: contracts and reports are mostly unique sentences, and no dictionary can
 invent redundancy that is not there.
 
 ## Guarding against overfitted dictionaries
 
 A dictionary that merely memorises its training data looks spectacular and is
-worthless. Three measures keep that from happening here, each one prompted by a
-real failure during construction:
+worthless. Four measures prevent that, each prompted by a real failure:
 
 1. **Never measure a sample against a dictionary built from it.** Doing so
    reported 14 bytes where the honest figure was 881 — brotli simply points
-   into the dictionary. Every number here uses held-out data, and the server's
-   own estimate now builds a temporary dictionary from all samples but the last.
+   into the dictionary. Every figure here uses held-out data, and the server's
+   own estimate builds a temporary dictionary from all samples but the last.
 2. **No inferred constants in catalogue profiles.** Schema inference can decide
-   a field is constant and stop transmitting it. Five training samples happened
-   to share `signedOff: true`, so a real document with `false` was rejected.
-   Constants now require eight consistent observations and are never inferred
-   for booleans — and catalogue training disables them outright, because a
-   catalogue profile must fit *all* data of its type, not just its samples.
-3. **A 32 kB dictionary cap rather than brotli's full 110 kB.** Measured across
-   sizes: 110 kB and 32 kB performed within half a percentage point of each
-   other (65.0 % vs 65.5 %), while 16 kB cost 2.5 points. The smaller cap gives
-   away almost nothing, stores three times more cheaply, and generalises better.
+   a field is constant and stop transmitting it; five samples that happened to
+   share `signedOff: true` made the profile reject a real document with
+   `false`. Constants now need eight consistent observations, are never
+   inferred for booleans, and are disabled entirely here.
+3. **A 32 kB dictionary cap rather than brotli's full 110 kB.** Measured: 110 kB
+   and 32 kB performed within half a percentage point, while 16 kB cost 2.5
+   points. The smaller cap gives away almost nothing and generalises better.
+4. **Training spread across sizes**, so a profile is not quietly tuned to the
+   one size it saw.
 
-A cross-type check backs this up: a dictionary trained on one subtype still
-helps a *different* subtype in the same family (18 % saved instead of 35 %). It
-has learnt the family's vocabulary rather than memorised its samples. And no
-profile in the catalogue produces an implausibly small payload on held-out data.
+Cross-checks back this up: a dictionary trained on one subtype still helps a
+different subtype in the same family (18 % saved instead of 35 %), so it has
+learnt family vocabulary rather than memorised samples — and no profile in the
+catalogue produces an implausibly small payload on held-out data.
 
 **The honest caveat**: these documents come from one generator with a bounded
 vocabulary, so real-world data of the same kind will do somewhat worse. Treat
-the ratios as an upper bound and train your own profile on real samples when it
-matters.
+the ratios as an upper bound, and train your own profile on real samples when
+it matters.
 
 ## Families
 
-- **catalog** — 40 types (bundle, clearance, digital, rental, retail, seasonal, spareparts, wholesale)
-- **certificate** — 40 types (calibration, insurance, membership, origin, quality, safety, training, vaccination)
-- **checklist** — 40 types (audit, cleaning, closing, handover, install, opening, preflight, safety)
-- **contact** — 40 types (association, business, customer, emergency, personal, staff, supplier, support)
-- **contract** — 40 types (amendment, employment, lease, nda, purchase, service, sla, termination)
-- **credential** — 40 types (accesskey, badge, idcard, licence, permit, staffcard, studentid, visitor)
-- **form** — 40 types (application, booking, consent, feedback, incident, order, registration, survey)
-- **inventory** — 40 types (batch, count, location, movement, reorder, serial, shrinkage, stock)
-- **invoice** — 40 types (credit, export, partial, proforma, recurring, reminder, selfbilling, standard)
-- **log** — 40 types (access, application, audit, driver, maintenance, security, temperature, transaction)
-- **manual** — 40 types (assembly, cleaning, disposal, firmware, firstuse, safety, troubleshooting, wiring)
-- **menu** — 40 types (allergen, buffet, dinner, drinks, lunch, takeaway, tasting, winelist)
-- **payment** — 40 types (autogiro, bankgiro, card, crypto, iban, installment, invoice, swish)
-- **prescription** — 40 types (allergy, discharge, dosage, labresult, medicine, referral, renewal, vaccination)
-- **product** — 40 types (accessories, care, comparison, compliance, description, pricing, specs, variants)
-- **program** — 40 types (church, conference, exhibition, festival, school, sports, theatre, workshop)
-- **receipt** — 40 types (donation, fuel, online, parking, pharmacy, refund, restaurant, retail)
-- **recipe** — 40 types (baking, bulk, dessert, drink, glutenfree, main, preserving, vegan)
-- **report** — 40 types (annual, audit, environmental, financial, incident, inspection, progress, research)
-- **route** — 40 types (boating, cycling, delivery, driving, hiking, patrol, ski, survey)
-- **schedule** — 40 types (broadcast, class, delivery, maintenance, opening, shift, timetable, tournament)
-- **shipping** — 40 types (cold, customs, dangerous, pallet, pickup, returns, tracking, waybill)
-- **telemetry** — 40 types (airquality, battery, energy, flow, gps, vibration, water, weather)
-- **ticket** — 40 types (bus, cinema, concert, conference, ferry, museum, season, train)
-- **warranty** — 40 types (claim, commercial, consumer, exclusions, extended, labour, parts, transfer)
+- **catalog** — bundle, clearance, digital, rental, retail, seasonal, spareparts, wholesale
+- **certificate** — calibration, insurance, membership, origin, quality, safety, training, vaccination
+- **checklist** — audit, cleaning, closing, handover, install, opening, preflight, safety
+- **contact** — association, business, customer, emergency, personal, staff, supplier, support
+- **contract** — amendment, employment, lease, nda, purchase, service, sla, termination
+- **credential** — accesskey, badge, idcard, licence, permit, staffcard, studentid, visitor
+- **form** — application, booking, consent, feedback, incident, order, registration, survey
+- **inventory** — batch, count, location, movement, reorder, serial, shrinkage, stock
+- **invoice** — credit, export, partial, proforma, recurring, reminder, selfbilling, standard
+- **log** — access, application, audit, driver, maintenance, security, temperature, transaction
+- **manual** — assembly, cleaning, disposal, firmware, firstuse, safety, troubleshooting, wiring
+- **menu** — allergen, buffet, dinner, drinks, lunch, takeaway, tasting, winelist
+- **payment** — autogiro, bankgiro, card, crypto, iban, installment, invoice, swish
+- **prescription** — allergy, discharge, dosage, labresult, medicine, referral, renewal, vaccination
+- **product** — accessories, care, comparison, compliance, description, pricing, specs, variants
+- **program** — church, conference, exhibition, festival, school, sports, theatre, workshop
+- **receipt** — donation, fuel, online, parking, pharmacy, refund, restaurant, retail
+- **recipe** — baking, bulk, dessert, drink, glutenfree, main, preserving, vegan
+- **report** — annual, audit, environmental, financial, incident, inspection, progress, research
+- **route** — boating, cycling, delivery, driving, hiking, patrol, ski, survey
+- **schedule** — broadcast, class, delivery, maintenance, opening, shift, timetable, tournament
+- **shipping** — cold, customs, dangerous, pallet, pickup, returns, tracking, waybill
+- **telemetry** — airquality, battery, energy, flow, gps, vibration, water, weather
+- **ticket** — bus, cinema, concert, conference, ferry, museum, season, train
+- **warranty** — claim, commercial, consumer, exclusions, extended, labour, parts, transfer
 
 ## Regenerating
 
@@ -130,4 +156,5 @@ matters.
     python3 catalog/generate.py --variants 6 .traning/catalog
     node scripts/train-catalog.mjs
 
-The generator is deterministic, so this reproduces the catalogue byte for byte.
+Deterministic — this reproduces the catalogue byte for byte. Adding a language
+means adding a vocabulary to `catalog/lang.py`; the type count grows by 200.

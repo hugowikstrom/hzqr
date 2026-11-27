@@ -1,0 +1,103 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "Q3WSVT",
+  "typ": "manual-assembly-es",
+  "namn": "manual-assembly-es",
+  "beskrivning": "Catalogue type manual-assembly-es",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "product",
+        "typ": "str"
+      },
+      {
+        "namn": "chapter",
+        "typ": "enum",
+        "tabell": [
+          "assembly"
+        ]
+      },
+      {
+        "namn": "revision",
+        "typ": "str"
+      },
+      {
+        "namn": "language",
+        "typ": "enum",
+        "tabell": [
+          "es"
+        ]
+      },
+      {
+        "namn": "pages",
+        "typ": "int"
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "manual-assembly-es"
+        ]
+      },
+      {
+        "namn": "lang",
+        "typ": "enum",
+        "tabell": [
+          "es"
+        ]
+      },
+      {
+        "namn": "steps",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "step",
+            "typ": "int"
+          },
+          {
+            "namn": "text",
+            "typ": "str"
+          },
+          {
+            "namn": "warning",
+            "typ": "str"
+          },
+          {
+            "namn": "tool",
+            "typ": "enum",
+            "tabell": [
+              "alicates",
+              "destornillador",
+              "llave Allen",
+              "llave dinamométrica",
+              "llave fija"
+            ]
+          },
+          {
+            "namn": "durationMinutes",
+            "typ": "int"
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 15395
+    }
+  ],
+  "matt": {
+    "halletByte": 4559,
+    "kanonByte": 605,
+    "utanOrdbokByte": 950,
+    "originalByte": 3553
+  },
+  "skapad": "2026-11-27"
+}

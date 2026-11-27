@@ -1,0 +1,210 @@
+{
+  "formId": "FRM-3992",
+  "kind": "incident",
+  "title": "På till uppföljning av.",
+  "version": "3.0",
+  "submittedAt": "2026-08-17T14:59:00Z",
+  "type": "form-incident-sv",
+  "lang": "sv",
+  "fields": [
+    {
+      "name": "field_1",
+      "label": "Den och underlag kvalitet avstämning förslag.",
+      "type": "scale",
+      "required": true,
+      "options": [
+        "kanske"
+      ],
+      "value": 3
+    },
+    {
+      "name": "field_2",
+      "label": "Undantag status tidplan uppföljning.",
+      "type": "scale",
+      "required": true,
+      "options": [
+        "nej"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_3",
+      "label": "Giltig som med åtgärd.",
+      "type": "select",
+      "required": false,
+      "options": [
+        "vet ej",
+        "delvis",
+        "annat"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_4",
+      "label": "Arbete förvaring.",
+      "type": "scale",
+      "required": false,
+      "options": [
+        "delvis"
+      ],
+      "value": "Till en förslag har."
+    },
+    {
+      "name": "field_5",
+      "label": "Planering projekt med.",
+      "type": "text",
+      "required": true,
+      "options": [],
+      "value": null
+    },
+    {
+      "name": "field_6",
+      "label": "De underlag rapport.",
+      "type": "checkbox",
+      "required": true,
+      "options": [
+        "nej",
+        "delvis",
+        "annat",
+        "ja"
+      ],
+      "value": 4
+    },
+    {
+      "name": "field_7",
+      "label": "Hantering förslag.",
+      "type": "text",
+      "required": true,
+      "options": [
+        "ja"
+      ],
+      "value": "Rapport."
+    },
+    {
+      "name": "field_8",
+      "label": "Giltig resurser på på ingår.",
+      "type": "select",
+      "required": true,
+      "options": [
+        "nej"
+      ],
+      "value": 1
+    },
+    {
+      "name": "field_9",
+      "label": "Förslag projekt.",
+      "type": "text",
+      "required": false,
+      "options": [
+        "ja",
+        "annat",
+        "vet ej",
+        "kanske"
+      ],
+      "value": "Resurser resurser de."
+    },
+    {
+      "name": "field_10",
+      "label": "En hantering.",
+      "type": "checkbox",
+      "required": true,
+      "options": [
+        "delvis",
+        "vet ej",
+        "nej",
+        "kanske"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_11",
+      "label": "Ansvarig om förslag underlag om av.",
+      "type": "select",
+      "required": false,
+      "options": [],
+      "value": "Den."
+    },
+    {
+      "name": "field_12",
+      "label": "Underlag om inte.",
+      "type": "number",
+      "required": false,
+      "options": [
+        "nej"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_13",
+      "label": "Förslag avstämning leverans.",
+      "type": "date",
+      "required": true,
+      "options": [
+        "nej",
+        "ja",
+        "kanske"
+      ],
+      "value": "Leverans om för ersätter."
+    },
+    {
+      "name": "field_14",
+      "label": "Inte förslag villkor resurser inte som.",
+      "type": "number",
+      "required": true,
+      "options": [
+        "delvis",
+        "ja",
+        "kanske",
+        "annat"
+      ],
+      "value": 4
+    },
+    {
+      "name": "field_15",
+      "label": "Omfattar för är uppföljning inte att.",
+      "type": "number",
+      "required": false,
+      "options": [
+        "nej",
+        "kanske",
+        "ja"
+      ],
+      "value": "Kvalitet uppföljning inte omfattar."
+    },
+    {
+      "name": "field_16",
+      "label": "Ersätter de arbete med en och.",
+      "type": "number",
+      "required": true,
+      "options": [
+        "nej",
+        "vet ej"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_17",
+      "label": "Ingår inte underlag är kvalitet.",
+      "type": "scale",
+      "required": true,
+      "options": [
+        "vet ej",
+        "kanske",
+        "delvis",
+        "annat"
+      ],
+      "value": 1
+    },
+    {
+      "name": "field_18",
+      "label": "Resurser ersätter planering ansvarig avstämning.",
+      "type": "checkbox",
+      "required": true,
+      "options": [
+        "kanske",
+        "delvis"
+      ],
+      "value": null
+    }
+  ]
+}

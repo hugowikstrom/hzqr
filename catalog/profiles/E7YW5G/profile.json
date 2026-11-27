@@ -1,0 +1,105 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "E7YW5G",
+  "typ": "program-conference-de",
+  "namn": "program-conference-de",
+  "beskrivning": "Catalogue type program-conference-de",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "event",
+        "typ": "str"
+      },
+      {
+        "namn": "venue",
+        "typ": "str"
+      },
+      {
+        "namn": "city",
+        "typ": "str"
+      },
+      {
+        "namn": "startDate",
+        "typ": "str"
+      },
+      {
+        "namn": "endDate",
+        "typ": "str"
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "program-conference-de"
+        ]
+      },
+      {
+        "namn": "lang",
+        "typ": "enum",
+        "tabell": [
+          "de"
+        ]
+      },
+      {
+        "namn": "sessions",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "slot",
+            "typ": "int"
+          },
+          {
+            "namn": "title",
+            "typ": "str"
+          },
+          {
+            "namn": "speaker",
+            "typ": "str"
+          },
+          {
+            "namn": "room",
+            "typ": "enum",
+            "tabell": [
+              "Foyer",
+              "Großer Saal",
+              "Raum A",
+              "Raum B",
+              "Werkstatt"
+            ]
+          },
+          {
+            "namn": "start",
+            "typ": "str"
+          },
+          {
+            "namn": "durationMinutes",
+            "typ": "int"
+          },
+          {
+            "namn": "abstract",
+            "typ": "str"
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 10239
+    }
+  ],
+  "matt": {
+    "halletByte": 3257,
+    "kanonByte": 471,
+    "utanOrdbokByte": 900,
+    "originalByte": 3163
+  },
+  "skapad": "2026-11-27"
+}

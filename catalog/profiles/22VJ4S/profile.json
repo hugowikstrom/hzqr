@@ -1,0 +1,101 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "22VJ4S",
+  "typ": "checklist-cleaning-de",
+  "namn": "checklist-cleaning-de",
+  "beskrivning": "Catalogue type checklist-cleaning-de",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "checklistId",
+        "typ": "monster",
+        "monster": "CHK-{tal}"
+      },
+      {
+        "namn": "kind",
+        "typ": "enum",
+        "tabell": [
+          "cleaning"
+        ]
+      },
+      {
+        "namn": "performedBy",
+        "typ": "str"
+      },
+      {
+        "namn": "performedAt",
+        "typ": "datumMin"
+      },
+      {
+        "namn": "site",
+        "typ": "str"
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "checklist-cleaning-de"
+        ]
+      },
+      {
+        "namn": "lang",
+        "typ": "enum",
+        "tabell": [
+          "de"
+        ]
+      },
+      {
+        "namn": "checks",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "no",
+            "typ": "int"
+          },
+          {
+            "namn": "item",
+            "typ": "str"
+          },
+          {
+            "namn": "status",
+            "typ": "enum",
+            "tabell": [
+              "Anmerkung",
+              "behoben",
+              "nicht zutreffend",
+              "ok",
+              "verschoben"
+            ]
+          },
+          {
+            "namn": "comment",
+            "typ": "str"
+          },
+          {
+            "namn": "photoRequired",
+            "typ": "bool"
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 8658
+    }
+  ],
+  "matt": {
+    "halletByte": 2793,
+    "kanonByte": 344,
+    "utanOrdbokByte": 688,
+    "originalByte": 2890
+  },
+  "skapad": "2026-11-27"
+}

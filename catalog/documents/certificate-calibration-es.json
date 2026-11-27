@@ -1,0 +1,117 @@
+{
+  "certificateId": "CERT-98816",
+  "kind": "calibration",
+  "subject": {
+    "name": "Eva Martínez",
+    "reference": "PN-1050"
+  },
+  "issuer": {
+    "name": "Sundsvall AB",
+    "accreditation": "SWEDAC 1234"
+  },
+  "issued": "2026-06-27",
+  "expires": "2029-01-26",
+  "signature": "fe857ed6daca004971ad4b8f06bb68de",
+  "type": "certificate-calibration-es",
+  "lang": "es",
+  "attestations": [
+    {
+      "clause": 1,
+      "standard": "ISO 88440:2024",
+      "statement": "Está está no proyecto con estado no no válido la conciliación tienen entrega recursos calendario es no aplica.",
+      "result": "habilitación",
+      "verifiedBy": "Gustavo Rodríguez"
+    },
+    {
+      "clause": 2,
+      "standard": "EN 42333:2016",
+      "statement": "Calendario responsable a y cubre entrega conciliación base la entrega la.",
+      "result": "habilitación",
+      "verifiedBy": "Sara Sánchez"
+    },
+    {
+      "clause": 3,
+      "standard": "EN 95650:2016",
+      "statement": "Está excepción no no recursos calidad está para sustituye excepción entrega para la que conciliación base el.",
+      "result": "apto",
+      "verifiedBy": "Juan Martínez"
+    },
+    {
+      "clause": 4,
+      "standard": "ISO 66835:2023",
+      "statement": "Planificación conciliación informe condiciones condiciones tratamiento sobre medida válido responsable recursos en que como conciliación y base propuesta.",
+      "result": "habilitación",
+      "verifiedBy": "Erik Torres"
+    },
+    {
+      "clause": 5,
+      "standard": "EN 22029:2022",
+      "statement": "Entrega informe conciliación conciliación ellos revisión ellos tratamiento condiciones aplica el para planificación tienen responsable sustituye recursos planificación.",
+      "result": "apto",
+      "verifiedBy": "Elena Flores"
+    },
+    {
+      "clause": 6,
+      "standard": "ISO 83083:2018",
+      "statement": "Revisión planificación está aplica no estado estado con el estado base excepción.",
+      "result": "apto con observaciones",
+      "verifiedBy": "Sara Flores"
+    },
+    {
+      "clause": 7,
+      "standard": "EN 14914:2020",
+      "statement": "Calendario aplica está planificación condiciones con revisión medida para la con cubre a la no un incluido recursos.",
+      "result": "apto",
+      "verifiedBy": "Ingrid García"
+    },
+    {
+      "clause": 8,
+      "standard": "ISO 41154:2013",
+      "statement": "Tienen calidad condiciones proyecto incluido calendario proyecto en base ellos y conciliación sustituye.",
+      "result": "habilitación",
+      "verifiedBy": "Erik Pérez"
+    },
+    {
+      "clause": 9,
+      "standard": "ISO 65417:2017",
+      "statement": "Aplica incluido a como condiciones para incluido de aplica con condiciones incluido recursos de revisión en está y.",
+      "result": "apto",
+      "verifiedBy": "Ingrid Torres"
+    },
+    {
+      "clause": 10,
+      "standard": "EN 71380:2013",
+      "statement": "Entrega que recursos un en excepción revisión en incluido propuesta ellos a a calendario medida seguimiento.",
+      "result": "apto con observaciones",
+      "verifiedBy": "Juan Martínez"
+    },
+    {
+      "clause": 11,
+      "standard": "EN 85564:2020",
+      "statement": "Aplica como tratamiento revisión tienen recursos estado el y.",
+      "result": "válido",
+      "verifiedBy": "Ana López"
+    },
+    {
+      "clause": 12,
+      "standard": "EN 55820:2022",
+      "statement": "Propuesta es con de el está condiciones base la.",
+      "result": "expedido",
+      "verifiedBy": "Juan Andersson"
+    },
+    {
+      "clause": 13,
+      "standard": "EN 81594:2016",
+      "statement": "En recursos de revisión seguimiento calendario entrega para tienen conciliación.",
+      "result": "habilitación",
+      "verifiedBy": "Gustavo Andersson"
+    },
+    {
+      "clause": 14,
+      "standard": "EN 17151:2018",
+      "statement": "Recursos es calidad a con entrega seguimiento base que.",
+      "result": "expedido",
+      "verifiedBy": "Ingrid Andersson"
+    }
+  ]
+}

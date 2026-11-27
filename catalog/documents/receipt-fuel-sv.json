@@ -1,0 +1,209 @@
+{
+  "receiptNumber": "KV-740422",
+  "type": "receipt-fuel-sv",
+  "merchant": {
+    "name": "Luleå fuel",
+    "orgNumber": "556677-8899",
+    "address": "Nybrogatan 86",
+    "city": "Härnösand"
+  },
+  "soldAt": "2026-11-08T14:25:00Z",
+  "cashier": "Per Pettersson",
+  "vatSummary": [
+    {
+      "rate": 25,
+      "vatSek": 80.46
+    },
+    {
+      "rate": 12,
+      "vatSek": 16.43
+    }
+  ],
+  "lang": "sv",
+  "lines": [
+    {
+      "line": 1,
+      "article": "P-avgift",
+      "quantity": 2,
+      "unitPriceSek": 386.66,
+      "vatRate": 6,
+      "discountSek": 14.67
+    },
+    {
+      "line": 2,
+      "article": "Kaffe",
+      "quantity": 4,
+      "unitPriceSek": 493.77,
+      "vatRate": 25,
+      "discountSek": 16.34
+    },
+    {
+      "line": 3,
+      "article": "Ost",
+      "quantity": 1,
+      "unitPriceSek": 262.5,
+      "vatRate": 12,
+      "discountSek": 16.21
+    },
+    {
+      "line": 4,
+      "article": "Bröd",
+      "quantity": 1,
+      "unitPriceSek": 168.19,
+      "vatRate": 25,
+      "discountSek": 15.26
+    },
+    {
+      "line": 5,
+      "article": "Bensin 95",
+      "quantity": 4,
+      "unitPriceSek": 71.98,
+      "vatRate": 12,
+      "discountSek": 19.16
+    },
+    {
+      "line": 6,
+      "article": "Ost",
+      "quantity": 4,
+      "unitPriceSek": 324.83,
+      "vatRate": 12,
+      "discountSek": 6.11
+    },
+    {
+      "line": 7,
+      "article": "Bensin 95",
+      "quantity": 4,
+      "unitPriceSek": 319.56,
+      "vatRate": 12,
+      "discountSek": 9.56
+    },
+    {
+      "line": 8,
+      "article": "Bröd",
+      "quantity": 3,
+      "unitPriceSek": 243.72,
+      "vatRate": 12,
+      "discountSek": 1.31
+    },
+    {
+      "line": 9,
+      "article": "Mjölk",
+      "quantity": 5,
+      "unitPriceSek": 419.6,
+      "vatRate": 6,
+      "discountSek": 15.49
+    },
+    {
+      "line": 10,
+      "article": "Bröd",
+      "quantity": 1,
+      "unitPriceSek": 641.44,
+      "vatRate": 12,
+      "discountSek": 7.5
+    },
+    {
+      "line": 11,
+      "article": "Bröd",
+      "quantity": 5,
+      "unitPriceSek": 420.49,
+      "vatRate": 6,
+      "discountSek": 17.18
+    },
+    {
+      "line": 12,
+      "article": "Bensin 95",
+      "quantity": 6,
+      "unitPriceSek": 442.64,
+      "vatRate": 25,
+      "discountSek": 6.95
+    },
+    {
+      "line": 13,
+      "article": "Bröd",
+      "quantity": 4,
+      "unitPriceSek": 588.28,
+      "vatRate": 25,
+      "discountSek": 19.94
+    },
+    {
+      "line": 14,
+      "article": "P-avgift",
+      "quantity": 4,
+      "unitPriceSek": 336.06,
+      "vatRate": 6,
+      "discountSek": 13.26
+    },
+    {
+      "line": 15,
+      "article": "Bröd",
+      "quantity": 6,
+      "unitPriceSek": 251.84,
+      "vatRate": 12,
+      "discountSek": 9.72
+    },
+    {
+      "line": 16,
+      "article": "Bröd",
+      "quantity": 3,
+      "unitPriceSek": 175.55,
+      "vatRate": 12,
+      "discountSek": 12.74
+    },
+    {
+      "line": 17,
+      "article": "Bensin 95",
+      "quantity": 1,
+      "unitPriceSek": 62.16,
+      "vatRate": 12,
+      "discountSek": 18.35
+    },
+    {
+      "line": 18,
+      "article": "Ost",
+      "quantity": 1,
+      "unitPriceSek": 547.02,
+      "vatRate": 6,
+      "discountSek": 2.28
+    },
+    {
+      "line": 19,
+      "article": "Mjölk",
+      "quantity": 5,
+      "unitPriceSek": 272.2,
+      "vatRate": 12,
+      "discountSek": 4.76
+    },
+    {
+      "line": 20,
+      "article": "Kaffe",
+      "quantity": 5,
+      "unitPriceSek": 232.95,
+      "vatRate": 6,
+      "discountSek": 5.11
+    },
+    {
+      "line": 21,
+      "article": "P-avgift",
+      "quantity": 3,
+      "unitPriceSek": 581.18,
+      "vatRate": 12,
+      "discountSek": 10.58
+    },
+    {
+      "line": 22,
+      "article": "Alvedon",
+      "quantity": 6,
+      "unitPriceSek": 244.27,
+      "vatRate": 25,
+      "discountSek": 18.6
+    },
+    {
+      "line": 23,
+      "article": "Kaffe",
+      "quantity": 2,
+      "unitPriceSek": 484.24,
+      "vatRate": 12,
+      "discountSek": 7.44
+    }
+  ]
+}

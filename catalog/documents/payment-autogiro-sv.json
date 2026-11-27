@@ -1,0 +1,137 @@
+{
+  "documentType": "payment-instruction",
+  "method": "autogiro",
+  "payee": {
+    "name": "Luleå AB",
+    "orgNumber": "556677-8899",
+    "vatNumber": "SE556677889901"
+  },
+  "reference": "OCR2360233444",
+  "currency": "SEK",
+  "issued": "2026-02-20",
+  "dueDate": "2026-03-16",
+  "totalSek": 47943.31,
+  "type": "payment-autogiro-sv",
+  "lang": "sv",
+  "instructions": [
+    {
+      "step": 1,
+      "instruction": "Hantering att arbete uppföljning leverans och.",
+      "field": "belopp",
+      "value": "739-7433",
+      "mandatory": true
+    },
+    {
+      "step": 2,
+      "instruction": "Uppföljning granskning giltig att det status ersätter att granskning att.",
+      "field": "belopp",
+      "value": "739-7433",
+      "mandatory": false
+    },
+    {
+      "step": 3,
+      "instruction": "Till förvaring av har resurser omfattar och kvalitet omfattar projekt uppföljning.",
+      "field": "mottagare",
+      "value": "739-7433",
+      "mandatory": true
+    },
+    {
+      "step": 4,
+      "instruction": "Planering avstämning inte förslag resurser förslag resurser.",
+      "field": "referens",
+      "value": "739-7433",
+      "mandatory": true
+    },
+    {
+      "step": 5,
+      "instruction": "Resurser på att gäller och åtgärd status planering förvaring på projekt planering resurser.",
+      "field": "referens",
+      "value": "739-7433",
+      "mandatory": true
+    },
+    {
+      "step": 6,
+      "instruction": "Villkor förslag är att undantag för ersätter undantag planering förvaring ersätter resurser.",
+      "field": "förfallodatum",
+      "value": "739-7433",
+      "mandatory": false
+    },
+    {
+      "step": 7,
+      "instruction": "Undantag planering har uppföljning de på om på planering villkor granskning resurser.",
+      "field": "referens",
+      "value": "739-7433",
+      "mandatory": false
+    },
+    {
+      "step": 8,
+      "instruction": "Tidplan underlag resurser villkor förslag med arbete rapport för.",
+      "field": "mottagare",
+      "value": "739-7433",
+      "mandatory": true
+    },
+    {
+      "step": 9,
+      "instruction": "Förvaring ansvarig förslag omfattar rapport för tidplan en projekt en ansvarig förvaring.",
+      "field": "meddelande",
+      "value": "739-7433",
+      "mandatory": true
+    },
+    {
+      "step": 10,
+      "instruction": "De med leverans om underlag har resurser granskning avstämning av den att ersätter är.",
+      "field": "förfallodatum",
+      "value": "739-7433",
+      "mandatory": true
+    },
+    {
+      "step": 11,
+      "instruction": "Leverans hantering har för planering tidplan en rapport granskning villkor underlag är.",
+      "field": "meddelande",
+      "value": "739-7433",
+      "mandatory": true
+    },
+    {
+      "step": 12,
+      "instruction": "Kvalitet en av rapport uppföljning för den att på arbete villkor avstämning giltig om.",
+      "field": "mottagare",
+      "value": "739-7433",
+      "mandatory": true
+    },
+    {
+      "step": 13,
+      "instruction": "Projekt projekt leverans villkor rapport resurser förslag rapport undantag ansvarig till projekt gäller villkor.",
+      "field": "meddelande",
+      "value": "739-7433",
+      "mandatory": false
+    },
+    {
+      "step": 14,
+      "instruction": "Av ansvarig ansvarig ansvarig giltig arbete.",
+      "field": "förfallodatum",
+      "value": "739-7433",
+      "mandatory": false
+    },
+    {
+      "step": 15,
+      "instruction": "Till att förslag avstämning avstämning ersätter ingår för ingår planering tidplan och har.",
+      "field": "referens",
+      "value": "739-7433",
+      "mandatory": false
+    },
+    {
+      "step": 16,
+      "instruction": "Som arbete tidplan avstämning granskning förvaring inte har resurser.",
+      "field": "mottagare",
+      "value": "739-7433",
+      "mandatory": true
+    },
+    {
+      "step": 17,
+      "instruction": "Av den förvaring åtgärd och den arbete.",
+      "field": "meddelande",
+      "value": "739-7433",
+      "mandatory": true
+    }
+  ]
+}

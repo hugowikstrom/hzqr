@@ -1,0 +1,145 @@
+{
+  "source": "temperature",
+  "host": "node-01",
+  "from": "2026-09-10T09:54:00Z",
+  "to": "2026-10-03T07:28:00Z",
+  "type": "log-temperature-es",
+  "lang": "es",
+  "entries": [
+    {
+      "ts": "2026-11-13T06:56:00Z",
+      "level": "INFO",
+      "event": "error",
+      "actor": "Pedro García",
+      "message": "Está estado ellos está que.",
+      "durationMs": 1977,
+      "correlationId": "4c31f559ac494aa2"
+    },
+    {
+      "ts": "2026-02-02T13:06:00Z",
+      "level": "INFO",
+      "event": "error",
+      "actor": "Oliverio Pérez",
+      "message": "La planificación calendario que.",
+      "durationMs": 476,
+      "correlationId": "844f465f533eff8f"
+    },
+    {
+      "ts": "2026-12-08T19:17:00Z",
+      "level": "INFO",
+      "event": "reinicio",
+      "actor": "Ana Andersson",
+      "message": "Propuesta estado en ellos a un y revisión en está.",
+      "durationMs": 744,
+      "correlationId": "3f5e19a865914a0d"
+    },
+    {
+      "ts": "2026-09-13T10:07:00Z",
+      "level": "WARN",
+      "event": "borrado",
+      "actor": "Sara González",
+      "message": "Un seguimiento está recursos sobre propuesta propuesta.",
+      "durationMs": 2182,
+      "correlationId": "6ff9745c9f0970ac"
+    },
+    {
+      "ts": "2026-11-13T17:32:00Z",
+      "level": "INFO",
+      "event": "borrado",
+      "actor": "Nicolás López",
+      "message": "El un trabajo planificación ellos recursos.",
+      "durationMs": 510,
+      "correlationId": "947bd887cad2b527"
+    },
+    {
+      "ts": "2026-04-12T16:30:00Z",
+      "level": "INFO",
+      "event": "borrado",
+      "actor": "Juan Ramírez",
+      "message": "Seguimiento excepción a sobre planificación medida estado base con cubre.",
+      "durationMs": 1153,
+      "correlationId": "5c23af6c4fa7b44a"
+    },
+    {
+      "ts": "2026-04-04T07:31:00Z",
+      "level": "WARN",
+      "event": "error",
+      "actor": "Oliverio López",
+      "message": "Calendario cubre un calendario tratamiento ellos el de válido el.",
+      "durationMs": 920,
+      "correlationId": "76a1b5bf63f7ffbd"
+    },
+    {
+      "ts": "2026-04-08T02:39:00Z",
+      "level": "ERROR",
+      "event": "cambio",
+      "actor": "Ana López",
+      "message": "Aplica para propuesta seguimiento incluido responsable.",
+      "durationMs": 843,
+      "correlationId": "fc2dcae52beff76d"
+    },
+    {
+      "ts": "2026-01-05T10:36:00Z",
+      "level": "INFO",
+      "event": "cambio",
+      "actor": "Elena García",
+      "message": "Seguimiento válido condiciones un está tienen sustituye válido.",
+      "durationMs": 528,
+      "correlationId": "82b0014b00dab26b"
+    },
+    {
+      "ts": "2026-09-06T15:42:00Z",
+      "level": "INFO",
+      "event": "error",
+      "actor": "Erik Rodríguez",
+      "message": "Proyecto cubre calendario a condiciones tratamiento un la planificación.",
+      "durationMs": 938,
+      "correlationId": "a7579b8b3798507c"
+    },
+    {
+      "ts": "2026-07-11T03:42:00Z",
+      "level": "INFO",
+      "event": "cambio",
+      "actor": "Gustavo Martínez",
+      "message": "Con el responsable condiciones como entrega conciliación responsable.",
+      "durationMs": 946,
+      "correlationId": "469bc371bb136b9d"
+    },
+    {
+      "ts": "2026-11-08T04:55:00Z",
+      "level": "ERROR",
+      "event": "error",
+      "actor": "Elena Rodríguez",
+      "message": "En en entrega a que.",
+      "durationMs": 1821,
+      "correlationId": "310847eebc2f1bc7"
+    },
+    {
+      "ts": "2026-03-25T05:09:00Z",
+      "level": "ERROR",
+      "event": "inicio de sesión",
+      "actor": "Lina Sánchez",
+      "message": "Sobre a base como está excepción sustituye la recursos.",
+      "durationMs": 1631,
+      "correlationId": "800f83cb52b54b5c"
+    },
+    {
+      "ts": "2026-06-05T14:51:00Z",
+      "level": "INFO",
+      "event": "cambio",
+      "actor": "María Rodríguez",
+      "message": "Con a calidad el para.",
+      "durationMs": 148,
+      "correlationId": "6d2e4cfb3f5c5dbb"
+    },
+    {
+      "ts": "2026-02-07T13:37:00Z",
+      "level": "DEBUG",
+      "event": "cambio",
+      "actor": "Eva Rodríguez",
+      "message": "Sustituye excepción condiciones base y está.",
+      "durationMs": 2119,
+      "correlationId": "8e284609180b5a22"
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "source": "audit",
+  "host": "node-01",
+  "from": "2026-09-14T22:55:00Z",
+  "to": "2026-02-16T11:43:00Z",
+  "type": "log-audit-es",
+  "lang": "es",
+  "entries": [
+    {
+      "ts": "2026-01-25T02:00:00Z",
+      "level": "ERROR",
+      "event": "inicio de sesión",
+      "actor": "Juan Pérez",
+      "message": "Que la base con revisión tienen.",
+      "durationMs": 1352,
+      "correlationId": "dc8dd13eb8ce6c92"
+    },
+    {
+      "ts": "2026-02-02T09:20:00Z",
+      "level": "WARN",
+      "event": "borrado",
+      "actor": "Lars Andersson",
+      "message": "Informe tratamiento la la entrega excepción recursos.",
+      "durationMs": 1369,
+      "correlationId": "57bdc33c81d1d0ad"
+    },
+    {
+      "ts": "2026-05-03T15:31:00Z",
+      "level": "WARN",
+      "event": "cambio",
+      "actor": "Lina Andersson",
+      "message": "Revisión como condiciones a seguimiento propuesta.",
+      "durationMs": 473,
+      "correlationId": "b1e198cdc0373e9c"
+    },
+    {
+      "ts": "2026-09-21T17:08:00Z",
+      "level": "ERROR",
+      "event": "cambio",
+      "actor": "Lars Ramírez",
+      "message": "Seguimiento planificación trabajo informe el conciliación propuesta para cubre tienen.",
+      "durationMs": 739,
+      "correlationId": "e83eb2276412d02b"
+    },
+    {
+      "ts": "2026-08-26T06:06:00Z",
+      "level": "ERROR",
+      "event": "cambio",
+      "actor": "Ingrid Sánchez",
+      "message": "Propuesta condiciones sobre es el condiciones calidad en.",
+      "durationMs": 1390,
+      "correlationId": "ca753af0e2acd044"
+    },
+    {
+      "ts": "2026-06-18T18:11:00Z",
+      "level": "INFO",
+      "event": "borrado",
+      "actor": "Gustavo García",
+      "message": "Base conciliación para calendario como cubre informe calendario.",
+      "durationMs": 1598,
+      "correlationId": "c10e93af650d9e11"
+    },
+    {
+      "ts": "2026-08-05T17:44:00Z",
+      "level": "INFO",
+      "event": "cambio",
+      "actor": "María Flores",
+      "message": "Recursos proyecto proyecto en que estado proyecto condiciones seguimiento la.",
+      "durationMs": 897,
+      "correlationId": "94d780e5563c4aa5"
+    },
+    {
+      "ts": "2026-02-17T10:36:00Z",
+      "level": "DEBUG",
+      "event": "aviso",
+      "actor": "Eva Andersson",
+      "message": "Ellos excepción es aplica la conciliación conciliación válido la.",
+      "durationMs": 450,
+      "correlationId": "1062a1299821ee03"
+    },
+    {
+      "ts": "2026-09-17T18:34:00Z",
+      "level": "ERROR",
+      "event": "reinicio",
+      "actor": "Sara Flores",
+      "message": "Medida excepción es excepción aplica.",
+      "durationMs": 1777,
+      "correlationId": "33501f174c6b1a9d"
+    },
+    {
+      "ts": "2026-03-26T06:45:00Z",
+      "level": "INFO",
+      "event": "reinicio",
+      "actor": "Lina Johansson",
+      "message": "Y tratamiento tienen conciliación está base.",
+      "durationMs": 1152,
+      "correlationId": "46298bbd4f7fffb3"
+    },
+    {
+      "ts": "2026-06-16T01:53:00Z",
+      "level": "INFO",
+      "event": "borrado",
+      "actor": "María Pérez",
+      "message": "Trabajo conciliación calidad proyecto entrega.",
+      "durationMs": 834,
+      "correlationId": "0e64844d39b3c9ad"
+    },
+    {
+      "ts": "2026-01-04T10:07:00Z",
+      "level": "INFO",
+      "event": "cambio",
+      "actor": "María González",
+      "message": "Medida cubre excepción informe medida excepción tienen tienen en está.",
+      "durationMs": 2093,
+      "correlationId": "1488bc27952841ef"
+    },
+    {
+      "ts": "2026-08-26T21:51:00Z",
+      "level": "ERROR",
+      "event": "error",
+      "actor": "Ingrid Flores",
+      "message": "Tienen excepción informe a revisión.",
+      "durationMs": 983,
+      "correlationId": "c1270380f6b6f1ae"
+    },
+    {
+      "ts": "2026-11-20T05:48:00Z",
+      "level": "INFO",
+      "event": "inicio de sesión",
+      "actor": "Juan García",
+      "message": "Sobre cubre calidad planificación está un.",
+      "durationMs": 330,
+      "correlationId": "6bc93e95c5b647f4"
+    }
+  ]
+}

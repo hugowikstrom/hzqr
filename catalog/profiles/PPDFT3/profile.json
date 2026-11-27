@@ -1,0 +1,103 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "PPDFT3",
+  "typ": "manual-wiring-es",
+  "namn": "manual-wiring-es",
+  "beskrivning": "Catalogue type manual-wiring-es",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "product",
+        "typ": "str"
+      },
+      {
+        "namn": "chapter",
+        "typ": "enum",
+        "tabell": [
+          "wiring"
+        ]
+      },
+      {
+        "namn": "revision",
+        "typ": "str"
+      },
+      {
+        "namn": "language",
+        "typ": "enum",
+        "tabell": [
+          "es"
+        ]
+      },
+      {
+        "namn": "pages",
+        "typ": "int"
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "manual-wiring-es"
+        ]
+      },
+      {
+        "namn": "lang",
+        "typ": "enum",
+        "tabell": [
+          "es"
+        ]
+      },
+      {
+        "namn": "steps",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "step",
+            "typ": "int"
+          },
+          {
+            "namn": "text",
+            "typ": "str"
+          },
+          {
+            "namn": "warning",
+            "typ": "str"
+          },
+          {
+            "namn": "tool",
+            "typ": "enum",
+            "tabell": [
+              "alicates",
+              "destornillador",
+              "llave Allen",
+              "llave dinamométrica",
+              "llave fija"
+            ]
+          },
+          {
+            "namn": "durationMinutes",
+            "typ": "int"
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 12093
+    }
+  ],
+  "matt": {
+    "halletByte": 3776,
+    "kanonByte": 480,
+    "utanOrdbokByte": 788,
+    "originalByte": 3350
+  },
+  "skapad": "2026-11-27"
+}

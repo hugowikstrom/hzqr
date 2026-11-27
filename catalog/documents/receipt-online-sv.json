@@ -1,0 +1,209 @@
+{
+  "receiptNumber": "KV-234548",
+  "type": "receipt-online-sv",
+  "merchant": {
+    "name": "Skellefteå online",
+    "orgNumber": "556677-8899",
+    "address": "Köpmangatan 28",
+    "city": "Luleå"
+  },
+  "soldAt": "2026-12-16T05:03:00Z",
+  "cashier": "Nils Gustafsson",
+  "vatSummary": [
+    {
+      "rate": 25,
+      "vatSek": 6.63
+    },
+    {
+      "rate": 12,
+      "vatSek": 32.3
+    }
+  ],
+  "lang": "sv",
+  "lines": [
+    {
+      "line": 1,
+      "article": "Mjölk",
+      "quantity": 6,
+      "unitPriceSek": 566.8,
+      "vatRate": 12,
+      "discountSek": 5.92
+    },
+    {
+      "line": 2,
+      "article": "Ost",
+      "quantity": 3,
+      "unitPriceSek": 624.78,
+      "vatRate": 25,
+      "discountSek": 0.14
+    },
+    {
+      "line": 3,
+      "article": "Bröd",
+      "quantity": 6,
+      "unitPriceSek": 215.11,
+      "vatRate": 6,
+      "discountSek": 1.57
+    },
+    {
+      "line": 4,
+      "article": "Ost",
+      "quantity": 1,
+      "unitPriceSek": 317.29,
+      "vatRate": 25,
+      "discountSek": 9.74
+    },
+    {
+      "line": 5,
+      "article": "Mjölk",
+      "quantity": 6,
+      "unitPriceSek": 111.26,
+      "vatRate": 25,
+      "discountSek": 17.07
+    },
+    {
+      "line": 6,
+      "article": "Bensin 95",
+      "quantity": 3,
+      "unitPriceSek": 391.65,
+      "vatRate": 25,
+      "discountSek": 19.06
+    },
+    {
+      "line": 7,
+      "article": "Mjölk",
+      "quantity": 6,
+      "unitPriceSek": 29.58,
+      "vatRate": 25,
+      "discountSek": 12.02
+    },
+    {
+      "line": 8,
+      "article": "Ost",
+      "quantity": 5,
+      "unitPriceSek": 10.96,
+      "vatRate": 25,
+      "discountSek": 15.5
+    },
+    {
+      "line": 9,
+      "article": "Mjölk",
+      "quantity": 3,
+      "unitPriceSek": 227.31,
+      "vatRate": 25,
+      "discountSek": 1.07
+    },
+    {
+      "line": 10,
+      "article": "Bensin 95",
+      "quantity": 1,
+      "unitPriceSek": 78.92,
+      "vatRate": 6,
+      "discountSek": 17.1
+    },
+    {
+      "line": 11,
+      "article": "Mjölk",
+      "quantity": 2,
+      "unitPriceSek": 389.59,
+      "vatRate": 25,
+      "discountSek": 16.93
+    },
+    {
+      "line": 12,
+      "article": "Mjölk",
+      "quantity": 3,
+      "unitPriceSek": 302.78,
+      "vatRate": 25,
+      "discountSek": 11.94
+    },
+    {
+      "line": 13,
+      "article": "Mjölk",
+      "quantity": 1,
+      "unitPriceSek": 144.18,
+      "vatRate": 12,
+      "discountSek": 19.18
+    },
+    {
+      "line": 14,
+      "article": "Bröd",
+      "quantity": 2,
+      "unitPriceSek": 149.01,
+      "vatRate": 6,
+      "discountSek": 8.97
+    },
+    {
+      "line": 15,
+      "article": "Mjölk",
+      "quantity": 4,
+      "unitPriceSek": 541.3,
+      "vatRate": 12,
+      "discountSek": 4.32
+    },
+    {
+      "line": 16,
+      "article": "Ost",
+      "quantity": 4,
+      "unitPriceSek": 495.62,
+      "vatRate": 25,
+      "discountSek": 17.78
+    },
+    {
+      "line": 17,
+      "article": "P-avgift",
+      "quantity": 6,
+      "unitPriceSek": 23.33,
+      "vatRate": 12,
+      "discountSek": 11.83
+    },
+    {
+      "line": 18,
+      "article": "Ost",
+      "quantity": 1,
+      "unitPriceSek": 347.99,
+      "vatRate": 25,
+      "discountSek": 2.12
+    },
+    {
+      "line": 19,
+      "article": "Bröd",
+      "quantity": 5,
+      "unitPriceSek": 474.98,
+      "vatRate": 6,
+      "discountSek": 18.27
+    },
+    {
+      "line": 20,
+      "article": "Kaffe",
+      "quantity": 2,
+      "unitPriceSek": 133.48,
+      "vatRate": 12,
+      "discountSek": 10.78
+    },
+    {
+      "line": 21,
+      "article": "P-avgift",
+      "quantity": 4,
+      "unitPriceSek": 567.04,
+      "vatRate": 6,
+      "discountSek": 15.34
+    },
+    {
+      "line": 22,
+      "article": "Bensin 95",
+      "quantity": 2,
+      "unitPriceSek": 155.66,
+      "vatRate": 12,
+      "discountSek": 7.08
+    },
+    {
+      "line": 23,
+      "article": "Ost",
+      "quantity": 2,
+      "unitPriceSek": 7.65,
+      "vatRate": 6,
+      "discountSek": 1.27
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "certificateId": "CERT-46203",
+  "kind": "origin",
+  "subject": {
+    "name": "Anna Schmidt",
+    "reference": "PN-2752"
+  },
+  "issuer": {
+    "name": "Timrå AB",
+    "accreditation": "SWEDAC 1234"
+  },
+  "issued": "2026-04-18",
+  "expires": "2029-02-21",
+  "signature": "0b22079d5493d66bafe7f828cd436f4d",
+  "type": "certificate-origin-de",
+  "lang": "de",
+  "attestations": [
+    {
+      "clause": 1,
+      "standard": "ISO 99583:2016",
+      "statement": "Handhabung umfasst maßnahme umfasst status lieferung ausnahme bericht grundlage der zu bedingungen bedingungen gültig ressourcen.",
+      "result": "gültig",
+      "verifiedBy": "Peter Weber"
+    },
+    {
+      "clause": 2,
+      "standard": "EN 4388:2012",
+      "statement": "Zu von planung sie zu gültig nachverfolgung und handhabung gilt maßnahme abstimmung ressourcen gültig.",
+      "result": "bestanden mit Anmerkung",
+      "verifiedBy": "Lars Wagner"
+    },
+    {
+      "clause": 3,
+      "standard": "ISO 61174:2022",
+      "statement": "Dass bericht haben ausnahme ersetzt gültig dass als.",
+      "result": "gültig",
+      "verifiedBy": "Maria Schmidt"
+    },
+    {
+      "clause": 4,
+      "standard": "ISO 20023:2022",
+      "statement": "Qualität als umfasst bericht prüfung ressourcen grundlage nachverfolgung sie bericht und für.",
+      "result": "bestanden mit Anmerkung",
+      "verifiedBy": "Karin Andersson"
+    },
+    {
+      "clause": 5,
+      "standard": "ISO 91000:2020",
+      "statement": "Bedingungen maßnahme enthalten zeitplan sie planung dass auf enthalten ist ressourcen ressourcen dass projekt gilt es.",
+      "result": "gültig",
+      "verifiedBy": "Eva Becker"
+    },
+    {
+      "clause": 6,
+      "standard": "ISO 20074:2025",
+      "statement": "Gültig arbeit enthalten ausnahme abstimmung über der gilt gültig grundlage gültig als zeitplan.",
+      "result": "bestanden mit Anmerkung",
+      "verifiedBy": "Axel Johansson"
+    },
+    {
+      "clause": 7,
+      "standard": "ISO 62080:2015",
+      "statement": "Von mit haben sie zeitplan nachverfolgung qualität verantwortlich planung zeitplan ein auf über verantwortlich ein enthalten umfasst qualität.",
+      "result": "bestanden mit Anmerkung",
+      "verifiedBy": "Lars Nilsson"
+    },
+    {
+      "clause": 8,
+      "standard": "EN 17350:2019",
+      "statement": "Handhabung als ausnahme ersetzt bericht von zeitplan maßnahme auf zeitplan für und die umfasst ersetzt projekt verantwortlich.",
+      "result": "ausgestellt",
+      "verifiedBy": "Gustav Weber"
+    },
+    {
+      "clause": 9,
+      "standard": "ISO 14559:2026",
+      "statement": "Die verantwortlich von maßnahme arbeit arbeit als ein ein prüfung über gilt.",
+      "result": "gültig",
+      "verifiedBy": "Olaf Weber"
+    },
+    {
+      "clause": 10,
+      "standard": "ISO 73290:2015",
+      "statement": "Zeitplan von abstimmung umfasst dass grundlage zeitplan umfasst nicht prüfung haben vorschlag dass es.",
+      "result": "ausgestellt",
+      "verifiedBy": "Eva Müller"
+    },
+    {
+      "clause": 11,
+      "standard": "ISO 50318:2025",
+      "statement": "Verantwortlich von sie nicht planung mit der ist qualität von projekt.",
+      "result": "bestanden",
+      "verifiedBy": "Olaf Nilsson"
+    },
+    {
+      "clause": 12,
+      "standard": "ISO 98534:2016",
+      "statement": "Nicht umfasst enthalten es der nicht nicht der nicht gültig über ausnahme.",
+      "result": "gültig",
+      "verifiedBy": "Erik Nilsson"
+    },
+    {
+      "clause": 13,
+      "standard": "ISO 73269:2015",
+      "statement": "Lieferung ist gilt zu dass dass bericht und lieferung qualität nachverfolgung über der ist von handhabung.",
+      "result": "ausgestellt",
+      "verifiedBy": "Niels Schneider"
+    },
+    {
+      "clause": 14,
+      "standard": "ISO 38258:2013",
+      "statement": "Zeitplan arbeit es haben nicht ausnahme über zu zeitplan abstimmung.",
+      "result": "Befugnis",
+      "verifiedBy": "Sara Wagner"
+    },
+    {
+      "clause": 15,
+      "standard": "EN 53140:2019",
+      "statement": "Arbeit der lieferung status dass arbeit ressourcen maßnahme und projekt für.",
+      "result": "bestanden",
+      "verifiedBy": "Karin Nilsson"
+    }
+  ]
+}

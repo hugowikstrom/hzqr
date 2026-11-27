@@ -1,0 +1,123 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "AWFPS8",
+  "typ": "recipe-baking-de",
+  "namn": "recipe-baking-de",
+  "beskrivning": "Catalogue type recipe-baking-de",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "title",
+        "typ": "str"
+      },
+      {
+        "namn": "category",
+        "typ": "enum",
+        "tabell": [
+          "baking"
+        ]
+      },
+      {
+        "namn": "servings",
+        "typ": "int"
+      },
+      {
+        "namn": "prepMinutes",
+        "typ": "int"
+      },
+      {
+        "namn": "cookMinutes",
+        "typ": "int"
+      },
+      {
+        "namn": "ingredients",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "item",
+            "typ": "enum",
+            "tabell": [
+              "Butter",
+              "Ei",
+              "Kartoffel",
+              "Mehl",
+              "Sahne",
+              "Salz",
+              "Zucker",
+              "Zwiebel"
+            ]
+          },
+          {
+            "namn": "amount",
+            "typ": "int"
+          },
+          {
+            "namn": "unit",
+            "typ": "enum",
+            "tabell": [
+              "dl",
+              "g",
+              "msk",
+              "st"
+            ]
+          }
+        ]
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "recipe-baking-de"
+        ]
+      },
+      {
+        "namn": "lang",
+        "typ": "enum",
+        "tabell": [
+          "de"
+        ]
+      },
+      {
+        "namn": "steps",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "step",
+            "typ": "int"
+          },
+          {
+            "namn": "text",
+            "typ": "str"
+          },
+          {
+            "namn": "minutes",
+            "typ": "int"
+          },
+          {
+            "namn": "temperatureC",
+            "typ": "int"
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 12248
+    }
+  ],
+  "matt": {
+    "halletByte": 4264,
+    "kanonByte": 524,
+    "utanOrdbokByte": 896,
+    "originalByte": 3079
+  },
+  "skapad": "2026-11-27"
+}

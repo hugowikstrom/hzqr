@@ -1,0 +1,105 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "MXUWKB",
+  "typ": "program-school-sv",
+  "namn": "program-school-sv",
+  "beskrivning": "Catalogue type program-school-sv",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "event",
+        "typ": "str"
+      },
+      {
+        "namn": "venue",
+        "typ": "str"
+      },
+      {
+        "namn": "city",
+        "typ": "str"
+      },
+      {
+        "namn": "startDate",
+        "typ": "str"
+      },
+      {
+        "namn": "endDate",
+        "typ": "str"
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "program-school-sv"
+        ]
+      },
+      {
+        "namn": "lang",
+        "typ": "enum",
+        "tabell": [
+          "sv"
+        ]
+      },
+      {
+        "namn": "sessions",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "slot",
+            "typ": "int"
+          },
+          {
+            "namn": "title",
+            "typ": "str"
+          },
+          {
+            "namn": "speaker",
+            "typ": "str"
+          },
+          {
+            "namn": "room",
+            "typ": "enum",
+            "tabell": [
+              "Foajén",
+              "Sal A",
+              "Sal B",
+              "Stora salen",
+              "Verkstaden"
+            ]
+          },
+          {
+            "namn": "start",
+            "typ": "str"
+          },
+          {
+            "namn": "durationMinutes",
+            "typ": "int"
+          },
+          {
+            "namn": "abstract",
+            "typ": "str"
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 10238
+    }
+  ],
+  "matt": {
+    "halletByte": 3403,
+    "kanonByte": 457,
+    "utanOrdbokByte": 842,
+    "originalByte": 3090
+  },
+  "skapad": "2026-11-27"
+}

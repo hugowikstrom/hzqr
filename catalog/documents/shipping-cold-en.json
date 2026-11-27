@@ -1,0 +1,181 @@
+{
+  "manifestId": "MAN-2026-1432",
+  "kind": "cold",
+  "vehicle": {
+    "registration": "ADI30",
+    "driver": "Axel Peterson"
+  },
+  "departure": "2026-07-12T17:07:00Z",
+  "type": "shipping-cold-en",
+  "lang": "en",
+  "consignments": [
+    {
+      "waybill": "WB700000",
+      "receiver": {
+        "name": "Karen Olson",
+        "street": "Shipyard Street 80",
+        "city": "Timra"
+      },
+      "packages": 2,
+      "weightKg": 391.9,
+      "service": "temperature controlled",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700001",
+      "receiver": {
+        "name": "Lawrence Olson",
+        "street": "Wellhouse Street 75",
+        "city": "Lulea"
+      },
+      "packages": 10,
+      "weightKg": 44.2,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700002",
+      "receiver": {
+        "name": "Lawrence Carlson",
+        "street": "Merchant Street 28",
+        "city": "Sundsvall"
+      },
+      "packages": 12,
+      "weightKg": 904.8,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700003",
+      "receiver": {
+        "name": "Peter Larson",
+        "street": "High Street 5",
+        "city": "Ostersund"
+      },
+      "packages": 4,
+      "weightKg": 954.4,
+      "service": "temperature controlled",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700004",
+      "receiver": {
+        "name": "Oliver Gustafson",
+        "street": "Nightbay Road 11",
+        "city": "Ornskoldsvik"
+      },
+      "packages": 2,
+      "weightKg": 837.4,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700005",
+      "receiver": {
+        "name": "Lawrence Johnson",
+        "street": "Nightbay Road 51",
+        "city": "Harnosand"
+      },
+      "packages": 6,
+      "weightKg": 217.0,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700006",
+      "receiver": {
+        "name": "Ingrid Larson",
+        "street": "Castle Street 17",
+        "city": "Lulea"
+      },
+      "packages": 1,
+      "weightKg": 955.0,
+      "service": "temperature controlled",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700007",
+      "receiver": {
+        "name": "Eve Lindgren",
+        "street": "Merchant Street 86",
+        "city": "Timra"
+      },
+      "packages": 4,
+      "weightKg": 463.8,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700008",
+      "receiver": {
+        "name": "Karen Peterson",
+        "street": "High Street 12",
+        "city": "Sundsvall"
+      },
+      "packages": 4,
+      "weightKg": 65.6,
+      "service": "temperature controlled",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700009",
+      "receiver": {
+        "name": "John Larson",
+        "street": "New Bridge Road 4",
+        "city": "Kramfors"
+      },
+      "packages": 9,
+      "weightKg": 340.5,
+      "service": "temperature controlled",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700010",
+      "receiver": {
+        "name": "Linda Lindgren",
+        "street": "Shipyard Street 48",
+        "city": "Sundsvall"
+      },
+      "packages": 1,
+      "weightKg": 661.5,
+      "service": "temperature controlled",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700011",
+      "receiver": {
+        "name": "Sarah Gustafson",
+        "street": "Harbour Quay 1",
+        "city": "Skelleftea"
+      },
+      "packages": 11,
+      "weightKg": 907.1,
+      "service": "dangerous goods",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700012",
+      "receiver": {
+        "name": "Sarah Nelson",
+        "street": "Wellhouse Street 36",
+        "city": "Umea"
+      },
+      "packages": 9,
+      "weightKg": 326.1,
+      "service": "temperature controlled",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700013",
+      "receiver": {
+        "name": "Lawrence Gustafson",
+        "street": "Castle Street 72",
+        "city": "Harnosand"
+      },
+      "packages": 5,
+      "weightKg": 730.5,
+      "service": "standard",
+      "unCode": null
+    }
+  ]
+}

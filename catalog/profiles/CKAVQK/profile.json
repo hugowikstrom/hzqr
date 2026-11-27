@@ -1,0 +1,101 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "CKAVQK",
+  "typ": "checklist-safety-fr",
+  "namn": "checklist-safety-fr",
+  "beskrivning": "Catalogue type checklist-safety-fr",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "checklistId",
+        "typ": "monster",
+        "monster": "CHK-{tal}"
+      },
+      {
+        "namn": "kind",
+        "typ": "enum",
+        "tabell": [
+          "safety"
+        ]
+      },
+      {
+        "namn": "performedBy",
+        "typ": "str"
+      },
+      {
+        "namn": "performedAt",
+        "typ": "datumMin"
+      },
+      {
+        "namn": "site",
+        "typ": "str"
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "checklist-safety-fr"
+        ]
+      },
+      {
+        "namn": "lang",
+        "typ": "enum",
+        "tabell": [
+          "fr"
+        ]
+      },
+      {
+        "namn": "checks",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "no",
+            "typ": "int"
+          },
+          {
+            "namn": "item",
+            "typ": "str"
+          },
+          {
+            "namn": "status",
+            "typ": "enum",
+            "tabell": [
+              "corrigé",
+              "ok",
+              "remarque",
+              "reporté",
+              "sans objet"
+            ]
+          },
+          {
+            "namn": "comment",
+            "typ": "str"
+          },
+          {
+            "namn": "photoRequired",
+            "typ": "bool"
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 8399
+    }
+  ],
+  "matt": {
+    "halletByte": 2755,
+    "kanonByte": 377,
+    "utanOrdbokByte": 687,
+    "originalByte": 2963
+  },
+  "skapad": "2026-11-27"
+}

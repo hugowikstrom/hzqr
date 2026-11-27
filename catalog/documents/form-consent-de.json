@@ -1,0 +1,199 @@
+{
+  "formId": "FRM-5489",
+  "kind": "consent",
+  "title": "Status zu bericht.",
+  "version": "5.8",
+  "submittedAt": null,
+  "type": "form-consent-de",
+  "lang": "de",
+  "fields": [
+    {
+      "name": "field_1",
+      "label": "Prüfung ausnahme grundlage prüfung.",
+      "type": "checkbox",
+      "required": false,
+      "options": [
+        "sonstiges"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_2",
+      "label": "Der haben ersetzt grundlage.",
+      "type": "number",
+      "required": false,
+      "options": [
+        "nein"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_3",
+      "label": "Nachverfolgung planung projekt.",
+      "type": "text",
+      "required": true,
+      "options": [
+        "ja"
+      ],
+      "value": "Haben arbeit."
+    },
+    {
+      "name": "field_4",
+      "label": "Zeitplan ein ein der.",
+      "type": "text",
+      "required": false,
+      "options": [
+        "nein",
+        "vielleicht"
+      ],
+      "value": "Es."
+    },
+    {
+      "name": "field_5",
+      "label": "Die ein als haben.",
+      "type": "select",
+      "required": true,
+      "options": [
+        "sonstiges",
+        "weiß nicht"
+      ],
+      "value": "Projekt vorschlag status lieferung."
+    },
+    {
+      "name": "field_6",
+      "label": "Ist prüfung gültig die.",
+      "type": "date",
+      "required": true,
+      "options": [
+        "weiß nicht",
+        "nein",
+        "vielleicht"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_7",
+      "label": "Ein für es.",
+      "type": "scale",
+      "required": false,
+      "options": [
+        "weiß nicht",
+        "teilweise",
+        "sonstiges",
+        "ja"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_8",
+      "label": "Umfasst ausnahme über abstimmung zeitplan und.",
+      "type": "checkbox",
+      "required": false,
+      "options": [
+        "teilweise",
+        "vielleicht",
+        "weiß nicht"
+      ],
+      "value": "Und."
+    },
+    {
+      "name": "field_9",
+      "label": "Vorschlag ausnahme lieferung zeitplan handhabung vorschlag.",
+      "type": "number",
+      "required": true,
+      "options": [
+        "vielleicht"
+      ],
+      "value": 2
+    },
+    {
+      "name": "field_10",
+      "label": "Enthalten maßnahme ein bericht qualität mit.",
+      "type": "select",
+      "required": true,
+      "options": [],
+      "value": 2
+    },
+    {
+      "name": "field_11",
+      "label": "Ersetzt nicht.",
+      "type": "text",
+      "required": true,
+      "options": [],
+      "value": 3
+    },
+    {
+      "name": "field_12",
+      "label": "Prüfung zeitplan vorschlag zeitplan es ressourcen.",
+      "type": "date",
+      "required": true,
+      "options": [
+        "teilweise",
+        "ja",
+        "nein",
+        "vielleicht"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_13",
+      "label": "Mit und arbeit.",
+      "type": "date",
+      "required": true,
+      "options": [],
+      "value": null
+    },
+    {
+      "name": "field_14",
+      "label": "Handhabung arbeit auf ressourcen.",
+      "type": "select",
+      "required": false,
+      "options": [],
+      "value": null
+    },
+    {
+      "name": "field_15",
+      "label": "Lieferung ein haben von.",
+      "type": "checkbox",
+      "required": false,
+      "options": [
+        "teilweise"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_16",
+      "label": "Bedingungen gültig enthalten abstimmung.",
+      "type": "checkbox",
+      "required": false,
+      "options": [
+        "weiß nicht",
+        "sonstiges"
+      ],
+      "value": 4
+    },
+    {
+      "name": "field_17",
+      "label": "Maßnahme ist zeitplan projekt über.",
+      "type": "scale",
+      "required": true,
+      "options": [
+        "ja",
+        "vielleicht",
+        "weiß nicht"
+      ],
+      "value": "Ein zeitplan dass es."
+    },
+    {
+      "name": "field_18",
+      "label": "Für abstimmung verantwortlich bericht ausnahme.",
+      "type": "text",
+      "required": false,
+      "options": [
+        "weiß nicht",
+        "vielleicht"
+      ],
+      "value": 1
+    }
+  ]
+}

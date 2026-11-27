@@ -1,0 +1,209 @@
+{
+  "receiptNumber": "KV-792189",
+  "type": "receipt-parking-sv",
+  "merchant": {
+    "name": "Luleå parking",
+    "orgNumber": "556677-8899",
+    "address": "Storgatan 63",
+    "city": "Östersund"
+  },
+  "soldAt": "2026-08-07T04:05:00Z",
+  "cashier": "Erik Lindgren",
+  "vatSummary": [
+    {
+      "rate": 25,
+      "vatSek": 490.67
+    },
+    {
+      "rate": 12,
+      "vatSek": 108.21
+    }
+  ],
+  "lang": "sv",
+  "lines": [
+    {
+      "line": 1,
+      "article": "P-avgift",
+      "quantity": 1,
+      "unitPriceSek": 171.51,
+      "vatRate": 12,
+      "discountSek": 15.06
+    },
+    {
+      "line": 2,
+      "article": "P-avgift",
+      "quantity": 4,
+      "unitPriceSek": 351.11,
+      "vatRate": 25,
+      "discountSek": 8.44
+    },
+    {
+      "line": 3,
+      "article": "P-avgift",
+      "quantity": 6,
+      "unitPriceSek": 365.83,
+      "vatRate": 6,
+      "discountSek": 7.46
+    },
+    {
+      "line": 4,
+      "article": "Bensin 95",
+      "quantity": 2,
+      "unitPriceSek": 28.82,
+      "vatRate": 12,
+      "discountSek": 17.18
+    },
+    {
+      "line": 5,
+      "article": "Mjölk",
+      "quantity": 3,
+      "unitPriceSek": 393.82,
+      "vatRate": 25,
+      "discountSek": 13.95
+    },
+    {
+      "line": 6,
+      "article": "Kaffe",
+      "quantity": 2,
+      "unitPriceSek": 624.5,
+      "vatRate": 6,
+      "discountSek": 11.03
+    },
+    {
+      "line": 7,
+      "article": "Bröd",
+      "quantity": 5,
+      "unitPriceSek": 12.69,
+      "vatRate": 12,
+      "discountSek": 9.88
+    },
+    {
+      "line": 8,
+      "article": "Ost",
+      "quantity": 5,
+      "unitPriceSek": 426.96,
+      "vatRate": 25,
+      "discountSek": 1.66
+    },
+    {
+      "line": 9,
+      "article": "Mjölk",
+      "quantity": 2,
+      "unitPriceSek": 631.59,
+      "vatRate": 25,
+      "discountSek": 16.69
+    },
+    {
+      "line": 10,
+      "article": "P-avgift",
+      "quantity": 1,
+      "unitPriceSek": 423.56,
+      "vatRate": 12,
+      "discountSek": 4.19
+    },
+    {
+      "line": 11,
+      "article": "Mjölk",
+      "quantity": 5,
+      "unitPriceSek": 333.58,
+      "vatRate": 6,
+      "discountSek": 10.03
+    },
+    {
+      "line": 12,
+      "article": "Mjölk",
+      "quantity": 4,
+      "unitPriceSek": 646.73,
+      "vatRate": 12,
+      "discountSek": 13.06
+    },
+    {
+      "line": 13,
+      "article": "Bensin 95",
+      "quantity": 6,
+      "unitPriceSek": 199.05,
+      "vatRate": 25,
+      "discountSek": 8.73
+    },
+    {
+      "line": 14,
+      "article": "Bensin 95",
+      "quantity": 3,
+      "unitPriceSek": 555.28,
+      "vatRate": 12,
+      "discountSek": 15.07
+    },
+    {
+      "line": 15,
+      "article": "Mjölk",
+      "quantity": 5,
+      "unitPriceSek": 200.99,
+      "vatRate": 25,
+      "discountSek": 13.43
+    },
+    {
+      "line": 16,
+      "article": "Alvedon",
+      "quantity": 6,
+      "unitPriceSek": 560.6,
+      "vatRate": 25,
+      "discountSek": 7.47
+    },
+    {
+      "line": 17,
+      "article": "P-avgift",
+      "quantity": 2,
+      "unitPriceSek": 69.02,
+      "vatRate": 25,
+      "discountSek": 1.99
+    },
+    {
+      "line": 18,
+      "article": "Alvedon",
+      "quantity": 3,
+      "unitPriceSek": 284.55,
+      "vatRate": 6,
+      "discountSek": 1.93
+    },
+    {
+      "line": 19,
+      "article": "Bröd",
+      "quantity": 3,
+      "unitPriceSek": 474.21,
+      "vatRate": 25,
+      "discountSek": 17.1
+    },
+    {
+      "line": 20,
+      "article": "Mjölk",
+      "quantity": 3,
+      "unitPriceSek": 339.8,
+      "vatRate": 25,
+      "discountSek": 6.31
+    },
+    {
+      "line": 21,
+      "article": "Kaffe",
+      "quantity": 2,
+      "unitPriceSek": 520.6,
+      "vatRate": 6,
+      "discountSek": 15.15
+    },
+    {
+      "line": 22,
+      "article": "Bensin 95",
+      "quantity": 5,
+      "unitPriceSek": 441.18,
+      "vatRate": 12,
+      "discountSek": 15.29
+    },
+    {
+      "line": 23,
+      "article": "Bensin 95",
+      "quantity": 6,
+      "unitPriceSek": 158.44,
+      "vatRate": 12,
+      "discountSek": 4.53
+    }
+  ]
+}

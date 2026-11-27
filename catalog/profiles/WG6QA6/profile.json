@@ -1,0 +1,103 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "WG6QA6",
+  "typ": "inventory-reorder-de",
+  "namn": "inventory-reorder-de",
+  "beskrivning": "Catalogue type inventory-reorder-de",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "warehouse",
+        "typ": "str"
+      },
+      {
+        "namn": "view",
+        "typ": "enum",
+        "tabell": [
+          "reorder"
+        ]
+      },
+      {
+        "namn": "countedAt",
+        "typ": "datumMin"
+      },
+      {
+        "namn": "countedBy",
+        "typ": "str"
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "inventory-reorder-de"
+        ]
+      },
+      {
+        "namn": "lang",
+        "typ": "enum",
+        "tabell": [
+          "de"
+        ]
+      },
+      {
+        "namn": "items",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "sku",
+            "typ": "monster",
+            "monster": "SKU-{tal}"
+          },
+          {
+            "namn": "name",
+            "typ": "enum",
+            "tabell": [
+              "Gurt",
+              "Haken",
+              "Kabel",
+              "Mutter",
+              "Rohr",
+              "Scheibe",
+              "Schraube"
+            ]
+          },
+          {
+            "namn": "shelf",
+            "typ": "str"
+          },
+          {
+            "namn": "quantity",
+            "typ": "int"
+          },
+          {
+            "namn": "unitCostSek",
+            "typ": "decimal2"
+          },
+          {
+            "namn": "batch",
+            "typ": "str"
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 4594
+    }
+  ],
+  "matt": {
+    "halletByte": 1997,
+    "kanonByte": 296,
+    "utanOrdbokByte": 528,
+    "originalByte": 2659
+  },
+  "skapad": "2026-11-27"
+}

@@ -1,0 +1,181 @@
+{
+  "manifestId": "MAN-2026-2045",
+  "kind": "cold",
+  "vehicle": {
+    "registration": "BDH46",
+    "driver": "Sara Becker"
+  },
+  "departure": "2026-02-05T04:40:00Z",
+  "type": "shipping-cold-de",
+  "lang": "de",
+  "consignments": [
+    {
+      "waybill": "WB700000",
+      "receiver": {
+        "name": "Maria Schneider",
+        "street": "Kastellstraße 33",
+        "city": "Östersund"
+      },
+      "packages": 8,
+      "weightKg": 925.8,
+      "service": "Express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700001",
+      "receiver": {
+        "name": "Karin Karlsson",
+        "street": "Werftstraße 18",
+        "city": "Örnsköldsvik"
+      },
+      "packages": 12,
+      "weightKg": 728.6,
+      "service": "temperaturgeführt",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700002",
+      "receiver": {
+        "name": "Peter Becker",
+        "street": "Nachtbuchtweg 30",
+        "city": "Östersund"
+      },
+      "packages": 7,
+      "weightKg": 224.5,
+      "service": "Standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700003",
+      "receiver": {
+        "name": "Eva Johansson",
+        "street": "Nachtbuchtweg 69",
+        "city": "Örnsköldsvik"
+      },
+      "packages": 12,
+      "weightKg": 110.3,
+      "service": "Palette",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700004",
+      "receiver": {
+        "name": "Niels Becker",
+        "street": "Werftstraße 62",
+        "city": "Örnsköldsvik"
+      },
+      "packages": 10,
+      "weightKg": 834.6,
+      "service": "Standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700005",
+      "receiver": {
+        "name": "Axel Schmidt",
+        "street": "Kaufmannstraße 25",
+        "city": "Östersund"
+      },
+      "packages": 5,
+      "weightKg": 719.1,
+      "service": "Palette",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700006",
+      "receiver": {
+        "name": "Karin Schmidt",
+        "street": "Brunnenhausstraße 69",
+        "city": "Skellefteå"
+      },
+      "packages": 9,
+      "weightKg": 600.7,
+      "service": "Standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700007",
+      "receiver": {
+        "name": "Niels Schmidt",
+        "street": "Nachtbuchtweg 32",
+        "city": "Sundsvall"
+      },
+      "packages": 4,
+      "weightKg": 715.4,
+      "service": "Standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700008",
+      "receiver": {
+        "name": "Eva Meyer",
+        "street": "Hafenkai 82",
+        "city": "Sundsvall"
+      },
+      "packages": 7,
+      "weightKg": 883.6,
+      "service": "temperaturgeführt",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700009",
+      "receiver": {
+        "name": "Gustav Weber",
+        "street": "Hauptstraße 9",
+        "city": "Sundsvall"
+      },
+      "packages": 4,
+      "weightKg": 555.2,
+      "service": "Gefahrgut",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700010",
+      "receiver": {
+        "name": "Anna Andersson",
+        "street": "Kastellstraße 22",
+        "city": "Skellefteå"
+      },
+      "packages": 5,
+      "weightKg": 874.2,
+      "service": "Standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700011",
+      "receiver": {
+        "name": "Elin Schneider",
+        "street": "Kaufmannstraße 40",
+        "city": "Luleå"
+      },
+      "packages": 11,
+      "weightKg": 574.3,
+      "service": "Gefahrgut",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700012",
+      "receiver": {
+        "name": "Gustav Andersson",
+        "street": "Kastellstraße 36",
+        "city": "Sundsvall"
+      },
+      "packages": 1,
+      "weightKg": 732.9,
+      "service": "Standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700013",
+      "receiver": {
+        "name": "Elin Becker",
+        "street": "Brunnenhausstraße 70",
+        "city": "Sollefteå"
+      },
+      "packages": 7,
+      "weightKg": 636.2,
+      "service": "temperaturgeführt",
+      "unCode": null
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "manifestId": "MAN-2026-3184",
+  "kind": "tracking",
+  "vehicle": {
+    "registration": "CFI67",
+    "driver": "Anne Durand"
+  },
+  "departure": "2026-10-01T20:29:00Z",
+  "type": "shipping-tracking-fr",
+  "lang": "fr",
+  "consignments": [
+    {
+      "waybill": "WB700000",
+      "receiver": {
+        "name": "Gustave Martin",
+        "street": "Rue du Pont Neuf 20",
+        "city": "Skellefteå"
+      },
+      "packages": 6,
+      "weightKg": 457.1,
+      "service": "température dirigée",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700001",
+      "receiver": {
+        "name": "Laurent Johansson",
+        "street": "Rue de la Fontaine 62",
+        "city": "Sollefteå"
+      },
+      "packages": 9,
+      "weightKg": 856.6,
+      "service": "température dirigée",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700002",
+      "receiver": {
+        "name": "Gustave Leroy",
+        "street": "Rue de la Baie 18",
+        "city": "Sundsvall"
+      },
+      "packages": 2,
+      "weightKg": 593.1,
+      "service": "température dirigée",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700003",
+      "receiver": {
+        "name": "Anne Leroy",
+        "street": "Grande Rue 82",
+        "city": "Luleå"
+      },
+      "packages": 4,
+      "weightKg": 832.3,
+      "service": "palette",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700004",
+      "receiver": {
+        "name": "Karine Richard",
+        "street": "Rue de la Baie 90",
+        "city": "Timrå"
+      },
+      "packages": 2,
+      "weightKg": 656.8,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700005",
+      "receiver": {
+        "name": "Ève Robert",
+        "street": "Rue de la Fontaine 32",
+        "city": "Skellefteå"
+      },
+      "packages": 9,
+      "weightKg": 261.2,
+      "service": "marchandises dangereuses",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700006",
+      "receiver": {
+        "name": "Marie Moreau",
+        "street": "Rue de la Baie 26",
+        "city": "Sollefteå"
+      },
+      "packages": 1,
+      "weightKg": 264.1,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700007",
+      "receiver": {
+        "name": "Nicolas Moreau",
+        "street": "Grande Rue 36",
+        "city": "Luleå"
+      },
+      "packages": 12,
+      "weightKg": 232.6,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700008",
+      "receiver": {
+        "name": "Karine Moreau",
+        "street": "Quai du Port 78",
+        "city": "Örnsköldsvik"
+      },
+      "packages": 10,
+      "weightKg": 880.4,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700009",
+      "receiver": {
+        "name": "Pierre Petit",
+        "street": "Rue des Marchands 81",
+        "city": "Umeå"
+      },
+      "packages": 12,
+      "weightKg": 618.0,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700010",
+      "receiver": {
+        "name": "Ève Thomas",
+        "street": "Rue du Château 15",
+        "city": "Örnsköldsvik"
+      },
+      "packages": 6,
+      "weightKg": 798.4,
+      "service": "marchandises dangereuses",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700011",
+      "receiver": {
+        "name": "Hélène Durand",
+        "street": "Rue du Château 61",
+        "city": "Umeå"
+      },
+      "packages": 8,
+      "weightKg": 499.2,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700012",
+      "receiver": {
+        "name": "Axel Martin",
+        "street": "Rue du Pont Neuf 35",
+        "city": "Östersund"
+      },
+      "packages": 6,
+      "weightKg": 469.2,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700013",
+      "receiver": {
+        "name": "Marie Robert",
+        "street": "Quai du Port 56",
+        "city": "Luleå"
+      },
+      "packages": 3,
+      "weightKg": 260.3,
+      "service": "palette",
+      "unCode": null
+    }
+  ]
+}

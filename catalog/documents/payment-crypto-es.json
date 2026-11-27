@@ -1,0 +1,130 @@
+{
+  "documentType": "payment-instruction",
+  "method": "crypto",
+  "payee": {
+    "name": "Örnsköldsvik AB",
+    "orgNumber": "556677-8899",
+    "vatNumber": "SE556677889901"
+  },
+  "reference": "OCR2208926743",
+  "currency": "SEK",
+  "issued": "2026-09-14",
+  "dueDate": "2026-03-18",
+  "totalSek": 43549.71,
+  "type": "payment-crypto-es",
+  "lang": "es",
+  "instructions": [
+    {
+      "step": 1,
+      "instruction": "Revisión estado seguimiento planificación sobre entrega a incluido aplica base excepción para es ellos en sobre.",
+      "field": "importe",
+      "value": "91685bd283109a3ce9b536ad0985205e01",
+      "mandatory": true
+    },
+    {
+      "step": 2,
+      "instruction": "Cubre para medida trabajo calidad calendario.",
+      "field": "beneficiario",
+      "value": "91685bd283109a3ce9b536ad0985205e01",
+      "mandatory": true
+    },
+    {
+      "step": 3,
+      "instruction": "Aplica excepción trabajo calendario revisión no el seguimiento a cubre cubre como.",
+      "field": "concepto",
+      "value": "91685bd283109a3ce9b536ad0985205e01",
+      "mandatory": false
+    },
+    {
+      "step": 4,
+      "instruction": "Seguimiento trabajo la responsable calidad a propuesta cubre base para tienen en planificación.",
+      "field": "beneficiario",
+      "value": "91685bd283109a3ce9b536ad0985205e01",
+      "mandatory": true
+    },
+    {
+      "step": 5,
+      "instruction": "Entrega sustituye un informe tienen medida.",
+      "field": "referencia",
+      "value": "91685bd283109a3ce9b536ad0985205e01",
+      "mandatory": true
+    },
+    {
+      "step": 6,
+      "instruction": "Proyecto propuesta medida aplica medida como.",
+      "field": "referencia",
+      "value": "91685bd283109a3ce9b536ad0985205e01",
+      "mandatory": false
+    },
+    {
+      "step": 7,
+      "instruction": "Tienen tratamiento estado la excepción como el cubre recursos está que calidad el con base.",
+      "field": "concepto",
+      "value": "91685bd283109a3ce9b536ad0985205e01",
+      "mandatory": true
+    },
+    {
+      "step": 8,
+      "instruction": "Como ellos como responsable válido la incluido para es estado incluido condiciones.",
+      "field": "referencia",
+      "value": "91685bd283109a3ce9b536ad0985205e01",
+      "mandatory": false
+    },
+    {
+      "step": 9,
+      "instruction": "Ellos para planificación está aplica calidad propuesta como recursos de informe base con.",
+      "field": "importe",
+      "value": "91685bd283109a3ce9b536ad0985205e01",
+      "mandatory": false
+    },
+    {
+      "step": 10,
+      "instruction": "Es calendario un proyecto revisión conciliación no.",
+      "field": "beneficiario",
+      "value": "91685bd283109a3ce9b536ad0985205e01",
+      "mandatory": true
+    },
+    {
+      "step": 11,
+      "instruction": "Que de conciliación y base en aplica trabajo calendario válido calidad estado en calendario tratamiento la.",
+      "field": "vencimiento",
+      "value": "91685bd283109a3ce9b536ad0985205e01",
+      "mandatory": true
+    },
+    {
+      "step": 12,
+      "instruction": "Planificación a base planificación un aplica responsable.",
+      "field": "concepto",
+      "value": "91685bd283109a3ce9b536ad0985205e01",
+      "mandatory": false
+    },
+    {
+      "step": 13,
+      "instruction": "Conciliación medida seguimiento cubre excepción medida para es tratamiento no un aplica tratamiento.",
+      "field": "vencimiento",
+      "value": "91685bd283109a3ce9b536ad0985205e01",
+      "mandatory": false
+    },
+    {
+      "step": 14,
+      "instruction": "Base trabajo excepción tienen conciliación propuesta proyecto recursos en.",
+      "field": "referencia",
+      "value": "91685bd283109a3ce9b536ad0985205e01",
+      "mandatory": true
+    },
+    {
+      "step": 15,
+      "instruction": "Cubre revisión trabajo un seguimiento de válido tienen sobre.",
+      "field": "referencia",
+      "value": "91685bd283109a3ce9b536ad0985205e01",
+      "mandatory": true
+    },
+    {
+      "step": 16,
+      "instruction": "Conciliación base informe recursos no planificación el cubre un sobre entrega cubre y incluido.",
+      "field": "vencimiento",
+      "value": "91685bd283109a3ce9b536ad0985205e01",
+      "mandatory": false
+    }
+  ]
+}

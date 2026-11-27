@@ -1,0 +1,101 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "TEHSCB",
+  "typ": "route-patrol-es",
+  "namn": "route-patrol-es",
+  "beskrivning": "Catalogue type route-patrol-es",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "routeName",
+        "typ": "str"
+      },
+      {
+        "namn": "profile",
+        "typ": "enum",
+        "tabell": [
+          "patrol"
+        ]
+      },
+      {
+        "namn": "lengthKm",
+        "typ": "decimal2"
+      },
+      {
+        "namn": "ascentM",
+        "typ": "int"
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "route-patrol-es"
+        ]
+      },
+      {
+        "namn": "lang",
+        "typ": "enum",
+        "tabell": [
+          "es"
+        ]
+      },
+      {
+        "namn": "waypoints",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "seq",
+            "typ": "int"
+          },
+          {
+            "namn": "lat",
+            "typ": "tal"
+          },
+          {
+            "namn": "lon",
+            "typ": "tal"
+          },
+          {
+            "namn": "elevationM",
+            "typ": "int"
+          },
+          {
+            "namn": "label",
+            "typ": "enum",
+            "tabell": [
+              "Desvío",
+              "Inicio",
+              "Meta",
+              "Mirador",
+              "Vado",
+              "Área de descanso"
+            ]
+          },
+          {
+            "namn": "note",
+            "typ": "str"
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 5747
+    }
+  ],
+  "matt": {
+    "halletByte": 2941,
+    "kanonByte": 341,
+    "utanOrdbokByte": 542,
+    "originalByte": 2522
+  },
+  "skapad": "2026-11-27"
+}

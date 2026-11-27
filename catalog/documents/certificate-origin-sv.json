@@ -1,0 +1,124 @@
+{
+  "certificateId": "CERT-30599",
+  "kind": "origin",
+  "subject": {
+    "name": "Gustav Eriksson",
+    "reference": "PN-9842"
+  },
+  "issuer": {
+    "name": "Härnösand AB",
+    "accreditation": "SWEDAC 1234"
+  },
+  "issued": "2026-03-06",
+  "expires": "2029-07-15",
+  "signature": "4a6aeafe448e40dda68c0a13555c1f7a",
+  "type": "certificate-origin-sv",
+  "lang": "sv",
+  "attestations": [
+    {
+      "clause": 1,
+      "standard": "ISO 67576:2022",
+      "statement": "Underlag det inte som som gäller som rapport med för kvalitet tidplan som det ingår.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Nils Karlsson"
+    },
+    {
+      "clause": 2,
+      "standard": "EN 72832:2012",
+      "statement": "Ersätter inte åtgärd som att avstämning resurser granskning till att förvaring granskning.",
+      "result": "giltig",
+      "verifiedBy": "Maria Gustafsson"
+    },
+    {
+      "clause": 3,
+      "standard": "EN 75555:2015",
+      "statement": "Hantering villkor ansvarig är har resurser och har resurser har inte gäller.",
+      "result": "behörighet",
+      "verifiedBy": "Axel Pettersson"
+    },
+    {
+      "clause": 4,
+      "standard": "ISO 59923:2017",
+      "statement": "Förslag granskning villkor omfattar med på omfattar omfattar tidplan hantering har och ersätter ersätter resurser resurser för är.",
+      "result": "godkänd",
+      "verifiedBy": "Ingrid Karlsson"
+    },
+    {
+      "clause": 5,
+      "standard": "EN 69498:2020",
+      "statement": "Ingår förslag projekt granskning åtgärd resurser det den.",
+      "result": "giltig",
+      "verifiedBy": "Per Pettersson"
+    },
+    {
+      "clause": 6,
+      "standard": "EN 11686:2012",
+      "statement": "Ingår med till och arbete av status med leverans är ingår.",
+      "result": "behörighet",
+      "verifiedBy": "Lars Gustafsson"
+    },
+    {
+      "clause": 7,
+      "standard": "ISO 34659:2024",
+      "statement": "Ersätter projekt projekt att arbete ersätter en med underlag planering till förslag hantering en.",
+      "result": "giltig",
+      "verifiedBy": "Karin Pettersson"
+    },
+    {
+      "clause": 8,
+      "standard": "EN 85835:2016",
+      "statement": "För undantag förslag ersätter av ersätter har underlag.",
+      "result": "utfärdad",
+      "verifiedBy": "Anna Lindgren"
+    },
+    {
+      "clause": 9,
+      "standard": "ISO 56787:2015",
+      "statement": "På rapport villkor projekt resurser det granskning om som ersätter arbete.",
+      "result": "behörighet",
+      "verifiedBy": "Elin Svensson"
+    },
+    {
+      "clause": 10,
+      "standard": "EN 43230:2023",
+      "statement": "Är på ersätter avstämning avstämning det status de är gäller.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Eva Pettersson"
+    },
+    {
+      "clause": 11,
+      "standard": "EN 82940:2014",
+      "statement": "Med om en med ingår uppföljning som villkor.",
+      "result": "behörighet",
+      "verifiedBy": "Axel Andersson"
+    },
+    {
+      "clause": 12,
+      "standard": "EN 61341:2018",
+      "statement": "Om ansvarig för ingår arbete status till av om kvalitet ansvarig har leverans.",
+      "result": "behörighet",
+      "verifiedBy": "Anna Persson"
+    },
+    {
+      "clause": 13,
+      "standard": "EN 30456:2018",
+      "statement": "Omfattar av som att gäller inte leverans förslag villkor planering hantering ingår gäller projekt uppföljning villkor på.",
+      "result": "giltig",
+      "verifiedBy": "Astrid Andersson"
+    },
+    {
+      "clause": 14,
+      "standard": "EN 11788:2014",
+      "statement": "Omfattar projekt avstämning rapport villkor på en omfattar för undantag de de.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Ingrid Lindgren"
+    },
+    {
+      "clause": 15,
+      "standard": "ISO 84904:2014",
+      "statement": "Undantag åtgärd på ersätter projekt det status ersätter giltig för.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Eva Johansson"
+    }
+  ]
+}

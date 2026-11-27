@@ -1,0 +1,130 @@
+{
+  "documentType": "payment-instruction",
+  "method": "card",
+  "payee": {
+    "name": "Umeå AB",
+    "orgNumber": "556677-8899",
+    "vatNumber": "SE556677889901"
+  },
+  "reference": "OCR7801832197",
+  "currency": "SEK",
+  "issued": "2026-02-12",
+  "dueDate": "2026-09-08",
+  "totalSek": 10779.15,
+  "type": "payment-card-de",
+  "lang": "de",
+  "instructions": [
+    {
+      "step": 1,
+      "instruction": "Ein bedingungen ressourcen und für gültig ein sie bericht die vorschlag ressourcen vorschlag nicht.",
+      "field": "Referenz",
+      "value": "**** **** **** 9945",
+      "mandatory": false
+    },
+    {
+      "step": 2,
+      "instruction": "Dass bericht gilt nachverfolgung der von der verantwortlich als gilt gültig zu.",
+      "field": "Empfänger",
+      "value": "**** **** **** 9945",
+      "mandatory": true
+    },
+    {
+      "step": 3,
+      "instruction": "Grundlage ausnahme nicht nicht von ein enthalten gültig zeitplan über.",
+      "field": "Empfänger",
+      "value": "**** **** **** 9945",
+      "mandatory": true
+    },
+    {
+      "step": 4,
+      "instruction": "Maßnahme ein nicht enthalten status und ausnahme sie status lieferung sie ersetzt ist.",
+      "field": "Referenz",
+      "value": "**** **** **** 9945",
+      "mandatory": false
+    },
+    {
+      "step": 5,
+      "instruction": "Und prüfung haben dass nachverfolgung dass verantwortlich der grundlage ausnahme planung gilt.",
+      "field": "Referenz",
+      "value": "**** **** **** 9945",
+      "mandatory": false
+    },
+    {
+      "step": 6,
+      "instruction": "Abstimmung ausnahme umfasst nachverfolgung handhabung planung arbeit planung ist.",
+      "field": "Verwendungszweck",
+      "value": "**** **** **** 9945",
+      "mandatory": true
+    },
+    {
+      "step": 7,
+      "instruction": "Handhabung es arbeit ist handhabung ist nachverfolgung mit haben ressourcen.",
+      "field": "Referenz",
+      "value": "**** **** **** 9945",
+      "mandatory": true
+    },
+    {
+      "step": 8,
+      "instruction": "Der handhabung zu ein haben ersetzt von status für sie ausnahme umfasst der.",
+      "field": "Empfänger",
+      "value": "**** **** **** 9945",
+      "mandatory": true
+    },
+    {
+      "step": 9,
+      "instruction": "Vorschlag sie arbeit qualität umfasst maßnahme der sie bericht.",
+      "field": "Fälligkeit",
+      "value": "**** **** **** 9945",
+      "mandatory": true
+    },
+    {
+      "step": 10,
+      "instruction": "Zeitplan prüfung ressourcen lieferung für für qualität arbeit bedingungen abstimmung auf auf.",
+      "field": "Empfänger",
+      "value": "**** **** **** 9945",
+      "mandatory": true
+    },
+    {
+      "step": 11,
+      "instruction": "Prüfung ist haben abstimmung umfasst status.",
+      "field": "Verwendungszweck",
+      "value": "**** **** **** 9945",
+      "mandatory": false
+    },
+    {
+      "step": 12,
+      "instruction": "Projekt verantwortlich umfasst planung für zu verantwortlich für umfasst handhabung nachverfolgung bedingungen der abstimmung.",
+      "field": "Verwendungszweck",
+      "value": "**** **** **** 9945",
+      "mandatory": true
+    },
+    {
+      "step": 13,
+      "instruction": "Auf handhabung abstimmung vorschlag sie sie qualität arbeit ist projekt auf.",
+      "field": "Fälligkeit",
+      "value": "**** **** **** 9945",
+      "mandatory": false
+    },
+    {
+      "step": 14,
+      "instruction": "Mit es maßnahme handhabung für vorschlag die die zu mit grundlage bedingungen nachverfolgung.",
+      "field": "Referenz",
+      "value": "**** **** **** 9945",
+      "mandatory": true
+    },
+    {
+      "step": 15,
+      "instruction": "Und verantwortlich qualität als als über ein als projekt die als es ein bericht.",
+      "field": "Referenz",
+      "value": "**** **** **** 9945",
+      "mandatory": true
+    },
+    {
+      "step": 16,
+      "instruction": "Ein von gültig es mit lieferung ausnahme von.",
+      "field": "Verwendungszweck",
+      "value": "**** **** **** 9945",
+      "mandatory": true
+    }
+  ]
+}

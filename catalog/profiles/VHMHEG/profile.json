@@ -1,0 +1,112 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "VHMHEG",
+  "typ": "schedule-timetable-fr",
+  "namn": "schedule-timetable-fr",
+  "beskrivning": "Catalogue type schedule-timetable-fr",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "scheduleFor",
+        "typ": "enum",
+        "tabell": [
+          "timetable"
+        ]
+      },
+      {
+        "namn": "timezone",
+        "typ": "enum",
+        "tabell": [
+          "Europe/Stockholm"
+        ]
+      },
+      {
+        "namn": "week",
+        "typ": "int"
+      },
+      {
+        "namn": "published",
+        "typ": "str"
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "schedule-timetable-fr"
+        ]
+      },
+      {
+        "namn": "lang",
+        "typ": "enum",
+        "tabell": [
+          "fr"
+        ]
+      },
+      {
+        "namn": "slots",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "day",
+            "typ": "int"
+          },
+          {
+            "namn": "start",
+            "typ": "str"
+          },
+          {
+            "namn": "end",
+            "typ": "str"
+          },
+          {
+            "namn": "title",
+            "typ": "enum",
+            "tabell": [
+              "Cours",
+              "Diffusion",
+              "Départ",
+              "Entretien",
+              "Match",
+              "Ouvert",
+              "Poste"
+            ]
+          },
+          {
+            "namn": "resource",
+            "typ": "enum",
+            "tabell": [
+              "Atelier",
+              "Foyer",
+              "Grande salle",
+              "Salle A",
+              "Salle B"
+            ]
+          },
+          {
+            "namn": "staff",
+            "typ": "str"
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 4823
+    }
+  ],
+  "matt": {
+    "halletByte": 1533,
+    "kanonByte": 232,
+    "utanOrdbokByte": 589,
+    "originalByte": 2630
+  },
+  "skapad": "2026-11-27"
+}

@@ -1,0 +1,137 @@
+{
+  "documentType": "payment-instruction",
+  "method": "swish",
+  "payee": {
+    "name": "Umeå AB",
+    "orgNumber": "556677-8899",
+    "vatNumber": "SE556677889901"
+  },
+  "reference": "OCR9654484972",
+  "currency": "SEK",
+  "issued": "2026-11-13",
+  "dueDate": "2026-01-09",
+  "totalSek": 25317.92,
+  "type": "payment-swish-es",
+  "lang": "es",
+  "instructions": [
+    {
+      "step": 1,
+      "instruction": "Válido base planificación en excepción proyecto un entrega seguimiento.",
+      "field": "importe",
+      "value": "123 667 56 81",
+      "mandatory": true
+    },
+    {
+      "step": 2,
+      "instruction": "Es a para incluido excepción de base revisión conciliación cubre calidad no para el que.",
+      "field": "importe",
+      "value": "123 667 56 81",
+      "mandatory": false
+    },
+    {
+      "step": 3,
+      "instruction": "Incluido propuesta seguimiento ellos con informe propuesta tienen sobre conciliación tratamiento.",
+      "field": "importe",
+      "value": "123 667 56 81",
+      "mandatory": true
+    },
+    {
+      "step": 4,
+      "instruction": "Calidad seguimiento informe un informe que sustituye cubre calendario de incluido está incluido tienen.",
+      "field": "concepto",
+      "value": "123 667 56 81",
+      "mandatory": true
+    },
+    {
+      "step": 5,
+      "instruction": "Planificación estado aplica conciliación cubre con y conciliación responsable.",
+      "field": "vencimiento",
+      "value": "123 667 56 81",
+      "mandatory": true
+    },
+    {
+      "step": 6,
+      "instruction": "A tratamiento ellos estado y seguimiento.",
+      "field": "importe",
+      "value": "123 667 56 81",
+      "mandatory": true
+    },
+    {
+      "step": 7,
+      "instruction": "Propuesta válido que de en aplica con ellos que revisión no.",
+      "field": "importe",
+      "value": "123 667 56 81",
+      "mandatory": true
+    },
+    {
+      "step": 8,
+      "instruction": "Tratamiento como que para informe conciliación seguimiento proyecto revisión el informe es propuesta que está condiciones.",
+      "field": "importe",
+      "value": "123 667 56 81",
+      "mandatory": true
+    },
+    {
+      "step": 9,
+      "instruction": "Y incluido informe en un y recursos ellos conciliación incluido está sustituye en en seguimiento.",
+      "field": "concepto",
+      "value": "123 667 56 81",
+      "mandatory": true
+    },
+    {
+      "step": 10,
+      "instruction": "Excepción responsable trabajo revisión cubre en y el que en en con como propuesta incluido.",
+      "field": "beneficiario",
+      "value": "123 667 56 81",
+      "mandatory": true
+    },
+    {
+      "step": 11,
+      "instruction": "Es proyecto no y calendario base planificación conciliación el no calidad responsable el.",
+      "field": "concepto",
+      "value": "123 667 56 81",
+      "mandatory": true
+    },
+    {
+      "step": 12,
+      "instruction": "Para no informe para el un.",
+      "field": "referencia",
+      "value": "123 667 56 81",
+      "mandatory": true
+    },
+    {
+      "step": 13,
+      "instruction": "Sustituye es como seguimiento base propuesta con sustituye válido la.",
+      "field": "concepto",
+      "value": "123 667 56 81",
+      "mandatory": true
+    },
+    {
+      "step": 14,
+      "instruction": "Excepción en para informe la la la seguimiento tienen calendario.",
+      "field": "beneficiario",
+      "value": "123 667 56 81",
+      "mandatory": false
+    },
+    {
+      "step": 15,
+      "instruction": "Base propuesta calidad válido sustituye como no tratamiento un planificación propuesta incluido base planificación base calendario.",
+      "field": "vencimiento",
+      "value": "123 667 56 81",
+      "mandatory": false
+    },
+    {
+      "step": 16,
+      "instruction": "Informe condiciones a sobre a aplica revisión revisión estado en un responsable estado válido.",
+      "field": "vencimiento",
+      "value": "123 667 56 81",
+      "mandatory": false
+    },
+    {
+      "step": 17,
+      "instruction": "Seguimiento base para la aplica revisión seguimiento como un.",
+      "field": "concepto",
+      "value": "123 667 56 81",
+      "mandatory": false
+    }
+  ]
+}

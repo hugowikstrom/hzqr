@@ -1,0 +1,131 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "CS9X49",
+  "typ": "program-school-de",
+  "namn": "program-school-de",
+  "beskrivning": "Catalogue type program-school-de",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "event",
+        "typ": "str"
+      },
+      {
+        "namn": "venue",
+        "typ": "str"
+      },
+      {
+        "namn": "city",
+        "typ": "str"
+      },
+      {
+        "namn": "startDate",
+        "typ": "str"
+      },
+      {
+        "namn": "endDate",
+        "typ": "str"
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "program-school-de"
+        ]
+      },
+      {
+        "namn": "lang",
+        "typ": "enum",
+        "tabell": [
+          "de"
+        ]
+      },
+      {
+        "namn": "sessions",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "slot",
+            "typ": "int"
+          },
+          {
+            "namn": "title",
+            "typ": "str"
+          },
+          {
+            "namn": "speaker",
+            "typ": "str"
+          },
+          {
+            "namn": "room",
+            "typ": "enum",
+            "tabell": [
+              "Foyer",
+              "Großer Saal",
+              "Raum A",
+              "Raum B",
+              "Werkstatt"
+            ]
+          },
+          {
+            "namn": "start",
+            "typ": "enum",
+            "tabell": [
+              "08:00",
+              "08:30",
+              "09:00",
+              "09:30",
+              "10:00",
+              "10:30",
+              "11:00",
+              "11:30",
+              "12:30",
+              "13:00",
+              "13:30",
+              "14:00",
+              "14:30",
+              "15:00",
+              "16:00",
+              "16:30",
+              "17:00",
+              "17:30",
+              "18:00",
+              "18:30",
+              "19:00",
+              "19:30",
+              "20:00",
+              "20:30"
+            ]
+          },
+          {
+            "namn": "durationMinutes",
+            "typ": "int"
+          },
+          {
+            "namn": "abstract",
+            "typ": "str"
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 10547
+    }
+  ],
+  "matt": {
+    "halletByte": 3247,
+    "kanonByte": 422,
+    "utanOrdbokByte": 848,
+    "originalByte": 3061
+  },
+  "skapad": "2026-11-27"
+}

@@ -1,0 +1,181 @@
+{
+  "manifestId": "MAN-2026-9704",
+  "kind": "customs",
+  "vehicle": {
+    "registration": "AFG66",
+    "driver": "Eve Peterson"
+  },
+  "departure": "2026-02-24T11:39:00Z",
+  "type": "shipping-customs-en",
+  "lang": "en",
+  "consignments": [
+    {
+      "waybill": "WB700000",
+      "receiver": {
+        "name": "Neil Anderson",
+        "street": "Shipyard Street 56",
+        "city": "Kramfors"
+      },
+      "packages": 6,
+      "weightKg": 541.6,
+      "service": "pallet",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700001",
+      "receiver": {
+        "name": "Lawrence Lindgren",
+        "street": "Merchant Street 84",
+        "city": "Kramfors"
+      },
+      "packages": 1,
+      "weightKg": 9.3,
+      "service": "dangerous goods",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700002",
+      "receiver": {
+        "name": "Eric Olson",
+        "street": "Merchant Street 17",
+        "city": "Solleftea"
+      },
+      "packages": 1,
+      "weightKg": 314.2,
+      "service": "temperature controlled",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700003",
+      "receiver": {
+        "name": "Oliver Olson",
+        "street": "Nightbay Road 64",
+        "city": "Solleftea"
+      },
+      "packages": 7,
+      "weightKg": 386.3,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700004",
+      "receiver": {
+        "name": "John Gustafson",
+        "street": "Merchant Street 6",
+        "city": "Solleftea"
+      },
+      "packages": 8,
+      "weightKg": 832.0,
+      "service": "dangerous goods",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700005",
+      "receiver": {
+        "name": "Anna Peterson",
+        "street": "Merchant Street 29",
+        "city": "Umea"
+      },
+      "packages": 8,
+      "weightKg": 936.0,
+      "service": "pallet",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700006",
+      "receiver": {
+        "name": "Neil Carlson",
+        "street": "Castle Street 3",
+        "city": "Ornskoldsvik"
+      },
+      "packages": 5,
+      "weightKg": 5.6,
+      "service": "temperature controlled",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700007",
+      "receiver": {
+        "name": "Axel Peterson",
+        "street": "Wellhouse Street 22",
+        "city": "Lulea"
+      },
+      "packages": 10,
+      "weightKg": 359.3,
+      "service": "temperature controlled",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700008",
+      "receiver": {
+        "name": "John Peterson",
+        "street": "Castle Street 32",
+        "city": "Lulea"
+      },
+      "packages": 11,
+      "weightKg": 665.8,
+      "service": "dangerous goods",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700009",
+      "receiver": {
+        "name": "Eric Gustafson",
+        "street": "Wellhouse Street 84",
+        "city": "Skelleftea"
+      },
+      "packages": 12,
+      "weightKg": 647.8,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700010",
+      "receiver": {
+        "name": "Axel Johnson",
+        "street": "Wellhouse Street 55",
+        "city": "Kramfors"
+      },
+      "packages": 11,
+      "weightKg": 909.0,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700011",
+      "receiver": {
+        "name": "Sarah Larson",
+        "street": "Merchant Street 39",
+        "city": "Skelleftea"
+      },
+      "packages": 9,
+      "weightKg": 413.7,
+      "service": "temperature controlled",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700012",
+      "receiver": {
+        "name": "Mary Swanson",
+        "street": "Nightbay Road 45",
+        "city": "Umea"
+      },
+      "packages": 1,
+      "weightKg": 890.4,
+      "service": "pallet",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700013",
+      "receiver": {
+        "name": "Eve Johnson",
+        "street": "High Street 39",
+        "city": "Ostersund"
+      },
+      "packages": 11,
+      "weightKg": 319.7,
+      "service": "pallet",
+      "unCode": null
+    }
+  ]
+}

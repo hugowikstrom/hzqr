@@ -1,0 +1,209 @@
+{
+  "formId": "FRM-8952",
+  "kind": "booking",
+  "title": "Ansvarig inte granskning för undantag tidplan.",
+  "version": "1.4",
+  "submittedAt": "2026-09-24T06:05:00Z",
+  "type": "form-booking-sv",
+  "lang": "sv",
+  "fields": [
+    {
+      "name": "field_1",
+      "label": "Förslag den ersätter.",
+      "type": "select",
+      "required": true,
+      "options": [
+        "ja",
+        "annat",
+        "vet ej"
+      ],
+      "value": 5
+    },
+    {
+      "name": "field_2",
+      "label": "Giltig ansvarig.",
+      "type": "checkbox",
+      "required": false,
+      "options": [
+        "vet ej",
+        "ja",
+        "delvis"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_3",
+      "label": "Åtgärd för undantag.",
+      "type": "number",
+      "required": true,
+      "options": [
+        "nej",
+        "delvis"
+      ],
+      "value": "Giltig."
+    },
+    {
+      "name": "field_4",
+      "label": "Underlag avstämning åtgärd omfattar granskning underlag.",
+      "type": "text",
+      "required": false,
+      "options": [],
+      "value": "Arbete villkor."
+    },
+    {
+      "name": "field_5",
+      "label": "De och arbete till.",
+      "type": "checkbox",
+      "required": false,
+      "options": [
+        "vet ej",
+        "annat"
+      ],
+      "value": 3
+    },
+    {
+      "name": "field_6",
+      "label": "Till ansvarig ansvarig.",
+      "type": "select",
+      "required": true,
+      "options": [
+        "nej"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_7",
+      "label": "Om projekt kvalitet.",
+      "type": "number",
+      "required": false,
+      "options": [
+        "nej",
+        "delvis",
+        "annat"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_8",
+      "label": "Omfattar ersätter omfattar.",
+      "type": "select",
+      "required": true,
+      "options": [],
+      "value": "Ingår omfattar det."
+    },
+    {
+      "name": "field_9",
+      "label": "En förvaring villkor planering förvaring.",
+      "type": "text",
+      "required": false,
+      "options": [
+        "vet ej"
+      ],
+      "value": "Att som om."
+    },
+    {
+      "name": "field_10",
+      "label": "Hantering att.",
+      "type": "checkbox",
+      "required": true,
+      "options": [
+        "kanske"
+      ],
+      "value": 2
+    },
+    {
+      "name": "field_11",
+      "label": "Är planering för status de.",
+      "type": "date",
+      "required": true,
+      "options": [
+        "delvis",
+        "annat",
+        "kanske",
+        "ja"
+      ],
+      "value": "Förslag."
+    },
+    {
+      "name": "field_12",
+      "label": "Att som rapport tidplan.",
+      "type": "text",
+      "required": false,
+      "options": [],
+      "value": "Avstämning på."
+    },
+    {
+      "name": "field_13",
+      "label": "Omfattar att status.",
+      "type": "scale",
+      "required": true,
+      "options": [
+        "delvis",
+        "ja",
+        "kanske",
+        "annat"
+      ],
+      "value": 3
+    },
+    {
+      "name": "field_14",
+      "label": "Som planering.",
+      "type": "scale",
+      "required": true,
+      "options": [
+        "kanske",
+        "nej",
+        "annat",
+        "vet ej"
+      ],
+      "value": "Giltig."
+    },
+    {
+      "name": "field_15",
+      "label": "Förslag omfattar om och.",
+      "type": "checkbox",
+      "required": true,
+      "options": [
+        "delvis",
+        "ja"
+      ],
+      "value": 3
+    },
+    {
+      "name": "field_16",
+      "label": "En förslag som.",
+      "type": "scale",
+      "required": true,
+      "options": [
+        "annat",
+        "ja"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_17",
+      "label": "Avstämning underlag.",
+      "type": "scale",
+      "required": false,
+      "options": [
+        "vet ej",
+        "nej",
+        "ja",
+        "annat"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_18",
+      "label": "Underlag avstämning gäller kvalitet.",
+      "type": "select",
+      "required": false,
+      "options": [
+        "nej",
+        "delvis",
+        "kanske"
+      ],
+      "value": null
+    }
+  ]
+}

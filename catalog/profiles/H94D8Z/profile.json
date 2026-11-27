@@ -1,0 +1,94 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "H94D8Z",
+  "typ": "catalog-rental-en",
+  "namn": "catalog-rental-en",
+  "beskrivning": "Catalogue type catalog-rental-en",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "catalogue",
+        "typ": "str"
+      },
+      {
+        "namn": "currency",
+        "typ": "enum",
+        "tabell": [
+          "SEK"
+        ]
+      },
+      {
+        "namn": "published",
+        "typ": "str"
+      },
+      {
+        "namn": "validUntil",
+        "typ": "str"
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "catalog-rental-en"
+        ]
+      },
+      {
+        "namn": "lang",
+        "typ": "enum",
+        "tabell": [
+          "en"
+        ]
+      },
+      {
+        "namn": "products",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "sku",
+            "typ": "monster",
+            "monster": "ART-{tal}"
+          },
+          {
+            "namn": "name",
+            "typ": "str"
+          },
+          {
+            "namn": "priceSek",
+            "typ": "decimal2"
+          },
+          {
+            "namn": "inStock",
+            "typ": "bool"
+          },
+          {
+            "namn": "description",
+            "typ": "str"
+          },
+          {
+            "namn": "weightKg",
+            "typ": "decimal2"
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 10685
+    }
+  ],
+  "matt": {
+    "halletByte": 4064,
+    "kanonByte": 562,
+    "utanOrdbokByte": 872,
+    "originalByte": 3296
+  },
+  "skapad": "2026-11-27"
+}

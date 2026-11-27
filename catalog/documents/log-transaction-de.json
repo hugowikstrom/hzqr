@@ -1,0 +1,145 @@
+{
+  "source": "transaction",
+  "host": "node-01",
+  "from": "2026-06-18T00:17:00Z",
+  "to": "2026-07-16T05:08:00Z",
+  "type": "log-transaction-de",
+  "lang": "de",
+  "entries": [
+    {
+      "ts": "2026-04-13T00:22:00Z",
+      "level": "INFO",
+      "event": "Änderung",
+      "actor": "Lena Weber",
+      "message": "Planung für zu zu ausnahme für ist gültig.",
+      "durationMs": 1971,
+      "correlationId": "ef200a2ace44735e"
+    },
+    {
+      "ts": "2026-03-02T20:06:00Z",
+      "level": "ERROR",
+      "event": "Warnung",
+      "actor": "Peter Becker",
+      "message": "Umfasst für zeitplan ersetzt mit nicht haben.",
+      "durationMs": 795,
+      "correlationId": "9c22f606b656c6c0"
+    },
+    {
+      "ts": "2026-04-19T17:14:00Z",
+      "level": "DEBUG",
+      "event": "Änderung",
+      "actor": "Eva Meyer",
+      "message": "Abstimmung bedingungen grundlage abstimmung projekt nicht zu zeitplan gilt.",
+      "durationMs": 1702,
+      "correlationId": "f3408e578ad5c48c"
+    },
+    {
+      "ts": "2026-11-23T18:58:00Z",
+      "level": "WARN",
+      "event": "Warnung",
+      "actor": "Sara Andersson",
+      "message": "Bedingungen handhabung planung ist grundlage verantwortlich.",
+      "durationMs": 262,
+      "correlationId": "4b8f41c8cb52ca62"
+    },
+    {
+      "ts": "2026-01-03T04:41:00Z",
+      "level": "INFO",
+      "event": "Anmeldung",
+      "actor": "Lena Johansson",
+      "message": "Maßnahme der zu enthalten mit lieferung die ersetzt umfasst.",
+      "durationMs": 2181,
+      "correlationId": "3a59cf94954d1cbd"
+    },
+    {
+      "ts": "2026-06-05T20:28:00Z",
+      "level": "ERROR",
+      "event": "Fehler",
+      "actor": "Gustav Meyer",
+      "message": "Status auf maßnahme verantwortlich umfasst maßnahme gilt status enthalten.",
+      "durationMs": 1686,
+      "correlationId": "b3aacba8da48ca67"
+    },
+    {
+      "ts": "2026-06-11T04:54:00Z",
+      "level": "ERROR",
+      "event": "Anmeldung",
+      "actor": "Gustav Müller",
+      "message": "Dass maßnahme enthalten arbeit auf bedingungen.",
+      "durationMs": 2252,
+      "correlationId": "020aa9810d4149a1"
+    },
+    {
+      "ts": "2026-06-27T13:25:00Z",
+      "level": "INFO",
+      "event": "Neustart",
+      "actor": "Anna Nilsson",
+      "message": "Grundlage ressourcen für sie auf und vorschlag.",
+      "durationMs": 2099,
+      "correlationId": "811192758dfa12c5"
+    },
+    {
+      "ts": "2026-05-18T19:54:00Z",
+      "level": "INFO",
+      "event": "Löschung",
+      "actor": "Eva Johansson",
+      "message": "Ist bedingungen und ist als die arbeit als.",
+      "durationMs": 2221,
+      "correlationId": "ff42bb82bc46a648"
+    },
+    {
+      "ts": "2026-02-11T23:43:00Z",
+      "level": "ERROR",
+      "event": "Fehler",
+      "actor": "Olaf Schneider",
+      "message": "Auf und dass ausnahme.",
+      "durationMs": 873,
+      "correlationId": "cc2e126257ff70c8"
+    },
+    {
+      "ts": "2026-11-07T13:21:00Z",
+      "level": "INFO",
+      "event": "Neustart",
+      "actor": "Sara Schmidt",
+      "message": "Ressourcen nicht qualität dass enthalten abstimmung lieferung über.",
+      "durationMs": 846,
+      "correlationId": "c39702b2ee0ed7c6"
+    },
+    {
+      "ts": "2026-06-11T03:11:00Z",
+      "level": "INFO",
+      "event": "Anmeldung",
+      "actor": "Lars Schneider",
+      "message": "Und von status zu arbeit arbeit umfasst.",
+      "durationMs": 1512,
+      "correlationId": "876690fdccc529c9"
+    },
+    {
+      "ts": "2026-04-01T21:29:00Z",
+      "level": "INFO",
+      "event": "Fehler",
+      "actor": "Gustav Schneider",
+      "message": "Ausnahme bericht als bedingungen zeitplan der.",
+      "durationMs": 255,
+      "correlationId": "2d70b71e46ea5697"
+    },
+    {
+      "ts": "2026-11-17T17:32:00Z",
+      "level": "INFO",
+      "event": "Neustart",
+      "actor": "Peter Müller",
+      "message": "Gültig der status von gilt.",
+      "durationMs": 642,
+      "correlationId": "6a144736b665e6c4"
+    },
+    {
+      "ts": "2026-09-10T13:51:00Z",
+      "level": "ERROR",
+      "event": "Fehler",
+      "actor": "Lena Becker",
+      "message": "Nachverfolgung bericht nachverfolgung auf abstimmung zeitplan ressourcen.",
+      "durationMs": 2237,
+      "correlationId": "1c550e9d9358600f"
+    }
+  ]
+}

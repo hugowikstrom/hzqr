@@ -1,0 +1,202 @@
+{
+  "invoiceNumber": "INV-2026-1783",
+  "kind": "recurring",
+  "issued": "2026-12-08",
+  "due": "2026-12-20",
+  "seller": {
+    "name": "Timra AB",
+    "orgNumber": "556677-8899",
+    "address": {
+      "street": "Shipyard Street 26",
+      "city": "Ostersund"
+    }
+  },
+  "buyer": {
+    "name": "Sarah Swanson",
+    "address": {
+      "street": "Harbour Quay 67",
+      "city": "Ostersund"
+    }
+  },
+  "paymentTermsDays": 30,
+  "type": "invoice-recurring-en",
+  "lang": "en",
+  "lines": [
+    {
+      "line": 1,
+      "description": "Installation",
+      "quantity": 14,
+      "unitPriceSek": 628.03,
+      "vatRate": 6,
+      "accountCode": 3376
+    },
+    {
+      "line": 2,
+      "description": "Consulting hours",
+      "quantity": 8,
+      "unitPriceSek": 1615.07,
+      "vatRate": 0,
+      "accountCode": 3380
+    },
+    {
+      "line": 3,
+      "description": "Support",
+      "quantity": 39,
+      "unitPriceSek": 532.03,
+      "vatRate": 6,
+      "accountCode": 3380
+    },
+    {
+      "line": 4,
+      "description": "Installation",
+      "quantity": 2,
+      "unitPriceSek": 367.35,
+      "vatRate": 12,
+      "accountCode": 3890
+    },
+    {
+      "line": 5,
+      "description": "Licence",
+      "quantity": 2,
+      "unitPriceSek": 1655.52,
+      "vatRate": 25,
+      "accountCode": 3566
+    },
+    {
+      "line": 6,
+      "description": "Installation",
+      "quantity": 19,
+      "unitPriceSek": 452.76,
+      "vatRate": 6,
+      "accountCode": 3770
+    },
+    {
+      "line": 7,
+      "description": "Training",
+      "quantity": 34,
+      "unitPriceSek": 370.02,
+      "vatRate": 12,
+      "accountCode": 3090
+    },
+    {
+      "line": 8,
+      "description": "Training",
+      "quantity": 25,
+      "unitPriceSek": 1541.33,
+      "vatRate": 25,
+      "accountCode": 3125
+    },
+    {
+      "line": 9,
+      "description": "Consulting hours",
+      "quantity": 11,
+      "unitPriceSek": 1015.79,
+      "vatRate": 12,
+      "accountCode": 3278
+    },
+    {
+      "line": 10,
+      "description": "Licence",
+      "quantity": 33,
+      "unitPriceSek": 1026.57,
+      "vatRate": 6,
+      "accountCode": 3455
+    },
+    {
+      "line": 11,
+      "description": "Installation",
+      "quantity": 9,
+      "unitPriceSek": 788.97,
+      "vatRate": 25,
+      "accountCode": 3452
+    },
+    {
+      "line": 12,
+      "description": "Consulting hours",
+      "quantity": 3,
+      "unitPriceSek": 1750.74,
+      "vatRate": 12,
+      "accountCode": 3350
+    },
+    {
+      "line": 13,
+      "description": "Support",
+      "quantity": 9,
+      "unitPriceSek": 876.28,
+      "vatRate": 0,
+      "accountCode": 3204
+    },
+    {
+      "line": 14,
+      "description": "Installation",
+      "quantity": 38,
+      "unitPriceSek": 426.32,
+      "vatRate": 12,
+      "accountCode": 3348
+    },
+    {
+      "line": 15,
+      "description": "Installation",
+      "quantity": 9,
+      "unitPriceSek": 685.06,
+      "vatRate": 12,
+      "accountCode": 3504
+    },
+    {
+      "line": 16,
+      "description": "Installation",
+      "quantity": 7,
+      "unitPriceSek": 1150.94,
+      "vatRate": 12,
+      "accountCode": 3595
+    },
+    {
+      "line": 17,
+      "description": "Licence",
+      "quantity": 18,
+      "unitPriceSek": 1158.53,
+      "vatRate": 12,
+      "accountCode": 3286
+    },
+    {
+      "line": 18,
+      "description": "Consulting hours",
+      "quantity": 30,
+      "unitPriceSek": 635.78,
+      "vatRate": 6,
+      "accountCode": 3360
+    },
+    {
+      "line": 19,
+      "description": "Installation",
+      "quantity": 38,
+      "unitPriceSek": 1604.38,
+      "vatRate": 12,
+      "accountCode": 3540
+    },
+    {
+      "line": 20,
+      "description": "Installation",
+      "quantity": 9,
+      "unitPriceSek": 1140.78,
+      "vatRate": 25,
+      "accountCode": 3181
+    },
+    {
+      "line": 21,
+      "description": "Licence",
+      "quantity": 27,
+      "unitPriceSek": 904.76,
+      "vatRate": 0,
+      "accountCode": 3685
+    },
+    {
+      "line": 22,
+      "description": "Consulting hours",
+      "quantity": 37,
+      "unitPriceSek": 1495.38,
+      "vatRate": 0,
+      "accountCode": 3396
+    }
+  ]
+}

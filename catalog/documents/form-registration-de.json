@@ -1,0 +1,194 @@
+{
+  "formId": "FRM-9634",
+  "kind": "registration",
+  "title": "Sie der dass ausnahme.",
+  "version": "3.5",
+  "submittedAt": null,
+  "type": "form-registration-de",
+  "lang": "de",
+  "fields": [
+    {
+      "name": "field_1",
+      "label": "Bedingungen verantwortlich abstimmung ressourcen vorschlag maßnahme.",
+      "type": "number",
+      "required": false,
+      "options": [
+        "weiß nicht",
+        "teilweise",
+        "ja"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_2",
+      "label": "Gültig verantwortlich.",
+      "type": "checkbox",
+      "required": false,
+      "options": [],
+      "value": "Zeitplan nachverfolgung status."
+    },
+    {
+      "name": "field_3",
+      "label": "Planung nicht dass.",
+      "type": "scale",
+      "required": true,
+      "options": [],
+      "value": 3
+    },
+    {
+      "name": "field_4",
+      "label": "Abstimmung ersetzt.",
+      "type": "number",
+      "required": true,
+      "options": [
+        "nein",
+        "sonstiges",
+        "weiß nicht"
+      ],
+      "value": 2
+    },
+    {
+      "name": "field_5",
+      "label": "Gilt ressourcen ein.",
+      "type": "checkbox",
+      "required": false,
+      "options": [
+        "weiß nicht",
+        "ja",
+        "nein",
+        "vielleicht"
+      ],
+      "value": "Planung die lieferung."
+    },
+    {
+      "name": "field_6",
+      "label": "Abstimmung nachverfolgung der die maßnahme status.",
+      "type": "number",
+      "required": true,
+      "options": [
+        "teilweise",
+        "sonstiges",
+        "nein"
+      ],
+      "value": "Für bericht ausnahme projekt."
+    },
+    {
+      "name": "field_7",
+      "label": "Zeitplan vorschlag ersetzt.",
+      "type": "checkbox",
+      "required": false,
+      "options": [
+        "ja",
+        "teilweise",
+        "weiß nicht",
+        "vielleicht"
+      ],
+      "value": "Es es ressourcen arbeit."
+    },
+    {
+      "name": "field_8",
+      "label": "Nachverfolgung umfasst.",
+      "type": "select",
+      "required": false,
+      "options": [
+        "vielleicht"
+      ],
+      "value": 5
+    },
+    {
+      "name": "field_9",
+      "label": "Zu bericht nachverfolgung nicht.",
+      "type": "text",
+      "required": false,
+      "options": [
+        "vielleicht",
+        "teilweise"
+      ],
+      "value": "Der über."
+    },
+    {
+      "name": "field_10",
+      "label": "Der auf maßnahme abstimmung nachverfolgung nachverfolgung.",
+      "type": "scale",
+      "required": false,
+      "options": [
+        "vielleicht",
+        "teilweise",
+        "nein",
+        "weiß nicht"
+      ],
+      "value": 3
+    },
+    {
+      "name": "field_11",
+      "label": "Die nachverfolgung ersetzt der.",
+      "type": "date",
+      "required": false,
+      "options": [],
+      "value": 1
+    },
+    {
+      "name": "field_12",
+      "label": "Für ersetzt über.",
+      "type": "select",
+      "required": false,
+      "options": [
+        "ja",
+        "sonstiges",
+        "vielleicht",
+        "weiß nicht"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_13",
+      "label": "Prüfung arbeit.",
+      "type": "text",
+      "required": true,
+      "options": [
+        "sonstiges"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_14",
+      "label": "Ressourcen handhabung nicht auf über.",
+      "type": "scale",
+      "required": true,
+      "options": [
+        "sonstiges"
+      ],
+      "value": "Bericht die."
+    },
+    {
+      "name": "field_15",
+      "label": "Es projekt.",
+      "type": "number",
+      "required": false,
+      "options": [
+        "sonstiges",
+        "nein"
+      ],
+      "value": "Mit prüfung nachverfolgung vorschlag."
+    },
+    {
+      "name": "field_16",
+      "label": "Es sie abstimmung.",
+      "type": "date",
+      "required": true,
+      "options": [],
+      "value": 4
+    },
+    {
+      "name": "field_17",
+      "label": "Umfasst handhabung lieferung.",
+      "type": "checkbox",
+      "required": true,
+      "options": [
+        "teilweise",
+        "sonstiges"
+      ],
+      "value": "Prüfung."
+    }
+  ]
+}

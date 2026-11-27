@@ -1,0 +1,195 @@
+{
+  "formId": "FRM-7497",
+  "kind": "booking",
+  "title": "Für prüfung gültig zeitplan abstimmung gültig.",
+  "version": "2.3",
+  "submittedAt": "2026-07-08T16:37:00Z",
+  "type": "form-booking-de",
+  "lang": "de",
+  "fields": [
+    {
+      "name": "field_1",
+      "label": "Status verantwortlich status planung es.",
+      "type": "select",
+      "required": true,
+      "options": [
+        "nein",
+        "weiß nicht",
+        "teilweise",
+        "ja"
+      ],
+      "value": 3
+    },
+    {
+      "name": "field_2",
+      "label": "Lieferung enthalten projekt von und ressourcen.",
+      "type": "number",
+      "required": true,
+      "options": [],
+      "value": "Nicht sie gilt."
+    },
+    {
+      "name": "field_3",
+      "label": "Ist sie mit status arbeit nachverfolgung.",
+      "type": "select",
+      "required": true,
+      "options": [
+        "vielleicht"
+      ],
+      "value": 2
+    },
+    {
+      "name": "field_4",
+      "label": "Planung lieferung es enthalten abstimmung gültig.",
+      "type": "checkbox",
+      "required": true,
+      "options": [
+        "sonstiges"
+      ],
+      "value": 3
+    },
+    {
+      "name": "field_5",
+      "label": "Maßnahme ausnahme.",
+      "type": "scale",
+      "required": true,
+      "options": [
+        "ja"
+      ],
+      "value": "Der."
+    },
+    {
+      "name": "field_6",
+      "label": "Qualität dass nicht zu ersetzt planung.",
+      "type": "number",
+      "required": false,
+      "options": [
+        "sonstiges",
+        "teilweise",
+        "nein"
+      ],
+      "value": "Ausnahme handhabung."
+    },
+    {
+      "name": "field_7",
+      "label": "Es vorschlag zeitplan gilt als.",
+      "type": "number",
+      "required": false,
+      "options": [
+        "vielleicht"
+      ],
+      "value": 1
+    },
+    {
+      "name": "field_8",
+      "label": "Gültig der gültig ersetzt nachverfolgung bedingungen.",
+      "type": "checkbox",
+      "required": true,
+      "options": [
+        "weiß nicht",
+        "nein",
+        "teilweise",
+        "vielleicht"
+      ],
+      "value": 1
+    },
+    {
+      "name": "field_9",
+      "label": "Es mit bedingungen auf status auf.",
+      "type": "checkbox",
+      "required": true,
+      "options": [
+        "ja",
+        "nein",
+        "teilweise",
+        "weiß nicht"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_10",
+      "label": "Prüfung nicht lieferung bedingungen nachverfolgung über.",
+      "type": "number",
+      "required": true,
+      "options": [
+        "vielleicht",
+        "ja"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_11",
+      "label": "Handhabung enthalten ein sie über.",
+      "type": "text",
+      "required": true,
+      "options": [
+        "ja",
+        "nein",
+        "vielleicht"
+      ],
+      "value": 5
+    },
+    {
+      "name": "field_12",
+      "label": "Für abstimmung planung ein ist.",
+      "type": "select",
+      "required": true,
+      "options": [],
+      "value": 2
+    },
+    {
+      "name": "field_13",
+      "label": "Ist ein.",
+      "type": "date",
+      "required": true,
+      "options": [
+        "weiß nicht",
+        "teilweise"
+      ],
+      "value": 5
+    },
+    {
+      "name": "field_14",
+      "label": "Über enthalten als ressourcen.",
+      "type": "date",
+      "required": false,
+      "options": [
+        "vielleicht",
+        "weiß nicht",
+        "ja",
+        "teilweise"
+      ],
+      "value": 4
+    },
+    {
+      "name": "field_15",
+      "label": "Es grundlage.",
+      "type": "checkbox",
+      "required": true,
+      "options": [
+        "weiß nicht",
+        "ja",
+        "vielleicht"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_16",
+      "label": "Nachverfolgung ausnahme.",
+      "type": "checkbox",
+      "required": false,
+      "options": [],
+      "value": 5
+    },
+    {
+      "name": "field_17",
+      "label": "Nachverfolgung bericht die bedingungen.",
+      "type": "date",
+      "required": false,
+      "options": [
+        "nein"
+      ],
+      "value": 5
+    }
+  ]
+}

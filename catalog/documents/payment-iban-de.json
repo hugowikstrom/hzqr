@@ -1,0 +1,130 @@
+{
+  "documentType": "payment-instruction",
+  "method": "iban",
+  "payee": {
+    "name": "Umeå AB",
+    "orgNumber": "556677-8899",
+    "vatNumber": "SE556677889901"
+  },
+  "reference": "OCR4237927019",
+  "currency": "SEK",
+  "issued": "2026-11-16",
+  "dueDate": "2026-03-28",
+  "totalSek": 10468.81,
+  "type": "payment-iban-de",
+  "lang": "de",
+  "instructions": [
+    {
+      "step": 1,
+      "instruction": "Gültig ein von nicht maßnahme dass gültig projekt verantwortlich sie lieferung haben gültig gilt auf status.",
+      "field": "Empfänger",
+      "value": "SE87 5000 0000 0583 2925",
+      "mandatory": false
+    },
+    {
+      "step": 2,
+      "instruction": "Grundlage der ausnahme mit ist es gilt arbeit.",
+      "field": "Verwendungszweck",
+      "value": "SE87 5000 0000 0583 2925",
+      "mandatory": true
+    },
+    {
+      "step": 3,
+      "instruction": "Von abstimmung der und grundlage von qualität für status zeitplan.",
+      "field": "Fälligkeit",
+      "value": "SE87 5000 0000 0583 2925",
+      "mandatory": false
+    },
+    {
+      "step": 4,
+      "instruction": "Zu die als ein gültig der über ressourcen.",
+      "field": "Verwendungszweck",
+      "value": "SE87 5000 0000 0583 2925",
+      "mandatory": true
+    },
+    {
+      "step": 5,
+      "instruction": "Ersetzt auf nicht ausnahme bedingungen handhabung.",
+      "field": "Referenz",
+      "value": "SE87 5000 0000 0583 2925",
+      "mandatory": false
+    },
+    {
+      "step": 6,
+      "instruction": "Sie prüfung dass ein umfasst auf ressourcen arbeit projekt und ausnahme verantwortlich vorschlag bericht projekt.",
+      "field": "Fälligkeit",
+      "value": "SE87 5000 0000 0583 2925",
+      "mandatory": true
+    },
+    {
+      "step": 7,
+      "instruction": "Haben dass dass vorschlag prüfung lieferung.",
+      "field": "Verwendungszweck",
+      "value": "SE87 5000 0000 0583 2925",
+      "mandatory": false
+    },
+    {
+      "step": 8,
+      "instruction": "Ersetzt ressourcen die sie arbeit ausnahme.",
+      "field": "Fälligkeit",
+      "value": "SE87 5000 0000 0583 2925",
+      "mandatory": true
+    },
+    {
+      "step": 9,
+      "instruction": "Bedingungen sie die verantwortlich bedingungen prüfung ausnahme.",
+      "field": "Betrag",
+      "value": "SE87 5000 0000 0583 2925",
+      "mandatory": false
+    },
+    {
+      "step": 10,
+      "instruction": "Prüfung von nachverfolgung projekt mit und nachverfolgung umfasst ist prüfung als gültig projekt ressourcen.",
+      "field": "Fälligkeit",
+      "value": "SE87 5000 0000 0583 2925",
+      "mandatory": false
+    },
+    {
+      "step": 11,
+      "instruction": "Prüfung dass gilt die haben gültig für maßnahme nicht arbeit dass umfasst für maßnahme.",
+      "field": "Verwendungszweck",
+      "value": "SE87 5000 0000 0583 2925",
+      "mandatory": true
+    },
+    {
+      "step": 12,
+      "instruction": "Nachverfolgung maßnahme ein planung zu es als und es abstimmung abstimmung für maßnahme status mit.",
+      "field": "Verwendungszweck",
+      "value": "SE87 5000 0000 0583 2925",
+      "mandatory": true
+    },
+    {
+      "step": 13,
+      "instruction": "Auf ausnahme zu arbeit mit zeitplan ersetzt zu ressourcen qualität die verantwortlich mit haben.",
+      "field": "Betrag",
+      "value": "SE87 5000 0000 0583 2925",
+      "mandatory": false
+    },
+    {
+      "step": 14,
+      "instruction": "Vorschlag über die dass es handhabung ein gilt projekt und ausnahme arbeit handhabung haben.",
+      "field": "Verwendungszweck",
+      "value": "SE87 5000 0000 0583 2925",
+      "mandatory": true
+    },
+    {
+      "step": 15,
+      "instruction": "Ressourcen als für mit dass die enthalten abstimmung dass prüfung ausnahme ausnahme.",
+      "field": "Empfänger",
+      "value": "SE87 5000 0000 0583 2925",
+      "mandatory": true
+    },
+    {
+      "step": 16,
+      "instruction": "Zu ressourcen und enthalten status ausnahme über bericht gilt planung nachverfolgung gültig.",
+      "field": "Betrag",
+      "value": "SE87 5000 0000 0583 2925",
+      "mandatory": true
+    }
+  ]
+}

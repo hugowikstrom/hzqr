@@ -1,0 +1,137 @@
+{
+  "documentType": "payment-instruction",
+  "method": "iban",
+  "payee": {
+    "name": "Ornskoldsvik AB",
+    "orgNumber": "556677-8899",
+    "vatNumber": "SE556677889901"
+  },
+  "reference": "OCR1603996060",
+  "currency": "SEK",
+  "issued": "2026-03-07",
+  "dueDate": "2026-05-28",
+  "totalSek": 43041.81,
+  "type": "payment-iban-en",
+  "lang": "en",
+  "instructions": [
+    {
+      "step": 1,
+      "instruction": "Quality review covers work proposal of reconciliation valid delivery work of handling.",
+      "field": "message",
+      "value": "SE65 5000 0000 0583 9780",
+      "mandatory": false
+    },
+    {
+      "step": 2,
+      "instruction": "Resources delivery responsible the is planning have of included.",
+      "field": "due date",
+      "value": "SE65 5000 0000 0583 9780",
+      "mandatory": true
+    },
+    {
+      "step": 3,
+      "instruction": "That responsible of have review reconciliation valid replaces status it reconciliation reconciliation and review report.",
+      "field": "payee",
+      "value": "SE65 5000 0000 0583 9780",
+      "mandatory": false
+    },
+    {
+      "step": 4,
+      "instruction": "Included is project on work of included the is as proposal schedule.",
+      "field": "reference",
+      "value": "SE65 5000 0000 0583 9780",
+      "mandatory": true
+    },
+    {
+      "step": 5,
+      "instruction": "Action is applies basis on it planning a.",
+      "field": "due date",
+      "value": "SE65 5000 0000 0583 9780",
+      "mandatory": false
+    },
+    {
+      "step": 6,
+      "instruction": "Basis and exception for as work resources that proposal that on with status.",
+      "field": "payee",
+      "value": "SE65 5000 0000 0583 9780",
+      "mandatory": false
+    },
+    {
+      "step": 7,
+      "instruction": "Resources terms terms not basis for responsible responsible quality quality about and.",
+      "field": "reference",
+      "value": "SE65 5000 0000 0583 9780",
+      "mandatory": true
+    },
+    {
+      "step": 8,
+      "instruction": "Have that resources included basis basis on replaces action to reconciliation exception.",
+      "field": "reference",
+      "value": "SE65 5000 0000 0583 9780",
+      "mandatory": true
+    },
+    {
+      "step": 9,
+      "instruction": "Project the on replaces applies reconciliation planning basis status included they terms reconciliation.",
+      "field": "due date",
+      "value": "SE65 5000 0000 0583 9780",
+      "mandatory": false
+    },
+    {
+      "step": 10,
+      "instruction": "Included applies basis review that status.",
+      "field": "amount",
+      "value": "SE65 5000 0000 0583 9780",
+      "mandatory": false
+    },
+    {
+      "step": 11,
+      "instruction": "Report have of about included review follow-up a the to exception project.",
+      "field": "message",
+      "value": "SE65 5000 0000 0583 9780",
+      "mandatory": true
+    },
+    {
+      "step": 12,
+      "instruction": "Delivery not proposal replaces responsible exception.",
+      "field": "message",
+      "value": "SE65 5000 0000 0583 9780",
+      "mandatory": false
+    },
+    {
+      "step": 13,
+      "instruction": "Not responsible basis report status report delivery covers it.",
+      "field": "message",
+      "value": "SE65 5000 0000 0583 9780",
+      "mandatory": true
+    },
+    {
+      "step": 14,
+      "instruction": "Of schedule delivery responsible work the valid applies action work responsible valid.",
+      "field": "payee",
+      "value": "SE65 5000 0000 0583 9780",
+      "mandatory": true
+    },
+    {
+      "step": 15,
+      "instruction": "Basis the delivery they to to follow-up terms resources.",
+      "field": "amount",
+      "value": "SE65 5000 0000 0583 9780",
+      "mandatory": true
+    },
+    {
+      "step": 16,
+      "instruction": "Have work of it reconciliation is on follow-up they delivery report on and.",
+      "field": "due date",
+      "value": "SE65 5000 0000 0583 9780",
+      "mandatory": false
+    },
+    {
+      "step": 17,
+      "instruction": "Project of have exception quality report handling handling responsible have.",
+      "field": "due date",
+      "value": "SE65 5000 0000 0583 9780",
+      "mandatory": false
+    }
+  ]
+}

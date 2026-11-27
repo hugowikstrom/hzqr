@@ -1,0 +1,180 @@
+{
+  "listName": "supplier",
+  "owner": "Éric Robert",
+  "updated": "2026-07-12",
+  "type": "contact-supplier-fr",
+  "lang": "fr",
+  "contacts": [
+    {
+      "id": 2000,
+      "name": "Sara Martin",
+      "role": "Technique",
+      "email": "user0@example.fr",
+      "phone": "+4671-438 33 17",
+      "city": "Härnösand",
+      "preferred": true
+    },
+    {
+      "id": 2001,
+      "name": "Olivier Thomas",
+      "role": "Finances",
+      "email": "user1@example.fr",
+      "phone": "+4674-498 77 68",
+      "city": "Luleå",
+      "preferred": true
+    },
+    {
+      "id": 2002,
+      "name": "Pierre Durand",
+      "role": "Finances",
+      "email": "user2@example.fr",
+      "phone": "+4679-993 42 69",
+      "city": "Skellefteå",
+      "preferred": true
+    },
+    {
+      "id": 2003,
+      "name": "Gustave Thomas",
+      "role": "Direction",
+      "email": "user3@example.fr",
+      "phone": "+4676-253 31 93",
+      "city": "Kramfors",
+      "preferred": false
+    },
+    {
+      "id": 2004,
+      "name": "Hélène Robert",
+      "role": "Direction",
+      "email": "user4@example.fr",
+      "phone": "+4671-633 51 59",
+      "city": "Östersund",
+      "preferred": false
+    },
+    {
+      "id": 2005,
+      "name": "Hélène Thomas",
+      "role": "Finances",
+      "email": "user5@example.fr",
+      "phone": "+4670-430 91 86",
+      "city": "Sollefteå",
+      "preferred": false
+    },
+    {
+      "id": 2006,
+      "name": "Karine Martin",
+      "role": "Finances",
+      "email": "user6@example.fr",
+      "phone": "+4673-527 83 68",
+      "city": "Örnsköldsvik",
+      "preferred": false
+    },
+    {
+      "id": 2007,
+      "name": "Pierre Martin",
+      "role": "Finances",
+      "email": "user7@example.fr",
+      "phone": "+4676-976 18 19",
+      "city": "Sollefteå",
+      "preferred": false
+    },
+    {
+      "id": 2008,
+      "name": "Jean Robert",
+      "role": "Astreinte",
+      "email": "user8@example.fr",
+      "phone": "+4672-758 80 80",
+      "city": "Sundsvall",
+      "preferred": false
+    },
+    {
+      "id": 2009,
+      "name": "Marie Leroy",
+      "role": "Astreinte",
+      "email": "user9@example.fr",
+      "phone": "+4670-354 76 91",
+      "city": "Sollefteå",
+      "preferred": true
+    },
+    {
+      "id": 2010,
+      "name": "Jean Thomas",
+      "role": "Finances",
+      "email": "user10@example.fr",
+      "phone": "+4672-472 64 18",
+      "city": "Luleå",
+      "preferred": false
+    },
+    {
+      "id": 2011,
+      "name": "Karine Andersson",
+      "role": "Direction",
+      "email": "user11@example.fr",
+      "phone": "+4671-645 95 52",
+      "city": "Timrå",
+      "preferred": true
+    },
+    {
+      "id": 2012,
+      "name": "Gustave Petit",
+      "role": "Finances",
+      "email": "user12@example.fr",
+      "phone": "+4671-817 46 51",
+      "city": "Skellefteå",
+      "preferred": true
+    },
+    {
+      "id": 2013,
+      "name": "Olivier Bernard",
+      "role": "Direction",
+      "email": "user13@example.fr",
+      "phone": "+4676-875 54 44",
+      "city": "Sundsvall",
+      "preferred": false
+    },
+    {
+      "id": 2014,
+      "name": "Ingrid Petit",
+      "role": "Technique",
+      "email": "user14@example.fr",
+      "phone": "+4677-511 98 60",
+      "city": "Härnösand",
+      "preferred": false
+    },
+    {
+      "id": 2015,
+      "name": "Nicolas Thomas",
+      "role": "Astreinte",
+      "email": "user15@example.fr",
+      "phone": "+4672-844 65 16",
+      "city": "Luleå",
+      "preferred": true
+    },
+    {
+      "id": 2016,
+      "name": "Nicolas Andersson",
+      "role": "Technique",
+      "email": "user16@example.fr",
+      "phone": "+4671-592 49 61",
+      "city": "Östersund",
+      "preferred": true
+    },
+    {
+      "id": 2017,
+      "name": "Sara Leroy",
+      "role": "Direction",
+      "email": "user17@example.fr",
+      "phone": "+4679-942 63 38",
+      "city": "Sundsvall",
+      "preferred": true
+    },
+    {
+      "id": 2018,
+      "name": "Axel Moreau",
+      "role": "Assistance",
+      "email": "user18@example.fr",
+      "phone": "+4679-910 23 52",
+      "city": "Luleå",
+      "preferred": false
+    }
+  ]
+}

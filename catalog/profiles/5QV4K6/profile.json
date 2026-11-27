@@ -1,0 +1,94 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "5QV4K6",
+  "typ": "catalog-clearance-fr",
+  "namn": "catalog-clearance-fr",
+  "beskrivning": "Catalogue type catalog-clearance-fr",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "catalogue",
+        "typ": "str"
+      },
+      {
+        "namn": "currency",
+        "typ": "enum",
+        "tabell": [
+          "SEK"
+        ]
+      },
+      {
+        "namn": "published",
+        "typ": "str"
+      },
+      {
+        "namn": "validUntil",
+        "typ": "str"
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "catalog-clearance-fr"
+        ]
+      },
+      {
+        "namn": "lang",
+        "typ": "enum",
+        "tabell": [
+          "fr"
+        ]
+      },
+      {
+        "namn": "products",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "sku",
+            "typ": "monster",
+            "monster": "ART-{tal}"
+          },
+          {
+            "namn": "name",
+            "typ": "str"
+          },
+          {
+            "namn": "priceSek",
+            "typ": "decimal2"
+          },
+          {
+            "namn": "inStock",
+            "typ": "bool"
+          },
+          {
+            "namn": "description",
+            "typ": "str"
+          },
+          {
+            "namn": "weightKg",
+            "typ": "decimal2"
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 10880
+    }
+  ],
+  "matt": {
+    "halletByte": 4038,
+    "kanonByte": 538,
+    "utanOrdbokByte": 874,
+    "originalByte": 3204
+  },
+  "skapad": "2026-11-27"
+}

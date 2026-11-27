@@ -1,0 +1,202 @@
+{
+  "invoiceNumber": "INV-2026-8615",
+  "kind": "selfbilling",
+  "issued": "2026-08-02",
+  "due": "2026-07-12",
+  "seller": {
+    "name": "Sollefteå AB",
+    "orgNumber": "556677-8899",
+    "address": {
+      "street": "Rue du Pont Neuf 18",
+      "city": "Sollefteå"
+    }
+  },
+  "buyer": {
+    "name": "Éric Leroy",
+    "address": {
+      "street": "Rue de la Baie 38",
+      "city": "Sundsvall"
+    }
+  },
+  "paymentTermsDays": 10,
+  "type": "invoice-selfbilling-fr",
+  "lang": "fr",
+  "lines": [
+    {
+      "line": 1,
+      "description": "Heures de conseil",
+      "quantity": 3,
+      "unitPriceSek": 942.94,
+      "vatRate": 25,
+      "accountCode": 3543
+    },
+    {
+      "line": 2,
+      "description": "Assistance",
+      "quantity": 19,
+      "unitPriceSek": 283.55,
+      "vatRate": 12,
+      "accountCode": 3570
+    },
+    {
+      "line": 3,
+      "description": "Licence",
+      "quantity": 38,
+      "unitPriceSek": 1517.7,
+      "vatRate": 6,
+      "accountCode": 3521
+    },
+    {
+      "line": 4,
+      "description": "Assistance",
+      "quantity": 10,
+      "unitPriceSek": 630.11,
+      "vatRate": 25,
+      "accountCode": 3679
+    },
+    {
+      "line": 5,
+      "description": "Assistance",
+      "quantity": 29,
+      "unitPriceSek": 1483.28,
+      "vatRate": 0,
+      "accountCode": 3778
+    },
+    {
+      "line": 6,
+      "description": "Heures de conseil",
+      "quantity": 28,
+      "unitPriceSek": 1008.05,
+      "vatRate": 25,
+      "accountCode": 3009
+    },
+    {
+      "line": 7,
+      "description": "Formation",
+      "quantity": 5,
+      "unitPriceSek": 899.2,
+      "vatRate": 6,
+      "accountCode": 3423
+    },
+    {
+      "line": 8,
+      "description": "Heures de conseil",
+      "quantity": 14,
+      "unitPriceSek": 1149.52,
+      "vatRate": 25,
+      "accountCode": 3521
+    },
+    {
+      "line": 9,
+      "description": "Assistance",
+      "quantity": 12,
+      "unitPriceSek": 483.58,
+      "vatRate": 6,
+      "accountCode": 3590
+    },
+    {
+      "line": 10,
+      "description": "Installation",
+      "quantity": 24,
+      "unitPriceSek": 1467.43,
+      "vatRate": 12,
+      "accountCode": 3225
+    },
+    {
+      "line": 11,
+      "description": "Licence",
+      "quantity": 31,
+      "unitPriceSek": 1138.95,
+      "vatRate": 6,
+      "accountCode": 3097
+    },
+    {
+      "line": 12,
+      "description": "Heures de conseil",
+      "quantity": 3,
+      "unitPriceSek": 1783.05,
+      "vatRate": 25,
+      "accountCode": 3996
+    },
+    {
+      "line": 13,
+      "description": "Licence",
+      "quantity": 24,
+      "unitPriceSek": 420.35,
+      "vatRate": 25,
+      "accountCode": 3908
+    },
+    {
+      "line": 14,
+      "description": "Installation",
+      "quantity": 9,
+      "unitPriceSek": 1152.97,
+      "vatRate": 6,
+      "accountCode": 3121
+    },
+    {
+      "line": 15,
+      "description": "Formation",
+      "quantity": 32,
+      "unitPriceSek": 928.35,
+      "vatRate": 12,
+      "accountCode": 3238
+    },
+    {
+      "line": 16,
+      "description": "Formation",
+      "quantity": 20,
+      "unitPriceSek": 1746.64,
+      "vatRate": 6,
+      "accountCode": 3948
+    },
+    {
+      "line": 17,
+      "description": "Licence",
+      "quantity": 4,
+      "unitPriceSek": 1548.9,
+      "vatRate": 6,
+      "accountCode": 3334
+    },
+    {
+      "line": 18,
+      "description": "Assistance",
+      "quantity": 11,
+      "unitPriceSek": 1190.86,
+      "vatRate": 25,
+      "accountCode": 3375
+    },
+    {
+      "line": 19,
+      "description": "Assistance",
+      "quantity": 19,
+      "unitPriceSek": 442.57,
+      "vatRate": 6,
+      "accountCode": 3551
+    },
+    {
+      "line": 20,
+      "description": "Licence",
+      "quantity": 15,
+      "unitPriceSek": 1457.42,
+      "vatRate": 12,
+      "accountCode": 3470
+    },
+    {
+      "line": 21,
+      "description": "Formation",
+      "quantity": 37,
+      "unitPriceSek": 873.87,
+      "vatRate": 12,
+      "accountCode": 3475
+    },
+    {
+      "line": 22,
+      "description": "Licence",
+      "quantity": 28,
+      "unitPriceSek": 855.94,
+      "vatRate": 0,
+      "accountCode": 3741
+    }
+  ]
+}

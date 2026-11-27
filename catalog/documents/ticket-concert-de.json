@@ -1,0 +1,186 @@
+{
+  "ticketId": "TKT-263081",
+  "kind": "concert",
+  "holder": {
+    "name": "Sara Wagner",
+    "birthYear": 1982
+  },
+  "issued": "2026-01-05T02:00:00Z",
+  "validUntil": "2027-07-01T10:34:00Z",
+  "priceSek": 426.31,
+  "transferable": true,
+  "type": "ticket-concert-de",
+  "lang": "de",
+  "segments": [
+    {
+      "leg": 1,
+      "from": "Härnösand",
+      "to": "Timrå",
+      "departure": "2026-10-28T22:39:00Z",
+      "arrival": "2026-04-04T11:08:00Z",
+      "seat": "34F",
+      "label": "Ankunft",
+      "gate": "B"
+    },
+    {
+      "leg": 2,
+      "from": "Härnösand",
+      "to": "Umeå",
+      "departure": "2026-04-23T12:36:00Z",
+      "arrival": "2026-08-03T04:10:00Z",
+      "seat": "19F",
+      "label": "Wagen",
+      "gate": null
+    },
+    {
+      "leg": 3,
+      "from": "Östersund",
+      "to": "Örnsköldsvik",
+      "departure": "2026-08-24T02:20:00Z",
+      "arrival": "2026-09-16T23:27:00Z",
+      "seat": "28B",
+      "label": "Abfahrt",
+      "gate": null
+    },
+    {
+      "leg": 4,
+      "from": "Östersund",
+      "to": "Kramfors",
+      "departure": "2026-05-19T02:53:00Z",
+      "arrival": "2026-02-08T15:56:00Z",
+      "seat": "8B",
+      "label": "Einstieg",
+      "gate": "A"
+    },
+    {
+      "leg": 5,
+      "from": "Timrå",
+      "to": "Sollefteå",
+      "departure": "2026-10-09T12:12:00Z",
+      "arrival": "2026-07-11T13:45:00Z",
+      "seat": "28D",
+      "label": "Einstieg",
+      "gate": "A"
+    },
+    {
+      "leg": 6,
+      "from": "Sollefteå",
+      "to": "Timrå",
+      "departure": "2026-02-23T20:10:00Z",
+      "arrival": "2026-12-17T08:01:00Z",
+      "seat": "33B",
+      "label": "Einstieg",
+      "gate": "C"
+    },
+    {
+      "leg": 7,
+      "from": "Härnösand",
+      "to": "Timrå",
+      "departure": "2026-04-13T21:22:00Z",
+      "arrival": "2026-11-23T06:45:00Z",
+      "seat": "2E",
+      "label": "Einstieg",
+      "gate": null
+    },
+    {
+      "leg": 8,
+      "from": "Härnösand",
+      "to": "Umeå",
+      "departure": "2026-09-12T08:52:00Z",
+      "arrival": "2026-07-25T09:10:00Z",
+      "seat": "18D",
+      "label": "Einstieg",
+      "gate": null
+    },
+    {
+      "leg": 9,
+      "from": "Sundsvall",
+      "to": "Östersund",
+      "departure": "2026-01-04T17:12:00Z",
+      "arrival": "2026-11-12T08:58:00Z",
+      "seat": "24D",
+      "label": "Ankunft",
+      "gate": null
+    },
+    {
+      "leg": 10,
+      "from": "Luleå",
+      "to": "Kramfors",
+      "departure": "2026-08-18T19:57:00Z",
+      "arrival": "2026-03-15T02:58:00Z",
+      "seat": "7E",
+      "label": "Bahnsteig",
+      "gate": "C"
+    },
+    {
+      "leg": 11,
+      "from": "Umeå",
+      "to": "Sundsvall",
+      "departure": "2026-12-25T23:42:00Z",
+      "arrival": "2026-02-19T04:13:00Z",
+      "seat": "19D",
+      "label": "Einstieg",
+      "gate": "B"
+    },
+    {
+      "leg": 12,
+      "from": "Luleå",
+      "to": "Sollefteå",
+      "departure": "2026-10-09T12:05:00Z",
+      "arrival": "2026-09-12T06:11:00Z",
+      "seat": "2D",
+      "label": "Bahnsteig",
+      "gate": "B"
+    },
+    {
+      "leg": 13,
+      "from": "Umeå",
+      "to": "Sundsvall",
+      "departure": "2026-11-21T22:49:00Z",
+      "arrival": "2026-02-16T13:11:00Z",
+      "seat": "12C",
+      "label": "Ankunft",
+      "gate": null
+    },
+    {
+      "leg": 14,
+      "from": "Sundsvall",
+      "to": "Östersund",
+      "departure": "2026-04-26T12:16:00Z",
+      "arrival": "2026-04-01T08:10:00Z",
+      "seat": "29A",
+      "label": "Sitzplatz",
+      "gate": "B"
+    },
+    {
+      "leg": 15,
+      "from": "Sundsvall",
+      "to": "Luleå",
+      "departure": "2026-10-16T16:39:00Z",
+      "arrival": "2026-08-14T18:04:00Z",
+      "seat": "29E",
+      "label": "Ankunft",
+      "gate": "A"
+    },
+    {
+      "leg": 16,
+      "from": "Östersund",
+      "to": "Kramfors",
+      "departure": "2026-12-18T19:56:00Z",
+      "arrival": "2026-09-07T07:09:00Z",
+      "seat": "22B",
+      "label": "Sitzplatz",
+      "gate": null
+    },
+    {
+      "leg": 17,
+      "from": "Kramfors",
+      "to": "Örnsköldsvik",
+      "departure": "2026-06-11T00:55:00Z",
+      "arrival": "2026-04-02T15:20:00Z",
+      "seat": "6E",
+      "label": "Einstieg",
+      "gate": "B"
+    }
+  ]
+}

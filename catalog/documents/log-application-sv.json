@@ -1,0 +1,145 @@
+{
+  "source": "application",
+  "host": "node-01",
+  "from": "2026-06-20T19:33:00Z",
+  "to": "2026-09-10T16:19:00Z",
+  "type": "log-application-sv",
+  "lang": "sv",
+  "entries": [
+    {
+      "ts": "2026-06-24T11:41:00Z",
+      "level": "DEBUG",
+      "event": "radering",
+      "actor": "Astrid Gustafsson",
+      "message": "Ersätter arbete åtgärd status leverans och och.",
+      "durationMs": 349,
+      "correlationId": "843404f2fa364bb7"
+    },
+    {
+      "ts": "2026-10-06T19:20:00Z",
+      "level": "ERROR",
+      "event": "fel",
+      "actor": "Anna Karlsson",
+      "message": "Underlag har inte undantag gäller åtgärd underlag för.",
+      "durationMs": 562,
+      "correlationId": "91d8d4d6da218e4e"
+    },
+    {
+      "ts": "2026-03-21T14:18:00Z",
+      "level": "INFO",
+      "event": "omstart",
+      "actor": "Karin Johansson",
+      "message": "Tidplan ingår arbete avstämning underlag arbete kvalitet inte kvalitet gäller.",
+      "durationMs": 1445,
+      "correlationId": "a290167b21420bac"
+    },
+    {
+      "ts": "2026-05-17T15:46:00Z",
+      "level": "WARN",
+      "event": "ändring",
+      "actor": "Astrid Nilsson",
+      "message": "Underlag att som omfattar underlag planering har.",
+      "durationMs": 1122,
+      "correlationId": "2aaf47fb183f79f5"
+    },
+    {
+      "ts": "2026-12-28T09:03:00Z",
+      "level": "DEBUG",
+      "event": "fel",
+      "actor": "Johan Gustafsson",
+      "message": "Som för status omfattar leverans har det.",
+      "durationMs": 171,
+      "correlationId": "f13764f49bf1ad47"
+    },
+    {
+      "ts": "2026-04-16T10:04:00Z",
+      "level": "INFO",
+      "event": "radering",
+      "actor": "Maria Svensson",
+      "message": "En om för gäller ersätter.",
+      "durationMs": 1104,
+      "correlationId": "177bc0d8c7eb35d3"
+    },
+    {
+      "ts": "2026-01-05T02:44:00Z",
+      "level": "WARN",
+      "event": "inloggning",
+      "actor": "Gustav Olsson",
+      "message": "Rapport förvaring förvaring rapport resurser.",
+      "durationMs": 1324,
+      "correlationId": "671fe03af6eab2e7"
+    },
+    {
+      "ts": "2026-02-24T10:54:00Z",
+      "level": "INFO",
+      "event": "ändring",
+      "actor": "Erik Karlsson",
+      "message": "Avstämning gäller en planering med för.",
+      "durationMs": 1000,
+      "correlationId": "917cb663cfec97d6"
+    },
+    {
+      "ts": "2026-06-23T05:33:00Z",
+      "level": "WARN",
+      "event": "radering",
+      "actor": "Per Larsson",
+      "message": "Uppföljning ersätter granskning hantering och.",
+      "durationMs": 2189,
+      "correlationId": "57c5a949ff82c9ac"
+    },
+    {
+      "ts": "2026-06-11T20:07:00Z",
+      "level": "INFO",
+      "event": "inloggning",
+      "actor": "Olof Eriksson",
+      "message": "Omfattar av underlag inte hantering projekt hantering ansvarig.",
+      "durationMs": 1445,
+      "correlationId": "ad6b459bafeb3e25"
+    },
+    {
+      "ts": "2026-02-14T18:15:00Z",
+      "level": "INFO",
+      "event": "ändring",
+      "actor": "Gustav Johansson",
+      "message": "Ersätter planering planering förvaring av.",
+      "durationMs": 729,
+      "correlationId": "07ac6d3605c16a8f"
+    },
+    {
+      "ts": "2026-04-04T23:59:00Z",
+      "level": "WARN",
+      "event": "omstart",
+      "actor": "Elin Eriksson",
+      "message": "Den att uppföljning hantering avstämning granskning har leverans.",
+      "durationMs": 611,
+      "correlationId": "64907dc61acb2103"
+    },
+    {
+      "ts": "2026-08-12T08:17:00Z",
+      "level": "INFO",
+      "event": "fel",
+      "actor": "Gustav Persson",
+      "message": "Och med undantag av är har med.",
+      "durationMs": 1621,
+      "correlationId": "e80b7e47abb5f5c3"
+    },
+    {
+      "ts": "2026-09-16T23:52:00Z",
+      "level": "DEBUG",
+      "event": "radering",
+      "actor": "Maria Karlsson",
+      "message": "Hantering ansvarig rapport är uppföljning omfattar som och.",
+      "durationMs": 393,
+      "correlationId": "8c07d06e4c3a743c"
+    },
+    {
+      "ts": "2026-11-23T16:28:00Z",
+      "level": "INFO",
+      "event": "ändring",
+      "actor": "Anna Nilsson",
+      "message": "Den inte för planering är det status granskning planering.",
+      "durationMs": 813,
+      "correlationId": "7996ca27d6d49e2b"
+    }
+  ]
+}

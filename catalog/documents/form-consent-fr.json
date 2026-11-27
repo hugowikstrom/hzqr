@@ -1,0 +1,201 @@
+{
+  "formId": "FRM-7660",
+  "kind": "consent",
+  "title": "Est un et pas valide le mesure.",
+  "version": "1.2",
+  "submittedAt": "2026-07-08T03:49:00Z",
+  "type": "form-consent-fr",
+  "lang": "fr",
+  "fields": [
+    {
+      "name": "field_1",
+      "label": "Livraison de et.",
+      "type": "text",
+      "required": false,
+      "options": [
+        "oui",
+        "autre",
+        "peut-être",
+        "en partie"
+      ],
+      "value": 3
+    },
+    {
+      "name": "field_2",
+      "label": "Ont un rapprochement un de.",
+      "type": "select",
+      "required": true,
+      "options": [
+        "oui",
+        "non",
+        "autre"
+      ],
+      "value": "Base."
+    },
+    {
+      "name": "field_3",
+      "label": "Et livraison avec.",
+      "type": "text",
+      "required": false,
+      "options": [
+        "en partie",
+        "ne sait pas"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_4",
+      "label": "Ils responsable ils de.",
+      "type": "date",
+      "required": true,
+      "options": [
+        "autre",
+        "non"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_5",
+      "label": "Il sur applique proposition que.",
+      "type": "number",
+      "required": false,
+      "options": [
+        "oui",
+        "ne sait pas",
+        "autre",
+        "non"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_6",
+      "label": "Rapport planification ressources valide statut valide.",
+      "type": "text",
+      "required": true,
+      "options": [],
+      "value": null
+    },
+    {
+      "name": "field_7",
+      "label": "Que il base inclus le.",
+      "type": "number",
+      "required": true,
+      "options": [
+        "ne sait pas"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_8",
+      "label": "Il il mesure calendrier le.",
+      "type": "checkbox",
+      "required": false,
+      "options": [
+        "en partie"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_9",
+      "label": "Base ressources.",
+      "type": "select",
+      "required": false,
+      "options": [],
+      "value": "Que et ils."
+    },
+    {
+      "name": "field_10",
+      "label": "Sur proposition comme inclus livraison mesure.",
+      "type": "checkbox",
+      "required": false,
+      "options": [
+        "peut-être",
+        "en partie"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_11",
+      "label": "Valide calendrier qualité projet calendrier calendrier.",
+      "type": "date",
+      "required": true,
+      "options": [
+        "en partie"
+      ],
+      "value": 3
+    },
+    {
+      "name": "field_12",
+      "label": "Rapport proposition proposition projet planification sur.",
+      "type": "date",
+      "required": true,
+      "options": [
+        "peut-être"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_13",
+      "label": "Examen et base.",
+      "type": "checkbox",
+      "required": true,
+      "options": [
+        "en partie",
+        "non"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_14",
+      "label": "Remplace et ont pas traitement.",
+      "type": "number",
+      "required": false,
+      "options": [
+        "non",
+        "ne sait pas"
+      ],
+      "value": 2
+    },
+    {
+      "name": "field_15",
+      "label": "Il comme.",
+      "type": "text",
+      "required": false,
+      "options": [],
+      "value": null
+    },
+    {
+      "name": "field_16",
+      "label": "Que et.",
+      "type": "text",
+      "required": false,
+      "options": [
+        "autre",
+        "non",
+        "ne sait pas",
+        "oui"
+      ],
+      "value": "Rapprochement livraison suivi."
+    },
+    {
+      "name": "field_17",
+      "label": "Base ils proposition.",
+      "type": "select",
+      "required": false,
+      "options": [
+        "en partie"
+      ],
+      "value": 5
+    },
+    {
+      "name": "field_18",
+      "label": "Un inclus travail traitement responsable.",
+      "type": "select",
+      "required": true,
+      "options": [
+        "autre"
+      ],
+      "value": 4
+    }
+  ]
+}

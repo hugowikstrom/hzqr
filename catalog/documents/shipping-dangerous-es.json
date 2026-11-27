@@ -1,0 +1,181 @@
+{
+  "manifestId": "MAN-2026-4725",
+  "kind": "dangerous",
+  "vehicle": {
+    "registration": "CFI58",
+    "driver": "Nicolás Flores"
+  },
+  "departure": "2026-06-19T04:00:00Z",
+  "type": "shipping-dangerous-es",
+  "lang": "es",
+  "consignments": [
+    {
+      "waybill": "WB700000",
+      "receiver": {
+        "name": "Pedro Johansson",
+        "street": "Calle de los Mercaderes 13",
+        "city": "Kramfors"
+      },
+      "packages": 12,
+      "weightKg": 321.2,
+      "service": "palé",
+      "unCode": "UN2294"
+    },
+    {
+      "waybill": "WB700001",
+      "receiver": {
+        "name": "María Ramírez",
+        "street": "Calle del Astillero 17",
+        "city": "Sundsvall"
+      },
+      "packages": 2,
+      "weightKg": 51.4,
+      "service": "palé",
+      "unCode": "UN3156"
+    },
+    {
+      "waybill": "WB700002",
+      "receiver": {
+        "name": "Gustavo Torres",
+        "street": "Calle de la Fuente 67",
+        "city": "Sundsvall"
+      },
+      "packages": 8,
+      "weightKg": 17.1,
+      "service": "palé",
+      "unCode": "UN1618"
+    },
+    {
+      "waybill": "WB700003",
+      "receiver": {
+        "name": "Sara Ramírez",
+        "street": "Calle del Puente Nuevo 74",
+        "city": "Östersund"
+      },
+      "packages": 6,
+      "weightKg": 32.9,
+      "service": "estándar",
+      "unCode": "UN1854"
+    },
+    {
+      "waybill": "WB700004",
+      "receiver": {
+        "name": "Axel Rodríguez",
+        "street": "Calle del Astillero 80",
+        "city": "Skellefteå"
+      },
+      "packages": 3,
+      "weightKg": 810.5,
+      "service": "exprés",
+      "unCode": "UN2738"
+    },
+    {
+      "waybill": "WB700005",
+      "receiver": {
+        "name": "Carina Pérez",
+        "street": "Muelle del Puerto 48",
+        "city": "Skellefteå"
+      },
+      "packages": 11,
+      "weightKg": 792.7,
+      "service": "exprés",
+      "unCode": "UN2550"
+    },
+    {
+      "waybill": "WB700006",
+      "receiver": {
+        "name": "María Torres",
+        "street": "Calle de la Bahía 43",
+        "city": "Skellefteå"
+      },
+      "packages": 3,
+      "weightKg": 638.6,
+      "service": "mercancías peligrosas",
+      "unCode": "UN1646"
+    },
+    {
+      "waybill": "WB700007",
+      "receiver": {
+        "name": "Ana Johansson",
+        "street": "Calle del Astillero 23",
+        "city": "Sollefteå"
+      },
+      "packages": 10,
+      "weightKg": 233.1,
+      "service": "estándar",
+      "unCode": "UN3432"
+    },
+    {
+      "waybill": "WB700008",
+      "receiver": {
+        "name": "Pedro Flores",
+        "street": "Calle del Astillero 20",
+        "city": "Östersund"
+      },
+      "packages": 10,
+      "weightKg": 452.5,
+      "service": "temperatura controlada",
+      "unCode": "UN2103"
+    },
+    {
+      "waybill": "WB700009",
+      "receiver": {
+        "name": "Sara García",
+        "street": "Calle de los Mercaderes 14",
+        "city": "Östersund"
+      },
+      "packages": 5,
+      "weightKg": 403.7,
+      "service": "palé",
+      "unCode": "UN2383"
+    },
+    {
+      "waybill": "WB700010",
+      "receiver": {
+        "name": "Nicolás Ramírez",
+        "street": "Calle de los Mercaderes 14",
+        "city": "Härnösand"
+      },
+      "packages": 4,
+      "weightKg": 132.8,
+      "service": "estándar",
+      "unCode": "UN2886"
+    },
+    {
+      "waybill": "WB700011",
+      "receiver": {
+        "name": "Nicolás García",
+        "street": "Calle de los Mercaderes 90",
+        "city": "Östersund"
+      },
+      "packages": 1,
+      "weightKg": 418.2,
+      "service": "mercancías peligrosas",
+      "unCode": "UN2106"
+    },
+    {
+      "waybill": "WB700012",
+      "receiver": {
+        "name": "Lina Torres",
+        "street": "Calle del Castillo 63",
+        "city": "Luleå"
+      },
+      "packages": 3,
+      "weightKg": 338.4,
+      "service": "estándar",
+      "unCode": "UN2417"
+    },
+    {
+      "waybill": "WB700013",
+      "receiver": {
+        "name": "Axel Sánchez",
+        "street": "Calle del Castillo 89",
+        "city": "Umeå"
+      },
+      "packages": 4,
+      "weightKg": 43.6,
+      "service": "palé",
+      "unCode": "UN1294"
+    }
+  ]
+}

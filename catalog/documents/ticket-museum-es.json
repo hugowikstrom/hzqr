@@ -1,0 +1,186 @@
+{
+  "ticketId": "TKT-897487",
+  "kind": "museum",
+  "holder": {
+    "name": "María Rodríguez",
+    "birthYear": 1970
+  },
+  "issued": "2026-12-09T17:00:00Z",
+  "validUntil": "2027-11-16T23:06:00Z",
+  "priceSek": 1433.91,
+  "transferable": true,
+  "type": "ticket-museum-es",
+  "lang": "es",
+  "segments": [
+    {
+      "leg": 1,
+      "from": "Sundsvall",
+      "to": "Östersund",
+      "departure": "2026-10-14T03:51:00Z",
+      "arrival": "2026-05-12T19:33:00Z",
+      "seat": "41C",
+      "label": "Andén",
+      "gate": "A"
+    },
+    {
+      "leg": 2,
+      "from": "Sollefteå",
+      "to": "Örnsköldsvik",
+      "departure": "2026-02-05T11:09:00Z",
+      "arrival": "2026-02-05T02:34:00Z",
+      "seat": "41B",
+      "label": "Andén",
+      "gate": "B"
+    },
+    {
+      "leg": 3,
+      "from": "Timrå",
+      "to": "Sundsvall",
+      "departure": "2026-10-17T05:59:00Z",
+      "arrival": "2026-09-25T19:15:00Z",
+      "seat": "4A",
+      "label": "Salida",
+      "gate": null
+    },
+    {
+      "leg": 4,
+      "from": "Kramfors",
+      "to": "Umeå",
+      "departure": "2026-07-15T08:46:00Z",
+      "arrival": "2026-09-14T23:59:00Z",
+      "seat": "7D",
+      "label": "Embarque",
+      "gate": "A"
+    },
+    {
+      "leg": 5,
+      "from": "Umeå",
+      "to": "Sollefteå",
+      "departure": "2026-08-27T15:16:00Z",
+      "arrival": "2026-01-28T12:08:00Z",
+      "seat": "42C",
+      "label": "Coche",
+      "gate": null
+    },
+    {
+      "leg": 6,
+      "from": "Skellefteå",
+      "to": "Kramfors",
+      "departure": "2026-08-13T11:22:00Z",
+      "arrival": "2026-03-26T16:58:00Z",
+      "seat": "39A",
+      "label": "Coche",
+      "gate": "C"
+    },
+    {
+      "leg": 7,
+      "from": "Härnösand",
+      "to": "Sundsvall",
+      "departure": "2026-02-23T02:39:00Z",
+      "arrival": "2026-08-05T06:45:00Z",
+      "seat": "14D",
+      "label": "Asiento",
+      "gate": null
+    },
+    {
+      "leg": 8,
+      "from": "Umeå",
+      "to": "Timrå",
+      "departure": "2026-08-17T16:11:00Z",
+      "arrival": "2026-06-04T05:43:00Z",
+      "seat": "36B",
+      "label": "Andén",
+      "gate": null
+    },
+    {
+      "leg": 9,
+      "from": "Härnösand",
+      "to": "Skellefteå",
+      "departure": "2026-09-27T16:11:00Z",
+      "arrival": "2026-06-06T21:15:00Z",
+      "seat": "19C",
+      "label": "Asiento",
+      "gate": "B"
+    },
+    {
+      "leg": 10,
+      "from": "Timrå",
+      "to": "Luleå",
+      "departure": "2026-07-24T20:46:00Z",
+      "arrival": "2026-05-16T13:16:00Z",
+      "seat": "42E",
+      "label": "Embarque",
+      "gate": null
+    },
+    {
+      "leg": 11,
+      "from": "Luleå",
+      "to": "Östersund",
+      "departure": "2026-03-05T12:59:00Z",
+      "arrival": "2026-11-12T04:36:00Z",
+      "seat": "5F",
+      "label": "Coche",
+      "gate": "B"
+    },
+    {
+      "leg": 12,
+      "from": "Skellefteå",
+      "to": "Timrå",
+      "departure": "2026-02-21T17:26:00Z",
+      "arrival": "2026-07-23T17:40:00Z",
+      "seat": "14E",
+      "label": "Andén",
+      "gate": "A"
+    },
+    {
+      "leg": 13,
+      "from": "Sundsvall",
+      "to": "Timrå",
+      "departure": "2026-03-17T22:28:00Z",
+      "arrival": "2026-04-03T10:55:00Z",
+      "seat": "41A",
+      "label": "Coche",
+      "gate": "B"
+    },
+    {
+      "leg": 14,
+      "from": "Östersund",
+      "to": "Örnsköldsvik",
+      "departure": "2026-01-09T00:44:00Z",
+      "arrival": "2026-10-11T05:24:00Z",
+      "seat": "35E",
+      "label": "Embarque",
+      "gate": null
+    },
+    {
+      "leg": 15,
+      "from": "Umeå",
+      "to": "Timrå",
+      "departure": "2026-08-08T16:27:00Z",
+      "arrival": "2026-11-04T00:42:00Z",
+      "seat": "30C",
+      "label": "Asiento",
+      "gate": "C"
+    },
+    {
+      "leg": 16,
+      "from": "Skellefteå",
+      "to": "Härnösand",
+      "departure": "2026-11-22T09:23:00Z",
+      "arrival": "2026-09-15T12:16:00Z",
+      "seat": "2D",
+      "label": "Llegada",
+      "gate": "B"
+    },
+    {
+      "leg": 17,
+      "from": "Luleå",
+      "to": "Sollefteå",
+      "departure": "2026-05-10T18:25:00Z",
+      "arrival": "2026-01-21T23:53:00Z",
+      "seat": "15E",
+      "label": "Andén",
+      "gate": null
+    }
+  ]
+}

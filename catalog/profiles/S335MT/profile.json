@@ -1,0 +1,98 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "S335MT",
+  "typ": "warranty-commercial-sv",
+  "namn": "warranty-commercial-sv",
+  "beskrivning": "Catalogue type warranty-commercial-sv",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "policyNumber",
+        "typ": "monster",
+        "monster": "W-{tal}"
+      },
+      {
+        "namn": "scope",
+        "typ": "enum",
+        "tabell": [
+          "commercial"
+        ]
+      },
+      {
+        "namn": "product",
+        "typ": "monster",
+        "monster": "ART-{tal}"
+      },
+      {
+        "namn": "purchased",
+        "typ": "str"
+      },
+      {
+        "namn": "months",
+        "typ": "int"
+      },
+      {
+        "namn": "holder",
+        "typ": "str"
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "warranty-commercial-sv"
+        ]
+      },
+      {
+        "namn": "lang",
+        "typ": "enum",
+        "tabell": [
+          "sv"
+        ]
+      },
+      {
+        "namn": "clauses",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "section",
+            "typ": "str"
+          },
+          {
+            "namn": "heading",
+            "typ": "enum",
+            "tabell": [
+              "Begränsning",
+              "Ersättning",
+              "Omfattning",
+              "Reklamation",
+              "Undantag"
+            ]
+          },
+          {
+            "namn": "body",
+            "typ": "str"
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 16136
+    }
+  ],
+  "matt": {
+    "halletByte": 4911,
+    "kanonByte": 637,
+    "utanOrdbokByte": 1005,
+    "originalByte": 3542
+  },
+  "skapad": "2026-11-27"
+}

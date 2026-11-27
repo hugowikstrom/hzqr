@@ -1,0 +1,130 @@
+{
+  "documentType": "payment-instruction",
+  "method": "crypto",
+  "payee": {
+    "name": "Skelleftea AB",
+    "orgNumber": "556677-8899",
+    "vatNumber": "SE556677889901"
+  },
+  "reference": "OCR9723209118",
+  "currency": "SEK",
+  "issued": "2026-04-04",
+  "dueDate": "2026-08-13",
+  "totalSek": 26979.4,
+  "type": "payment-crypto-en",
+  "lang": "en",
+  "instructions": [
+    {
+      "step": 1,
+      "instruction": "Proposal replaces it responsible have schedule project not.",
+      "field": "reference",
+      "value": "6fcfc285ed4a2054e899ee75f48b5b9617",
+      "mandatory": true
+    },
+    {
+      "step": 2,
+      "instruction": "Review action report action schedule proposal is replaces report replaces responsible terms valid it the.",
+      "field": "payee",
+      "value": "6fcfc285ed4a2054e899ee75f48b5b9617",
+      "mandatory": true
+    },
+    {
+      "step": 3,
+      "instruction": "They on as covers handling applies.",
+      "field": "due date",
+      "value": "6fcfc285ed4a2054e899ee75f48b5b9617",
+      "mandatory": true
+    },
+    {
+      "step": 4,
+      "instruction": "On for responsible quality work proposal not project to for.",
+      "field": "due date",
+      "value": "6fcfc285ed4a2054e899ee75f48b5b9617",
+      "mandatory": true
+    },
+    {
+      "step": 5,
+      "instruction": "Terms it exception that with action is about.",
+      "field": "payee",
+      "value": "6fcfc285ed4a2054e899ee75f48b5b9617",
+      "mandatory": true
+    },
+    {
+      "step": 6,
+      "instruction": "As have review have exception is valid as covers as terms terms.",
+      "field": "reference",
+      "value": "6fcfc285ed4a2054e899ee75f48b5b9617",
+      "mandatory": true
+    },
+    {
+      "step": 7,
+      "instruction": "For about basis is they the included schedule.",
+      "field": "reference",
+      "value": "6fcfc285ed4a2054e899ee75f48b5b9617",
+      "mandatory": true
+    },
+    {
+      "step": 8,
+      "instruction": "Review resources with basis about as proposal applies as to handling action to.",
+      "field": "payee",
+      "value": "6fcfc285ed4a2054e899ee75f48b5b9617",
+      "mandatory": false
+    },
+    {
+      "step": 9,
+      "instruction": "Report quality and proposal reconciliation on about replaces included work project.",
+      "field": "reference",
+      "value": "6fcfc285ed4a2054e899ee75f48b5b9617",
+      "mandatory": true
+    },
+    {
+      "step": 10,
+      "instruction": "Not on not included resources valid they follow-up status to responsible proposal for review resources status.",
+      "field": "reference",
+      "value": "6fcfc285ed4a2054e899ee75f48b5b9617",
+      "mandatory": true
+    },
+    {
+      "step": 11,
+      "instruction": "Included with responsible quality review included included they review applies handling covers the have with replaces.",
+      "field": "due date",
+      "value": "6fcfc285ed4a2054e899ee75f48b5b9617",
+      "mandatory": true
+    },
+    {
+      "step": 12,
+      "instruction": "Quality basis basis resources responsible responsible included about.",
+      "field": "amount",
+      "value": "6fcfc285ed4a2054e899ee75f48b5b9617",
+      "mandatory": false
+    },
+    {
+      "step": 13,
+      "instruction": "About it of with basis valid.",
+      "field": "message",
+      "value": "6fcfc285ed4a2054e899ee75f48b5b9617",
+      "mandatory": false
+    },
+    {
+      "step": 14,
+      "instruction": "Handling a to as with on resources.",
+      "field": "payee",
+      "value": "6fcfc285ed4a2054e899ee75f48b5b9617",
+      "mandatory": false
+    },
+    {
+      "step": 15,
+      "instruction": "Valid follow-up delivery schedule exception as included replaces responsible.",
+      "field": "due date",
+      "value": "6fcfc285ed4a2054e899ee75f48b5b9617",
+      "mandatory": true
+    },
+    {
+      "step": 16,
+      "instruction": "Terms follow-up is for as the applies applies it applies resources work they with a status.",
+      "field": "amount",
+      "value": "6fcfc285ed4a2054e899ee75f48b5b9617",
+      "mandatory": true
+    }
+  ]
+}

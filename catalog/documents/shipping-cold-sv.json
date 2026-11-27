@@ -1,0 +1,193 @@
+{
+  "manifestId": "MAN-2026-8556",
+  "kind": "cold",
+  "vehicle": {
+    "registration": "CEI38",
+    "driver": "Lars Johansson"
+  },
+  "departure": "2026-10-09T18:51:00Z",
+  "type": "shipping-cold-sv",
+  "lang": "sv",
+  "consignments": [
+    {
+      "waybill": "WB700000",
+      "receiver": {
+        "name": "Axel Johansson",
+        "street": "Nybrogatan 26",
+        "city": "Sundsvall"
+      },
+      "packages": 5,
+      "weightKg": 602.0,
+      "service": "pall",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700001",
+      "receiver": {
+        "name": "Maria Larsson",
+        "street": "Köpmangatan 29",
+        "city": "Timrå"
+      },
+      "packages": 7,
+      "weightKg": 344.4,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700002",
+      "receiver": {
+        "name": "Eva Karlsson",
+        "street": "Köpmangatan 27",
+        "city": "Örnsköldsvik"
+      },
+      "packages": 6,
+      "weightKg": 562.5,
+      "service": "tempererat",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700003",
+      "receiver": {
+        "name": "Linnea Andersson",
+        "street": "Kastellgatan 47",
+        "city": "Östersund"
+      },
+      "packages": 3,
+      "weightKg": 36.7,
+      "service": "farligt gods",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700004",
+      "receiver": {
+        "name": "Linnea Eriksson",
+        "street": "Köpmangatan 65",
+        "city": "Örnsköldsvik"
+      },
+      "packages": 9,
+      "weightKg": 675.4,
+      "service": "tempererat",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700005",
+      "receiver": {
+        "name": "Axel Olsson",
+        "street": "Varvsgatan 7",
+        "city": "Umeå"
+      },
+      "packages": 6,
+      "weightKg": 779.2,
+      "service": "farligt gods",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700006",
+      "receiver": {
+        "name": "Astrid Olsson",
+        "street": "Köpmangatan 26",
+        "city": "Timrå"
+      },
+      "packages": 8,
+      "weightKg": 618.6,
+      "service": "farligt gods",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700007",
+      "receiver": {
+        "name": "Linnea Gustafsson",
+        "street": "Nattviksgatan 27",
+        "city": "Kramfors"
+      },
+      "packages": 6,
+      "weightKg": 910.3,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700008",
+      "receiver": {
+        "name": "Olof Pettersson",
+        "street": "Brunnshusgatan 50",
+        "city": "Härnösand"
+      },
+      "packages": 6,
+      "weightKg": 191.2,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700009",
+      "receiver": {
+        "name": "Anna Karlsson",
+        "street": "Varvsgatan 30",
+        "city": "Timrå"
+      },
+      "packages": 5,
+      "weightKg": 498.0,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700010",
+      "receiver": {
+        "name": "Anna Larsson",
+        "street": "Nattviksgatan 38",
+        "city": "Härnösand"
+      },
+      "packages": 12,
+      "weightKg": 369.6,
+      "service": "farligt gods",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700011",
+      "receiver": {
+        "name": "Linnea Johansson",
+        "street": "Brunnshusgatan 58",
+        "city": "Härnösand"
+      },
+      "packages": 1,
+      "weightKg": 105.6,
+      "service": "farligt gods",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700012",
+      "receiver": {
+        "name": "Karin Nilsson",
+        "street": "Nybrogatan 30",
+        "city": "Sollefteå"
+      },
+      "packages": 4,
+      "weightKg": 847.1,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700013",
+      "receiver": {
+        "name": "Olof Larsson",
+        "street": "Skeppsbron 17",
+        "city": "Luleå"
+      },
+      "packages": 11,
+      "weightKg": 922.4,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700014",
+      "receiver": {
+        "name": "Ingrid Eriksson",
+        "street": "Nattviksgatan 45",
+        "city": "Luleå"
+      },
+      "packages": 9,
+      "weightKg": 394.2,
+      "service": "tempererat",
+      "unCode": null
+    }
+  ]
+}

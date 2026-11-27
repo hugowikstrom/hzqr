@@ -1,0 +1,181 @@
+{
+  "manifestId": "MAN-2026-7791",
+  "kind": "pallet",
+  "vehicle": {
+    "registration": "CFH49",
+    "driver": "Sara Torres"
+  },
+  "departure": "2026-05-17T07:37:00Z",
+  "type": "shipping-pallet-es",
+  "lang": "es",
+  "consignments": [
+    {
+      "waybill": "WB700000",
+      "receiver": {
+        "name": "Gustavo García",
+        "street": "Calle del Castillo 14",
+        "city": "Luleå"
+      },
+      "packages": 2,
+      "weightKg": 893.7,
+      "service": "temperatura controlada",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700001",
+      "receiver": {
+        "name": "Axel Rodríguez",
+        "street": "Calle de la Fuente 23",
+        "city": "Luleå"
+      },
+      "packages": 5,
+      "weightKg": 102.8,
+      "service": "mercancías peligrosas",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700002",
+      "receiver": {
+        "name": "Lina Torres",
+        "street": "Calle de los Mercaderes 41",
+        "city": "Härnösand"
+      },
+      "packages": 12,
+      "weightKg": 182.4,
+      "service": "palé",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700003",
+      "receiver": {
+        "name": "Erik González",
+        "street": "Calle Mayor 57",
+        "city": "Kramfors"
+      },
+      "packages": 1,
+      "weightKg": 30.5,
+      "service": "estándar",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700004",
+      "receiver": {
+        "name": "Sara Sánchez",
+        "street": "Calle del Astillero 10",
+        "city": "Timrå"
+      },
+      "packages": 8,
+      "weightKg": 778.7,
+      "service": "mercancías peligrosas",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700005",
+      "receiver": {
+        "name": "Carina Rodríguez",
+        "street": "Muelle del Puerto 25",
+        "city": "Örnsköldsvik"
+      },
+      "packages": 3,
+      "weightKg": 779.2,
+      "service": "palé",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700006",
+      "receiver": {
+        "name": "Erik Johansson",
+        "street": "Calle de la Fuente 6",
+        "city": "Skellefteå"
+      },
+      "packages": 10,
+      "weightKg": 871.0,
+      "service": "exprés",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700007",
+      "receiver": {
+        "name": "Ingrid González",
+        "street": "Calle de los Mercaderes 7",
+        "city": "Luleå"
+      },
+      "packages": 2,
+      "weightKg": 920.7,
+      "service": "mercancías peligrosas",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700008",
+      "receiver": {
+        "name": "Ingrid Martínez",
+        "street": "Calle Mayor 6",
+        "city": "Kramfors"
+      },
+      "packages": 4,
+      "weightKg": 70.0,
+      "service": "palé",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700009",
+      "receiver": {
+        "name": "María Rodríguez",
+        "street": "Calle del Astillero 27",
+        "city": "Östersund"
+      },
+      "packages": 3,
+      "weightKg": 483.0,
+      "service": "estándar",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700010",
+      "receiver": {
+        "name": "Eva Sánchez",
+        "street": "Calle de la Bahía 62",
+        "city": "Skellefteå"
+      },
+      "packages": 12,
+      "weightKg": 177.5,
+      "service": "temperatura controlada",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700011",
+      "receiver": {
+        "name": "Ana Torres",
+        "street": "Calle de los Mercaderes 41",
+        "city": "Umeå"
+      },
+      "packages": 11,
+      "weightKg": 615.7,
+      "service": "temperatura controlada",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700012",
+      "receiver": {
+        "name": "Lars Martínez",
+        "street": "Calle del Astillero 73",
+        "city": "Östersund"
+      },
+      "packages": 2,
+      "weightKg": 837.5,
+      "service": "temperatura controlada",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700013",
+      "receiver": {
+        "name": "Lars López",
+        "street": "Calle del Astillero 29",
+        "city": "Luleå"
+      },
+      "packages": 4,
+      "weightKg": 642.6,
+      "service": "temperatura controlada",
+      "unCode": null
+    }
+  ]
+}

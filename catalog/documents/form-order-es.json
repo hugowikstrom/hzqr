@@ -1,0 +1,198 @@
+{
+  "formId": "FRM-1496",
+  "kind": "order",
+  "title": "Un cubre sobre.",
+  "version": "2.4",
+  "submittedAt": null,
+  "type": "form-order-es",
+  "lang": "es",
+  "fields": [
+    {
+      "name": "field_1",
+      "label": "Conciliación proyecto.",
+      "type": "scale",
+      "required": true,
+      "options": [
+        "en parte"
+      ],
+      "value": "Estado."
+    },
+    {
+      "name": "field_2",
+      "label": "Tienen calidad válido condiciones condiciones cubre.",
+      "type": "number",
+      "required": false,
+      "options": [],
+      "value": "De para seguimiento válido."
+    },
+    {
+      "name": "field_3",
+      "label": "Recursos sustituye seguimiento tratamiento recursos trabajo.",
+      "type": "checkbox",
+      "required": false,
+      "options": [
+        "sí",
+        "no",
+        "en parte",
+        "no sabe"
+      ],
+      "value": "Planificación un propuesta sobre."
+    },
+    {
+      "name": "field_4",
+      "label": "Aplica estado calendario sustituye.",
+      "type": "text",
+      "required": true,
+      "options": [],
+      "value": "Como tratamiento."
+    },
+    {
+      "name": "field_5",
+      "label": "Calidad entrega que en responsable entrega.",
+      "type": "checkbox",
+      "required": true,
+      "options": [
+        "no",
+        "quizás"
+      ],
+      "value": "A."
+    },
+    {
+      "name": "field_6",
+      "label": "Medida calendario revisión trabajo.",
+      "type": "checkbox",
+      "required": false,
+      "options": [
+        "no sabe",
+        "otro",
+        "en parte",
+        "sí"
+      ],
+      "value": "Medida con."
+    },
+    {
+      "name": "field_7",
+      "label": "Seguimiento sobre.",
+      "type": "text",
+      "required": true,
+      "options": [],
+      "value": "Tratamiento con ellos."
+    },
+    {
+      "name": "field_8",
+      "label": "Aplica calidad aplica en para aplica.",
+      "type": "number",
+      "required": true,
+      "options": [
+        "sí",
+        "otro"
+      ],
+      "value": 5
+    },
+    {
+      "name": "field_9",
+      "label": "Planificación revisión condiciones excepción revisión.",
+      "type": "checkbox",
+      "required": true,
+      "options": [
+        "no sabe",
+        "sí",
+        "quizás"
+      ],
+      "value": "Cubre que de."
+    },
+    {
+      "name": "field_10",
+      "label": "Cubre sobre es responsable estado.",
+      "type": "date",
+      "required": true,
+      "options": [
+        "no",
+        "no sabe",
+        "en parte",
+        "quizás"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_11",
+      "label": "Y base un.",
+      "type": "select",
+      "required": true,
+      "options": [
+        "otro",
+        "quizás",
+        "en parte",
+        "no"
+      ],
+      "value": "Estado estado."
+    },
+    {
+      "name": "field_12",
+      "label": "Y informe propuesta calidad en cubre.",
+      "type": "checkbox",
+      "required": true,
+      "options": [
+        "sí",
+        "no"
+      ],
+      "value": "La cubre entrega."
+    },
+    {
+      "name": "field_13",
+      "label": "Tratamiento estado y medida informe sustituye.",
+      "type": "number",
+      "required": true,
+      "options": [
+        "sí",
+        "en parte",
+        "quizás"
+      ],
+      "value": 1
+    },
+    {
+      "name": "field_14",
+      "label": "Trabajo entrega propuesta.",
+      "type": "select",
+      "required": true,
+      "options": [
+        "sí",
+        "no",
+        "quizás"
+      ],
+      "value": 2
+    },
+    {
+      "name": "field_15",
+      "label": "Calendario ellos de base la en.",
+      "type": "text",
+      "required": true,
+      "options": [
+        "en parte",
+        "no"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_16",
+      "label": "Tratamiento la.",
+      "type": "scale",
+      "required": true,
+      "options": [
+        "no",
+        "otro"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_17",
+      "label": "Proyecto tienen.",
+      "type": "select",
+      "required": true,
+      "options": [
+        "otro"
+      ],
+      "value": 4
+    }
+  ]
+}

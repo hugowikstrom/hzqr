@@ -1,0 +1,145 @@
+{
+  "source": "temperature",
+  "host": "node-01",
+  "from": "2026-11-23T09:40:00Z",
+  "to": "2026-10-16T20:31:00Z",
+  "type": "log-temperature-sv",
+  "lang": "sv",
+  "entries": [
+    {
+      "ts": "2026-08-17T07:36:00Z",
+      "level": "INFO",
+      "event": "inloggning",
+      "actor": "Ingrid Larsson",
+      "message": "Uppföljning arbete en tidplan inte på.",
+      "durationMs": 1615,
+      "correlationId": "1f46f90d0a67fc0a"
+    },
+    {
+      "ts": "2026-06-07T02:07:00Z",
+      "level": "ERROR",
+      "event": "omstart",
+      "actor": "Johan Olsson",
+      "message": "De arbete den granskning det.",
+      "durationMs": 80,
+      "correlationId": "dfef6c30e39edc65"
+    },
+    {
+      "ts": "2026-07-22T15:57:00Z",
+      "level": "ERROR",
+      "event": "inloggning",
+      "actor": "Gustav Gustafsson",
+      "message": "Projekt har arbete förslag för underlag och.",
+      "durationMs": 2140,
+      "correlationId": "8db0b593f65e2961"
+    },
+    {
+      "ts": "2026-04-16T02:06:00Z",
+      "level": "INFO",
+      "event": "inloggning",
+      "actor": "Maria Lindgren",
+      "message": "Till granskning arbete till underlag inte har granskning.",
+      "durationMs": 416,
+      "correlationId": "540da22572f0c511"
+    },
+    {
+      "ts": "2026-05-25T22:15:00Z",
+      "level": "WARN",
+      "event": "omstart",
+      "actor": "Nils Gustafsson",
+      "message": "Ingår uppföljning arbete och tidplan och giltig.",
+      "durationMs": 1064,
+      "correlationId": "efa3b2f566044385"
+    },
+    {
+      "ts": "2026-05-01T20:29:00Z",
+      "level": "DEBUG",
+      "event": "inloggning",
+      "actor": "Astrid Larsson",
+      "message": "Och planering den granskning undantag undantag ansvarig förslag en villkor.",
+      "durationMs": 1719,
+      "correlationId": "f72a90ff8bcf7042"
+    },
+    {
+      "ts": "2026-10-02T14:50:00Z",
+      "level": "INFO",
+      "event": "radering",
+      "actor": "Nils Johansson",
+      "message": "Projekt på på om åtgärd planering har.",
+      "durationMs": 1323,
+      "correlationId": "0dba7ec7f49b9499"
+    },
+    {
+      "ts": "2026-11-12T11:11:00Z",
+      "level": "DEBUG",
+      "event": "fel",
+      "actor": "Johan Larsson",
+      "message": "Tidplan hantering har inte.",
+      "durationMs": 1114,
+      "correlationId": "c72765d7a8b2ca5c"
+    },
+    {
+      "ts": "2026-03-22T06:22:00Z",
+      "level": "INFO",
+      "event": "varning",
+      "actor": "Axel Karlsson",
+      "message": "På resurser är det åtgärd.",
+      "durationMs": 362,
+      "correlationId": "8b7db73b7f466b50"
+    },
+    {
+      "ts": "2026-03-20T03:57:00Z",
+      "level": "WARN",
+      "event": "ändring",
+      "actor": "Lars Andersson",
+      "message": "Det kvalitet för hantering på har arbete.",
+      "durationMs": 651,
+      "correlationId": "b023bd2f5c5b5dee"
+    },
+    {
+      "ts": "2026-11-03T13:49:00Z",
+      "level": "WARN",
+      "event": "radering",
+      "actor": "Per Gustafsson",
+      "message": "Åtgärd av ansvarig för hantering hantering status.",
+      "durationMs": 1720,
+      "correlationId": "701185fda2676838"
+    },
+    {
+      "ts": "2026-05-15T21:08:00Z",
+      "level": "INFO",
+      "event": "radering",
+      "actor": "Nils Pettersson",
+      "message": "Status är förvaring leverans ersätter planering tidplan rapport.",
+      "durationMs": 1419,
+      "correlationId": "625766e9cb2c3ae5"
+    },
+    {
+      "ts": "2026-02-26T22:58:00Z",
+      "level": "ERROR",
+      "event": "inloggning",
+      "actor": "Karin Andersson",
+      "message": "Ersätter undantag kvalitet för gäller giltig ingår en planering.",
+      "durationMs": 1,
+      "correlationId": "9fe65d4b2ccbb08a"
+    },
+    {
+      "ts": "2026-09-20T05:04:00Z",
+      "level": "DEBUG",
+      "event": "fel",
+      "actor": "Maria Larsson",
+      "message": "Planering har med och av leverans som.",
+      "durationMs": 1869,
+      "correlationId": "516a90957d70df0c"
+    },
+    {
+      "ts": "2026-11-26T23:29:00Z",
+      "level": "INFO",
+      "event": "fel",
+      "actor": "Elin Larsson",
+      "message": "Med tidplan kvalitet till uppföljning en ansvarig för.",
+      "durationMs": 405,
+      "correlationId": "63a817ac0a9d2f46"
+    }
+  ]
+}

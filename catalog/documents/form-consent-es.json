@@ -1,0 +1,202 @@
+{
+  "formId": "FRM-5166",
+  "kind": "consent",
+  "title": "Calendario de de proyecto informe.",
+  "version": "4.5",
+  "submittedAt": null,
+  "type": "form-consent-es",
+  "lang": "es",
+  "fields": [
+    {
+      "name": "field_1",
+      "label": "Un sobre planificación base con.",
+      "type": "date",
+      "required": true,
+      "options": [
+        "otro",
+        "sí",
+        "no sabe",
+        "no"
+      ],
+      "value": 2
+    },
+    {
+      "name": "field_2",
+      "label": "El medida como seguimiento.",
+      "type": "date",
+      "required": false,
+      "options": [
+        "quizás"
+      ],
+      "value": "De trabajo con."
+    },
+    {
+      "name": "field_3",
+      "label": "Con base como que es.",
+      "type": "date",
+      "required": true,
+      "options": [
+        "no",
+        "sí",
+        "otro"
+      ],
+      "value": "Cubre planificación aplica."
+    },
+    {
+      "name": "field_4",
+      "label": "El con.",
+      "type": "date",
+      "required": false,
+      "options": [],
+      "value": 4
+    },
+    {
+      "name": "field_5",
+      "label": "Y sobre ellos responsable aplica.",
+      "type": "checkbox",
+      "required": false,
+      "options": [
+        "otro",
+        "no sabe"
+      ],
+      "value": 4
+    },
+    {
+      "name": "field_6",
+      "label": "La estado.",
+      "type": "checkbox",
+      "required": false,
+      "options": [
+        "otro",
+        "no",
+        "en parte"
+      ],
+      "value": "Seguimiento."
+    },
+    {
+      "name": "field_7",
+      "label": "Como calendario el como condiciones.",
+      "type": "text",
+      "required": false,
+      "options": [
+        "otro"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_8",
+      "label": "La excepción revisión medida proyecto.",
+      "type": "text",
+      "required": false,
+      "options": [
+        "en parte",
+        "sí",
+        "no sabe"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_9",
+      "label": "Propuesta incluido un calendario.",
+      "type": "checkbox",
+      "required": true,
+      "options": [
+        "sí",
+        "quizás",
+        "no sabe",
+        "en parte"
+      ],
+      "value": "Un con entrega."
+    },
+    {
+      "name": "field_10",
+      "label": "Informe recursos sustituye.",
+      "type": "number",
+      "required": true,
+      "options": [
+        "sí",
+        "en parte"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_11",
+      "label": "Calendario revisión responsable.",
+      "type": "number",
+      "required": true,
+      "options": [],
+      "value": 3
+    },
+    {
+      "name": "field_12",
+      "label": "Base está.",
+      "type": "checkbox",
+      "required": false,
+      "options": [
+        "en parte",
+        "quizás",
+        "no sabe"
+      ],
+      "value": "Revisión responsable."
+    },
+    {
+      "name": "field_13",
+      "label": "Ellos responsable que.",
+      "type": "checkbox",
+      "required": false,
+      "options": [
+        "no",
+        "en parte",
+        "quizás"
+      ],
+      "value": 3
+    },
+    {
+      "name": "field_14",
+      "label": "Base con.",
+      "type": "text",
+      "required": true,
+      "options": [
+        "quizás"
+      ],
+      "value": "De propuesta un tienen."
+    },
+    {
+      "name": "field_15",
+      "label": "Válido está base informe tienen medida.",
+      "type": "date",
+      "required": false,
+      "options": [
+        "en parte",
+        "no",
+        "otro",
+        "quizás"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_16",
+      "label": "Planificación no incluido es estado.",
+      "type": "number",
+      "required": true,
+      "options": [
+        "quizás",
+        "en parte"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_17",
+      "label": "Seguimiento medida como.",
+      "type": "scale",
+      "required": false,
+      "options": [
+        "en parte",
+        "no sabe",
+        "quizás",
+        "otro"
+      ],
+      "value": 5
+    }
+  ]
+}

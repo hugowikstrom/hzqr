@@ -1,0 +1,101 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "WPTG7T",
+  "typ": "telemetry-vibration-fr",
+  "namn": "telemetry-vibration-fr",
+  "beskrivning": "Catalogue type telemetry-vibration-fr",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "deviceId",
+        "typ": "monster",
+        "monster": "dev-{tal}"
+      },
+      {
+        "namn": "metric",
+        "typ": "enum",
+        "tabell": [
+          "vibration"
+        ]
+      },
+      {
+        "namn": "quantity",
+        "typ": "str"
+      },
+      {
+        "namn": "interval",
+        "typ": "str"
+      },
+      {
+        "namn": "location",
+        "typ": "objekt",
+        "falt": [
+          {
+            "namn": "lat",
+            "typ": "tal"
+          },
+          {
+            "namn": "lon",
+            "typ": "tal"
+          }
+        ]
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "telemetry-vibration-fr"
+        ]
+      },
+      {
+        "namn": "lang",
+        "typ": "enum",
+        "tabell": [
+          "fr"
+        ]
+      },
+      {
+        "namn": "samples",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "t",
+            "typ": "int"
+          },
+          {
+            "namn": "v",
+            "typ": "decimal2"
+          },
+          {
+            "namn": "q",
+            "typ": "enum",
+            "tabell": [
+              "bad",
+              "est",
+              "ok"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 5693
+    }
+  ],
+  "matt": {
+    "halletByte": 2075,
+    "kanonByte": 225,
+    "utanOrdbokByte": 469,
+    "originalByte": 2079
+  },
+  "skapad": "2026-11-27"
+}

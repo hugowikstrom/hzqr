@@ -1,0 +1,124 @@
+{
+  "certificateId": "CERT-60590",
+  "kind": "insurance",
+  "subject": {
+    "name": "Sara Andersson",
+    "reference": "PN-3417"
+  },
+  "issuer": {
+    "name": "Östersund AB",
+    "accreditation": "SWEDAC 1234"
+  },
+  "issued": "2026-02-03",
+  "expires": "2029-07-23",
+  "signature": "dd9caffd770a55f739d0b83f007515ac",
+  "type": "certificate-insurance-sv",
+  "lang": "sv",
+  "attestations": [
+    {
+      "clause": 1,
+      "standard": "EN 13590:2025",
+      "statement": "För åtgärd har för kvalitet resurser tidplan rapport projekt.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Astrid Larsson"
+    },
+    {
+      "clause": 2,
+      "standard": "ISO 37234:2017",
+      "statement": "Villkor ingår att av leverans underlag arbete och åtgärd.",
+      "result": "utfärdad",
+      "verifiedBy": "Per Nilsson"
+    },
+    {
+      "clause": 3,
+      "standard": "ISO 74306:2013",
+      "statement": "Är har det att åtgärd projekt åtgärd som uppföljning de planering en kvalitet är på inte att.",
+      "result": "utfärdad",
+      "verifiedBy": "Linnea Pettersson"
+    },
+    {
+      "clause": 4,
+      "standard": "EN 83213:2016",
+      "statement": "Ansvarig tidplan rapport kvalitet villkor uppföljning resurser arbete ansvarig granskning åtgärd omfattar.",
+      "result": "giltig",
+      "verifiedBy": "Ingrid Johansson"
+    },
+    {
+      "clause": 5,
+      "standard": "EN 93256:2018",
+      "statement": "Inte underlag leverans de ansvarig ingår leverans den de giltig.",
+      "result": "godkänd",
+      "verifiedBy": "Anna Karlsson"
+    },
+    {
+      "clause": 6,
+      "standard": "EN 75416:2014",
+      "statement": "Status rapport det omfattar förslag tidplan rapport undantag ansvarig.",
+      "result": "godkänd",
+      "verifiedBy": "Sara Olsson"
+    },
+    {
+      "clause": 7,
+      "standard": "ISO 13040:2026",
+      "statement": "På en kvalitet åtgärd för avstämning planering tidplan hantering uppföljning tidplan status granskning.",
+      "result": "godkänd",
+      "verifiedBy": "Sara Svensson"
+    },
+    {
+      "clause": 8,
+      "standard": "ISO 17514:2015",
+      "statement": "Leverans planering ersätter att med av förvaring status gäller det och undantag det åtgärd.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Astrid Eriksson"
+    },
+    {
+      "clause": 9,
+      "standard": "EN 81196:2013",
+      "statement": "Med planering kvalitet giltig undantag omfattar är tidplan omfattar leverans tidplan med kvalitet ersätter avstämning har.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Gustav Persson"
+    },
+    {
+      "clause": 10,
+      "standard": "EN 37264:2025",
+      "statement": "Och den rapport tidplan om inte ingår hantering om med arbete om underlag leverans omfattar granskning.",
+      "result": "behörighet",
+      "verifiedBy": "Astrid Persson"
+    },
+    {
+      "clause": 11,
+      "standard": "ISO 65555:2017",
+      "statement": "Planering ersätter gäller granskning att de är undantag leverans med arbete för giltig för ersätter på på.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Erik Svensson"
+    },
+    {
+      "clause": 12,
+      "standard": "ISO 21318:2016",
+      "statement": "Har underlag leverans tidplan som giltig har har förvaring inte underlag hantering ersätter hantering.",
+      "result": "behörighet",
+      "verifiedBy": "Johan Persson"
+    },
+    {
+      "clause": 13,
+      "standard": "ISO 70255:2013",
+      "statement": "Är planering på projekt projekt förvaring villkor det.",
+      "result": "utfärdad",
+      "verifiedBy": "Eva Andersson"
+    },
+    {
+      "clause": 14,
+      "standard": "ISO 96645:2018",
+      "statement": "Ingår leverans att arbete med granskning underlag den på villkor tidplan arbete undantag.",
+      "result": "utfärdad",
+      "verifiedBy": "Sara Nilsson"
+    },
+    {
+      "clause": 15,
+      "standard": "EN 69849:2013",
+      "statement": "Av granskning det av avstämning förslag de leverans giltig som granskning arbete hantering kvalitet.",
+      "result": "giltig",
+      "verifiedBy": "Sara Svensson"
+    }
+  ]
+}

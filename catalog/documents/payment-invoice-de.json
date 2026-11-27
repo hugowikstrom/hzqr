@@ -1,0 +1,137 @@
+{
+  "documentType": "payment-instruction",
+  "method": "invoice",
+  "payee": {
+    "name": "Umeå AB",
+    "orgNumber": "556677-8899",
+    "vatNumber": "SE556677889901"
+  },
+  "reference": "OCR8324526692",
+  "currency": "SEK",
+  "issued": "2026-11-28",
+  "dueDate": "2026-02-06",
+  "totalSek": 41756.71,
+  "type": "payment-invoice-de",
+  "lang": "de",
+  "instructions": [
+    {
+      "step": 1,
+      "instruction": "Sie nicht status sie abstimmung auf ist zu enthalten ressourcen bericht nachverfolgung über über handhabung.",
+      "field": "Verwendungszweck",
+      "value": "INV-2026-7623",
+      "mandatory": false
+    },
+    {
+      "step": 2,
+      "instruction": "Und zu von arbeit bedingungen projekt vorschlag prüfung ein.",
+      "field": "Verwendungszweck",
+      "value": "INV-2026-7623",
+      "mandatory": true
+    },
+    {
+      "step": 3,
+      "instruction": "Ersetzt umfasst nachverfolgung ist ausnahme grundlage status und.",
+      "field": "Fälligkeit",
+      "value": "INV-2026-7623",
+      "mandatory": true
+    },
+    {
+      "step": 4,
+      "instruction": "Enthalten zeitplan die ersetzt grundlage maßnahme ist und dass es zeitplan dass ein nicht gilt auf.",
+      "field": "Referenz",
+      "value": "INV-2026-7623",
+      "mandatory": false
+    },
+    {
+      "step": 5,
+      "instruction": "Sie dass zu handhabung über qualität über zu gilt.",
+      "field": "Referenz",
+      "value": "INV-2026-7623",
+      "mandatory": false
+    },
+    {
+      "step": 6,
+      "instruction": "Abstimmung als bericht über handhabung mit.",
+      "field": "Verwendungszweck",
+      "value": "INV-2026-7623",
+      "mandatory": true
+    },
+    {
+      "step": 7,
+      "instruction": "Von als zu status zeitplan qualität verantwortlich von prüfung nachverfolgung qualität es grundlage status maßnahme.",
+      "field": "Empfänger",
+      "value": "INV-2026-7623",
+      "mandatory": true
+    },
+    {
+      "step": 8,
+      "instruction": "Projekt nicht grundlage von nachverfolgung ausnahme enthalten vorschlag projekt.",
+      "field": "Betrag",
+      "value": "INV-2026-7623",
+      "mandatory": true
+    },
+    {
+      "step": 9,
+      "instruction": "Grundlage für gültig umfasst von verantwortlich ressourcen gültig ein.",
+      "field": "Fälligkeit",
+      "value": "INV-2026-7623",
+      "mandatory": true
+    },
+    {
+      "step": 10,
+      "instruction": "Abstimmung und und für über zu dass gültig planung ausnahme.",
+      "field": "Verwendungszweck",
+      "value": "INV-2026-7623",
+      "mandatory": false
+    },
+    {
+      "step": 11,
+      "instruction": "Status es zeitplan qualität für vorschlag lieferung über projekt.",
+      "field": "Empfänger",
+      "value": "INV-2026-7623",
+      "mandatory": true
+    },
+    {
+      "step": 12,
+      "instruction": "Enthalten umfasst abstimmung umfasst die abstimmung enthalten ist planung lieferung status.",
+      "field": "Betrag",
+      "value": "INV-2026-7623",
+      "mandatory": false
+    },
+    {
+      "step": 13,
+      "instruction": "Umfasst als projekt grundlage sie zu über arbeit ist handhabung prüfung zeitplan zeitplan auf.",
+      "field": "Betrag",
+      "value": "INV-2026-7623",
+      "mandatory": true
+    },
+    {
+      "step": 14,
+      "instruction": "Ersetzt über nachverfolgung grundlage maßnahme handhabung lieferung enthalten die ein prüfung nachverfolgung abstimmung ressourcen haben.",
+      "field": "Referenz",
+      "value": "INV-2026-7623",
+      "mandatory": true
+    },
+    {
+      "step": 15,
+      "instruction": "Status verantwortlich und prüfung ist haben es dass abstimmung lieferung mit prüfung abstimmung.",
+      "field": "Verwendungszweck",
+      "value": "INV-2026-7623",
+      "mandatory": true
+    },
+    {
+      "step": 16,
+      "instruction": "Der als als von planung von für ausnahme ausnahme von über und ressourcen ein status nicht.",
+      "field": "Betrag",
+      "value": "INV-2026-7623",
+      "mandatory": true
+    },
+    {
+      "step": 17,
+      "instruction": "Auf haben prüfung ressourcen zeitplan vorschlag ein arbeit auf arbeit es.",
+      "field": "Referenz",
+      "value": "INV-2026-7623",
+      "mandatory": false
+    }
+  ]
+}

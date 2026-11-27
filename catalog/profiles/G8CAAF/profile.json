@@ -1,0 +1,98 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "G8CAAF",
+  "typ": "warranty-exclusions-en",
+  "namn": "warranty-exclusions-en",
+  "beskrivning": "Catalogue type warranty-exclusions-en",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "policyNumber",
+        "typ": "monster",
+        "monster": "W-{tal}"
+      },
+      {
+        "namn": "scope",
+        "typ": "enum",
+        "tabell": [
+          "exclusions"
+        ]
+      },
+      {
+        "namn": "product",
+        "typ": "monster",
+        "monster": "ART-{tal}"
+      },
+      {
+        "namn": "purchased",
+        "typ": "str"
+      },
+      {
+        "namn": "months",
+        "typ": "int"
+      },
+      {
+        "namn": "holder",
+        "typ": "str"
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "warranty-exclusions-en"
+        ]
+      },
+      {
+        "namn": "lang",
+        "typ": "enum",
+        "tabell": [
+          "en"
+        ]
+      },
+      {
+        "namn": "clauses",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "section",
+            "typ": "str"
+          },
+          {
+            "namn": "heading",
+            "typ": "enum",
+            "tabell": [
+              "Claims",
+              "Compensation",
+              "Exclusions",
+              "Limitation",
+              "Scope"
+            ]
+          },
+          {
+            "namn": "body",
+            "typ": "str"
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 15886
+    }
+  ],
+  "matt": {
+    "halletByte": 5043,
+    "kanonByte": 662,
+    "utanOrdbokByte": 928,
+    "originalByte": 3555
+  },
+  "skapad": "2026-11-27"
+}

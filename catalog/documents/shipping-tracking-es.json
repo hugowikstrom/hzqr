@@ -1,0 +1,181 @@
+{
+  "manifestId": "MAN-2026-4226",
+  "kind": "tracking",
+  "vehicle": {
+    "registration": "BEG66",
+    "driver": "Gustavo Flores"
+  },
+  "departure": "2026-09-13T01:40:00Z",
+  "type": "shipping-tracking-es",
+  "lang": "es",
+  "consignments": [
+    {
+      "waybill": "WB700000",
+      "receiver": {
+        "name": "Axel Martínez",
+        "street": "Calle del Puente Nuevo 11",
+        "city": "Timrå"
+      },
+      "packages": 12,
+      "weightKg": 658.7,
+      "service": "estándar",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700001",
+      "receiver": {
+        "name": "Sara Rodríguez",
+        "street": "Calle Mayor 59",
+        "city": "Östersund"
+      },
+      "packages": 8,
+      "weightKg": 811.0,
+      "service": "palé",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700002",
+      "receiver": {
+        "name": "Axel Flores",
+        "street": "Calle del Puente Nuevo 86",
+        "city": "Timrå"
+      },
+      "packages": 2,
+      "weightKg": 541.5,
+      "service": "estándar",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700003",
+      "receiver": {
+        "name": "Eva Johansson",
+        "street": "Calle de la Bahía 47",
+        "city": "Skellefteå"
+      },
+      "packages": 3,
+      "weightKg": 851.1,
+      "service": "estándar",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700004",
+      "receiver": {
+        "name": "Gustavo García",
+        "street": "Calle de la Fuente 67",
+        "city": "Örnsköldsvik"
+      },
+      "packages": 12,
+      "weightKg": 363.3,
+      "service": "exprés",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700005",
+      "receiver": {
+        "name": "Sara Johansson",
+        "street": "Calle de los Mercaderes 28",
+        "city": "Sollefteå"
+      },
+      "packages": 7,
+      "weightKg": 226.5,
+      "service": "mercancías peligrosas",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700006",
+      "receiver": {
+        "name": "Pedro Flores",
+        "street": "Calle del Puente Nuevo 65",
+        "city": "Härnösand"
+      },
+      "packages": 1,
+      "weightKg": 195.7,
+      "service": "palé",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700007",
+      "receiver": {
+        "name": "Oliverio Martínez",
+        "street": "Calle de la Fuente 2",
+        "city": "Örnsköldsvik"
+      },
+      "packages": 2,
+      "weightKg": 537.7,
+      "service": "mercancías peligrosas",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700008",
+      "receiver": {
+        "name": "Erik García",
+        "street": "Calle del Castillo 27",
+        "city": "Luleå"
+      },
+      "packages": 7,
+      "weightKg": 199.9,
+      "service": "temperatura controlada",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700009",
+      "receiver": {
+        "name": "Juan García",
+        "street": "Calle del Astillero 55",
+        "city": "Umeå"
+      },
+      "packages": 2,
+      "weightKg": 318.9,
+      "service": "exprés",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700010",
+      "receiver": {
+        "name": "Sara García",
+        "street": "Calle de la Fuente 20",
+        "city": "Östersund"
+      },
+      "packages": 1,
+      "weightKg": 692.6,
+      "service": "estándar",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700011",
+      "receiver": {
+        "name": "Pedro Andersson",
+        "street": "Calle de la Bahía 53",
+        "city": "Härnösand"
+      },
+      "packages": 10,
+      "weightKg": 392.4,
+      "service": "estándar",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700012",
+      "receiver": {
+        "name": "Lars Johansson",
+        "street": "Calle de la Bahía 29",
+        "city": "Umeå"
+      },
+      "packages": 2,
+      "weightKg": 517.1,
+      "service": "temperatura controlada",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700013",
+      "receiver": {
+        "name": "María López",
+        "street": "Calle del Astillero 4",
+        "city": "Umeå"
+      },
+      "packages": 6,
+      "weightKg": 262.7,
+      "service": "exprés",
+      "unCode": null
+    }
+  ]
+}

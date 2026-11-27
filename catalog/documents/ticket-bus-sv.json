@@ -1,0 +1,186 @@
+{
+  "ticketId": "TKT-215977",
+  "kind": "bus",
+  "holder": {
+    "name": "Sara Persson",
+    "birthYear": 2011
+  },
+  "issued": "2026-11-01T09:24:00Z",
+  "validUntil": "2027-07-06T04:08:00Z",
+  "priceSek": 935.29,
+  "transferable": true,
+  "type": "ticket-bus-sv",
+  "lang": "sv",
+  "segments": [
+    {
+      "leg": 1,
+      "from": "Skellefteå",
+      "to": "Umeå",
+      "departure": "2026-07-21T17:05:00Z",
+      "arrival": "2026-12-25T12:28:00Z",
+      "seat": "16E",
+      "label": "Ankomst",
+      "gate": "B"
+    },
+    {
+      "leg": 2,
+      "from": "Skellefteå",
+      "to": "Umeå",
+      "departure": "2026-04-01T11:27:00Z",
+      "arrival": "2026-01-04T06:15:00Z",
+      "seat": "33B",
+      "label": "Avgång",
+      "gate": null
+    },
+    {
+      "leg": 3,
+      "from": "Luleå",
+      "to": "Umeå",
+      "departure": "2026-10-24T10:07:00Z",
+      "arrival": "2026-03-27T01:25:00Z",
+      "seat": "39C",
+      "label": "Vagn",
+      "gate": "A"
+    },
+    {
+      "leg": 4,
+      "from": "Sollefteå",
+      "to": "Timrå",
+      "departure": "2026-07-23T04:11:00Z",
+      "arrival": "2026-01-20T13:42:00Z",
+      "seat": "5D",
+      "label": "Ankomst",
+      "gate": "A"
+    },
+    {
+      "leg": 5,
+      "from": "Örnsköldsvik",
+      "to": "Östersund",
+      "departure": "2026-10-21T21:34:00Z",
+      "arrival": "2026-01-04T15:58:00Z",
+      "seat": "20A",
+      "label": "Perrong",
+      "gate": "A"
+    },
+    {
+      "leg": 6,
+      "from": "Sollefteå",
+      "to": "Östersund",
+      "departure": "2026-12-26T02:09:00Z",
+      "arrival": "2026-02-21T21:34:00Z",
+      "seat": "3A",
+      "label": "Plats",
+      "gate": "C"
+    },
+    {
+      "leg": 7,
+      "from": "Umeå",
+      "to": "Sollefteå",
+      "departure": "2026-03-19T20:35:00Z",
+      "arrival": "2026-01-16T02:24:00Z",
+      "seat": "18A",
+      "label": "Vagn",
+      "gate": "A"
+    },
+    {
+      "leg": 8,
+      "from": "Härnösand",
+      "to": "Sollefteå",
+      "departure": "2026-03-09T01:38:00Z",
+      "arrival": "2026-10-26T22:50:00Z",
+      "seat": "4D",
+      "label": "Plats",
+      "gate": null
+    },
+    {
+      "leg": 9,
+      "from": "Östersund",
+      "to": "Örnsköldsvik",
+      "departure": "2026-11-04T21:55:00Z",
+      "arrival": "2026-03-17T10:32:00Z",
+      "seat": "28E",
+      "label": "Ombordstigning",
+      "gate": null
+    },
+    {
+      "leg": 10,
+      "from": "Sollefteå",
+      "to": "Luleå",
+      "departure": "2026-08-19T20:52:00Z",
+      "arrival": "2026-07-26T05:00:00Z",
+      "seat": "40E",
+      "label": "Avgång",
+      "gate": "B"
+    },
+    {
+      "leg": 11,
+      "from": "Östersund",
+      "to": "Östersund",
+      "departure": "2026-01-06T14:49:00Z",
+      "arrival": "2026-04-05T04:12:00Z",
+      "seat": "1C",
+      "label": "Perrong",
+      "gate": "A"
+    },
+    {
+      "leg": 12,
+      "from": "Umeå",
+      "to": "Östersund",
+      "departure": "2026-07-03T06:23:00Z",
+      "arrival": "2026-09-10T16:33:00Z",
+      "seat": "42E",
+      "label": "Perrong",
+      "gate": null
+    },
+    {
+      "leg": 13,
+      "from": "Timrå",
+      "to": "Sundsvall",
+      "departure": "2026-06-10T14:52:00Z",
+      "arrival": "2026-10-26T05:12:00Z",
+      "seat": "2A",
+      "label": "Avgång",
+      "gate": "A"
+    },
+    {
+      "leg": 14,
+      "from": "Örnsköldsvik",
+      "to": "Skellefteå",
+      "departure": "2026-10-23T07:43:00Z",
+      "arrival": "2026-01-19T09:20:00Z",
+      "seat": "8B",
+      "label": "Avgång",
+      "gate": "A"
+    },
+    {
+      "leg": 15,
+      "from": "Skellefteå",
+      "to": "Timrå",
+      "departure": "2026-12-06T02:33:00Z",
+      "arrival": "2026-09-03T12:15:00Z",
+      "seat": "28C",
+      "label": "Plats",
+      "gate": "C"
+    },
+    {
+      "leg": 16,
+      "from": "Skellefteå",
+      "to": "Kramfors",
+      "departure": "2026-09-01T23:48:00Z",
+      "arrival": "2026-04-20T15:02:00Z",
+      "seat": "5E",
+      "label": "Plats",
+      "gate": null
+    },
+    {
+      "leg": 17,
+      "from": "Sollefteå",
+      "to": "Luleå",
+      "departure": "2026-01-24T09:46:00Z",
+      "arrival": "2026-04-26T12:04:00Z",
+      "seat": "18C",
+      "label": "Ombordstigning",
+      "gate": "C"
+    }
+  ]
+}

@@ -1,0 +1,204 @@
+{
+  "formId": "FRM-4384",
+  "kind": "order",
+  "title": "Underlag hantering de resurser status den.",
+  "version": "1.3",
+  "submittedAt": null,
+  "type": "form-order-sv",
+  "lang": "sv",
+  "fields": [
+    {
+      "name": "field_1",
+      "label": "Status av resurser som planering ansvarig.",
+      "type": "select",
+      "required": true,
+      "options": [
+        "delvis",
+        "nej",
+        "annat",
+        "ja"
+      ],
+      "value": 1
+    },
+    {
+      "name": "field_2",
+      "label": "Förvaring av tidplan.",
+      "type": "checkbox",
+      "required": false,
+      "options": [],
+      "value": 4
+    },
+    {
+      "name": "field_3",
+      "label": "Ersätter undantag förvaring om arbete.",
+      "type": "checkbox",
+      "required": true,
+      "options": [
+        "ja",
+        "delvis",
+        "vet ej",
+        "annat"
+      ],
+      "value": "Underlag en på."
+    },
+    {
+      "name": "field_4",
+      "label": "Arbete arbete status.",
+      "type": "date",
+      "required": true,
+      "options": [
+        "nej"
+      ],
+      "value": "På rapport."
+    },
+    {
+      "name": "field_5",
+      "label": "Leverans villkor gäller.",
+      "type": "scale",
+      "required": false,
+      "options": [
+        "vet ej",
+        "delvis",
+        "nej",
+        "annat"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_6",
+      "label": "Arbete de förslag tidplan gäller omfattar.",
+      "type": "date",
+      "required": true,
+      "options": [
+        "nej"
+      ],
+      "value": 5
+    },
+    {
+      "name": "field_7",
+      "label": "Tidplan avstämning på.",
+      "type": "number",
+      "required": true,
+      "options": [
+        "delvis",
+        "vet ej"
+      ],
+      "value": "Åtgärd underlag är har."
+    },
+    {
+      "name": "field_8",
+      "label": "På att.",
+      "type": "number",
+      "required": true,
+      "options": [
+        "vet ej",
+        "annat"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_9",
+      "label": "Till de.",
+      "type": "checkbox",
+      "required": true,
+      "options": [
+        "nej",
+        "vet ej",
+        "annat"
+      ],
+      "value": "En."
+    },
+    {
+      "name": "field_10",
+      "label": "Den gäller.",
+      "type": "date",
+      "required": true,
+      "options": [
+        "kanske"
+      ],
+      "value": "Planering ersätter."
+    },
+    {
+      "name": "field_11",
+      "label": "Det rapport tidplan villkor.",
+      "type": "select",
+      "required": true,
+      "options": [],
+      "value": null
+    },
+    {
+      "name": "field_12",
+      "label": "Att hantering ersätter granskning.",
+      "type": "number",
+      "required": false,
+      "options": [
+        "delvis"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_13",
+      "label": "Projekt villkor.",
+      "type": "scale",
+      "required": false,
+      "options": [
+        "kanske"
+      ],
+      "value": "Arbete har."
+    },
+    {
+      "name": "field_14",
+      "label": "Rapport kvalitet arbete förvaring.",
+      "type": "number",
+      "required": false,
+      "options": [
+        "delvis"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_15",
+      "label": "Av undantag avstämning på giltig.",
+      "type": "checkbox",
+      "required": false,
+      "options": [],
+      "value": 3
+    },
+    {
+      "name": "field_16",
+      "label": "Villkor ingår arbete av projekt om.",
+      "type": "date",
+      "required": false,
+      "options": [
+        "ja"
+      ],
+      "value": "Till förvaring."
+    },
+    {
+      "name": "field_17",
+      "label": "På inte till hantering undantag.",
+      "type": "scale",
+      "required": true,
+      "options": [
+        "kanske",
+        "annat",
+        "ja",
+        "delvis"
+      ],
+      "value": "Ingår på inte."
+    },
+    {
+      "name": "field_18",
+      "label": "Villkor att de tidplan avstämning.",
+      "type": "scale",
+      "required": false,
+      "options": [
+        "nej",
+        "annat",
+        "kanske",
+        "ja"
+      ],
+      "value": null
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "manifestId": "MAN-2026-7308",
+  "kind": "pickup",
+  "vehicle": {
+    "registration": "ADI94",
+    "driver": "Neil Swanson"
+  },
+  "departure": "2026-07-16T18:20:00Z",
+  "type": "shipping-pickup-en",
+  "lang": "en",
+  "consignments": [
+    {
+      "waybill": "WB700000",
+      "receiver": {
+        "name": "Sarah Erickson",
+        "street": "Castle Street 77",
+        "city": "Lulea"
+      },
+      "packages": 9,
+      "weightKg": 824.5,
+      "service": "dangerous goods",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700001",
+      "receiver": {
+        "name": "Ingrid Peterson",
+        "street": "Merchant Street 42",
+        "city": "Lulea"
+      },
+      "packages": 12,
+      "weightKg": 87.7,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700002",
+      "receiver": {
+        "name": "Neil Anderson",
+        "street": "New Bridge Road 64",
+        "city": "Skelleftea"
+      },
+      "packages": 10,
+      "weightKg": 780.1,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700003",
+      "receiver": {
+        "name": "John Johnson",
+        "street": "High Street 30",
+        "city": "Ornskoldsvik"
+      },
+      "packages": 11,
+      "weightKg": 358.9,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700004",
+      "receiver": {
+        "name": "Oliver Patterson",
+        "street": "New Bridge Road 68",
+        "city": "Solleftea"
+      },
+      "packages": 11,
+      "weightKg": 595.7,
+      "service": "dangerous goods",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700005",
+      "receiver": {
+        "name": "Eve Erickson",
+        "street": "Shipyard Street 33",
+        "city": "Ornskoldsvik"
+      },
+      "packages": 9,
+      "weightKg": 1.5,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700006",
+      "receiver": {
+        "name": "Oliver Larson",
+        "street": "Nightbay Road 74",
+        "city": "Kramfors"
+      },
+      "packages": 3,
+      "weightKg": 324.4,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700007",
+      "receiver": {
+        "name": "Gustav Nelson",
+        "street": "Shipyard Street 27",
+        "city": "Solleftea"
+      },
+      "packages": 12,
+      "weightKg": 783.2,
+      "service": "temperature controlled",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700008",
+      "receiver": {
+        "name": "Sarah Swanson",
+        "street": "High Street 89",
+        "city": "Skelleftea"
+      },
+      "packages": 6,
+      "weightKg": 769.5,
+      "service": "temperature controlled",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700009",
+      "receiver": {
+        "name": "Ellen Johnson",
+        "street": "High Street 52",
+        "city": "Umea"
+      },
+      "packages": 12,
+      "weightKg": 160.2,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700010",
+      "receiver": {
+        "name": "Axel Johnson",
+        "street": "Wellhouse Street 10",
+        "city": "Timra"
+      },
+      "packages": 8,
+      "weightKg": 280.7,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700011",
+      "receiver": {
+        "name": "Linda Swanson",
+        "street": "Nightbay Road 22",
+        "city": "Skelleftea"
+      },
+      "packages": 2,
+      "weightKg": 834.4,
+      "service": "temperature controlled",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700012",
+      "receiver": {
+        "name": "Sarah Nelson",
+        "street": "Wellhouse Street 55",
+        "city": "Solleftea"
+      },
+      "packages": 8,
+      "weightKg": 744.9,
+      "service": "dangerous goods",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700013",
+      "receiver": {
+        "name": "Anna Johnson",
+        "street": "Castle Street 32",
+        "city": "Ornskoldsvik"
+      },
+      "packages": 1,
+      "weightKg": 271.0,
+      "service": "express",
+      "unCode": null
+    }
+  ]
+}

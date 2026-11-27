@@ -1,0 +1,193 @@
+{
+  "manifestId": "MAN-2026-4165",
+  "kind": "customs",
+  "vehicle": {
+    "registration": "AFI10",
+    "driver": "Elin Eriksson"
+  },
+  "departure": "2026-12-18T23:03:00Z",
+  "type": "shipping-customs-sv",
+  "lang": "sv",
+  "consignments": [
+    {
+      "waybill": "WB700000",
+      "receiver": {
+        "name": "Sara Eriksson",
+        "street": "Köpmangatan 55",
+        "city": "Timrå"
+      },
+      "packages": 1,
+      "weightKg": 160.8,
+      "service": "pall",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700001",
+      "receiver": {
+        "name": "Olof Persson",
+        "street": "Nybrogatan 63",
+        "city": "Östersund"
+      },
+      "packages": 5,
+      "weightKg": 719.5,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700002",
+      "receiver": {
+        "name": "Nils Karlsson",
+        "street": "Kastellgatan 22",
+        "city": "Örnsköldsvik"
+      },
+      "packages": 5,
+      "weightKg": 284.9,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700003",
+      "receiver": {
+        "name": "Per Svensson",
+        "street": "Nybrogatan 26",
+        "city": "Örnsköldsvik"
+      },
+      "packages": 7,
+      "weightKg": 421.8,
+      "service": "pall",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700004",
+      "receiver": {
+        "name": "Elin Persson",
+        "street": "Köpmangatan 4",
+        "city": "Örnsköldsvik"
+      },
+      "packages": 1,
+      "weightKg": 317.6,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700005",
+      "receiver": {
+        "name": "Maria Gustafsson",
+        "street": "Brunnshusgatan 50",
+        "city": "Sollefteå"
+      },
+      "packages": 2,
+      "weightKg": 737.8,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700006",
+      "receiver": {
+        "name": "Astrid Svensson",
+        "street": "Kastellgatan 27",
+        "city": "Östersund"
+      },
+      "packages": 5,
+      "weightKg": 605.9,
+      "service": "tempererat",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700007",
+      "receiver": {
+        "name": "Johan Eriksson",
+        "street": "Nattviksgatan 14",
+        "city": "Sundsvall"
+      },
+      "packages": 7,
+      "weightKg": 24.2,
+      "service": "farligt gods",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700008",
+      "receiver": {
+        "name": "Anna Karlsson",
+        "street": "Storgatan 80",
+        "city": "Sollefteå"
+      },
+      "packages": 5,
+      "weightKg": 514.3,
+      "service": "farligt gods",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700009",
+      "receiver": {
+        "name": "Gustav Andersson",
+        "street": "Köpmangatan 81",
+        "city": "Luleå"
+      },
+      "packages": 9,
+      "weightKg": 792.0,
+      "service": "tempererat",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700010",
+      "receiver": {
+        "name": "Per Pettersson",
+        "street": "Nybrogatan 86",
+        "city": "Timrå"
+      },
+      "packages": 3,
+      "weightKg": 234.9,
+      "service": "tempererat",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700011",
+      "receiver": {
+        "name": "Karin Persson",
+        "street": "Brunnshusgatan 21",
+        "city": "Östersund"
+      },
+      "packages": 3,
+      "weightKg": 56.4,
+      "service": "pall",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700012",
+      "receiver": {
+        "name": "Eva Persson",
+        "street": "Storgatan 72",
+        "city": "Örnsköldsvik"
+      },
+      "packages": 5,
+      "weightKg": 417.0,
+      "service": "pall",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700013",
+      "receiver": {
+        "name": "Erik Larsson",
+        "street": "Storgatan 20",
+        "city": "Luleå"
+      },
+      "packages": 5,
+      "weightKg": 123.7,
+      "service": "farligt gods",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700014",
+      "receiver": {
+        "name": "Per Pettersson",
+        "street": "Kastellgatan 81",
+        "city": "Umeå"
+      },
+      "packages": 10,
+      "weightKg": 29.4,
+      "service": "tempererat",
+      "unCode": null
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "manifestId": "MAN-2026-4347",
+  "kind": "returns",
+  "vehicle": {
+    "registration": "AEI13",
+    "driver": "Ingrid Torres"
+  },
+  "departure": "2026-04-23T15:36:00Z",
+  "type": "shipping-returns-es",
+  "lang": "es",
+  "consignments": [
+    {
+      "waybill": "WB700000",
+      "receiver": {
+        "name": "Erik González",
+        "street": "Muelle del Puerto 37",
+        "city": "Skellefteå"
+      },
+      "packages": 12,
+      "weightKg": 65.5,
+      "service": "mercancías peligrosas",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700001",
+      "receiver": {
+        "name": "Erik Torres",
+        "street": "Calle de la Bahía 37",
+        "city": "Skellefteå"
+      },
+      "packages": 11,
+      "weightKg": 746.7,
+      "service": "estándar",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700002",
+      "receiver": {
+        "name": "Sara García",
+        "street": "Calle del Puente Nuevo 33",
+        "city": "Timrå"
+      },
+      "packages": 10,
+      "weightKg": 269.9,
+      "service": "temperatura controlada",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700003",
+      "receiver": {
+        "name": "Juan Andersson",
+        "street": "Calle Mayor 86",
+        "city": "Sundsvall"
+      },
+      "packages": 9,
+      "weightKg": 846.8,
+      "service": "temperatura controlada",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700004",
+      "receiver": {
+        "name": "Sara Torres",
+        "street": "Calle de la Fuente 87",
+        "city": "Härnösand"
+      },
+      "packages": 9,
+      "weightKg": 545.4,
+      "service": "mercancías peligrosas",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700005",
+      "receiver": {
+        "name": "Lina Sánchez",
+        "street": "Calle de la Fuente 25",
+        "city": "Kramfors"
+      },
+      "packages": 3,
+      "weightKg": 562.6,
+      "service": "temperatura controlada",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700006",
+      "receiver": {
+        "name": "Oliverio Ramírez",
+        "street": "Calle de los Mercaderes 40",
+        "city": "Luleå"
+      },
+      "packages": 6,
+      "weightKg": 776.1,
+      "service": "mercancías peligrosas",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700007",
+      "receiver": {
+        "name": "Elena López",
+        "street": "Calle del Castillo 44",
+        "city": "Östersund"
+      },
+      "packages": 8,
+      "weightKg": 613.2,
+      "service": "mercancías peligrosas",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700008",
+      "receiver": {
+        "name": "Elena Martínez",
+        "street": "Calle del Puente Nuevo 78",
+        "city": "Sollefteå"
+      },
+      "packages": 11,
+      "weightKg": 210.0,
+      "service": "estándar",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700009",
+      "receiver": {
+        "name": "Gustavo Torres",
+        "street": "Calle del Puente Nuevo 90",
+        "city": "Umeå"
+      },
+      "packages": 2,
+      "weightKg": 807.3,
+      "service": "exprés",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700010",
+      "receiver": {
+        "name": "Nicolás García",
+        "street": "Calle de la Fuente 46",
+        "city": "Härnösand"
+      },
+      "packages": 8,
+      "weightKg": 905.0,
+      "service": "estándar",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700011",
+      "receiver": {
+        "name": "Nicolás Martínez",
+        "street": "Calle de la Bahía 66",
+        "city": "Härnösand"
+      },
+      "packages": 5,
+      "weightKg": 45.0,
+      "service": "temperatura controlada",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700012",
+      "receiver": {
+        "name": "Sara Pérez",
+        "street": "Calle del Astillero 90",
+        "city": "Umeå"
+      },
+      "packages": 1,
+      "weightKg": 696.2,
+      "service": "temperatura controlada",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700013",
+      "receiver": {
+        "name": "Nicolás Rodríguez",
+        "street": "Calle del Castillo 30",
+        "city": "Kramfors"
+      },
+      "packages": 6,
+      "weightKg": 820.1,
+      "service": "palé",
+      "unCode": null
+    }
+  ]
+}

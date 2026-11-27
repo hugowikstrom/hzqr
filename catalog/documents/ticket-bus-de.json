@@ -1,0 +1,176 @@
+{
+  "ticketId": "TKT-104583",
+  "kind": "bus",
+  "holder": {
+    "name": "Sara Nilsson",
+    "birthYear": 1953
+  },
+  "issued": "2026-11-12T13:43:00Z",
+  "validUntil": "2027-01-18T11:47:00Z",
+  "priceSek": 1064.07,
+  "transferable": false,
+  "type": "ticket-bus-de",
+  "lang": "de",
+  "segments": [
+    {
+      "leg": 1,
+      "from": "Sollefteå",
+      "to": "Östersund",
+      "departure": "2026-04-12T11:09:00Z",
+      "arrival": "2026-01-18T09:56:00Z",
+      "seat": "30F",
+      "label": "Bahnsteig",
+      "gate": null
+    },
+    {
+      "leg": 2,
+      "from": "Sundsvall",
+      "to": "Skellefteå",
+      "departure": "2026-09-12T03:31:00Z",
+      "arrival": "2026-01-10T19:04:00Z",
+      "seat": "2F",
+      "label": "Ankunft",
+      "gate": null
+    },
+    {
+      "leg": 3,
+      "from": "Sundsvall",
+      "to": "Östersund",
+      "departure": "2026-01-15T14:56:00Z",
+      "arrival": "2026-11-06T06:28:00Z",
+      "seat": "8F",
+      "label": "Einstieg",
+      "gate": "A"
+    },
+    {
+      "leg": 4,
+      "from": "Timrå",
+      "to": "Örnsköldsvik",
+      "departure": "2026-01-26T09:25:00Z",
+      "arrival": "2026-05-27T14:06:00Z",
+      "seat": "10A",
+      "label": "Ankunft",
+      "gate": "B"
+    },
+    {
+      "leg": 5,
+      "from": "Luleå",
+      "to": "Timrå",
+      "departure": "2026-06-17T14:33:00Z",
+      "arrival": "2026-12-03T23:29:00Z",
+      "seat": "30D",
+      "label": "Sitzplatz",
+      "gate": "C"
+    },
+    {
+      "leg": 6,
+      "from": "Sollefteå",
+      "to": "Skellefteå",
+      "departure": "2026-02-25T12:51:00Z",
+      "arrival": "2026-03-04T13:54:00Z",
+      "seat": "31A",
+      "label": "Bahnsteig",
+      "gate": null
+    },
+    {
+      "leg": 7,
+      "from": "Kramfors",
+      "to": "Timrå",
+      "departure": "2026-11-08T23:45:00Z",
+      "arrival": "2026-06-17T20:25:00Z",
+      "seat": "35E",
+      "label": "Sitzplatz",
+      "gate": "C"
+    },
+    {
+      "leg": 8,
+      "from": "Kramfors",
+      "to": "Sollefteå",
+      "departure": "2026-01-14T10:27:00Z",
+      "arrival": "2026-10-18T08:15:00Z",
+      "seat": "29C",
+      "label": "Wagen",
+      "gate": "A"
+    },
+    {
+      "leg": 9,
+      "from": "Östersund",
+      "to": "Östersund",
+      "departure": "2026-09-23T02:38:00Z",
+      "arrival": "2026-09-28T14:14:00Z",
+      "seat": "11B",
+      "label": "Ankunft",
+      "gate": null
+    },
+    {
+      "leg": 10,
+      "from": "Härnösand",
+      "to": "Kramfors",
+      "departure": "2026-05-27T16:18:00Z",
+      "arrival": "2026-02-05T20:13:00Z",
+      "seat": "4C",
+      "label": "Bahnsteig",
+      "gate": null
+    },
+    {
+      "leg": 11,
+      "from": "Kramfors",
+      "to": "Timrå",
+      "departure": "2026-01-11T21:07:00Z",
+      "arrival": "2026-07-09T22:47:00Z",
+      "seat": "17E",
+      "label": "Ankunft",
+      "gate": "B"
+    },
+    {
+      "leg": 12,
+      "from": "Umeå",
+      "to": "Kramfors",
+      "departure": "2026-09-10T20:16:00Z",
+      "arrival": "2026-04-13T12:34:00Z",
+      "seat": "25E",
+      "label": "Wagen",
+      "gate": null
+    },
+    {
+      "leg": 13,
+      "from": "Sundsvall",
+      "to": "Kramfors",
+      "departure": "2026-02-26T18:37:00Z",
+      "arrival": "2026-12-21T09:04:00Z",
+      "seat": "3E",
+      "label": "Wagen",
+      "gate": "C"
+    },
+    {
+      "leg": 14,
+      "from": "Skellefteå",
+      "to": "Härnösand",
+      "departure": "2026-04-12T06:28:00Z",
+      "arrival": "2026-04-25T08:57:00Z",
+      "seat": "20C",
+      "label": "Ankunft",
+      "gate": null
+    },
+    {
+      "leg": 15,
+      "from": "Östersund",
+      "to": "Östersund",
+      "departure": "2026-04-02T04:09:00Z",
+      "arrival": "2026-08-11T09:39:00Z",
+      "seat": "18D",
+      "label": "Ankunft",
+      "gate": null
+    },
+    {
+      "leg": 16,
+      "from": "Sollefteå",
+      "to": "Örnsköldsvik",
+      "departure": "2026-07-11T09:36:00Z",
+      "arrival": "2026-07-09T23:17:00Z",
+      "seat": "31A",
+      "label": "Abfahrt",
+      "gate": "C"
+    }
+  ]
+}

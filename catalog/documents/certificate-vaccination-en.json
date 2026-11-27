@@ -1,0 +1,124 @@
+{
+  "certificateId": "CERT-38100",
+  "kind": "vaccination",
+  "subject": {
+    "name": "Karen Patterson",
+    "reference": "PN-8119"
+  },
+  "issuer": {
+    "name": "Solleftea AB",
+    "accreditation": "SWEDAC 1234"
+  },
+  "issued": "2026-02-11",
+  "expires": "2029-03-12",
+  "signature": "c657b45c5e16a98db51357627ada908b",
+  "type": "certificate-vaccination-en",
+  "lang": "en",
+  "attestations": [
+    {
+      "clause": 1,
+      "standard": "EN 5129:2014",
+      "statement": "Not that for covers to review of valid it planning exception handling and and of included.",
+      "result": "authorisation",
+      "verifiedBy": "Sarah Lindgren"
+    },
+    {
+      "clause": 2,
+      "standard": "EN 93363:2015",
+      "statement": "Covers a it included status to responsible status about a resources review action for included have proposal delivery.",
+      "result": "approved",
+      "verifiedBy": "Axel Carlson"
+    },
+    {
+      "clause": 3,
+      "standard": "ISO 93776:2012",
+      "statement": "On terms resources of schedule work have about project for about work review basis a and replaces.",
+      "result": "valid",
+      "verifiedBy": "Peter Peterson"
+    },
+    {
+      "clause": 4,
+      "standard": "ISO 97293:2012",
+      "statement": "Reconciliation it proposal covers proposal reconciliation as schedule the work planning.",
+      "result": "valid",
+      "verifiedBy": "Gustav Swanson"
+    },
+    {
+      "clause": 5,
+      "standard": "ISO 67021:2014",
+      "statement": "They applies resources responsible on of not handling to project schedule for the responsible they report.",
+      "result": "approved",
+      "verifiedBy": "Anna Patterson"
+    },
+    {
+      "clause": 6,
+      "standard": "ISO 91852:2021",
+      "statement": "Terms review delivery action included action the not schedule.",
+      "result": "issued",
+      "verifiedBy": "Ingrid Swanson"
+    },
+    {
+      "clause": 7,
+      "standard": "ISO 31048:2021",
+      "statement": "Exception covers and report resources action a as project and covers reconciliation as.",
+      "result": "issued",
+      "verifiedBy": "Eve Erickson"
+    },
+    {
+      "clause": 8,
+      "standard": "EN 76924:2017",
+      "statement": "It not it included the status project the work that delivery responsible is report action schedule proposal.",
+      "result": "valid",
+      "verifiedBy": "Anna Gustafson"
+    },
+    {
+      "clause": 9,
+      "standard": "EN 50935:2017",
+      "statement": "To review delivery exception handling with as that report proposal schedule reconciliation have reconciliation it handling review report.",
+      "result": "issued",
+      "verifiedBy": "Lawrence Peterson"
+    },
+    {
+      "clause": 10,
+      "standard": "ISO 3960:2024",
+      "statement": "Included for proposal it exception to schedule of.",
+      "result": "approved with remarks",
+      "verifiedBy": "Lawrence Johnson"
+    },
+    {
+      "clause": 11,
+      "standard": "ISO 12270:2015",
+      "statement": "They they work the quality review status have.",
+      "result": "approved with remarks",
+      "verifiedBy": "Eric Larson"
+    },
+    {
+      "clause": 12,
+      "standard": "ISO 93860:2025",
+      "statement": "Valid handling terms included responsible about the the covers on resources not action action schedule for follow-up and.",
+      "result": "issued",
+      "verifiedBy": "Eric Peterson"
+    },
+    {
+      "clause": 13,
+      "standard": "ISO 56297:2023",
+      "statement": "It as a is proposal report included to included.",
+      "result": "approved",
+      "verifiedBy": "Lawrence Gustafson"
+    },
+    {
+      "clause": 14,
+      "standard": "ISO 98443:2020",
+      "statement": "Project resources they replaces included report handling for work.",
+      "result": "valid",
+      "verifiedBy": "Axel Anderson"
+    },
+    {
+      "clause": 15,
+      "standard": "EN 48163:2026",
+      "statement": "Resources exception the report proposal review for valid as work.",
+      "result": "valid",
+      "verifiedBy": "Sarah Gustafson"
+    }
+  ]
+}

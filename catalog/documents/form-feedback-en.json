@@ -1,0 +1,201 @@
+{
+  "formId": "FRM-1735",
+  "kind": "feedback",
+  "title": "Basis for replaces about a that follow-up.",
+  "version": "5.3",
+  "submittedAt": null,
+  "type": "form-feedback-en",
+  "lang": "en",
+  "fields": [
+    {
+      "name": "field_1",
+      "label": "Replaces terms delivery project.",
+      "type": "select",
+      "required": false,
+      "options": [
+        "partly",
+        "other",
+        "maybe"
+      ],
+      "value": "Included."
+    },
+    {
+      "name": "field_2",
+      "label": "Delivery exception schedule report they included.",
+      "type": "select",
+      "required": false,
+      "options": [],
+      "value": 1
+    },
+    {
+      "name": "field_3",
+      "label": "Valid valid valid status.",
+      "type": "text",
+      "required": true,
+      "options": [
+        "yes",
+        "other"
+      ],
+      "value": 2
+    },
+    {
+      "name": "field_4",
+      "label": "With responsible valid have have included.",
+      "type": "select",
+      "required": false,
+      "options": [],
+      "value": null
+    },
+    {
+      "name": "field_5",
+      "label": "On valid they.",
+      "type": "checkbox",
+      "required": true,
+      "options": [
+        "other",
+        "don't know"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_6",
+      "label": "On delivery and proposal quality.",
+      "type": "number",
+      "required": false,
+      "options": [
+        "don't know",
+        "other"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_7",
+      "label": "Work of a delivery valid.",
+      "type": "number",
+      "required": false,
+      "options": [
+        "other",
+        "no",
+        "don't know"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_8",
+      "label": "Valid proposal report report replaces.",
+      "type": "checkbox",
+      "required": false,
+      "options": [
+        "yes",
+        "partly",
+        "don't know",
+        "no"
+      ],
+      "value": "It they and as."
+    },
+    {
+      "name": "field_9",
+      "label": "A they.",
+      "type": "scale",
+      "required": false,
+      "options": [
+        "no"
+      ],
+      "value": 3
+    },
+    {
+      "name": "field_10",
+      "label": "Exception project status.",
+      "type": "number",
+      "required": false,
+      "options": [
+        "other",
+        "no",
+        "yes",
+        "partly"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_11",
+      "label": "Status as included.",
+      "type": "checkbox",
+      "required": true,
+      "options": [],
+      "value": null
+    },
+    {
+      "name": "field_12",
+      "label": "Of basis action to with to.",
+      "type": "checkbox",
+      "required": false,
+      "options": [],
+      "value": null
+    },
+    {
+      "name": "field_13",
+      "label": "With quality and status work.",
+      "type": "text",
+      "required": true,
+      "options": [
+        "don't know",
+        "yes",
+        "other",
+        "maybe"
+      ],
+      "value": "Proposal schedule."
+    },
+    {
+      "name": "field_14",
+      "label": "Not of delivery.",
+      "type": "scale",
+      "required": true,
+      "options": [
+        "partly"
+      ],
+      "value": "About."
+    },
+    {
+      "name": "field_15",
+      "label": "Follow-up replaces have included delivery about.",
+      "type": "date",
+      "required": true,
+      "options": [
+        "no",
+        "partly",
+        "don't know",
+        "yes"
+      ],
+      "value": 4
+    },
+    {
+      "name": "field_16",
+      "label": "Basis replaces.",
+      "type": "checkbox",
+      "required": true,
+      "options": [
+        "partly",
+        "other"
+      ],
+      "value": 4
+    },
+    {
+      "name": "field_17",
+      "label": "Handling handling to planning as included.",
+      "type": "text",
+      "required": true,
+      "options": [
+        "no"
+      ],
+      "value": 2
+    },
+    {
+      "name": "field_18",
+      "label": "It delivery about.",
+      "type": "scale",
+      "required": false,
+      "options": [],
+      "value": "Delivery project."
+    }
+  ]
+}

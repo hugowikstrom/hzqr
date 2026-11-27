@@ -1,0 +1,193 @@
+{
+  "manifestId": "MAN-2026-3439",
+  "kind": "returns",
+  "vehicle": {
+    "registration": "BDH13",
+    "driver": "Maria Olsson"
+  },
+  "departure": "2026-01-18T09:56:00Z",
+  "type": "shipping-returns-sv",
+  "lang": "sv",
+  "consignments": [
+    {
+      "waybill": "WB700000",
+      "receiver": {
+        "name": "Maria Nilsson",
+        "street": "Kastellgatan 33",
+        "city": "Sollefteå"
+      },
+      "packages": 4,
+      "weightKg": 3.9,
+      "service": "farligt gods",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700001",
+      "receiver": {
+        "name": "Maria Pettersson",
+        "street": "Storgatan 57",
+        "city": "Luleå"
+      },
+      "packages": 8,
+      "weightKg": 578.8,
+      "service": "pall",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700002",
+      "receiver": {
+        "name": "Anna Larsson",
+        "street": "Köpmangatan 33",
+        "city": "Sollefteå"
+      },
+      "packages": 10,
+      "weightKg": 118.5,
+      "service": "pall",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700003",
+      "receiver": {
+        "name": "Per Nilsson",
+        "street": "Kastellgatan 70",
+        "city": "Örnsköldsvik"
+      },
+      "packages": 11,
+      "weightKg": 268.5,
+      "service": "tempererat",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700004",
+      "receiver": {
+        "name": "Lars Eriksson",
+        "street": "Skeppsbron 53",
+        "city": "Östersund"
+      },
+      "packages": 5,
+      "weightKg": 6.0,
+      "service": "pall",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700005",
+      "receiver": {
+        "name": "Gustav Lindgren",
+        "street": "Kastellgatan 51",
+        "city": "Härnösand"
+      },
+      "packages": 11,
+      "weightKg": 632.2,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700006",
+      "receiver": {
+        "name": "Sara Nilsson",
+        "street": "Nattviksgatan 82",
+        "city": "Östersund"
+      },
+      "packages": 8,
+      "weightKg": 933.4,
+      "service": "farligt gods",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700007",
+      "receiver": {
+        "name": "Lars Svensson",
+        "street": "Varvsgatan 32",
+        "city": "Umeå"
+      },
+      "packages": 11,
+      "weightKg": 216.4,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700008",
+      "receiver": {
+        "name": "Astrid Lindgren",
+        "street": "Brunnshusgatan 80",
+        "city": "Härnösand"
+      },
+      "packages": 11,
+      "weightKg": 359.5,
+      "service": "tempererat",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700009",
+      "receiver": {
+        "name": "Linnea Karlsson",
+        "street": "Storgatan 54",
+        "city": "Kramfors"
+      },
+      "packages": 4,
+      "weightKg": 595.5,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700010",
+      "receiver": {
+        "name": "Per Larsson",
+        "street": "Nattviksgatan 23",
+        "city": "Östersund"
+      },
+      "packages": 3,
+      "weightKg": 542.5,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700011",
+      "receiver": {
+        "name": "Per Larsson",
+        "street": "Brunnshusgatan 13",
+        "city": "Kramfors"
+      },
+      "packages": 12,
+      "weightKg": 749.9,
+      "service": "pall",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700012",
+      "receiver": {
+        "name": "Eva Gustafsson",
+        "street": "Brunnshusgatan 48",
+        "city": "Örnsköldsvik"
+      },
+      "packages": 8,
+      "weightKg": 537.4,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700013",
+      "receiver": {
+        "name": "Nils Nilsson",
+        "street": "Skeppsbron 75",
+        "city": "Luleå"
+      },
+      "packages": 3,
+      "weightKg": 742.8,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700014",
+      "receiver": {
+        "name": "Anna Eriksson",
+        "street": "Varvsgatan 69",
+        "city": "Umeå"
+      },
+      "packages": 10,
+      "weightKg": 573.7,
+      "service": "express",
+      "unCode": null
+    }
+  ]
+}

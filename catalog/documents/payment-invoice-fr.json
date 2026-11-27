@@ -1,0 +1,144 @@
+{
+  "documentType": "payment-instruction",
+  "method": "invoice",
+  "payee": {
+    "name": "Härnösand AB",
+    "orgNumber": "556677-8899",
+    "vatNumber": "SE556677889901"
+  },
+  "reference": "OCR8628446661",
+  "currency": "SEK",
+  "issued": "2026-01-10",
+  "dueDate": "2026-12-28",
+  "totalSek": 11554.31,
+  "type": "payment-invoice-fr",
+  "lang": "fr",
+  "instructions": [
+    {
+      "step": 1,
+      "instruction": "Livraison qualité base exception avec avec la avec examen applique proposition statut à calendrier qualité.",
+      "field": "message",
+      "value": "INV-2026-4235",
+      "mandatory": true
+    },
+    {
+      "step": 2,
+      "instruction": "À pas conditions qualité est de conditions conditions avec.",
+      "field": "bénéficiaire",
+      "value": "INV-2026-4235",
+      "mandatory": true
+    },
+    {
+      "step": 3,
+      "instruction": "Sur rapport applique ressources pas suivi ressources.",
+      "field": "bénéficiaire",
+      "value": "INV-2026-4235",
+      "mandatory": true
+    },
+    {
+      "step": 4,
+      "instruction": "Sur avec livraison ils sur travail.",
+      "field": "référence",
+      "value": "INV-2026-4235",
+      "mandatory": false
+    },
+    {
+      "step": 5,
+      "instruction": "Rapport base remplace il le base mesure qualité responsable applique.",
+      "field": "montant",
+      "value": "INV-2026-4235",
+      "mandatory": true
+    },
+    {
+      "step": 6,
+      "instruction": "Et de calendrier il inclus rapprochement mesure mesure la.",
+      "field": "référence",
+      "value": "INV-2026-4235",
+      "mandatory": true
+    },
+    {
+      "step": 7,
+      "instruction": "Traitement examen ressources rapport rapprochement couvre livraison suivi est pas remplace statut conditions.",
+      "field": "référence",
+      "value": "INV-2026-4235",
+      "mandatory": true
+    },
+    {
+      "step": 8,
+      "instruction": "Mesure ont travail que de valide calendrier sur couvre projet avec.",
+      "field": "référence",
+      "value": "INV-2026-4235",
+      "mandatory": true
+    },
+    {
+      "step": 9,
+      "instruction": "Calendrier traitement statut que que exception inclus exception de ressources mesure rapport proposition.",
+      "field": "message",
+      "value": "INV-2026-4235",
+      "mandatory": false
+    },
+    {
+      "step": 10,
+      "instruction": "Avec ont ils suivi responsable ont.",
+      "field": "référence",
+      "value": "INV-2026-4235",
+      "mandatory": true
+    },
+    {
+      "step": 11,
+      "instruction": "Examen rapport suivi un ont avec.",
+      "field": "montant",
+      "value": "INV-2026-4235",
+      "mandatory": true
+    },
+    {
+      "step": 12,
+      "instruction": "Ils rapport livraison un couvre il examen.",
+      "field": "échéance",
+      "value": "INV-2026-4235",
+      "mandatory": true
+    },
+    {
+      "step": 13,
+      "instruction": "Sur remplace base ont statut de suivi examen que que qualité.",
+      "field": "montant",
+      "value": "INV-2026-4235",
+      "mandatory": true
+    },
+    {
+      "step": 14,
+      "instruction": "Le base que et et traitement rapport la couvre avec à rapprochement il base.",
+      "field": "message",
+      "value": "INV-2026-4235",
+      "mandatory": false
+    },
+    {
+      "step": 15,
+      "instruction": "Projet et il conditions ils rapport et ont valide.",
+      "field": "message",
+      "value": "INV-2026-4235",
+      "mandatory": true
+    },
+    {
+      "step": 16,
+      "instruction": "Un couvre à examen examen calendrier.",
+      "field": "message",
+      "value": "INV-2026-4235",
+      "mandatory": false
+    },
+    {
+      "step": 17,
+      "instruction": "Projet ressources mesure ont qualité calendrier.",
+      "field": "référence",
+      "value": "INV-2026-4235",
+      "mandatory": false
+    },
+    {
+      "step": 18,
+      "instruction": "Projet pas sur sur traitement base conditions travail livraison couvre calendrier.",
+      "field": "bénéficiaire",
+      "value": "INV-2026-4235",
+      "mandatory": true
+    }
+  ]
+}

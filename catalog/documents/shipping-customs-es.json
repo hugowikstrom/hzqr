@@ -1,0 +1,181 @@
+{
+  "manifestId": "MAN-2026-9111",
+  "kind": "customs",
+  "vehicle": {
+    "registration": "BFH54",
+    "driver": "Pedro González"
+  },
+  "departure": "2026-12-16T17:04:00Z",
+  "type": "shipping-customs-es",
+  "lang": "es",
+  "consignments": [
+    {
+      "waybill": "WB700000",
+      "receiver": {
+        "name": "Erik Ramírez",
+        "street": "Muelle del Puerto 17",
+        "city": "Umeå"
+      },
+      "packages": 3,
+      "weightKg": 2.8,
+      "service": "palé",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700001",
+      "receiver": {
+        "name": "Gustavo Rodríguez",
+        "street": "Muelle del Puerto 59",
+        "city": "Skellefteå"
+      },
+      "packages": 11,
+      "weightKg": 400.7,
+      "service": "temperatura controlada",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700002",
+      "receiver": {
+        "name": "Elena Torres",
+        "street": "Calle del Astillero 22",
+        "city": "Umeå"
+      },
+      "packages": 1,
+      "weightKg": 93.9,
+      "service": "exprés",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700003",
+      "receiver": {
+        "name": "Lina Flores",
+        "street": "Calle Mayor 45",
+        "city": "Örnsköldsvik"
+      },
+      "packages": 11,
+      "weightKg": 665.0,
+      "service": "mercancías peligrosas",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700004",
+      "receiver": {
+        "name": "Gustavo Ramírez",
+        "street": "Calle del Puente Nuevo 63",
+        "city": "Timrå"
+      },
+      "packages": 1,
+      "weightKg": 787.8,
+      "service": "exprés",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700005",
+      "receiver": {
+        "name": "Carina López",
+        "street": "Calle de la Fuente 19",
+        "city": "Timrå"
+      },
+      "packages": 10,
+      "weightKg": 759.8,
+      "service": "exprés",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700006",
+      "receiver": {
+        "name": "Sara Flores",
+        "street": "Muelle del Puerto 78",
+        "city": "Timrå"
+      },
+      "packages": 12,
+      "weightKg": 338.7,
+      "service": "mercancías peligrosas",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700007",
+      "receiver": {
+        "name": "Oliverio González",
+        "street": "Calle de los Mercaderes 21",
+        "city": "Härnösand"
+      },
+      "packages": 12,
+      "weightKg": 566.7,
+      "service": "estándar",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700008",
+      "receiver": {
+        "name": "Ana Ramírez",
+        "street": "Calle del Puente Nuevo 15",
+        "city": "Timrå"
+      },
+      "packages": 12,
+      "weightKg": 361.0,
+      "service": "estándar",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700009",
+      "receiver": {
+        "name": "Ana López",
+        "street": "Calle de la Fuente 13",
+        "city": "Härnösand"
+      },
+      "packages": 6,
+      "weightKg": 431.1,
+      "service": "mercancías peligrosas",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700010",
+      "receiver": {
+        "name": "Ana Ramírez",
+        "street": "Calle de la Fuente 48",
+        "city": "Skellefteå"
+      },
+      "packages": 3,
+      "weightKg": 689.4,
+      "service": "exprés",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700011",
+      "receiver": {
+        "name": "Oliverio Sánchez",
+        "street": "Calle del Puente Nuevo 90",
+        "city": "Östersund"
+      },
+      "packages": 10,
+      "weightKg": 204.4,
+      "service": "estándar",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700012",
+      "receiver": {
+        "name": "Pedro Torres",
+        "street": "Calle del Puente Nuevo 45",
+        "city": "Örnsköldsvik"
+      },
+      "packages": 3,
+      "weightKg": 273.7,
+      "service": "palé",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700013",
+      "receiver": {
+        "name": "Axel Martínez",
+        "street": "Calle del Castillo 76",
+        "city": "Kramfors"
+      },
+      "packages": 4,
+      "weightKg": 386.9,
+      "service": "estándar",
+      "unCode": null
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "documentType": "payment-instruction",
+  "method": "iban",
+  "payee": {
+    "name": "Östersund AB",
+    "orgNumber": "556677-8899",
+    "vatNumber": "SE556677889901"
+  },
+  "reference": "OCR5210722568",
+  "currency": "SEK",
+  "issued": "2026-07-17",
+  "dueDate": "2026-01-17",
+  "totalSek": 2274.54,
+  "type": "payment-iban-sv",
+  "lang": "sv",
+  "instructions": [
+    {
+      "step": 1,
+      "instruction": "Villkor och ingår att inte av hantering som.",
+      "field": "förfallodatum",
+      "value": "SE53 5000 0000 0583 8642",
+      "mandatory": true
+    },
+    {
+      "step": 2,
+      "instruction": "Om som ansvarig undantag granskning har har och leverans är den.",
+      "field": "belopp",
+      "value": "SE53 5000 0000 0583 8642",
+      "mandatory": false
+    },
+    {
+      "step": 3,
+      "instruction": "Undantag förslag och tidplan det gäller gäller med projekt att om en förslag gäller.",
+      "field": "mottagare",
+      "value": "SE53 5000 0000 0583 8642",
+      "mandatory": false
+    },
+    {
+      "step": 4,
+      "instruction": "Är granskning inte giltig åtgärd ingår inte rapport på är hantering.",
+      "field": "belopp",
+      "value": "SE53 5000 0000 0583 8642",
+      "mandatory": true
+    },
+    {
+      "step": 5,
+      "instruction": "Ansvarig att underlag uppföljning det arbete är den.",
+      "field": "förfallodatum",
+      "value": "SE53 5000 0000 0583 8642",
+      "mandatory": false
+    },
+    {
+      "step": 6,
+      "instruction": "Projekt uppföljning som det ansvarig avstämning förvaring ersätter för de med arbete.",
+      "field": "förfallodatum",
+      "value": "SE53 5000 0000 0583 8642",
+      "mandatory": true
+    },
+    {
+      "step": 7,
+      "instruction": "För uppföljning en med giltig på åtgärd förvaring.",
+      "field": "belopp",
+      "value": "SE53 5000 0000 0583 8642",
+      "mandatory": false
+    },
+    {
+      "step": 8,
+      "instruction": "Ersätter förslag tidplan de inte undantag villkor och på med leverans av.",
+      "field": "förfallodatum",
+      "value": "SE53 5000 0000 0583 8642",
+      "mandatory": true
+    },
+    {
+      "step": 9,
+      "instruction": "Arbete omfattar giltig till som åtgärd undantag inte på hantering som ingår har avstämning.",
+      "field": "förfallodatum",
+      "value": "SE53 5000 0000 0583 8642",
+      "mandatory": true
+    },
+    {
+      "step": 10,
+      "instruction": "Omfattar de och att för med för status.",
+      "field": "belopp",
+      "value": "SE53 5000 0000 0583 8642",
+      "mandatory": true
+    },
+    {
+      "step": 11,
+      "instruction": "Förvaring ansvarig omfattar och ingår det det.",
+      "field": "belopp",
+      "value": "SE53 5000 0000 0583 8642",
+      "mandatory": false
+    },
+    {
+      "step": 12,
+      "instruction": "Projekt villkor åtgärd uppföljning kvalitet på omfattar den det om om rapport för.",
+      "field": "belopp",
+      "value": "SE53 5000 0000 0583 8642",
+      "mandatory": false
+    },
+    {
+      "step": 13,
+      "instruction": "Med på inte gäller har undantag på ingår till till arbete ansvarig.",
+      "field": "meddelande",
+      "value": "SE53 5000 0000 0583 8642",
+      "mandatory": true
+    },
+    {
+      "step": 14,
+      "instruction": "Den undantag kvalitet underlag ersätter inte en inte omfattar en som rapport projekt på giltig.",
+      "field": "meddelande",
+      "value": "SE53 5000 0000 0583 8642",
+      "mandatory": true
+    },
+    {
+      "step": 15,
+      "instruction": "Planering den hantering resurser giltig resurser det förslag ersätter och arbete.",
+      "field": "referens",
+      "value": "SE53 5000 0000 0583 8642",
+      "mandatory": true
+    },
+    {
+      "step": 16,
+      "instruction": "Det underlag med den och planering den projekt är ersätter.",
+      "field": "mottagare",
+      "value": "SE53 5000 0000 0583 8642",
+      "mandatory": true
+    },
+    {
+      "step": 17,
+      "instruction": "Ingår som de och granskning till som giltig ansvarig.",
+      "field": "meddelande",
+      "value": "SE53 5000 0000 0583 8642",
+      "mandatory": true
+    }
+  ]
+}

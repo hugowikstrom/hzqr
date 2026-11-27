@@ -1,0 +1,133 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "77WK55",
+  "typ": "certificate-membership-en",
+  "namn": "certificate-membership-en",
+  "beskrivning": "Catalogue type certificate-membership-en",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "certificateId",
+        "typ": "monster",
+        "monster": "CERT-{tal}"
+      },
+      {
+        "namn": "kind",
+        "typ": "enum",
+        "tabell": [
+          "membership"
+        ]
+      },
+      {
+        "namn": "subject",
+        "typ": "objekt",
+        "falt": [
+          {
+            "namn": "name",
+            "typ": "str"
+          },
+          {
+            "namn": "reference",
+            "typ": "monster",
+            "monster": "PN-{tal}"
+          }
+        ]
+      },
+      {
+        "namn": "issuer",
+        "typ": "objekt",
+        "falt": [
+          {
+            "namn": "name",
+            "typ": "str"
+          },
+          {
+            "namn": "accreditation",
+            "typ": "enum",
+            "tabell": [
+              "SWEDAC 1234"
+            ]
+          }
+        ]
+      },
+      {
+        "namn": "issued",
+        "typ": "str"
+      },
+      {
+        "namn": "expires",
+        "typ": "str"
+      },
+      {
+        "namn": "signature",
+        "typ": "str"
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "certificate-membership-en"
+        ]
+      },
+      {
+        "namn": "lang",
+        "typ": "enum",
+        "tabell": [
+          "en"
+        ]
+      },
+      {
+        "namn": "attestations",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "clause",
+            "typ": "int"
+          },
+          {
+            "namn": "standard",
+            "typ": "str"
+          },
+          {
+            "namn": "statement",
+            "typ": "str"
+          },
+          {
+            "namn": "result",
+            "typ": "enum",
+            "tabell": [
+              "approved",
+              "approved with remarks",
+              "authorisation",
+              "issued",
+              "valid"
+            ]
+          },
+          {
+            "namn": "verifiedBy",
+            "typ": "str"
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 11421
+    }
+  ],
+  "matt": {
+    "halletByte": 4032,
+    "kanonByte": 532,
+    "utanOrdbokByte": 896,
+    "originalByte": 3261
+  },
+  "skapad": "2026-11-27"
+}

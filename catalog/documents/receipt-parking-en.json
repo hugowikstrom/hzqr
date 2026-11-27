@@ -1,0 +1,209 @@
+{
+  "receiptNumber": "KV-689295",
+  "type": "receipt-parking-en",
+  "merchant": {
+    "name": "Harnosand parking",
+    "orgNumber": "556677-8899",
+    "address": "High Street 3",
+    "city": "Ostersund"
+  },
+  "soldAt": "2026-10-13T14:12:00Z",
+  "cashier": "Axel Johnson",
+  "vatSummary": [
+    {
+      "rate": 25,
+      "vatSek": 650.04
+    },
+    {
+      "rate": 12,
+      "vatSek": 188.26
+    }
+  ],
+  "lang": "en",
+  "lines": [
+    {
+      "line": 1,
+      "article": "Petrol 95",
+      "quantity": 1,
+      "unitPriceSek": 468.02,
+      "vatRate": 25,
+      "discountSek": 15.65
+    },
+    {
+      "line": 2,
+      "article": "Milk",
+      "quantity": 5,
+      "unitPriceSek": 465.34,
+      "vatRate": 6,
+      "discountSek": 6.27
+    },
+    {
+      "line": 3,
+      "article": "Paracetamol",
+      "quantity": 6,
+      "unitPriceSek": 427.22,
+      "vatRate": 12,
+      "discountSek": 18.62
+    },
+    {
+      "line": 4,
+      "article": "Petrol 95",
+      "quantity": 3,
+      "unitPriceSek": 147.87,
+      "vatRate": 25,
+      "discountSek": 18.55
+    },
+    {
+      "line": 5,
+      "article": "Milk",
+      "quantity": 2,
+      "unitPriceSek": 102.35,
+      "vatRate": 25,
+      "discountSek": 9.35
+    },
+    {
+      "line": 6,
+      "article": "Parking fee",
+      "quantity": 5,
+      "unitPriceSek": 510.34,
+      "vatRate": 25,
+      "discountSek": 4.98
+    },
+    {
+      "line": 7,
+      "article": "Cheese",
+      "quantity": 3,
+      "unitPriceSek": 604.69,
+      "vatRate": 12,
+      "discountSek": 5.27
+    },
+    {
+      "line": 8,
+      "article": "Milk",
+      "quantity": 5,
+      "unitPriceSek": 613.91,
+      "vatRate": 6,
+      "discountSek": 17.34
+    },
+    {
+      "line": 9,
+      "article": "Bread",
+      "quantity": 6,
+      "unitPriceSek": 118.07,
+      "vatRate": 6,
+      "discountSek": 1.68
+    },
+    {
+      "line": 10,
+      "article": "Milk",
+      "quantity": 5,
+      "unitPriceSek": 572.74,
+      "vatRate": 25,
+      "discountSek": 2.65
+    },
+    {
+      "line": 11,
+      "article": "Paracetamol",
+      "quantity": 2,
+      "unitPriceSek": 16.73,
+      "vatRate": 12,
+      "discountSek": 5.87
+    },
+    {
+      "line": 12,
+      "article": "Coffee",
+      "quantity": 2,
+      "unitPriceSek": 150.86,
+      "vatRate": 6,
+      "discountSek": 9.39
+    },
+    {
+      "line": 13,
+      "article": "Paracetamol",
+      "quantity": 4,
+      "unitPriceSek": 208.84,
+      "vatRate": 25,
+      "discountSek": 5.79
+    },
+    {
+      "line": 14,
+      "article": "Paracetamol",
+      "quantity": 2,
+      "unitPriceSek": 227.46,
+      "vatRate": 12,
+      "discountSek": 15.8
+    },
+    {
+      "line": 15,
+      "article": "Petrol 95",
+      "quantity": 5,
+      "unitPriceSek": 223.33,
+      "vatRate": 6,
+      "discountSek": 5.63
+    },
+    {
+      "line": 16,
+      "article": "Petrol 95",
+      "quantity": 5,
+      "unitPriceSek": 268.94,
+      "vatRate": 25,
+      "discountSek": 1.79
+    },
+    {
+      "line": 17,
+      "article": "Milk",
+      "quantity": 5,
+      "unitPriceSek": 408.34,
+      "vatRate": 25,
+      "discountSek": 9.48
+    },
+    {
+      "line": 18,
+      "article": "Bread",
+      "quantity": 3,
+      "unitPriceSek": 331.63,
+      "vatRate": 25,
+      "discountSek": 16.41
+    },
+    {
+      "line": 19,
+      "article": "Parking fee",
+      "quantity": 4,
+      "unitPriceSek": 16.24,
+      "vatRate": 25,
+      "discountSek": 8.57
+    },
+    {
+      "line": 20,
+      "article": "Milk",
+      "quantity": 1,
+      "unitPriceSek": 543.84,
+      "vatRate": 12,
+      "discountSek": 12.68
+    },
+    {
+      "line": 21,
+      "article": "Cheese",
+      "quantity": 3,
+      "unitPriceSek": 588.85,
+      "vatRate": 6,
+      "discountSek": 10.47
+    },
+    {
+      "line": 22,
+      "article": "Paracetamol",
+      "quantity": 3,
+      "unitPriceSek": 310.02,
+      "vatRate": 6,
+      "discountSek": 16.39
+    },
+    {
+      "line": 23,
+      "article": "Bread",
+      "quantity": 5,
+      "unitPriceSek": 551.16,
+      "vatRate": 25,
+      "discountSek": 13.38
+    }
+  ]
+}

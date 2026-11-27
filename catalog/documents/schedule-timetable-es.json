@@ -1,0 +1,202 @@
+{
+  "scheduleFor": "timetable",
+  "timezone": "Europe/Stockholm",
+  "week": 8,
+  "published": "2026-05-02",
+  "type": "schedule-timetable-es",
+  "lang": "es",
+  "slots": [
+    {
+      "day": 3,
+      "start": "21:45",
+      "end": "11:45",
+      "title": "Clase",
+      "resource": "Sala principal",
+      "staff": "Lars Pérez"
+    },
+    {
+      "day": 2,
+      "start": "08:30",
+      "end": "23:00",
+      "title": "Clase",
+      "resource": "Sala principal",
+      "staff": "Axel Johansson"
+    },
+    {
+      "day": 3,
+      "start": "19:45",
+      "end": "21:30",
+      "title": "Abierto",
+      "resource": "Taller",
+      "staff": "Ingrid Martínez"
+    },
+    {
+      "day": 1,
+      "start": "12:15",
+      "end": "15:00",
+      "title": "Mantenimiento",
+      "resource": "Vestíbulo",
+      "staff": null
+    },
+    {
+      "day": 3,
+      "start": "17:00",
+      "end": "15:00",
+      "title": "Mantenimiento",
+      "resource": "Vestíbulo",
+      "staff": null
+    },
+    {
+      "day": 1,
+      "start": "13:45",
+      "end": "13:00",
+      "title": "Abierto",
+      "resource": "Sala B",
+      "staff": "Sara González"
+    },
+    {
+      "day": 4,
+      "start": "21:15",
+      "end": "22:30",
+      "title": "Salida",
+      "resource": "Sala principal",
+      "staff": null
+    },
+    {
+      "day": 7,
+      "start": "14:45",
+      "end": "17:45",
+      "title": "Salida",
+      "resource": "Taller",
+      "staff": "Juan Rodríguez"
+    },
+    {
+      "day": 5,
+      "start": "07:30",
+      "end": "07:45",
+      "title": "Abierto",
+      "resource": "Sala principal",
+      "staff": "Pedro Flores"
+    },
+    {
+      "day": 4,
+      "start": "18:45",
+      "end": "09:00",
+      "title": "Partido",
+      "resource": "Vestíbulo",
+      "staff": null
+    },
+    {
+      "day": 1,
+      "start": "18:45",
+      "end": "11:45",
+      "title": "Salida",
+      "resource": "Sala A",
+      "staff": null
+    },
+    {
+      "day": 3,
+      "start": "05:45",
+      "end": "08:45",
+      "title": "Clase",
+      "resource": "Taller",
+      "staff": "Ingrid Andersson"
+    },
+    {
+      "day": 5,
+      "start": "15:45",
+      "end": "16:15",
+      "title": "Emisión",
+      "resource": "Sala B",
+      "staff": "María Sánchez"
+    },
+    {
+      "day": 4,
+      "start": "14:15",
+      "end": "15:00",
+      "title": "Emisión",
+      "resource": "Sala principal",
+      "staff": "Pedro Flores"
+    },
+    {
+      "day": 2,
+      "start": "16:00",
+      "end": "12:30",
+      "title": "Salida",
+      "resource": "Taller",
+      "staff": "Ana Torres"
+    },
+    {
+      "day": 5,
+      "start": "22:45",
+      "end": "23:45",
+      "title": "Abierto",
+      "resource": "Vestíbulo",
+      "staff": "Elena Ramírez"
+    },
+    {
+      "day": 1,
+      "start": "19:00",
+      "end": "13:00",
+      "title": "Abierto",
+      "resource": "Sala principal",
+      "staff": "Carina Ramírez"
+    },
+    {
+      "day": 6,
+      "start": "17:30",
+      "end": "23:30",
+      "title": "Salida",
+      "resource": "Vestíbulo",
+      "staff": "Pedro Torres"
+    },
+    {
+      "day": 7,
+      "start": "11:15",
+      "end": "23:00",
+      "title": "Partido",
+      "resource": "Sala A",
+      "staff": "Gustavo Martínez"
+    },
+    {
+      "day": 1,
+      "start": "20:00",
+      "end": "09:30",
+      "title": "Partido",
+      "resource": "Vestíbulo",
+      "staff": "Ingrid Ramírez"
+    },
+    {
+      "day": 1,
+      "start": "19:45",
+      "end": "10:30",
+      "title": "Mantenimiento",
+      "resource": "Sala B",
+      "staff": null
+    },
+    {
+      "day": 4,
+      "start": "10:45",
+      "end": "12:15",
+      "title": "Clase",
+      "resource": "Sala principal",
+      "staff": null
+    },
+    {
+      "day": 7,
+      "start": "19:45",
+      "end": "06:00",
+      "title": "Salida",
+      "resource": "Taller",
+      "staff": "Erik González"
+    },
+    {
+      "day": 5,
+      "start": "05:15",
+      "end": "10:15",
+      "title": "Abierto",
+      "resource": "Vestíbulo",
+      "staff": "Ana Sánchez"
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "certificateId": "CERT-36027",
+  "kind": "insurance",
+  "subject": {
+    "name": "Lars García",
+    "reference": "PN-6534"
+  },
+  "issuer": {
+    "name": "Sollefteå AB",
+    "accreditation": "SWEDAC 1234"
+  },
+  "issued": "2026-10-27",
+  "expires": "2029-03-10",
+  "signature": "b96521ea004b37fa5622eb2dc24be082",
+  "type": "certificate-insurance-es",
+  "lang": "es",
+  "attestations": [
+    {
+      "clause": 1,
+      "standard": "EN 45646:2020",
+      "statement": "Calidad como y la informe con no ellos excepción excepción proyecto.",
+      "result": "habilitación",
+      "verifiedBy": "Lars Ramírez"
+    },
+    {
+      "clause": 2,
+      "standard": "EN 36774:2025",
+      "statement": "Trabajo válido como un en y condiciones condiciones informe que tienen.",
+      "result": "apto con observaciones",
+      "verifiedBy": "Eva Ramírez"
+    },
+    {
+      "clause": 3,
+      "standard": "ISO 40809:2025",
+      "statement": "Ellos válido en a calidad sustituye responsable para responsable aplica.",
+      "result": "habilitación",
+      "verifiedBy": "Lars Pérez"
+    },
+    {
+      "clause": 4,
+      "standard": "ISO 79333:2025",
+      "statement": "Estado de aplica en tienen de cubre seguimiento incluido tienen en como recursos es estado medida.",
+      "result": "apto con observaciones",
+      "verifiedBy": "Nicolás González"
+    },
+    {
+      "clause": 5,
+      "standard": "ISO 85690:2021",
+      "statement": "Proyecto y revisión condiciones incluido proyecto planificación estado ellos sustituye como informe proyecto condiciones cubre seguimiento.",
+      "result": "expedido",
+      "verifiedBy": "Ingrid Torres"
+    },
+    {
+      "clause": 6,
+      "standard": "ISO 86233:2022",
+      "statement": "Incluido a de que entrega medida conciliación ellos calendario está base excepción tratamiento sobre sustituye tienen está.",
+      "result": "válido",
+      "verifiedBy": "Ingrid García"
+    },
+    {
+      "clause": 7,
+      "standard": "EN 50894:2020",
+      "statement": "Sustituye proyecto tratamiento un condiciones para sobre válido condiciones conciliación sobre condiciones trabajo sustituye.",
+      "result": "expedido",
+      "verifiedBy": "Erik Andersson"
+    },
+    {
+      "clause": 8,
+      "standard": "EN 6852:2014",
+      "statement": "Base no válido está de planificación para condiciones.",
+      "result": "válido",
+      "verifiedBy": "María Flores"
+    },
+    {
+      "clause": 9,
+      "standard": "EN 75799:2020",
+      "statement": "Excepción para sustituye que cubre la que ellos responsable.",
+      "result": "habilitación",
+      "verifiedBy": "Juan Sánchez"
+    },
+    {
+      "clause": 10,
+      "standard": "ISO 15527:2018",
+      "statement": "Cubre ellos calidad un es aplica recursos estado no la y sobre.",
+      "result": "apto",
+      "verifiedBy": "Lars González"
+    },
+    {
+      "clause": 11,
+      "standard": "EN 71411:2021",
+      "statement": "Y la recursos válido recursos un calidad condiciones revisión base proyecto medida a.",
+      "result": "válido",
+      "verifiedBy": "Nicolás Johansson"
+    },
+    {
+      "clause": 12,
+      "standard": "EN 71664:2023",
+      "statement": "Como cubre sobre sustituye aplica medida en trabajo excepción estado.",
+      "result": "habilitación",
+      "verifiedBy": "Ana Andersson"
+    },
+    {
+      "clause": 13,
+      "standard": "EN 90823:2014",
+      "statement": "Un con medida el ellos ellos válido el está no a con con base planificación recursos la.",
+      "result": "expedido",
+      "verifiedBy": "Erik Flores"
+    },
+    {
+      "clause": 14,
+      "standard": "ISO 70853:2015",
+      "statement": "Válido no calidad proyecto entrega de y sobre el para como.",
+      "result": "apto",
+      "verifiedBy": "Gustavo Ramírez"
+    },
+    {
+      "clause": 15,
+      "standard": "EN 24065:2015",
+      "statement": "Informe y como propuesta revisión estado revisión propuesta calendario aplica cubre válido tienen que la no que tienen.",
+      "result": "expedido",
+      "verifiedBy": "Sara Andersson"
+    }
+  ]
+}

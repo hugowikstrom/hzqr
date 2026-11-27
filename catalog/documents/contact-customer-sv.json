@@ -1,0 +1,180 @@
+{
+  "listName": "customer",
+  "owner": "Sara Johansson",
+  "updated": "2026-11-08",
+  "type": "contact-customer-sv",
+  "lang": "sv",
+  "contacts": [
+    {
+      "id": 2000,
+      "name": "Sara Johansson",
+      "role": "Jour",
+      "email": "user0@example.sv",
+      "phone": "+4673-222 55 98",
+      "city": "Luleå",
+      "preferred": true
+    },
+    {
+      "id": 2001,
+      "name": "Karin Johansson",
+      "role": "Inköp",
+      "email": "user1@example.sv",
+      "phone": "+4672-471 90 98",
+      "city": "Umeå",
+      "preferred": true
+    },
+    {
+      "id": 2002,
+      "name": "Nils Nilsson",
+      "role": "Teknik",
+      "email": "user2@example.sv",
+      "phone": "+4676-611 28 11",
+      "city": "Sundsvall",
+      "preferred": true
+    },
+    {
+      "id": 2003,
+      "name": "Elin Andersson",
+      "role": "Jour",
+      "email": "user3@example.sv",
+      "phone": "+4673-511 22 11",
+      "city": "Sollefteå",
+      "preferred": true
+    },
+    {
+      "id": 2004,
+      "name": "Olof Eriksson",
+      "role": "VD",
+      "email": "user4@example.sv",
+      "phone": "+4675-461 89 53",
+      "city": "Luleå",
+      "preferred": false
+    },
+    {
+      "id": 2005,
+      "name": "Erik Eriksson",
+      "role": "Teknik",
+      "email": "user5@example.sv",
+      "phone": "+4675-283 28 29",
+      "city": "Timrå",
+      "preferred": false
+    },
+    {
+      "id": 2006,
+      "name": "Karin Pettersson",
+      "role": "Ekonomi",
+      "email": "user6@example.sv",
+      "phone": "+4671-392 96 70",
+      "city": "Timrå",
+      "preferred": true
+    },
+    {
+      "id": 2007,
+      "name": "Lars Persson",
+      "role": "Jour",
+      "email": "user7@example.sv",
+      "phone": "+4674-789 23 72",
+      "city": "Timrå",
+      "preferred": false
+    },
+    {
+      "id": 2008,
+      "name": "Johan Lindgren",
+      "role": "Inköp",
+      "email": "user8@example.sv",
+      "phone": "+4674-778 24 28",
+      "city": "Kramfors",
+      "preferred": false
+    },
+    {
+      "id": 2009,
+      "name": "Axel Karlsson",
+      "role": "Inköp",
+      "email": "user9@example.sv",
+      "phone": "+4670-753 97 68",
+      "city": "Kramfors",
+      "preferred": false
+    },
+    {
+      "id": 2010,
+      "name": "Eva Andersson",
+      "role": "Inköp",
+      "email": "user10@example.sv",
+      "phone": "+4676-309 96 10",
+      "city": "Kramfors",
+      "preferred": true
+    },
+    {
+      "id": 2011,
+      "name": "Gustav Olsson",
+      "role": "Jour",
+      "email": "user11@example.sv",
+      "phone": "+4678-493 94 62",
+      "city": "Kramfors",
+      "preferred": true
+    },
+    {
+      "id": 2012,
+      "name": "Maria Larsson",
+      "role": "Jour",
+      "email": "user12@example.sv",
+      "phone": "+4679-176 55 47",
+      "city": "Östersund",
+      "preferred": false
+    },
+    {
+      "id": 2013,
+      "name": "Elin Karlsson",
+      "role": "Teknik",
+      "email": "user13@example.sv",
+      "phone": "+4672-977 68 52",
+      "city": "Skellefteå",
+      "preferred": false
+    },
+    {
+      "id": 2014,
+      "name": "Per Lindgren",
+      "role": "Support",
+      "email": "user14@example.sv",
+      "phone": "+4672-744 85 59",
+      "city": "Härnösand",
+      "preferred": true
+    },
+    {
+      "id": 2015,
+      "name": "Nils Svensson",
+      "role": "Teknik",
+      "email": "user15@example.sv",
+      "phone": "+4679-579 46 63",
+      "city": "Sollefteå",
+      "preferred": true
+    },
+    {
+      "id": 2016,
+      "name": "Linnea Persson",
+      "role": "Ekonomi",
+      "email": "user16@example.sv",
+      "phone": "+4675-172 38 45",
+      "city": "Sundsvall",
+      "preferred": false
+    },
+    {
+      "id": 2017,
+      "name": "Eva Andersson",
+      "role": "Jour",
+      "email": "user17@example.sv",
+      "phone": "+4670-487 17 46",
+      "city": "Härnösand",
+      "preferred": true
+    },
+    {
+      "id": 2018,
+      "name": "Elin Pettersson",
+      "role": "Inköp",
+      "email": "user18@example.sv",
+      "phone": "+4671-235 63 59",
+      "city": "Härnösand",
+      "preferred": true
+    }
+  ]
+}

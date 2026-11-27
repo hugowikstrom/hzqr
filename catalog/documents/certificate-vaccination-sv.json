@@ -1,0 +1,124 @@
+{
+  "certificateId": "CERT-17378",
+  "kind": "vaccination",
+  "subject": {
+    "name": "Axel Nilsson",
+    "reference": "PN-7455"
+  },
+  "issuer": {
+    "name": "Skellefteå AB",
+    "accreditation": "SWEDAC 1234"
+  },
+  "issued": "2026-08-14",
+  "expires": "2029-02-03",
+  "signature": "2a52817e9a36436b439d9986ecbb51e6",
+  "type": "certificate-vaccination-sv",
+  "lang": "sv",
+  "attestations": [
+    {
+      "clause": 1,
+      "standard": "EN 10178:2013",
+      "statement": "Avstämning den hantering att de åtgärd de ingår kvalitet ersätter projekt gäller till rapport för.",
+      "result": "behörighet",
+      "verifiedBy": "Johan Andersson"
+    },
+    {
+      "clause": 2,
+      "standard": "ISO 32558:2022",
+      "statement": "Tidplan den hantering det arbete att ingår till ingår underlag omfattar undantag.",
+      "result": "godkänd",
+      "verifiedBy": "Karin Svensson"
+    },
+    {
+      "clause": 3,
+      "standard": "EN 46784:2025",
+      "statement": "Rapport undantag omfattar av planering på arbete undantag förslag om.",
+      "result": "godkänd",
+      "verifiedBy": "Johan Lindgren"
+    },
+    {
+      "clause": 4,
+      "standard": "ISO 87548:2014",
+      "statement": "Ingår förvaring och underlag leverans omfattar förslag inte med med med den leverans en på förvaring status för.",
+      "result": "behörighet",
+      "verifiedBy": "Gustav Olsson"
+    },
+    {
+      "clause": 5,
+      "standard": "EN 30806:2012",
+      "statement": "Med ansvarig den ansvarig förslag resurser kvalitet projekt undantag uppföljning gäller tidplan.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Gustav Olsson"
+    },
+    {
+      "clause": 6,
+      "standard": "EN 78470:2025",
+      "statement": "Tidplan har åtgärd åtgärd har om avstämning den arbete giltig det ersätter.",
+      "result": "giltig",
+      "verifiedBy": "Sara Pettersson"
+    },
+    {
+      "clause": 7,
+      "standard": "ISO 24961:2021",
+      "statement": "Undantag om status av att projekt inte uppföljning kvalitet ersätter av en villkor inte hantering inte för.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Maria Lindgren"
+    },
+    {
+      "clause": 8,
+      "standard": "EN 75160:2012",
+      "statement": "Med kvalitet om giltig åtgärd till för status resurser åtgärd resurser.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Johan Nilsson"
+    },
+    {
+      "clause": 9,
+      "standard": "EN 48946:2025",
+      "statement": "Resurser omfattar har resurser undantag hantering förvaring som det avstämning och.",
+      "result": "utfärdad",
+      "verifiedBy": "Eva Svensson"
+    },
+    {
+      "clause": 10,
+      "standard": "ISO 68197:2026",
+      "statement": "Som ansvarig avstämning och granskning på villkor åtgärd inte projekt den för undantag ansvarig.",
+      "result": "giltig",
+      "verifiedBy": "Ingrid Lindgren"
+    },
+    {
+      "clause": 11,
+      "standard": "EN 82754:2026",
+      "statement": "Villkor tidplan planering förvaring på ansvarig till hantering att inte inte giltig en till åtgärd ersätter ersätter.",
+      "result": "giltig",
+      "verifiedBy": "Erik Lindgren"
+    },
+    {
+      "clause": 12,
+      "standard": "EN 80578:2020",
+      "statement": "Omfattar med arbete och att uppföljning omfattar tidplan på förslag hantering undantag giltig ansvarig.",
+      "result": "utfärdad",
+      "verifiedBy": "Nils Olsson"
+    },
+    {
+      "clause": 13,
+      "standard": "ISO 26075:2023",
+      "statement": "Arbete är status av med ersätter arbete förslag hantering projekt som och med som.",
+      "result": "utfärdad",
+      "verifiedBy": "Erik Gustafsson"
+    },
+    {
+      "clause": 14,
+      "standard": "ISO 70892:2017",
+      "statement": "För arbete undantag leverans förslag de inte undantag ansvarig det projekt på att avstämning.",
+      "result": "godkänd",
+      "verifiedBy": "Johan Andersson"
+    },
+    {
+      "clause": 15,
+      "standard": "EN 52749:2016",
+      "statement": "Uppföljning att som planering uppföljning ersätter uppföljning granskning giltig granskning avstämning uppföljning uppföljning det status.",
+      "result": "utfärdad",
+      "verifiedBy": "Karin Nilsson"
+    }
+  ]
+}

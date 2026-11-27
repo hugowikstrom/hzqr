@@ -1,0 +1,151 @@
+{
+  "documentType": "payment-instruction",
+  "method": "installment",
+  "payee": {
+    "name": "Lulea AB",
+    "orgNumber": "556677-8899",
+    "vatNumber": "SE556677889901"
+  },
+  "reference": "OCR1746298193",
+  "currency": "SEK",
+  "issued": "2026-04-14",
+  "dueDate": "2026-08-27",
+  "totalSek": 32145.7,
+  "type": "payment-installment-en",
+  "lang": "en",
+  "instructions": [
+    {
+      "step": 1,
+      "instruction": "Of is a report that that action included valid delivery.",
+      "field": "reference",
+      "value": "4",
+      "mandatory": true
+    },
+    {
+      "step": 2,
+      "instruction": "Delivery follow-up delivery basis applies covers exception planning with schedule not applies they applies proposal.",
+      "field": "message",
+      "value": "4",
+      "mandatory": true
+    },
+    {
+      "step": 3,
+      "instruction": "It basis delivery is with to resources as.",
+      "field": "message",
+      "value": "4",
+      "mandatory": false
+    },
+    {
+      "step": 4,
+      "instruction": "Work for follow-up have planning and project resources valid quality the responsible proposal.",
+      "field": "payee",
+      "value": "4",
+      "mandatory": true
+    },
+    {
+      "step": 5,
+      "instruction": "Valid replaces is is as follow-up action on covers it a with replaces not included follow-up.",
+      "field": "amount",
+      "value": "4",
+      "mandatory": false
+    },
+    {
+      "step": 6,
+      "instruction": "Delivery quality with action as about reconciliation on resources basis and the it valid.",
+      "field": "message",
+      "value": "4",
+      "mandatory": true
+    },
+    {
+      "step": 7,
+      "instruction": "Project to have they basis basis that.",
+      "field": "amount",
+      "value": "4",
+      "mandatory": false
+    },
+    {
+      "step": 8,
+      "instruction": "Exception included that replaces exception the.",
+      "field": "payee",
+      "value": "4",
+      "mandatory": true
+    },
+    {
+      "step": 9,
+      "instruction": "A schedule terms proposal valid as quality and with not replaces and they a on.",
+      "field": "message",
+      "value": "4",
+      "mandatory": true
+    },
+    {
+      "step": 10,
+      "instruction": "Basis not schedule resources exception basis.",
+      "field": "message",
+      "value": "4",
+      "mandatory": true
+    },
+    {
+      "step": 11,
+      "instruction": "Replaces exception project valid applies basis quality with it not not.",
+      "field": "reference",
+      "value": "4",
+      "mandatory": true
+    },
+    {
+      "step": 12,
+      "instruction": "Action covers included with status is valid.",
+      "field": "due date",
+      "value": "4",
+      "mandatory": true
+    },
+    {
+      "step": 13,
+      "instruction": "Handling proposal report covers schedule they schedule report handling with status on with valid.",
+      "field": "reference",
+      "value": "4",
+      "mandatory": false
+    },
+    {
+      "step": 14,
+      "instruction": "Covers covers for action is and.",
+      "field": "due date",
+      "value": "4",
+      "mandatory": true
+    },
+    {
+      "step": 15,
+      "instruction": "Replaces for the planning review the with covers.",
+      "field": "payee",
+      "value": "4",
+      "mandatory": false
+    },
+    {
+      "step": 16,
+      "instruction": "Work applies a reconciliation it as handling exception responsible with of.",
+      "field": "due date",
+      "value": "4",
+      "mandatory": true
+    },
+    {
+      "step": 17,
+      "instruction": "Project planning and of valid reconciliation status covers exception.",
+      "field": "message",
+      "value": "4",
+      "mandatory": false
+    },
+    {
+      "step": 18,
+      "instruction": "Proposal basis and planning basis and covers they a.",
+      "field": "reference",
+      "value": "4",
+      "mandatory": true
+    },
+    {
+      "step": 19,
+      "instruction": "Project is review delivery as on they a a schedule.",
+      "field": "message",
+      "value": "4",
+      "mandatory": true
+    }
+  ]
+}

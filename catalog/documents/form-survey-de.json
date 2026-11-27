@@ -1,0 +1,205 @@
+{
+  "formId": "FRM-1596",
+  "kind": "survey",
+  "title": "Ersetzt handhabung dass über von auf ist.",
+  "version": "1.8",
+  "submittedAt": "2026-04-03T01:34:00Z",
+  "type": "form-survey-de",
+  "lang": "de",
+  "fields": [
+    {
+      "name": "field_1",
+      "label": "Nachverfolgung ein von projekt und.",
+      "type": "date",
+      "required": false,
+      "options": [
+        "vielleicht",
+        "sonstiges",
+        "nein"
+      ],
+      "value": 3
+    },
+    {
+      "name": "field_2",
+      "label": "Bedingungen lieferung.",
+      "type": "select",
+      "required": false,
+      "options": [
+        "weiß nicht",
+        "vielleicht",
+        "sonstiges",
+        "teilweise"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_3",
+      "label": "Maßnahme ersetzt.",
+      "type": "scale",
+      "required": true,
+      "options": [
+        "ja",
+        "sonstiges",
+        "teilweise",
+        "vielleicht"
+      ],
+      "value": 5
+    },
+    {
+      "name": "field_4",
+      "label": "Gilt vorschlag nicht auf ausnahme.",
+      "type": "text",
+      "required": true,
+      "options": [
+        "ja",
+        "nein",
+        "weiß nicht"
+      ],
+      "value": 3
+    },
+    {
+      "name": "field_5",
+      "label": "Bericht handhabung.",
+      "type": "checkbox",
+      "required": false,
+      "options": [
+        "ja",
+        "teilweise",
+        "sonstiges"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_6",
+      "label": "Ein projekt planung dass nicht ist.",
+      "type": "date",
+      "required": false,
+      "options": [
+        "weiß nicht",
+        "teilweise"
+      ],
+      "value": 4
+    },
+    {
+      "name": "field_7",
+      "label": "Mit prüfung projekt über zu verantwortlich.",
+      "type": "text",
+      "required": false,
+      "options": [
+        "weiß nicht",
+        "sonstiges",
+        "teilweise",
+        "ja"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_8",
+      "label": "Ist bericht abstimmung es.",
+      "type": "text",
+      "required": true,
+      "options": [
+        "weiß nicht",
+        "sonstiges"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_9",
+      "label": "Verantwortlich für.",
+      "type": "date",
+      "required": false,
+      "options": [
+        "sonstiges"
+      ],
+      "value": "Planung."
+    },
+    {
+      "name": "field_10",
+      "label": "Umfasst ressourcen zeitplan über ausnahme.",
+      "type": "date",
+      "required": true,
+      "options": [
+        "vielleicht",
+        "teilweise",
+        "nein",
+        "ja"
+      ],
+      "value": 5
+    },
+    {
+      "name": "field_11",
+      "label": "Status handhabung planung zeitplan ausnahme der.",
+      "type": "number",
+      "required": true,
+      "options": [
+        "vielleicht",
+        "weiß nicht"
+      ],
+      "value": "Auf über."
+    },
+    {
+      "name": "field_12",
+      "label": "Qualität ein lieferung.",
+      "type": "date",
+      "required": false,
+      "options": [
+        "sonstiges",
+        "nein",
+        "ja",
+        "teilweise"
+      ],
+      "value": 1
+    },
+    {
+      "name": "field_13",
+      "label": "Sie projekt der projekt bericht ersetzt.",
+      "type": "text",
+      "required": true,
+      "options": [
+        "vielleicht",
+        "teilweise",
+        "weiß nicht"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_14",
+      "label": "Arbeit prüfung als nicht.",
+      "type": "scale",
+      "required": true,
+      "options": [
+        "sonstiges",
+        "weiß nicht",
+        "vielleicht"
+      ],
+      "value": "Dass nicht maßnahme haben."
+    },
+    {
+      "name": "field_15",
+      "label": "Zu ressourcen ist der.",
+      "type": "checkbox",
+      "required": false,
+      "options": [
+        "weiß nicht",
+        "vielleicht",
+        "teilweise",
+        "nein"
+      ],
+      "value": "Zu für."
+    },
+    {
+      "name": "field_16",
+      "label": "Lieferung mit über planung bedingungen enthalten.",
+      "type": "select",
+      "required": false,
+      "options": [
+        "weiß nicht",
+        "nein",
+        "vielleicht",
+        "ja"
+      ],
+      "value": "Von ressourcen."
+    }
+  ]
+}

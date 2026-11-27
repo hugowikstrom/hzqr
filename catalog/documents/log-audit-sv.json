@@ -1,0 +1,136 @@
+{
+  "source": "audit",
+  "host": "node-01",
+  "from": "2026-11-14T16:45:00Z",
+  "to": "2026-06-27T03:10:00Z",
+  "type": "log-audit-sv",
+  "lang": "sv",
+  "entries": [
+    {
+      "ts": "2026-12-08T17:59:00Z",
+      "level": "ERROR",
+      "event": "varning",
+      "actor": "Olof Nilsson",
+      "message": "Ingår resurser av som arbete tidplan tidplan granskning planering omfattar.",
+      "durationMs": 2234,
+      "correlationId": "510da0e9ad9239d2"
+    },
+    {
+      "ts": "2026-04-16T11:12:00Z",
+      "level": "INFO",
+      "event": "ändring",
+      "actor": "Per Gustafsson",
+      "message": "Inte en uppföljning tidplan den gäller att rapport.",
+      "durationMs": 1272,
+      "correlationId": "24cdb1d6c541b1c5"
+    },
+    {
+      "ts": "2026-09-22T15:54:00Z",
+      "level": "INFO",
+      "event": "ändring",
+      "actor": "Maria Pettersson",
+      "message": "Som inte leverans den status ersätter.",
+      "durationMs": 726,
+      "correlationId": "782be7617acc9e31"
+    },
+    {
+      "ts": "2026-06-14T02:56:00Z",
+      "level": "DEBUG",
+      "event": "varning",
+      "actor": "Nils Svensson",
+      "message": "Avstämning att uppföljning uppföljning det tidplan åtgärd åtgärd.",
+      "durationMs": 117,
+      "correlationId": "41707c361c142bed"
+    },
+    {
+      "ts": "2026-04-16T20:45:00Z",
+      "level": "ERROR",
+      "event": "varning",
+      "actor": "Karin Nilsson",
+      "message": "Förslag rapport resurser den förvaring planering de inte med en.",
+      "durationMs": 2225,
+      "correlationId": "2dc9491797a074e4"
+    },
+    {
+      "ts": "2026-07-01T22:30:00Z",
+      "level": "WARN",
+      "event": "varning",
+      "actor": "Eva Svensson",
+      "message": "Av till rapport som villkor undantag granskning granskning rapport.",
+      "durationMs": 274,
+      "correlationId": "8038ca0345465cf7"
+    },
+    {
+      "ts": "2026-08-12T02:05:00Z",
+      "level": "ERROR",
+      "event": "radering",
+      "actor": "Astrid Johansson",
+      "message": "Av granskning granskning rapport en.",
+      "durationMs": 2291,
+      "correlationId": "465ff98d6e36cfa2"
+    },
+    {
+      "ts": "2026-12-18T20:52:00Z",
+      "level": "INFO",
+      "event": "radering",
+      "actor": "Eva Gustafsson",
+      "message": "Som kvalitet ersätter som förvaring förvaring.",
+      "durationMs": 579,
+      "correlationId": "92c6a70b65288b0d"
+    },
+    {
+      "ts": "2026-08-19T16:56:00Z",
+      "level": "WARN",
+      "event": "fel",
+      "actor": "Lars Pettersson",
+      "message": "Granskning för planering villkor omfattar gäller.",
+      "durationMs": 145,
+      "correlationId": "c04843594a075358"
+    },
+    {
+      "ts": "2026-11-10T17:45:00Z",
+      "level": "DEBUG",
+      "event": "fel",
+      "actor": "Johan Olsson",
+      "message": "Projekt avstämning tidplan resurser villkor granskning åtgärd åtgärd.",
+      "durationMs": 457,
+      "correlationId": "faff38275ec8886d"
+    },
+    {
+      "ts": "2026-11-15T11:20:00Z",
+      "level": "WARN",
+      "event": "radering",
+      "actor": "Johan Persson",
+      "message": "De planering omfattar förslag att ersätter.",
+      "durationMs": 1862,
+      "correlationId": "1b7bcb09b4dbe326"
+    },
+    {
+      "ts": "2026-01-23T20:00:00Z",
+      "level": "WARN",
+      "event": "omstart",
+      "actor": "Karin Andersson",
+      "message": "Uppföljning de underlag kvalitet underlag den kvalitet och resurser att.",
+      "durationMs": 1906,
+      "correlationId": "c9329d02192ba651"
+    },
+    {
+      "ts": "2026-11-09T04:06:00Z",
+      "level": "WARN",
+      "event": "inloggning",
+      "actor": "Linnea Lindgren",
+      "message": "Har leverans leverans de rapport rapport omfattar granskning inte.",
+      "durationMs": 2392,
+      "correlationId": "7f633246158fc0c9"
+    },
+    {
+      "ts": "2026-10-27T00:41:00Z",
+      "level": "DEBUG",
+      "event": "inloggning",
+      "actor": "Olof Pettersson",
+      "message": "En kvalitet har för leverans att avstämning ingår för förslag.",
+      "durationMs": 879,
+      "correlationId": "eb4263d1516f4a9f"
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "SM2HCW",
+  "typ": "shipping-dangerous-es",
+  "namn": "shipping-dangerous-es",
+  "beskrivning": "Catalogue type shipping-dangerous-es",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "manifestId",
+        "typ": "str"
+      },
+      {
+        "namn": "kind",
+        "typ": "enum",
+        "tabell": [
+          "dangerous"
+        ]
+      },
+      {
+        "namn": "vehicle",
+        "typ": "objekt",
+        "falt": [
+          {
+            "namn": "registration",
+            "typ": "str"
+          },
+          {
+            "namn": "driver",
+            "typ": "str"
+          }
+        ]
+      },
+      {
+        "namn": "departure",
+        "typ": "datumMin"
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "shipping-dangerous-es"
+        ]
+      },
+      {
+        "namn": "lang",
+        "typ": "enum",
+        "tabell": [
+          "es"
+        ]
+      },
+      {
+        "namn": "consignments",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "waybill",
+            "typ": "monster",
+            "monster": "WB{tal}"
+          },
+          {
+            "namn": "receiver",
+            "typ": "objekt",
+            "falt": [
+              {
+                "namn": "name",
+                "typ": "str"
+              },
+              {
+                "namn": "street",
+                "typ": "str"
+              },
+              {
+                "namn": "city",
+                "typ": "enum",
+                "tabell": [
+                  "Härnösand",
+                  "Kramfors",
+                  "Luleå",
+                  "Skellefteå",
+                  "Sollefteå",
+                  "Sundsvall",
+                  "Timrå",
+                  "Umeå",
+                  "Örnsköldsvik",
+                  "Östersund"
+                ]
+              }
+            ]
+          },
+          {
+            "namn": "packages",
+            "typ": "int"
+          },
+          {
+            "namn": "weightKg",
+            "typ": "decimal2"
+          },
+          {
+            "namn": "service",
+            "typ": "enum",
+            "tabell": [
+              "estándar",
+              "exprés",
+              "mercancías peligrosas",
+              "palé",
+              "temperatura controlada"
+            ]
+          },
+          {
+            "namn": "unCode",
+            "typ": "monster",
+            "monster": "UN{tal}"
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 5456
+    }
+  ],
+  "matt": {
+    "halletByte": 1840,
+    "kanonByte": 281,
+    "utanOrdbokByte": 659,
+    "originalByte": 2797
+  },
+  "skapad": "2026-11-27"
+}

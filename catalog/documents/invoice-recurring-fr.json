@@ -1,0 +1,202 @@
+{
+  "invoiceNumber": "INV-2026-8594",
+  "kind": "recurring",
+  "issued": "2026-03-06",
+  "due": "2026-04-27",
+  "seller": {
+    "name": "Härnösand AB",
+    "orgNumber": "556677-8899",
+    "address": {
+      "street": "Quai du Port 16",
+      "city": "Kramfors"
+    }
+  },
+  "buyer": {
+    "name": "Line Martin",
+    "address": {
+      "street": "Rue du Pont Neuf 3",
+      "city": "Timrå"
+    }
+  },
+  "paymentTermsDays": 10,
+  "type": "invoice-recurring-fr",
+  "lang": "fr",
+  "lines": [
+    {
+      "line": 1,
+      "description": "Formation",
+      "quantity": 7,
+      "unitPriceSek": 563.98,
+      "vatRate": 25,
+      "accountCode": 3986
+    },
+    {
+      "line": 2,
+      "description": "Heures de conseil",
+      "quantity": 16,
+      "unitPriceSek": 331.16,
+      "vatRate": 6,
+      "accountCode": 3329
+    },
+    {
+      "line": 3,
+      "description": "Assistance",
+      "quantity": 28,
+      "unitPriceSek": 1293.57,
+      "vatRate": 0,
+      "accountCode": 3642
+    },
+    {
+      "line": 4,
+      "description": "Assistance",
+      "quantity": 40,
+      "unitPriceSek": 1262.16,
+      "vatRate": 25,
+      "accountCode": 3160
+    },
+    {
+      "line": 5,
+      "description": "Formation",
+      "quantity": 24,
+      "unitPriceSek": 899.61,
+      "vatRate": 6,
+      "accountCode": 3666
+    },
+    {
+      "line": 6,
+      "description": "Installation",
+      "quantity": 39,
+      "unitPriceSek": 915.47,
+      "vatRate": 25,
+      "accountCode": 3055
+    },
+    {
+      "line": 7,
+      "description": "Formation",
+      "quantity": 10,
+      "unitPriceSek": 1388.8,
+      "vatRate": 12,
+      "accountCode": 3489
+    },
+    {
+      "line": 8,
+      "description": "Heures de conseil",
+      "quantity": 11,
+      "unitPriceSek": 1331.55,
+      "vatRate": 0,
+      "accountCode": 3011
+    },
+    {
+      "line": 9,
+      "description": "Formation",
+      "quantity": 37,
+      "unitPriceSek": 494.01,
+      "vatRate": 25,
+      "accountCode": 3148
+    },
+    {
+      "line": 10,
+      "description": "Licence",
+      "quantity": 10,
+      "unitPriceSek": 602.88,
+      "vatRate": 6,
+      "accountCode": 3449
+    },
+    {
+      "line": 11,
+      "description": "Heures de conseil",
+      "quantity": 32,
+      "unitPriceSek": 1210.01,
+      "vatRate": 6,
+      "accountCode": 3592
+    },
+    {
+      "line": 12,
+      "description": "Licence",
+      "quantity": 31,
+      "unitPriceSek": 1073.07,
+      "vatRate": 12,
+      "accountCode": 3945
+    },
+    {
+      "line": 13,
+      "description": "Licence",
+      "quantity": 20,
+      "unitPriceSek": 1282.62,
+      "vatRate": 25,
+      "accountCode": 3422
+    },
+    {
+      "line": 14,
+      "description": "Assistance",
+      "quantity": 13,
+      "unitPriceSek": 1557.14,
+      "vatRate": 12,
+      "accountCode": 3773
+    },
+    {
+      "line": 15,
+      "description": "Formation",
+      "quantity": 36,
+      "unitPriceSek": 905.4,
+      "vatRate": 25,
+      "accountCode": 3814
+    },
+    {
+      "line": 16,
+      "description": "Installation",
+      "quantity": 28,
+      "unitPriceSek": 1331.37,
+      "vatRate": 0,
+      "accountCode": 3180
+    },
+    {
+      "line": 17,
+      "description": "Assistance",
+      "quantity": 20,
+      "unitPriceSek": 1001.89,
+      "vatRate": 12,
+      "accountCode": 3657
+    },
+    {
+      "line": 18,
+      "description": "Heures de conseil",
+      "quantity": 37,
+      "unitPriceSek": 400.74,
+      "vatRate": 12,
+      "accountCode": 3453
+    },
+    {
+      "line": 19,
+      "description": "Installation",
+      "quantity": 28,
+      "unitPriceSek": 320.73,
+      "vatRate": 12,
+      "accountCode": 3427
+    },
+    {
+      "line": 20,
+      "description": "Licence",
+      "quantity": 25,
+      "unitPriceSek": 937.85,
+      "vatRate": 12,
+      "accountCode": 3781
+    },
+    {
+      "line": 21,
+      "description": "Assistance",
+      "quantity": 24,
+      "unitPriceSek": 1710.78,
+      "vatRate": 25,
+      "accountCode": 3936
+    },
+    {
+      "line": 22,
+      "description": "Licence",
+      "quantity": 25,
+      "unitPriceSek": 1064.92,
+      "vatRate": 12,
+      "accountCode": 3947
+    }
+  ]
+}

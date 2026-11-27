@@ -1,0 +1,130 @@
+{
+  "documentType": "payment-instruction",
+  "method": "iban",
+  "payee": {
+    "name": "Örnsköldsvik AB",
+    "orgNumber": "556677-8899",
+    "vatNumber": "SE556677889901"
+  },
+  "reference": "OCR6082393273",
+  "currency": "SEK",
+  "issued": "2026-02-01",
+  "dueDate": "2026-11-27",
+  "totalSek": 3556.53,
+  "type": "payment-iban-es",
+  "lang": "es",
+  "instructions": [
+    {
+      "step": 1,
+      "instruction": "Sustituye a con aplica es calidad a válido como está para responsable que a válido tienen.",
+      "field": "beneficiario",
+      "value": "SE97 5000 0000 0583 7782",
+      "mandatory": true
+    },
+    {
+      "step": 2,
+      "instruction": "Ellos un ellos cubre propuesta planificación a medida sobre.",
+      "field": "importe",
+      "value": "SE97 5000 0000 0583 7782",
+      "mandatory": true
+    },
+    {
+      "step": 3,
+      "instruction": "Incluido medida entrega planificación recursos conciliación ellos propuesta revisión trabajo calidad trabajo.",
+      "field": "referencia",
+      "value": "SE97 5000 0000 0583 7782",
+      "mandatory": false
+    },
+    {
+      "step": 4,
+      "instruction": "Ellos para estado un base ellos entrega excepción conciliación en base que excepción.",
+      "field": "concepto",
+      "value": "SE97 5000 0000 0583 7782",
+      "mandatory": true
+    },
+    {
+      "step": 5,
+      "instruction": "De sobre estado entrega entrega el calendario.",
+      "field": "importe",
+      "value": "SE97 5000 0000 0583 7782",
+      "mandatory": false
+    },
+    {
+      "step": 6,
+      "instruction": "Calidad el calendario en en calendario ellos.",
+      "field": "beneficiario",
+      "value": "SE97 5000 0000 0583 7782",
+      "mandatory": true
+    },
+    {
+      "step": 7,
+      "instruction": "Excepción con propuesta como base es trabajo tratamiento está medida tienen informe está de.",
+      "field": "concepto",
+      "value": "SE97 5000 0000 0583 7782",
+      "mandatory": false
+    },
+    {
+      "step": 8,
+      "instruction": "Conciliación medida aplica medida tienen aplica trabajo la y ellos tratamiento seguimiento a calidad sobre de.",
+      "field": "concepto",
+      "value": "SE97 5000 0000 0583 7782",
+      "mandatory": false
+    },
+    {
+      "step": 9,
+      "instruction": "Está tratamiento no trabajo un planificación en.",
+      "field": "concepto",
+      "value": "SE97 5000 0000 0583 7782",
+      "mandatory": false
+    },
+    {
+      "step": 10,
+      "instruction": "Medida trabajo no de sustituye excepción que propuesta y proyecto ellos seguimiento sobre revisión un cubre.",
+      "field": "importe",
+      "value": "SE97 5000 0000 0583 7782",
+      "mandatory": true
+    },
+    {
+      "step": 11,
+      "instruction": "Calidad excepción a calidad entrega informe entrega excepción está calidad es calidad con propuesta.",
+      "field": "referencia",
+      "value": "SE97 5000 0000 0583 7782",
+      "mandatory": true
+    },
+    {
+      "step": 12,
+      "instruction": "Seguimiento tienen incluido ellos base incluido.",
+      "field": "referencia",
+      "value": "SE97 5000 0000 0583 7782",
+      "mandatory": false
+    },
+    {
+      "step": 13,
+      "instruction": "Entrega como no revisión trabajo tratamiento que conciliación trabajo tienen ellos cubre seguimiento que.",
+      "field": "concepto",
+      "value": "SE97 5000 0000 0583 7782",
+      "mandatory": true
+    },
+    {
+      "step": 14,
+      "instruction": "Para incluido válido es estado trabajo ellos a informe.",
+      "field": "referencia",
+      "value": "SE97 5000 0000 0583 7782",
+      "mandatory": true
+    },
+    {
+      "step": 15,
+      "instruction": "Es es con y cubre tratamiento trabajo con sustituye aplica sobre.",
+      "field": "concepto",
+      "value": "SE97 5000 0000 0583 7782",
+      "mandatory": false
+    },
+    {
+      "step": 16,
+      "instruction": "Recursos sobre la está para y.",
+      "field": "referencia",
+      "value": "SE97 5000 0000 0583 7782",
+      "mandatory": true
+    }
+  ]
+}

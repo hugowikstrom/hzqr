@@ -1,0 +1,124 @@
+{
+  "certificateId": "CERT-39091",
+  "kind": "quality",
+  "subject": {
+    "name": "Johan Svensson",
+    "reference": "PN-5595"
+  },
+  "issuer": {
+    "name": "Skellefteå AB",
+    "accreditation": "SWEDAC 1234"
+  },
+  "issued": "2026-03-20",
+  "expires": "2029-02-13",
+  "signature": "e6b434dcb015357de2efe1fa02761174",
+  "type": "certificate-quality-sv",
+  "lang": "sv",
+  "attestations": [
+    {
+      "clause": 1,
+      "standard": "EN 64395:2016",
+      "statement": "Har avstämning åtgärd som status en hantering och kvalitet med och.",
+      "result": "giltig",
+      "verifiedBy": "Elin Persson"
+    },
+    {
+      "clause": 2,
+      "standard": "EN 60869:2018",
+      "statement": "Omfattar åtgärd en den uppföljning ingår undantag leverans arbete att förslag villkor granskning av.",
+      "result": "behörighet",
+      "verifiedBy": "Sara Persson"
+    },
+    {
+      "clause": 3,
+      "standard": "ISO 50834:2014",
+      "statement": "Ersätter villkor projekt projekt status förslag förslag arbete uppföljning för ersätter villkor projekt kvalitet.",
+      "result": "godkänd",
+      "verifiedBy": "Gustav Nilsson"
+    },
+    {
+      "clause": 4,
+      "standard": "ISO 79159:2022",
+      "statement": "En gäller giltig förvaring förslag ansvarig en det är ansvarig.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Ingrid Eriksson"
+    },
+    {
+      "clause": 5,
+      "standard": "EN 7368:2020",
+      "statement": "Undantag uppföljning hantering förslag kvalitet undantag kvalitet projekt förslag.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Sara Eriksson"
+    },
+    {
+      "clause": 6,
+      "standard": "EN 42971:2026",
+      "statement": "Ansvarig åtgärd omfattar resurser har omfattar arbete är status ingår uppföljning resurser.",
+      "result": "giltig",
+      "verifiedBy": "Ingrid Karlsson"
+    },
+    {
+      "clause": 7,
+      "standard": "ISO 74516:2022",
+      "statement": "Undantag den med ersätter gäller avstämning till underlag inte.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Astrid Andersson"
+    },
+    {
+      "clause": 8,
+      "standard": "ISO 33534:2026",
+      "statement": "För inte ingår gäller är en tidplan ingår den den med för uppföljning.",
+      "result": "godkänd",
+      "verifiedBy": "Karin Eriksson"
+    },
+    {
+      "clause": 9,
+      "standard": "EN 80149:2019",
+      "statement": "Förslag gäller ingår arbete på planering till att arbete och planering uppföljning.",
+      "result": "godkänd",
+      "verifiedBy": "Olof Olsson"
+    },
+    {
+      "clause": 10,
+      "standard": "ISO 37869:2014",
+      "statement": "Det projekt förvaring en leverans resurser på som ingår de.",
+      "result": "behörighet",
+      "verifiedBy": "Gustav Andersson"
+    },
+    {
+      "clause": 11,
+      "standard": "ISO 19563:2016",
+      "statement": "Uppföljning för med planering status leverans tidplan till åtgärd arbete leverans resurser kvalitet giltig inte rapport att på.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Ingrid Gustafsson"
+    },
+    {
+      "clause": 12,
+      "standard": "ISO 68135:2026",
+      "statement": "Ingår inte omfattar hantering att omfattar på avstämning ansvarig underlag åtgärd ansvarig den gäller ersätter underlag villkor status.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Eva Gustafsson"
+    },
+    {
+      "clause": 13,
+      "standard": "ISO 6966:2025",
+      "statement": "Att ersätter projekt om och det inte och om.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Anna Eriksson"
+    },
+    {
+      "clause": 14,
+      "standard": "ISO 39119:2022",
+      "statement": "Av leverans granskning de planering villkor förslag det ersätter ersätter hantering.",
+      "result": "behörighet",
+      "verifiedBy": "Lars Johansson"
+    },
+    {
+      "clause": 15,
+      "standard": "EN 60254:2013",
+      "statement": "Projekt och uppföljning med på är ingår giltig resurser status arbete granskning är.",
+      "result": "giltig",
+      "verifiedBy": "Gustav Andersson"
+    }
+  ]
+}

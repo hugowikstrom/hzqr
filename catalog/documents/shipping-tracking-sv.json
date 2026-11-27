@@ -1,0 +1,193 @@
+{
+  "manifestId": "MAN-2026-1753",
+  "kind": "tracking",
+  "vehicle": {
+    "registration": "BEI40",
+    "driver": "Maria Olsson"
+  },
+  "departure": "2026-07-08T08:42:00Z",
+  "type": "shipping-tracking-sv",
+  "lang": "sv",
+  "consignments": [
+    {
+      "waybill": "WB700000",
+      "receiver": {
+        "name": "Gustav Karlsson",
+        "street": "Köpmangatan 69",
+        "city": "Umeå"
+      },
+      "packages": 10,
+      "weightKg": 960.0,
+      "service": "farligt gods",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700001",
+      "receiver": {
+        "name": "Lars Olsson",
+        "street": "Skeppsbron 48",
+        "city": "Härnösand"
+      },
+      "packages": 6,
+      "weightKg": 525.0,
+      "service": "farligt gods",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700002",
+      "receiver": {
+        "name": "Johan Karlsson",
+        "street": "Nattviksgatan 52",
+        "city": "Sundsvall"
+      },
+      "packages": 5,
+      "weightKg": 456.3,
+      "service": "tempererat",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700003",
+      "receiver": {
+        "name": "Anna Svensson",
+        "street": "Nattviksgatan 7",
+        "city": "Umeå"
+      },
+      "packages": 11,
+      "weightKg": 574.0,
+      "service": "tempererat",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700004",
+      "receiver": {
+        "name": "Karin Olsson",
+        "street": "Storgatan 37",
+        "city": "Skellefteå"
+      },
+      "packages": 7,
+      "weightKg": 548.5,
+      "service": "pall",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700005",
+      "receiver": {
+        "name": "Sara Persson",
+        "street": "Nattviksgatan 43",
+        "city": "Sollefteå"
+      },
+      "packages": 10,
+      "weightKg": 6.4,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700006",
+      "receiver": {
+        "name": "Axel Pettersson",
+        "street": "Skeppsbron 39",
+        "city": "Timrå"
+      },
+      "packages": 9,
+      "weightKg": 890.4,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700007",
+      "receiver": {
+        "name": "Johan Persson",
+        "street": "Kastellgatan 46",
+        "city": "Kramfors"
+      },
+      "packages": 6,
+      "weightKg": 833.8,
+      "service": "tempererat",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700008",
+      "receiver": {
+        "name": "Karin Karlsson",
+        "street": "Köpmangatan 26",
+        "city": "Sollefteå"
+      },
+      "packages": 10,
+      "weightKg": 734.5,
+      "service": "pall",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700009",
+      "receiver": {
+        "name": "Astrid Olsson",
+        "street": "Köpmangatan 18",
+        "city": "Luleå"
+      },
+      "packages": 4,
+      "weightKg": 482.3,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700010",
+      "receiver": {
+        "name": "Nils Persson",
+        "street": "Storgatan 17",
+        "city": "Skellefteå"
+      },
+      "packages": 10,
+      "weightKg": 603.2,
+      "service": "farligt gods",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700011",
+      "receiver": {
+        "name": "Axel Gustafsson",
+        "street": "Köpmangatan 44",
+        "city": "Härnösand"
+      },
+      "packages": 6,
+      "weightKg": 962.1,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700012",
+      "receiver": {
+        "name": "Per Andersson",
+        "street": "Nattviksgatan 5",
+        "city": "Härnösand"
+      },
+      "packages": 4,
+      "weightKg": 53.6,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700013",
+      "receiver": {
+        "name": "Lars Olsson",
+        "street": "Nybrogatan 62",
+        "city": "Timrå"
+      },
+      "packages": 1,
+      "weightKg": 627.6,
+      "service": "farligt gods",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700014",
+      "receiver": {
+        "name": "Olof Svensson",
+        "street": "Brunnshusgatan 59",
+        "city": "Skellefteå"
+      },
+      "packages": 9,
+      "weightKg": 709.6,
+      "service": "farligt gods",
+      "unCode": null
+    }
+  ]
+}

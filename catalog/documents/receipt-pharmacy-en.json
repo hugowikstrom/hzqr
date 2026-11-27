@@ -1,0 +1,209 @@
+{
+  "receiptNumber": "KV-884527",
+  "type": "receipt-pharmacy-en",
+  "merchant": {
+    "name": "Kramfors pharmacy",
+    "orgNumber": "556677-8899",
+    "address": "Merchant Street 84",
+    "city": "Skelleftea"
+  },
+  "soldAt": "2026-01-12T09:03:00Z",
+  "cashier": "Karen Peterson",
+  "vatSummary": [
+    {
+      "rate": 25,
+      "vatSek": 407.67
+    },
+    {
+      "rate": 12,
+      "vatSek": 69.36
+    }
+  ],
+  "lang": "en",
+  "lines": [
+    {
+      "line": 1,
+      "article": "Coffee",
+      "quantity": 3,
+      "unitPriceSek": 514.03,
+      "vatRate": 25,
+      "discountSek": 8.37
+    },
+    {
+      "line": 2,
+      "article": "Coffee",
+      "quantity": 3,
+      "unitPriceSek": 56.92,
+      "vatRate": 25,
+      "discountSek": 13.36
+    },
+    {
+      "line": 3,
+      "article": "Cheese",
+      "quantity": 5,
+      "unitPriceSek": 572.22,
+      "vatRate": 12,
+      "discountSek": 19.96
+    },
+    {
+      "line": 4,
+      "article": "Bread",
+      "quantity": 6,
+      "unitPriceSek": 464.42,
+      "vatRate": 25,
+      "discountSek": 15.76
+    },
+    {
+      "line": 5,
+      "article": "Milk",
+      "quantity": 3,
+      "unitPriceSek": 61.75,
+      "vatRate": 12,
+      "discountSek": 12.75
+    },
+    {
+      "line": 6,
+      "article": "Bread",
+      "quantity": 1,
+      "unitPriceSek": 191.81,
+      "vatRate": 6,
+      "discountSek": 11.9
+    },
+    {
+      "line": 7,
+      "article": "Parking fee",
+      "quantity": 6,
+      "unitPriceSek": 502.32,
+      "vatRate": 12,
+      "discountSek": 5.79
+    },
+    {
+      "line": 8,
+      "article": "Milk",
+      "quantity": 5,
+      "unitPriceSek": 347.98,
+      "vatRate": 25,
+      "discountSek": 5.0
+    },
+    {
+      "line": 9,
+      "article": "Bread",
+      "quantity": 3,
+      "unitPriceSek": 645.61,
+      "vatRate": 12,
+      "discountSek": 17.26
+    },
+    {
+      "line": 10,
+      "article": "Paracetamol",
+      "quantity": 6,
+      "unitPriceSek": 189.47,
+      "vatRate": 6,
+      "discountSek": 10.64
+    },
+    {
+      "line": 11,
+      "article": "Coffee",
+      "quantity": 2,
+      "unitPriceSek": 32.71,
+      "vatRate": 25,
+      "discountSek": 19.6
+    },
+    {
+      "line": 12,
+      "article": "Cheese",
+      "quantity": 6,
+      "unitPriceSek": 605.02,
+      "vatRate": 25,
+      "discountSek": 7.58
+    },
+    {
+      "line": 13,
+      "article": "Milk",
+      "quantity": 3,
+      "unitPriceSek": 175.06,
+      "vatRate": 25,
+      "discountSek": 0.8
+    },
+    {
+      "line": 14,
+      "article": "Petrol 95",
+      "quantity": 1,
+      "unitPriceSek": 401.93,
+      "vatRate": 12,
+      "discountSek": 10.27
+    },
+    {
+      "line": 15,
+      "article": "Petrol 95",
+      "quantity": 1,
+      "unitPriceSek": 382.17,
+      "vatRate": 6,
+      "discountSek": 10.98
+    },
+    {
+      "line": 16,
+      "article": "Cheese",
+      "quantity": 2,
+      "unitPriceSek": 174.44,
+      "vatRate": 12,
+      "discountSek": 17.78
+    },
+    {
+      "line": 17,
+      "article": "Bread",
+      "quantity": 5,
+      "unitPriceSek": 570.08,
+      "vatRate": 6,
+      "discountSek": 19.61
+    },
+    {
+      "line": 18,
+      "article": "Bread",
+      "quantity": 4,
+      "unitPriceSek": 104.38,
+      "vatRate": 12,
+      "discountSek": 4.46
+    },
+    {
+      "line": 19,
+      "article": "Cheese",
+      "quantity": 6,
+      "unitPriceSek": 195.94,
+      "vatRate": 12,
+      "discountSek": 10.52
+    },
+    {
+      "line": 20,
+      "article": "Parking fee",
+      "quantity": 3,
+      "unitPriceSek": 277.3,
+      "vatRate": 6,
+      "discountSek": 17.02
+    },
+    {
+      "line": 21,
+      "article": "Coffee",
+      "quantity": 5,
+      "unitPriceSek": 522.06,
+      "vatRate": 25,
+      "discountSek": 6.97
+    },
+    {
+      "line": 22,
+      "article": "Paracetamol",
+      "quantity": 2,
+      "unitPriceSek": 366.24,
+      "vatRate": 6,
+      "discountSek": 15.51
+    },
+    {
+      "line": 23,
+      "article": "Cheese",
+      "quantity": 5,
+      "unitPriceSek": 350.81,
+      "vatRate": 12,
+      "discountSek": 3.25
+    }
+  ]
+}

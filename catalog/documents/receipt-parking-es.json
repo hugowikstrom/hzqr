@@ -1,0 +1,209 @@
+{
+  "receiptNumber": "KV-483770",
+  "type": "receipt-parking-es",
+  "merchant": {
+    "name": "Timrå parking",
+    "orgNumber": "556677-8899",
+    "address": "Calle del Castillo 34",
+    "city": "Timrå"
+  },
+  "soldAt": "2026-11-09T09:08:00Z",
+  "cashier": "Eva Ramírez",
+  "vatSummary": [
+    {
+      "rate": 25,
+      "vatSek": 158.4
+    },
+    {
+      "rate": 12,
+      "vatSek": 171.91
+    }
+  ],
+  "lang": "es",
+  "lines": [
+    {
+      "line": 1,
+      "article": "Pan",
+      "quantity": 4,
+      "unitPriceSek": 331.84,
+      "vatRate": 6,
+      "discountSek": 19.24
+    },
+    {
+      "line": 2,
+      "article": "Queso",
+      "quantity": 2,
+      "unitPriceSek": 74.54,
+      "vatRate": 12,
+      "discountSek": 19.03
+    },
+    {
+      "line": 3,
+      "article": "Leche",
+      "quantity": 5,
+      "unitPriceSek": 360.85,
+      "vatRate": 12,
+      "discountSek": 4.12
+    },
+    {
+      "line": 4,
+      "article": "Queso",
+      "quantity": 2,
+      "unitPriceSek": 512.7,
+      "vatRate": 6,
+      "discountSek": 14.97
+    },
+    {
+      "line": 5,
+      "article": "Queso",
+      "quantity": 2,
+      "unitPriceSek": 382.04,
+      "vatRate": 6,
+      "discountSek": 5.49
+    },
+    {
+      "line": 6,
+      "article": "Leche",
+      "quantity": 4,
+      "unitPriceSek": 270.47,
+      "vatRate": 12,
+      "discountSek": 7.65
+    },
+    {
+      "line": 7,
+      "article": "Café",
+      "quantity": 5,
+      "unitPriceSek": 208.71,
+      "vatRate": 6,
+      "discountSek": 14.15
+    },
+    {
+      "line": 8,
+      "article": "Pan",
+      "quantity": 4,
+      "unitPriceSek": 568.0,
+      "vatRate": 12,
+      "discountSek": 3.06
+    },
+    {
+      "line": 9,
+      "article": "Pan",
+      "quantity": 5,
+      "unitPriceSek": 362.51,
+      "vatRate": 25,
+      "discountSek": 13.58
+    },
+    {
+      "line": 10,
+      "article": "Café",
+      "quantity": 4,
+      "unitPriceSek": 491.03,
+      "vatRate": 25,
+      "discountSek": 6.53
+    },
+    {
+      "line": 11,
+      "article": "Gasolina 95",
+      "quantity": 5,
+      "unitPriceSek": 393.09,
+      "vatRate": 12,
+      "discountSek": 19.83
+    },
+    {
+      "line": 12,
+      "article": "Aparcamiento",
+      "quantity": 4,
+      "unitPriceSek": 27.62,
+      "vatRate": 25,
+      "discountSek": 2.96
+    },
+    {
+      "line": 13,
+      "article": "Leche",
+      "quantity": 6,
+      "unitPriceSek": 612.88,
+      "vatRate": 25,
+      "discountSek": 13.93
+    },
+    {
+      "line": 14,
+      "article": "Pan",
+      "quantity": 3,
+      "unitPriceSek": 231.43,
+      "vatRate": 12,
+      "discountSek": 16.33
+    },
+    {
+      "line": 15,
+      "article": "Pan",
+      "quantity": 1,
+      "unitPriceSek": 400.73,
+      "vatRate": 6,
+      "discountSek": 8.98
+    },
+    {
+      "line": 16,
+      "article": "Pan",
+      "quantity": 2,
+      "unitPriceSek": 129.18,
+      "vatRate": 6,
+      "discountSek": 4.65
+    },
+    {
+      "line": 17,
+      "article": "Leche",
+      "quantity": 4,
+      "unitPriceSek": 604.19,
+      "vatRate": 25,
+      "discountSek": 3.55
+    },
+    {
+      "line": 18,
+      "article": "Gasolina 95",
+      "quantity": 2,
+      "unitPriceSek": 563.73,
+      "vatRate": 25,
+      "discountSek": 8.97
+    },
+    {
+      "line": 19,
+      "article": "Aparcamiento",
+      "quantity": 1,
+      "unitPriceSek": 417.71,
+      "vatRate": 6,
+      "discountSek": 11.42
+    },
+    {
+      "line": 20,
+      "article": "Leche",
+      "quantity": 6,
+      "unitPriceSek": 618.98,
+      "vatRate": 6,
+      "discountSek": 5.72
+    },
+    {
+      "line": 21,
+      "article": "Pan",
+      "quantity": 2,
+      "unitPriceSek": 21.54,
+      "vatRate": 6,
+      "discountSek": 0.66
+    },
+    {
+      "line": 22,
+      "article": "Leche",
+      "quantity": 6,
+      "unitPriceSek": 191.2,
+      "vatRate": 25,
+      "discountSek": 17.2
+    },
+    {
+      "line": 23,
+      "article": "Leche",
+      "quantity": 2,
+      "unitPriceSek": 582.21,
+      "vatRate": 25,
+      "discountSek": 15.14
+    }
+  ]
+}

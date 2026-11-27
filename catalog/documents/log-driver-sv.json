@@ -1,0 +1,145 @@
+{
+  "source": "driver",
+  "host": "node-01",
+  "from": "2026-11-16T02:25:00Z",
+  "to": "2026-11-07T11:52:00Z",
+  "type": "log-driver-sv",
+  "lang": "sv",
+  "entries": [
+    {
+      "ts": "2026-03-07T21:17:00Z",
+      "level": "ERROR",
+      "event": "radering",
+      "actor": "Sara Gustafsson",
+      "message": "Arbete ansvarig att ersätter.",
+      "durationMs": 1222,
+      "correlationId": "96f056e8f10b914b"
+    },
+    {
+      "ts": "2026-08-19T00:52:00Z",
+      "level": "ERROR",
+      "event": "fel",
+      "actor": "Axel Eriksson",
+      "message": "Kvalitet granskning inte hantering.",
+      "durationMs": 1640,
+      "correlationId": "e21305e391f6bca0"
+    },
+    {
+      "ts": "2026-02-18T12:00:00Z",
+      "level": "INFO",
+      "event": "omstart",
+      "actor": "Karin Johansson",
+      "message": "På leverans arbete för resurser.",
+      "durationMs": 2108,
+      "correlationId": "e9ff1c3e11997c47"
+    },
+    {
+      "ts": "2026-11-28T08:13:00Z",
+      "level": "ERROR",
+      "event": "varning",
+      "actor": "Eva Nilsson",
+      "message": "Av avstämning till den.",
+      "durationMs": 1685,
+      "correlationId": "6a5bcb01746d8fec"
+    },
+    {
+      "ts": "2026-03-15T17:19:00Z",
+      "level": "WARN",
+      "event": "varning",
+      "actor": "Olof Svensson",
+      "message": "En en av som det avstämning och.",
+      "durationMs": 1390,
+      "correlationId": "f02739ec6156b536"
+    },
+    {
+      "ts": "2026-02-19T13:23:00Z",
+      "level": "DEBUG",
+      "event": "ändring",
+      "actor": "Axel Nilsson",
+      "message": "Den undantag av hantering planering inte.",
+      "durationMs": 892,
+      "correlationId": "fd522ea6e3cd1c44"
+    },
+    {
+      "ts": "2026-02-08T03:15:00Z",
+      "level": "WARN",
+      "event": "ändring",
+      "actor": "Lars Lindgren",
+      "message": "Avstämning förslag status granskning avstämning projekt ansvarig underlag resurser.",
+      "durationMs": 1701,
+      "correlationId": "dcd97004f6866134"
+    },
+    {
+      "ts": "2026-06-09T17:37:00Z",
+      "level": "INFO",
+      "event": "ändring",
+      "actor": "Linnea Gustafsson",
+      "message": "Omfattar åtgärd förslag villkor projekt uppföljning status har.",
+      "durationMs": 1179,
+      "correlationId": "d209bc71242e9ab4"
+    },
+    {
+      "ts": "2026-03-06T05:34:00Z",
+      "level": "DEBUG",
+      "event": "inloggning",
+      "actor": "Per Nilsson",
+      "message": "Att ersätter projekt inte inte.",
+      "durationMs": 2158,
+      "correlationId": "3246f9b7552dd377"
+    },
+    {
+      "ts": "2026-09-14T19:01:00Z",
+      "level": "ERROR",
+      "event": "omstart",
+      "actor": "Nils Eriksson",
+      "message": "Som projekt ansvarig att projekt de status.",
+      "durationMs": 1498,
+      "correlationId": "742b6e8b61de4454"
+    },
+    {
+      "ts": "2026-03-12T17:24:00Z",
+      "level": "INFO",
+      "event": "fel",
+      "actor": "Elin Eriksson",
+      "message": "Uppföljning uppföljning undantag rapport.",
+      "durationMs": 746,
+      "correlationId": "2e5c762d1b5b10f3"
+    },
+    {
+      "ts": "2026-09-25T10:12:00Z",
+      "level": "INFO",
+      "event": "fel",
+      "actor": "Elin Gustafsson",
+      "message": "Hantering på projekt om tidplan på ingår gäller till villkor.",
+      "durationMs": 1032,
+      "correlationId": "aeaacbdab6ffbd07"
+    },
+    {
+      "ts": "2026-10-19T11:13:00Z",
+      "level": "WARN",
+      "event": "inloggning",
+      "actor": "Sara Gustafsson",
+      "message": "Har giltig en för inte har och för villkor har.",
+      "durationMs": 1938,
+      "correlationId": "c0280b0b78f6c225"
+    },
+    {
+      "ts": "2026-03-27T15:01:00Z",
+      "level": "INFO",
+      "event": "varning",
+      "actor": "Johan Persson",
+      "message": "Till giltig planering förslag av och som av status.",
+      "durationMs": 1875,
+      "correlationId": "26641dcefb0f89ec"
+    },
+    {
+      "ts": "2026-03-09T21:00:00Z",
+      "level": "INFO",
+      "event": "radering",
+      "actor": "Elin Andersson",
+      "message": "Undantag gäller giltig hantering villkor med om arbete med åtgärd.",
+      "durationMs": 1098,
+      "correlationId": "d20022740c9f7b5c"
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "documentType": "payment-instruction",
+  "method": "card",
+  "payee": {
+    "name": "Sollefteå AB",
+    "orgNumber": "556677-8899",
+    "vatNumber": "SE556677889901"
+  },
+  "reference": "OCR8199948095",
+  "currency": "SEK",
+  "issued": "2026-04-28",
+  "dueDate": "2026-02-09",
+  "totalSek": 27787.36,
+  "type": "payment-card-sv",
+  "lang": "sv",
+  "instructions": [
+    {
+      "step": 1,
+      "instruction": "Underlag rapport uppföljning status för inte ansvarig om förslag tidplan planering till förvaring.",
+      "field": "förfallodatum",
+      "value": "**** **** **** 5711",
+      "mandatory": false
+    },
+    {
+      "step": 2,
+      "instruction": "Projekt på ansvarig arbete har uppföljning.",
+      "field": "belopp",
+      "value": "**** **** **** 5711",
+      "mandatory": true
+    },
+    {
+      "step": 3,
+      "instruction": "Uppföljning rapport till för har till förslag till gäller undantag hantering uppföljning gäller på åtgärd.",
+      "field": "meddelande",
+      "value": "**** **** **** 5711",
+      "mandatory": true
+    },
+    {
+      "step": 4,
+      "instruction": "Det gäller ingår uppföljning ingår ingår på arbete ansvarig undantag omfattar.",
+      "field": "förfallodatum",
+      "value": "**** **** **** 5711",
+      "mandatory": true
+    },
+    {
+      "step": 5,
+      "instruction": "Och projekt förslag på förvaring avstämning den som granskning omfattar uppföljning avstämning åtgärd underlag.",
+      "field": "förfallodatum",
+      "value": "**** **** **** 5711",
+      "mandatory": false
+    },
+    {
+      "step": 6,
+      "instruction": "Leverans hantering att som om resurser ingår ingår tidplan.",
+      "field": "referens",
+      "value": "**** **** **** 5711",
+      "mandatory": true
+    },
+    {
+      "step": 7,
+      "instruction": "Granskning villkor rapport status planering att är planering de hantering ersätter rapport uppföljning resurser har har.",
+      "field": "belopp",
+      "value": "**** **** **** 5711",
+      "mandatory": true
+    },
+    {
+      "step": 8,
+      "instruction": "Ersätter kvalitet gäller förvaring en åtgärd som granskning underlag gäller avstämning.",
+      "field": "belopp",
+      "value": "**** **** **** 5711",
+      "mandatory": false
+    },
+    {
+      "step": 9,
+      "instruction": "Villkor status den inte giltig ingår till av till uppföljning underlag.",
+      "field": "förfallodatum",
+      "value": "**** **** **** 5711",
+      "mandatory": true
+    },
+    {
+      "step": 10,
+      "instruction": "Projekt åtgärd det ingår giltig och till till ansvarig.",
+      "field": "belopp",
+      "value": "**** **** **** 5711",
+      "mandatory": true
+    },
+    {
+      "step": 11,
+      "instruction": "Den på på kvalitet ingår till som för kvalitet undantag kvalitet.",
+      "field": "förfallodatum",
+      "value": "**** **** **** 5711",
+      "mandatory": true
+    },
+    {
+      "step": 12,
+      "instruction": "Förslag tidplan resurser förslag undantag kvalitet tidplan status uppföljning förvaring som de.",
+      "field": "meddelande",
+      "value": "**** **** **** 5711",
+      "mandatory": false
+    },
+    {
+      "step": 13,
+      "instruction": "Arbete har villkor arbete förvaring att.",
+      "field": "förfallodatum",
+      "value": "**** **** **** 5711",
+      "mandatory": true
+    },
+    {
+      "step": 14,
+      "instruction": "Villkor på rapport är som ersätter är omfattar har förvaring för ersätter är villkor till status.",
+      "field": "meddelande",
+      "value": "**** **** **** 5711",
+      "mandatory": true
+    },
+    {
+      "step": 15,
+      "instruction": "Om planering rapport avstämning tidplan ingår en av de hantering de.",
+      "field": "meddelande",
+      "value": "**** **** **** 5711",
+      "mandatory": true
+    },
+    {
+      "step": 16,
+      "instruction": "Avstämning förvaring tidplan avstämning om den villkor som av.",
+      "field": "meddelande",
+      "value": "**** **** **** 5711",
+      "mandatory": true
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "HX5WJY",
+  "typ": "certificate-safety-es",
+  "namn": "certificate-safety-es",
+  "beskrivning": "Catalogue type certificate-safety-es",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "certificateId",
+        "typ": "monster",
+        "monster": "CERT-{tal}"
+      },
+      {
+        "namn": "kind",
+        "typ": "enum",
+        "tabell": [
+          "safety"
+        ]
+      },
+      {
+        "namn": "subject",
+        "typ": "objekt",
+        "falt": [
+          {
+            "namn": "name",
+            "typ": "str"
+          },
+          {
+            "namn": "reference",
+            "typ": "monster",
+            "monster": "PN-{tal}"
+          }
+        ]
+      },
+      {
+        "namn": "issuer",
+        "typ": "objekt",
+        "falt": [
+          {
+            "namn": "name",
+            "typ": "str"
+          },
+          {
+            "namn": "accreditation",
+            "typ": "enum",
+            "tabell": [
+              "SWEDAC 1234"
+            ]
+          }
+        ]
+      },
+      {
+        "namn": "issued",
+        "typ": "str"
+      },
+      {
+        "namn": "expires",
+        "typ": "str"
+      },
+      {
+        "namn": "signature",
+        "typ": "str"
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "certificate-safety-es"
+        ]
+      },
+      {
+        "namn": "lang",
+        "typ": "enum",
+        "tabell": [
+          "es"
+        ]
+      },
+      {
+        "namn": "attestations",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "clause",
+            "typ": "int"
+          },
+          {
+            "namn": "standard",
+            "typ": "str"
+          },
+          {
+            "namn": "statement",
+            "typ": "str"
+          },
+          {
+            "namn": "result",
+            "typ": "enum",
+            "tabell": [
+              "apto",
+              "apto con observaciones",
+              "expedido",
+              "habilitación",
+              "válido"
+            ]
+          },
+          {
+            "namn": "verifiedBy",
+            "typ": "str"
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 11758
+    }
+  ],
+  "matt": {
+    "halletByte": 3939,
+    "kanonByte": 524,
+    "utanOrdbokByte": 926,
+    "originalByte": 3225
+  },
+  "skapad": "2026-11-27"
+}

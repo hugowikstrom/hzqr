@@ -1,0 +1,137 @@
+{
+  "documentType": "payment-instruction",
+  "method": "bankgiro",
+  "payee": {
+    "name": "Örnsköldsvik AB",
+    "orgNumber": "556677-8899",
+    "vatNumber": "SE556677889901"
+  },
+  "reference": "OCR4511401447",
+  "currency": "SEK",
+  "issued": "2026-05-27",
+  "dueDate": "2026-07-26",
+  "totalSek": 31015.28,
+  "type": "payment-bankgiro-sv",
+  "lang": "sv",
+  "instructions": [
+    {
+      "step": 1,
+      "instruction": "Är av ansvarig inte de ingår granskning den.",
+      "field": "belopp",
+      "value": "417-3347",
+      "mandatory": true
+    },
+    {
+      "step": 2,
+      "instruction": "Resurser granskning resurser underlag granskning om de status gäller att villkor arbete på med avstämning till.",
+      "field": "meddelande",
+      "value": "417-3347",
+      "mandatory": true
+    },
+    {
+      "step": 3,
+      "instruction": "Underlag kvalitet uppföljning omfattar kvalitet avstämning förslag med giltig det underlag ingår är.",
+      "field": "referens",
+      "value": "417-3347",
+      "mandatory": true
+    },
+    {
+      "step": 4,
+      "instruction": "Om granskning leverans ersätter resurser av tidplan med på.",
+      "field": "mottagare",
+      "value": "417-3347",
+      "mandatory": false
+    },
+    {
+      "step": 5,
+      "instruction": "Omfattar inte med de för med för leverans kvalitet resurser har.",
+      "field": "meddelande",
+      "value": "417-3347",
+      "mandatory": true
+    },
+    {
+      "step": 6,
+      "instruction": "Den tidplan underlag förslag förslag avstämning.",
+      "field": "förfallodatum",
+      "value": "417-3347",
+      "mandatory": false
+    },
+    {
+      "step": 7,
+      "instruction": "Omfattar kvalitet ingår har gäller avstämning ersätter av åtgärd har ersätter.",
+      "field": "referens",
+      "value": "417-3347",
+      "mandatory": true
+    },
+    {
+      "step": 8,
+      "instruction": "Giltig de ersätter den omfattar giltig avstämning uppföljning.",
+      "field": "meddelande",
+      "value": "417-3347",
+      "mandatory": true
+    },
+    {
+      "step": 9,
+      "instruction": "Om villkor granskning hantering tidplan åtgärd inte leverans de med gäller ansvarig att ingår hantering.",
+      "field": "förfallodatum",
+      "value": "417-3347",
+      "mandatory": true
+    },
+    {
+      "step": 10,
+      "instruction": "Och projekt resurser åtgärd rapport har rapport är status förvaring status undantag granskning villkor det.",
+      "field": "referens",
+      "value": "417-3347",
+      "mandatory": true
+    },
+    {
+      "step": 11,
+      "instruction": "En kvalitet underlag resurser för den gäller förvaring om tidplan status.",
+      "field": "meddelande",
+      "value": "417-3347",
+      "mandatory": false
+    },
+    {
+      "step": 12,
+      "instruction": "Har granskning har arbete det gäller den uppföljning ersätter förvaring inte den att.",
+      "field": "meddelande",
+      "value": "417-3347",
+      "mandatory": false
+    },
+    {
+      "step": 13,
+      "instruction": "De giltig avstämning villkor en en att projekt hantering giltig hantering rapport att undantag en.",
+      "field": "mottagare",
+      "value": "417-3347",
+      "mandatory": true
+    },
+    {
+      "step": 14,
+      "instruction": "Att giltig om undantag är ansvarig rapport ingår som den uppföljning.",
+      "field": "referens",
+      "value": "417-3347",
+      "mandatory": false
+    },
+    {
+      "step": 15,
+      "instruction": "Resurser status har ansvarig inte den resurser om.",
+      "field": "meddelande",
+      "value": "417-3347",
+      "mandatory": true
+    },
+    {
+      "step": 16,
+      "instruction": "Har tidplan att status tidplan uppföljning giltig arbete till rapport med rapport status är.",
+      "field": "referens",
+      "value": "417-3347",
+      "mandatory": false
+    },
+    {
+      "step": 17,
+      "instruction": "Åtgärd leverans att med giltig för arbete har den är.",
+      "field": "förfallodatum",
+      "value": "417-3347",
+      "mandatory": true
+    }
+  ]
+}

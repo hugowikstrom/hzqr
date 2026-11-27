@@ -1,0 +1,144 @@
+{
+  "documentType": "payment-instruction",
+  "method": "bankgiro",
+  "payee": {
+    "name": "Umeå AB",
+    "orgNumber": "556677-8899",
+    "vatNumber": "SE556677889901"
+  },
+  "reference": "OCR7359466941",
+  "currency": "SEK",
+  "issued": "2026-06-11",
+  "dueDate": "2026-04-14",
+  "totalSek": 18159.5,
+  "type": "payment-bankgiro-de",
+  "lang": "de",
+  "instructions": [
+    {
+      "step": 1,
+      "instruction": "Maßnahme abstimmung ersetzt sie verantwortlich prüfung.",
+      "field": "Verwendungszweck",
+      "value": "270-9334",
+      "mandatory": true
+    },
+    {
+      "step": 2,
+      "instruction": "Von handhabung für abstimmung planung vorschlag sie es qualität handhabung von ausnahme.",
+      "field": "Fälligkeit",
+      "value": "270-9334",
+      "mandatory": true
+    },
+    {
+      "step": 3,
+      "instruction": "Als dass bericht für bedingungen für und handhabung enthalten ersetzt.",
+      "field": "Verwendungszweck",
+      "value": "270-9334",
+      "mandatory": false
+    },
+    {
+      "step": 4,
+      "instruction": "Ressourcen ist qualität lieferung der bericht bericht es prüfung zeitplan.",
+      "field": "Fälligkeit",
+      "value": "270-9334",
+      "mandatory": true
+    },
+    {
+      "step": 5,
+      "instruction": "Ressourcen gültig haben als bedingungen ist umfasst bedingungen maßnahme ein qualität.",
+      "field": "Verwendungszweck",
+      "value": "270-9334",
+      "mandatory": true
+    },
+    {
+      "step": 6,
+      "instruction": "Vorschlag ressourcen gültig von lieferung über abstimmung zeitplan zeitplan und.",
+      "field": "Verwendungszweck",
+      "value": "270-9334",
+      "mandatory": true
+    },
+    {
+      "step": 7,
+      "instruction": "Abstimmung ausnahme verantwortlich grundlage verantwortlich die ressourcen projekt über für.",
+      "field": "Verwendungszweck",
+      "value": "270-9334",
+      "mandatory": true
+    },
+    {
+      "step": 8,
+      "instruction": "Prüfung abstimmung ersetzt ist ressourcen mit ausnahme und mit.",
+      "field": "Betrag",
+      "value": "270-9334",
+      "mandatory": false
+    },
+    {
+      "step": 9,
+      "instruction": "Es mit arbeit mit für prüfung.",
+      "field": "Referenz",
+      "value": "270-9334",
+      "mandatory": true
+    },
+    {
+      "step": 10,
+      "instruction": "Umfasst projekt prüfung status zeitplan von.",
+      "field": "Betrag",
+      "value": "270-9334",
+      "mandatory": false
+    },
+    {
+      "step": 11,
+      "instruction": "Bericht bedingungen arbeit prüfung handhabung es dass abstimmung.",
+      "field": "Fälligkeit",
+      "value": "270-9334",
+      "mandatory": true
+    },
+    {
+      "step": 12,
+      "instruction": "Planung als für als planung maßnahme haben bericht gilt als der mit.",
+      "field": "Fälligkeit",
+      "value": "270-9334",
+      "mandatory": false
+    },
+    {
+      "step": 13,
+      "instruction": "Sie grundlage und ressourcen ausnahme von abstimmung.",
+      "field": "Fälligkeit",
+      "value": "270-9334",
+      "mandatory": true
+    },
+    {
+      "step": 14,
+      "instruction": "Nachverfolgung vorschlag mit zeitplan qualität der verantwortlich lieferung gilt die.",
+      "field": "Verwendungszweck",
+      "value": "270-9334",
+      "mandatory": false
+    },
+    {
+      "step": 15,
+      "instruction": "Mit abstimmung ausnahme von ausnahme ersetzt gültig.",
+      "field": "Referenz",
+      "value": "270-9334",
+      "mandatory": false
+    },
+    {
+      "step": 16,
+      "instruction": "Prüfung sie bericht nachverfolgung nicht nicht ist ressourcen für maßnahme abstimmung.",
+      "field": "Betrag",
+      "value": "270-9334",
+      "mandatory": false
+    },
+    {
+      "step": 17,
+      "instruction": "Dass und haben status ist als ressourcen abstimmung bericht qualität grundlage es ressourcen haben prüfung nachverfolgung.",
+      "field": "Referenz",
+      "value": "270-9334",
+      "mandatory": true
+    },
+    {
+      "step": 18,
+      "instruction": "Haben zeitplan gültig prüfung haben von qualität zeitplan zu projekt qualität enthalten.",
+      "field": "Verwendungszweck",
+      "value": "270-9334",
+      "mandatory": true
+    }
+  ]
+}

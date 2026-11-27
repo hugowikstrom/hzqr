@@ -1,0 +1,145 @@
+{
+  "source": "security",
+  "host": "node-01",
+  "from": "2026-11-24T21:14:00Z",
+  "to": "2026-06-06T15:39:00Z",
+  "type": "log-security-sv",
+  "lang": "sv",
+  "entries": [
+    {
+      "ts": "2026-02-22T12:46:00Z",
+      "level": "DEBUG",
+      "event": "inloggning",
+      "actor": "Karin Persson",
+      "message": "Och undantag giltig granskning planering arbete arbete projekt en.",
+      "durationMs": 511,
+      "correlationId": "a481ad23bbc48ee1"
+    },
+    {
+      "ts": "2026-02-20T03:18:00Z",
+      "level": "WARN",
+      "event": "radering",
+      "actor": "Gustav Nilsson",
+      "message": "Av villkor planering rapport projekt har.",
+      "durationMs": 986,
+      "correlationId": "b81fc9cf7eb9edac"
+    },
+    {
+      "ts": "2026-09-22T09:37:00Z",
+      "level": "INFO",
+      "event": "inloggning",
+      "actor": "Ingrid Lindgren",
+      "message": "Hantering för resurser som om projekt det.",
+      "durationMs": 1819,
+      "correlationId": "e340c2140a96257e"
+    },
+    {
+      "ts": "2026-09-04T05:46:00Z",
+      "level": "INFO",
+      "event": "inloggning",
+      "actor": "Per Gustafsson",
+      "message": "Tidplan av en med gäller.",
+      "durationMs": 1819,
+      "correlationId": "09ff197031997816"
+    },
+    {
+      "ts": "2026-10-18T14:42:00Z",
+      "level": "INFO",
+      "event": "fel",
+      "actor": "Linnea Karlsson",
+      "message": "Som ingår förslag med avstämning underlag.",
+      "durationMs": 430,
+      "correlationId": "b52b1854b7187a4b"
+    },
+    {
+      "ts": "2026-12-28T19:21:00Z",
+      "level": "INFO",
+      "event": "ändring",
+      "actor": "Maria Gustafsson",
+      "message": "Har om uppföljning att en på har att på.",
+      "durationMs": 580,
+      "correlationId": "509dd19300c2000b"
+    },
+    {
+      "ts": "2026-03-16T18:33:00Z",
+      "level": "ERROR",
+      "event": "ändring",
+      "actor": "Elin Nilsson",
+      "message": "Med tidplan det ansvarig granskning med uppföljning.",
+      "durationMs": 996,
+      "correlationId": "ec23c3a6cd605631"
+    },
+    {
+      "ts": "2026-11-28T13:10:00Z",
+      "level": "INFO",
+      "event": "inloggning",
+      "actor": "Lars Persson",
+      "message": "Ersätter undantag undantag till ingår arbete leverans underlag.",
+      "durationMs": 1236,
+      "correlationId": "c6e2e5f526afc452"
+    },
+    {
+      "ts": "2026-09-17T18:46:00Z",
+      "level": "ERROR",
+      "event": "inloggning",
+      "actor": "Eva Larsson",
+      "message": "Ingår arbete kvalitet undantag.",
+      "durationMs": 1581,
+      "correlationId": "a29e7083cdd27335"
+    },
+    {
+      "ts": "2026-07-27T21:16:00Z",
+      "level": "DEBUG",
+      "event": "omstart",
+      "actor": "Axel Lindgren",
+      "message": "En om och status.",
+      "durationMs": 1847,
+      "correlationId": "b0c06970aede3e75"
+    },
+    {
+      "ts": "2026-12-16T14:00:00Z",
+      "level": "INFO",
+      "event": "omstart",
+      "actor": "Per Andersson",
+      "message": "Undantag om om arbete tidplan ansvarig resurser förvaring.",
+      "durationMs": 499,
+      "correlationId": "94d386822a6cf2a4"
+    },
+    {
+      "ts": "2026-10-18T05:07:00Z",
+      "level": "INFO",
+      "event": "ändring",
+      "actor": "Linnea Olsson",
+      "message": "Projekt en den granskning gäller på kvalitet rapport giltig av.",
+      "durationMs": 238,
+      "correlationId": "fe1ec49d64112e9b"
+    },
+    {
+      "ts": "2026-03-11T04:35:00Z",
+      "level": "DEBUG",
+      "event": "omstart",
+      "actor": "Linnea Karlsson",
+      "message": "Ansvarig leverans uppföljning underlag planering underlag rapport.",
+      "durationMs": 175,
+      "correlationId": "83d8d29670c1a191"
+    },
+    {
+      "ts": "2026-09-26T13:54:00Z",
+      "level": "INFO",
+      "event": "fel",
+      "actor": "Ingrid Pettersson",
+      "message": "På och tidplan en som till omfattar.",
+      "durationMs": 1574,
+      "correlationId": "df3e1248eea77f3b"
+    },
+    {
+      "ts": "2026-06-06T05:43:00Z",
+      "level": "ERROR",
+      "event": "fel",
+      "actor": "Johan Nilsson",
+      "message": "Omfattar är gäller gäller för med som projekt.",
+      "durationMs": 1262,
+      "correlationId": "ae29e011e1626a32"
+    }
+  ]
+}

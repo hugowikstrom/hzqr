@@ -1,0 +1,136 @@
+{
+  "source": "transaction",
+  "host": "node-01",
+  "from": "2026-03-26T10:13:00Z",
+  "to": "2026-12-18T05:30:00Z",
+  "type": "log-transaction-fr",
+  "lang": "fr",
+  "entries": [
+    {
+      "ts": "2026-12-17T08:30:00Z",
+      "level": "WARN",
+      "event": "modification",
+      "actor": "Laurent Thomas",
+      "message": "Livraison examen statut mesure un.",
+      "durationMs": 853,
+      "correlationId": "7c13e7e24af13b8c"
+    },
+    {
+      "ts": "2026-11-06T06:25:00Z",
+      "level": "INFO",
+      "event": "avertissement",
+      "actor": "Karine Petit",
+      "message": "Il pour le traitement ils proposition mesure applique.",
+      "durationMs": 109,
+      "correlationId": "fe2e3d19520666ec"
+    },
+    {
+      "ts": "2026-02-17T04:52:00Z",
+      "level": "WARN",
+      "event": "modification",
+      "actor": "Ingrid Andersson",
+      "message": "Livraison conditions valide sur le statut.",
+      "durationMs": 623,
+      "correlationId": "2659cab9cb358e79"
+    },
+    {
+      "ts": "2026-11-26T01:57:00Z",
+      "level": "INFO",
+      "event": "redémarrage",
+      "actor": "Hélène Dubois",
+      "message": "Il ont responsable conditions sur examen ils pas pas travail.",
+      "durationMs": 2103,
+      "correlationId": "760664ee842f05db"
+    },
+    {
+      "ts": "2026-12-21T04:40:00Z",
+      "level": "ERROR",
+      "event": "avertissement",
+      "actor": "Éric Dubois",
+      "message": "Suivi calendrier la proposition couvre.",
+      "durationMs": 2301,
+      "correlationId": "0b309409e2b45f46"
+    },
+    {
+      "ts": "2026-02-12T18:44:00Z",
+      "level": "INFO",
+      "event": "redémarrage",
+      "actor": "Jean Petit",
+      "message": "Suivi est rapport est statut inclus que ont mesure ont.",
+      "durationMs": 2287,
+      "correlationId": "eb5ed2efcd10cb52"
+    },
+    {
+      "ts": "2026-11-27T05:56:00Z",
+      "level": "ERROR",
+      "event": "suppression",
+      "actor": "Ève Johansson",
+      "message": "La exception est rapport comme rapport.",
+      "durationMs": 778,
+      "correlationId": "821326cf5f6ced03"
+    },
+    {
+      "ts": "2026-06-19T19:10:00Z",
+      "level": "INFO",
+      "event": "suppression",
+      "actor": "Anne Dubois",
+      "message": "Traitement sur la suivi rapport à ressources à.",
+      "durationMs": 1973,
+      "correlationId": "a32c6e3f053b9988"
+    },
+    {
+      "ts": "2026-06-23T12:31:00Z",
+      "level": "ERROR",
+      "event": "modification",
+      "actor": "Anne Durand",
+      "message": "Conditions valide rapprochement calendrier conditions mesure exception base.",
+      "durationMs": 966,
+      "correlationId": "d5bb5d4621413260"
+    },
+    {
+      "ts": "2026-09-14T08:03:00Z",
+      "level": "INFO",
+      "event": "connexion",
+      "actor": "Hélène Durand",
+      "message": "Ils ressources le planification base calendrier pas sur de.",
+      "durationMs": 1373,
+      "correlationId": "993f883f67d8b058"
+    },
+    {
+      "ts": "2026-05-18T21:19:00Z",
+      "level": "INFO",
+      "event": "modification",
+      "actor": "Marie Petit",
+      "message": "Sur applique examen travail de la sur proposition.",
+      "durationMs": 172,
+      "correlationId": "76c108ee27f2289f"
+    },
+    {
+      "ts": "2026-04-01T14:31:00Z",
+      "level": "INFO",
+      "event": "modification",
+      "actor": "Anne Durand",
+      "message": "Un suivi de exception responsable conditions responsable.",
+      "durationMs": 2041,
+      "correlationId": "88bc839b9ca2742b"
+    },
+    {
+      "ts": "2026-03-14T16:24:00Z",
+      "level": "INFO",
+      "event": "redémarrage",
+      "actor": "Laurent Andersson",
+      "message": "Calendrier la responsable couvre responsable à.",
+      "durationMs": 1400,
+      "correlationId": "b91ca0b478f0c394"
+    },
+    {
+      "ts": "2026-06-23T07:46:00Z",
+      "level": "ERROR",
+      "event": "redémarrage",
+      "actor": "Anne Martin",
+      "message": "Livraison la applique examen.",
+      "durationMs": 1043,
+      "correlationId": "81cf92e01f59ee2a"
+    }
+  ]
+}

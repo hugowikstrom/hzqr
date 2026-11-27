@@ -1,0 +1,124 @@
+{
+  "certificateId": "CERT-55502",
+  "kind": "origin",
+  "subject": {
+    "name": "Erik Rodríguez",
+    "reference": "PN-1802"
+  },
+  "issuer": {
+    "name": "Umeå AB",
+    "accreditation": "SWEDAC 1234"
+  },
+  "issued": "2026-12-16",
+  "expires": "2029-06-03",
+  "signature": "54193af53035fa2f58583de369f1e701",
+  "type": "certificate-origin-es",
+  "lang": "es",
+  "attestations": [
+    {
+      "clause": 1,
+      "standard": "ISO 54317:2020",
+      "statement": "Proyecto válido un calendario planificación aplica informe proyecto.",
+      "result": "expedido",
+      "verifiedBy": "Lina Martínez"
+    },
+    {
+      "clause": 2,
+      "standard": "EN 44483:2025",
+      "statement": "Aplica válido ellos incluido medida base la medida planificación informe.",
+      "result": "expedido",
+      "verifiedBy": "Sara Flores"
+    },
+    {
+      "clause": 3,
+      "standard": "EN 63474:2018",
+      "statement": "La estado base informe proyecto tratamiento está seguimiento.",
+      "result": "habilitación",
+      "verifiedBy": "Erik Ramírez"
+    },
+    {
+      "clause": 4,
+      "standard": "EN 62705:2023",
+      "statement": "Planificación es base revisión excepción y válido es para un.",
+      "result": "expedido",
+      "verifiedBy": "Elena Sánchez"
+    },
+    {
+      "clause": 5,
+      "standard": "EN 1343:2013",
+      "statement": "Como sustituye calendario revisión responsable es en no responsable entrega condiciones estado calendario calidad informe y incluido.",
+      "result": "apto",
+      "verifiedBy": "Nicolás Rodríguez"
+    },
+    {
+      "clause": 6,
+      "standard": "EN 29893:2026",
+      "statement": "Tratamiento informe incluido válido responsable sustituye condiciones planificación.",
+      "result": "válido",
+      "verifiedBy": "Ana Johansson"
+    },
+    {
+      "clause": 7,
+      "standard": "EN 74398:2023",
+      "statement": "De calidad en sustituye planificación aplica de responsable para no.",
+      "result": "válido",
+      "verifiedBy": "Erik García"
+    },
+    {
+      "clause": 8,
+      "standard": "EN 11545:2026",
+      "statement": "A en propuesta aplica como que el aplica condiciones planificación es entrega un sobre medida no conciliación seguimiento.",
+      "result": "apto con observaciones",
+      "verifiedBy": "Lars García"
+    },
+    {
+      "clause": 9,
+      "standard": "EN 79185:2020",
+      "statement": "Ellos es en estado un sustituye para condiciones aplica condiciones válido excepción aplica válido para.",
+      "result": "válido",
+      "verifiedBy": "Eva Flores"
+    },
+    {
+      "clause": 10,
+      "standard": "ISO 11831:2014",
+      "statement": "Un tratamiento informe base estado es trabajo responsable en con de ellos entrega.",
+      "result": "apto con observaciones",
+      "verifiedBy": "María López"
+    },
+    {
+      "clause": 11,
+      "standard": "ISO 90294:2016",
+      "statement": "Ellos es a estado trabajo como medida informe y válido condiciones es está propuesta.",
+      "result": "apto con observaciones",
+      "verifiedBy": "María López"
+    },
+    {
+      "clause": 12,
+      "standard": "EN 72664:2015",
+      "statement": "Sustituye para conciliación propuesta base recursos tratamiento sobre no tratamiento condiciones con a medida válido y recursos de.",
+      "result": "válido",
+      "verifiedBy": "Nicolás Pérez"
+    },
+    {
+      "clause": 13,
+      "standard": "ISO 2347:2025",
+      "statement": "Válido base y condiciones con seguimiento propuesta sobre calidad incluido cubre incluido de.",
+      "result": "habilitación",
+      "verifiedBy": "Juan López"
+    },
+    {
+      "clause": 14,
+      "standard": "EN 44428:2014",
+      "statement": "Incluido excepción es cubre medida no seguimiento válido revisión condiciones como medida sobre seguimiento como proyecto.",
+      "result": "apto",
+      "verifiedBy": "Pedro Pérez"
+    },
+    {
+      "clause": 15,
+      "standard": "ISO 98095:2025",
+      "statement": "Y planificación medida medida válido como para cubre.",
+      "result": "apto con observaciones",
+      "verifiedBy": "Ingrid Pérez"
+    }
+  ]
+}

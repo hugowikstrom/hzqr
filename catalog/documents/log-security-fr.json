@@ -1,0 +1,145 @@
+{
+  "source": "security",
+  "host": "node-01",
+  "from": "2026-12-18T04:45:00Z",
+  "to": "2026-06-08T16:02:00Z",
+  "type": "log-security-fr",
+  "lang": "fr",
+  "entries": [
+    {
+      "ts": "2026-03-14T16:24:00Z",
+      "level": "WARN",
+      "event": "redémarrage",
+      "actor": "Karine Andersson",
+      "message": "Qualité exception inclus statut est.",
+      "durationMs": 49,
+      "correlationId": "d46276d023e8e421"
+    },
+    {
+      "ts": "2026-06-07T01:29:00Z",
+      "level": "DEBUG",
+      "event": "modification",
+      "actor": "Laurent Petit",
+      "message": "Couvre responsable sur projet mesure sur.",
+      "durationMs": 198,
+      "correlationId": "1c85ab5891339278"
+    },
+    {
+      "ts": "2026-12-27T18:22:00Z",
+      "level": "WARN",
+      "event": "connexion",
+      "actor": "Laurent Thomas",
+      "message": "Comme traitement responsable applique.",
+      "durationMs": 146,
+      "correlationId": "ba0509e90d09103d"
+    },
+    {
+      "ts": "2026-09-10T19:58:00Z",
+      "level": "WARN",
+      "event": "suppression",
+      "actor": "Jean Petit",
+      "message": "Comme rapport avec sur à projet.",
+      "durationMs": 1954,
+      "correlationId": "84c812b026e83dd4"
+    },
+    {
+      "ts": "2026-05-07T17:10:00Z",
+      "level": "INFO",
+      "event": "erreur",
+      "actor": "Hélène Andersson",
+      "message": "Livraison traitement ont que.",
+      "durationMs": 1121,
+      "correlationId": "743f82caa645af1f"
+    },
+    {
+      "ts": "2026-11-21T09:38:00Z",
+      "level": "ERROR",
+      "event": "modification",
+      "actor": "Nicolas Petit",
+      "message": "Travail que sur conditions à examen inclus il traitement.",
+      "durationMs": 210,
+      "correlationId": "baa1cf4969443ea8"
+    },
+    {
+      "ts": "2026-09-04T00:14:00Z",
+      "level": "INFO",
+      "event": "suppression",
+      "actor": "Line Thomas",
+      "message": "Qualité conditions proposition pour livraison pas et ressources.",
+      "durationMs": 1459,
+      "correlationId": "8a5431fadeece0b7"
+    },
+    {
+      "ts": "2026-03-28T15:55:00Z",
+      "level": "INFO",
+      "event": "erreur",
+      "actor": "Sara Petit",
+      "message": "Pour de avec pour remplace est est que.",
+      "durationMs": 329,
+      "correlationId": "79eada106f00aef4"
+    },
+    {
+      "ts": "2026-03-26T08:16:00Z",
+      "level": "WARN",
+      "event": "modification",
+      "actor": "Anne Leroy",
+      "message": "Sur projet valide couvre avec projet est est que calendrier.",
+      "durationMs": 117,
+      "correlationId": "3ff98ccc40d06f94"
+    },
+    {
+      "ts": "2026-10-27T03:57:00Z",
+      "level": "ERROR",
+      "event": "connexion",
+      "actor": "Nicolas Richard",
+      "message": "Mesure il exception le la qualité rapprochement et examen mesure.",
+      "durationMs": 1871,
+      "correlationId": "74d498216830871e"
+    },
+    {
+      "ts": "2026-01-02T21:22:00Z",
+      "level": "INFO",
+      "event": "avertissement",
+      "actor": "Sara Thomas",
+      "message": "Rapprochement livraison pas il sur de projet qualité.",
+      "durationMs": 1557,
+      "correlationId": "fb7747c3271541a5"
+    },
+    {
+      "ts": "2026-03-12T12:36:00Z",
+      "level": "INFO",
+      "event": "suppression",
+      "actor": "Ève Martin",
+      "message": "Livraison mesure est pour couvre que le sur.",
+      "durationMs": 1205,
+      "correlationId": "36c37cfe76f82365"
+    },
+    {
+      "ts": "2026-04-04T00:06:00Z",
+      "level": "INFO",
+      "event": "suppression",
+      "actor": "Éric Johansson",
+      "message": "La sur responsable à ils couvre.",
+      "durationMs": 2311,
+      "correlationId": "b20e5ca2f9e4738b"
+    },
+    {
+      "ts": "2026-08-21T14:52:00Z",
+      "level": "DEBUG",
+      "event": "suppression",
+      "actor": "Olivier Durand",
+      "message": "Sur exception inclus remplace traitement pour calendrier base.",
+      "durationMs": 963,
+      "correlationId": "60621e373e92f5a8"
+    },
+    {
+      "ts": "2026-04-22T08:28:00Z",
+      "level": "WARN",
+      "event": "avertissement",
+      "actor": "Axel Robert",
+      "message": "De couvre que inclus planification et valide à.",
+      "durationMs": 41,
+      "correlationId": "19ccc11bc316e30a"
+    }
+  ]
+}

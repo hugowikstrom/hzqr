@@ -1,0 +1,210 @@
+{
+  "scheduleFor": "maintenance",
+  "timezone": "Europe/Stockholm",
+  "week": 20,
+  "published": "2026-10-13",
+  "type": "schedule-maintenance-es",
+  "lang": "es",
+  "slots": [
+    {
+      "day": 4,
+      "start": "11:15",
+      "end": "09:00",
+      "title": "Mantenimiento",
+      "resource": "Sala principal",
+      "staff": "Gustavo Torres"
+    },
+    {
+      "day": 7,
+      "start": "15:30",
+      "end": "06:15",
+      "title": "Clase",
+      "resource": "Vestíbulo",
+      "staff": null
+    },
+    {
+      "day": 6,
+      "start": "08:45",
+      "end": "21:30",
+      "title": "Partido",
+      "resource": "Sala principal",
+      "staff": null
+    },
+    {
+      "day": 3,
+      "start": "06:45",
+      "end": "19:00",
+      "title": "Turno",
+      "resource": "Sala B",
+      "staff": null
+    },
+    {
+      "day": 6,
+      "start": "07:15",
+      "end": "07:00",
+      "title": "Partido",
+      "resource": "Sala B",
+      "staff": null
+    },
+    {
+      "day": 2,
+      "start": "21:30",
+      "end": "17:30",
+      "title": "Partido",
+      "resource": "Sala A",
+      "staff": "Pedro Andersson"
+    },
+    {
+      "day": 4,
+      "start": "14:30",
+      "end": "16:30",
+      "title": "Turno",
+      "resource": "Sala B",
+      "staff": "Lars López"
+    },
+    {
+      "day": 6,
+      "start": "18:30",
+      "end": "16:00",
+      "title": "Mantenimiento",
+      "resource": "Sala A",
+      "staff": "Erik López"
+    },
+    {
+      "day": 1,
+      "start": "20:30",
+      "end": "13:45",
+      "title": "Emisión",
+      "resource": "Vestíbulo",
+      "staff": null
+    },
+    {
+      "day": 6,
+      "start": "13:30",
+      "end": "16:30",
+      "title": "Turno",
+      "resource": "Sala A",
+      "staff": null
+    },
+    {
+      "day": 2,
+      "start": "18:00",
+      "end": "09:30",
+      "title": "Turno",
+      "resource": "Vestíbulo",
+      "staff": "Lina Torres"
+    },
+    {
+      "day": 3,
+      "start": "08:00",
+      "end": "22:15",
+      "title": "Partido",
+      "resource": "Sala B",
+      "staff": "María Martínez"
+    },
+    {
+      "day": 6,
+      "start": "22:15",
+      "end": "06:15",
+      "title": "Salida",
+      "resource": "Sala A",
+      "staff": "Ingrid González"
+    },
+    {
+      "day": 6,
+      "start": "13:45",
+      "end": "16:15",
+      "title": "Partido",
+      "resource": "Vestíbulo",
+      "staff": "Ingrid Johansson"
+    },
+    {
+      "day": 6,
+      "start": "14:30",
+      "end": "09:30",
+      "title": "Salida",
+      "resource": "Vestíbulo",
+      "staff": null
+    },
+    {
+      "day": 2,
+      "start": "10:30",
+      "end": "22:15",
+      "title": "Emisión",
+      "resource": "Sala principal",
+      "staff": "Pedro García"
+    },
+    {
+      "day": 4,
+      "start": "06:30",
+      "end": "19:15",
+      "title": "Mantenimiento",
+      "resource": "Vestíbulo",
+      "staff": null
+    },
+    {
+      "day": 6,
+      "start": "17:45",
+      "end": "18:15",
+      "title": "Turno",
+      "resource": "Sala principal",
+      "staff": null
+    },
+    {
+      "day": 5,
+      "start": "15:15",
+      "end": "19:15",
+      "title": "Abierto",
+      "resource": "Taller",
+      "staff": null
+    },
+    {
+      "day": 6,
+      "start": "09:00",
+      "end": "12:45",
+      "title": "Abierto",
+      "resource": "Sala principal",
+      "staff": "Eva Flores"
+    },
+    {
+      "day": 4,
+      "start": "18:30",
+      "end": "20:00",
+      "title": "Emisión",
+      "resource": "Taller",
+      "staff": "Axel García"
+    },
+    {
+      "day": 5,
+      "start": "05:45",
+      "end": "12:00",
+      "title": "Clase",
+      "resource": "Vestíbulo",
+      "staff": null
+    },
+    {
+      "day": 2,
+      "start": "22:45",
+      "end": "17:45",
+      "title": "Mantenimiento",
+      "resource": "Sala B",
+      "staff": "María García"
+    },
+    {
+      "day": 3,
+      "start": "14:15",
+      "end": "20:15",
+      "title": "Salida",
+      "resource": "Sala principal",
+      "staff": "Carina Rodríguez"
+    },
+    {
+      "day": 7,
+      "start": "17:15",
+      "end": "18:45",
+      "title": "Salida",
+      "resource": "Sala B",
+      "staff": "Elena González"
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+{
+  "manifestId": "MAN-2026-4989",
+  "kind": "waybill",
+  "vehicle": {
+    "registration": "ADG53",
+    "driver": "Eva Karlsson"
+  },
+  "departure": "2026-12-17T19:09:00Z",
+  "type": "shipping-waybill-sv",
+  "lang": "sv",
+  "consignments": [
+    {
+      "waybill": "WB700000",
+      "receiver": {
+        "name": "Lars Gustafsson",
+        "street": "Nybrogatan 36",
+        "city": "Timrå"
+      },
+      "packages": 10,
+      "weightKg": 457.3,
+      "service": "farligt gods",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700001",
+      "receiver": {
+        "name": "Astrid Pettersson",
+        "street": "Köpmangatan 38",
+        "city": "Kramfors"
+      },
+      "packages": 3,
+      "weightKg": 577.9,
+      "service": "pall",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700002",
+      "receiver": {
+        "name": "Lars Persson",
+        "street": "Brunnshusgatan 9",
+        "city": "Östersund"
+      },
+      "packages": 11,
+      "weightKg": 460.4,
+      "service": "tempererat",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700003",
+      "receiver": {
+        "name": "Axel Pettersson",
+        "street": "Nybrogatan 1",
+        "city": "Luleå"
+      },
+      "packages": 1,
+      "weightKg": 466.3,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700004",
+      "receiver": {
+        "name": "Ingrid Johansson",
+        "street": "Varvsgatan 40",
+        "city": "Kramfors"
+      },
+      "packages": 7,
+      "weightKg": 163.2,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700005",
+      "receiver": {
+        "name": "Ingrid Johansson",
+        "street": "Nybrogatan 73",
+        "city": "Timrå"
+      },
+      "packages": 2,
+      "weightKg": 330.8,
+      "service": "farligt gods",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700006",
+      "receiver": {
+        "name": "Gustav Persson",
+        "street": "Kastellgatan 66",
+        "city": "Örnsköldsvik"
+      },
+      "packages": 9,
+      "weightKg": 463.1,
+      "service": "tempererat",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700007",
+      "receiver": {
+        "name": "Axel Larsson",
+        "street": "Varvsgatan 45",
+        "city": "Örnsköldsvik"
+      },
+      "packages": 4,
+      "weightKg": 351.7,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700008",
+      "receiver": {
+        "name": "Olof Johansson",
+        "street": "Varvsgatan 9",
+        "city": "Luleå"
+      },
+      "packages": 4,
+      "weightKg": 218.0,
+      "service": "pall",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700009",
+      "receiver": {
+        "name": "Olof Karlsson",
+        "street": "Nattviksgatan 53",
+        "city": "Skellefteå"
+      },
+      "packages": 3,
+      "weightKg": 918.0,
+      "service": "farligt gods",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700010",
+      "receiver": {
+        "name": "Eva Johansson",
+        "street": "Köpmangatan 78",
+        "city": "Umeå"
+      },
+      "packages": 10,
+      "weightKg": 192.9,
+      "service": "pall",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700011",
+      "receiver": {
+        "name": "Johan Nilsson",
+        "street": "Storgatan 79",
+        "city": "Timrå"
+      },
+      "packages": 12,
+      "weightKg": 299.3,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700012",
+      "receiver": {
+        "name": "Maria Nilsson",
+        "street": "Nybrogatan 34",
+        "city": "Skellefteå"
+      },
+      "packages": 9,
+      "weightKg": 141.5,
+      "service": "pall",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700013",
+      "receiver": {
+        "name": "Erik Persson",
+        "street": "Varvsgatan 19",
+        "city": "Östersund"
+      },
+      "packages": 10,
+      "weightKg": 776.4,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700014",
+      "receiver": {
+        "name": "Axel Lindgren",
+        "street": "Köpmangatan 19",
+        "city": "Umeå"
+      },
+      "packages": 6,
+      "weightKg": 854.1,
+      "service": "farligt gods",
+      "unCode": null
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "ticketId": "TKT-803011",
+  "kind": "train",
+  "holder": {
+    "name": "Axel Patterson",
+    "birthYear": 1951
+  },
+  "issued": "2026-08-28T15:21:00Z",
+  "validUntil": "2027-06-24T11:57:00Z",
+  "priceSek": 609.22,
+  "transferable": true,
+  "type": "ticket-train-en",
+  "lang": "en",
+  "segments": [
+    {
+      "leg": 1,
+      "from": "Harnosand",
+      "to": "Kramfors",
+      "departure": "2026-08-15T05:09:00Z",
+      "arrival": "2026-09-05T18:11:00Z",
+      "seat": "22F",
+      "label": "Coach",
+      "gate": null
+    },
+    {
+      "leg": 2,
+      "from": "Harnosand",
+      "to": "Harnosand",
+      "departure": "2026-04-27T09:31:00Z",
+      "arrival": "2026-02-28T07:07:00Z",
+      "seat": "2A",
+      "label": "Arrival",
+      "gate": "A"
+    },
+    {
+      "leg": 3,
+      "from": "Ostersund",
+      "to": "Ostersund",
+      "departure": "2026-08-27T21:08:00Z",
+      "arrival": "2026-04-02T05:47:00Z",
+      "seat": "9F",
+      "label": "Coach",
+      "gate": "A"
+    },
+    {
+      "leg": 4,
+      "from": "Skelleftea",
+      "to": "Lulea",
+      "departure": "2026-01-28T22:02:00Z",
+      "arrival": "2026-03-07T06:41:00Z",
+      "seat": "26F",
+      "label": "Arrival",
+      "gate": "A"
+    },
+    {
+      "leg": 5,
+      "from": "Ornskoldsvik",
+      "to": "Ostersund",
+      "departure": "2026-12-23T15:54:00Z",
+      "arrival": "2026-03-09T19:45:00Z",
+      "seat": "41C",
+      "label": "Seat",
+      "gate": "B"
+    },
+    {
+      "leg": 6,
+      "from": "Kramfors",
+      "to": "Ostersund",
+      "departure": "2026-07-09T20:16:00Z",
+      "arrival": "2026-02-18T06:51:00Z",
+      "seat": "15D",
+      "label": "Arrival",
+      "gate": "C"
+    },
+    {
+      "leg": 7,
+      "from": "Lulea",
+      "to": "Lulea",
+      "departure": "2026-08-27T03:44:00Z",
+      "arrival": "2026-01-13T04:22:00Z",
+      "seat": "4E",
+      "label": "Coach",
+      "gate": null
+    },
+    {
+      "leg": 8,
+      "from": "Umea",
+      "to": "Kramfors",
+      "departure": "2026-11-14T08:13:00Z",
+      "arrival": "2026-03-05T08:58:00Z",
+      "seat": "19D",
+      "label": "Platform",
+      "gate": "A"
+    },
+    {
+      "leg": 9,
+      "from": "Ostersund",
+      "to": "Ornskoldsvik",
+      "departure": "2026-05-04T23:49:00Z",
+      "arrival": "2026-04-07T14:22:00Z",
+      "seat": "27A",
+      "label": "Arrival",
+      "gate": null
+    },
+    {
+      "leg": 10,
+      "from": "Sundsvall",
+      "to": "Harnosand",
+      "departure": "2026-08-17T23:58:00Z",
+      "arrival": "2026-12-07T05:03:00Z",
+      "seat": "28F",
+      "label": "Platform",
+      "gate": "C"
+    },
+    {
+      "leg": 11,
+      "from": "Ornskoldsvik",
+      "to": "Sundsvall",
+      "departure": "2026-06-20T02:22:00Z",
+      "arrival": "2026-03-26T19:53:00Z",
+      "seat": "34E",
+      "label": "Platform",
+      "gate": null
+    },
+    {
+      "leg": 12,
+      "from": "Kramfors",
+      "to": "Kramfors",
+      "departure": "2026-04-16T13:59:00Z",
+      "arrival": "2026-01-10T21:56:00Z",
+      "seat": "1D",
+      "label": "Platform",
+      "gate": null
+    },
+    {
+      "leg": 13,
+      "from": "Skelleftea",
+      "to": "Ostersund",
+      "departure": "2026-04-21T08:11:00Z",
+      "arrival": "2026-11-16T06:09:00Z",
+      "seat": "41B",
+      "label": "Boarding",
+      "gate": "B"
+    },
+    {
+      "leg": 14,
+      "from": "Timra",
+      "to": "Lulea",
+      "departure": "2026-03-02T03:46:00Z",
+      "arrival": "2026-01-20T00:19:00Z",
+      "seat": "8F",
+      "label": "Platform",
+      "gate": "A"
+    },
+    {
+      "leg": 15,
+      "from": "Lulea",
+      "to": "Lulea",
+      "departure": "2026-05-04T23:32:00Z",
+      "arrival": "2026-05-26T04:56:00Z",
+      "seat": "19B",
+      "label": "Coach",
+      "gate": "A"
+    },
+    {
+      "leg": 16,
+      "from": "Skelleftea",
+      "to": "Solleftea",
+      "departure": "2026-10-20T04:41:00Z",
+      "arrival": "2026-06-11T07:11:00Z",
+      "seat": "37D",
+      "label": "Coach",
+      "gate": "A"
+    },
+    {
+      "leg": 17,
+      "from": "Kramfors",
+      "to": "Ornskoldsvik",
+      "departure": "2026-12-02T21:58:00Z",
+      "arrival": "2026-12-11T21:21:00Z",
+      "seat": "34E",
+      "label": "Arrival",
+      "gate": null
+    }
+  ]
+}

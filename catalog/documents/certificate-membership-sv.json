@@ -1,0 +1,131 @@
+{
+  "certificateId": "CERT-33382",
+  "kind": "membership",
+  "subject": {
+    "name": "Linnea Gustafsson",
+    "reference": "PN-4175"
+  },
+  "issuer": {
+    "name": "Skellefteå AB",
+    "accreditation": "SWEDAC 1234"
+  },
+  "issued": "2026-05-26",
+  "expires": "2029-09-09",
+  "signature": "0a88ecf3454bcd636ec828757ec02c34",
+  "type": "certificate-membership-sv",
+  "lang": "sv",
+  "attestations": [
+    {
+      "clause": 1,
+      "standard": "ISO 61651:2012",
+      "statement": "Omfattar planering granskning projekt resurser har villkor granskning förvaring har kvalitet.",
+      "result": "godkänd",
+      "verifiedBy": "Sara Gustafsson"
+    },
+    {
+      "clause": 2,
+      "standard": "ISO 31101:2021",
+      "statement": "Om status ingår hantering planering till kvalitet gäller som status hantering arbete.",
+      "result": "giltig",
+      "verifiedBy": "Linnea Eriksson"
+    },
+    {
+      "clause": 3,
+      "standard": "EN 56397:2014",
+      "statement": "Den på ansvarig rapport ingår rapport villkor resurser.",
+      "result": "utfärdad",
+      "verifiedBy": "Linnea Persson"
+    },
+    {
+      "clause": 4,
+      "standard": "EN 75052:2019",
+      "statement": "Leverans på på kvalitet åtgärd och av den.",
+      "result": "utfärdad",
+      "verifiedBy": "Nils Pettersson"
+    },
+    {
+      "clause": 5,
+      "standard": "EN 96114:2017",
+      "statement": "Med tidplan de gäller planering leverans resurser leverans det resurser inte med har de inte.",
+      "result": "utfärdad",
+      "verifiedBy": "Anna Andersson"
+    },
+    {
+      "clause": 6,
+      "standard": "EN 1886:2023",
+      "statement": "De underlag med att undantag granskning hantering projekt för gäller ingår ingår de av gäller hantering.",
+      "result": "godkänd",
+      "verifiedBy": "Eva Olsson"
+    },
+    {
+      "clause": 7,
+      "standard": "EN 49871:2024",
+      "statement": "Projekt med leverans till till resurser av på ansvarig med ersätter kvalitet.",
+      "result": "giltig",
+      "verifiedBy": "Eva Eriksson"
+    },
+    {
+      "clause": 8,
+      "standard": "ISO 62822:2018",
+      "statement": "Och arbete granskning status till för som ersätter.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Nils Nilsson"
+    },
+    {
+      "clause": 9,
+      "standard": "EN 48022:2021",
+      "statement": "Förvaring granskning inte status har planering har en.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Johan Persson"
+    },
+    {
+      "clause": 10,
+      "standard": "EN 86656:2019",
+      "statement": "Resurser om resurser som underlag det kvalitet de kvalitet.",
+      "result": "behörighet",
+      "verifiedBy": "Gustav Svensson"
+    },
+    {
+      "clause": 11,
+      "standard": "EN 30940:2013",
+      "statement": "Förslag och åtgärd som ersätter att till är förslag avstämning de ingår ersätter ansvarig underlag.",
+      "result": "godkänd",
+      "verifiedBy": "Eva Andersson"
+    },
+    {
+      "clause": 12,
+      "standard": "ISO 56845:2017",
+      "statement": "För avstämning att inte inte den en den undantag ansvarig undantag en förslag leverans resurser kvalitet kvalitet om.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Olof Pettersson"
+    },
+    {
+      "clause": 13,
+      "standard": "EN 85606:2019",
+      "statement": "Den resurser status omfattar är ansvarig resurser förslag att planering för.",
+      "result": "godkänd",
+      "verifiedBy": "Johan Eriksson"
+    },
+    {
+      "clause": 14,
+      "standard": "ISO 46654:2026",
+      "statement": "Förslag avstämning leverans tidplan planering de den undantag av planering avstämning.",
+      "result": "behörighet",
+      "verifiedBy": "Ingrid Larsson"
+    },
+    {
+      "clause": 15,
+      "standard": "EN 13790:2014",
+      "statement": "Resurser ingår som har är ansvarig att arbete och status att är.",
+      "result": "utfärdad",
+      "verifiedBy": "Astrid Svensson"
+    },
+    {
+      "clause": 16,
+      "standard": "EN 26165:2015",
+      "statement": "Ersätter undantag projekt uppföljning för rapport de och som på planering den med åtgärd förvaring leverans om.",
+      "result": "godkänd",
+      "verifiedBy": "Astrid Persson"
+    }
+  ]
+}

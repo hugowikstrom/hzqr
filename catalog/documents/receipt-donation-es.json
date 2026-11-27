@@ -1,0 +1,209 @@
+{
+  "receiptNumber": "KV-906925",
+  "type": "receipt-donation-es",
+  "merchant": {
+    "name": "Östersund donation",
+    "orgNumber": "556677-8899",
+    "address": "Calle de los Mercaderes 18",
+    "city": "Sollefteå"
+  },
+  "soldAt": "2026-11-08T02:53:00Z",
+  "cashier": "Lars Flores",
+  "vatSummary": [
+    {
+      "rate": 25,
+      "vatSek": 151.67
+    },
+    {
+      "rate": 12,
+      "vatSek": 87.61
+    }
+  ],
+  "lang": "es",
+  "lines": [
+    {
+      "line": 1,
+      "article": "Gasolina 95",
+      "quantity": 6,
+      "unitPriceSek": 629.41,
+      "vatRate": 25,
+      "discountSek": 8.39
+    },
+    {
+      "line": 2,
+      "article": "Paracetamol",
+      "quantity": 2,
+      "unitPriceSek": 137.98,
+      "vatRate": 25,
+      "discountSek": 15.69
+    },
+    {
+      "line": 3,
+      "article": "Aparcamiento",
+      "quantity": 3,
+      "unitPriceSek": 7.07,
+      "vatRate": 12,
+      "discountSek": 14.75
+    },
+    {
+      "line": 4,
+      "article": "Leche",
+      "quantity": 6,
+      "unitPriceSek": 438.15,
+      "vatRate": 6,
+      "discountSek": 6.33
+    },
+    {
+      "line": 5,
+      "article": "Aparcamiento",
+      "quantity": 3,
+      "unitPriceSek": 411.62,
+      "vatRate": 12,
+      "discountSek": 15.49
+    },
+    {
+      "line": 6,
+      "article": "Pan",
+      "quantity": 3,
+      "unitPriceSek": 419.98,
+      "vatRate": 6,
+      "discountSek": 9.79
+    },
+    {
+      "line": 7,
+      "article": "Café",
+      "quantity": 4,
+      "unitPriceSek": 311.18,
+      "vatRate": 25,
+      "discountSek": 6.45
+    },
+    {
+      "line": 8,
+      "article": "Café",
+      "quantity": 4,
+      "unitPriceSek": 389.29,
+      "vatRate": 6,
+      "discountSek": 14.05
+    },
+    {
+      "line": 9,
+      "article": "Gasolina 95",
+      "quantity": 1,
+      "unitPriceSek": 48.77,
+      "vatRate": 25,
+      "discountSek": 7.87
+    },
+    {
+      "line": 10,
+      "article": "Gasolina 95",
+      "quantity": 1,
+      "unitPriceSek": 257.88,
+      "vatRate": 6,
+      "discountSek": 13.12
+    },
+    {
+      "line": 11,
+      "article": "Paracetamol",
+      "quantity": 1,
+      "unitPriceSek": 18.33,
+      "vatRate": 12,
+      "discountSek": 5.52
+    },
+    {
+      "line": 12,
+      "article": "Gasolina 95",
+      "quantity": 5,
+      "unitPriceSek": 211.97,
+      "vatRate": 25,
+      "discountSek": 9.84
+    },
+    {
+      "line": 13,
+      "article": "Queso",
+      "quantity": 1,
+      "unitPriceSek": 591.72,
+      "vatRate": 6,
+      "discountSek": 0.64
+    },
+    {
+      "line": 14,
+      "article": "Aparcamiento",
+      "quantity": 3,
+      "unitPriceSek": 522.78,
+      "vatRate": 25,
+      "discountSek": 17.39
+    },
+    {
+      "line": 15,
+      "article": "Queso",
+      "quantity": 3,
+      "unitPriceSek": 215.86,
+      "vatRate": 12,
+      "discountSek": 19.95
+    },
+    {
+      "line": 16,
+      "article": "Paracetamol",
+      "quantity": 4,
+      "unitPriceSek": 212.67,
+      "vatRate": 25,
+      "discountSek": 2.96
+    },
+    {
+      "line": 17,
+      "article": "Leche",
+      "quantity": 5,
+      "unitPriceSek": 410.68,
+      "vatRate": 25,
+      "discountSek": 19.91
+    },
+    {
+      "line": 18,
+      "article": "Paracetamol",
+      "quantity": 2,
+      "unitPriceSek": 151.52,
+      "vatRate": 6,
+      "discountSek": 1.14
+    },
+    {
+      "line": 19,
+      "article": "Gasolina 95",
+      "quantity": 3,
+      "unitPriceSek": 268.89,
+      "vatRate": 12,
+      "discountSek": 14.2
+    },
+    {
+      "line": 20,
+      "article": "Aparcamiento",
+      "quantity": 6,
+      "unitPriceSek": 266.08,
+      "vatRate": 6,
+      "discountSek": 15.98
+    },
+    {
+      "line": 21,
+      "article": "Aparcamiento",
+      "quantity": 2,
+      "unitPriceSek": 408.6,
+      "vatRate": 6,
+      "discountSek": 5.32
+    },
+    {
+      "line": 22,
+      "article": "Queso",
+      "quantity": 1,
+      "unitPriceSek": 567.58,
+      "vatRate": 6,
+      "discountSek": 13.32
+    },
+    {
+      "line": 23,
+      "article": "Aparcamiento",
+      "quantity": 6,
+      "unitPriceSek": 143.8,
+      "vatRate": 12,
+      "discountSek": 5.11
+    }
+  ]
+}

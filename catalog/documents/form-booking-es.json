@@ -1,0 +1,203 @@
+{
+  "formId": "FRM-6819",
+  "kind": "booking",
+  "title": "Con no con para seguimiento propuesta.",
+  "version": "2.9",
+  "submittedAt": null,
+  "type": "form-booking-es",
+  "lang": "es",
+  "fields": [
+    {
+      "name": "field_1",
+      "label": "Sobre cubre de.",
+      "type": "scale",
+      "required": true,
+      "options": [
+        "sí"
+      ],
+      "value": "Cubre calidad proyecto trabajo."
+    },
+    {
+      "name": "field_2",
+      "label": "Medida revisión incluido el aplica.",
+      "type": "text",
+      "required": true,
+      "options": [
+        "no",
+        "no sabe",
+        "sí",
+        "quizás"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_3",
+      "label": "Calendario condiciones.",
+      "type": "scale",
+      "required": false,
+      "options": [],
+      "value": 1
+    },
+    {
+      "name": "field_4",
+      "label": "Como condiciones tratamiento.",
+      "type": "select",
+      "required": true,
+      "options": [],
+      "value": 5
+    },
+    {
+      "name": "field_5",
+      "label": "No propuesta tienen responsable seguimiento la.",
+      "type": "checkbox",
+      "required": true,
+      "options": [
+        "en parte",
+        "otro",
+        "no"
+      ],
+      "value": 2
+    },
+    {
+      "name": "field_6",
+      "label": "Calidad como la tratamiento un condiciones.",
+      "type": "date",
+      "required": true,
+      "options": [
+        "no",
+        "sí",
+        "no sabe"
+      ],
+      "value": "No incluido condiciones."
+    },
+    {
+      "name": "field_7",
+      "label": "Aplica condiciones revisión sobre.",
+      "type": "date",
+      "required": false,
+      "options": [
+        "otro",
+        "en parte",
+        "no sabe"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_8",
+      "label": "Incluido conciliación revisión tienen propuesta.",
+      "type": "checkbox",
+      "required": true,
+      "options": [
+        "no",
+        "sí"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_9",
+      "label": "Incluido responsable.",
+      "type": "scale",
+      "required": true,
+      "options": [],
+      "value": "Un como."
+    },
+    {
+      "name": "field_10",
+      "label": "El seguimiento está responsable ellos incluido.",
+      "type": "date",
+      "required": true,
+      "options": [
+        "quizás",
+        "no",
+        "otro",
+        "en parte"
+      ],
+      "value": "Revisión propuesta medida."
+    },
+    {
+      "name": "field_11",
+      "label": "Seguimiento tratamiento válido base.",
+      "type": "scale",
+      "required": true,
+      "options": [
+        "otro",
+        "sí",
+        "quizás"
+      ],
+      "value": 2
+    },
+    {
+      "name": "field_12",
+      "label": "Excepción el planificación conciliación.",
+      "type": "scale",
+      "required": true,
+      "options": [
+        "otro",
+        "sí"
+      ],
+      "value": "Conciliación de revisión."
+    },
+    {
+      "name": "field_13",
+      "label": "Informe recursos planificación calidad.",
+      "type": "scale",
+      "required": false,
+      "options": [],
+      "value": null
+    },
+    {
+      "name": "field_14",
+      "label": "Y responsable que la sustituye.",
+      "type": "date",
+      "required": false,
+      "options": [
+        "otro",
+        "no sabe"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_15",
+      "label": "Entrega el condiciones condiciones y estado.",
+      "type": "number",
+      "required": false,
+      "options": [],
+      "value": 1
+    },
+    {
+      "name": "field_16",
+      "label": "Tienen no entrega seguimiento.",
+      "type": "number",
+      "required": true,
+      "options": [
+        "no"
+      ],
+      "value": "Válido seguimiento."
+    },
+    {
+      "name": "field_17",
+      "label": "El seguimiento.",
+      "type": "number",
+      "required": false,
+      "options": [
+        "quizás",
+        "otro",
+        "en parte"
+      ],
+      "value": 1
+    },
+    {
+      "name": "field_18",
+      "label": "Entrega a a.",
+      "type": "checkbox",
+      "required": false,
+      "options": [
+        "sí",
+        "no",
+        "en parte",
+        "otro"
+      ],
+      "value": null
+    }
+  ]
+}

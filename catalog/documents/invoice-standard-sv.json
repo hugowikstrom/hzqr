@@ -1,0 +1,202 @@
+{
+  "invoiceNumber": "INV-2026-4151",
+  "kind": "standard",
+  "issued": "2026-06-23",
+  "due": "2026-11-26",
+  "seller": {
+    "name": "Sollefteå AB",
+    "orgNumber": "556677-8899",
+    "address": {
+      "street": "Varvsgatan 80",
+      "city": "Umeå"
+    }
+  },
+  "buyer": {
+    "name": "Johan Karlsson",
+    "address": {
+      "street": "Kastellgatan 60",
+      "city": "Härnösand"
+    }
+  },
+  "paymentTermsDays": 60,
+  "type": "invoice-standard-sv",
+  "lang": "sv",
+  "lines": [
+    {
+      "line": 1,
+      "description": "Installation",
+      "quantity": 11,
+      "unitPriceSek": 913.02,
+      "vatRate": 12,
+      "accountCode": 3154
+    },
+    {
+      "line": 2,
+      "description": "Konsulttimmar",
+      "quantity": 19,
+      "unitPriceSek": 1277.92,
+      "vatRate": 0,
+      "accountCode": 3213
+    },
+    {
+      "line": 3,
+      "description": "Installation",
+      "quantity": 9,
+      "unitPriceSek": 1587.48,
+      "vatRate": 12,
+      "accountCode": 3358
+    },
+    {
+      "line": 4,
+      "description": "Licens",
+      "quantity": 2,
+      "unitPriceSek": 1123.15,
+      "vatRate": 0,
+      "accountCode": 3627
+    },
+    {
+      "line": 5,
+      "description": "Konsulttimmar",
+      "quantity": 11,
+      "unitPriceSek": 1424.05,
+      "vatRate": 25,
+      "accountCode": 3578
+    },
+    {
+      "line": 6,
+      "description": "Licens",
+      "quantity": 19,
+      "unitPriceSek": 1616.92,
+      "vatRate": 25,
+      "accountCode": 3118
+    },
+    {
+      "line": 7,
+      "description": "Support",
+      "quantity": 14,
+      "unitPriceSek": 1195.45,
+      "vatRate": 25,
+      "accountCode": 3976
+    },
+    {
+      "line": 8,
+      "description": "Installation",
+      "quantity": 31,
+      "unitPriceSek": 1390.91,
+      "vatRate": 25,
+      "accountCode": 3226
+    },
+    {
+      "line": 9,
+      "description": "Konsulttimmar",
+      "quantity": 39,
+      "unitPriceSek": 1627.9,
+      "vatRate": 25,
+      "accountCode": 3449
+    },
+    {
+      "line": 10,
+      "description": "Installation",
+      "quantity": 7,
+      "unitPriceSek": 1144.53,
+      "vatRate": 12,
+      "accountCode": 3471
+    },
+    {
+      "line": 11,
+      "description": "Konsulttimmar",
+      "quantity": 25,
+      "unitPriceSek": 471.31,
+      "vatRate": 0,
+      "accountCode": 3070
+    },
+    {
+      "line": 12,
+      "description": "Licens",
+      "quantity": 27,
+      "unitPriceSek": 311.72,
+      "vatRate": 0,
+      "accountCode": 3124
+    },
+    {
+      "line": 13,
+      "description": "Support",
+      "quantity": 25,
+      "unitPriceSek": 845.98,
+      "vatRate": 12,
+      "accountCode": 3238
+    },
+    {
+      "line": 14,
+      "description": "Installation",
+      "quantity": 39,
+      "unitPriceSek": 1612.62,
+      "vatRate": 0,
+      "accountCode": 3561
+    },
+    {
+      "line": 15,
+      "description": "Support",
+      "quantity": 2,
+      "unitPriceSek": 343.86,
+      "vatRate": 25,
+      "accountCode": 3298
+    },
+    {
+      "line": 16,
+      "description": "Konsulttimmar",
+      "quantity": 28,
+      "unitPriceSek": 728.02,
+      "vatRate": 0,
+      "accountCode": 3284
+    },
+    {
+      "line": 17,
+      "description": "Konsulttimmar",
+      "quantity": 22,
+      "unitPriceSek": 1354.47,
+      "vatRate": 0,
+      "accountCode": 3299
+    },
+    {
+      "line": 18,
+      "description": "Konsulttimmar",
+      "quantity": 8,
+      "unitPriceSek": 1445.7,
+      "vatRate": 25,
+      "accountCode": 3199
+    },
+    {
+      "line": 19,
+      "description": "Installation",
+      "quantity": 10,
+      "unitPriceSek": 1414.49,
+      "vatRate": 0,
+      "accountCode": 3909
+    },
+    {
+      "line": 20,
+      "description": "Support",
+      "quantity": 10,
+      "unitPriceSek": 535.85,
+      "vatRate": 12,
+      "accountCode": 3025
+    },
+    {
+      "line": 21,
+      "description": "Konsulttimmar",
+      "quantity": 18,
+      "unitPriceSek": 737.6,
+      "vatRate": 12,
+      "accountCode": 3779
+    },
+    {
+      "line": 22,
+      "description": "Konsulttimmar",
+      "quantity": 39,
+      "unitPriceSek": 1408.69,
+      "vatRate": 6,
+      "accountCode": 3431
+    }
+  ]
+}

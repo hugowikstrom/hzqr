@@ -1,0 +1,193 @@
+{
+  "manifestId": "MAN-2026-6628",
+  "kind": "pickup",
+  "vehicle": {
+    "registration": "CEG32",
+    "driver": "Erik Müller"
+  },
+  "departure": "2026-05-21T22:06:00Z",
+  "type": "shipping-pickup-de",
+  "lang": "de",
+  "consignments": [
+    {
+      "waybill": "WB700000",
+      "receiver": {
+        "name": "Ingrid Wagner",
+        "street": "Hauptstraße 28",
+        "city": "Sundsvall"
+      },
+      "packages": 1,
+      "weightKg": 251.4,
+      "service": "temperaturgeführt",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700001",
+      "receiver": {
+        "name": "Maria Nilsson",
+        "street": "Kastellstraße 57",
+        "city": "Sollefteå"
+      },
+      "packages": 4,
+      "weightKg": 442.5,
+      "service": "Standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700002",
+      "receiver": {
+        "name": "Sara Becker",
+        "street": "Hafenkai 63",
+        "city": "Sundsvall"
+      },
+      "packages": 3,
+      "weightKg": 654.5,
+      "service": "Gefahrgut",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700003",
+      "receiver": {
+        "name": "Johann Weber",
+        "street": "Hauptstraße 34",
+        "city": "Örnsköldsvik"
+      },
+      "packages": 8,
+      "weightKg": 403.6,
+      "service": "Express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700004",
+      "receiver": {
+        "name": "Elin Weber",
+        "street": "Kaufmannstraße 20",
+        "city": "Östersund"
+      },
+      "packages": 7,
+      "weightKg": 371.6,
+      "service": "Palette",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700005",
+      "receiver": {
+        "name": "Eva Schmidt",
+        "street": "Werftstraße 5",
+        "city": "Umeå"
+      },
+      "packages": 6,
+      "weightKg": 723.3,
+      "service": "Express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700006",
+      "receiver": {
+        "name": "Niels Karlsson",
+        "street": "Werftstraße 76",
+        "city": "Örnsköldsvik"
+      },
+      "packages": 6,
+      "weightKg": 919.7,
+      "service": "Palette",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700007",
+      "receiver": {
+        "name": "Karin Müller",
+        "street": "Neubrückenweg 83",
+        "city": "Kramfors"
+      },
+      "packages": 7,
+      "weightKg": 354.7,
+      "service": "Gefahrgut",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700008",
+      "receiver": {
+        "name": "Niels Schneider",
+        "street": "Hafenkai 11",
+        "city": "Sundsvall"
+      },
+      "packages": 8,
+      "weightKg": 200.5,
+      "service": "Express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700009",
+      "receiver": {
+        "name": "Sara Weber",
+        "street": "Brunnenhausstraße 45",
+        "city": "Luleå"
+      },
+      "packages": 6,
+      "weightKg": 27.0,
+      "service": "Gefahrgut",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700010",
+      "receiver": {
+        "name": "Axel Fischer",
+        "street": "Kaufmannstraße 78",
+        "city": "Sundsvall"
+      },
+      "packages": 6,
+      "weightKg": 821.3,
+      "service": "temperaturgeführt",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700011",
+      "receiver": {
+        "name": "Ingrid Meyer",
+        "street": "Nachtbuchtweg 64",
+        "city": "Örnsköldsvik"
+      },
+      "packages": 1,
+      "weightKg": 424.5,
+      "service": "Standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700012",
+      "receiver": {
+        "name": "Niels Fischer",
+        "street": "Brunnenhausstraße 77",
+        "city": "Timrå"
+      },
+      "packages": 4,
+      "weightKg": 688.1,
+      "service": "Palette",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700013",
+      "receiver": {
+        "name": "Johann Müller",
+        "street": "Werftstraße 21",
+        "city": "Härnösand"
+      },
+      "packages": 2,
+      "weightKg": 130.2,
+      "service": "Gefahrgut",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700014",
+      "receiver": {
+        "name": "Anna Karlsson",
+        "street": "Werftstraße 73",
+        "city": "Örnsköldsvik"
+      },
+      "packages": 10,
+      "weightKg": 170.0,
+      "service": "Standard",
+      "unCode": null
+    }
+  ]
+}

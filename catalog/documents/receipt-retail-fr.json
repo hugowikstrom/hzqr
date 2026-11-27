@@ -1,0 +1,209 @@
+{
+  "receiptNumber": "KV-839527",
+  "type": "receipt-retail-fr",
+  "merchant": {
+    "name": "Skellefteå retail",
+    "orgNumber": "556677-8899",
+    "address": "Rue du Château 13",
+    "city": "Kramfors"
+  },
+  "soldAt": "2026-06-27T18:42:00Z",
+  "cashier": "Éric Moreau",
+  "vatSummary": [
+    {
+      "rate": 25,
+      "vatSek": 161.95
+    },
+    {
+      "rate": 12,
+      "vatSek": 141.99
+    }
+  ],
+  "lang": "fr",
+  "lines": [
+    {
+      "line": 1,
+      "article": "Essence 95",
+      "quantity": 4,
+      "unitPriceSek": 280.61,
+      "vatRate": 12,
+      "discountSek": 14.59
+    },
+    {
+      "line": 2,
+      "article": "Paracétamol",
+      "quantity": 2,
+      "unitPriceSek": 200.15,
+      "vatRate": 25,
+      "discountSek": 3.1
+    },
+    {
+      "line": 3,
+      "article": "Fromage",
+      "quantity": 4,
+      "unitPriceSek": 428.6,
+      "vatRate": 12,
+      "discountSek": 8.62
+    },
+    {
+      "line": 4,
+      "article": "Essence 95",
+      "quantity": 1,
+      "unitPriceSek": 458.15,
+      "vatRate": 6,
+      "discountSek": 12.16
+    },
+    {
+      "line": 5,
+      "article": "Essence 95",
+      "quantity": 5,
+      "unitPriceSek": 532.41,
+      "vatRate": 6,
+      "discountSek": 10.48
+    },
+    {
+      "line": 6,
+      "article": "Pain",
+      "quantity": 3,
+      "unitPriceSek": 261.57,
+      "vatRate": 6,
+      "discountSek": 12.63
+    },
+    {
+      "line": 7,
+      "article": "Lait",
+      "quantity": 2,
+      "unitPriceSek": 259.88,
+      "vatRate": 6,
+      "discountSek": 19.97
+    },
+    {
+      "line": 8,
+      "article": "Stationnement",
+      "quantity": 2,
+      "unitPriceSek": 534.28,
+      "vatRate": 25,
+      "discountSek": 7.34
+    },
+    {
+      "line": 9,
+      "article": "Lait",
+      "quantity": 3,
+      "unitPriceSek": 8.68,
+      "vatRate": 12,
+      "discountSek": 18.81
+    },
+    {
+      "line": 10,
+      "article": "Lait",
+      "quantity": 2,
+      "unitPriceSek": 56.55,
+      "vatRate": 6,
+      "discountSek": 17.56
+    },
+    {
+      "line": 11,
+      "article": "Pain",
+      "quantity": 2,
+      "unitPriceSek": 600.07,
+      "vatRate": 12,
+      "discountSek": 0.05
+    },
+    {
+      "line": 12,
+      "article": "Lait",
+      "quantity": 6,
+      "unitPriceSek": 53.89,
+      "vatRate": 12,
+      "discountSek": 0.96
+    },
+    {
+      "line": 13,
+      "article": "Café",
+      "quantity": 5,
+      "unitPriceSek": 251.83,
+      "vatRate": 6,
+      "discountSek": 12.8
+    },
+    {
+      "line": 14,
+      "article": "Café",
+      "quantity": 3,
+      "unitPriceSek": 447.45,
+      "vatRate": 12,
+      "discountSek": 17.81
+    },
+    {
+      "line": 15,
+      "article": "Paracétamol",
+      "quantity": 5,
+      "unitPriceSek": 377.68,
+      "vatRate": 25,
+      "discountSek": 19.36
+    },
+    {
+      "line": 16,
+      "article": "Fromage",
+      "quantity": 2,
+      "unitPriceSek": 418.95,
+      "vatRate": 25,
+      "discountSek": 0.09
+    },
+    {
+      "line": 17,
+      "article": "Paracétamol",
+      "quantity": 2,
+      "unitPriceSek": 272.37,
+      "vatRate": 12,
+      "discountSek": 17.72
+    },
+    {
+      "line": 18,
+      "article": "Paracétamol",
+      "quantity": 4,
+      "unitPriceSek": 309.62,
+      "vatRate": 12,
+      "discountSek": 18.04
+    },
+    {
+      "line": 19,
+      "article": "Pain",
+      "quantity": 2,
+      "unitPriceSek": 212.71,
+      "vatRate": 25,
+      "discountSek": 14.89
+    },
+    {
+      "line": 20,
+      "article": "Stationnement",
+      "quantity": 1,
+      "unitPriceSek": 582.96,
+      "vatRate": 6,
+      "discountSek": 10.01
+    },
+    {
+      "line": 21,
+      "article": "Essence 95",
+      "quantity": 1,
+      "unitPriceSek": 434.81,
+      "vatRate": 6,
+      "discountSek": 3.17
+    },
+    {
+      "line": 22,
+      "article": "Pain",
+      "quantity": 6,
+      "unitPriceSek": 467.0,
+      "vatRate": 12,
+      "discountSek": 18.99
+    },
+    {
+      "line": 23,
+      "article": "Pain",
+      "quantity": 4,
+      "unitPriceSek": 70.02,
+      "vatRate": 25,
+      "discountSek": 17.64
+    }
+  ]
+}

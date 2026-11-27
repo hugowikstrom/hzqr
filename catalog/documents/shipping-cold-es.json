@@ -1,0 +1,181 @@
+{
+  "manifestId": "MAN-2026-1937",
+  "kind": "cold",
+  "vehicle": {
+    "registration": "CFG47",
+    "driver": "Eva Flores"
+  },
+  "departure": "2026-09-22T19:22:00Z",
+  "type": "shipping-cold-es",
+  "lang": "es",
+  "consignments": [
+    {
+      "waybill": "WB700000",
+      "receiver": {
+        "name": "Juan Sánchez",
+        "street": "Calle de los Mercaderes 78",
+        "city": "Sollefteå"
+      },
+      "packages": 2,
+      "weightKg": 864.9,
+      "service": "exprés",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700001",
+      "receiver": {
+        "name": "Pedro Rodríguez",
+        "street": "Calle del Puente Nuevo 69",
+        "city": "Umeå"
+      },
+      "packages": 5,
+      "weightKg": 414.0,
+      "service": "exprés",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700002",
+      "receiver": {
+        "name": "Ingrid Flores",
+        "street": "Calle de los Mercaderes 89",
+        "city": "Umeå"
+      },
+      "packages": 8,
+      "weightKg": 519.7,
+      "service": "mercancías peligrosas",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700003",
+      "receiver": {
+        "name": "Ana Sánchez",
+        "street": "Calle de la Fuente 73",
+        "city": "Härnösand"
+      },
+      "packages": 3,
+      "weightKg": 344.1,
+      "service": "exprés",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700004",
+      "receiver": {
+        "name": "Axel López",
+        "street": "Muelle del Puerto 79",
+        "city": "Östersund"
+      },
+      "packages": 3,
+      "weightKg": 421.4,
+      "service": "temperatura controlada",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700005",
+      "receiver": {
+        "name": "Eva García",
+        "street": "Calle del Astillero 18",
+        "city": "Timrå"
+      },
+      "packages": 5,
+      "weightKg": 898.1,
+      "service": "exprés",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700006",
+      "receiver": {
+        "name": "María Andersson",
+        "street": "Muelle del Puerto 46",
+        "city": "Luleå"
+      },
+      "packages": 10,
+      "weightKg": 829.8,
+      "service": "palé",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700007",
+      "receiver": {
+        "name": "Ingrid Johansson",
+        "street": "Calle de los Mercaderes 47",
+        "city": "Umeå"
+      },
+      "packages": 9,
+      "weightKg": 321.3,
+      "service": "palé",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700008",
+      "receiver": {
+        "name": "Pedro González",
+        "street": "Calle del Puente Nuevo 83",
+        "city": "Sollefteå"
+      },
+      "packages": 7,
+      "weightKg": 361.3,
+      "service": "mercancías peligrosas",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700009",
+      "receiver": {
+        "name": "Eva López",
+        "street": "Calle de la Bahía 46",
+        "city": "Örnsköldsvik"
+      },
+      "packages": 7,
+      "weightKg": 835.5,
+      "service": "temperatura controlada",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700010",
+      "receiver": {
+        "name": "Ingrid Ramírez",
+        "street": "Calle Mayor 16",
+        "city": "Sundsvall"
+      },
+      "packages": 8,
+      "weightKg": 440.6,
+      "service": "temperatura controlada",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700011",
+      "receiver": {
+        "name": "Gustavo Martínez",
+        "street": "Calle de la Fuente 79",
+        "city": "Härnösand"
+      },
+      "packages": 7,
+      "weightKg": 429.2,
+      "service": "exprés",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700012",
+      "receiver": {
+        "name": "Lina Rodríguez",
+        "street": "Muelle del Puerto 22",
+        "city": "Timrå"
+      },
+      "packages": 6,
+      "weightKg": 746.2,
+      "service": "exprés",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700013",
+      "receiver": {
+        "name": "Axel Torres",
+        "street": "Calle del Astillero 68",
+        "city": "Östersund"
+      },
+      "packages": 6,
+      "weightKg": 750.9,
+      "service": "estándar",
+      "unCode": null
+    }
+  ]
+}

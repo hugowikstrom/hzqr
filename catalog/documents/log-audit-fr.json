@@ -1,0 +1,145 @@
+{
+  "source": "audit",
+  "host": "node-01",
+  "from": "2026-04-12T18:27:00Z",
+  "to": "2026-01-12T21:28:00Z",
+  "type": "log-audit-fr",
+  "lang": "fr",
+  "entries": [
+    {
+      "ts": "2026-03-01T15:58:00Z",
+      "level": "DEBUG",
+      "event": "avertissement",
+      "actor": "Nicolas Durand",
+      "message": "Exception couvre comme valide.",
+      "durationMs": 112,
+      "correlationId": "fbe9010f5b8eac34"
+    },
+    {
+      "ts": "2026-11-15T21:35:00Z",
+      "level": "DEBUG",
+      "event": "erreur",
+      "actor": "Laurent Leroy",
+      "message": "Suivi valide rapport proposition.",
+      "durationMs": 782,
+      "correlationId": "38a27780ed1e1753"
+    },
+    {
+      "ts": "2026-04-24T14:24:00Z",
+      "level": "INFO",
+      "event": "avertissement",
+      "actor": "Hélène Johansson",
+      "message": "Pour planification inclus projet rapport avec la traitement.",
+      "durationMs": 1092,
+      "correlationId": "3e447e348fd92c24"
+    },
+    {
+      "ts": "2026-08-02T08:13:00Z",
+      "level": "DEBUG",
+      "event": "connexion",
+      "actor": "Ève Petit",
+      "message": "Un livraison mesure qualité un.",
+      "durationMs": 535,
+      "correlationId": "2a4361c05e243572"
+    },
+    {
+      "ts": "2026-08-18T22:57:00Z",
+      "level": "DEBUG",
+      "event": "avertissement",
+      "actor": "Anne Petit",
+      "message": "Ressources le sur le traitement.",
+      "durationMs": 953,
+      "correlationId": "80c2f6abd3eb5061"
+    },
+    {
+      "ts": "2026-08-04T02:23:00Z",
+      "level": "ERROR",
+      "event": "connexion",
+      "actor": "Marie Leroy",
+      "message": "Remplace valide applique travail examen.",
+      "durationMs": 1944,
+      "correlationId": "8c5f1a8733407410"
+    },
+    {
+      "ts": "2026-09-08T11:56:00Z",
+      "level": "ERROR",
+      "event": "suppression",
+      "actor": "Gustave Andersson",
+      "message": "Ressources est de un le de base valide proposition traitement.",
+      "durationMs": 669,
+      "correlationId": "d8092c93a2dde894"
+    },
+    {
+      "ts": "2026-09-15T14:17:00Z",
+      "level": "WARN",
+      "event": "erreur",
+      "actor": "Hélène Dubois",
+      "message": "Livraison livraison responsable un mesure.",
+      "durationMs": 1465,
+      "correlationId": "084745ef5e737492"
+    },
+    {
+      "ts": "2026-09-18T18:21:00Z",
+      "level": "INFO",
+      "event": "suppression",
+      "actor": "Marie Petit",
+      "message": "Ils examen livraison statut que.",
+      "durationMs": 2355,
+      "correlationId": "0cbd088ff0d13d66"
+    },
+    {
+      "ts": "2026-05-10T02:29:00Z",
+      "level": "WARN",
+      "event": "modification",
+      "actor": "Ingrid Petit",
+      "message": "Ont le responsable base ont un.",
+      "durationMs": 1947,
+      "correlationId": "9434318d483ad84a"
+    },
+    {
+      "ts": "2026-11-19T14:17:00Z",
+      "level": "WARN",
+      "event": "connexion",
+      "actor": "Gustave Dubois",
+      "message": "Valide valide un base.",
+      "durationMs": 1173,
+      "correlationId": "29db7fa87d98c7cb"
+    },
+    {
+      "ts": "2026-11-20T09:21:00Z",
+      "level": "INFO",
+      "event": "redémarrage",
+      "actor": "Line Moreau",
+      "message": "Traitement planification est et il conditions applique base.",
+      "durationMs": 128,
+      "correlationId": "cb82fbffa079070e"
+    },
+    {
+      "ts": "2026-01-22T03:47:00Z",
+      "level": "INFO",
+      "event": "modification",
+      "actor": "Anne Dubois",
+      "message": "Est couvre à responsable ont qualité.",
+      "durationMs": 302,
+      "correlationId": "45cb04b5c4232f08"
+    },
+    {
+      "ts": "2026-08-06T14:41:00Z",
+      "level": "WARN",
+      "event": "connexion",
+      "actor": "Line Durand",
+      "message": "Valide valide mesure la livraison conditions applique.",
+      "durationMs": 1282,
+      "correlationId": "f30d012dca384e1a"
+    },
+    {
+      "ts": "2026-08-03T06:09:00Z",
+      "level": "DEBUG",
+      "event": "erreur",
+      "actor": "Marie Johansson",
+      "message": "Conditions projet qualité sur suivi.",
+      "durationMs": 2020,
+      "correlationId": "9754e0d7ef6e08cc"
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "source": "transaction",
+  "host": "node-01",
+  "from": "2026-04-23T07:07:00Z",
+  "to": "2026-12-16T13:43:00Z",
+  "type": "log-transaction-es",
+  "lang": "es",
+  "entries": [
+    {
+      "ts": "2026-09-15T05:11:00Z",
+      "level": "INFO",
+      "event": "aviso",
+      "actor": "Elena Martínez",
+      "message": "De condiciones y en entrega a.",
+      "durationMs": 755,
+      "correlationId": "ddeacb5f977df7e1"
+    },
+    {
+      "ts": "2026-05-13T04:03:00Z",
+      "level": "DEBUG",
+      "event": "cambio",
+      "actor": "Sara Ramírez",
+      "message": "Cubre planificación seguimiento tienen.",
+      "durationMs": 464,
+      "correlationId": "34b1e017bb0956d6"
+    },
+    {
+      "ts": "2026-08-24T18:16:00Z",
+      "level": "INFO",
+      "event": "error",
+      "actor": "Eva Andersson",
+      "message": "La ellos estado condiciones incluido.",
+      "durationMs": 1083,
+      "correlationId": "dc41f7a5dc0f3779"
+    },
+    {
+      "ts": "2026-08-12T04:38:00Z",
+      "level": "WARN",
+      "event": "inicio de sesión",
+      "actor": "Oliverio Martínez",
+      "message": "Base base cubre aplica.",
+      "durationMs": 837,
+      "correlationId": "f97c4be08c2cd785"
+    },
+    {
+      "ts": "2026-05-27T23:18:00Z",
+      "level": "ERROR",
+      "event": "borrado",
+      "actor": "Ana Andersson",
+      "message": "Cubre sustituye la revisión condiciones de tienen responsable medida.",
+      "durationMs": 594,
+      "correlationId": "7303f7e8869ec6da"
+    },
+    {
+      "ts": "2026-11-23T20:17:00Z",
+      "level": "INFO",
+      "event": "aviso",
+      "actor": "Axel Flores",
+      "message": "Tienen responsable propuesta no calidad.",
+      "durationMs": 1303,
+      "correlationId": "c74a047554c7f20b"
+    },
+    {
+      "ts": "2026-07-22T13:06:00Z",
+      "level": "WARN",
+      "event": "error",
+      "actor": "Eva González",
+      "message": "Trabajo seguimiento excepción válido no calendario revisión incluido.",
+      "durationMs": 1761,
+      "correlationId": "53dc305a87d7bf92"
+    },
+    {
+      "ts": "2026-08-09T16:13:00Z",
+      "level": "WARN",
+      "event": "error",
+      "actor": "Lina López",
+      "message": "Incluido aplica trabajo tienen medida propuesta responsable válido un revisión.",
+      "durationMs": 1323,
+      "correlationId": "ee7890de480c2183"
+    },
+    {
+      "ts": "2026-09-03T22:45:00Z",
+      "level": "DEBUG",
+      "event": "cambio",
+      "actor": "Sara García",
+      "message": "La entrega informe a.",
+      "durationMs": 1080,
+      "correlationId": "842c912efd7bff13"
+    },
+    {
+      "ts": "2026-03-13T00:34:00Z",
+      "level": "INFO",
+      "event": "aviso",
+      "actor": "Elena Pérez",
+      "message": "Seguimiento medida a tratamiento en medida.",
+      "durationMs": 38,
+      "correlationId": "b610593ed7b97129"
+    },
+    {
+      "ts": "2026-05-09T21:14:00Z",
+      "level": "WARN",
+      "event": "reinicio",
+      "actor": "Lina García",
+      "message": "Recursos incluido entrega válido sobre entrega recursos para conciliación la.",
+      "durationMs": 1255,
+      "correlationId": "87fd4fcfe7ecfee8"
+    },
+    {
+      "ts": "2026-03-17T08:45:00Z",
+      "level": "INFO",
+      "event": "error",
+      "actor": "Erik Johansson",
+      "message": "Cubre con condiciones incluido revisión.",
+      "durationMs": 1477,
+      "correlationId": "82358852a5677838"
+    },
+    {
+      "ts": "2026-03-22T02:23:00Z",
+      "level": "WARN",
+      "event": "inicio de sesión",
+      "actor": "Carina Flores",
+      "message": "Sustituye y entrega y no con de el en recursos.",
+      "durationMs": 587,
+      "correlationId": "1de07b27981d4ba3"
+    },
+    {
+      "ts": "2026-12-12T13:13:00Z",
+      "level": "WARN",
+      "event": "inicio de sesión",
+      "actor": "Ana Sánchez",
+      "message": "Calendario un el responsable con informe entrega.",
+      "durationMs": 1886,
+      "correlationId": "36343cb0a160ba93"
+    },
+    {
+      "ts": "2026-02-22T23:01:00Z",
+      "level": "INFO",
+      "event": "reinicio",
+      "actor": "Oliverio Rodríguez",
+      "message": "Revisión como con en base proyecto válido.",
+      "durationMs": 1181,
+      "correlationId": "e1e0cf8899ce6196"
+    }
+  ]
+}

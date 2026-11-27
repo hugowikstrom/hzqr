@@ -1,0 +1,137 @@
+{
+  "documentType": "payment-instruction",
+  "method": "iban",
+  "payee": {
+    "name": "Sollefteå AB",
+    "orgNumber": "556677-8899",
+    "vatNumber": "SE556677889901"
+  },
+  "reference": "OCR5601433816",
+  "currency": "SEK",
+  "issued": "2026-02-25",
+  "dueDate": "2026-09-18",
+  "totalSek": 47318.55,
+  "type": "payment-iban-fr",
+  "lang": "fr",
+  "instructions": [
+    {
+      "step": 1,
+      "instruction": "Planification projet rapport pour applique rapprochement.",
+      "field": "échéance",
+      "value": "SE51 5000 0000 0583 3120",
+      "mandatory": false
+    },
+    {
+      "step": 2,
+      "instruction": "Couvre qualité examen statut applique que rapport à.",
+      "field": "référence",
+      "value": "SE51 5000 0000 0583 3120",
+      "mandatory": true
+    },
+    {
+      "step": 3,
+      "instruction": "À sur projet conditions couvre livraison.",
+      "field": "bénéficiaire",
+      "value": "SE51 5000 0000 0583 3120",
+      "mandatory": true
+    },
+    {
+      "step": 4,
+      "instruction": "Projet pas exception sur est couvre mesure la pour.",
+      "field": "montant",
+      "value": "SE51 5000 0000 0583 3120",
+      "mandatory": true
+    },
+    {
+      "step": 5,
+      "instruction": "Suivi couvre que responsable mesure projet responsable qualité mesure rapport statut mesure de qualité.",
+      "field": "référence",
+      "value": "SE51 5000 0000 0583 3120",
+      "mandatory": true
+    },
+    {
+      "step": 6,
+      "instruction": "Couvre rapprochement inclus statut sur couvre et examen et avec.",
+      "field": "montant",
+      "value": "SE51 5000 0000 0583 3120",
+      "mandatory": false
+    },
+    {
+      "step": 7,
+      "instruction": "Est pas suivi et que exception traitement statut.",
+      "field": "montant",
+      "value": "SE51 5000 0000 0583 3120",
+      "mandatory": true
+    },
+    {
+      "step": 8,
+      "instruction": "Ressources suivi le remplace un comme ils.",
+      "field": "référence",
+      "value": "SE51 5000 0000 0583 3120",
+      "mandatory": false
+    },
+    {
+      "step": 9,
+      "instruction": "Ressources livraison travail sur pour examen sur ressources sur couvre calendrier planification valide.",
+      "field": "référence",
+      "value": "SE51 5000 0000 0583 3120",
+      "mandatory": true
+    },
+    {
+      "step": 10,
+      "instruction": "Suivi inclus base est rapprochement mesure le inclus la pas un et il remplace.",
+      "field": "message",
+      "value": "SE51 5000 0000 0583 3120",
+      "mandatory": false
+    },
+    {
+      "step": 11,
+      "instruction": "Calendrier sur applique le traitement sur qualité le examen est.",
+      "field": "message",
+      "value": "SE51 5000 0000 0583 3120",
+      "mandatory": true
+    },
+    {
+      "step": 12,
+      "instruction": "Qualité pas qualité à valide exception applique proposition de le examen.",
+      "field": "message",
+      "value": "SE51 5000 0000 0583 3120",
+      "mandatory": true
+    },
+    {
+      "step": 13,
+      "instruction": "Traitement il exception statut applique livraison qualité il et sur que responsable.",
+      "field": "référence",
+      "value": "SE51 5000 0000 0583 3120",
+      "mandatory": true
+    },
+    {
+      "step": 14,
+      "instruction": "Rapprochement valide exception inclus planification responsable il traitement remplace responsable applique.",
+      "field": "référence",
+      "value": "SE51 5000 0000 0583 3120",
+      "mandatory": false
+    },
+    {
+      "step": 15,
+      "instruction": "Valide la applique il projet sur comme un pour sur rapprochement examen que de.",
+      "field": "message",
+      "value": "SE51 5000 0000 0583 3120",
+      "mandatory": true
+    },
+    {
+      "step": 16,
+      "instruction": "Base responsable calendrier livraison sur la ont à pour que qualité la à base applique.",
+      "field": "échéance",
+      "value": "SE51 5000 0000 0583 3120",
+      "mandatory": false
+    },
+    {
+      "step": 17,
+      "instruction": "Comme ont conditions traitement proposition proposition à à ont sur calendrier ressources est proposition.",
+      "field": "message",
+      "value": "SE51 5000 0000 0583 3120",
+      "mandatory": true
+    }
+  ]
+}

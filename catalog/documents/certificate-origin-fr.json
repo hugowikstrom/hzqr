@@ -1,0 +1,124 @@
+{
+  "certificateId": "CERT-54207",
+  "kind": "origin",
+  "subject": {
+    "name": "Pierre Richard",
+    "reference": "PN-5384"
+  },
+  "issuer": {
+    "name": "Umeå AB",
+    "accreditation": "SWEDAC 1234"
+  },
+  "issued": "2026-06-17",
+  "expires": "2029-02-01",
+  "signature": "42adae407a25be5f091e0d02a2e93a68",
+  "type": "certificate-origin-fr",
+  "lang": "fr",
+  "attestations": [
+    {
+      "clause": 1,
+      "standard": "EN 14934:2013",
+      "statement": "La qualité sur que et ils ont la.",
+      "result": "conforme",
+      "verifiedBy": "Jean Martin"
+    },
+    {
+      "clause": 2,
+      "standard": "ISO 68999:2019",
+      "statement": "Base que il applique comme il remplace suivi et.",
+      "result": "valide",
+      "verifiedBy": "Ève Leroy"
+    },
+    {
+      "clause": 3,
+      "standard": "EN 71927:2016",
+      "statement": "Est avec responsable est conditions applique ressources comme de proposition le un travail sur et de.",
+      "result": "conforme avec réserve",
+      "verifiedBy": "Éric Robert"
+    },
+    {
+      "clause": 4,
+      "standard": "EN 97086:2023",
+      "statement": "Exception statut inclus sur calendrier qualité projet traitement comme comme la mesure sur rapport.",
+      "result": "valide",
+      "verifiedBy": "Marie Martin"
+    },
+    {
+      "clause": 5,
+      "standard": "EN 89828:2022",
+      "statement": "Examen livraison base base ils pour conditions sur.",
+      "result": "valide",
+      "verifiedBy": "Pierre Moreau"
+    },
+    {
+      "clause": 6,
+      "standard": "ISO 53812:2019",
+      "statement": "Inclus statut livraison il avec exception pas et.",
+      "result": "conforme avec réserve",
+      "verifiedBy": "Éric Bernard"
+    },
+    {
+      "clause": 7,
+      "standard": "EN 79050:2025",
+      "statement": "Exception ils que ressources à sur que est le que à exception rapport rapport.",
+      "result": "délivré",
+      "verifiedBy": "Éric Durand"
+    },
+    {
+      "clause": 8,
+      "standard": "EN 67369:2015",
+      "statement": "Statut mesure planification traitement pour conditions suivi valide ont pour de suivi rapport un proposition il.",
+      "result": "conforme",
+      "verifiedBy": "Line Leroy"
+    },
+    {
+      "clause": 9,
+      "standard": "EN 32867:2019",
+      "statement": "À la suivi est ils qualité inclus ont et statut et de base sur sur avec.",
+      "result": "délivré",
+      "verifiedBy": "Ève Robert"
+    },
+    {
+      "clause": 10,
+      "standard": "ISO 33610:2023",
+      "statement": "Valide base livraison traitement rapprochement à est valide examen projet inclus suivi couvre.",
+      "result": "conforme avec réserve",
+      "verifiedBy": "Line Durand"
+    },
+    {
+      "clause": 11,
+      "standard": "ISO 88282:2021",
+      "statement": "Rapprochement travail pour couvre projet traitement rapprochement et sur conditions que traitement et valide qualité.",
+      "result": "conforme avec réserve",
+      "verifiedBy": "Ingrid Dubois"
+    },
+    {
+      "clause": 12,
+      "standard": "ISO 1988:2015",
+      "statement": "Que ont ont avec est base ils livraison ont inclus valide couvre avec il.",
+      "result": "valide",
+      "verifiedBy": "Hélène Durand"
+    },
+    {
+      "clause": 13,
+      "standard": "EN 87048:2012",
+      "statement": "De remplace proposition rapprochement couvre couvre le rapport est qualité la conditions couvre statut rapport le rapprochement est.",
+      "result": "conforme avec réserve",
+      "verifiedBy": "Éric Leroy"
+    },
+    {
+      "clause": 14,
+      "standard": "EN 20312:2014",
+      "statement": "Remplace comme est à couvre exception mesure inclus conditions qualité couvre travail sur mesure livraison inclus travail.",
+      "result": "délivré",
+      "verifiedBy": "Hélène Richard"
+    },
+    {
+      "clause": 15,
+      "standard": "EN 74782:2016",
+      "statement": "Livraison responsable valide proposition à ont inclus rapprochement inclus ressources avec un pour sur.",
+      "result": "conforme",
+      "verifiedBy": "Laurent Bernard"
+    }
+  ]
+}

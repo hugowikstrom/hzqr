@@ -1,0 +1,124 @@
+{
+  "certificateId": "CERT-54837",
+  "kind": "safety",
+  "subject": {
+    "name": "Eva Persson",
+    "reference": "PN-9364"
+  },
+  "issuer": {
+    "name": "Luleå AB",
+    "accreditation": "SWEDAC 1234"
+  },
+  "issued": "2026-06-06",
+  "expires": "2029-11-25",
+  "signature": "df63ed6458228b80b7e60a40a9cf949d",
+  "type": "certificate-safety-sv",
+  "lang": "sv",
+  "attestations": [
+    {
+      "clause": 1,
+      "standard": "EN 7104:2017",
+      "statement": "Om ingår de har kvalitet leverans undantag leverans.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Gustav Svensson"
+    },
+    {
+      "clause": 2,
+      "standard": "EN 29348:2016",
+      "statement": "Att omfattar ingår det rapport rapport giltig förvaring villkor villkor ansvarig de ingår av.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Gustav Gustafsson"
+    },
+    {
+      "clause": 3,
+      "standard": "EN 22918:2016",
+      "statement": "Den underlag en underlag avstämning leverans planering förvaring och arbete hantering.",
+      "result": "giltig",
+      "verifiedBy": "Axel Karlsson"
+    },
+    {
+      "clause": 4,
+      "standard": "EN 82528:2022",
+      "statement": "Granskning de som kvalitet rapport kvalitet förvaring på av med tidplan förvaring förslag ersätter tidplan villkor hantering.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Nils Eriksson"
+    },
+    {
+      "clause": 5,
+      "standard": "EN 46679:2026",
+      "statement": "Giltig inte resurser den giltig åtgärd och förvaring för ingår ansvarig den.",
+      "result": "behörighet",
+      "verifiedBy": "Elin Karlsson"
+    },
+    {
+      "clause": 6,
+      "standard": "EN 4616:2022",
+      "statement": "Ingår villkor ersätter planering på underlag av det.",
+      "result": "utfärdad",
+      "verifiedBy": "Sara Nilsson"
+    },
+    {
+      "clause": 7,
+      "standard": "ISO 62099:2026",
+      "statement": "Med som leverans projekt giltig är och att det granskning om.",
+      "result": "utfärdad",
+      "verifiedBy": "Anna Olsson"
+    },
+    {
+      "clause": 8,
+      "standard": "ISO 51705:2026",
+      "statement": "Arbete giltig för avstämning inte projekt för det ingår.",
+      "result": "behörighet",
+      "verifiedBy": "Lars Pettersson"
+    },
+    {
+      "clause": 9,
+      "standard": "EN 58006:2017",
+      "statement": "Inte arbete villkor planering ersätter resurser planering åtgärd rapport leverans planering ersätter åtgärd att om.",
+      "result": "utfärdad",
+      "verifiedBy": "Anna Olsson"
+    },
+    {
+      "clause": 10,
+      "standard": "ISO 11651:2020",
+      "statement": "Granskning är hantering förvaring hantering avstämning en av omfattar leverans för av kvalitet det med projekt med.",
+      "result": "utfärdad",
+      "verifiedBy": "Karin Larsson"
+    },
+    {
+      "clause": 11,
+      "standard": "ISO 88123:2012",
+      "statement": "Underlag för har som resurser för underlag planering ersätter för giltig uppföljning.",
+      "result": "behörighet",
+      "verifiedBy": "Nils Gustafsson"
+    },
+    {
+      "clause": 12,
+      "standard": "EN 26238:2016",
+      "statement": "Ansvarig omfattar för giltig ansvarig med planering kvalitet på hantering.",
+      "result": "godkänd",
+      "verifiedBy": "Elin Eriksson"
+    },
+    {
+      "clause": 13,
+      "standard": "ISO 62587:2024",
+      "statement": "Projekt gäller av ansvarig om av det åtgärd leverans till.",
+      "result": "giltig",
+      "verifiedBy": "Axel Eriksson"
+    },
+    {
+      "clause": 14,
+      "standard": "ISO 93080:2015",
+      "statement": "Som hantering ersätter gäller gäller av de det en.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Maria Johansson"
+    },
+    {
+      "clause": 15,
+      "standard": "ISO 5058:2022",
+      "statement": "Är gäller omfattar den ansvarig villkor av planering ansvarig som.",
+      "result": "behörighet",
+      "verifiedBy": "Olof Johansson"
+    }
+  ]
+}

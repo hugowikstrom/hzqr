@@ -1,0 +1,137 @@
+{
+  "documentType": "payment-instruction",
+  "method": "card",
+  "payee": {
+    "name": "Umeå AB",
+    "orgNumber": "556677-8899",
+    "vatNumber": "SE556677889901"
+  },
+  "reference": "OCR9441685630",
+  "currency": "SEK",
+  "issued": "2026-08-16",
+  "dueDate": "2026-09-12",
+  "totalSek": 37937.54,
+  "type": "payment-card-fr",
+  "lang": "fr",
+  "instructions": [
+    {
+      "step": 1,
+      "instruction": "Ont le de planification que il rapport applique conditions applique examen.",
+      "field": "bénéficiaire",
+      "value": "**** **** **** 5825",
+      "mandatory": false
+    },
+    {
+      "step": 2,
+      "instruction": "Remplace rapprochement de de proposition planification remplace comme.",
+      "field": "message",
+      "value": "**** **** **** 5825",
+      "mandatory": true
+    },
+    {
+      "step": 3,
+      "instruction": "Proposition livraison que rapport responsable projet couvre.",
+      "field": "montant",
+      "value": "**** **** **** 5825",
+      "mandatory": false
+    },
+    {
+      "step": 4,
+      "instruction": "La que ont le sur comme un sur ont avec.",
+      "field": "montant",
+      "value": "**** **** **** 5825",
+      "mandatory": true
+    },
+    {
+      "step": 5,
+      "instruction": "Est statut responsable le ils il qualité il le qualité examen que statut.",
+      "field": "message",
+      "value": "**** **** **** 5825",
+      "mandatory": true
+    },
+    {
+      "step": 6,
+      "instruction": "Couvre à planification le pas pas rapprochement couvre rapprochement comme.",
+      "field": "message",
+      "value": "**** **** **** 5825",
+      "mandatory": true
+    },
+    {
+      "step": 7,
+      "instruction": "Proposition le comme conditions rapprochement ressources de livraison qualité la avec.",
+      "field": "bénéficiaire",
+      "value": "**** **** **** 5825",
+      "mandatory": true
+    },
+    {
+      "step": 8,
+      "instruction": "Ont sur est et inclus traitement il couvre inclus sur livraison ont sur traitement.",
+      "field": "bénéficiaire",
+      "value": "**** **** **** 5825",
+      "mandatory": true
+    },
+    {
+      "step": 9,
+      "instruction": "Ils traitement proposition sur base inclus rapprochement sur ont projet inclus travail.",
+      "field": "montant",
+      "value": "**** **** **** 5825",
+      "mandatory": false
+    },
+    {
+      "step": 10,
+      "instruction": "Qualité projet conditions exception proposition examen sur conditions applique rapport applique avec exception traitement proposition que.",
+      "field": "message",
+      "value": "**** **** **** 5825",
+      "mandatory": true
+    },
+    {
+      "step": 11,
+      "instruction": "Valide il examen exception suivi il ont valide suivi avec il responsable calendrier.",
+      "field": "référence",
+      "value": "**** **** **** 5825",
+      "mandatory": false
+    },
+    {
+      "step": 12,
+      "instruction": "Traitement pour avec base ressources projet à remplace un couvre inclus valide.",
+      "field": "référence",
+      "value": "**** **** **** 5825",
+      "mandatory": true
+    },
+    {
+      "step": 13,
+      "instruction": "Statut rapport valide comme livraison projet rapprochement il examen à pas proposition il pas livraison qualité.",
+      "field": "message",
+      "value": "**** **** **** 5825",
+      "mandatory": true
+    },
+    {
+      "step": 14,
+      "instruction": "Ils qualité mesure base exception sur est pas qualité rapport.",
+      "field": "message",
+      "value": "**** **** **** 5825",
+      "mandatory": true
+    },
+    {
+      "step": 15,
+      "instruction": "Conditions et exception ressources proposition conditions rapport sur calendrier base valide base.",
+      "field": "montant",
+      "value": "**** **** **** 5825",
+      "mandatory": true
+    },
+    {
+      "step": 16,
+      "instruction": "Applique remplace est avec suivi sur base.",
+      "field": "bénéficiaire",
+      "value": "**** **** **** 5825",
+      "mandatory": true
+    },
+    {
+      "step": 17,
+      "instruction": "Applique base pour à valide calendrier exception conditions de planification.",
+      "field": "montant",
+      "value": "**** **** **** 5825",
+      "mandatory": true
+    }
+  ]
+}

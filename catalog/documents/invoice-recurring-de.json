@@ -1,0 +1,202 @@
+{
+  "invoiceNumber": "INV-2026-7378",
+  "kind": "recurring",
+  "issued": "2026-08-06",
+  "due": "2026-06-25",
+  "seller": {
+    "name": "Sundsvall AB",
+    "orgNumber": "556677-8899",
+    "address": {
+      "street": "Neubrückenweg 16",
+      "city": "Härnösand"
+    }
+  },
+  "buyer": {
+    "name": "Johann Fischer",
+    "address": {
+      "street": "Brunnenhausstraße 17",
+      "city": "Härnösand"
+    }
+  },
+  "paymentTermsDays": 20,
+  "type": "invoice-recurring-de",
+  "lang": "de",
+  "lines": [
+    {
+      "line": 1,
+      "description": "Installation",
+      "quantity": 8,
+      "unitPriceSek": 1683.57,
+      "vatRate": 25,
+      "accountCode": 3394
+    },
+    {
+      "line": 2,
+      "description": "Lizenz",
+      "quantity": 40,
+      "unitPriceSek": 1250.95,
+      "vatRate": 12,
+      "accountCode": 3187
+    },
+    {
+      "line": 3,
+      "description": "Installation",
+      "quantity": 33,
+      "unitPriceSek": 1661.54,
+      "vatRate": 6,
+      "accountCode": 3868
+    },
+    {
+      "line": 4,
+      "description": "Installation",
+      "quantity": 36,
+      "unitPriceSek": 340.77,
+      "vatRate": 12,
+      "accountCode": 3335
+    },
+    {
+      "line": 5,
+      "description": "Installation",
+      "quantity": 37,
+      "unitPriceSek": 1052.69,
+      "vatRate": 12,
+      "accountCode": 3117
+    },
+    {
+      "line": 6,
+      "description": "Installation",
+      "quantity": 25,
+      "unitPriceSek": 1021.25,
+      "vatRate": 12,
+      "accountCode": 3892
+    },
+    {
+      "line": 7,
+      "description": "Support",
+      "quantity": 14,
+      "unitPriceSek": 528.23,
+      "vatRate": 25,
+      "accountCode": 3649
+    },
+    {
+      "line": 8,
+      "description": "Installation",
+      "quantity": 9,
+      "unitPriceSek": 655.77,
+      "vatRate": 12,
+      "accountCode": 3591
+    },
+    {
+      "line": 9,
+      "description": "Schulung",
+      "quantity": 1,
+      "unitPriceSek": 672.23,
+      "vatRate": 0,
+      "accountCode": 3278
+    },
+    {
+      "line": 10,
+      "description": "Support",
+      "quantity": 1,
+      "unitPriceSek": 301.58,
+      "vatRate": 12,
+      "accountCode": 3384
+    },
+    {
+      "line": 11,
+      "description": "Installation",
+      "quantity": 37,
+      "unitPriceSek": 1531.43,
+      "vatRate": 6,
+      "accountCode": 3695
+    },
+    {
+      "line": 12,
+      "description": "Installation",
+      "quantity": 34,
+      "unitPriceSek": 558.43,
+      "vatRate": 12,
+      "accountCode": 3658
+    },
+    {
+      "line": 13,
+      "description": "Lizenz",
+      "quantity": 36,
+      "unitPriceSek": 545.81,
+      "vatRate": 0,
+      "accountCode": 3030
+    },
+    {
+      "line": 14,
+      "description": "Installation",
+      "quantity": 18,
+      "unitPriceSek": 580.02,
+      "vatRate": 6,
+      "accountCode": 3604
+    },
+    {
+      "line": 15,
+      "description": "Lizenz",
+      "quantity": 1,
+      "unitPriceSek": 1547.98,
+      "vatRate": 12,
+      "accountCode": 3960
+    },
+    {
+      "line": 16,
+      "description": "Schulung",
+      "quantity": 11,
+      "unitPriceSek": 907.11,
+      "vatRate": 6,
+      "accountCode": 3800
+    },
+    {
+      "line": 17,
+      "description": "Schulung",
+      "quantity": 11,
+      "unitPriceSek": 795.12,
+      "vatRate": 12,
+      "accountCode": 3960
+    },
+    {
+      "line": 18,
+      "description": "Installation",
+      "quantity": 11,
+      "unitPriceSek": 1108.33,
+      "vatRate": 6,
+      "accountCode": 3594
+    },
+    {
+      "line": 19,
+      "description": "Beratungsstunden",
+      "quantity": 27,
+      "unitPriceSek": 1623.6,
+      "vatRate": 12,
+      "accountCode": 3567
+    },
+    {
+      "line": 20,
+      "description": "Beratungsstunden",
+      "quantity": 34,
+      "unitPriceSek": 264.3,
+      "vatRate": 6,
+      "accountCode": 3574
+    },
+    {
+      "line": 21,
+      "description": "Support",
+      "quantity": 23,
+      "unitPriceSek": 660.32,
+      "vatRate": 12,
+      "accountCode": 3431
+    },
+    {
+      "line": 22,
+      "description": "Lizenz",
+      "quantity": 21,
+      "unitPriceSek": 1598.9,
+      "vatRate": 25,
+      "accountCode": 3443
+    }
+  ]
+}

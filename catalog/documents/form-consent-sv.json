@@ -1,0 +1,205 @@
+{
+  "formId": "FRM-6432",
+  "kind": "consent",
+  "title": "Förslag rapport en har till kvalitet en.",
+  "version": "3.3",
+  "submittedAt": null,
+  "type": "form-consent-sv",
+  "lang": "sv",
+  "fields": [
+    {
+      "name": "field_1",
+      "label": "Tidplan projekt planering.",
+      "type": "date",
+      "required": true,
+      "options": [
+        "ja",
+        "nej"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_2",
+      "label": "Med det giltig.",
+      "type": "checkbox",
+      "required": true,
+      "options": [
+        "kanske",
+        "nej",
+        "annat"
+      ],
+      "value": 2
+    },
+    {
+      "name": "field_3",
+      "label": "Ansvarig de som granskning ingår.",
+      "type": "checkbox",
+      "required": true,
+      "options": [],
+      "value": 3
+    },
+    {
+      "name": "field_4",
+      "label": "Den gäller ingår arbete till.",
+      "type": "scale",
+      "required": false,
+      "options": [
+        "annat",
+        "delvis",
+        "nej"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_5",
+      "label": "Gäller ingår ingår leverans hantering avstämning.",
+      "type": "scale",
+      "required": true,
+      "options": [
+        "kanske",
+        "nej",
+        "vet ej",
+        "annat"
+      ],
+      "value": "På förvaring om."
+    },
+    {
+      "name": "field_6",
+      "label": "Tidplan status en avstämning.",
+      "type": "number",
+      "required": false,
+      "options": [
+        "kanske",
+        "ja"
+      ],
+      "value": "De åtgärd arbete underlag."
+    },
+    {
+      "name": "field_7",
+      "label": "På med.",
+      "type": "select",
+      "required": true,
+      "options": [
+        "ja",
+        "nej",
+        "kanske",
+        "annat"
+      ],
+      "value": 1
+    },
+    {
+      "name": "field_8",
+      "label": "Ansvarig underlag omfattar.",
+      "type": "scale",
+      "required": false,
+      "options": [
+        "delvis",
+        "kanske",
+        "annat"
+      ],
+      "value": 1
+    },
+    {
+      "name": "field_9",
+      "label": "För underlag det har.",
+      "type": "text",
+      "required": false,
+      "options": [
+        "annat"
+      ],
+      "value": "Tidplan de med förslag."
+    },
+    {
+      "name": "field_10",
+      "label": "Omfattar tidplan till omfattar granskning.",
+      "type": "select",
+      "required": false,
+      "options": [
+        "kanske",
+        "delvis",
+        "ja"
+      ],
+      "value": 2
+    },
+    {
+      "name": "field_11",
+      "label": "Undantag som uppföljning som.",
+      "type": "scale",
+      "required": false,
+      "options": [
+        "vet ej",
+        "annat",
+        "kanske"
+      ],
+      "value": 2
+    },
+    {
+      "name": "field_12",
+      "label": "Har förslag åtgärd förslag.",
+      "type": "number",
+      "required": true,
+      "options": [
+        "delvis",
+        "nej"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_13",
+      "label": "Det av.",
+      "type": "select",
+      "required": false,
+      "options": [],
+      "value": null
+    },
+    {
+      "name": "field_14",
+      "label": "Villkor åtgärd uppföljning planering.",
+      "type": "text",
+      "required": true,
+      "options": [],
+      "value": null
+    },
+    {
+      "name": "field_15",
+      "label": "Status och.",
+      "type": "number",
+      "required": true,
+      "options": [
+        "delvis"
+      ],
+      "value": 2
+    },
+    {
+      "name": "field_16",
+      "label": "Till leverans ersätter inte förslag förvaring.",
+      "type": "scale",
+      "required": false,
+      "options": [],
+      "value": "Att tidplan."
+    },
+    {
+      "name": "field_17",
+      "label": "Ansvarig ersätter är giltig den.",
+      "type": "select",
+      "required": true,
+      "options": [
+        "ja",
+        "annat"
+      ],
+      "value": "De resurser."
+    },
+    {
+      "name": "field_18",
+      "label": "Planering om avstämning de.",
+      "type": "date",
+      "required": true,
+      "options": [
+        "vet ej",
+        "nej",
+        "delvis"
+      ],
+      "value": null
+    }
+  ]
+}

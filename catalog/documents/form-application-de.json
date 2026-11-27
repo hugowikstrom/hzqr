@@ -1,0 +1,191 @@
+{
+  "formId": "FRM-9499",
+  "kind": "application",
+  "title": "Lieferung vorschlag bericht gültig vorschlag abstimmung enthalten.",
+  "version": "4.3",
+  "submittedAt": "2026-08-03T10:49:00Z",
+  "type": "form-application-de",
+  "lang": "de",
+  "fields": [
+    {
+      "name": "field_1",
+      "label": "Über maßnahme als.",
+      "type": "text",
+      "required": true,
+      "options": [
+        "ja",
+        "vielleicht",
+        "teilweise"
+      ],
+      "value": "Bedingungen bedingungen."
+    },
+    {
+      "name": "field_2",
+      "label": "Sie bericht grundlage gültig bedingungen lieferung.",
+      "type": "number",
+      "required": false,
+      "options": [
+        "ja",
+        "vielleicht",
+        "nein"
+      ],
+      "value": "Bedingungen für maßnahme lieferung."
+    },
+    {
+      "name": "field_3",
+      "label": "Projekt zu maßnahme maßnahme der umfasst.",
+      "type": "checkbox",
+      "required": true,
+      "options": [
+        "ja",
+        "teilweise",
+        "sonstiges"
+      ],
+      "value": "Prüfung haben umfasst."
+    },
+    {
+      "name": "field_4",
+      "label": "Grundlage ressourcen lieferung abstimmung.",
+      "type": "date",
+      "required": true,
+      "options": [
+        "weiß nicht",
+        "vielleicht",
+        "sonstiges",
+        "ja"
+      ],
+      "value": 2
+    },
+    {
+      "name": "field_5",
+      "label": "Bedingungen arbeit von.",
+      "type": "checkbox",
+      "required": true,
+      "options": [
+        "teilweise",
+        "sonstiges",
+        "vielleicht",
+        "nein"
+      ],
+      "value": "Bedingungen."
+    },
+    {
+      "name": "field_6",
+      "label": "Nachverfolgung zeitplan.",
+      "type": "select",
+      "required": false,
+      "options": [],
+      "value": 4
+    },
+    {
+      "name": "field_7",
+      "label": "Projekt und zeitplan lieferung ausnahme handhabung.",
+      "type": "scale",
+      "required": false,
+      "options": [
+        "sonstiges",
+        "vielleicht",
+        "teilweise"
+      ],
+      "value": "Der dass."
+    },
+    {
+      "name": "field_8",
+      "label": "Über lieferung prüfung bedingungen enthalten.",
+      "type": "text",
+      "required": false,
+      "options": [
+        "teilweise"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_9",
+      "label": "Gültig vorschlag zu bedingungen status.",
+      "type": "number",
+      "required": true,
+      "options": [
+        "vielleicht",
+        "nein",
+        "teilweise",
+        "sonstiges"
+      ],
+      "value": 5
+    },
+    {
+      "name": "field_10",
+      "label": "Haben sie.",
+      "type": "text",
+      "required": false,
+      "options": [
+        "weiß nicht"
+      ],
+      "value": 2
+    },
+    {
+      "name": "field_11",
+      "label": "Status verantwortlich planung zeitplan handhabung.",
+      "type": "text",
+      "required": true,
+      "options": [
+        "weiß nicht",
+        "ja",
+        "sonstiges"
+      ],
+      "value": 2
+    },
+    {
+      "name": "field_12",
+      "label": "Und status grundlage.",
+      "type": "number",
+      "required": true,
+      "options": [
+        "ja",
+        "teilweise"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_13",
+      "label": "Gültig prüfung vorschlag prüfung.",
+      "type": "scale",
+      "required": true,
+      "options": [
+        "sonstiges",
+        "ja",
+        "vielleicht"
+      ],
+      "value": 1
+    },
+    {
+      "name": "field_14",
+      "label": "Zu die nicht.",
+      "type": "number",
+      "required": false,
+      "options": [
+        "nein",
+        "weiß nicht",
+        "teilweise"
+      ],
+      "value": 3
+    },
+    {
+      "name": "field_15",
+      "label": "Gilt umfasst.",
+      "type": "number",
+      "required": true,
+      "options": [
+        "ja"
+      ],
+      "value": "Nachverfolgung handhabung sie ist."
+    },
+    {
+      "name": "field_16",
+      "label": "Mit lieferung gilt.",
+      "type": "date",
+      "required": true,
+      "options": [],
+      "value": null
+    }
+  ]
+}

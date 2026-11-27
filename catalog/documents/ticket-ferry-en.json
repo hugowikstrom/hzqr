@@ -1,0 +1,186 @@
+{
+  "ticketId": "TKT-543852",
+  "kind": "ferry",
+  "holder": {
+    "name": "Oliver Patterson",
+    "birthYear": 1965
+  },
+  "issued": "2026-08-07T18:01:00Z",
+  "validUntil": "2027-03-16T10:37:00Z",
+  "priceSek": 1820.36,
+  "transferable": true,
+  "type": "ticket-ferry-en",
+  "lang": "en",
+  "segments": [
+    {
+      "leg": 1,
+      "from": "Umea",
+      "to": "Harnosand",
+      "departure": "2026-03-12T10:26:00Z",
+      "arrival": "2026-06-17T04:57:00Z",
+      "seat": "7E",
+      "label": "Platform",
+      "gate": null
+    },
+    {
+      "leg": 2,
+      "from": "Lulea",
+      "to": "Ostersund",
+      "departure": "2026-10-04T09:55:00Z",
+      "arrival": "2026-03-23T07:34:00Z",
+      "seat": "27B",
+      "label": "Coach",
+      "gate": "A"
+    },
+    {
+      "leg": 3,
+      "from": "Umea",
+      "to": "Kramfors",
+      "departure": "2026-03-15T21:09:00Z",
+      "arrival": "2026-10-22T08:34:00Z",
+      "seat": "35E",
+      "label": "Departure",
+      "gate": "A"
+    },
+    {
+      "leg": 4,
+      "from": "Lulea",
+      "to": "Solleftea",
+      "departure": "2026-05-01T23:20:00Z",
+      "arrival": "2026-01-03T19:17:00Z",
+      "seat": "35D",
+      "label": "Platform",
+      "gate": "C"
+    },
+    {
+      "leg": 5,
+      "from": "Solleftea",
+      "to": "Harnosand",
+      "departure": "2026-05-12T03:48:00Z",
+      "arrival": "2026-04-20T04:53:00Z",
+      "seat": "40B",
+      "label": "Arrival",
+      "gate": "B"
+    },
+    {
+      "leg": 6,
+      "from": "Skelleftea",
+      "to": "Solleftea",
+      "departure": "2026-06-05T01:11:00Z",
+      "arrival": "2026-03-17T02:38:00Z",
+      "seat": "29E",
+      "label": "Departure",
+      "gate": "A"
+    },
+    {
+      "leg": 7,
+      "from": "Solleftea",
+      "to": "Harnosand",
+      "departure": "2026-03-14T01:12:00Z",
+      "arrival": "2026-09-12T16:32:00Z",
+      "seat": "22C",
+      "label": "Departure",
+      "gate": "A"
+    },
+    {
+      "leg": 8,
+      "from": "Lulea",
+      "to": "Umea",
+      "departure": "2026-02-26T22:59:00Z",
+      "arrival": "2026-10-02T08:15:00Z",
+      "seat": "28F",
+      "label": "Departure",
+      "gate": null
+    },
+    {
+      "leg": 9,
+      "from": "Solleftea",
+      "to": "Ostersund",
+      "departure": "2026-07-01T08:46:00Z",
+      "arrival": "2026-10-06T09:35:00Z",
+      "seat": "13A",
+      "label": "Seat",
+      "gate": null
+    },
+    {
+      "leg": 10,
+      "from": "Umea",
+      "to": "Lulea",
+      "departure": "2026-08-14T07:41:00Z",
+      "arrival": "2026-10-14T08:47:00Z",
+      "seat": "1F",
+      "label": "Seat",
+      "gate": "A"
+    },
+    {
+      "leg": 11,
+      "from": "Ornskoldsvik",
+      "to": "Harnosand",
+      "departure": "2026-04-03T20:38:00Z",
+      "arrival": "2026-05-13T14:12:00Z",
+      "seat": "4D",
+      "label": "Departure",
+      "gate": "A"
+    },
+    {
+      "leg": 12,
+      "from": "Kramfors",
+      "to": "Lulea",
+      "departure": "2026-12-04T12:58:00Z",
+      "arrival": "2026-09-09T12:57:00Z",
+      "seat": "36B",
+      "label": "Platform",
+      "gate": "B"
+    },
+    {
+      "leg": 13,
+      "from": "Ornskoldsvik",
+      "to": "Lulea",
+      "departure": "2026-01-10T23:44:00Z",
+      "arrival": "2026-01-03T16:15:00Z",
+      "seat": "39C",
+      "label": "Platform",
+      "gate": "C"
+    },
+    {
+      "leg": 14,
+      "from": "Umea",
+      "to": "Ornskoldsvik",
+      "departure": "2026-10-17T09:19:00Z",
+      "arrival": "2026-02-11T06:30:00Z",
+      "seat": "5C",
+      "label": "Boarding",
+      "gate": null
+    },
+    {
+      "leg": 15,
+      "from": "Kramfors",
+      "to": "Harnosand",
+      "departure": "2026-03-03T14:31:00Z",
+      "arrival": "2026-02-19T10:52:00Z",
+      "seat": "37C",
+      "label": "Arrival",
+      "gate": "B"
+    },
+    {
+      "leg": 16,
+      "from": "Lulea",
+      "to": "Ostersund",
+      "departure": "2026-04-07T15:18:00Z",
+      "arrival": "2026-07-04T16:34:00Z",
+      "seat": "27C",
+      "label": "Platform",
+      "gate": "C"
+    },
+    {
+      "leg": 17,
+      "from": "Skelleftea",
+      "to": "Ornskoldsvik",
+      "departure": "2026-01-26T11:21:00Z",
+      "arrival": "2026-11-01T11:16:00Z",
+      "seat": "23A",
+      "label": "Seat",
+      "gate": "B"
+    }
+  ]
+}

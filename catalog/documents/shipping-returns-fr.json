@@ -1,0 +1,181 @@
+{
+  "manifestId": "MAN-2026-7602",
+  "kind": "returns",
+  "vehicle": {
+    "registration": "BDH36",
+    "driver": "Jean Petit"
+  },
+  "departure": "2026-08-23T00:25:00Z",
+  "type": "shipping-returns-fr",
+  "lang": "fr",
+  "consignments": [
+    {
+      "waybill": "WB700000",
+      "receiver": {
+        "name": "Nicolas Bernard",
+        "street": "Grande Rue 8",
+        "city": "Östersund"
+      },
+      "packages": 8,
+      "weightKg": 202.7,
+      "service": "température dirigée",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700001",
+      "receiver": {
+        "name": "Karine Robert",
+        "street": "Grande Rue 61",
+        "city": "Skellefteå"
+      },
+      "packages": 7,
+      "weightKg": 207.4,
+      "service": "température dirigée",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700002",
+      "receiver": {
+        "name": "Karine Moreau",
+        "street": "Rue de la Baie 15",
+        "city": "Umeå"
+      },
+      "packages": 11,
+      "weightKg": 903.1,
+      "service": "palette",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700003",
+      "receiver": {
+        "name": "Anne Petit",
+        "street": "Rue du Chantier 28",
+        "city": "Kramfors"
+      },
+      "packages": 6,
+      "weightKg": 941.6,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700004",
+      "receiver": {
+        "name": "Laurent Johansson",
+        "street": "Rue du Pont Neuf 9",
+        "city": "Örnsköldsvik"
+      },
+      "packages": 8,
+      "weightKg": 717.5,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700005",
+      "receiver": {
+        "name": "Karine Richard",
+        "street": "Rue des Marchands 37",
+        "city": "Timrå"
+      },
+      "packages": 6,
+      "weightKg": 92.3,
+      "service": "marchandises dangereuses",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700006",
+      "receiver": {
+        "name": "Nicolas Richard",
+        "street": "Rue des Marchands 2",
+        "city": "Örnsköldsvik"
+      },
+      "packages": 7,
+      "weightKg": 511.0,
+      "service": "température dirigée",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700007",
+      "receiver": {
+        "name": "Karine Durand",
+        "street": "Rue du Pont Neuf 35",
+        "city": "Skellefteå"
+      },
+      "packages": 6,
+      "weightKg": 56.0,
+      "service": "palette",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700008",
+      "receiver": {
+        "name": "Karine Thomas",
+        "street": "Rue des Marchands 3",
+        "city": "Härnösand"
+      },
+      "packages": 8,
+      "weightKg": 285.8,
+      "service": "palette",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700009",
+      "receiver": {
+        "name": "Karine Robert",
+        "street": "Rue de la Baie 48",
+        "city": "Sollefteå"
+      },
+      "packages": 6,
+      "weightKg": 946.4,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700010",
+      "receiver": {
+        "name": "Hélène Martin",
+        "street": "Rue de la Fontaine 83",
+        "city": "Härnösand"
+      },
+      "packages": 8,
+      "weightKg": 72.4,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700011",
+      "receiver": {
+        "name": "Sara Durand",
+        "street": "Rue du Pont Neuf 27",
+        "city": "Örnsköldsvik"
+      },
+      "packages": 2,
+      "weightKg": 713.4,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700012",
+      "receiver": {
+        "name": "Anne Robert",
+        "street": "Rue du Chantier 59",
+        "city": "Sollefteå"
+      },
+      "packages": 11,
+      "weightKg": 924.7,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700013",
+      "receiver": {
+        "name": "Jean Moreau",
+        "street": "Rue du Pont Neuf 80",
+        "city": "Härnösand"
+      },
+      "packages": 12,
+      "weightKg": 885.5,
+      "service": "express",
+      "unCode": null
+    }
+  ]
+}

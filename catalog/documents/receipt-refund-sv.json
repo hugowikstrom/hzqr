@@ -1,0 +1,209 @@
+{
+  "receiptNumber": "KV-734433",
+  "type": "receipt-refund-sv",
+  "merchant": {
+    "name": "Skellefteå refund",
+    "orgNumber": "556677-8899",
+    "address": "Köpmangatan 43",
+    "city": "Härnösand"
+  },
+  "soldAt": "2026-11-15T22:22:00Z",
+  "cashier": "Erik Larsson",
+  "vatSummary": [
+    {
+      "rate": 25,
+      "vatSek": 395.73
+    },
+    {
+      "rate": 12,
+      "vatSek": 108.7
+    }
+  ],
+  "lang": "sv",
+  "lines": [
+    {
+      "line": 1,
+      "article": "Bröd",
+      "quantity": 6,
+      "unitPriceSek": 369.27,
+      "vatRate": 6,
+      "discountSek": 17.85
+    },
+    {
+      "line": 2,
+      "article": "Kaffe",
+      "quantity": 4,
+      "unitPriceSek": 569.84,
+      "vatRate": 25,
+      "discountSek": 16.95
+    },
+    {
+      "line": 3,
+      "article": "Bensin 95",
+      "quantity": 2,
+      "unitPriceSek": 121.42,
+      "vatRate": 6,
+      "discountSek": 10.65
+    },
+    {
+      "line": 4,
+      "article": "Bensin 95",
+      "quantity": 2,
+      "unitPriceSek": 448.79,
+      "vatRate": 6,
+      "discountSek": 6.78
+    },
+    {
+      "line": 5,
+      "article": "Ost",
+      "quantity": 3,
+      "unitPriceSek": 513.29,
+      "vatRate": 12,
+      "discountSek": 14.28
+    },
+    {
+      "line": 6,
+      "article": "P-avgift",
+      "quantity": 1,
+      "unitPriceSek": 219.72,
+      "vatRate": 25,
+      "discountSek": 15.48
+    },
+    {
+      "line": 7,
+      "article": "Ost",
+      "quantity": 2,
+      "unitPriceSek": 286.7,
+      "vatRate": 25,
+      "discountSek": 1.49
+    },
+    {
+      "line": 8,
+      "article": "Kaffe",
+      "quantity": 6,
+      "unitPriceSek": 379.16,
+      "vatRate": 6,
+      "discountSek": 16.41
+    },
+    {
+      "line": 9,
+      "article": "Kaffe",
+      "quantity": 1,
+      "unitPriceSek": 566.15,
+      "vatRate": 12,
+      "discountSek": 4.75
+    },
+    {
+      "line": 10,
+      "article": "Mjölk",
+      "quantity": 5,
+      "unitPriceSek": 588.73,
+      "vatRate": 6,
+      "discountSek": 17.36
+    },
+    {
+      "line": 11,
+      "article": "Bröd",
+      "quantity": 6,
+      "unitPriceSek": 349.98,
+      "vatRate": 25,
+      "discountSek": 17.24
+    },
+    {
+      "line": 12,
+      "article": "Bröd",
+      "quantity": 1,
+      "unitPriceSek": 169.07,
+      "vatRate": 25,
+      "discountSek": 19.94
+    },
+    {
+      "line": 13,
+      "article": "Ost",
+      "quantity": 4,
+      "unitPriceSek": 300.14,
+      "vatRate": 25,
+      "discountSek": 4.22
+    },
+    {
+      "line": 14,
+      "article": "Ost",
+      "quantity": 1,
+      "unitPriceSek": 143.85,
+      "vatRate": 12,
+      "discountSek": 12.54
+    },
+    {
+      "line": 15,
+      "article": "P-avgift",
+      "quantity": 6,
+      "unitPriceSek": 148.66,
+      "vatRate": 6,
+      "discountSek": 19.26
+    },
+    {
+      "line": 16,
+      "article": "Bröd",
+      "quantity": 6,
+      "unitPriceSek": 92.58,
+      "vatRate": 12,
+      "discountSek": 8.89
+    },
+    {
+      "line": 17,
+      "article": "Alvedon",
+      "quantity": 6,
+      "unitPriceSek": 118.77,
+      "vatRate": 12,
+      "discountSek": 19.97
+    },
+    {
+      "line": 18,
+      "article": "Kaffe",
+      "quantity": 5,
+      "unitPriceSek": 301.45,
+      "vatRate": 6,
+      "discountSek": 6.94
+    },
+    {
+      "line": 19,
+      "article": "Bensin 95",
+      "quantity": 1,
+      "unitPriceSek": 72.15,
+      "vatRate": 6,
+      "discountSek": 6.28
+    },
+    {
+      "line": 20,
+      "article": "P-avgift",
+      "quantity": 5,
+      "unitPriceSek": 49.73,
+      "vatRate": 12,
+      "discountSek": 17.68
+    },
+    {
+      "line": 21,
+      "article": "Mjölk",
+      "quantity": 1,
+      "unitPriceSek": 547.52,
+      "vatRate": 12,
+      "discountSek": 17.69
+    },
+    {
+      "line": 22,
+      "article": "Bröd",
+      "quantity": 3,
+      "unitPriceSek": 623.27,
+      "vatRate": 25,
+      "discountSek": 4.67
+    },
+    {
+      "line": 23,
+      "article": "Alvedon",
+      "quantity": 3,
+      "unitPriceSek": 255.28,
+      "vatRate": 25,
+      "discountSek": 4.97
+    }
+  ]
+}

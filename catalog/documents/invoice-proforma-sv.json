@@ -1,0 +1,202 @@
+{
+  "invoiceNumber": "INV-2026-7011",
+  "kind": "proforma",
+  "issued": "2026-11-27",
+  "due": "2026-12-19",
+  "seller": {
+    "name": "Timrå AB",
+    "orgNumber": "556677-8899",
+    "address": {
+      "street": "Storgatan 73",
+      "city": "Härnösand"
+    }
+  },
+  "buyer": {
+    "name": "Sara Johansson",
+    "address": {
+      "street": "Nattviksgatan 58",
+      "city": "Härnösand"
+    }
+  },
+  "paymentTermsDays": 20,
+  "type": "invoice-proforma-sv",
+  "lang": "sv",
+  "lines": [
+    {
+      "line": 1,
+      "description": "Support",
+      "quantity": 6,
+      "unitPriceSek": 1086.0,
+      "vatRate": 12,
+      "accountCode": 3045
+    },
+    {
+      "line": 2,
+      "description": "Support",
+      "quantity": 7,
+      "unitPriceSek": 842.45,
+      "vatRate": 25,
+      "accountCode": 3147
+    },
+    {
+      "line": 3,
+      "description": "Installation",
+      "quantity": 13,
+      "unitPriceSek": 720.44,
+      "vatRate": 0,
+      "accountCode": 3113
+    },
+    {
+      "line": 4,
+      "description": "Support",
+      "quantity": 18,
+      "unitPriceSek": 852.35,
+      "vatRate": 6,
+      "accountCode": 3210
+    },
+    {
+      "line": 5,
+      "description": "Utbildning",
+      "quantity": 30,
+      "unitPriceSek": 804.94,
+      "vatRate": 25,
+      "accountCode": 3829
+    },
+    {
+      "line": 6,
+      "description": "Konsulttimmar",
+      "quantity": 12,
+      "unitPriceSek": 623.41,
+      "vatRate": 25,
+      "accountCode": 3528
+    },
+    {
+      "line": 7,
+      "description": "Support",
+      "quantity": 13,
+      "unitPriceSek": 1653.53,
+      "vatRate": 25,
+      "accountCode": 3466
+    },
+    {
+      "line": 8,
+      "description": "Installation",
+      "quantity": 14,
+      "unitPriceSek": 349.8,
+      "vatRate": 12,
+      "accountCode": 3202
+    },
+    {
+      "line": 9,
+      "description": "Support",
+      "quantity": 30,
+      "unitPriceSek": 1532.84,
+      "vatRate": 0,
+      "accountCode": 3037
+    },
+    {
+      "line": 10,
+      "description": "Utbildning",
+      "quantity": 21,
+      "unitPriceSek": 1509.61,
+      "vatRate": 25,
+      "accountCode": 3473
+    },
+    {
+      "line": 11,
+      "description": "Support",
+      "quantity": 12,
+      "unitPriceSek": 326.07,
+      "vatRate": 25,
+      "accountCode": 3176
+    },
+    {
+      "line": 12,
+      "description": "Utbildning",
+      "quantity": 8,
+      "unitPriceSek": 1259.28,
+      "vatRate": 25,
+      "accountCode": 3810
+    },
+    {
+      "line": 13,
+      "description": "Licens",
+      "quantity": 28,
+      "unitPriceSek": 1622.29,
+      "vatRate": 6,
+      "accountCode": 3337
+    },
+    {
+      "line": 14,
+      "description": "Installation",
+      "quantity": 2,
+      "unitPriceSek": 1548.53,
+      "vatRate": 0,
+      "accountCode": 3989
+    },
+    {
+      "line": 15,
+      "description": "Installation",
+      "quantity": 18,
+      "unitPriceSek": 849.24,
+      "vatRate": 0,
+      "accountCode": 3956
+    },
+    {
+      "line": 16,
+      "description": "Support",
+      "quantity": 27,
+      "unitPriceSek": 1363.07,
+      "vatRate": 0,
+      "accountCode": 3698
+    },
+    {
+      "line": 17,
+      "description": "Installation",
+      "quantity": 37,
+      "unitPriceSek": 1391.31,
+      "vatRate": 25,
+      "accountCode": 3923
+    },
+    {
+      "line": 18,
+      "description": "Utbildning",
+      "quantity": 9,
+      "unitPriceSek": 306.77,
+      "vatRate": 6,
+      "accountCode": 3511
+    },
+    {
+      "line": 19,
+      "description": "Installation",
+      "quantity": 28,
+      "unitPriceSek": 806.65,
+      "vatRate": 25,
+      "accountCode": 3333
+    },
+    {
+      "line": 20,
+      "description": "Konsulttimmar",
+      "quantity": 17,
+      "unitPriceSek": 715.23,
+      "vatRate": 25,
+      "accountCode": 3444
+    },
+    {
+      "line": 21,
+      "description": "Installation",
+      "quantity": 6,
+      "unitPriceSek": 608.04,
+      "vatRate": 0,
+      "accountCode": 3432
+    },
+    {
+      "line": 22,
+      "description": "Installation",
+      "quantity": 19,
+      "unitPriceSek": 314.48,
+      "vatRate": 0,
+      "accountCode": 3107
+    }
+  ]
+}

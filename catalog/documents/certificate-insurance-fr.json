@@ -1,0 +1,131 @@
+{
+  "certificateId": "CERT-21403",
+  "kind": "insurance",
+  "subject": {
+    "name": "Sara Richard",
+    "reference": "PN-2929"
+  },
+  "issuer": {
+    "name": "Skellefteå AB",
+    "accreditation": "SWEDAC 1234"
+  },
+  "issued": "2026-02-03",
+  "expires": "2029-03-25",
+  "signature": "aae0105603d0769d5807189c0efb1e47",
+  "type": "certificate-insurance-fr",
+  "lang": "fr",
+  "attestations": [
+    {
+      "clause": 1,
+      "standard": "ISO 97139:2025",
+      "statement": "Remplace statut exception pour que comme le sur sur base travail.",
+      "result": "délivré",
+      "verifiedBy": "Hélène Andersson"
+    },
+    {
+      "clause": 2,
+      "standard": "EN 44669:2012",
+      "statement": "Conditions travail sur livraison inclus que projet mesure de sur responsable un il et.",
+      "result": "délivré",
+      "verifiedBy": "Karine Robert"
+    },
+    {
+      "clause": 3,
+      "standard": "ISO 29291:2026",
+      "statement": "Rapprochement de avec conditions couvre et pas le base qualité sur et ressources.",
+      "result": "valide",
+      "verifiedBy": "Line Durand"
+    },
+    {
+      "clause": 4,
+      "standard": "EN 41776:2023",
+      "statement": "Le que rapprochement mesure avec un est projet.",
+      "result": "habilitation",
+      "verifiedBy": "Olivier Richard"
+    },
+    {
+      "clause": 5,
+      "standard": "EN 71460:2013",
+      "statement": "Est couvre il travail couvre ont un ressources suivi comme.",
+      "result": "valide",
+      "verifiedBy": "Pierre Andersson"
+    },
+    {
+      "clause": 6,
+      "standard": "ISO 96250:2023",
+      "statement": "Sur un calendrier à livraison est exception remplace.",
+      "result": "conforme",
+      "verifiedBy": "Axel Thomas"
+    },
+    {
+      "clause": 7,
+      "standard": "ISO 63368:2025",
+      "statement": "Pour exception conditions à mesure rapport examen base.",
+      "result": "conforme",
+      "verifiedBy": "Karine Petit"
+    },
+    {
+      "clause": 8,
+      "standard": "ISO 31516:2012",
+      "statement": "Ont conditions pas valide suivi rapport conditions applique.",
+      "result": "conforme",
+      "verifiedBy": "Jean Dubois"
+    },
+    {
+      "clause": 9,
+      "standard": "EN 19730:2022",
+      "statement": "Calendrier sur ils la rapport suivi la comme.",
+      "result": "valide",
+      "verifiedBy": "Éric Johansson"
+    },
+    {
+      "clause": 10,
+      "standard": "EN 47776:2015",
+      "statement": "Qualité valide traitement est ressources calendrier rapport calendrier exception inclus il.",
+      "result": "valide",
+      "verifiedBy": "Axel Andersson"
+    },
+    {
+      "clause": 11,
+      "standard": "EN 75893:2020",
+      "statement": "Proposition travail et rapprochement pour statut responsable base projet examen.",
+      "result": "conforme avec réserve",
+      "verifiedBy": "Axel Richard"
+    },
+    {
+      "clause": 12,
+      "standard": "EN 64988:2024",
+      "statement": "Examen qualité rapport conditions que base proposition examen statut inclus conditions inclus pour qualité livraison base.",
+      "result": "conforme",
+      "verifiedBy": "Ingrid Leroy"
+    },
+    {
+      "clause": 13,
+      "standard": "EN 52749:2026",
+      "statement": "Mesure rapprochement applique traitement projet qualité calendrier inclus planification ressources sur un proposition le examen calendrier projet comme.",
+      "result": "habilitation",
+      "verifiedBy": "Hélène Andersson"
+    },
+    {
+      "clause": 14,
+      "standard": "ISO 94175:2023",
+      "statement": "Travail avec calendrier traitement sur inclus examen suivi.",
+      "result": "valide",
+      "verifiedBy": "Axel Johansson"
+    },
+    {
+      "clause": 15,
+      "standard": "ISO 27450:2016",
+      "statement": "Inclus livraison valide applique travail travail proposition et couvre travail rapport et.",
+      "result": "délivré",
+      "verifiedBy": "Olivier Johansson"
+    },
+    {
+      "clause": 16,
+      "standard": "EN 53140:2026",
+      "statement": "Couvre inclus examen un il conditions que mesure suivi comme sur statut un calendrier est la valide.",
+      "result": "conforme",
+      "verifiedBy": "Marie Thomas"
+    }
+  ]
+}

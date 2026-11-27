@@ -1,0 +1,209 @@
+{
+  "receiptNumber": "KV-697029",
+  "type": "receipt-restaurant-fr",
+  "merchant": {
+    "name": "Luleå restaurant",
+    "orgNumber": "556677-8899",
+    "address": "Rue du Chantier 90",
+    "city": "Umeå"
+  },
+  "soldAt": "2026-04-10T06:57:00Z",
+  "cashier": "Éric Dubois",
+  "vatSummary": [
+    {
+      "rate": 25,
+      "vatSek": 45.37
+    },
+    {
+      "rate": 12,
+      "vatSek": 98.99
+    }
+  ],
+  "lang": "fr",
+  "lines": [
+    {
+      "line": 1,
+      "article": "Fromage",
+      "quantity": 5,
+      "unitPriceSek": 511.91,
+      "vatRate": 6,
+      "discountSek": 11.95
+    },
+    {
+      "line": 2,
+      "article": "Lait",
+      "quantity": 4,
+      "unitPriceSek": 317.41,
+      "vatRate": 6,
+      "discountSek": 15.86
+    },
+    {
+      "line": 3,
+      "article": "Essence 95",
+      "quantity": 4,
+      "unitPriceSek": 24.28,
+      "vatRate": 12,
+      "discountSek": 13.4
+    },
+    {
+      "line": 4,
+      "article": "Pain",
+      "quantity": 2,
+      "unitPriceSek": 646.2,
+      "vatRate": 12,
+      "discountSek": 1.24
+    },
+    {
+      "line": 5,
+      "article": "Essence 95",
+      "quantity": 6,
+      "unitPriceSek": 327.35,
+      "vatRate": 25,
+      "discountSek": 2.28
+    },
+    {
+      "line": 6,
+      "article": "Stationnement",
+      "quantity": 2,
+      "unitPriceSek": 144.18,
+      "vatRate": 12,
+      "discountSek": 4.55
+    },
+    {
+      "line": 7,
+      "article": "Pain",
+      "quantity": 3,
+      "unitPriceSek": 500.05,
+      "vatRate": 25,
+      "discountSek": 4.84
+    },
+    {
+      "line": 8,
+      "article": "Pain",
+      "quantity": 1,
+      "unitPriceSek": 310.69,
+      "vatRate": 25,
+      "discountSek": 3.49
+    },
+    {
+      "line": 9,
+      "article": "Lait",
+      "quantity": 3,
+      "unitPriceSek": 115.41,
+      "vatRate": 6,
+      "discountSek": 1.04
+    },
+    {
+      "line": 10,
+      "article": "Fromage",
+      "quantity": 4,
+      "unitPriceSek": 570.25,
+      "vatRate": 6,
+      "discountSek": 8.34
+    },
+    {
+      "line": 11,
+      "article": "Fromage",
+      "quantity": 1,
+      "unitPriceSek": 426.17,
+      "vatRate": 6,
+      "discountSek": 16.65
+    },
+    {
+      "line": 12,
+      "article": "Café",
+      "quantity": 1,
+      "unitPriceSek": 549.6,
+      "vatRate": 12,
+      "discountSek": 8.25
+    },
+    {
+      "line": 13,
+      "article": "Café",
+      "quantity": 2,
+      "unitPriceSek": 234.36,
+      "vatRate": 25,
+      "discountSek": 17.01
+    },
+    {
+      "line": 14,
+      "article": "Lait",
+      "quantity": 3,
+      "unitPriceSek": 461.7,
+      "vatRate": 12,
+      "discountSek": 11.74
+    },
+    {
+      "line": 15,
+      "article": "Café",
+      "quantity": 4,
+      "unitPriceSek": 339.93,
+      "vatRate": 12,
+      "discountSek": 6.0
+    },
+    {
+      "line": 16,
+      "article": "Stationnement",
+      "quantity": 5,
+      "unitPriceSek": 321.3,
+      "vatRate": 25,
+      "discountSek": 18.65
+    },
+    {
+      "line": 17,
+      "article": "Paracétamol",
+      "quantity": 6,
+      "unitPriceSek": 5.18,
+      "vatRate": 6,
+      "discountSek": 6.64
+    },
+    {
+      "line": 18,
+      "article": "Paracétamol",
+      "quantity": 6,
+      "unitPriceSek": 290.1,
+      "vatRate": 6,
+      "discountSek": 1.94
+    },
+    {
+      "line": 19,
+      "article": "Stationnement",
+      "quantity": 5,
+      "unitPriceSek": 60.4,
+      "vatRate": 25,
+      "discountSek": 8.33
+    },
+    {
+      "line": 20,
+      "article": "Café",
+      "quantity": 3,
+      "unitPriceSek": 537.38,
+      "vatRate": 12,
+      "discountSek": 11.35
+    },
+    {
+      "line": 21,
+      "article": "Fromage",
+      "quantity": 4,
+      "unitPriceSek": 257.73,
+      "vatRate": 25,
+      "discountSek": 5.58
+    },
+    {
+      "line": 22,
+      "article": "Pain",
+      "quantity": 1,
+      "unitPriceSek": 79.73,
+      "vatRate": 25,
+      "discountSek": 13.63
+    },
+    {
+      "line": 23,
+      "article": "Stationnement",
+      "quantity": 1,
+      "unitPriceSek": 508.87,
+      "vatRate": 25,
+      "discountSek": 2.44
+    }
+  ]
+}

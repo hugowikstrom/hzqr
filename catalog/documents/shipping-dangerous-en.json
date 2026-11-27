@@ -1,0 +1,181 @@
+{
+  "manifestId": "MAN-2026-2261",
+  "kind": "dangerous",
+  "vehicle": {
+    "registration": "AEG87",
+    "driver": "Neil Lindgren"
+  },
+  "departure": "2026-12-22T13:55:00Z",
+  "type": "shipping-dangerous-en",
+  "lang": "en",
+  "consignments": [
+    {
+      "waybill": "WB700000",
+      "receiver": {
+        "name": "Peter Johnson",
+        "street": "Merchant Street 37",
+        "city": "Solleftea"
+      },
+      "packages": 12,
+      "weightKg": 204.5,
+      "service": "pallet",
+      "unCode": "UN3161"
+    },
+    {
+      "waybill": "WB700001",
+      "receiver": {
+        "name": "Axel Johnson",
+        "street": "Castle Street 41",
+        "city": "Ostersund"
+      },
+      "packages": 5,
+      "weightKg": 926.5,
+      "service": "temperature controlled",
+      "unCode": "UN2791"
+    },
+    {
+      "waybill": "WB700002",
+      "receiver": {
+        "name": "Oliver Johnson",
+        "street": "High Street 31",
+        "city": "Timra"
+      },
+      "packages": 5,
+      "weightKg": 186.7,
+      "service": "pallet",
+      "unCode": "UN2316"
+    },
+    {
+      "waybill": "WB700003",
+      "receiver": {
+        "name": "Axel Lindgren",
+        "street": "Nightbay Road 49",
+        "city": "Kramfors"
+      },
+      "packages": 7,
+      "weightKg": 691.0,
+      "service": "temperature controlled",
+      "unCode": "UN1822"
+    },
+    {
+      "waybill": "WB700004",
+      "receiver": {
+        "name": "Peter Patterson",
+        "street": "Shipyard Street 24",
+        "city": "Sundsvall"
+      },
+      "packages": 5,
+      "weightKg": 535.7,
+      "service": "dangerous goods",
+      "unCode": "UN1533"
+    },
+    {
+      "waybill": "WB700005",
+      "receiver": {
+        "name": "Sarah Swanson",
+        "street": "Castle Street 21",
+        "city": "Timra"
+      },
+      "packages": 8,
+      "weightKg": 467.5,
+      "service": "pallet",
+      "unCode": "UN1616"
+    },
+    {
+      "waybill": "WB700006",
+      "receiver": {
+        "name": "Neil Gustafson",
+        "street": "High Street 82",
+        "city": "Ornskoldsvik"
+      },
+      "packages": 10,
+      "weightKg": 117.7,
+      "service": "dangerous goods",
+      "unCode": "UN1582"
+    },
+    {
+      "waybill": "WB700007",
+      "receiver": {
+        "name": "Anna Lindgren",
+        "street": "New Bridge Road 80",
+        "city": "Skelleftea"
+      },
+      "packages": 6,
+      "weightKg": 922.9,
+      "service": "express",
+      "unCode": "UN2566"
+    },
+    {
+      "waybill": "WB700008",
+      "receiver": {
+        "name": "Peter Larson",
+        "street": "New Bridge Road 35",
+        "city": "Ostersund"
+      },
+      "packages": 11,
+      "weightKg": 340.1,
+      "service": "standard",
+      "unCode": "UN1241"
+    },
+    {
+      "waybill": "WB700009",
+      "receiver": {
+        "name": "Linda Erickson",
+        "street": "Shipyard Street 40",
+        "city": "Timra"
+      },
+      "packages": 12,
+      "weightKg": 932.1,
+      "service": "express",
+      "unCode": "UN2826"
+    },
+    {
+      "waybill": "WB700010",
+      "receiver": {
+        "name": "Oliver Erickson",
+        "street": "High Street 25",
+        "city": "Skelleftea"
+      },
+      "packages": 3,
+      "weightKg": 884.1,
+      "service": "temperature controlled",
+      "unCode": "UN2360"
+    },
+    {
+      "waybill": "WB700011",
+      "receiver": {
+        "name": "Mary Olson",
+        "street": "High Street 74",
+        "city": "Solleftea"
+      },
+      "packages": 10,
+      "weightKg": 696.7,
+      "service": "pallet",
+      "unCode": "UN3461"
+    },
+    {
+      "waybill": "WB700012",
+      "receiver": {
+        "name": "Linda Peterson",
+        "street": "Castle Street 50",
+        "city": "Ostersund"
+      },
+      "packages": 11,
+      "weightKg": 735.0,
+      "service": "temperature controlled",
+      "unCode": "UN1854"
+    },
+    {
+      "waybill": "WB700013",
+      "receiver": {
+        "name": "Anna Lindgren",
+        "street": "Nightbay Road 74",
+        "city": "Sundsvall"
+      },
+      "packages": 4,
+      "weightKg": 106.5,
+      "service": "standard",
+      "unCode": "UN2645"
+    }
+  ]
+}

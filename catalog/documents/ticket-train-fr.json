@@ -1,0 +1,186 @@
+{
+  "ticketId": "TKT-181843",
+  "kind": "train",
+  "holder": {
+    "name": "Éric Dubois",
+    "birthYear": 1976
+  },
+  "issued": "2026-09-07T04:00:00Z",
+  "validUntil": "2027-08-02T06:08:00Z",
+  "priceSek": 1141.86,
+  "transferable": false,
+  "type": "ticket-train-fr",
+  "lang": "fr",
+  "segments": [
+    {
+      "leg": 1,
+      "from": "Sollefteå",
+      "to": "Östersund",
+      "departure": "2026-01-17T13:10:00Z",
+      "arrival": "2026-07-21T07:05:00Z",
+      "seat": "6E",
+      "label": "Arrivée",
+      "gate": "B"
+    },
+    {
+      "leg": 2,
+      "from": "Kramfors",
+      "to": "Härnösand",
+      "departure": "2026-01-20T01:50:00Z",
+      "arrival": "2026-12-06T10:47:00Z",
+      "seat": "26C",
+      "label": "Voiture",
+      "gate": "A"
+    },
+    {
+      "leg": 3,
+      "from": "Luleå",
+      "to": "Umeå",
+      "departure": "2026-09-14T06:00:00Z",
+      "arrival": "2026-10-22T04:40:00Z",
+      "seat": "34C",
+      "label": "Arrivée",
+      "gate": "A"
+    },
+    {
+      "leg": 4,
+      "from": "Timrå",
+      "to": "Östersund",
+      "departure": "2026-10-16T02:33:00Z",
+      "arrival": "2026-02-28T09:44:00Z",
+      "seat": "30E",
+      "label": "Arrivée",
+      "gate": "B"
+    },
+    {
+      "leg": 5,
+      "from": "Sollefteå",
+      "to": "Sundsvall",
+      "departure": "2026-09-27T16:05:00Z",
+      "arrival": "2026-10-11T21:28:00Z",
+      "seat": "30F",
+      "label": "Départ",
+      "gate": "C"
+    },
+    {
+      "leg": 6,
+      "from": "Luleå",
+      "to": "Skellefteå",
+      "departure": "2026-06-16T12:16:00Z",
+      "arrival": "2026-03-03T08:57:00Z",
+      "seat": "28D",
+      "label": "Place",
+      "gate": "A"
+    },
+    {
+      "leg": 7,
+      "from": "Timrå",
+      "to": "Örnsköldsvik",
+      "departure": "2026-07-09T05:52:00Z",
+      "arrival": "2026-06-28T16:13:00Z",
+      "seat": "19C",
+      "label": "Départ",
+      "gate": null
+    },
+    {
+      "leg": 8,
+      "from": "Sundsvall",
+      "to": "Sollefteå",
+      "departure": "2026-01-04T20:18:00Z",
+      "arrival": "2026-06-01T05:20:00Z",
+      "seat": "3A",
+      "label": "Quai",
+      "gate": "A"
+    },
+    {
+      "leg": 9,
+      "from": "Umeå",
+      "to": "Skellefteå",
+      "departure": "2026-02-20T20:47:00Z",
+      "arrival": "2026-01-01T08:10:00Z",
+      "seat": "41C",
+      "label": "Quai",
+      "gate": "B"
+    },
+    {
+      "leg": 10,
+      "from": "Luleå",
+      "to": "Härnösand",
+      "departure": "2026-03-22T08:51:00Z",
+      "arrival": "2026-11-08T22:05:00Z",
+      "seat": "32D",
+      "label": "Embarquement",
+      "gate": "A"
+    },
+    {
+      "leg": 11,
+      "from": "Luleå",
+      "to": "Skellefteå",
+      "departure": "2026-06-10T01:14:00Z",
+      "arrival": "2026-10-01T18:11:00Z",
+      "seat": "15C",
+      "label": "Voiture",
+      "gate": "B"
+    },
+    {
+      "leg": 12,
+      "from": "Härnösand",
+      "to": "Östersund",
+      "departure": "2026-09-11T08:04:00Z",
+      "arrival": "2026-08-20T05:24:00Z",
+      "seat": "16B",
+      "label": "Arrivée",
+      "gate": "C"
+    },
+    {
+      "leg": 13,
+      "from": "Härnösand",
+      "to": "Luleå",
+      "departure": "2026-07-01T10:21:00Z",
+      "arrival": "2026-02-12T03:17:00Z",
+      "seat": "3A",
+      "label": "Quai",
+      "gate": "A"
+    },
+    {
+      "leg": 14,
+      "from": "Timrå",
+      "to": "Kramfors",
+      "departure": "2026-11-25T01:42:00Z",
+      "arrival": "2026-02-14T20:26:00Z",
+      "seat": "8B",
+      "label": "Départ",
+      "gate": "C"
+    },
+    {
+      "leg": 15,
+      "from": "Sundsvall",
+      "to": "Östersund",
+      "departure": "2026-10-03T03:25:00Z",
+      "arrival": "2026-04-28T10:27:00Z",
+      "seat": "1F",
+      "label": "Arrivée",
+      "gate": null
+    },
+    {
+      "leg": 16,
+      "from": "Luleå",
+      "to": "Kramfors",
+      "departure": "2026-08-19T08:09:00Z",
+      "arrival": "2026-11-06T11:34:00Z",
+      "seat": "6D",
+      "label": "Voiture",
+      "gate": "B"
+    },
+    {
+      "leg": 17,
+      "from": "Örnsköldsvik",
+      "to": "Östersund",
+      "departure": "2026-08-22T07:09:00Z",
+      "arrival": "2026-06-28T17:13:00Z",
+      "seat": "7D",
+      "label": "Place",
+      "gate": "A"
+    }
+  ]
+}

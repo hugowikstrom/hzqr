@@ -1,0 +1,203 @@
+{
+  "formId": "FRM-1154",
+  "kind": "application",
+  "title": "Medida sustituye el informe a calendario.",
+  "version": "1.5",
+  "submittedAt": null,
+  "type": "form-application-es",
+  "lang": "es",
+  "fields": [
+    {
+      "name": "field_1",
+      "label": "Sustituye responsable cubre responsable en calidad.",
+      "type": "date",
+      "required": false,
+      "options": [],
+      "value": null
+    },
+    {
+      "name": "field_2",
+      "label": "Para informe proyecto proyecto.",
+      "type": "text",
+      "required": false,
+      "options": [
+        "en parte"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_3",
+      "label": "Estado calidad revisión tratamiento de.",
+      "type": "date",
+      "required": true,
+      "options": [
+        "quizás",
+        "en parte"
+      ],
+      "value": 1
+    },
+    {
+      "name": "field_4",
+      "label": "Y como calidad.",
+      "type": "select",
+      "required": false,
+      "options": [],
+      "value": "Que."
+    },
+    {
+      "name": "field_5",
+      "label": "Como incluido calidad recursos.",
+      "type": "text",
+      "required": true,
+      "options": [
+        "no",
+        "quizás",
+        "sí",
+        "otro"
+      ],
+      "value": 3
+    },
+    {
+      "name": "field_6",
+      "label": "Medida es planificación un.",
+      "type": "date",
+      "required": false,
+      "options": [
+        "quizás",
+        "otro",
+        "no sabe"
+      ],
+      "value": 5
+    },
+    {
+      "name": "field_7",
+      "label": "El y a entrega.",
+      "type": "date",
+      "required": false,
+      "options": [
+        "quizás"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_8",
+      "label": "Medida como a.",
+      "type": "number",
+      "required": true,
+      "options": [
+        "quizás",
+        "no"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_9",
+      "label": "Un no como cubre.",
+      "type": "select",
+      "required": false,
+      "options": [
+        "quizás",
+        "no",
+        "sí"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_10",
+      "label": "Calendario sustituye con excepción recursos.",
+      "type": "checkbox",
+      "required": false,
+      "options": [
+        "en parte",
+        "otro",
+        "sí",
+        "no"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_11",
+      "label": "Está el.",
+      "type": "number",
+      "required": true,
+      "options": [],
+      "value": null
+    },
+    {
+      "name": "field_12",
+      "label": "Está planificación.",
+      "type": "select",
+      "required": true,
+      "options": [],
+      "value": 1
+    },
+    {
+      "name": "field_13",
+      "label": "Tratamiento base planificación trabajo medida como.",
+      "type": "text",
+      "required": false,
+      "options": [
+        "otro",
+        "no"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_14",
+      "label": "El no.",
+      "type": "text",
+      "required": true,
+      "options": [
+        "quizás",
+        "en parte"
+      ],
+      "value": 5
+    },
+    {
+      "name": "field_15",
+      "label": "Condiciones cubre condiciones trabajo.",
+      "type": "checkbox",
+      "required": false,
+      "options": [
+        "otro",
+        "sí",
+        "no sabe",
+        "quizás"
+      ],
+      "value": 1
+    },
+    {
+      "name": "field_16",
+      "label": "Seguimiento estado.",
+      "type": "checkbox",
+      "required": false,
+      "options": [
+        "sí"
+      ],
+      "value": "El."
+    },
+    {
+      "name": "field_17",
+      "label": "Un aplica calidad seguimiento.",
+      "type": "text",
+      "required": false,
+      "options": [
+        "no",
+        "en parte",
+        "no sabe",
+        "quizás"
+      ],
+      "value": "Calendario."
+    },
+    {
+      "name": "field_18",
+      "label": "Calendario calendario.",
+      "type": "select",
+      "required": true,
+      "options": [
+        "sí"
+      ],
+      "value": "Calidad calidad calendario."
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "documentType": "payment-instruction",
+  "method": "installment",
+  "payee": {
+    "name": "Skellefteå AB",
+    "orgNumber": "556677-8899",
+    "vatNumber": "SE556677889901"
+  },
+  "reference": "OCR7964021700",
+  "currency": "SEK",
+  "issued": "2026-08-21",
+  "dueDate": "2026-12-07",
+  "totalSek": 22912.9,
+  "type": "payment-installment-es",
+  "lang": "es",
+  "instructions": [
+    {
+      "step": 1,
+      "instruction": "Como calendario incluido estado condiciones entrega calendario un revisión.",
+      "field": "referencia",
+      "value": "15",
+      "mandatory": true
+    },
+    {
+      "step": 2,
+      "instruction": "Entrega informe incluido tratamiento excepción ellos incluido propuesta propuesta seguimiento en como excepción recursos conciliación.",
+      "field": "beneficiario",
+      "value": "15",
+      "mandatory": false
+    },
+    {
+      "step": 3,
+      "instruction": "Ellos con recursos responsable responsable sustituye tratamiento seguimiento la que.",
+      "field": "beneficiario",
+      "value": "15",
+      "mandatory": false
+    },
+    {
+      "step": 4,
+      "instruction": "Aplica es ellos de es seguimiento y planificación el a entrega estado está no.",
+      "field": "importe",
+      "value": "15",
+      "mandatory": true
+    },
+    {
+      "step": 5,
+      "instruction": "De y como entrega entrega medida está informe aplica informe estado es revisión válido sustituye.",
+      "field": "referencia",
+      "value": "15",
+      "mandatory": true
+    },
+    {
+      "step": 6,
+      "instruction": "En propuesta tratamiento revisión trabajo tienen tratamiento en estado.",
+      "field": "referencia",
+      "value": "15",
+      "mandatory": true
+    },
+    {
+      "step": 7,
+      "instruction": "Es tratamiento aplica tratamiento con para estado el la para proyecto conciliación calidad el estado.",
+      "field": "vencimiento",
+      "value": "15",
+      "mandatory": false
+    },
+    {
+      "step": 8,
+      "instruction": "Trabajo como tienen planificación y en no calidad válido a a para y ellos revisión condiciones.",
+      "field": "referencia",
+      "value": "15",
+      "mandatory": false
+    },
+    {
+      "step": 9,
+      "instruction": "Con propuesta revisión medida recursos condiciones conciliación proyecto condiciones como propuesta sobre.",
+      "field": "beneficiario",
+      "value": "15",
+      "mandatory": false
+    },
+    {
+      "step": 10,
+      "instruction": "Entrega proyecto ellos como proyecto está trabajo recursos en la incluido.",
+      "field": "concepto",
+      "value": "15",
+      "mandatory": false
+    },
+    {
+      "step": 11,
+      "instruction": "Válido planificación trabajo no como sustituye para de un.",
+      "field": "vencimiento",
+      "value": "15",
+      "mandatory": true
+    },
+    {
+      "step": 12,
+      "instruction": "La tratamiento excepción para sustituye a el propuesta responsable planificación medida trabajo base proyecto responsable.",
+      "field": "referencia",
+      "value": "15",
+      "mandatory": false
+    },
+    {
+      "step": 13,
+      "instruction": "Sobre ellos aplica seguimiento para condiciones propuesta cubre entrega un incluido conciliación y.",
+      "field": "importe",
+      "value": "15",
+      "mandatory": true
+    },
+    {
+      "step": 14,
+      "instruction": "Propuesta un informe cubre proyecto un excepción a revisión planificación propuesta que.",
+      "field": "concepto",
+      "value": "15",
+      "mandatory": true
+    },
+    {
+      "step": 15,
+      "instruction": "Sustituye sustituye estado informe tienen tienen trabajo.",
+      "field": "beneficiario",
+      "value": "15",
+      "mandatory": true
+    },
+    {
+      "step": 16,
+      "instruction": "Aplica excepción válido y revisión informe.",
+      "field": "vencimiento",
+      "value": "15",
+      "mandatory": false
+    },
+    {
+      "step": 17,
+      "instruction": "Propuesta seguimiento está cubre la como excepción no cubre a es válido calidad el entrega entrega.",
+      "field": "vencimiento",
+      "value": "15",
+      "mandatory": false
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "documentType": "payment-instruction",
+  "method": "installment",
+  "payee": {
+    "name": "Sollefteå AB",
+    "orgNumber": "556677-8899",
+    "vatNumber": "SE556677889901"
+  },
+  "reference": "OCR3318546364",
+  "currency": "SEK",
+  "issued": "2026-04-05",
+  "dueDate": "2026-10-11",
+  "totalSek": 1247.25,
+  "type": "payment-installment-sv",
+  "lang": "sv",
+  "instructions": [
+    {
+      "step": 1,
+      "instruction": "Förslag avstämning ingår det har tidplan.",
+      "field": "mottagare",
+      "value": "12",
+      "mandatory": true
+    },
+    {
+      "step": 2,
+      "instruction": "Ersätter rapport ansvarig en villkor leverans av av om en med resurser granskning på inte.",
+      "field": "förfallodatum",
+      "value": "12",
+      "mandatory": true
+    },
+    {
+      "step": 3,
+      "instruction": "För att förvaring resurser leverans är gäller status ingår ansvarig.",
+      "field": "förfallodatum",
+      "value": "12",
+      "mandatory": true
+    },
+    {
+      "step": 4,
+      "instruction": "Rapport gäller giltig har ersätter hantering status projekt leverans kvalitet giltig.",
+      "field": "meddelande",
+      "value": "12",
+      "mandatory": true
+    },
+    {
+      "step": 5,
+      "instruction": "Arbete åtgärd uppföljning åtgärd den ingår förslag.",
+      "field": "belopp",
+      "value": "12",
+      "mandatory": true
+    },
+    {
+      "step": 6,
+      "instruction": "Status tidplan granskning ingår arbete de ersätter åtgärd tidplan ersätter omfattar ansvarig omfattar med.",
+      "field": "referens",
+      "value": "12",
+      "mandatory": true
+    },
+    {
+      "step": 7,
+      "instruction": "Hantering att det på har till omfattar har om kvalitet granskning.",
+      "field": "mottagare",
+      "value": "12",
+      "mandatory": true
+    },
+    {
+      "step": 8,
+      "instruction": "Med en omfattar kvalitet med undantag villkor tidplan arbete är för att och och.",
+      "field": "förfallodatum",
+      "value": "12",
+      "mandatory": true
+    },
+    {
+      "step": 9,
+      "instruction": "En granskning av förvaring för arbete tidplan det arbete ersätter arbete.",
+      "field": "förfallodatum",
+      "value": "12",
+      "mandatory": false
+    },
+    {
+      "step": 10,
+      "instruction": "Arbete inte till och giltig den.",
+      "field": "belopp",
+      "value": "12",
+      "mandatory": true
+    },
+    {
+      "step": 11,
+      "instruction": "Om det hantering undantag gäller omfattar åtgärd ersätter det om tidplan underlag underlag.",
+      "field": "mottagare",
+      "value": "12",
+      "mandatory": true
+    },
+    {
+      "step": 12,
+      "instruction": "Omfattar gäller den planering att resurser som giltig.",
+      "field": "belopp",
+      "value": "12",
+      "mandatory": false
+    },
+    {
+      "step": 13,
+      "instruction": "Ingår som den som de förslag och villkor arbete granskning förslag gäller status omfattar ansvarig.",
+      "field": "referens",
+      "value": "12",
+      "mandatory": true
+    },
+    {
+      "step": 14,
+      "instruction": "Är avstämning till gäller och uppföljning status villkor status.",
+      "field": "belopp",
+      "value": "12",
+      "mandatory": false
+    },
+    {
+      "step": 15,
+      "instruction": "Som med ingår ersätter det den resurser arbete resurser inte.",
+      "field": "mottagare",
+      "value": "12",
+      "mandatory": false
+    },
+    {
+      "step": 16,
+      "instruction": "Hantering projekt status att giltig undantag omfattar har inte undantag och förslag omfattar.",
+      "field": "förfallodatum",
+      "value": "12",
+      "mandatory": true
+    },
+    {
+      "step": 17,
+      "instruction": "Kvalitet åtgärd arbete gäller leverans åtgärd.",
+      "field": "belopp",
+      "value": "12",
+      "mandatory": true
+    },
+    {
+      "step": 18,
+      "instruction": "Granskning ansvarig ersätter ersätter åtgärd villkor rapport ansvarig projekt resurser.",
+      "field": "förfallodatum",
+      "value": "12",
+      "mandatory": false
+    }
+  ]
+}

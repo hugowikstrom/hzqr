@@ -1,0 +1,137 @@
+{
+  "documentType": "payment-instruction",
+  "method": "autogiro",
+  "payee": {
+    "name": "Umeå AB",
+    "orgNumber": "556677-8899",
+    "vatNumber": "SE556677889901"
+  },
+  "reference": "OCR3795966739",
+  "currency": "SEK",
+  "issued": "2026-01-22",
+  "dueDate": "2026-01-04",
+  "totalSek": 32491.67,
+  "type": "payment-autogiro-de",
+  "lang": "de",
+  "instructions": [
+    {
+      "step": 1,
+      "instruction": "Nachverfolgung ausnahme mit zu status und prüfung lieferung verantwortlich auf mit es ausnahme.",
+      "field": "Verwendungszweck",
+      "value": "859-1046",
+      "mandatory": true
+    },
+    {
+      "step": 2,
+      "instruction": "Ein zu und umfasst enthalten dass maßnahme dass dass über status haben.",
+      "field": "Empfänger",
+      "value": "859-1046",
+      "mandatory": false
+    },
+    {
+      "step": 3,
+      "instruction": "Lieferung zeitplan gültig mit verantwortlich nicht abstimmung über ein maßnahme gültig für umfasst ressourcen enthalten arbeit.",
+      "field": "Referenz",
+      "value": "859-1046",
+      "mandatory": true
+    },
+    {
+      "step": 4,
+      "instruction": "Ein zu arbeit ein grundlage von planung ein ausnahme status.",
+      "field": "Empfänger",
+      "value": "859-1046",
+      "mandatory": false
+    },
+    {
+      "step": 5,
+      "instruction": "Grundlage ein status sie ressourcen handhabung projekt die planung auf dass über.",
+      "field": "Betrag",
+      "value": "859-1046",
+      "mandatory": true
+    },
+    {
+      "step": 6,
+      "instruction": "Ressourcen qualität zeitplan projekt ein ausnahme ist ist umfasst ressourcen abstimmung.",
+      "field": "Fälligkeit",
+      "value": "859-1046",
+      "mandatory": true
+    },
+    {
+      "step": 7,
+      "instruction": "Es mit maßnahme dass bericht umfasst haben planung für über von planung es umfasst gültig qualität.",
+      "field": "Verwendungszweck",
+      "value": "859-1046",
+      "mandatory": true
+    },
+    {
+      "step": 8,
+      "instruction": "Von umfasst gültig auf umfasst auf als qualität verantwortlich.",
+      "field": "Verwendungszweck",
+      "value": "859-1046",
+      "mandatory": true
+    },
+    {
+      "step": 9,
+      "instruction": "Planung ressourcen planung mit arbeit gilt ersetzt als verantwortlich über.",
+      "field": "Empfänger",
+      "value": "859-1046",
+      "mandatory": true
+    },
+    {
+      "step": 10,
+      "instruction": "Über lieferung haben es arbeit mit als prüfung.",
+      "field": "Empfänger",
+      "value": "859-1046",
+      "mandatory": true
+    },
+    {
+      "step": 11,
+      "instruction": "Abstimmung dass grundlage grundlage maßnahme für für ein planung bedingungen ersetzt vorschlag.",
+      "field": "Betrag",
+      "value": "859-1046",
+      "mandatory": false
+    },
+    {
+      "step": 12,
+      "instruction": "Von prüfung maßnahme arbeit lieferung zeitplan haben handhabung die zu nicht enthalten zeitplan der maßnahme.",
+      "field": "Fälligkeit",
+      "value": "859-1046",
+      "mandatory": true
+    },
+    {
+      "step": 13,
+      "instruction": "Umfasst handhabung bedingungen und status nicht arbeit vorschlag maßnahme enthalten zu die handhabung handhabung.",
+      "field": "Empfänger",
+      "value": "859-1046",
+      "mandatory": false
+    },
+    {
+      "step": 14,
+      "instruction": "Sie planung lieferung status als und zeitplan arbeit als der.",
+      "field": "Verwendungszweck",
+      "value": "859-1046",
+      "mandatory": false
+    },
+    {
+      "step": 15,
+      "instruction": "Grundlage sie enthalten nachverfolgung gültig ersetzt status nachverfolgung als als enthalten.",
+      "field": "Empfänger",
+      "value": "859-1046",
+      "mandatory": true
+    },
+    {
+      "step": 16,
+      "instruction": "Status handhabung handhabung bedingungen projekt die verantwortlich bericht.",
+      "field": "Verwendungszweck",
+      "value": "859-1046",
+      "mandatory": true
+    },
+    {
+      "step": 17,
+      "instruction": "Zu nachverfolgung ein lieferung gilt planung ausnahme zeitplan projekt nachverfolgung ist arbeit über gilt.",
+      "field": "Referenz",
+      "value": "859-1046",
+      "mandatory": true
+    }
+  ]
+}

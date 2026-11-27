@@ -1,0 +1,200 @@
+{
+  "formId": "FRM-8550",
+  "kind": "incident",
+  "title": "Zu handhabung haben umfasst vorschlag.",
+  "version": "5.7",
+  "submittedAt": "2026-12-17T02:16:00Z",
+  "type": "form-incident-de",
+  "lang": "de",
+  "fields": [
+    {
+      "name": "field_1",
+      "label": "Gültig für ressourcen.",
+      "type": "select",
+      "required": true,
+      "options": [
+        "weiß nicht",
+        "vielleicht"
+      ],
+      "value": "Ressourcen nachverfolgung ressourcen von."
+    },
+    {
+      "name": "field_2",
+      "label": "Ein qualität verantwortlich.",
+      "type": "scale",
+      "required": false,
+      "options": [
+        "ja"
+      ],
+      "value": "Vorschlag auf bericht qualität."
+    },
+    {
+      "name": "field_3",
+      "label": "Umfasst grundlage prüfung über enthalten sie.",
+      "type": "text",
+      "required": false,
+      "options": [],
+      "value": 5
+    },
+    {
+      "name": "field_4",
+      "label": "Gültig als verantwortlich grundlage maßnahme über.",
+      "type": "date",
+      "required": true,
+      "options": [
+        "ja",
+        "weiß nicht",
+        "teilweise",
+        "vielleicht"
+      ],
+      "value": "Zeitplan grundlage umfasst nicht."
+    },
+    {
+      "name": "field_5",
+      "label": "Nachverfolgung ausnahme von gilt abstimmung.",
+      "type": "date",
+      "required": true,
+      "options": [
+        "weiß nicht",
+        "nein",
+        "teilweise",
+        "ja"
+      ],
+      "value": 4
+    },
+    {
+      "name": "field_6",
+      "label": "Zeitplan umfasst abstimmung haben grundlage.",
+      "type": "checkbox",
+      "required": true,
+      "options": [
+        "vielleicht",
+        "nein",
+        "ja"
+      ],
+      "value": "Ressourcen gilt die arbeit."
+    },
+    {
+      "name": "field_7",
+      "label": "Grundlage zeitplan sie und.",
+      "type": "text",
+      "required": true,
+      "options": [
+        "teilweise",
+        "vielleicht"
+      ],
+      "value": "Sie."
+    },
+    {
+      "name": "field_8",
+      "label": "Und abstimmung.",
+      "type": "scale",
+      "required": true,
+      "options": [
+        "vielleicht",
+        "weiß nicht",
+        "nein"
+      ],
+      "value": 5
+    },
+    {
+      "name": "field_9",
+      "label": "Bedingungen ersetzt projekt nachverfolgung sie.",
+      "type": "checkbox",
+      "required": false,
+      "options": [
+        "nein",
+        "weiß nicht",
+        "ja",
+        "sonstiges"
+      ],
+      "value": "Qualität vorschlag."
+    },
+    {
+      "name": "field_10",
+      "label": "Ist ist verantwortlich status.",
+      "type": "date",
+      "required": false,
+      "options": [
+        "teilweise",
+        "sonstiges",
+        "vielleicht",
+        "ja"
+      ],
+      "value": 1
+    },
+    {
+      "name": "field_11",
+      "label": "Prüfung abstimmung.",
+      "type": "checkbox",
+      "required": false,
+      "options": [
+        "vielleicht",
+        "ja"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_12",
+      "label": "Sie umfasst.",
+      "type": "number",
+      "required": true,
+      "options": [],
+      "value": null
+    },
+    {
+      "name": "field_13",
+      "label": "Lieferung vorschlag arbeit abstimmung bericht.",
+      "type": "date",
+      "required": true,
+      "options": [],
+      "value": null
+    },
+    {
+      "name": "field_14",
+      "label": "Für arbeit status.",
+      "type": "text",
+      "required": false,
+      "options": [
+        "vielleicht",
+        "sonstiges"
+      ],
+      "value": 5
+    },
+    {
+      "name": "field_15",
+      "label": "Dass enthalten qualität ersetzt qualität.",
+      "type": "scale",
+      "required": false,
+      "options": [
+        "nein"
+      ],
+      "value": "Nicht von die."
+    },
+    {
+      "name": "field_16",
+      "label": "Maßnahme bericht verantwortlich gültig.",
+      "type": "number",
+      "required": true,
+      "options": [
+        "ja",
+        "weiß nicht",
+        "vielleicht"
+      ],
+      "value": 5
+    },
+    {
+      "name": "field_17",
+      "label": "Mit grundlage und.",
+      "type": "number",
+      "required": false,
+      "options": [
+        "weiß nicht",
+        "teilweise",
+        "vielleicht",
+        "nein"
+      ],
+      "value": 1
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "listName": "customer",
+  "owner": "Ellen Swanson",
+  "updated": "2026-02-13",
+  "type": "contact-customer-en",
+  "lang": "en",
+  "contacts": [
+    {
+      "id": 2000,
+      "name": "Axel Carlson",
+      "role": "Finance",
+      "email": "user0@example.en",
+      "phone": "+4673-901 49 54",
+      "city": "Solleftea",
+      "preferred": true
+    },
+    {
+      "id": 2001,
+      "name": "Oliver Lindgren",
+      "role": "Support",
+      "email": "user1@example.en",
+      "phone": "+4675-484 46 54",
+      "city": "Sundsvall",
+      "preferred": true
+    },
+    {
+      "id": 2002,
+      "name": "Axel Erickson",
+      "role": "Support",
+      "email": "user2@example.en",
+      "phone": "+4672-731 70 96",
+      "city": "Ornskoldsvik",
+      "preferred": false
+    },
+    {
+      "id": 2003,
+      "name": "Oliver Anderson",
+      "role": "On call",
+      "email": "user3@example.en",
+      "phone": "+4674-333 19 46",
+      "city": "Ornskoldsvik",
+      "preferred": true
+    },
+    {
+      "id": 2004,
+      "name": "Peter Peterson",
+      "role": "On call",
+      "email": "user4@example.en",
+      "phone": "+4675-731 76 12",
+      "city": "Sundsvall",
+      "preferred": true
+    },
+    {
+      "id": 2005,
+      "name": "Eve Carlson",
+      "role": "On call",
+      "email": "user5@example.en",
+      "phone": "+4673-831 26 90",
+      "city": "Timra",
+      "preferred": true
+    },
+    {
+      "id": 2006,
+      "name": "Lawrence Patterson",
+      "role": "Support",
+      "email": "user6@example.en",
+      "phone": "+4677-225 95 32",
+      "city": "Lulea",
+      "preferred": true
+    },
+    {
+      "id": 2007,
+      "name": "Eve Anderson",
+      "role": "Purchasing",
+      "email": "user7@example.en",
+      "phone": "+4672-101 82 21",
+      "city": "Skelleftea",
+      "preferred": true
+    },
+    {
+      "id": 2008,
+      "name": "Karen Johnson",
+      "role": "CEO",
+      "email": "user8@example.en",
+      "phone": "+4672-246 86 17",
+      "city": "Timra",
+      "preferred": true
+    },
+    {
+      "id": 2009,
+      "name": "Linda Nelson",
+      "role": "Finance",
+      "email": "user9@example.en",
+      "phone": "+4670-530 97 22",
+      "city": "Harnosand",
+      "preferred": false
+    },
+    {
+      "id": 2010,
+      "name": "Axel Peterson",
+      "role": "Purchasing",
+      "email": "user10@example.en",
+      "phone": "+4677-686 37 32",
+      "city": "Skelleftea",
+      "preferred": false
+    },
+    {
+      "id": 2011,
+      "name": "Eve Gustafson",
+      "role": "CEO",
+      "email": "user11@example.en",
+      "phone": "+4672-257 47 26",
+      "city": "Harnosand",
+      "preferred": true
+    },
+    {
+      "id": 2012,
+      "name": "Karen Olson",
+      "role": "Purchasing",
+      "email": "user12@example.en",
+      "phone": "+4671-662 46 94",
+      "city": "Solleftea",
+      "preferred": true
+    },
+    {
+      "id": 2013,
+      "name": "Sarah Anderson",
+      "role": "On call",
+      "email": "user13@example.en",
+      "phone": "+4677-698 27 78",
+      "city": "Sundsvall",
+      "preferred": true
+    },
+    {
+      "id": 2014,
+      "name": "Sarah Lindgren",
+      "role": "Finance",
+      "email": "user14@example.en",
+      "phone": "+4675-285 68 10",
+      "city": "Harnosand",
+      "preferred": false
+    },
+    {
+      "id": 2015,
+      "name": "Peter Nelson",
+      "role": "On call",
+      "email": "user15@example.en",
+      "phone": "+4674-689 22 14",
+      "city": "Umea",
+      "preferred": false
+    },
+    {
+      "id": 2016,
+      "name": "Ingrid Olson",
+      "role": "CEO",
+      "email": "user16@example.en",
+      "phone": "+4670-421 53 19",
+      "city": "Kramfors",
+      "preferred": true
+    },
+    {
+      "id": 2017,
+      "name": "Lawrence Olson",
+      "role": "Support",
+      "email": "user17@example.en",
+      "phone": "+4671-720 60 24",
+      "city": "Solleftea",
+      "preferred": true
+    },
+    {
+      "id": 2018,
+      "name": "Neil Swanson",
+      "role": "On call",
+      "email": "user18@example.en",
+      "phone": "+4675-916 27 81",
+      "city": "Ostersund",
+      "preferred": false
+    }
+  ]
+}

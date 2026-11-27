@@ -1,0 +1,181 @@
+{
+  "manifestId": "MAN-2026-7046",
+  "kind": "pickup",
+  "vehicle": {
+    "registration": "AFI36",
+    "driver": "Erik Flores"
+  },
+  "departure": "2026-09-21T18:36:00Z",
+  "type": "shipping-pickup-es",
+  "lang": "es",
+  "consignments": [
+    {
+      "waybill": "WB700000",
+      "receiver": {
+        "name": "Juan Rodríguez",
+        "street": "Calle de los Mercaderes 49",
+        "city": "Umeå"
+      },
+      "packages": 5,
+      "weightKg": 193.8,
+      "service": "temperatura controlada",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700001",
+      "receiver": {
+        "name": "Juan Torres",
+        "street": "Calle Mayor 48",
+        "city": "Kramfors"
+      },
+      "packages": 5,
+      "weightKg": 922.5,
+      "service": "estándar",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700002",
+      "receiver": {
+        "name": "Ingrid Sánchez",
+        "street": "Calle del Castillo 11",
+        "city": "Timrå"
+      },
+      "packages": 12,
+      "weightKg": 802.9,
+      "service": "estándar",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700003",
+      "receiver": {
+        "name": "Gustavo Ramírez",
+        "street": "Calle de los Mercaderes 85",
+        "city": "Östersund"
+      },
+      "packages": 11,
+      "weightKg": 268.8,
+      "service": "palé",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700004",
+      "receiver": {
+        "name": "Erik Martínez",
+        "street": "Calle de la Bahía 71",
+        "city": "Luleå"
+      },
+      "packages": 3,
+      "weightKg": 556.6,
+      "service": "temperatura controlada",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700005",
+      "receiver": {
+        "name": "Pedro López",
+        "street": "Calle Mayor 4",
+        "city": "Härnösand"
+      },
+      "packages": 10,
+      "weightKg": 316.0,
+      "service": "estándar",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700006",
+      "receiver": {
+        "name": "Nicolás González",
+        "street": "Calle del Puente Nuevo 76",
+        "city": "Östersund"
+      },
+      "packages": 3,
+      "weightKg": 30.0,
+      "service": "palé",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700007",
+      "receiver": {
+        "name": "Erik González",
+        "street": "Calle del Puente Nuevo 4",
+        "city": "Umeå"
+      },
+      "packages": 9,
+      "weightKg": 607.7,
+      "service": "estándar",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700008",
+      "receiver": {
+        "name": "Pedro López",
+        "street": "Calle de los Mercaderes 66",
+        "city": "Skellefteå"
+      },
+      "packages": 5,
+      "weightKg": 77.3,
+      "service": "palé",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700009",
+      "receiver": {
+        "name": "Lina Torres",
+        "street": "Calle Mayor 38",
+        "city": "Kramfors"
+      },
+      "packages": 1,
+      "weightKg": 618.7,
+      "service": "temperatura controlada",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700010",
+      "receiver": {
+        "name": "Elena Rodríguez",
+        "street": "Calle del Puente Nuevo 48",
+        "city": "Sundsvall"
+      },
+      "packages": 6,
+      "weightKg": 708.6,
+      "service": "mercancías peligrosas",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700011",
+      "receiver": {
+        "name": "Elena Sánchez",
+        "street": "Calle del Castillo 34",
+        "city": "Härnösand"
+      },
+      "packages": 4,
+      "weightKg": 351.1,
+      "service": "exprés",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700012",
+      "receiver": {
+        "name": "Oliverio González",
+        "street": "Calle del Puente Nuevo 19",
+        "city": "Luleå"
+      },
+      "packages": 3,
+      "weightKg": 533.8,
+      "service": "palé",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700013",
+      "receiver": {
+        "name": "Sara Sánchez",
+        "street": "Calle de la Fuente 66",
+        "city": "Härnösand"
+      },
+      "packages": 7,
+      "weightKg": 358.4,
+      "service": "palé",
+      "unCode": null
+    }
+  ]
+}

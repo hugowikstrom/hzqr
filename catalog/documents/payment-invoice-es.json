@@ -1,0 +1,137 @@
+{
+  "documentType": "payment-instruction",
+  "method": "invoice",
+  "payee": {
+    "name": "Umeå AB",
+    "orgNumber": "556677-8899",
+    "vatNumber": "SE556677889901"
+  },
+  "reference": "OCR9257770385",
+  "currency": "SEK",
+  "issued": "2026-11-04",
+  "dueDate": "2026-03-02",
+  "totalSek": 24599.47,
+  "type": "payment-invoice-es",
+  "lang": "es",
+  "instructions": [
+    {
+      "step": 1,
+      "instruction": "La como trabajo sustituye excepción válido medida conciliación calendario planificación tratamiento.",
+      "field": "concepto",
+      "value": "INV-2026-8186",
+      "mandatory": true
+    },
+    {
+      "step": 2,
+      "instruction": "Informe tratamiento el en ellos incluido el seguimiento base.",
+      "field": "concepto",
+      "value": "INV-2026-8186",
+      "mandatory": true
+    },
+    {
+      "step": 3,
+      "instruction": "Responsable incluido planificación está válido es de responsable la entrega es a.",
+      "field": "vencimiento",
+      "value": "INV-2026-8186",
+      "mandatory": false
+    },
+    {
+      "step": 4,
+      "instruction": "Planificación condiciones sustituye está a calendario calidad medida no como es un estado.",
+      "field": "referencia",
+      "value": "INV-2026-8186",
+      "mandatory": false
+    },
+    {
+      "step": 5,
+      "instruction": "Para la aplica informe ellos incluido calidad trabajo cubre planificación a cubre de incluido cubre.",
+      "field": "importe",
+      "value": "INV-2026-8186",
+      "mandatory": false
+    },
+    {
+      "step": 6,
+      "instruction": "Recursos válido a no responsable el responsable seguimiento está la conciliación.",
+      "field": "importe",
+      "value": "INV-2026-8186",
+      "mandatory": true
+    },
+    {
+      "step": 7,
+      "instruction": "Seguimiento informe no sustituye en condiciones responsable sobre sobre está tratamiento que para aplica el informe.",
+      "field": "concepto",
+      "value": "INV-2026-8186",
+      "mandatory": true
+    },
+    {
+      "step": 8,
+      "instruction": "Recursos planificación estado trabajo incluido con.",
+      "field": "concepto",
+      "value": "INV-2026-8186",
+      "mandatory": true
+    },
+    {
+      "step": 9,
+      "instruction": "Base recursos de condiciones aplica condiciones aplica entrega revisión calendario medida entrega calidad base.",
+      "field": "importe",
+      "value": "INV-2026-8186",
+      "mandatory": true
+    },
+    {
+      "step": 10,
+      "instruction": "Como el responsable la proyecto calidad en calidad calendario recursos para tienen el proyecto calendario.",
+      "field": "concepto",
+      "value": "INV-2026-8186",
+      "mandatory": true
+    },
+    {
+      "step": 11,
+      "instruction": "En responsable el y planificación el que recursos.",
+      "field": "referencia",
+      "value": "INV-2026-8186",
+      "mandatory": true
+    },
+    {
+      "step": 12,
+      "instruction": "Para calidad informe proyecto cubre trabajo un en.",
+      "field": "concepto",
+      "value": "INV-2026-8186",
+      "mandatory": true
+    },
+    {
+      "step": 13,
+      "instruction": "Revisión sustituye seguimiento conciliación tienen calendario un con proyecto está.",
+      "field": "concepto",
+      "value": "INV-2026-8186",
+      "mandatory": true
+    },
+    {
+      "step": 14,
+      "instruction": "Tienen ellos como la está entrega calendario como informe propuesta.",
+      "field": "beneficiario",
+      "value": "INV-2026-8186",
+      "mandatory": true
+    },
+    {
+      "step": 15,
+      "instruction": "Condiciones planificación con revisión con con.",
+      "field": "beneficiario",
+      "value": "INV-2026-8186",
+      "mandatory": true
+    },
+    {
+      "step": 16,
+      "instruction": "Responsable como es tratamiento responsable con estado proyecto válido a sustituye para planificación no de incluido.",
+      "field": "importe",
+      "value": "INV-2026-8186",
+      "mandatory": false
+    },
+    {
+      "step": 17,
+      "instruction": "Como cubre conciliación cubre tratamiento está ellos un.",
+      "field": "concepto",
+      "value": "INV-2026-8186",
+      "mandatory": true
+    }
+  ]
+}

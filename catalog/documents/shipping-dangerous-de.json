@@ -1,0 +1,181 @@
+{
+  "manifestId": "MAN-2026-7127",
+  "kind": "dangerous",
+  "vehicle": {
+    "registration": "AFH45",
+    "driver": "Karin Andersson"
+  },
+  "departure": "2026-07-23T11:36:00Z",
+  "type": "shipping-dangerous-de",
+  "lang": "de",
+  "consignments": [
+    {
+      "waybill": "WB700000",
+      "receiver": {
+        "name": "Olaf Becker",
+        "street": "Werftstraße 3",
+        "city": "Umeå"
+      },
+      "packages": 11,
+      "weightKg": 418.2,
+      "service": "Palette",
+      "unCode": "UN1083"
+    },
+    {
+      "waybill": "WB700001",
+      "receiver": {
+        "name": "Ingrid Becker",
+        "street": "Kaufmannstraße 65",
+        "city": "Timrå"
+      },
+      "packages": 11,
+      "weightKg": 290.2,
+      "service": "Palette",
+      "unCode": "UN2621"
+    },
+    {
+      "waybill": "WB700002",
+      "receiver": {
+        "name": "Olaf Schneider",
+        "street": "Hauptstraße 84",
+        "city": "Härnösand"
+      },
+      "packages": 9,
+      "weightKg": 604.0,
+      "service": "temperaturgeführt",
+      "unCode": "UN1329"
+    },
+    {
+      "waybill": "WB700003",
+      "receiver": {
+        "name": "Olaf Fischer",
+        "street": "Werftstraße 80",
+        "city": "Sollefteå"
+      },
+      "packages": 10,
+      "weightKg": 467.4,
+      "service": "Gefahrgut",
+      "unCode": "UN2038"
+    },
+    {
+      "waybill": "WB700004",
+      "receiver": {
+        "name": "Niels Karlsson",
+        "street": "Werftstraße 49",
+        "city": "Sundsvall"
+      },
+      "packages": 3,
+      "weightKg": 198.4,
+      "service": "Gefahrgut",
+      "unCode": "UN2214"
+    },
+    {
+      "waybill": "WB700005",
+      "receiver": {
+        "name": "Lena Johansson",
+        "street": "Hauptstraße 38",
+        "city": "Timrå"
+      },
+      "packages": 11,
+      "weightKg": 344.6,
+      "service": "Gefahrgut",
+      "unCode": "UN2385"
+    },
+    {
+      "waybill": "WB700006",
+      "receiver": {
+        "name": "Ingrid Andersson",
+        "street": "Hauptstraße 15",
+        "city": "Umeå"
+      },
+      "packages": 4,
+      "weightKg": 0.7,
+      "service": "Express",
+      "unCode": "UN2118"
+    },
+    {
+      "waybill": "WB700007",
+      "receiver": {
+        "name": "Sara Karlsson",
+        "street": "Neubrückenweg 20",
+        "city": "Sundsvall"
+      },
+      "packages": 3,
+      "weightKg": 633.0,
+      "service": "Gefahrgut",
+      "unCode": "UN2441"
+    },
+    {
+      "waybill": "WB700008",
+      "receiver": {
+        "name": "Lars Schmidt",
+        "street": "Kastellstraße 43",
+        "city": "Umeå"
+      },
+      "packages": 10,
+      "weightKg": 604.3,
+      "service": "Gefahrgut",
+      "unCode": "UN2062"
+    },
+    {
+      "waybill": "WB700009",
+      "receiver": {
+        "name": "Johann Müller",
+        "street": "Werftstraße 83",
+        "city": "Härnösand"
+      },
+      "packages": 1,
+      "weightKg": 743.7,
+      "service": "Standard",
+      "unCode": "UN2154"
+    },
+    {
+      "waybill": "WB700010",
+      "receiver": {
+        "name": "Karin Weber",
+        "street": "Hauptstraße 20",
+        "city": "Timrå"
+      },
+      "packages": 7,
+      "weightKg": 113.9,
+      "service": "Palette",
+      "unCode": "UN1975"
+    },
+    {
+      "waybill": "WB700011",
+      "receiver": {
+        "name": "Eva Becker",
+        "street": "Nachtbuchtweg 47",
+        "city": "Luleå"
+      },
+      "packages": 12,
+      "weightKg": 236.5,
+      "service": "Gefahrgut",
+      "unCode": "UN1220"
+    },
+    {
+      "waybill": "WB700012",
+      "receiver": {
+        "name": "Erik Weber",
+        "street": "Hafenkai 46",
+        "city": "Luleå"
+      },
+      "packages": 5,
+      "weightKg": 47.8,
+      "service": "temperaturgeführt",
+      "unCode": "UN3224"
+    },
+    {
+      "waybill": "WB700013",
+      "receiver": {
+        "name": "Ingrid Müller",
+        "street": "Hauptstraße 51",
+        "city": "Skellefteå"
+      },
+      "packages": 12,
+      "weightKg": 916.0,
+      "service": "Express",
+      "unCode": "UN2761"
+    }
+  ]
+}

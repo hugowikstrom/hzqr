@@ -1,0 +1,161 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "6H4YEF",
+  "typ": "ticket-bus-de",
+  "namn": "ticket-bus-de",
+  "beskrivning": "Catalogue type ticket-bus-de",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "ticketId",
+        "typ": "monster",
+        "monster": "TKT-{tal}"
+      },
+      {
+        "namn": "kind",
+        "typ": "enum",
+        "tabell": [
+          "bus"
+        ]
+      },
+      {
+        "namn": "holder",
+        "typ": "objekt",
+        "falt": [
+          {
+            "namn": "name",
+            "typ": "str"
+          },
+          {
+            "namn": "birthYear",
+            "typ": "int"
+          }
+        ]
+      },
+      {
+        "namn": "issued",
+        "typ": "datumMin"
+      },
+      {
+        "namn": "validUntil",
+        "typ": "datumMin"
+      },
+      {
+        "namn": "priceSek",
+        "typ": "decimal2"
+      },
+      {
+        "namn": "transferable",
+        "typ": "bool"
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "ticket-bus-de"
+        ]
+      },
+      {
+        "namn": "lang",
+        "typ": "enum",
+        "tabell": [
+          "de"
+        ]
+      },
+      {
+        "namn": "segments",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "leg",
+            "typ": "int"
+          },
+          {
+            "namn": "from",
+            "typ": "enum",
+            "tabell": [
+              "Härnösand",
+              "Kramfors",
+              "Luleå",
+              "Skellefteå",
+              "Sollefteå",
+              "Sundsvall",
+              "Timrå",
+              "Umeå",
+              "Örnsköldsvik",
+              "Östersund"
+            ]
+          },
+          {
+            "namn": "to",
+            "typ": "enum",
+            "tabell": [
+              "Härnösand",
+              "Kramfors",
+              "Luleå",
+              "Skellefteå",
+              "Sollefteå",
+              "Sundsvall",
+              "Timrå",
+              "Umeå",
+              "Örnsköldsvik",
+              "Östersund"
+            ]
+          },
+          {
+            "namn": "departure",
+            "typ": "datumMin"
+          },
+          {
+            "namn": "arrival",
+            "typ": "datumMin"
+          },
+          {
+            "namn": "seat",
+            "typ": "str"
+          },
+          {
+            "namn": "label",
+            "typ": "enum",
+            "tabell": [
+              "Abfahrt",
+              "Ankunft",
+              "Bahnsteig",
+              "Einstieg",
+              "Sitzplatz",
+              "Wagen"
+            ]
+          },
+          {
+            "namn": "gate",
+            "typ": "enum",
+            "tabell": [
+              "A",
+              "B",
+              "C"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 3627
+    }
+  ],
+  "matt": {
+    "halletByte": 1974,
+    "kanonByte": 285,
+    "utanOrdbokByte": 691,
+    "originalByte": 2761
+  },
+  "skapad": "2026-11-27"
+}

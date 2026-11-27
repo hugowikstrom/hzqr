@@ -1,0 +1,202 @@
+{
+  "invoiceNumber": "INV-2026-6655",
+  "kind": "reminder",
+  "issued": "2026-10-18",
+  "due": "2026-08-28",
+  "seller": {
+    "name": "Skellefteå AB",
+    "orgNumber": "556677-8899",
+    "address": {
+      "street": "Calle del Astillero 60",
+      "city": "Härnösand"
+    }
+  },
+  "buyer": {
+    "name": "Lars González",
+    "address": {
+      "street": "Calle del Castillo 7",
+      "city": "Skellefteå"
+    }
+  },
+  "paymentTermsDays": 10,
+  "type": "invoice-reminder-es",
+  "lang": "es",
+  "lines": [
+    {
+      "line": 1,
+      "description": "Formación",
+      "quantity": 17,
+      "unitPriceSek": 331.78,
+      "vatRate": 12,
+      "accountCode": 3190
+    },
+    {
+      "line": 2,
+      "description": "Licencia",
+      "quantity": 9,
+      "unitPriceSek": 422.35,
+      "vatRate": 6,
+      "accountCode": 3694
+    },
+    {
+      "line": 3,
+      "description": "Instalación",
+      "quantity": 34,
+      "unitPriceSek": 380.05,
+      "vatRate": 6,
+      "accountCode": 3884
+    },
+    {
+      "line": 4,
+      "description": "Soporte",
+      "quantity": 22,
+      "unitPriceSek": 975.74,
+      "vatRate": 12,
+      "accountCode": 3796
+    },
+    {
+      "line": 5,
+      "description": "Licencia",
+      "quantity": 16,
+      "unitPriceSek": 530.3,
+      "vatRate": 0,
+      "accountCode": 3074
+    },
+    {
+      "line": 6,
+      "description": "Licencia",
+      "quantity": 4,
+      "unitPriceSek": 966.21,
+      "vatRate": 0,
+      "accountCode": 3969
+    },
+    {
+      "line": 7,
+      "description": "Horas de consultoría",
+      "quantity": 18,
+      "unitPriceSek": 1758.94,
+      "vatRate": 6,
+      "accountCode": 3961
+    },
+    {
+      "line": 8,
+      "description": "Formación",
+      "quantity": 39,
+      "unitPriceSek": 1497.56,
+      "vatRate": 0,
+      "accountCode": 3377
+    },
+    {
+      "line": 9,
+      "description": "Soporte",
+      "quantity": 7,
+      "unitPriceSek": 1519.34,
+      "vatRate": 12,
+      "accountCode": 3353
+    },
+    {
+      "line": 10,
+      "description": "Soporte",
+      "quantity": 39,
+      "unitPriceSek": 704.36,
+      "vatRate": 25,
+      "accountCode": 3139
+    },
+    {
+      "line": 11,
+      "description": "Licencia",
+      "quantity": 19,
+      "unitPriceSek": 1642.59,
+      "vatRate": 0,
+      "accountCode": 3464
+    },
+    {
+      "line": 12,
+      "description": "Licencia",
+      "quantity": 33,
+      "unitPriceSek": 1592.2,
+      "vatRate": 0,
+      "accountCode": 3297
+    },
+    {
+      "line": 13,
+      "description": "Horas de consultoría",
+      "quantity": 30,
+      "unitPriceSek": 1562.9,
+      "vatRate": 25,
+      "accountCode": 3060
+    },
+    {
+      "line": 14,
+      "description": "Instalación",
+      "quantity": 18,
+      "unitPriceSek": 1424.58,
+      "vatRate": 6,
+      "accountCode": 3630
+    },
+    {
+      "line": 15,
+      "description": "Soporte",
+      "quantity": 27,
+      "unitPriceSek": 1744.99,
+      "vatRate": 12,
+      "accountCode": 3630
+    },
+    {
+      "line": 16,
+      "description": "Formación",
+      "quantity": 2,
+      "unitPriceSek": 1684.74,
+      "vatRate": 6,
+      "accountCode": 3494
+    },
+    {
+      "line": 17,
+      "description": "Formación",
+      "quantity": 5,
+      "unitPriceSek": 607.2,
+      "vatRate": 25,
+      "accountCode": 3861
+    },
+    {
+      "line": 18,
+      "description": "Horas de consultoría",
+      "quantity": 34,
+      "unitPriceSek": 269.62,
+      "vatRate": 12,
+      "accountCode": 3678
+    },
+    {
+      "line": 19,
+      "description": "Soporte",
+      "quantity": 15,
+      "unitPriceSek": 476.43,
+      "vatRate": 25,
+      "accountCode": 3680
+    },
+    {
+      "line": 20,
+      "description": "Formación",
+      "quantity": 14,
+      "unitPriceSek": 1068.81,
+      "vatRate": 25,
+      "accountCode": 3398
+    },
+    {
+      "line": 21,
+      "description": "Formación",
+      "quantity": 24,
+      "unitPriceSek": 794.08,
+      "vatRate": 25,
+      "accountCode": 3748
+    },
+    {
+      "line": 22,
+      "description": "Horas de consultoría",
+      "quantity": 14,
+      "unitPriceSek": 1391.9,
+      "vatRate": 12,
+      "accountCode": 3539
+    }
+  ]
+}

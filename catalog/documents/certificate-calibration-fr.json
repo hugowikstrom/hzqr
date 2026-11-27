@@ -1,0 +1,124 @@
+{
+  "certificateId": "CERT-28848",
+  "kind": "calibration",
+  "subject": {
+    "name": "Nicolas Bernard",
+    "reference": "PN-5946"
+  },
+  "issuer": {
+    "name": "Kramfors AB",
+    "accreditation": "SWEDAC 1234"
+  },
+  "issued": "2026-10-12",
+  "expires": "2029-03-21",
+  "signature": "2b18b6075a8f6a419f802aa5d5f36838",
+  "type": "certificate-calibration-fr",
+  "lang": "fr",
+  "attestations": [
+    {
+      "clause": 1,
+      "standard": "EN 21218:2014",
+      "statement": "Suivi livraison à inclus statut un que est livraison conditions valide pas travail examen mesure.",
+      "result": "conforme",
+      "verifiedBy": "Éric Moreau"
+    },
+    {
+      "clause": 2,
+      "standard": "ISO 3729:2024",
+      "statement": "Que sur avec le qualité exception mesure et qualité.",
+      "result": "conforme avec réserve",
+      "verifiedBy": "Karine Leroy"
+    },
+    {
+      "clause": 3,
+      "standard": "ISO 94580:2014",
+      "statement": "Ils que à calendrier calendrier livraison conditions de examen exception ils à.",
+      "result": "habilitation",
+      "verifiedBy": "Line Robert"
+    },
+    {
+      "clause": 4,
+      "standard": "EN 32168:2017",
+      "statement": "Pour avec base un à suivi traitement projet et.",
+      "result": "conforme",
+      "verifiedBy": "Nicolas Johansson"
+    },
+    {
+      "clause": 5,
+      "standard": "EN 73479:2016",
+      "statement": "Planification inclus conditions il sur planification calendrier responsable.",
+      "result": "conforme",
+      "verifiedBy": "Pierre Bernard"
+    },
+    {
+      "clause": 6,
+      "standard": "EN 97826:2017",
+      "statement": "Proposition ressources ressources statut ont à conditions que sur comme examen inclus.",
+      "result": "conforme",
+      "verifiedBy": "Gustave Leroy"
+    },
+    {
+      "clause": 7,
+      "standard": "EN 26915:2017",
+      "statement": "De calendrier responsable traitement sur remplace sur de est ils base traitement calendrier couvre projet avec.",
+      "result": "conforme",
+      "verifiedBy": "Hélène Johansson"
+    },
+    {
+      "clause": 8,
+      "standard": "ISO 72859:2014",
+      "statement": "La à base sur un calendrier base base proposition calendrier avec pas examen pas traitement sur applique.",
+      "result": "délivré",
+      "verifiedBy": "Sara Leroy"
+    },
+    {
+      "clause": 9,
+      "standard": "EN 58548:2025",
+      "statement": "Avec qualité sur comme un ils examen mesure travail la travail sur planification statut.",
+      "result": "conforme",
+      "verifiedBy": "Pierre Moreau"
+    },
+    {
+      "clause": 10,
+      "standard": "ISO 37274:2012",
+      "statement": "Sur suivi la de pas base couvre remplace le à qualité rapport et ils comme.",
+      "result": "valide",
+      "verifiedBy": "Jean Richard"
+    },
+    {
+      "clause": 11,
+      "standard": "EN 39006:2025",
+      "statement": "Avec le exception proposition sur livraison travail de de le examen rapprochement applique de suivi.",
+      "result": "valide",
+      "verifiedBy": "Gustave Leroy"
+    },
+    {
+      "clause": 12,
+      "standard": "EN 42529:2018",
+      "statement": "Applique calendrier et ils pas sur la et est conditions base valide inclus est.",
+      "result": "habilitation",
+      "verifiedBy": "Nicolas Bernard"
+    },
+    {
+      "clause": 13,
+      "standard": "EN 84246:2025",
+      "statement": "Rapport examen conditions mesure à responsable travail traitement rapprochement rapport.",
+      "result": "valide",
+      "verifiedBy": "Ingrid Martin"
+    },
+    {
+      "clause": 14,
+      "standard": "EN 35042:2026",
+      "statement": "Rapport examen valide de rapport que comme rapprochement ils remplace est planification applique pas travail.",
+      "result": "conforme",
+      "verifiedBy": "Axel Dubois"
+    },
+    {
+      "clause": 15,
+      "standard": "EN 72174:2013",
+      "statement": "Applique à ont à que calendrier sur livraison proposition est est statut que inclus exception est conditions couvre.",
+      "result": "conforme avec réserve",
+      "verifiedBy": "Marie Robert"
+    }
+  ]
+}

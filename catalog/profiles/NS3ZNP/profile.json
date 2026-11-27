@@ -1,0 +1,161 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "NS3ZNP",
+  "typ": "ticket-train-en",
+  "namn": "ticket-train-en",
+  "beskrivning": "Catalogue type ticket-train-en",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "ticketId",
+        "typ": "monster",
+        "monster": "TKT-{tal}"
+      },
+      {
+        "namn": "kind",
+        "typ": "enum",
+        "tabell": [
+          "train"
+        ]
+      },
+      {
+        "namn": "holder",
+        "typ": "objekt",
+        "falt": [
+          {
+            "namn": "name",
+            "typ": "str"
+          },
+          {
+            "namn": "birthYear",
+            "typ": "int"
+          }
+        ]
+      },
+      {
+        "namn": "issued",
+        "typ": "datumMin"
+      },
+      {
+        "namn": "validUntil",
+        "typ": "datumMin"
+      },
+      {
+        "namn": "priceSek",
+        "typ": "decimal2"
+      },
+      {
+        "namn": "transferable",
+        "typ": "bool"
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "ticket-train-en"
+        ]
+      },
+      {
+        "namn": "lang",
+        "typ": "enum",
+        "tabell": [
+          "en"
+        ]
+      },
+      {
+        "namn": "segments",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "leg",
+            "typ": "int"
+          },
+          {
+            "namn": "from",
+            "typ": "enum",
+            "tabell": [
+              "Harnosand",
+              "Kramfors",
+              "Lulea",
+              "Ornskoldsvik",
+              "Ostersund",
+              "Skelleftea",
+              "Solleftea",
+              "Sundsvall",
+              "Timra",
+              "Umea"
+            ]
+          },
+          {
+            "namn": "to",
+            "typ": "enum",
+            "tabell": [
+              "Harnosand",
+              "Kramfors",
+              "Lulea",
+              "Ornskoldsvik",
+              "Ostersund",
+              "Skelleftea",
+              "Solleftea",
+              "Sundsvall",
+              "Timra",
+              "Umea"
+            ]
+          },
+          {
+            "namn": "departure",
+            "typ": "datumMin"
+          },
+          {
+            "namn": "arrival",
+            "typ": "datumMin"
+          },
+          {
+            "namn": "seat",
+            "typ": "str"
+          },
+          {
+            "namn": "label",
+            "typ": "enum",
+            "tabell": [
+              "Arrival",
+              "Boarding",
+              "Coach",
+              "Departure",
+              "Platform",
+              "Seat"
+            ]
+          },
+          {
+            "namn": "gate",
+            "typ": "enum",
+            "tabell": [
+              "A",
+              "B",
+              "C"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 3724
+    }
+  ],
+  "matt": {
+    "halletByte": 1981,
+    "kanonByte": 284,
+    "utanOrdbokByte": 687,
+    "originalByte": 2878
+  },
+  "skapad": "2026-11-27"
+}

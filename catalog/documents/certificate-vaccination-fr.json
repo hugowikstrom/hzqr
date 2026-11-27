@@ -1,0 +1,124 @@
+{
+  "certificateId": "CERT-64189",
+  "kind": "vaccination",
+  "subject": {
+    "name": "Anne Moreau",
+    "reference": "PN-6333"
+  },
+  "issuer": {
+    "name": "Umeå AB",
+    "accreditation": "SWEDAC 1234"
+  },
+  "issued": "2026-06-06",
+  "expires": "2029-10-08",
+  "signature": "3fdd9a0f4ee88154baad7faf26f38eea",
+  "type": "certificate-vaccination-fr",
+  "lang": "fr",
+  "attestations": [
+    {
+      "clause": 1,
+      "standard": "EN 13421:2022",
+      "statement": "De travail applique projet pour exception proposition et livraison comme.",
+      "result": "délivré",
+      "verifiedBy": "Olivier Dubois"
+    },
+    {
+      "clause": 2,
+      "standard": "EN 62953:2013",
+      "statement": "Examen responsable que comme planification mesure statut un mesure valide rapprochement responsable statut statut valide.",
+      "result": "valide",
+      "verifiedBy": "Ingrid Thomas"
+    },
+    {
+      "clause": 3,
+      "standard": "ISO 74852:2024",
+      "statement": "Il la calendrier suivi pas la exception couvre couvre mesure rapport travail un conditions valide base.",
+      "result": "habilitation",
+      "verifiedBy": "Sara Andersson"
+    },
+    {
+      "clause": 4,
+      "standard": "ISO 84166:2014",
+      "statement": "Couvre pour travail rapprochement remplace est avec il avec statut mesure pour.",
+      "result": "délivré",
+      "verifiedBy": "Jean Robert"
+    },
+    {
+      "clause": 5,
+      "standard": "ISO 79847:2016",
+      "statement": "Un proposition couvre projet responsable sur mesure ont responsable conditions.",
+      "result": "valide",
+      "verifiedBy": "Marie Thomas"
+    },
+    {
+      "clause": 6,
+      "standard": "ISO 34001:2015",
+      "statement": "Exception proposition exception planification pour avec livraison planification.",
+      "result": "délivré",
+      "verifiedBy": "Ève Durand"
+    },
+    {
+      "clause": 7,
+      "standard": "ISO 5228:2019",
+      "statement": "Planification projet rapport remplace valide pas projet livraison de ressources livraison.",
+      "result": "conforme avec réserve",
+      "verifiedBy": "Ève Robert"
+    },
+    {
+      "clause": 8,
+      "standard": "EN 29313:2017",
+      "statement": "Le conditions il qualité livraison examen pas avec inclus la livraison pas le est sur base.",
+      "result": "délivré",
+      "verifiedBy": "Marie Petit"
+    },
+    {
+      "clause": 9,
+      "standard": "EN 1083:2013",
+      "statement": "Avec ont livraison valide ressources suivi et mesure avec planification couvre qualité est.",
+      "result": "conforme avec réserve",
+      "verifiedBy": "Olivier Johansson"
+    },
+    {
+      "clause": 10,
+      "standard": "EN 97036:2013",
+      "statement": "Base pour ressources que remplace proposition inclus couvre couvre traitement responsable le remplace.",
+      "result": "habilitation",
+      "verifiedBy": "Line Durand"
+    },
+    {
+      "clause": 11,
+      "standard": "ISO 47201:2015",
+      "statement": "Avec conditions conditions traitement rapprochement couvre conditions ressources.",
+      "result": "conforme avec réserve",
+      "verifiedBy": "Jean Bernard"
+    },
+    {
+      "clause": 12,
+      "standard": "ISO 59448:2026",
+      "statement": "Et comme remplace rapport base que sur de sur rapprochement le le livraison pour pour base.",
+      "result": "conforme avec réserve",
+      "verifiedBy": "Axel Leroy"
+    },
+    {
+      "clause": 13,
+      "standard": "ISO 29214:2021",
+      "statement": "Ressources ils inclus pour mesure suivi sur conditions conditions ont proposition.",
+      "result": "valide",
+      "verifiedBy": "Nicolas Leroy"
+    },
+    {
+      "clause": 14,
+      "standard": "ISO 62748:2024",
+      "statement": "Projet applique qualité pas applique travail remplace calendrier.",
+      "result": "valide",
+      "verifiedBy": "Line Petit"
+    },
+    {
+      "clause": 15,
+      "standard": "ISO 48251:2013",
+      "statement": "Il rapport il comme un ressources responsable traitement responsable et exception est.",
+      "result": "valide",
+      "verifiedBy": "Laurent Bernard"
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "receiptNumber": "KV-119813",
+  "type": "receipt-online-fr",
+  "merchant": {
+    "name": "Östersund online",
+    "orgNumber": "556677-8899",
+    "address": "Quai du Port 63",
+    "city": "Örnsköldsvik"
+  },
+  "soldAt": "2026-12-24T06:56:00Z",
+  "cashier": "Pierre Leroy",
+  "vatSummary": [
+    {
+      "rate": 25,
+      "vatSek": 196.1
+    },
+    {
+      "rate": 12,
+      "vatSek": 5.01
+    }
+  ],
+  "lang": "fr",
+  "lines": [
+    {
+      "line": 1,
+      "article": "Stationnement",
+      "quantity": 2,
+      "unitPriceSek": 391.09,
+      "vatRate": 12,
+      "discountSek": 12.91
+    },
+    {
+      "line": 2,
+      "article": "Pain",
+      "quantity": 6,
+      "unitPriceSek": 43.68,
+      "vatRate": 25,
+      "discountSek": 9.22
+    },
+    {
+      "line": 3,
+      "article": "Stationnement",
+      "quantity": 2,
+      "unitPriceSek": 117.66,
+      "vatRate": 25,
+      "discountSek": 9.58
+    },
+    {
+      "line": 4,
+      "article": "Essence 95",
+      "quantity": 1,
+      "unitPriceSek": 164.49,
+      "vatRate": 6,
+      "discountSek": 1.24
+    },
+    {
+      "line": 5,
+      "article": "Lait",
+      "quantity": 6,
+      "unitPriceSek": 139.64,
+      "vatRate": 25,
+      "discountSek": 17.14
+    },
+    {
+      "line": 6,
+      "article": "Essence 95",
+      "quantity": 5,
+      "unitPriceSek": 624.74,
+      "vatRate": 6,
+      "discountSek": 17.42
+    },
+    {
+      "line": 7,
+      "article": "Pain",
+      "quantity": 2,
+      "unitPriceSek": 393.63,
+      "vatRate": 6,
+      "discountSek": 0.06
+    },
+    {
+      "line": 8,
+      "article": "Essence 95",
+      "quantity": 2,
+      "unitPriceSek": 373.21,
+      "vatRate": 6,
+      "discountSek": 5.69
+    },
+    {
+      "line": 9,
+      "article": "Fromage",
+      "quantity": 4,
+      "unitPriceSek": 293.37,
+      "vatRate": 12,
+      "discountSek": 12.39
+    },
+    {
+      "line": 10,
+      "article": "Paracétamol",
+      "quantity": 4,
+      "unitPriceSek": 122.91,
+      "vatRate": 6,
+      "discountSek": 17.52
+    },
+    {
+      "line": 11,
+      "article": "Stationnement",
+      "quantity": 4,
+      "unitPriceSek": 128.0,
+      "vatRate": 25,
+      "discountSek": 14.43
+    },
+    {
+      "line": 12,
+      "article": "Stationnement",
+      "quantity": 6,
+      "unitPriceSek": 483.66,
+      "vatRate": 6,
+      "discountSek": 0.69
+    },
+    {
+      "line": 13,
+      "article": "Paracétamol",
+      "quantity": 3,
+      "unitPriceSek": 335.7,
+      "vatRate": 12,
+      "discountSek": 13.83
+    },
+    {
+      "line": 14,
+      "article": "Lait",
+      "quantity": 1,
+      "unitPriceSek": 225.01,
+      "vatRate": 12,
+      "discountSek": 17.41
+    },
+    {
+      "line": 15,
+      "article": "Stationnement",
+      "quantity": 5,
+      "unitPriceSek": 291.33,
+      "vatRate": 6,
+      "discountSek": 10.86
+    },
+    {
+      "line": 16,
+      "article": "Fromage",
+      "quantity": 1,
+      "unitPriceSek": 141.74,
+      "vatRate": 6,
+      "discountSek": 9.91
+    },
+    {
+      "line": 17,
+      "article": "Café",
+      "quantity": 1,
+      "unitPriceSek": 5.41,
+      "vatRate": 12,
+      "discountSek": 3.56
+    },
+    {
+      "line": 18,
+      "article": "Essence 95",
+      "quantity": 2,
+      "unitPriceSek": 181.08,
+      "vatRate": 25,
+      "discountSek": 19.55
+    },
+    {
+      "line": 19,
+      "article": "Pain",
+      "quantity": 6,
+      "unitPriceSek": 245.25,
+      "vatRate": 12,
+      "discountSek": 7.51
+    },
+    {
+      "line": 20,
+      "article": "Paracétamol",
+      "quantity": 3,
+      "unitPriceSek": 532.3,
+      "vatRate": 12,
+      "discountSek": 16.93
+    },
+    {
+      "line": 21,
+      "article": "Fromage",
+      "quantity": 2,
+      "unitPriceSek": 245.26,
+      "vatRate": 12,
+      "discountSek": 6.79
+    },
+    {
+      "line": 22,
+      "article": "Paracétamol",
+      "quantity": 1,
+      "unitPriceSek": 449.73,
+      "vatRate": 25,
+      "discountSek": 8.73
+    },
+    {
+      "line": 23,
+      "article": "Paracétamol",
+      "quantity": 5,
+      "unitPriceSek": 226.93,
+      "vatRate": 6,
+      "discountSek": 18.38
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "manifestId": "MAN-2026-9390",
+  "kind": "cold",
+  "vehicle": {
+    "registration": "AFI38",
+    "driver": "Line Petit"
+  },
+  "departure": "2026-08-19T08:00:00Z",
+  "type": "shipping-cold-fr",
+  "lang": "fr",
+  "consignments": [
+    {
+      "waybill": "WB700000",
+      "receiver": {
+        "name": "Pierre Robert",
+        "street": "Rue de la Fontaine 14",
+        "city": "Östersund"
+      },
+      "packages": 7,
+      "weightKg": 687.0,
+      "service": "température dirigée",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700001",
+      "receiver": {
+        "name": "Karine Johansson",
+        "street": "Rue de la Baie 54",
+        "city": "Kramfors"
+      },
+      "packages": 1,
+      "weightKg": 838.1,
+      "service": "température dirigée",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700002",
+      "receiver": {
+        "name": "Jean Petit",
+        "street": "Grande Rue 26",
+        "city": "Luleå"
+      },
+      "packages": 5,
+      "weightKg": 586.4,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700003",
+      "receiver": {
+        "name": "Marie Thomas",
+        "street": "Rue du Pont Neuf 21",
+        "city": "Skellefteå"
+      },
+      "packages": 10,
+      "weightKg": 607.7,
+      "service": "marchandises dangereuses",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700004",
+      "receiver": {
+        "name": "Pierre Durand",
+        "street": "Rue des Marchands 34",
+        "city": "Härnösand"
+      },
+      "packages": 2,
+      "weightKg": 915.4,
+      "service": "marchandises dangereuses",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700005",
+      "receiver": {
+        "name": "Éric Leroy",
+        "street": "Rue du Chantier 17",
+        "city": "Örnsköldsvik"
+      },
+      "packages": 3,
+      "weightKg": 520.8,
+      "service": "marchandises dangereuses",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700006",
+      "receiver": {
+        "name": "Sara Richard",
+        "street": "Rue du Château 10",
+        "city": "Örnsköldsvik"
+      },
+      "packages": 12,
+      "weightKg": 904.4,
+      "service": "marchandises dangereuses",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700007",
+      "receiver": {
+        "name": "Ève Petit",
+        "street": "Quai du Port 58",
+        "city": "Timrå"
+      },
+      "packages": 6,
+      "weightKg": 398.4,
+      "service": "température dirigée",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700008",
+      "receiver": {
+        "name": "Hélène Durand",
+        "street": "Quai du Port 61",
+        "city": "Härnösand"
+      },
+      "packages": 1,
+      "weightKg": 665.3,
+      "service": "marchandises dangereuses",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700009",
+      "receiver": {
+        "name": "Nicolas Petit",
+        "street": "Rue des Marchands 58",
+        "city": "Sollefteå"
+      },
+      "packages": 3,
+      "weightKg": 808.7,
+      "service": "palette",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700010",
+      "receiver": {
+        "name": "Nicolas Durand",
+        "street": "Rue de la Baie 88",
+        "city": "Sundsvall"
+      },
+      "packages": 9,
+      "weightKg": 888.6,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700011",
+      "receiver": {
+        "name": "Marie Moreau",
+        "street": "Rue du Château 39",
+        "city": "Skellefteå"
+      },
+      "packages": 8,
+      "weightKg": 719.3,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700012",
+      "receiver": {
+        "name": "Olivier Martin",
+        "street": "Quai du Port 70",
+        "city": "Sundsvall"
+      },
+      "packages": 12,
+      "weightKg": 386.3,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700013",
+      "receiver": {
+        "name": "Éric Johansson",
+        "street": "Rue de la Baie 54",
+        "city": "Umeå"
+      },
+      "packages": 9,
+      "weightKg": 429.7,
+      "service": "palette",
+      "unCode": null
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "manifestId": "MAN-2026-8601",
+  "kind": "waybill",
+  "vehicle": {
+    "registration": "CDH88",
+    "driver": "Sarah Patterson"
+  },
+  "departure": "2026-04-18T17:35:00Z",
+  "type": "shipping-waybill-en",
+  "lang": "en",
+  "consignments": [
+    {
+      "waybill": "WB700000",
+      "receiver": {
+        "name": "Ellen Nelson",
+        "street": "Merchant Street 86",
+        "city": "Ostersund"
+      },
+      "packages": 2,
+      "weightKg": 680.5,
+      "service": "dangerous goods",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700001",
+      "receiver": {
+        "name": "Gustav Olson",
+        "street": "Merchant Street 85",
+        "city": "Sundsvall"
+      },
+      "packages": 11,
+      "weightKg": 345.5,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700002",
+      "receiver": {
+        "name": "John Olson",
+        "street": "Wellhouse Street 10",
+        "city": "Ostersund"
+      },
+      "packages": 6,
+      "weightKg": 345.8,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700003",
+      "receiver": {
+        "name": "Anna Erickson",
+        "street": "Harbour Quay 42",
+        "city": "Solleftea"
+      },
+      "packages": 7,
+      "weightKg": 555.4,
+      "service": "dangerous goods",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700004",
+      "receiver": {
+        "name": "Ingrid Olson",
+        "street": "High Street 69",
+        "city": "Umea"
+      },
+      "packages": 2,
+      "weightKg": 434.5,
+      "service": "pallet",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700005",
+      "receiver": {
+        "name": "Sarah Olson",
+        "street": "High Street 54",
+        "city": "Kramfors"
+      },
+      "packages": 4,
+      "weightKg": 833.8,
+      "service": "dangerous goods",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700006",
+      "receiver": {
+        "name": "Karen Larson",
+        "street": "Merchant Street 25",
+        "city": "Ornskoldsvik"
+      },
+      "packages": 8,
+      "weightKg": 313.0,
+      "service": "temperature controlled",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700007",
+      "receiver": {
+        "name": "Eve Anderson",
+        "street": "Wellhouse Street 43",
+        "city": "Ornskoldsvik"
+      },
+      "packages": 10,
+      "weightKg": 464.6,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700008",
+      "receiver": {
+        "name": "Sarah Gustafson",
+        "street": "New Bridge Road 13",
+        "city": "Skelleftea"
+      },
+      "packages": 1,
+      "weightKg": 489.9,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700009",
+      "receiver": {
+        "name": "Axel Larson",
+        "street": "Wellhouse Street 88",
+        "city": "Sundsvall"
+      },
+      "packages": 4,
+      "weightKg": 179.4,
+      "service": "pallet",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700010",
+      "receiver": {
+        "name": "Peter Peterson",
+        "street": "Nightbay Road 51",
+        "city": "Harnosand"
+      },
+      "packages": 3,
+      "weightKg": 346.0,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700011",
+      "receiver": {
+        "name": "Linda Johnson",
+        "street": "Nightbay Road 62",
+        "city": "Umea"
+      },
+      "packages": 10,
+      "weightKg": 918.8,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700012",
+      "receiver": {
+        "name": "Peter Erickson",
+        "street": "Shipyard Street 78",
+        "city": "Kramfors"
+      },
+      "packages": 6,
+      "weightKg": 198.5,
+      "service": "temperature controlled",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700013",
+      "receiver": {
+        "name": "Eve Lindgren",
+        "street": "New Bridge Road 21",
+        "city": "Kramfors"
+      },
+      "packages": 8,
+      "weightKg": 413.6,
+      "service": "standard",
+      "unCode": null
+    }
+  ]
+}

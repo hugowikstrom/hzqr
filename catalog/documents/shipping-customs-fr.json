@@ -1,0 +1,181 @@
+{
+  "manifestId": "MAN-2026-5831",
+  "kind": "customs",
+  "vehicle": {
+    "registration": "AFH32",
+    "driver": "Anne Moreau"
+  },
+  "departure": "2026-06-22T09:41:00Z",
+  "type": "shipping-customs-fr",
+  "lang": "fr",
+  "consignments": [
+    {
+      "waybill": "WB700000",
+      "receiver": {
+        "name": "Ingrid Andersson",
+        "street": "Rue de la Fontaine 17",
+        "city": "Härnösand"
+      },
+      "packages": 12,
+      "weightKg": 972.2,
+      "service": "palette",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700001",
+      "receiver": {
+        "name": "Laurent Martin",
+        "street": "Rue du Chantier 18",
+        "city": "Timrå"
+      },
+      "packages": 3,
+      "weightKg": 78.2,
+      "service": "palette",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700002",
+      "receiver": {
+        "name": "Axel Leroy",
+        "street": "Rue des Marchands 49",
+        "city": "Örnsköldsvik"
+      },
+      "packages": 2,
+      "weightKg": 681.3,
+      "service": "température dirigée",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700003",
+      "receiver": {
+        "name": "Line Dubois",
+        "street": "Rue du Château 18",
+        "city": "Kramfors"
+      },
+      "packages": 4,
+      "weightKg": 877.6,
+      "service": "palette",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700004",
+      "receiver": {
+        "name": "Axel Petit",
+        "street": "Rue du Château 29",
+        "city": "Sollefteå"
+      },
+      "packages": 12,
+      "weightKg": 55.6,
+      "service": "température dirigée",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700005",
+      "receiver": {
+        "name": "Éric Petit",
+        "street": "Rue des Marchands 74",
+        "city": "Timrå"
+      },
+      "packages": 7,
+      "weightKg": 395.3,
+      "service": "marchandises dangereuses",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700006",
+      "receiver": {
+        "name": "Karine Dubois",
+        "street": "Rue de la Baie 67",
+        "city": "Östersund"
+      },
+      "packages": 10,
+      "weightKg": 62.9,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700007",
+      "receiver": {
+        "name": "Olivier Leroy",
+        "street": "Quai du Port 64",
+        "city": "Skellefteå"
+      },
+      "packages": 9,
+      "weightKg": 880.9,
+      "service": "température dirigée",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700008",
+      "receiver": {
+        "name": "Olivier Leroy",
+        "street": "Quai du Port 48",
+        "city": "Örnsköldsvik"
+      },
+      "packages": 4,
+      "weightKg": 641.2,
+      "service": "température dirigée",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700009",
+      "receiver": {
+        "name": "Gustave Dubois",
+        "street": "Rue de la Fontaine 87",
+        "city": "Härnösand"
+      },
+      "packages": 9,
+      "weightKg": 232.8,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700010",
+      "receiver": {
+        "name": "Jean Petit",
+        "street": "Rue du Pont Neuf 69",
+        "city": "Örnsköldsvik"
+      },
+      "packages": 8,
+      "weightKg": 953.9,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700011",
+      "receiver": {
+        "name": "Éric Durand",
+        "street": "Rue des Marchands 53",
+        "city": "Kramfors"
+      },
+      "packages": 4,
+      "weightKg": 865.8,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700012",
+      "receiver": {
+        "name": "Nicolas Moreau",
+        "street": "Rue de la Baie 75",
+        "city": "Sundsvall"
+      },
+      "packages": 10,
+      "weightKg": 92.1,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700013",
+      "receiver": {
+        "name": "Ingrid Moreau",
+        "street": "Rue du Pont Neuf 64",
+        "city": "Örnsköldsvik"
+      },
+      "packages": 10,
+      "weightKg": 531.2,
+      "service": "standard",
+      "unCode": null
+    }
+  ]
+}

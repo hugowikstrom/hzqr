@@ -1,0 +1,146 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "TAX258",
+  "typ": "payment-bankgiro-fr",
+  "namn": "payment-bankgiro-fr",
+  "beskrivning": "Catalogue type payment-bankgiro-fr",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "documentType",
+        "typ": "enum",
+        "tabell": [
+          "payment-instruction"
+        ]
+      },
+      {
+        "namn": "method",
+        "typ": "enum",
+        "tabell": [
+          "bankgiro"
+        ]
+      },
+      {
+        "namn": "payee",
+        "typ": "objekt",
+        "falt": [
+          {
+            "namn": "name",
+            "typ": "str"
+          },
+          {
+            "namn": "orgNumber",
+            "typ": "enum",
+            "tabell": [
+              "556677-8899"
+            ]
+          },
+          {
+            "namn": "vatNumber",
+            "typ": "enum",
+            "tabell": [
+              "SE556677889901"
+            ]
+          }
+        ]
+      },
+      {
+        "namn": "reference",
+        "typ": "monster",
+        "monster": "OCR{tal}"
+      },
+      {
+        "namn": "currency",
+        "typ": "enum",
+        "tabell": [
+          "SEK"
+        ]
+      },
+      {
+        "namn": "issued",
+        "typ": "str"
+      },
+      {
+        "namn": "dueDate",
+        "typ": "str"
+      },
+      {
+        "namn": "totalSek",
+        "typ": "decimal2"
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "payment-bankgiro-fr"
+        ]
+      },
+      {
+        "namn": "lang",
+        "typ": "enum",
+        "tabell": [
+          "fr"
+        ]
+      },
+      {
+        "namn": "instructions",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "step",
+            "typ": "int"
+          },
+          {
+            "namn": "instruction",
+            "typ": "str"
+          },
+          {
+            "namn": "field",
+            "typ": "enum",
+            "tabell": [
+              "bénéficiaire",
+              "message",
+              "montant",
+              "référence",
+              "échéance"
+            ]
+          },
+          {
+            "namn": "value",
+            "typ": "enum",
+            "tabell": [
+              "237-5554",
+              "283-8338",
+              "399-1055",
+              "649-9586",
+              "810-2243"
+            ]
+          },
+          {
+            "namn": "mandatory",
+            "typ": "bool"
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 8893
+    }
+  ],
+  "matt": {
+    "halletByte": 3076,
+    "kanonByte": 395,
+    "utanOrdbokByte": 774,
+    "originalByte": 3096
+  },
+  "skapad": "2026-11-27"
+}

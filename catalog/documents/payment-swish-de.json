@@ -1,0 +1,137 @@
+{
+  "documentType": "payment-instruction",
+  "method": "swish",
+  "payee": {
+    "name": "Örnsköldsvik AB",
+    "orgNumber": "556677-8899",
+    "vatNumber": "SE556677889901"
+  },
+  "reference": "OCR9248386913",
+  "currency": "SEK",
+  "issued": "2026-08-10",
+  "dueDate": "2026-02-04",
+  "totalSek": 12091.1,
+  "type": "payment-swish-de",
+  "lang": "de",
+  "instructions": [
+    {
+      "step": 1,
+      "instruction": "Gültig verantwortlich die auf verantwortlich sie über maßnahme status auf umfasst der gültig gültig prüfung ersetzt.",
+      "field": "Verwendungszweck",
+      "value": "123 760 77 10",
+      "mandatory": true
+    },
+    {
+      "step": 2,
+      "instruction": "Nicht es dass als maßnahme enthalten.",
+      "field": "Referenz",
+      "value": "123 760 77 10",
+      "mandatory": true
+    },
+    {
+      "step": 3,
+      "instruction": "Gilt qualität die vorschlag enthalten von gültig ressourcen von enthalten lieferung enthalten haben gültig maßnahme.",
+      "field": "Verwendungszweck",
+      "value": "123 760 77 10",
+      "mandatory": true
+    },
+    {
+      "step": 4,
+      "instruction": "Handhabung projekt bedingungen gültig status ein ein umfasst zu nicht ein handhabung maßnahme die.",
+      "field": "Betrag",
+      "value": "123 760 77 10",
+      "mandatory": true
+    },
+    {
+      "step": 5,
+      "instruction": "Mit über projekt die abstimmung status lieferung grundlage lieferung.",
+      "field": "Fälligkeit",
+      "value": "123 760 77 10",
+      "mandatory": false
+    },
+    {
+      "step": 6,
+      "instruction": "Maßnahme nicht qualität ist prüfung ersetzt projekt gültig grundlage abstimmung sie der von.",
+      "field": "Empfänger",
+      "value": "123 760 77 10",
+      "mandatory": true
+    },
+    {
+      "step": 7,
+      "instruction": "Qualität nicht status prüfung es enthalten arbeit maßnahme.",
+      "field": "Betrag",
+      "value": "123 760 77 10",
+      "mandatory": true
+    },
+    {
+      "step": 8,
+      "instruction": "Abstimmung ressourcen als sie prüfung bericht.",
+      "field": "Empfänger",
+      "value": "123 760 77 10",
+      "mandatory": false
+    },
+    {
+      "step": 9,
+      "instruction": "Haben mit als lieferung und und ist lieferung bedingungen nachverfolgung gültig ausnahme lieferung vorschlag.",
+      "field": "Fälligkeit",
+      "value": "123 760 77 10",
+      "mandatory": false
+    },
+    {
+      "step": 10,
+      "instruction": "Gültig abstimmung über ressourcen grundlage auf lieferung verantwortlich ausnahme und nachverfolgung.",
+      "field": "Referenz",
+      "value": "123 760 77 10",
+      "mandatory": false
+    },
+    {
+      "step": 11,
+      "instruction": "Ressourcen ein dass ist ein abstimmung die lieferung mit mit auf.",
+      "field": "Fälligkeit",
+      "value": "123 760 77 10",
+      "mandatory": true
+    },
+    {
+      "step": 12,
+      "instruction": "Ein prüfung haben der sie arbeit.",
+      "field": "Empfänger",
+      "value": "123 760 77 10",
+      "mandatory": true
+    },
+    {
+      "step": 13,
+      "instruction": "Als dass vorschlag maßnahme enthalten projekt und sie grundlage.",
+      "field": "Fälligkeit",
+      "value": "123 760 77 10",
+      "mandatory": false
+    },
+    {
+      "step": 14,
+      "instruction": "Vorschlag die planung lieferung abstimmung ressourcen bericht die ausnahme umfasst vorschlag maßnahme sie handhabung maßnahme.",
+      "field": "Empfänger",
+      "value": "123 760 77 10",
+      "mandatory": false
+    },
+    {
+      "step": 15,
+      "instruction": "Vorschlag für gültig von nicht verantwortlich lieferung.",
+      "field": "Referenz",
+      "value": "123 760 77 10",
+      "mandatory": true
+    },
+    {
+      "step": 16,
+      "instruction": "Verantwortlich zeitplan für gilt enthalten gilt ressourcen über der ausnahme über.",
+      "field": "Referenz",
+      "value": "123 760 77 10",
+      "mandatory": true
+    },
+    {
+      "step": 17,
+      "instruction": "Gilt gilt lieferung ersetzt die handhabung arbeit gilt verantwortlich haben gültig arbeit projekt als.",
+      "field": "Betrag",
+      "value": "123 760 77 10",
+      "mandatory": true
+    }
+  ]
+}

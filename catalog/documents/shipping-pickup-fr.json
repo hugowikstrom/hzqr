@@ -1,0 +1,181 @@
+{
+  "manifestId": "MAN-2026-1307",
+  "kind": "pickup",
+  "vehicle": {
+    "registration": "AEH54",
+    "driver": "Olivier Johansson"
+  },
+  "departure": "2026-01-17T13:27:00Z",
+  "type": "shipping-pickup-fr",
+  "lang": "fr",
+  "consignments": [
+    {
+      "waybill": "WB700000",
+      "receiver": {
+        "name": "Pierre Petit",
+        "street": "Rue du Pont Neuf 39",
+        "city": "Kramfors"
+      },
+      "packages": 7,
+      "weightKg": 874.7,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700001",
+      "receiver": {
+        "name": "Karine Dubois",
+        "street": "Rue du Chantier 68",
+        "city": "Luleå"
+      },
+      "packages": 8,
+      "weightKg": 24.6,
+      "service": "température dirigée",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700002",
+      "receiver": {
+        "name": "Pierre Andersson",
+        "street": "Rue des Marchands 62",
+        "city": "Sundsvall"
+      },
+      "packages": 12,
+      "weightKg": 158.7,
+      "service": "température dirigée",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700003",
+      "receiver": {
+        "name": "Axel Moreau",
+        "street": "Rue du Chantier 61",
+        "city": "Luleå"
+      },
+      "packages": 7,
+      "weightKg": 342.4,
+      "service": "palette",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700004",
+      "receiver": {
+        "name": "Marie Robert",
+        "street": "Rue du Chantier 80",
+        "city": "Östersund"
+      },
+      "packages": 5,
+      "weightKg": 393.0,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700005",
+      "receiver": {
+        "name": "Ingrid Richard",
+        "street": "Rue du Château 49",
+        "city": "Timrå"
+      },
+      "packages": 5,
+      "weightKg": 625.2,
+      "service": "palette",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700006",
+      "receiver": {
+        "name": "Sara Martin",
+        "street": "Grande Rue 83",
+        "city": "Skellefteå"
+      },
+      "packages": 5,
+      "weightKg": 577.1,
+      "service": "température dirigée",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700007",
+      "receiver": {
+        "name": "Laurent Durand",
+        "street": "Rue du Chantier 8",
+        "city": "Östersund"
+      },
+      "packages": 5,
+      "weightKg": 486.6,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700008",
+      "receiver": {
+        "name": "Axel Andersson",
+        "street": "Rue des Marchands 3",
+        "city": "Skellefteå"
+      },
+      "packages": 5,
+      "weightKg": 260.2,
+      "service": "température dirigée",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700009",
+      "receiver": {
+        "name": "Line Bernard",
+        "street": "Rue de la Fontaine 86",
+        "city": "Luleå"
+      },
+      "packages": 2,
+      "weightKg": 340.4,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700010",
+      "receiver": {
+        "name": "Anne Richard",
+        "street": "Rue des Marchands 40",
+        "city": "Östersund"
+      },
+      "packages": 10,
+      "weightKg": 65.9,
+      "service": "marchandises dangereuses",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700011",
+      "receiver": {
+        "name": "Olivier Thomas",
+        "street": "Quai du Port 48",
+        "city": "Umeå"
+      },
+      "packages": 10,
+      "weightKg": 523.9,
+      "service": "marchandises dangereuses",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700012",
+      "receiver": {
+        "name": "Laurent Andersson",
+        "street": "Rue du Chantier 10",
+        "city": "Härnösand"
+      },
+      "packages": 5,
+      "weightKg": 310.1,
+      "service": "palette",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700013",
+      "receiver": {
+        "name": "Line Robert",
+        "street": "Rue de la Baie 71",
+        "city": "Skellefteå"
+      },
+      "packages": 5,
+      "weightKg": 426.3,
+      "service": "standard",
+      "unCode": null
+    }
+  ]
+}

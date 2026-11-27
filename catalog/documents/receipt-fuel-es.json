@@ -1,0 +1,209 @@
+{
+  "receiptNumber": "KV-126648",
+  "type": "receipt-fuel-es",
+  "merchant": {
+    "name": "Härnösand fuel",
+    "orgNumber": "556677-8899",
+    "address": "Calle de la Fuente 77",
+    "city": "Umeå"
+  },
+  "soldAt": "2026-07-15T18:58:00Z",
+  "cashier": "María Sánchez",
+  "vatSummary": [
+    {
+      "rate": 25,
+      "vatSek": 509.43
+    },
+    {
+      "rate": 12,
+      "vatSek": 115.88
+    }
+  ],
+  "lang": "es",
+  "lines": [
+    {
+      "line": 1,
+      "article": "Pan",
+      "quantity": 6,
+      "unitPriceSek": 406.78,
+      "vatRate": 12,
+      "discountSek": 12.78
+    },
+    {
+      "line": 2,
+      "article": "Paracetamol",
+      "quantity": 1,
+      "unitPriceSek": 319.97,
+      "vatRate": 12,
+      "discountSek": 8.49
+    },
+    {
+      "line": 3,
+      "article": "Café",
+      "quantity": 1,
+      "unitPriceSek": 277.46,
+      "vatRate": 6,
+      "discountSek": 4.95
+    },
+    {
+      "line": 4,
+      "article": "Leche",
+      "quantity": 2,
+      "unitPriceSek": 22.36,
+      "vatRate": 6,
+      "discountSek": 5.72
+    },
+    {
+      "line": 5,
+      "article": "Queso",
+      "quantity": 3,
+      "unitPriceSek": 642.66,
+      "vatRate": 6,
+      "discountSek": 0.28
+    },
+    {
+      "line": 6,
+      "article": "Gasolina 95",
+      "quantity": 6,
+      "unitPriceSek": 251.23,
+      "vatRate": 25,
+      "discountSek": 14.5
+    },
+    {
+      "line": 7,
+      "article": "Gasolina 95",
+      "quantity": 6,
+      "unitPriceSek": 406.99,
+      "vatRate": 12,
+      "discountSek": 17.31
+    },
+    {
+      "line": 8,
+      "article": "Queso",
+      "quantity": 3,
+      "unitPriceSek": 333.32,
+      "vatRate": 6,
+      "discountSek": 1.09
+    },
+    {
+      "line": 9,
+      "article": "Aparcamiento",
+      "quantity": 5,
+      "unitPriceSek": 452.33,
+      "vatRate": 6,
+      "discountSek": 11.58
+    },
+    {
+      "line": 10,
+      "article": "Aparcamiento",
+      "quantity": 3,
+      "unitPriceSek": 41.63,
+      "vatRate": 25,
+      "discountSek": 11.71
+    },
+    {
+      "line": 11,
+      "article": "Pan",
+      "quantity": 6,
+      "unitPriceSek": 35.02,
+      "vatRate": 12,
+      "discountSek": 5.22
+    },
+    {
+      "line": 12,
+      "article": "Café",
+      "quantity": 2,
+      "unitPriceSek": 597.91,
+      "vatRate": 12,
+      "discountSek": 3.67
+    },
+    {
+      "line": 13,
+      "article": "Leche",
+      "quantity": 5,
+      "unitPriceSek": 426.44,
+      "vatRate": 25,
+      "discountSek": 10.58
+    },
+    {
+      "line": 14,
+      "article": "Aparcamiento",
+      "quantity": 6,
+      "unitPriceSek": 507.71,
+      "vatRate": 6,
+      "discountSek": 5.62
+    },
+    {
+      "line": 15,
+      "article": "Gasolina 95",
+      "quantity": 1,
+      "unitPriceSek": 147.25,
+      "vatRate": 25,
+      "discountSek": 3.27
+    },
+    {
+      "line": 16,
+      "article": "Aparcamiento",
+      "quantity": 2,
+      "unitPriceSek": 535.66,
+      "vatRate": 25,
+      "discountSek": 11.97
+    },
+    {
+      "line": 17,
+      "article": "Aparcamiento",
+      "quantity": 3,
+      "unitPriceSek": 125.75,
+      "vatRate": 25,
+      "discountSek": 17.04
+    },
+    {
+      "line": 18,
+      "article": "Gasolina 95",
+      "quantity": 1,
+      "unitPriceSek": 40.08,
+      "vatRate": 12,
+      "discountSek": 17.94
+    },
+    {
+      "line": 19,
+      "article": "Paracetamol",
+      "quantity": 5,
+      "unitPriceSek": 423.59,
+      "vatRate": 25,
+      "discountSek": 4.14
+    },
+    {
+      "line": 20,
+      "article": "Aparcamiento",
+      "quantity": 6,
+      "unitPriceSek": 400.78,
+      "vatRate": 6,
+      "discountSek": 8.82
+    },
+    {
+      "line": 21,
+      "article": "Pan",
+      "quantity": 6,
+      "unitPriceSek": 612.09,
+      "vatRate": 25,
+      "discountSek": 10.35
+    },
+    {
+      "line": 22,
+      "article": "Paracetamol",
+      "quantity": 2,
+      "unitPriceSek": 215.03,
+      "vatRate": 6,
+      "discountSek": 1.21
+    },
+    {
+      "line": 23,
+      "article": "Café",
+      "quantity": 6,
+      "unitPriceSek": 168.76,
+      "vatRate": 6,
+      "discountSek": 18.45
+    }
+  ]
+}

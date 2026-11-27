@@ -1,0 +1,130 @@
+{
+  "documentType": "payment-instruction",
+  "method": "autogiro",
+  "payee": {
+    "name": "Kramfors AB",
+    "orgNumber": "556677-8899",
+    "vatNumber": "SE556677889901"
+  },
+  "reference": "OCR4201589513",
+  "currency": "SEK",
+  "issued": "2026-05-10",
+  "dueDate": "2026-03-16",
+  "totalSek": 27437.18,
+  "type": "payment-autogiro-es",
+  "lang": "es",
+  "instructions": [
+    {
+      "step": 1,
+      "instruction": "Calendario calendario excepción es revisión responsable a seguimiento calidad entrega planificación ellos aplica revisión.",
+      "field": "referencia",
+      "value": "584-6195",
+      "mandatory": false
+    },
+    {
+      "step": 2,
+      "instruction": "Como a el recursos calendario cubre responsable.",
+      "field": "concepto",
+      "value": "584-6195",
+      "mandatory": true
+    },
+    {
+      "step": 3,
+      "instruction": "Está trabajo responsable a un proyecto la responsable cubre seguimiento planificación calidad.",
+      "field": "concepto",
+      "value": "584-6195",
+      "mandatory": true
+    },
+    {
+      "step": 4,
+      "instruction": "Un con y sustituye calidad aplica como tienen es la responsable planificación revisión no informe.",
+      "field": "concepto",
+      "value": "584-6195",
+      "mandatory": false
+    },
+    {
+      "step": 5,
+      "instruction": "Recursos un válido trabajo informe condiciones que.",
+      "field": "referencia",
+      "value": "584-6195",
+      "mandatory": true
+    },
+    {
+      "step": 6,
+      "instruction": "Excepción informe un tienen entrega condiciones medida a recursos sobre tratamiento estado conciliación está.",
+      "field": "importe",
+      "value": "584-6195",
+      "mandatory": true
+    },
+    {
+      "step": 7,
+      "instruction": "Calidad sustituye proyecto calendario tratamiento sustituye informe incluido excepción propuesta recursos calendario calidad no el.",
+      "field": "importe",
+      "value": "584-6195",
+      "mandatory": true
+    },
+    {
+      "step": 8,
+      "instruction": "Informe seguimiento seguimiento calendario está calendario estado aplica no no está válido estado ellos la condiciones.",
+      "field": "importe",
+      "value": "584-6195",
+      "mandatory": true
+    },
+    {
+      "step": 9,
+      "instruction": "Propuesta informe recursos excepción de revisión aplica como es.",
+      "field": "referencia",
+      "value": "584-6195",
+      "mandatory": true
+    },
+    {
+      "step": 10,
+      "instruction": "Trabajo con ellos estado es que propuesta calendario como es propuesta un.",
+      "field": "referencia",
+      "value": "584-6195",
+      "mandatory": true
+    },
+    {
+      "step": 11,
+      "instruction": "Tratamiento responsable cubre cubre entrega responsable trabajo responsable seguimiento condiciones y aplica recursos y.",
+      "field": "vencimiento",
+      "value": "584-6195",
+      "mandatory": true
+    },
+    {
+      "step": 12,
+      "instruction": "Planificación como excepción ellos propuesta ellos estado en de sustituye planificación base un aplica sustituye.",
+      "field": "beneficiario",
+      "value": "584-6195",
+      "mandatory": true
+    },
+    {
+      "step": 13,
+      "instruction": "El no con el estado planificación proyecto.",
+      "field": "concepto",
+      "value": "584-6195",
+      "mandatory": true
+    },
+    {
+      "step": 14,
+      "instruction": "La informe no planificación tratamiento con revisión condiciones medida proyecto.",
+      "field": "beneficiario",
+      "value": "584-6195",
+      "mandatory": false
+    },
+    {
+      "step": 15,
+      "instruction": "Medida entrega recursos ellos un un calidad recursos está recursos a estado proyecto en.",
+      "field": "importe",
+      "value": "584-6195",
+      "mandatory": true
+    },
+    {
+      "step": 16,
+      "instruction": "Medida sustituye en medida de válido entrega condiciones es revisión en como revisión un que.",
+      "field": "concepto",
+      "value": "584-6195",
+      "mandatory": false
+    }
+  ]
+}

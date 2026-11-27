@@ -1,0 +1,209 @@
+{
+  "formId": "FRM-4833",
+  "kind": "incident",
+  "title": "Included for reconciliation not covers quality project.",
+  "version": "4.1",
+  "submittedAt": null,
+  "type": "form-incident-en",
+  "lang": "en",
+  "fields": [
+    {
+      "name": "field_1",
+      "label": "Handling status it.",
+      "type": "date",
+      "required": true,
+      "options": [
+        "no",
+        "don't know",
+        "maybe"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_2",
+      "label": "Project that applies have planning with.",
+      "type": "scale",
+      "required": false,
+      "options": [],
+      "value": null
+    },
+    {
+      "name": "field_3",
+      "label": "Reconciliation for for exception.",
+      "type": "number",
+      "required": true,
+      "options": [],
+      "value": null
+    },
+    {
+      "name": "field_4",
+      "label": "Have follow-up as resources report.",
+      "type": "text",
+      "required": false,
+      "options": [
+        "partly",
+        "maybe",
+        "other"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_5",
+      "label": "Included covers handling project of.",
+      "type": "number",
+      "required": false,
+      "options": [],
+      "value": 3
+    },
+    {
+      "name": "field_6",
+      "label": "As terms and basis follow-up not.",
+      "type": "scale",
+      "required": true,
+      "options": [
+        "yes",
+        "other",
+        "partly"
+      ],
+      "value": "Terms work."
+    },
+    {
+      "name": "field_7",
+      "label": "With action replaces planning.",
+      "type": "select",
+      "required": false,
+      "options": [
+        "yes",
+        "other",
+        "no",
+        "maybe"
+      ],
+      "value": 5
+    },
+    {
+      "name": "field_8",
+      "label": "Follow-up terms schedule quality.",
+      "type": "select",
+      "required": true,
+      "options": [
+        "other",
+        "partly",
+        "yes"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_9",
+      "label": "The schedule planning the.",
+      "type": "checkbox",
+      "required": true,
+      "options": [
+        "yes",
+        "other",
+        "partly",
+        "no"
+      ],
+      "value": "Not applies covers."
+    },
+    {
+      "name": "field_10",
+      "label": "Included of that reconciliation they.",
+      "type": "date",
+      "required": true,
+      "options": [
+        "no",
+        "other"
+      ],
+      "value": "Project reconciliation basis handling."
+    },
+    {
+      "name": "field_11",
+      "label": "And exception.",
+      "type": "select",
+      "required": false,
+      "options": [
+        "maybe",
+        "other"
+      ],
+      "value": "A the it have."
+    },
+    {
+      "name": "field_12",
+      "label": "Review delivery follow-up for.",
+      "type": "text",
+      "required": true,
+      "options": [
+        "other",
+        "partly",
+        "yes",
+        "no"
+      ],
+      "value": "Replaces action handling."
+    },
+    {
+      "name": "field_13",
+      "label": "Planning basis.",
+      "type": "text",
+      "required": true,
+      "options": [
+        "other",
+        "yes"
+      ],
+      "value": 1
+    },
+    {
+      "name": "field_14",
+      "label": "Covers have of valid it schedule.",
+      "type": "date",
+      "required": true,
+      "options": [],
+      "value": 1
+    },
+    {
+      "name": "field_15",
+      "label": "Action they for.",
+      "type": "date",
+      "required": false,
+      "options": [
+        "maybe"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_16",
+      "label": "Resources for about replaces terms project.",
+      "type": "date",
+      "required": false,
+      "options": [
+        "yes",
+        "don't know"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_17",
+      "label": "As responsible applies planning the.",
+      "type": "scale",
+      "required": true,
+      "options": [
+        "don't know",
+        "yes",
+        "no",
+        "maybe"
+      ],
+      "value": "That."
+    },
+    {
+      "name": "field_18",
+      "label": "Report to have.",
+      "type": "scale",
+      "required": true,
+      "options": [
+        "don't know",
+        "other",
+        "no"
+      ],
+      "value": 1
+    }
+  ]
+}

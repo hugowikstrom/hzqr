@@ -1,0 +1,137 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "PXGP2A",
+  "typ": "shipping-cold-es",
+  "namn": "shipping-cold-es",
+  "beskrivning": "Catalogue type shipping-cold-es",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "manifestId",
+        "typ": "str"
+      },
+      {
+        "namn": "kind",
+        "typ": "enum",
+        "tabell": [
+          "cold"
+        ]
+      },
+      {
+        "namn": "vehicle",
+        "typ": "objekt",
+        "falt": [
+          {
+            "namn": "registration",
+            "typ": "str"
+          },
+          {
+            "namn": "driver",
+            "typ": "str"
+          }
+        ]
+      },
+      {
+        "namn": "departure",
+        "typ": "datumMin"
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "shipping-cold-es"
+        ]
+      },
+      {
+        "namn": "lang",
+        "typ": "enum",
+        "tabell": [
+          "es"
+        ]
+      },
+      {
+        "namn": "consignments",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "waybill",
+            "typ": "monster",
+            "monster": "WB{tal}"
+          },
+          {
+            "namn": "receiver",
+            "typ": "objekt",
+            "falt": [
+              {
+                "namn": "name",
+                "typ": "str"
+              },
+              {
+                "namn": "street",
+                "typ": "str"
+              },
+              {
+                "namn": "city",
+                "typ": "enum",
+                "tabell": [
+                  "Härnösand",
+                  "Kramfors",
+                  "Luleå",
+                  "Skellefteå",
+                  "Sollefteå",
+                  "Sundsvall",
+                  "Timrå",
+                  "Umeå",
+                  "Örnsköldsvik",
+                  "Östersund"
+                ]
+              }
+            ]
+          },
+          {
+            "namn": "packages",
+            "typ": "int"
+          },
+          {
+            "namn": "weightKg",
+            "typ": "decimal2"
+          },
+          {
+            "namn": "service",
+            "typ": "enum",
+            "tabell": [
+              "estándar",
+              "exprés",
+              "mercancías peligrosas",
+              "palé",
+              "temperatura controlada"
+            ]
+          },
+          {
+            "namn": "unCode",
+            "typ": "str"
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 5517
+    }
+  ],
+  "matt": {
+    "halletByte": 1573,
+    "kanonByte": 233,
+    "utanOrdbokByte": 639,
+    "originalByte": 2729
+  },
+  "skapad": "2026-11-27"
+}

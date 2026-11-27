@@ -1,0 +1,198 @@
+{
+  "formId": "FRM-5741",
+  "kind": "registration",
+  "title": "Uppföljning hantering som uppföljning omfattar uppföljning.",
+  "version": "2.4",
+  "submittedAt": null,
+  "type": "form-registration-sv",
+  "lang": "sv",
+  "fields": [
+    {
+      "name": "field_1",
+      "label": "Är ingår om omfattar till.",
+      "type": "scale",
+      "required": false,
+      "options": [],
+      "value": null
+    },
+    {
+      "name": "field_2",
+      "label": "Förvaring förslag för förslag.",
+      "type": "text",
+      "required": true,
+      "options": [
+        "vet ej",
+        "annat",
+        "delvis",
+        "ja"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_3",
+      "label": "För en att ersätter.",
+      "type": "text",
+      "required": false,
+      "options": [
+        "delvis",
+        "nej",
+        "vet ej"
+      ],
+      "value": 1
+    },
+    {
+      "name": "field_4",
+      "label": "Om förslag en att.",
+      "type": "scale",
+      "required": false,
+      "options": [
+        "kanske",
+        "ja"
+      ],
+      "value": "Om ansvarig avstämning giltig."
+    },
+    {
+      "name": "field_5",
+      "label": "På giltig ansvarig leverans.",
+      "type": "select",
+      "required": false,
+      "options": [
+        "kanske",
+        "delvis",
+        "ja"
+      ],
+      "value": 5
+    },
+    {
+      "name": "field_6",
+      "label": "Den den kvalitet.",
+      "type": "number",
+      "required": false,
+      "options": [
+        "nej",
+        "delvis"
+      ],
+      "value": 1
+    },
+    {
+      "name": "field_7",
+      "label": "Förslag till gäller till.",
+      "type": "text",
+      "required": false,
+      "options": [
+        "ja"
+      ],
+      "value": "Projekt för."
+    },
+    {
+      "name": "field_8",
+      "label": "Omfattar granskning.",
+      "type": "checkbox",
+      "required": false,
+      "options": [
+        "annat",
+        "ja"
+      ],
+      "value": 4
+    },
+    {
+      "name": "field_9",
+      "label": "Arbete har på omfattar har.",
+      "type": "date",
+      "required": false,
+      "options": [
+        "vet ej"
+      ],
+      "value": 4
+    },
+    {
+      "name": "field_10",
+      "label": "Det de till till status kvalitet.",
+      "type": "number",
+      "required": false,
+      "options": [
+        "delvis",
+        "nej"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_11",
+      "label": "Arbete leverans granskning uppföljning och.",
+      "type": "scale",
+      "required": true,
+      "options": [],
+      "value": null
+    },
+    {
+      "name": "field_12",
+      "label": "Och undantag av har har uppföljning.",
+      "type": "number",
+      "required": false,
+      "options": [
+        "ja",
+        "delvis"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_13",
+      "label": "Planering på uppföljning underlag.",
+      "type": "scale",
+      "required": false,
+      "options": [],
+      "value": "Giltig."
+    },
+    {
+      "name": "field_14",
+      "label": "Den villkor gäller den leverans.",
+      "type": "scale",
+      "required": false,
+      "options": [],
+      "value": 4
+    },
+    {
+      "name": "field_15",
+      "label": "Som leverans planering tidplan tidplan.",
+      "type": "date",
+      "required": false,
+      "options": [
+        "kanske"
+      ],
+      "value": 4
+    },
+    {
+      "name": "field_16",
+      "label": "För projekt leverans granskning underlag till.",
+      "type": "scale",
+      "required": true,
+      "options": [
+        "nej",
+        "kanske"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_17",
+      "label": "Projekt ansvarig åtgärd projekt de.",
+      "type": "checkbox",
+      "required": false,
+      "options": [
+        "kanske",
+        "ja"
+      ],
+      "value": "Giltig underlag."
+    },
+    {
+      "name": "field_18",
+      "label": "Förvaring de gäller med leverans.",
+      "type": "scale",
+      "required": false,
+      "options": [
+        "nej",
+        "delvis"
+      ],
+      "value": null
+    }
+  ]
+}

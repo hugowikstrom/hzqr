@@ -1,0 +1,144 @@
+{
+  "documentType": "payment-instruction",
+  "method": "swish",
+  "payee": {
+    "name": "Ostersund AB",
+    "orgNumber": "556677-8899",
+    "vatNumber": "SE556677889901"
+  },
+  "reference": "OCR4349292272",
+  "currency": "SEK",
+  "issued": "2026-09-04",
+  "dueDate": "2026-02-25",
+  "totalSek": 30722.3,
+  "type": "payment-swish-en",
+  "lang": "en",
+  "instructions": [
+    {
+      "step": 1,
+      "instruction": "A replaces about with delivery to valid as they is with handling.",
+      "field": "due date",
+      "value": "123 547 44 47",
+      "mandatory": true
+    },
+    {
+      "step": 2,
+      "instruction": "Is action and applies with it resources quality not follow-up work.",
+      "field": "amount",
+      "value": "123 547 44 47",
+      "mandatory": false
+    },
+    {
+      "step": 3,
+      "instruction": "Responsible replaces have as to it replaces valid follow-up.",
+      "field": "payee",
+      "value": "123 547 44 47",
+      "mandatory": true
+    },
+    {
+      "step": 4,
+      "instruction": "Basis have follow-up resources basis project that about action on responsible covers with.",
+      "field": "amount",
+      "value": "123 547 44 47",
+      "mandatory": true
+    },
+    {
+      "step": 5,
+      "instruction": "And is proposal on of terms exception reconciliation report.",
+      "field": "reference",
+      "value": "123 547 44 47",
+      "mandatory": true
+    },
+    {
+      "step": 6,
+      "instruction": "Review on the quality schedule is covers resources a that replaces reconciliation planning.",
+      "field": "amount",
+      "value": "123 547 44 47",
+      "mandatory": true
+    },
+    {
+      "step": 7,
+      "instruction": "Quality about review as with valid the covers work replaces handling planning resources quality report planning.",
+      "field": "payee",
+      "value": "123 547 44 47",
+      "mandatory": true
+    },
+    {
+      "step": 8,
+      "instruction": "Reconciliation is planning handling resources quality schedule applies action.",
+      "field": "message",
+      "value": "123 547 44 47",
+      "mandatory": true
+    },
+    {
+      "step": 9,
+      "instruction": "And a project have have report planning follow-up that.",
+      "field": "message",
+      "value": "123 547 44 47",
+      "mandatory": false
+    },
+    {
+      "step": 10,
+      "instruction": "Is the included reconciliation review a report.",
+      "field": "amount",
+      "value": "123 547 44 47",
+      "mandatory": true
+    },
+    {
+      "step": 11,
+      "instruction": "That quality work on review the applies resources about for.",
+      "field": "message",
+      "value": "123 547 44 47",
+      "mandatory": true
+    },
+    {
+      "step": 12,
+      "instruction": "It status with and review have planning project for.",
+      "field": "due date",
+      "value": "123 547 44 47",
+      "mandatory": false
+    },
+    {
+      "step": 13,
+      "instruction": "Responsible covers proposal about they basis about have that for resources.",
+      "field": "message",
+      "value": "123 547 44 47",
+      "mandatory": false
+    },
+    {
+      "step": 14,
+      "instruction": "Delivery quality applies review is action terms included replaces reconciliation included report on and resources.",
+      "field": "message",
+      "value": "123 547 44 47",
+      "mandatory": true
+    },
+    {
+      "step": 15,
+      "instruction": "Project proposal not for that included.",
+      "field": "reference",
+      "value": "123 547 44 47",
+      "mandatory": false
+    },
+    {
+      "step": 16,
+      "instruction": "Included on and review on for and status of handling action it project.",
+      "field": "due date",
+      "value": "123 547 44 47",
+      "mandatory": true
+    },
+    {
+      "step": 17,
+      "instruction": "Action to review is status with follow-up action not the for covers schedule is as.",
+      "field": "due date",
+      "value": "123 547 44 47",
+      "mandatory": true
+    },
+    {
+      "step": 18,
+      "instruction": "They on the the status delivery with included included follow-up applies project reconciliation of exception.",
+      "field": "reference",
+      "value": "123 547 44 47",
+      "mandatory": true
+    }
+  ]
+}

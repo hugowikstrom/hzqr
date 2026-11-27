@@ -1,0 +1,144 @@
+{
+  "documentType": "payment-instruction",
+  "method": "installment",
+  "payee": {
+    "name": "Skellefteå AB",
+    "orgNumber": "556677-8899",
+    "vatNumber": "SE556677889901"
+  },
+  "reference": "OCR8470831570",
+  "currency": "SEK",
+  "issued": "2026-05-19",
+  "dueDate": "2026-05-06",
+  "totalSek": 19033.88,
+  "type": "payment-installment-de",
+  "lang": "de",
+  "instructions": [
+    {
+      "step": 1,
+      "instruction": "Nicht ein ein enthalten zeitplan haben enthalten grundlage nicht ersetzt haben.",
+      "field": "Fälligkeit",
+      "value": "21",
+      "mandatory": true
+    },
+    {
+      "step": 2,
+      "instruction": "Nicht bericht mit gilt und projekt prüfung es status prüfung.",
+      "field": "Empfänger",
+      "value": "21",
+      "mandatory": true
+    },
+    {
+      "step": 3,
+      "instruction": "Und von umfasst es auf über für grundlage verantwortlich zeitplan maßnahme nachverfolgung mit.",
+      "field": "Empfänger",
+      "value": "21",
+      "mandatory": true
+    },
+    {
+      "step": 4,
+      "instruction": "Vorschlag bedingungen mit für zeitplan ist nachverfolgung es von ersetzt nachverfolgung handhabung dass gültig der ist.",
+      "field": "Betrag",
+      "value": "21",
+      "mandatory": true
+    },
+    {
+      "step": 5,
+      "instruction": "Handhabung als ist es auf vorschlag.",
+      "field": "Referenz",
+      "value": "21",
+      "mandatory": true
+    },
+    {
+      "step": 6,
+      "instruction": "Ersetzt handhabung ersetzt gültig als ein haben gültig sie nicht haben sie ist über.",
+      "field": "Empfänger",
+      "value": "21",
+      "mandatory": false
+    },
+    {
+      "step": 7,
+      "instruction": "Dass haben umfasst projekt und auf ersetzt die nachverfolgung über projekt handhabung zeitplan.",
+      "field": "Fälligkeit",
+      "value": "21",
+      "mandatory": false
+    },
+    {
+      "step": 8,
+      "instruction": "Gilt sie für umfasst prüfung planung von planung haben.",
+      "field": "Betrag",
+      "value": "21",
+      "mandatory": false
+    },
+    {
+      "step": 9,
+      "instruction": "Als der es zu projekt es es es.",
+      "field": "Referenz",
+      "value": "21",
+      "mandatory": true
+    },
+    {
+      "step": 10,
+      "instruction": "Auf und als es qualität zeitplan prüfung der status lieferung sie nicht projekt.",
+      "field": "Betrag",
+      "value": "21",
+      "mandatory": true
+    },
+    {
+      "step": 11,
+      "instruction": "Dass dass mit enthalten projekt für und abstimmung bericht als grundlage es qualität abstimmung ressourcen.",
+      "field": "Referenz",
+      "value": "21",
+      "mandatory": true
+    },
+    {
+      "step": 12,
+      "instruction": "Projekt status umfasst grundlage von ist nachverfolgung es zeitplan projekt.",
+      "field": "Fälligkeit",
+      "value": "21",
+      "mandatory": false
+    },
+    {
+      "step": 13,
+      "instruction": "Verantwortlich umfasst sie ausnahme handhabung umfasst ein als über arbeit verantwortlich es planung nicht.",
+      "field": "Fälligkeit",
+      "value": "21",
+      "mandatory": true
+    },
+    {
+      "step": 14,
+      "instruction": "Bericht es abstimmung grundlage abstimmung ist der.",
+      "field": "Verwendungszweck",
+      "value": "21",
+      "mandatory": true
+    },
+    {
+      "step": 15,
+      "instruction": "Auf ausnahme sie handhabung arbeit nachverfolgung haben.",
+      "field": "Empfänger",
+      "value": "21",
+      "mandatory": true
+    },
+    {
+      "step": 16,
+      "instruction": "Es zu ein ressourcen und als maßnahme ein gültig ausnahme lieferung die ressourcen ausnahme die.",
+      "field": "Fälligkeit",
+      "value": "21",
+      "mandatory": true
+    },
+    {
+      "step": 17,
+      "instruction": "Auf haben ein planung dass ersetzt und es nicht gilt.",
+      "field": "Referenz",
+      "value": "21",
+      "mandatory": true
+    },
+    {
+      "step": 18,
+      "instruction": "Haben handhabung ersetzt ressourcen auf haben vorschlag nicht enthalten arbeit zu ressourcen die der.",
+      "field": "Betrag",
+      "value": "21",
+      "mandatory": true
+    }
+  ]
+}

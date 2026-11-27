@@ -1,0 +1,186 @@
+{
+  "ticketId": "TKT-343562",
+  "kind": "concert",
+  "holder": {
+    "name": "Erik López",
+    "birthYear": 1957
+  },
+  "issued": "2026-12-26T17:50:00Z",
+  "validUntil": "2027-02-09T21:49:00Z",
+  "priceSek": 1866.29,
+  "transferable": true,
+  "type": "ticket-concert-es",
+  "lang": "es",
+  "segments": [
+    {
+      "leg": 1,
+      "from": "Timrå",
+      "to": "Sollefteå",
+      "departure": "2026-10-10T02:36:00Z",
+      "arrival": "2026-08-14T18:14:00Z",
+      "seat": "31F",
+      "label": "Salida",
+      "gate": "B"
+    },
+    {
+      "leg": 2,
+      "from": "Sundsvall",
+      "to": "Umeå",
+      "departure": "2026-08-12T05:58:00Z",
+      "arrival": "2026-04-04T10:02:00Z",
+      "seat": "10B",
+      "label": "Embarque",
+      "gate": "A"
+    },
+    {
+      "leg": 3,
+      "from": "Timrå",
+      "to": "Luleå",
+      "departure": "2026-10-27T12:54:00Z",
+      "arrival": "2026-04-20T23:52:00Z",
+      "seat": "29C",
+      "label": "Coche",
+      "gate": "C"
+    },
+    {
+      "leg": 4,
+      "from": "Luleå",
+      "to": "Sollefteå",
+      "departure": "2026-04-07T06:09:00Z",
+      "arrival": "2026-06-07T02:51:00Z",
+      "seat": "42E",
+      "label": "Embarque",
+      "gate": "C"
+    },
+    {
+      "leg": 5,
+      "from": "Luleå",
+      "to": "Timrå",
+      "departure": "2026-10-07T00:02:00Z",
+      "arrival": "2026-04-05T21:48:00Z",
+      "seat": "21F",
+      "label": "Andén",
+      "gate": "A"
+    },
+    {
+      "leg": 6,
+      "from": "Luleå",
+      "to": "Härnösand",
+      "departure": "2026-10-13T15:13:00Z",
+      "arrival": "2026-09-27T07:02:00Z",
+      "seat": "40A",
+      "label": "Andén",
+      "gate": null
+    },
+    {
+      "leg": 7,
+      "from": "Östersund",
+      "to": "Örnsköldsvik",
+      "departure": "2026-12-15T23:19:00Z",
+      "arrival": "2026-05-08T23:19:00Z",
+      "seat": "42B",
+      "label": "Coche",
+      "gate": "C"
+    },
+    {
+      "leg": 8,
+      "from": "Sundsvall",
+      "to": "Kramfors",
+      "departure": "2026-01-02T14:19:00Z",
+      "arrival": "2026-09-21T06:41:00Z",
+      "seat": "14D",
+      "label": "Llegada",
+      "gate": "A"
+    },
+    {
+      "leg": 9,
+      "from": "Sollefteå",
+      "to": "Sundsvall",
+      "departure": "2026-06-09T14:01:00Z",
+      "arrival": "2026-11-25T19:33:00Z",
+      "seat": "11E",
+      "label": "Andén",
+      "gate": null
+    },
+    {
+      "leg": 10,
+      "from": "Kramfors",
+      "to": "Sundsvall",
+      "departure": "2026-03-21T09:24:00Z",
+      "arrival": "2026-06-15T12:25:00Z",
+      "seat": "9B",
+      "label": "Llegada",
+      "gate": "B"
+    },
+    {
+      "leg": 11,
+      "from": "Umeå",
+      "to": "Kramfors",
+      "departure": "2026-05-27T00:45:00Z",
+      "arrival": "2026-07-11T16:56:00Z",
+      "seat": "5A",
+      "label": "Andén",
+      "gate": "B"
+    },
+    {
+      "leg": 12,
+      "from": "Östersund",
+      "to": "Sundsvall",
+      "departure": "2026-11-13T12:59:00Z",
+      "arrival": "2026-12-20T04:40:00Z",
+      "seat": "7C",
+      "label": "Llegada",
+      "gate": "C"
+    },
+    {
+      "leg": 13,
+      "from": "Kramfors",
+      "to": "Umeå",
+      "departure": "2026-02-13T04:42:00Z",
+      "arrival": "2026-08-26T15:21:00Z",
+      "seat": "29C",
+      "label": "Asiento",
+      "gate": "A"
+    },
+    {
+      "leg": 14,
+      "from": "Sundsvall",
+      "to": "Sundsvall",
+      "departure": "2026-10-26T04:45:00Z",
+      "arrival": "2026-03-09T00:50:00Z",
+      "seat": "8C",
+      "label": "Embarque",
+      "gate": "A"
+    },
+    {
+      "leg": 15,
+      "from": "Umeå",
+      "to": "Örnsköldsvik",
+      "departure": "2026-02-27T04:05:00Z",
+      "arrival": "2026-12-12T12:43:00Z",
+      "seat": "5A",
+      "label": "Coche",
+      "gate": "A"
+    },
+    {
+      "leg": 16,
+      "from": "Härnösand",
+      "to": "Sundsvall",
+      "departure": "2026-12-16T06:27:00Z",
+      "arrival": "2026-06-08T18:24:00Z",
+      "seat": "16D",
+      "label": "Coche",
+      "gate": "B"
+    },
+    {
+      "leg": 17,
+      "from": "Härnösand",
+      "to": "Timrå",
+      "departure": "2026-05-16T14:07:00Z",
+      "arrival": "2026-05-25T16:00:00Z",
+      "seat": "41F",
+      "label": "Andén",
+      "gate": "C"
+    }
+  ]
+}

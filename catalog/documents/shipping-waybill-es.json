@@ -1,0 +1,181 @@
+{
+  "manifestId": "MAN-2026-1056",
+  "kind": "waybill",
+  "vehicle": {
+    "registration": "BEH65",
+    "driver": "Elena González"
+  },
+  "departure": "2026-06-01T08:01:00Z",
+  "type": "shipping-waybill-es",
+  "lang": "es",
+  "consignments": [
+    {
+      "waybill": "WB700000",
+      "receiver": {
+        "name": "Nicolás García",
+        "street": "Calle de la Fuente 83",
+        "city": "Östersund"
+      },
+      "packages": 1,
+      "weightKg": 918.1,
+      "service": "exprés",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700001",
+      "receiver": {
+        "name": "Elena Johansson",
+        "street": "Calle del Castillo 53",
+        "city": "Härnösand"
+      },
+      "packages": 10,
+      "weightKg": 296.5,
+      "service": "estándar",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700002",
+      "receiver": {
+        "name": "Oliverio Torres",
+        "street": "Calle de la Bahía 26",
+        "city": "Östersund"
+      },
+      "packages": 10,
+      "weightKg": 352.0,
+      "service": "mercancías peligrosas",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700003",
+      "receiver": {
+        "name": "Lina Pérez",
+        "street": "Calle del Astillero 20",
+        "city": "Skellefteå"
+      },
+      "packages": 3,
+      "weightKg": 381.1,
+      "service": "palé",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700004",
+      "receiver": {
+        "name": "María Flores",
+        "street": "Muelle del Puerto 31",
+        "city": "Skellefteå"
+      },
+      "packages": 8,
+      "weightKg": 151.8,
+      "service": "palé",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700005",
+      "receiver": {
+        "name": "Eva Andersson",
+        "street": "Calle Mayor 42",
+        "city": "Sollefteå"
+      },
+      "packages": 12,
+      "weightKg": 81.8,
+      "service": "estándar",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700006",
+      "receiver": {
+        "name": "Ana Johansson",
+        "street": "Calle del Puente Nuevo 88",
+        "city": "Umeå"
+      },
+      "packages": 10,
+      "weightKg": 826.0,
+      "service": "mercancías peligrosas",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700007",
+      "receiver": {
+        "name": "Lars Flores",
+        "street": "Calle del Castillo 47",
+        "city": "Skellefteå"
+      },
+      "packages": 10,
+      "weightKg": 2.3,
+      "service": "estándar",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700008",
+      "receiver": {
+        "name": "Erik García",
+        "street": "Calle del Astillero 68",
+        "city": "Timrå"
+      },
+      "packages": 6,
+      "weightKg": 831.0,
+      "service": "estándar",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700009",
+      "receiver": {
+        "name": "Axel Rodríguez",
+        "street": "Calle del Puente Nuevo 49",
+        "city": "Umeå"
+      },
+      "packages": 8,
+      "weightKg": 870.8,
+      "service": "palé",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700010",
+      "receiver": {
+        "name": "Oliverio Andersson",
+        "street": "Calle de la Bahía 76",
+        "city": "Härnösand"
+      },
+      "packages": 4,
+      "weightKg": 697.3,
+      "service": "estándar",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700011",
+      "receiver": {
+        "name": "Ana Sánchez",
+        "street": "Calle del Castillo 60",
+        "city": "Umeå"
+      },
+      "packages": 2,
+      "weightKg": 440.8,
+      "service": "estándar",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700012",
+      "receiver": {
+        "name": "Ingrid Torres",
+        "street": "Calle de los Mercaderes 82",
+        "city": "Örnsköldsvik"
+      },
+      "packages": 7,
+      "weightKg": 172.1,
+      "service": "palé",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700013",
+      "receiver": {
+        "name": "Ingrid Flores",
+        "street": "Calle del Puente Nuevo 65",
+        "city": "Kramfors"
+      },
+      "packages": 11,
+      "weightKg": 295.4,
+      "service": "estándar",
+      "unCode": null
+    }
+  ]
+}

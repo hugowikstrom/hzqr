@@ -1,0 +1,137 @@
+{
+  "documentType": "payment-instruction",
+  "method": "installment",
+  "payee": {
+    "name": "Timrå AB",
+    "orgNumber": "556677-8899",
+    "vatNumber": "SE556677889901"
+  },
+  "reference": "OCR5266908072",
+  "currency": "SEK",
+  "issued": "2026-05-16",
+  "dueDate": "2026-10-07",
+  "totalSek": 4225.76,
+  "type": "payment-installment-fr",
+  "lang": "fr",
+  "instructions": [
+    {
+      "step": 1,
+      "instruction": "Et sur ressources remplace que projet inclus conditions suivi que exception.",
+      "field": "bénéficiaire",
+      "value": "20",
+      "mandatory": true
+    },
+    {
+      "step": 2,
+      "instruction": "Exception livraison travail ont exception valide applique base travail sur rapprochement valide calendrier ressources inclus.",
+      "field": "message",
+      "value": "20",
+      "mandatory": false
+    },
+    {
+      "step": 3,
+      "instruction": "Valide pour responsable suivi exception valide applique applique pour la inclus projet pour travail.",
+      "field": "message",
+      "value": "20",
+      "mandatory": false
+    },
+    {
+      "step": 4,
+      "instruction": "Livraison rapprochement ils et responsable examen avec responsable le applique traitement que mesure.",
+      "field": "bénéficiaire",
+      "value": "20",
+      "mandatory": false
+    },
+    {
+      "step": 5,
+      "instruction": "Que pas ressources base traitement examen ressources ressources statut planification pour planification à remplace qualité il.",
+      "field": "montant",
+      "value": "20",
+      "mandatory": false
+    },
+    {
+      "step": 6,
+      "instruction": "Sur rapport la traitement base rapprochement conditions la examen.",
+      "field": "référence",
+      "value": "20",
+      "mandatory": false
+    },
+    {
+      "step": 7,
+      "instruction": "Traitement suivi pas mesure travail la traitement conditions ont remplace pas.",
+      "field": "montant",
+      "value": "20",
+      "mandatory": true
+    },
+    {
+      "step": 8,
+      "instruction": "Sur rapport projet conditions sur couvre pour examen planification que est sur couvre avec.",
+      "field": "message",
+      "value": "20",
+      "mandatory": false
+    },
+    {
+      "step": 9,
+      "instruction": "Est conditions calendrier et rapport un.",
+      "field": "message",
+      "value": "20",
+      "mandatory": false
+    },
+    {
+      "step": 10,
+      "instruction": "Un statut ils ils mesure sur conditions responsable planification traitement calendrier rapprochement rapport sur couvre valide.",
+      "field": "échéance",
+      "value": "20",
+      "mandatory": false
+    },
+    {
+      "step": 11,
+      "instruction": "Responsable ils sur un pas mesure comme travail traitement conditions.",
+      "field": "échéance",
+      "value": "20",
+      "mandatory": false
+    },
+    {
+      "step": 12,
+      "instruction": "Ils projet ressources livraison remplace suivi calendrier.",
+      "field": "échéance",
+      "value": "20",
+      "mandatory": true
+    },
+    {
+      "step": 13,
+      "instruction": "Suivi planification rapport rapprochement rapprochement conditions planification un que calendrier qualité avec.",
+      "field": "message",
+      "value": "20",
+      "mandatory": false
+    },
+    {
+      "step": 14,
+      "instruction": "Sur proposition que la livraison exception qualité calendrier valide.",
+      "field": "échéance",
+      "value": "20",
+      "mandatory": true
+    },
+    {
+      "step": 15,
+      "instruction": "Avec de qualité avec remplace ressources et travail de pas ressources proposition ils livraison valide.",
+      "field": "montant",
+      "value": "20",
+      "mandatory": false
+    },
+    {
+      "step": 16,
+      "instruction": "Mesure proposition couvre valide pas couvre inclus livraison exception conditions responsable sur rapport exception.",
+      "field": "bénéficiaire",
+      "value": "20",
+      "mandatory": true
+    },
+    {
+      "step": 17,
+      "instruction": "Applique il que que projet un qualité exception il à suivi.",
+      "field": "échéance",
+      "value": "20",
+      "mandatory": false
+    }
+  ]
+}

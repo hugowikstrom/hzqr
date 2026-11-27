@@ -1,0 +1,112 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "C9MHKA",
+  "typ": "schedule-opening-sv",
+  "namn": "schedule-opening-sv",
+  "beskrivning": "Catalogue type schedule-opening-sv",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "scheduleFor",
+        "typ": "enum",
+        "tabell": [
+          "opening"
+        ]
+      },
+      {
+        "namn": "timezone",
+        "typ": "enum",
+        "tabell": [
+          "Europe/Stockholm"
+        ]
+      },
+      {
+        "namn": "week",
+        "typ": "int"
+      },
+      {
+        "namn": "published",
+        "typ": "str"
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "schedule-opening-sv"
+        ]
+      },
+      {
+        "namn": "lang",
+        "typ": "enum",
+        "tabell": [
+          "sv"
+        ]
+      },
+      {
+        "namn": "slots",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "day",
+            "typ": "int"
+          },
+          {
+            "namn": "start",
+            "typ": "str"
+          },
+          {
+            "namn": "end",
+            "typ": "str"
+          },
+          {
+            "namn": "title",
+            "typ": "enum",
+            "tabell": [
+              "Avgång",
+              "Lektion",
+              "Match",
+              "Pass",
+              "Service",
+              "Sändning",
+              "Öppet"
+            ]
+          },
+          {
+            "namn": "resource",
+            "typ": "enum",
+            "tabell": [
+              "Foajén",
+              "Sal A",
+              "Sal B",
+              "Stora salen",
+              "Verkstaden"
+            ]
+          },
+          {
+            "namn": "staff",
+            "typ": "str"
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 4945
+    }
+  ],
+  "matt": {
+    "halletByte": 1547,
+    "kanonByte": 215,
+    "utanOrdbokByte": 529,
+    "originalByte": 2602
+  },
+  "skapad": "2026-11-27"
+}

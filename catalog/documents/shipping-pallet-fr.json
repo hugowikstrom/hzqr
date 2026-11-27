@@ -1,0 +1,181 @@
+{
+  "manifestId": "MAN-2026-9716",
+  "kind": "pallet",
+  "vehicle": {
+    "registration": "BFH44",
+    "driver": "Line Moreau"
+  },
+  "departure": "2026-07-25T22:40:00Z",
+  "type": "shipping-pallet-fr",
+  "lang": "fr",
+  "consignments": [
+    {
+      "waybill": "WB700000",
+      "receiver": {
+        "name": "Jean Bernard",
+        "street": "Rue des Marchands 25",
+        "city": "Örnsköldsvik"
+      },
+      "packages": 10,
+      "weightKg": 293.3,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700001",
+      "receiver": {
+        "name": "Line Robert",
+        "street": "Quai du Port 2",
+        "city": "Östersund"
+      },
+      "packages": 7,
+      "weightKg": 259.7,
+      "service": "marchandises dangereuses",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700002",
+      "receiver": {
+        "name": "Marie Martin",
+        "street": "Rue des Marchands 84",
+        "city": "Härnösand"
+      },
+      "packages": 12,
+      "weightKg": 325.4,
+      "service": "palette",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700003",
+      "receiver": {
+        "name": "Ève Bernard",
+        "street": "Quai du Port 9",
+        "city": "Umeå"
+      },
+      "packages": 1,
+      "weightKg": 805.8,
+      "service": "palette",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700004",
+      "receiver": {
+        "name": "Ingrid Bernard",
+        "street": "Rue des Marchands 33",
+        "city": "Kramfors"
+      },
+      "packages": 2,
+      "weightKg": 155.8,
+      "service": "température dirigée",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700005",
+      "receiver": {
+        "name": "Karine Bernard",
+        "street": "Rue du Pont Neuf 8",
+        "city": "Örnsköldsvik"
+      },
+      "packages": 10,
+      "weightKg": 640.9,
+      "service": "marchandises dangereuses",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700006",
+      "receiver": {
+        "name": "Anne Martin",
+        "street": "Quai du Port 41",
+        "city": "Timrå"
+      },
+      "packages": 5,
+      "weightKg": 786.8,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700007",
+      "receiver": {
+        "name": "Hélène Andersson",
+        "street": "Rue des Marchands 77",
+        "city": "Umeå"
+      },
+      "packages": 4,
+      "weightKg": 914.4,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700008",
+      "receiver": {
+        "name": "Olivier Bernard",
+        "street": "Rue du Château 37",
+        "city": "Skellefteå"
+      },
+      "packages": 8,
+      "weightKg": 766.4,
+      "service": "palette",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700009",
+      "receiver": {
+        "name": "Sara Dubois",
+        "street": "Rue du Château 62",
+        "city": "Timrå"
+      },
+      "packages": 1,
+      "weightKg": 24.7,
+      "service": "marchandises dangereuses",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700010",
+      "receiver": {
+        "name": "Anne Bernard",
+        "street": "Rue des Marchands 52",
+        "city": "Sundsvall"
+      },
+      "packages": 11,
+      "weightKg": 755.3,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700011",
+      "receiver": {
+        "name": "Jean Richard",
+        "street": "Rue de la Fontaine 37",
+        "city": "Örnsköldsvik"
+      },
+      "packages": 4,
+      "weightKg": 62.8,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700012",
+      "receiver": {
+        "name": "Karine Leroy",
+        "street": "Rue du Chantier 51",
+        "city": "Härnösand"
+      },
+      "packages": 8,
+      "weightKg": 595.0,
+      "service": "palette",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700013",
+      "receiver": {
+        "name": "Sara Petit",
+        "street": "Rue du Chantier 21",
+        "city": "Örnsköldsvik"
+      },
+      "packages": 2,
+      "weightKg": 955.4,
+      "service": "palette",
+      "unCode": null
+    }
+  ]
+}

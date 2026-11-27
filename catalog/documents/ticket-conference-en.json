@@ -1,0 +1,186 @@
+{
+  "ticketId": "TKT-692800",
+  "kind": "conference",
+  "holder": {
+    "name": "Eric Carlson",
+    "birthYear": 1952
+  },
+  "issued": "2026-03-26T17:09:00Z",
+  "validUntil": "2027-12-23T03:10:00Z",
+  "priceSek": 1008.84,
+  "transferable": true,
+  "type": "ticket-conference-en",
+  "lang": "en",
+  "segments": [
+    {
+      "leg": 1,
+      "from": "Ostersund",
+      "to": "Kramfors",
+      "departure": "2026-07-14T14:43:00Z",
+      "arrival": "2026-09-04T19:38:00Z",
+      "seat": "16C",
+      "label": "Boarding",
+      "gate": "C"
+    },
+    {
+      "leg": 2,
+      "from": "Solleftea",
+      "to": "Ostersund",
+      "departure": "2026-07-28T06:06:00Z",
+      "arrival": "2026-09-24T16:44:00Z",
+      "seat": "17D",
+      "label": "Platform",
+      "gate": null
+    },
+    {
+      "leg": 3,
+      "from": "Ostersund",
+      "to": "Lulea",
+      "departure": "2026-03-16T18:41:00Z",
+      "arrival": "2026-04-11T05:06:00Z",
+      "seat": "4E",
+      "label": "Departure",
+      "gate": "B"
+    },
+    {
+      "leg": 4,
+      "from": "Umea",
+      "to": "Lulea",
+      "departure": "2026-05-17T18:37:00Z",
+      "arrival": "2026-10-17T16:47:00Z",
+      "seat": "22F",
+      "label": "Coach",
+      "gate": "C"
+    },
+    {
+      "leg": 5,
+      "from": "Umea",
+      "to": "Harnosand",
+      "departure": "2026-07-14T00:00:00Z",
+      "arrival": "2026-11-09T16:12:00Z",
+      "seat": "12A",
+      "label": "Platform",
+      "gate": "B"
+    },
+    {
+      "leg": 6,
+      "from": "Timra",
+      "to": "Ostersund",
+      "departure": "2026-10-08T20:45:00Z",
+      "arrival": "2026-02-14T15:31:00Z",
+      "seat": "33A",
+      "label": "Departure",
+      "gate": "B"
+    },
+    {
+      "leg": 7,
+      "from": "Lulea",
+      "to": "Skelleftea",
+      "departure": "2026-03-05T16:02:00Z",
+      "arrival": "2026-01-20T13:26:00Z",
+      "seat": "41F",
+      "label": "Arrival",
+      "gate": "B"
+    },
+    {
+      "leg": 8,
+      "from": "Kramfors",
+      "to": "Solleftea",
+      "departure": "2026-03-11T16:48:00Z",
+      "arrival": "2026-04-18T05:36:00Z",
+      "seat": "28F",
+      "label": "Platform",
+      "gate": "C"
+    },
+    {
+      "leg": 9,
+      "from": "Timra",
+      "to": "Solleftea",
+      "departure": "2026-10-28T05:00:00Z",
+      "arrival": "2026-09-10T23:24:00Z",
+      "seat": "22E",
+      "label": "Departure",
+      "gate": "C"
+    },
+    {
+      "leg": 10,
+      "from": "Sundsvall",
+      "to": "Kramfors",
+      "departure": "2026-03-28T05:48:00Z",
+      "arrival": "2026-03-03T11:01:00Z",
+      "seat": "24C",
+      "label": "Platform",
+      "gate": "B"
+    },
+    {
+      "leg": 11,
+      "from": "Kramfors",
+      "to": "Sundsvall",
+      "departure": "2026-05-18T09:37:00Z",
+      "arrival": "2026-05-09T00:30:00Z",
+      "seat": "14A",
+      "label": "Arrival",
+      "gate": null
+    },
+    {
+      "leg": 12,
+      "from": "Ornskoldsvik",
+      "to": "Timra",
+      "departure": "2026-09-26T09:10:00Z",
+      "arrival": "2026-02-27T07:02:00Z",
+      "seat": "1F",
+      "label": "Departure",
+      "gate": "B"
+    },
+    {
+      "leg": 13,
+      "from": "Ostersund",
+      "to": "Timra",
+      "departure": "2026-12-21T00:29:00Z",
+      "arrival": "2026-08-18T13:27:00Z",
+      "seat": "39F",
+      "label": "Departure",
+      "gate": null
+    },
+    {
+      "leg": 14,
+      "from": "Timra",
+      "to": "Solleftea",
+      "departure": "2026-11-09T21:18:00Z",
+      "arrival": "2026-01-16T22:10:00Z",
+      "seat": "21A",
+      "label": "Seat",
+      "gate": "C"
+    },
+    {
+      "leg": 15,
+      "from": "Ostersund",
+      "to": "Ostersund",
+      "departure": "2026-03-28T09:14:00Z",
+      "arrival": "2026-06-24T23:54:00Z",
+      "seat": "14A",
+      "label": "Seat",
+      "gate": null
+    },
+    {
+      "leg": 16,
+      "from": "Sundsvall",
+      "to": "Sundsvall",
+      "departure": "2026-06-04T21:02:00Z",
+      "arrival": "2026-06-14T09:29:00Z",
+      "seat": "26F",
+      "label": "Boarding",
+      "gate": "A"
+    },
+    {
+      "leg": 17,
+      "from": "Sundsvall",
+      "to": "Lulea",
+      "departure": "2026-02-28T11:30:00Z",
+      "arrival": "2026-05-16T06:52:00Z",
+      "seat": "18E",
+      "label": "Boarding",
+      "gate": "A"
+    }
+  ]
+}

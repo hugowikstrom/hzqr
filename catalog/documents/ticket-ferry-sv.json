@@ -1,0 +1,176 @@
+{
+  "ticketId": "TKT-604393",
+  "kind": "ferry",
+  "holder": {
+    "name": "Linnea Larsson",
+    "birthYear": 1982
+  },
+  "issued": "2026-04-15T13:18:00Z",
+  "validUntil": "2027-01-11T13:15:00Z",
+  "priceSek": 1423.72,
+  "transferable": false,
+  "type": "ticket-ferry-sv",
+  "lang": "sv",
+  "segments": [
+    {
+      "leg": 1,
+      "from": "Luleå",
+      "to": "Umeå",
+      "departure": "2026-10-27T03:33:00Z",
+      "arrival": "2026-05-02T07:56:00Z",
+      "seat": "39F",
+      "label": "Perrong",
+      "gate": "A"
+    },
+    {
+      "leg": 2,
+      "from": "Timrå",
+      "to": "Kramfors",
+      "departure": "2026-03-16T04:46:00Z",
+      "arrival": "2026-08-26T04:54:00Z",
+      "seat": "1C",
+      "label": "Perrong",
+      "gate": "C"
+    },
+    {
+      "leg": 3,
+      "from": "Skellefteå",
+      "to": "Sundsvall",
+      "departure": "2026-09-11T16:05:00Z",
+      "arrival": "2026-11-07T05:26:00Z",
+      "seat": "22F",
+      "label": "Ombordstigning",
+      "gate": "B"
+    },
+    {
+      "leg": 4,
+      "from": "Sundsvall",
+      "to": "Luleå",
+      "departure": "2026-09-07T00:10:00Z",
+      "arrival": "2026-10-24T13:29:00Z",
+      "seat": "13E",
+      "label": "Plats",
+      "gate": "A"
+    },
+    {
+      "leg": 5,
+      "from": "Sundsvall",
+      "to": "Kramfors",
+      "departure": "2026-07-04T01:04:00Z",
+      "arrival": "2026-04-20T02:28:00Z",
+      "seat": "14A",
+      "label": "Perrong",
+      "gate": null
+    },
+    {
+      "leg": 6,
+      "from": "Sundsvall",
+      "to": "Kramfors",
+      "departure": "2026-08-21T07:52:00Z",
+      "arrival": "2026-08-23T05:33:00Z",
+      "seat": "10A",
+      "label": "Plats",
+      "gate": "A"
+    },
+    {
+      "leg": 7,
+      "from": "Umeå",
+      "to": "Skellefteå",
+      "departure": "2026-01-15T02:39:00Z",
+      "arrival": "2026-09-12T13:33:00Z",
+      "seat": "26E",
+      "label": "Avgång",
+      "gate": null
+    },
+    {
+      "leg": 8,
+      "from": "Örnsköldsvik",
+      "to": "Örnsköldsvik",
+      "departure": "2026-07-25T21:50:00Z",
+      "arrival": "2026-01-28T17:04:00Z",
+      "seat": "12C",
+      "label": "Vagn",
+      "gate": null
+    },
+    {
+      "leg": 9,
+      "from": "Sundsvall",
+      "to": "Skellefteå",
+      "departure": "2026-07-01T08:14:00Z",
+      "arrival": "2026-09-25T06:46:00Z",
+      "seat": "1E",
+      "label": "Plats",
+      "gate": "A"
+    },
+    {
+      "leg": 10,
+      "from": "Kramfors",
+      "to": "Sollefteå",
+      "departure": "2026-06-03T15:19:00Z",
+      "arrival": "2026-12-19T11:47:00Z",
+      "seat": "1E",
+      "label": "Ombordstigning",
+      "gate": null
+    },
+    {
+      "leg": 11,
+      "from": "Skellefteå",
+      "to": "Kramfors",
+      "departure": "2026-12-08T00:24:00Z",
+      "arrival": "2026-11-09T19:01:00Z",
+      "seat": "14A",
+      "label": "Vagn",
+      "gate": "B"
+    },
+    {
+      "leg": 12,
+      "from": "Östersund",
+      "to": "Sollefteå",
+      "departure": "2026-01-23T03:55:00Z",
+      "arrival": "2026-10-16T13:59:00Z",
+      "seat": "34D",
+      "label": "Vagn",
+      "gate": "A"
+    },
+    {
+      "leg": 13,
+      "from": "Örnsköldsvik",
+      "to": "Timrå",
+      "departure": "2026-01-19T03:30:00Z",
+      "arrival": "2026-05-18T04:23:00Z",
+      "seat": "2A",
+      "label": "Perrong",
+      "gate": "A"
+    },
+    {
+      "leg": 14,
+      "from": "Östersund",
+      "to": "Sollefteå",
+      "departure": "2026-01-18T23:01:00Z",
+      "arrival": "2026-06-21T08:52:00Z",
+      "seat": "7C",
+      "label": "Ankomst",
+      "gate": null
+    },
+    {
+      "leg": 15,
+      "from": "Sundsvall",
+      "to": "Skellefteå",
+      "departure": "2026-01-26T01:28:00Z",
+      "arrival": "2026-01-24T04:03:00Z",
+      "seat": "16D",
+      "label": "Avgång",
+      "gate": "B"
+    },
+    {
+      "leg": 16,
+      "from": "Sollefteå",
+      "to": "Skellefteå",
+      "departure": "2026-02-07T08:22:00Z",
+      "arrival": "2026-10-13T11:09:00Z",
+      "seat": "27A",
+      "label": "Ombordstigning",
+      "gate": "A"
+    }
+  ]
+}

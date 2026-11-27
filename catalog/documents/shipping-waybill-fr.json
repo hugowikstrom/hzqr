@@ -1,0 +1,181 @@
+{
+  "manifestId": "MAN-2026-9505",
+  "kind": "waybill",
+  "vehicle": {
+    "registration": "CFI75",
+    "driver": "Anne Andersson"
+  },
+  "departure": "2026-05-12T03:36:00Z",
+  "type": "shipping-waybill-fr",
+  "lang": "fr",
+  "consignments": [
+    {
+      "waybill": "WB700000",
+      "receiver": {
+        "name": "Nicolas Moreau",
+        "street": "Rue du Chantier 58",
+        "city": "Kramfors"
+      },
+      "packages": 2,
+      "weightKg": 559.5,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700001",
+      "receiver": {
+        "name": "Karine Moreau",
+        "street": "Grande Rue 43",
+        "city": "Luleå"
+      },
+      "packages": 12,
+      "weightKg": 120.7,
+      "service": "température dirigée",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700002",
+      "receiver": {
+        "name": "Jean Andersson",
+        "street": "Rue du Pont Neuf 88",
+        "city": "Östersund"
+      },
+      "packages": 11,
+      "weightKg": 900.2,
+      "service": "température dirigée",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700003",
+      "receiver": {
+        "name": "Hélène Martin",
+        "street": "Grande Rue 88",
+        "city": "Skellefteå"
+      },
+      "packages": 7,
+      "weightKg": 667.7,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700004",
+      "receiver": {
+        "name": "Gustave Andersson",
+        "street": "Rue du Château 2",
+        "city": "Örnsköldsvik"
+      },
+      "packages": 2,
+      "weightKg": 358.0,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700005",
+      "receiver": {
+        "name": "Olivier Andersson",
+        "street": "Rue de la Baie 39",
+        "city": "Timrå"
+      },
+      "packages": 3,
+      "weightKg": 217.0,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700006",
+      "receiver": {
+        "name": "Karine Richard",
+        "street": "Rue de la Fontaine 83",
+        "city": "Östersund"
+      },
+      "packages": 5,
+      "weightKg": 363.3,
+      "service": "marchandises dangereuses",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700007",
+      "receiver": {
+        "name": "Anne Dubois",
+        "street": "Rue du Château 78",
+        "city": "Luleå"
+      },
+      "packages": 2,
+      "weightKg": 970.1,
+      "service": "marchandises dangereuses",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700008",
+      "receiver": {
+        "name": "Nicolas Robert",
+        "street": "Rue des Marchands 75",
+        "city": "Sundsvall"
+      },
+      "packages": 12,
+      "weightKg": 618.5,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700009",
+      "receiver": {
+        "name": "Nicolas Thomas",
+        "street": "Rue du Pont Neuf 54",
+        "city": "Östersund"
+      },
+      "packages": 5,
+      "weightKg": 826.9,
+      "service": "température dirigée",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700010",
+      "receiver": {
+        "name": "Sara Bernard",
+        "street": "Rue des Marchands 85",
+        "city": "Sollefteå"
+      },
+      "packages": 8,
+      "weightKg": 934.6,
+      "service": "température dirigée",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700011",
+      "receiver": {
+        "name": "Anne Andersson",
+        "street": "Rue de la Baie 28",
+        "city": "Härnösand"
+      },
+      "packages": 1,
+      "weightKg": 334.8,
+      "service": "température dirigée",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700012",
+      "receiver": {
+        "name": "Jean Leroy",
+        "street": "Rue du Pont Neuf 22",
+        "city": "Skellefteå"
+      },
+      "packages": 7,
+      "weightKg": 967.6,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700013",
+      "receiver": {
+        "name": "Olivier Moreau",
+        "street": "Rue du Pont Neuf 59",
+        "city": "Umeå"
+      },
+      "packages": 6,
+      "weightKg": 466.6,
+      "service": "palette",
+      "unCode": null
+    }
+  ]
+}

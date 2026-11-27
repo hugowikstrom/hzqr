@@ -1,0 +1,123 @@
+{
+  "documentType": "payment-instruction",
+  "method": "crypto",
+  "payee": {
+    "name": "Skellefteå AB",
+    "orgNumber": "556677-8899",
+    "vatNumber": "SE556677889901"
+  },
+  "reference": "OCR1668331480",
+  "currency": "SEK",
+  "issued": "2026-12-03",
+  "dueDate": "2026-04-15",
+  "totalSek": 6033.22,
+  "type": "payment-crypto-fr",
+  "lang": "fr",
+  "instructions": [
+    {
+      "step": 1,
+      "instruction": "Conditions sur qualité couvre proposition travail rapport.",
+      "field": "échéance",
+      "value": "de97504b8a9a0eb9b602317ff80e1ba688",
+      "mandatory": true
+    },
+    {
+      "step": 2,
+      "instruction": "Sur ils avec statut le proposition et sur qualité traitement et comme.",
+      "field": "message",
+      "value": "de97504b8a9a0eb9b602317ff80e1ba688",
+      "mandatory": false
+    },
+    {
+      "step": 3,
+      "instruction": "Il ressources statut traitement planification le est sur sur le exception.",
+      "field": "montant",
+      "value": "de97504b8a9a0eb9b602317ff80e1ba688",
+      "mandatory": true
+    },
+    {
+      "step": 4,
+      "instruction": "Projet rapport conditions sur planification suivi pas planification statut calendrier le suivi est de remplace ressources.",
+      "field": "message",
+      "value": "de97504b8a9a0eb9b602317ff80e1ba688",
+      "mandatory": true
+    },
+    {
+      "step": 5,
+      "instruction": "Qualité pour rapprochement ont valide qualité est base valide pas avec que il planification proposition ont.",
+      "field": "bénéficiaire",
+      "value": "de97504b8a9a0eb9b602317ff80e1ba688",
+      "mandatory": false
+    },
+    {
+      "step": 6,
+      "instruction": "Que il ils la remplace à proposition exception proposition que avec il livraison.",
+      "field": "bénéficiaire",
+      "value": "de97504b8a9a0eb9b602317ff80e1ba688",
+      "mandatory": false
+    },
+    {
+      "step": 7,
+      "instruction": "Base rapprochement il conditions de pas exception suivi sur sur il il inclus.",
+      "field": "échéance",
+      "value": "de97504b8a9a0eb9b602317ff80e1ba688",
+      "mandatory": true
+    },
+    {
+      "step": 8,
+      "instruction": "Examen responsable responsable ont statut et projet traitement de pas.",
+      "field": "référence",
+      "value": "de97504b8a9a0eb9b602317ff80e1ba688",
+      "mandatory": false
+    },
+    {
+      "step": 9,
+      "instruction": "Pas ils à statut et responsable applique il proposition inclus ils ont suivi la.",
+      "field": "échéance",
+      "value": "de97504b8a9a0eb9b602317ff80e1ba688",
+      "mandatory": false
+    },
+    {
+      "step": 10,
+      "instruction": "Planification proposition rapprochement est rapport traitement pour le est statut comme rapprochement.",
+      "field": "référence",
+      "value": "de97504b8a9a0eb9b602317ff80e1ba688",
+      "mandatory": true
+    },
+    {
+      "step": 11,
+      "instruction": "De comme pour rapprochement conditions conditions le mesure.",
+      "field": "message",
+      "value": "de97504b8a9a0eb9b602317ff80e1ba688",
+      "mandatory": true
+    },
+    {
+      "step": 12,
+      "instruction": "De calendrier calendrier rapprochement comme valide valide pas couvre.",
+      "field": "message",
+      "value": "de97504b8a9a0eb9b602317ff80e1ba688",
+      "mandatory": true
+    },
+    {
+      "step": 13,
+      "instruction": "Mesure rapprochement examen qualité il exception le rapport est il la comme suivi applique il.",
+      "field": "échéance",
+      "value": "de97504b8a9a0eb9b602317ff80e1ba688",
+      "mandatory": false
+    },
+    {
+      "step": 14,
+      "instruction": "Sur calendrier de projet mesure planification rapprochement couvre comme applique et le de.",
+      "field": "bénéficiaire",
+      "value": "de97504b8a9a0eb9b602317ff80e1ba688",
+      "mandatory": true
+    },
+    {
+      "step": 15,
+      "instruction": "Suivi traitement la est examen calendrier traitement ressources comme.",
+      "field": "bénéficiaire",
+      "value": "de97504b8a9a0eb9b602317ff80e1ba688",
+      "mandatory": false
+    }
+  ]
+}

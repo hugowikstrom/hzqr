@@ -1,0 +1,186 @@
+{
+  "ticketId": "TKT-432672",
+  "kind": "conference",
+  "holder": {
+    "name": "Karin Weber",
+    "birthYear": 1988
+  },
+  "issued": "2026-09-02T16:27:00Z",
+  "validUntil": "2027-06-20T22:45:00Z",
+  "priceSek": 702.65,
+  "transferable": true,
+  "type": "ticket-conference-de",
+  "lang": "de",
+  "segments": [
+    {
+      "leg": 1,
+      "from": "Kramfors",
+      "to": "Skellefteå",
+      "departure": "2026-01-13T02:41:00Z",
+      "arrival": "2026-01-07T13:45:00Z",
+      "seat": "6B",
+      "label": "Wagen",
+      "gate": null
+    },
+    {
+      "leg": 2,
+      "from": "Sundsvall",
+      "to": "Sollefteå",
+      "departure": "2026-07-16T01:31:00Z",
+      "arrival": "2026-12-04T06:17:00Z",
+      "seat": "7F",
+      "label": "Abfahrt",
+      "gate": "B"
+    },
+    {
+      "leg": 3,
+      "from": "Östersund",
+      "to": "Kramfors",
+      "departure": "2026-06-08T11:05:00Z",
+      "arrival": "2026-10-05T00:09:00Z",
+      "seat": "41D",
+      "label": "Abfahrt",
+      "gate": "B"
+    },
+    {
+      "leg": 4,
+      "from": "Umeå",
+      "to": "Kramfors",
+      "departure": "2026-04-22T08:17:00Z",
+      "arrival": "2026-12-01T09:29:00Z",
+      "seat": "6A",
+      "label": "Ankunft",
+      "gate": null
+    },
+    {
+      "leg": 5,
+      "from": "Timrå",
+      "to": "Umeå",
+      "departure": "2026-11-02T09:40:00Z",
+      "arrival": "2026-01-22T23:46:00Z",
+      "seat": "13A",
+      "label": "Ankunft",
+      "gate": null
+    },
+    {
+      "leg": 6,
+      "from": "Timrå",
+      "to": "Skellefteå",
+      "departure": "2026-07-03T05:30:00Z",
+      "arrival": "2026-01-12T10:13:00Z",
+      "seat": "17D",
+      "label": "Abfahrt",
+      "gate": null
+    },
+    {
+      "leg": 7,
+      "from": "Luleå",
+      "to": "Skellefteå",
+      "departure": "2026-10-12T19:15:00Z",
+      "arrival": "2026-12-24T20:14:00Z",
+      "seat": "7B",
+      "label": "Abfahrt",
+      "gate": null
+    },
+    {
+      "leg": 8,
+      "from": "Luleå",
+      "to": "Sundsvall",
+      "departure": "2026-05-12T22:44:00Z",
+      "arrival": "2026-11-25T00:34:00Z",
+      "seat": "42D",
+      "label": "Einstieg",
+      "gate": "A"
+    },
+    {
+      "leg": 9,
+      "from": "Timrå",
+      "to": "Timrå",
+      "departure": "2026-03-22T08:08:00Z",
+      "arrival": "2026-07-06T06:49:00Z",
+      "seat": "2C",
+      "label": "Wagen",
+      "gate": "C"
+    },
+    {
+      "leg": 10,
+      "from": "Härnösand",
+      "to": "Örnsköldsvik",
+      "departure": "2026-08-17T06:59:00Z",
+      "arrival": "2026-06-11T15:38:00Z",
+      "seat": "5A",
+      "label": "Abfahrt",
+      "gate": "C"
+    },
+    {
+      "leg": 11,
+      "from": "Sundsvall",
+      "to": "Luleå",
+      "departure": "2026-02-21T07:05:00Z",
+      "arrival": "2026-05-23T18:33:00Z",
+      "seat": "32D",
+      "label": "Wagen",
+      "gate": "B"
+    },
+    {
+      "leg": 12,
+      "from": "Umeå",
+      "to": "Timrå",
+      "departure": "2026-08-27T23:57:00Z",
+      "arrival": "2026-11-22T03:55:00Z",
+      "seat": "26F",
+      "label": "Ankunft",
+      "gate": "B"
+    },
+    {
+      "leg": 13,
+      "from": "Sundsvall",
+      "to": "Skellefteå",
+      "departure": "2026-01-02T10:51:00Z",
+      "arrival": "2026-11-14T13:29:00Z",
+      "seat": "38C",
+      "label": "Bahnsteig",
+      "gate": "B"
+    },
+    {
+      "leg": 14,
+      "from": "Umeå",
+      "to": "Luleå",
+      "departure": "2026-02-06T22:59:00Z",
+      "arrival": "2026-11-25T05:59:00Z",
+      "seat": "14A",
+      "label": "Wagen",
+      "gate": null
+    },
+    {
+      "leg": 15,
+      "from": "Sundsvall",
+      "to": "Östersund",
+      "departure": "2026-03-25T09:36:00Z",
+      "arrival": "2026-07-18T04:25:00Z",
+      "seat": "13D",
+      "label": "Ankunft",
+      "gate": "B"
+    },
+    {
+      "leg": 16,
+      "from": "Skellefteå",
+      "to": "Härnösand",
+      "departure": "2026-11-11T17:47:00Z",
+      "arrival": "2026-09-21T08:12:00Z",
+      "seat": "28E",
+      "label": "Einstieg",
+      "gate": null
+    },
+    {
+      "leg": 17,
+      "from": "Härnösand",
+      "to": "Sollefteå",
+      "departure": "2026-05-18T02:27:00Z",
+      "arrival": "2026-05-15T07:50:00Z",
+      "seat": "23C",
+      "label": "Sitzplatz",
+      "gate": "B"
+    }
+  ]
+}

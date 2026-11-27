@@ -1,0 +1,137 @@
+{
+  "documentType": "payment-instruction",
+  "method": "swish",
+  "payee": {
+    "name": "Östersund AB",
+    "orgNumber": "556677-8899",
+    "vatNumber": "SE556677889901"
+  },
+  "reference": "OCR9273050378",
+  "currency": "SEK",
+  "issued": "2026-07-03",
+  "dueDate": "2026-06-01",
+  "totalSek": 18183.01,
+  "type": "payment-swish-sv",
+  "lang": "sv",
+  "instructions": [
+    {
+      "step": 1,
+      "instruction": "Är ersätter och leverans inte kvalitet gäller.",
+      "field": "förfallodatum",
+      "value": "123 350 46 26",
+      "mandatory": true
+    },
+    {
+      "step": 2,
+      "instruction": "Underlag att för av planering uppföljning för rapport med förslag.",
+      "field": "meddelande",
+      "value": "123 350 46 26",
+      "mandatory": true
+    },
+    {
+      "step": 3,
+      "instruction": "Underlag till inte är villkor giltig åtgärd.",
+      "field": "referens",
+      "value": "123 350 46 26",
+      "mandatory": false
+    },
+    {
+      "step": 4,
+      "instruction": "Som en tidplan till på hantering.",
+      "field": "meddelande",
+      "value": "123 350 46 26",
+      "mandatory": true
+    },
+    {
+      "step": 5,
+      "instruction": "Granskning planering som planering har status leverans villkor hantering den för och avstämning.",
+      "field": "förfallodatum",
+      "value": "123 350 46 26",
+      "mandatory": true
+    },
+    {
+      "step": 6,
+      "instruction": "Förvaring underlag status rapport status projekt projekt av resurser giltig villkor gäller planering villkor resurser.",
+      "field": "förfallodatum",
+      "value": "123 350 46 26",
+      "mandatory": true
+    },
+    {
+      "step": 7,
+      "instruction": "Uppföljning granskning förslag har om på den resurser hantering undantag underlag en inte.",
+      "field": "referens",
+      "value": "123 350 46 26",
+      "mandatory": true
+    },
+    {
+      "step": 8,
+      "instruction": "Granskning villkor hantering resurser till och.",
+      "field": "belopp",
+      "value": "123 350 46 26",
+      "mandatory": true
+    },
+    {
+      "step": 9,
+      "instruction": "Arbete ersätter på förslag ingår förslag.",
+      "field": "belopp",
+      "value": "123 350 46 26",
+      "mandatory": false
+    },
+    {
+      "step": 10,
+      "instruction": "Undantag åtgärd är till till rapport undantag har förvaring på det den undantag.",
+      "field": "mottagare",
+      "value": "123 350 46 26",
+      "mandatory": false
+    },
+    {
+      "step": 11,
+      "instruction": "Det av för ansvarig gäller ersätter arbete giltig omfattar och tidplan gäller rapport giltig avstämning.",
+      "field": "förfallodatum",
+      "value": "123 350 46 26",
+      "mandatory": true
+    },
+    {
+      "step": 12,
+      "instruction": "Status underlag till den ingår för.",
+      "field": "belopp",
+      "value": "123 350 46 26",
+      "mandatory": true
+    },
+    {
+      "step": 13,
+      "instruction": "Ansvarig giltig projekt rapport planering resurser åtgärd granskning åtgärd det underlag underlag avstämning uppföljning förvaring underlag.",
+      "field": "referens",
+      "value": "123 350 46 26",
+      "mandatory": true
+    },
+    {
+      "step": 14,
+      "instruction": "För hantering uppföljning uppföljning inte undantag ansvarig och inte om på ersätter uppföljning är att.",
+      "field": "mottagare",
+      "value": "123 350 46 26",
+      "mandatory": false
+    },
+    {
+      "step": 15,
+      "instruction": "Kvalitet underlag som underlag uppföljning det ansvarig underlag ersätter av som gäller tidplan.",
+      "field": "meddelande",
+      "value": "123 350 46 26",
+      "mandatory": true
+    },
+    {
+      "step": 16,
+      "instruction": "Villkor inte resurser resurser de rapport förslag.",
+      "field": "förfallodatum",
+      "value": "123 350 46 26",
+      "mandatory": true
+    },
+    {
+      "step": 17,
+      "instruction": "Det tidplan ersätter undantag villkor giltig underlag de att har undantag ansvarig tidplan giltig kvalitet.",
+      "field": "belopp",
+      "value": "123 350 46 26",
+      "mandatory": true
+    }
+  ]
+}

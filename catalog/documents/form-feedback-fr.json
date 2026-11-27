@@ -1,0 +1,203 @@
+{
+  "formId": "FRM-3867",
+  "kind": "feedback",
+  "title": "Est couvre de responsable à qualité suivi.",
+  "version": "4.5",
+  "submittedAt": null,
+  "type": "form-feedback-fr",
+  "lang": "fr",
+  "fields": [
+    {
+      "name": "field_1",
+      "label": "Couvre traitement.",
+      "type": "date",
+      "required": false,
+      "options": [
+        "peut-être"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_2",
+      "label": "Pas pas le proposition.",
+      "type": "text",
+      "required": true,
+      "options": [
+        "ne sait pas"
+      ],
+      "value": "Suivi couvre sur couvre."
+    },
+    {
+      "name": "field_3",
+      "label": "Est mesure proposition ressources.",
+      "type": "text",
+      "required": true,
+      "options": [
+        "peut-être",
+        "oui",
+        "en partie"
+      ],
+      "value": "Couvre inclus valide à."
+    },
+    {
+      "name": "field_4",
+      "label": "Avec conditions travail proposition livraison.",
+      "type": "checkbox",
+      "required": true,
+      "options": [
+        "autre",
+        "en partie",
+        "peut-être",
+        "oui"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_5",
+      "label": "Ils rapprochement ont livraison planification applique.",
+      "type": "number",
+      "required": false,
+      "options": [
+        "autre"
+      ],
+      "value": 4
+    },
+    {
+      "name": "field_6",
+      "label": "Examen et statut couvre et exception.",
+      "type": "scale",
+      "required": true,
+      "options": [
+        "ne sait pas",
+        "non",
+        "en partie",
+        "autre"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_7",
+      "label": "Mesure livraison qualité rapprochement pas.",
+      "type": "text",
+      "required": false,
+      "options": [
+        "autre",
+        "non",
+        "ne sait pas",
+        "peut-être"
+      ],
+      "value": "Remplace mesure conditions à."
+    },
+    {
+      "name": "field_8",
+      "label": "Que responsable ressources responsable.",
+      "type": "scale",
+      "required": true,
+      "options": [
+        "non",
+        "oui"
+      ],
+      "value": 4
+    },
+    {
+      "name": "field_9",
+      "label": "Qualité ressources examen un qualité travail.",
+      "type": "checkbox",
+      "required": true,
+      "options": [
+        "ne sait pas"
+      ],
+      "value": "Que."
+    },
+    {
+      "name": "field_10",
+      "label": "Proposition un projet travail avec un.",
+      "type": "scale",
+      "required": false,
+      "options": [
+        "autre",
+        "peut-être",
+        "oui",
+        "non"
+      ],
+      "value": 2
+    },
+    {
+      "name": "field_11",
+      "label": "Planification le.",
+      "type": "date",
+      "required": true,
+      "options": [
+        "ne sait pas"
+      ],
+      "value": 2
+    },
+    {
+      "name": "field_12",
+      "label": "Ils planification ressources suivi.",
+      "type": "scale",
+      "required": false,
+      "options": [
+        "ne sait pas",
+        "oui"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_13",
+      "label": "Comme il le.",
+      "type": "text",
+      "required": true,
+      "options": [
+        "peut-être",
+        "autre"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_14",
+      "label": "Et le.",
+      "type": "select",
+      "required": false,
+      "options": [
+        "oui",
+        "ne sait pas",
+        "non",
+        "en partie"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_15",
+      "label": "Planification la est.",
+      "type": "checkbox",
+      "required": true,
+      "options": [
+        "peut-être",
+        "oui",
+        "non"
+      ],
+      "value": "Un calendrier à sur."
+    },
+    {
+      "name": "field_16",
+      "label": "Projet valide ressources ressources avec un.",
+      "type": "text",
+      "required": false,
+      "options": [],
+      "value": 3
+    },
+    {
+      "name": "field_17",
+      "label": "Le comme.",
+      "type": "checkbox",
+      "required": true,
+      "options": [
+        "en partie",
+        "ne sait pas",
+        "autre"
+      ],
+      "value": 2
+    }
+  ]
+}

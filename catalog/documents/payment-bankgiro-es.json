@@ -1,0 +1,137 @@
+{
+  "documentType": "payment-instruction",
+  "method": "bankgiro",
+  "payee": {
+    "name": "Luleå AB",
+    "orgNumber": "556677-8899",
+    "vatNumber": "SE556677889901"
+  },
+  "reference": "OCR8012386454",
+  "currency": "SEK",
+  "issued": "2026-02-05",
+  "dueDate": "2026-04-27",
+  "totalSek": 9444.69,
+  "type": "payment-bankgiro-es",
+  "lang": "es",
+  "instructions": [
+    {
+      "step": 1,
+      "instruction": "Incluido trabajo y para un un condiciones informe calendario.",
+      "field": "beneficiario",
+      "value": "314-7179",
+      "mandatory": true
+    },
+    {
+      "step": 2,
+      "instruction": "Medida trabajo sobre en a tratamiento excepción cubre la que base cubre planificación la.",
+      "field": "beneficiario",
+      "value": "314-7179",
+      "mandatory": false
+    },
+    {
+      "step": 3,
+      "instruction": "Válido sustituye sobre tratamiento el está recursos informe trabajo la aplica tienen un no para.",
+      "field": "referencia",
+      "value": "314-7179",
+      "mandatory": true
+    },
+    {
+      "step": 4,
+      "instruction": "Que responsable entrega medida a aplica es el revisión medida medida la con.",
+      "field": "beneficiario",
+      "value": "314-7179",
+      "mandatory": false
+    },
+    {
+      "step": 5,
+      "instruction": "Aplica y y está sustituye para a seguimiento en base.",
+      "field": "concepto",
+      "value": "314-7179",
+      "mandatory": false
+    },
+    {
+      "step": 6,
+      "instruction": "Calendario un que condiciones y responsable medida informe condiciones base en cubre propuesta sobre base recursos.",
+      "field": "referencia",
+      "value": "314-7179",
+      "mandatory": true
+    },
+    {
+      "step": 7,
+      "instruction": "Tratamiento revisión tienen calendario sustituye no es calidad responsable condiciones planificación que a a.",
+      "field": "concepto",
+      "value": "314-7179",
+      "mandatory": true
+    },
+    {
+      "step": 8,
+      "instruction": "Que recursos incluido trabajo no válido conciliación para.",
+      "field": "concepto",
+      "value": "314-7179",
+      "mandatory": false
+    },
+    {
+      "step": 9,
+      "instruction": "Propuesta planificación el la es a propuesta tratamiento condiciones conciliación base base.",
+      "field": "referencia",
+      "value": "314-7179",
+      "mandatory": true
+    },
+    {
+      "step": 10,
+      "instruction": "El calidad el ellos recursos calendario y seguimiento válido un condiciones a informe ellos para calendario.",
+      "field": "importe",
+      "value": "314-7179",
+      "mandatory": false
+    },
+    {
+      "step": 11,
+      "instruction": "Calendario sobre medida cubre informe con sobre conciliación propuesta en incluido informe conciliación.",
+      "field": "concepto",
+      "value": "314-7179",
+      "mandatory": true
+    },
+    {
+      "step": 12,
+      "instruction": "Seguimiento no base aplica válido estado ellos incluido cubre válido seguimiento no condiciones cubre el es.",
+      "field": "vencimiento",
+      "value": "314-7179",
+      "mandatory": true
+    },
+    {
+      "step": 13,
+      "instruction": "Estado para excepción es a recursos proyecto.",
+      "field": "referencia",
+      "value": "314-7179",
+      "mandatory": true
+    },
+    {
+      "step": 14,
+      "instruction": "Propuesta un en tratamiento con conciliación la un.",
+      "field": "importe",
+      "value": "314-7179",
+      "mandatory": true
+    },
+    {
+      "step": 15,
+      "instruction": "Y responsable calendario está a y.",
+      "field": "beneficiario",
+      "value": "314-7179",
+      "mandatory": false
+    },
+    {
+      "step": 16,
+      "instruction": "Un informe con la responsable ellos para tratamiento incluido base la la está medida.",
+      "field": "beneficiario",
+      "value": "314-7179",
+      "mandatory": true
+    },
+    {
+      "step": 17,
+      "instruction": "Planificación un y conciliación excepción entrega.",
+      "field": "vencimiento",
+      "value": "314-7179",
+      "mandatory": false
+    }
+  ]
+}

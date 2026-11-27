@@ -1,0 +1,176 @@
+{
+  "ticketId": "TKT-537771",
+  "kind": "train",
+  "holder": {
+    "name": "Gustav Gustafsson",
+    "birthYear": 1978
+  },
+  "issued": "2026-10-18T13:00:00Z",
+  "validUntil": "2027-09-05T18:05:00Z",
+  "priceSek": 1404.98,
+  "transferable": false,
+  "type": "ticket-train-sv",
+  "lang": "sv",
+  "segments": [
+    {
+      "leg": 1,
+      "from": "Sundsvall",
+      "to": "Timrå",
+      "departure": "2026-08-02T06:55:00Z",
+      "arrival": "2026-09-28T20:24:00Z",
+      "seat": "39D",
+      "label": "Plats",
+      "gate": null
+    },
+    {
+      "leg": 2,
+      "from": "Umeå",
+      "to": "Sundsvall",
+      "departure": "2026-09-18T04:42:00Z",
+      "arrival": "2026-12-02T05:37:00Z",
+      "seat": "20D",
+      "label": "Vagn",
+      "gate": "C"
+    },
+    {
+      "leg": 3,
+      "from": "Kramfors",
+      "to": "Östersund",
+      "departure": "2026-04-15T22:30:00Z",
+      "arrival": "2026-06-14T16:25:00Z",
+      "seat": "9A",
+      "label": "Vagn",
+      "gate": null
+    },
+    {
+      "leg": 4,
+      "from": "Örnsköldsvik",
+      "to": "Umeå",
+      "departure": "2026-04-18T16:13:00Z",
+      "arrival": "2026-07-06T08:38:00Z",
+      "seat": "8F",
+      "label": "Perrong",
+      "gate": null
+    },
+    {
+      "leg": 5,
+      "from": "Skellefteå",
+      "to": "Skellefteå",
+      "departure": "2026-05-27T23:34:00Z",
+      "arrival": "2026-01-22T17:11:00Z",
+      "seat": "19B",
+      "label": "Vagn",
+      "gate": "A"
+    },
+    {
+      "leg": 6,
+      "from": "Sollefteå",
+      "to": "Östersund",
+      "departure": "2026-04-23T16:37:00Z",
+      "arrival": "2026-02-02T07:11:00Z",
+      "seat": "26B",
+      "label": "Ombordstigning",
+      "gate": "B"
+    },
+    {
+      "leg": 7,
+      "from": "Sollefteå",
+      "to": "Umeå",
+      "departure": "2026-12-25T01:33:00Z",
+      "arrival": "2026-10-25T03:41:00Z",
+      "seat": "37D",
+      "label": "Perrong",
+      "gate": "A"
+    },
+    {
+      "leg": 8,
+      "from": "Timrå",
+      "to": "Kramfors",
+      "departure": "2026-09-26T02:23:00Z",
+      "arrival": "2026-07-06T17:33:00Z",
+      "seat": "40D",
+      "label": "Avgång",
+      "gate": "B"
+    },
+    {
+      "leg": 9,
+      "from": "Sundsvall",
+      "to": "Luleå",
+      "departure": "2026-12-20T17:15:00Z",
+      "arrival": "2026-06-23T07:33:00Z",
+      "seat": "42E",
+      "label": "Ombordstigning",
+      "gate": "C"
+    },
+    {
+      "leg": 10,
+      "from": "Östersund",
+      "to": "Örnsköldsvik",
+      "departure": "2026-12-07T10:12:00Z",
+      "arrival": "2026-10-10T00:44:00Z",
+      "seat": "10B",
+      "label": "Avgång",
+      "gate": "C"
+    },
+    {
+      "leg": 11,
+      "from": "Örnsköldsvik",
+      "to": "Härnösand",
+      "departure": "2026-05-22T18:25:00Z",
+      "arrival": "2026-04-05T00:32:00Z",
+      "seat": "26C",
+      "label": "Plats",
+      "gate": "C"
+    },
+    {
+      "leg": 12,
+      "from": "Härnösand",
+      "to": "Härnösand",
+      "departure": "2026-11-06T16:51:00Z",
+      "arrival": "2026-07-23T14:33:00Z",
+      "seat": "19F",
+      "label": "Avgång",
+      "gate": "A"
+    },
+    {
+      "leg": 13,
+      "from": "Härnösand",
+      "to": "Timrå",
+      "departure": "2026-07-17T21:49:00Z",
+      "arrival": "2026-01-27T03:51:00Z",
+      "seat": "2A",
+      "label": "Perrong",
+      "gate": "C"
+    },
+    {
+      "leg": 14,
+      "from": "Luleå",
+      "to": "Umeå",
+      "departure": "2026-09-09T18:11:00Z",
+      "arrival": "2026-04-23T11:48:00Z",
+      "seat": "30B",
+      "label": "Perrong",
+      "gate": "A"
+    },
+    {
+      "leg": 15,
+      "from": "Skellefteå",
+      "to": "Kramfors",
+      "departure": "2026-06-05T12:51:00Z",
+      "arrival": "2026-02-08T02:22:00Z",
+      "seat": "18B",
+      "label": "Plats",
+      "gate": "C"
+    },
+    {
+      "leg": 16,
+      "from": "Härnösand",
+      "to": "Härnösand",
+      "departure": "2026-01-26T02:39:00Z",
+      "arrival": "2026-10-03T11:12:00Z",
+      "seat": "34F",
+      "label": "Perrong",
+      "gate": "C"
+    }
+  ]
+}

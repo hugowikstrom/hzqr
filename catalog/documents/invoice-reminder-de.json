@@ -1,0 +1,202 @@
+{
+  "invoiceNumber": "INV-2026-3191",
+  "kind": "reminder",
+  "issued": "2026-03-09",
+  "due": "2026-02-18",
+  "seller": {
+    "name": "Timrå AB",
+    "orgNumber": "556677-8899",
+    "address": {
+      "street": "Brunnenhausstraße 57",
+      "city": "Östersund"
+    }
+  },
+  "buyer": {
+    "name": "Anna Fischer",
+    "address": {
+      "street": "Brunnenhausstraße 67",
+      "city": "Sundsvall"
+    }
+  },
+  "paymentTermsDays": 60,
+  "type": "invoice-reminder-de",
+  "lang": "de",
+  "lines": [
+    {
+      "line": 1,
+      "description": "Schulung",
+      "quantity": 18,
+      "unitPriceSek": 887.35,
+      "vatRate": 25,
+      "accountCode": 3830
+    },
+    {
+      "line": 2,
+      "description": "Installation",
+      "quantity": 17,
+      "unitPriceSek": 733.01,
+      "vatRate": 25,
+      "accountCode": 3724
+    },
+    {
+      "line": 3,
+      "description": "Support",
+      "quantity": 20,
+      "unitPriceSek": 1509.23,
+      "vatRate": 0,
+      "accountCode": 3152
+    },
+    {
+      "line": 4,
+      "description": "Lizenz",
+      "quantity": 15,
+      "unitPriceSek": 1791.52,
+      "vatRate": 0,
+      "accountCode": 3396
+    },
+    {
+      "line": 5,
+      "description": "Beratungsstunden",
+      "quantity": 3,
+      "unitPriceSek": 1786.42,
+      "vatRate": 0,
+      "accountCode": 3894
+    },
+    {
+      "line": 6,
+      "description": "Installation",
+      "quantity": 37,
+      "unitPriceSek": 1424.72,
+      "vatRate": 6,
+      "accountCode": 3307
+    },
+    {
+      "line": 7,
+      "description": "Installation",
+      "quantity": 25,
+      "unitPriceSek": 1590.61,
+      "vatRate": 12,
+      "accountCode": 3757
+    },
+    {
+      "line": 8,
+      "description": "Schulung",
+      "quantity": 2,
+      "unitPriceSek": 1523.6,
+      "vatRate": 12,
+      "accountCode": 3562
+    },
+    {
+      "line": 9,
+      "description": "Installation",
+      "quantity": 26,
+      "unitPriceSek": 1628.33,
+      "vatRate": 6,
+      "accountCode": 3393
+    },
+    {
+      "line": 10,
+      "description": "Support",
+      "quantity": 34,
+      "unitPriceSek": 1405.15,
+      "vatRate": 6,
+      "accountCode": 3441
+    },
+    {
+      "line": 11,
+      "description": "Lizenz",
+      "quantity": 5,
+      "unitPriceSek": 860.88,
+      "vatRate": 6,
+      "accountCode": 3987
+    },
+    {
+      "line": 12,
+      "description": "Beratungsstunden",
+      "quantity": 13,
+      "unitPriceSek": 1784.49,
+      "vatRate": 12,
+      "accountCode": 3473
+    },
+    {
+      "line": 13,
+      "description": "Beratungsstunden",
+      "quantity": 40,
+      "unitPriceSek": 1578.69,
+      "vatRate": 12,
+      "accountCode": 3456
+    },
+    {
+      "line": 14,
+      "description": "Installation",
+      "quantity": 13,
+      "unitPriceSek": 1452.59,
+      "vatRate": 6,
+      "accountCode": 3456
+    },
+    {
+      "line": 15,
+      "description": "Support",
+      "quantity": 37,
+      "unitPriceSek": 580.59,
+      "vatRate": 12,
+      "accountCode": 3567
+    },
+    {
+      "line": 16,
+      "description": "Beratungsstunden",
+      "quantity": 7,
+      "unitPriceSek": 457.69,
+      "vatRate": 6,
+      "accountCode": 3484
+    },
+    {
+      "line": 17,
+      "description": "Support",
+      "quantity": 34,
+      "unitPriceSek": 288.54,
+      "vatRate": 6,
+      "accountCode": 3011
+    },
+    {
+      "line": 18,
+      "description": "Lizenz",
+      "quantity": 2,
+      "unitPriceSek": 765.37,
+      "vatRate": 25,
+      "accountCode": 3713
+    },
+    {
+      "line": 19,
+      "description": "Installation",
+      "quantity": 39,
+      "unitPriceSek": 1628.24,
+      "vatRate": 6,
+      "accountCode": 3690
+    },
+    {
+      "line": 20,
+      "description": "Support",
+      "quantity": 31,
+      "unitPriceSek": 800.61,
+      "vatRate": 6,
+      "accountCode": 3882
+    },
+    {
+      "line": 21,
+      "description": "Beratungsstunden",
+      "quantity": 8,
+      "unitPriceSek": 501.37,
+      "vatRate": 25,
+      "accountCode": 3526
+    },
+    {
+      "line": 22,
+      "description": "Beratungsstunden",
+      "quantity": 25,
+      "unitPriceSek": 297.07,
+      "vatRate": 25,
+      "accountCode": 3574
+    }
+  ]
+}

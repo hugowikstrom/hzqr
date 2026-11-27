@@ -1,0 +1,98 @@
+{
+  "format": "hzqr-profil-1",
+  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles",
+  "id": "MQNFFC",
+  "typ": "warranty-claim-fr",
+  "namn": "warranty-claim-fr",
+  "beskrivning": "Catalogue type warranty-claim-fr",
+  "kodek": "B",
+  "schema": {
+    "falt": [
+      {
+        "namn": "policyNumber",
+        "typ": "monster",
+        "monster": "W-{tal}"
+      },
+      {
+        "namn": "scope",
+        "typ": "enum",
+        "tabell": [
+          "claim"
+        ]
+      },
+      {
+        "namn": "product",
+        "typ": "monster",
+        "monster": "ART-{tal}"
+      },
+      {
+        "namn": "purchased",
+        "typ": "str"
+      },
+      {
+        "namn": "months",
+        "typ": "int"
+      },
+      {
+        "namn": "holder",
+        "typ": "str"
+      },
+      {
+        "namn": "type",
+        "typ": "enum",
+        "tabell": [
+          "warranty-claim-fr"
+        ]
+      },
+      {
+        "namn": "lang",
+        "typ": "enum",
+        "tabell": [
+          "fr"
+        ]
+      },
+      {
+        "namn": "clauses",
+        "typ": "lista",
+        "falt": [
+          {
+            "namn": "section",
+            "typ": "str"
+          },
+          {
+            "namn": "heading",
+            "typ": "enum",
+            "tabell": [
+              "Exclusions",
+              "Indemnisation",
+              "Limitation",
+              "Portée",
+              "Réclamation"
+            ]
+          },
+          {
+            "namn": "body",
+            "typ": "str"
+          }
+        ]
+      }
+    ]
+  },
+  "harJsKodek": false,
+  "jsKodek": null,
+  "ordbokVersion": 1,
+  "ordbocker": [
+    {
+      "version": 1,
+      "fil": "ordbok-v1.bin",
+      "byte": 16185
+    }
+  ],
+  "matt": {
+    "halletByte": 4932,
+    "kanonByte": 686,
+    "utanOrdbokByte": 1027,
+    "originalByte": 3800
+  },
+  "skapad": "2026-11-27"
+}

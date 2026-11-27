@@ -1,0 +1,207 @@
+{
+  "formId": "FRM-6144",
+  "kind": "application",
+  "title": "Gäller underlag granskning leverans till.",
+  "version": "1.7",
+  "submittedAt": "2026-02-28T04:08:00Z",
+  "type": "form-application-sv",
+  "lang": "sv",
+  "fields": [
+    {
+      "name": "field_1",
+      "label": "Har tidplan med för.",
+      "type": "number",
+      "required": false,
+      "options": [
+        "ja",
+        "kanske",
+        "vet ej",
+        "nej"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_2",
+      "label": "Åtgärd omfattar med en för undantag.",
+      "type": "number",
+      "required": true,
+      "options": [
+        "ja"
+      ],
+      "value": 2
+    },
+    {
+      "name": "field_3",
+      "label": "Kvalitet av kvalitet.",
+      "type": "select",
+      "required": true,
+      "options": [
+        "annat",
+        "delvis",
+        "nej"
+      ],
+      "value": "Villkor."
+    },
+    {
+      "name": "field_4",
+      "label": "Ansvarig på om.",
+      "type": "checkbox",
+      "required": false,
+      "options": [],
+      "value": "Förslag villkor."
+    },
+    {
+      "name": "field_5",
+      "label": "Till förvaring förslag hantering.",
+      "type": "scale",
+      "required": false,
+      "options": [
+        "annat"
+      ],
+      "value": 3
+    },
+    {
+      "name": "field_6",
+      "label": "Underlag om åtgärd.",
+      "type": "checkbox",
+      "required": true,
+      "options": [
+        "kanske",
+        "delvis",
+        "nej"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_7",
+      "label": "Leverans avstämning undantag underlag hantering kvalitet.",
+      "type": "text",
+      "required": true,
+      "options": [
+        "vet ej",
+        "delvis",
+        "ja",
+        "kanske"
+      ],
+      "value": "Ansvarig den kvalitet den."
+    },
+    {
+      "name": "field_8",
+      "label": "Har förvaring rapport som planering.",
+      "type": "scale",
+      "required": false,
+      "options": [
+        "ja",
+        "nej",
+        "vet ej",
+        "annat"
+      ],
+      "value": 3
+    },
+    {
+      "name": "field_9",
+      "label": "Giltig ersätter och.",
+      "type": "scale",
+      "required": true,
+      "options": [],
+      "value": "Resurser på."
+    },
+    {
+      "name": "field_10",
+      "label": "Den avstämning projekt åtgärd arbete projekt.",
+      "type": "checkbox",
+      "required": false,
+      "options": [
+        "vet ej",
+        "nej"
+      ],
+      "value": 2
+    },
+    {
+      "name": "field_11",
+      "label": "Uppföljning giltig och om.",
+      "type": "text",
+      "required": true,
+      "options": [
+        "vet ej"
+      ],
+      "value": 5
+    },
+    {
+      "name": "field_12",
+      "label": "Den leverans avstämning och.",
+      "type": "number",
+      "required": true,
+      "options": [],
+      "value": "Med är de det."
+    },
+    {
+      "name": "field_13",
+      "label": "Som omfattar projekt tidplan.",
+      "type": "scale",
+      "required": false,
+      "options": [
+        "kanske",
+        "ja",
+        "nej"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_14",
+      "label": "Ersätter den är projekt åtgärd.",
+      "type": "select",
+      "required": true,
+      "options": [
+        "nej",
+        "delvis"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_15",
+      "label": "Undantag avstämning för leverans planering.",
+      "type": "number",
+      "required": true,
+      "options": [
+        "nej"
+      ],
+      "value": "Status."
+    },
+    {
+      "name": "field_16",
+      "label": "Uppföljning att är omfattar åtgärd.",
+      "type": "date",
+      "required": false,
+      "options": [
+        "vet ej",
+        "ja"
+      ],
+      "value": 1
+    },
+    {
+      "name": "field_17",
+      "label": "Inte ingår villkor granskning.",
+      "type": "checkbox",
+      "required": true,
+      "options": [
+        "kanske",
+        "ja",
+        "vet ej",
+        "nej"
+      ],
+      "value": "De."
+    },
+    {
+      "name": "field_18",
+      "label": "För ersätter status.",
+      "type": "select",
+      "required": true,
+      "options": [
+        "delvis",
+        "annat"
+      ],
+      "value": 5
+    }
+  ]
+}

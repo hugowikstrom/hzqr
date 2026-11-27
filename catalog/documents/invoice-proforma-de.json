@@ -1,0 +1,202 @@
+{
+  "invoiceNumber": "INV-2026-2568",
+  "kind": "proforma",
+  "issued": "2026-12-24",
+  "due": "2026-06-13",
+  "seller": {
+    "name": "Sundsvall AB",
+    "orgNumber": "556677-8899",
+    "address": {
+      "street": "Kaufmannstraße 16",
+      "city": "Östersund"
+    }
+  },
+  "buyer": {
+    "name": "Ingrid Weber",
+    "address": {
+      "street": "Kastellstraße 63",
+      "city": "Timrå"
+    }
+  },
+  "paymentTermsDays": 10,
+  "type": "invoice-proforma-de",
+  "lang": "de",
+  "lines": [
+    {
+      "line": 1,
+      "description": "Lizenz",
+      "quantity": 15,
+      "unitPriceSek": 411.47,
+      "vatRate": 0,
+      "accountCode": 3881
+    },
+    {
+      "line": 2,
+      "description": "Schulung",
+      "quantity": 33,
+      "unitPriceSek": 832.39,
+      "vatRate": 0,
+      "accountCode": 3887
+    },
+    {
+      "line": 3,
+      "description": "Support",
+      "quantity": 23,
+      "unitPriceSek": 1048.36,
+      "vatRate": 6,
+      "accountCode": 3737
+    },
+    {
+      "line": 4,
+      "description": "Installation",
+      "quantity": 28,
+      "unitPriceSek": 1155.21,
+      "vatRate": 0,
+      "accountCode": 3374
+    },
+    {
+      "line": 5,
+      "description": "Schulung",
+      "quantity": 28,
+      "unitPriceSek": 1204.57,
+      "vatRate": 12,
+      "accountCode": 3109
+    },
+    {
+      "line": 6,
+      "description": "Beratungsstunden",
+      "quantity": 3,
+      "unitPriceSek": 1550.33,
+      "vatRate": 25,
+      "accountCode": 3209
+    },
+    {
+      "line": 7,
+      "description": "Schulung",
+      "quantity": 40,
+      "unitPriceSek": 387.88,
+      "vatRate": 25,
+      "accountCode": 3763
+    },
+    {
+      "line": 8,
+      "description": "Beratungsstunden",
+      "quantity": 26,
+      "unitPriceSek": 637.08,
+      "vatRate": 25,
+      "accountCode": 3460
+    },
+    {
+      "line": 9,
+      "description": "Lizenz",
+      "quantity": 40,
+      "unitPriceSek": 1205.45,
+      "vatRate": 25,
+      "accountCode": 3830
+    },
+    {
+      "line": 10,
+      "description": "Support",
+      "quantity": 7,
+      "unitPriceSek": 723.78,
+      "vatRate": 0,
+      "accountCode": 3257
+    },
+    {
+      "line": 11,
+      "description": "Installation",
+      "quantity": 21,
+      "unitPriceSek": 1018.29,
+      "vatRate": 25,
+      "accountCode": 3469
+    },
+    {
+      "line": 12,
+      "description": "Lizenz",
+      "quantity": 15,
+      "unitPriceSek": 804.65,
+      "vatRate": 12,
+      "accountCode": 3594
+    },
+    {
+      "line": 13,
+      "description": "Beratungsstunden",
+      "quantity": 17,
+      "unitPriceSek": 250.34,
+      "vatRate": 25,
+      "accountCode": 3244
+    },
+    {
+      "line": 14,
+      "description": "Lizenz",
+      "quantity": 15,
+      "unitPriceSek": 1465.74,
+      "vatRate": 6,
+      "accountCode": 3332
+    },
+    {
+      "line": 15,
+      "description": "Support",
+      "quantity": 34,
+      "unitPriceSek": 899.66,
+      "vatRate": 0,
+      "accountCode": 3447
+    },
+    {
+      "line": 16,
+      "description": "Beratungsstunden",
+      "quantity": 16,
+      "unitPriceSek": 1075.91,
+      "vatRate": 25,
+      "accountCode": 3927
+    },
+    {
+      "line": 17,
+      "description": "Installation",
+      "quantity": 38,
+      "unitPriceSek": 1082.91,
+      "vatRate": 0,
+      "accountCode": 3380
+    },
+    {
+      "line": 18,
+      "description": "Schulung",
+      "quantity": 6,
+      "unitPriceSek": 1503.45,
+      "vatRate": 12,
+      "accountCode": 3591
+    },
+    {
+      "line": 19,
+      "description": "Beratungsstunden",
+      "quantity": 40,
+      "unitPriceSek": 1264.24,
+      "vatRate": 0,
+      "accountCode": 3361
+    },
+    {
+      "line": 20,
+      "description": "Lizenz",
+      "quantity": 17,
+      "unitPriceSek": 357.22,
+      "vatRate": 12,
+      "accountCode": 3205
+    },
+    {
+      "line": 21,
+      "description": "Beratungsstunden",
+      "quantity": 33,
+      "unitPriceSek": 1128.19,
+      "vatRate": 0,
+      "accountCode": 3291
+    },
+    {
+      "line": 22,
+      "description": "Schulung",
+      "quantity": 25,
+      "unitPriceSek": 370.56,
+      "vatRate": 12,
+      "accountCode": 3831
+    }
+  ]
+}

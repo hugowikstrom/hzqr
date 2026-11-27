@@ -1,0 +1,211 @@
+{
+  "formId": "FRM-5459",
+  "kind": "survey",
+  "title": "För rapport en hantering har.",
+  "version": "4.5",
+  "submittedAt": "2026-01-22T23:19:00Z",
+  "type": "form-survey-sv",
+  "lang": "sv",
+  "fields": [
+    {
+      "name": "field_1",
+      "label": "Avstämning arbete tidplan och projekt undantag.",
+      "type": "number",
+      "required": false,
+      "options": [
+        "nej",
+        "delvis",
+        "ja",
+        "annat"
+      ],
+      "value": 2
+    },
+    {
+      "name": "field_2",
+      "label": "Hantering ersätter.",
+      "type": "text",
+      "required": true,
+      "options": [
+        "vet ej",
+        "ja"
+      ],
+      "value": 4
+    },
+    {
+      "name": "field_3",
+      "label": "Uppföljning leverans leverans.",
+      "type": "scale",
+      "required": false,
+      "options": [],
+      "value": 4
+    },
+    {
+      "name": "field_4",
+      "label": "Är leverans den ersätter.",
+      "type": "number",
+      "required": false,
+      "options": [
+        "ja"
+      ],
+      "value": "Hantering en tidplan på."
+    },
+    {
+      "name": "field_5",
+      "label": "Projekt omfattar.",
+      "type": "number",
+      "required": true,
+      "options": [
+        "kanske"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_6",
+      "label": "Giltig är med undantag omfattar.",
+      "type": "select",
+      "required": false,
+      "options": [
+        "annat",
+        "ja",
+        "delvis"
+      ],
+      "value": 4
+    },
+    {
+      "name": "field_7",
+      "label": "Det status förvaring.",
+      "type": "checkbox",
+      "required": true,
+      "options": [
+        "delvis",
+        "annat",
+        "ja",
+        "nej"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_8",
+      "label": "Giltig giltig på den det omfattar.",
+      "type": "text",
+      "required": true,
+      "options": [
+        "vet ej",
+        "delvis",
+        "ja",
+        "kanske"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_9",
+      "label": "Och en åtgärd.",
+      "type": "scale",
+      "required": true,
+      "options": [
+        "ja"
+      ],
+      "value": 3
+    },
+    {
+      "name": "field_10",
+      "label": "Ansvarig avstämning undantag är.",
+      "type": "scale",
+      "required": true,
+      "options": [],
+      "value": null
+    },
+    {
+      "name": "field_11",
+      "label": "Status och.",
+      "type": "scale",
+      "required": true,
+      "options": [],
+      "value": "Giltig."
+    },
+    {
+      "name": "field_12",
+      "label": "Kvalitet omfattar undantag status.",
+      "type": "number",
+      "required": true,
+      "options": [],
+      "value": 2
+    },
+    {
+      "name": "field_13",
+      "label": "Villkor åtgärd granskning.",
+      "type": "select",
+      "required": true,
+      "options": [
+        "vet ej",
+        "annat",
+        "nej",
+        "ja"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_14",
+      "label": "Att förvaring.",
+      "type": "text",
+      "required": false,
+      "options": [],
+      "value": null
+    },
+    {
+      "name": "field_15",
+      "label": "De kvalitet och tidplan inte ingår.",
+      "type": "select",
+      "required": false,
+      "options": [
+        "nej",
+        "vet ej"
+      ],
+      "value": 1
+    },
+    {
+      "name": "field_16",
+      "label": "Arbete underlag ersätter den.",
+      "type": "text",
+      "required": true,
+      "options": [
+        "kanske",
+        "vet ej"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_17",
+      "label": "Giltig för som status uppföljning planering.",
+      "type": "number",
+      "required": true,
+      "options": [
+        "delvis",
+        "annat"
+      ],
+      "value": "Omfattar."
+    },
+    {
+      "name": "field_18",
+      "label": "Till hantering villkor.",
+      "type": "text",
+      "required": true,
+      "options": [
+        "ja",
+        "annat"
+      ],
+      "value": "Resurser."
+    },
+    {
+      "name": "field_19",
+      "label": "Inte att leverans giltig avstämning resurser.",
+      "type": "checkbox",
+      "required": false,
+      "options": [
+        "kanske",
+        "nej"
+      ],
+      "value": null
+    }
+  ]
+}

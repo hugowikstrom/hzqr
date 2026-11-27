@@ -1,0 +1,193 @@
+{
+  "manifestId": "MAN-2026-4912",
+  "kind": "customs",
+  "vehicle": {
+    "registration": "BFH59",
+    "driver": "Lars Becker"
+  },
+  "departure": "2026-03-06T10:12:00Z",
+  "type": "shipping-customs-de",
+  "lang": "de",
+  "consignments": [
+    {
+      "waybill": "WB700000",
+      "receiver": {
+        "name": "Sara Schneider",
+        "street": "Brunnenhausstraße 21",
+        "city": "Kramfors"
+      },
+      "packages": 7,
+      "weightKg": 528.1,
+      "service": "Express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700001",
+      "receiver": {
+        "name": "Axel Schneider",
+        "street": "Nachtbuchtweg 86",
+        "city": "Örnsköldsvik"
+      },
+      "packages": 4,
+      "weightKg": 516.1,
+      "service": "Gefahrgut",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700002",
+      "receiver": {
+        "name": "Ingrid Weber",
+        "street": "Hauptstraße 18",
+        "city": "Umeå"
+      },
+      "packages": 1,
+      "weightKg": 816.3,
+      "service": "Palette",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700003",
+      "receiver": {
+        "name": "Johann Becker",
+        "street": "Brunnenhausstraße 46",
+        "city": "Östersund"
+      },
+      "packages": 4,
+      "weightKg": 261.7,
+      "service": "Palette",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700004",
+      "receiver": {
+        "name": "Johann Schmidt",
+        "street": "Neubrückenweg 90",
+        "city": "Sundsvall"
+      },
+      "packages": 3,
+      "weightKg": 842.6,
+      "service": "temperaturgeführt",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700005",
+      "receiver": {
+        "name": "Sara Wagner",
+        "street": "Hafenkai 18",
+        "city": "Luleå"
+      },
+      "packages": 5,
+      "weightKg": 787.9,
+      "service": "Gefahrgut",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700006",
+      "receiver": {
+        "name": "Maria Wagner",
+        "street": "Nachtbuchtweg 58",
+        "city": "Kramfors"
+      },
+      "packages": 1,
+      "weightKg": 562.3,
+      "service": "Standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700007",
+      "receiver": {
+        "name": "Elin Weber",
+        "street": "Hauptstraße 82",
+        "city": "Luleå"
+      },
+      "packages": 10,
+      "weightKg": 666.8,
+      "service": "Palette",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700008",
+      "receiver": {
+        "name": "Karin Weber",
+        "street": "Nachtbuchtweg 10",
+        "city": "Örnsköldsvik"
+      },
+      "packages": 12,
+      "weightKg": 363.7,
+      "service": "Gefahrgut",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700009",
+      "receiver": {
+        "name": "Niels Fischer",
+        "street": "Hauptstraße 20",
+        "city": "Sundsvall"
+      },
+      "packages": 12,
+      "weightKg": 738.2,
+      "service": "Express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700010",
+      "receiver": {
+        "name": "Sara Andersson",
+        "street": "Neubrückenweg 85",
+        "city": "Östersund"
+      },
+      "packages": 5,
+      "weightKg": 835.3,
+      "service": "Standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700011",
+      "receiver": {
+        "name": "Erik Becker",
+        "street": "Hafenkai 32",
+        "city": "Sollefteå"
+      },
+      "packages": 5,
+      "weightKg": 728.7,
+      "service": "Gefahrgut",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700012",
+      "receiver": {
+        "name": "Anna Müller",
+        "street": "Neubrückenweg 25",
+        "city": "Östersund"
+      },
+      "packages": 11,
+      "weightKg": 190.0,
+      "service": "temperaturgeführt",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700013",
+      "receiver": {
+        "name": "Eva Johansson",
+        "street": "Neubrückenweg 28",
+        "city": "Sundsvall"
+      },
+      "packages": 2,
+      "weightKg": 380.4,
+      "service": "Standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB700014",
+      "receiver": {
+        "name": "Axel Müller",
+        "street": "Neubrückenweg 48",
+        "city": "Sundsvall"
+      },
+      "packages": 2,
+      "weightKg": 395.7,
+      "service": "Standard",
+      "unCode": null
+    }
+  ]
+}
