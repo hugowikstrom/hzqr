@@ -93,14 +93,25 @@ memory cap, kill timer).
 ## Repository layout
 
 ```
-server/   Node server: pipeline, profiles, analysis, sandbox (Swedish comments)
-public/   web UI + guided demo
-cpp/      standalone C++ CLI (hzqr-cli)
+server/    Node server: pipeline, profiles, analysis, sandbox (Swedish comments)
+public/    web UI, guided demo, mobile scanner
+cpp/       standalone C++ CLI (hzqr-cli)
+python/    single-file Python implementation
+examples/  50 curated example documents, measured
+catalog/   1000 trained document types in five languages
+scripts/   catalogue training
 ```
 
-Example data: [`exempel-35kb.json`](exempel-35kb.json) (35 kB, 49 orders) and
-[`exempel-53kb.json`](exempel-53kb.json) (53 kB, 79 orders) — synthetic order
-lists matching the demo profile `ZZBEDU` on the live server.
+[`examples/`](examples/) holds 50 fictional documents from 250 B to 90 kB,
+chosen for structural variety, each measured against the live server.
+
+[`catalog/`](catalog/) is a standard library of **1000 document types in five
+languages** — menus, payment instructions, tickets, prescriptions, contracts
+and more — each with a trained dictionary. Picking the matching catalogue
+profile roughly halves the payload compared with plain compression, and the
+matching language always wins over the others. See
+[`catalog/README.md`](catalog/README.md) for the measurements and for how
+overfitted dictionaries are guarded against.
 
 ## Other implementations
 
