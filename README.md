@@ -1,8 +1,10 @@
 # hZqr
 
 *Dictionary-selected compression for QR codes — and for protocols that repeat
-themselves.* The name sets **hZ** in blue and **qr** in black; see
-[`site/`](site/) for the page and [`paper/`](paper/) for the write-up.
+themselves.* The name sets **hZ** in blue and **qr** in black.
+Measurements: **/results** on the live site, or
+[`REPORT.md`](REPORT.md) for the short version and [`paper/`](paper/) for the
+argued one.
 
 Pack ~35 kB of JSON into a **single QR code**.
 

@@ -491,6 +491,7 @@ const server = http.createServer(async (req, res) => {
       if (fil.toLowerCase() === "/demo") fil = "/demo.html";
       if (fil.toLowerCase() === "/scan") fil = "/scan.html";
       if (fil.toLowerCase() === "/about") fil = "/about.html";
+      if (fil.toLowerCase() === "/results") fil = "/results.html";
       if (!/^\/[a-z0-9._-]+$/i.test(fil)) { res.writeHead(404); return res.end("not found"); }
       try {
         const data = readFileSync(path.join(PUBLIC_DIR, fil));
