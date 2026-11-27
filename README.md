@@ -142,6 +142,30 @@ matching language always wins over the others. See
 [`catalog/README.md`](catalog/README.md) for the measurements and for how
 overfitted dictionaries are guarded against.
 
+## Where the catalogue lives
+
+This repository is **private**. The catalogue's artifacts are not: the
+dictionaries and schemas are published on their own at
+[hugowikstrom/hzqr-catalog](https://github.com/hugowikstrom/hzqr-catalog) under CC0, because a printed QR
+code has to stay decodable without an account and without this particular
+server surviving.
+
+| | |
+|---|---|
+| Dictionaries | 8.9 MB total — median 8.3 kB per profile, max 19.5 kB |
+| Whole catalogue | ~12 MB (2.8 MB compressed) |
+| What a decoder actually downloads | one profile, typically **under 20 kB** |
+
+Decoders default to the public catalogue and fall back to this server for
+profiles that are not in it — a user's own, for instance. Both the C++ and
+Python clients detect which kind of source a `--base` points at, so either
+works:
+
+```sh
+./cpp/hzqr-cli fetch -i E89FHE                                 # public catalogue
+./cpp/hzqr-cli fetch -i E89FHE -b https://hzqr.nattviken.com   # this server
+```
+
 ## Other implementations
 
 | Language | Path | Notes |

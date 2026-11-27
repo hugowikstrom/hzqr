@@ -24,7 +24,11 @@ const ROT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const TRAN = path.join(ROT, ".traning", "catalog");
 const DOK = path.join(ROT, "catalog", "documents");
 const UT = path.join(ROT, "catalog", "profiles");
-const GITHUB_BAS = "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles";
+// Koden ligger i ett privat repo, men katalogens artefakter är publicerade
+// för sig i hzqr-catalog. Det är den adressen profilerna ska peka på: en
+// tryckt kod måste gå att avkoda utan konto och utan att just den här
+// servern lever.
+const GITHUB_BAS = "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles";
 const TAK = 32 * 1024;
 const ALFABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 

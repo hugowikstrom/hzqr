@@ -150,6 +150,14 @@ it matters.
 - **ticket** — bus, cinema, concert, conference, ferry, museum, season, train
 - **warranty** — claim, commercial, consumer, exclusions, extended, labour, parts, transfer
 
+## Published separately
+
+These artifacts are mirrored to the public repository
+[hugowikstrom/hzqr-catalog](https://github.com/hugowikstrom/hzqr-catalog) under CC0 — profiles and
+dictionaries only, no documents and no code. That is the address the profiles
+name in their `bas` field and the one decoders use by default. Re-run
+`scripts/train-catalog.mjs` and the mirror needs updating too.
+
 ## Regenerating
 
     python3 catalog/generate.py --canonical catalog/documents

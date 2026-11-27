@@ -416,6 +416,28 @@ static std::string shell_quote(const std::string& s) {
   return out + "'";
 }
 
+// Two shapes of profile source. The published catalogue is plain static
+// files under <base>/<ID>/..., while an hzQR server exposes API routes. Tell
+// them apart by the base URL rather than by configuration, so a single
+// --base flag works for either.
+static bool is_catalogue(const std::string& base) {
+  const std::string tail = "/profiles";
+  return base.find("/catalog/profiles") != std::string::npos ||
+         (base.size() >= tail.size() &&
+          base.compare(base.size() - tail.size(), tail.size(), tail) == 0);
+}
+
+static std::string config_url(const std::string& base, const std::string& id) {
+  return is_catalogue(base) ? base + "/" + id + "/profile.json"
+                            : base + "/api/profiler/" + id + "/export";
+}
+
+static std::string dict_url(const std::string& base, const std::string& id, int v) {
+  return is_catalogue(base)
+      ? base + "/" + id + "/ordbok-v" + std::to_string(v) + ".bin"
+      : base + "/api/profiler/" + id + "/ordbok/" + std::to_string(v);
+}
+
 static void fetch_url(const std::string& url, const std::string& dest) {
   std::string cmd = "curl -fsSL -o " + shell_quote(dest) + " " + shell_quote(url);
   if (std::system(cmd.c_str()) != 0) die("download failed: " + url);
@@ -434,7 +456,7 @@ static bytes load_dictionary(Profile& p, int version) {
           " is missing locally (" + path + ")" +
           (p.offline ? " and --offline is set" : " and the config has no base URL"));
     std::cerr << "hzqr-cli: fetching dictionary v" << version << " for " << p.id << "...\n";
-    fetch_url(bas + "/api/profiler/" + p.id + "/ordbok/" + std::to_string(version), path);
+    fetch_url(dict_url(bas, p.id, version), path);
     d = read_file(path);
     if (!d) die("downloaded dictionary could not be read: " + path);
   }
@@ -445,7 +467,7 @@ static bytes load_dictionary(Profile& p, int version) {
 static int cmd_fetch(const std::string& id, const std::string& bas, const std::string& dir) {
   if (!std::regex_match(id, std::regex("^[A-Z2-9]{6}$"))) die("invalid profile id: " + id);
   std::string cfg = dir + "/profile-" + id + ".json";
-  fetch_url(bas + "/api/profiler/" + id + "/export", cfg);
+  fetch_url(config_url(bas, id), cfg);
   auto raw = read_file(cfg);
   json config = json::parse(raw->begin(), raw->end());
   // Record the base URL we actually fetched from, so later on-demand
@@ -455,8 +477,7 @@ static int cmd_fetch(const std::string& id, const std::string& bas, const std::s
   write_file(cfg, config.dump(2));
   int versions = config.value("ordbokVersion", 1);
   for (int v = 1; v <= versions; v++)
-    fetch_url(bas + "/api/profiler/" + id + "/ordbok/" + std::to_string(v),
-              dir + "/ordbok-v" + std::to_string(v) + ".bin");
+    fetch_url(dict_url(bas, id, v), dir + "/ordbok-v" + std::to_string(v) + ".bin");
   std::cerr << "hzqr-cli: fetched profile " << id << " (" << config.value("namn", "")
             << "), dictionary versions 1-" << versions << " -> " << dir << "\n";
   std::cout << cfg << "\n";
@@ -561,7 +582,10 @@ int main(int argc, char** argv) {
   }
   std::string cmd = args[0];
   std::string config_path, payload, id, dir = ".";
-  std::string bas = "https://hzqr.nattviken.com";
+  // The catalogue is published separately and publicly; the server is the
+  // fallback for profiles that are not in it (a user's own, for instance).
+  std::string bas = "https://raw.githubusercontent.com/hugowikstrom/"
+                    "hzqr-catalog/main/profiles";
   bool offline = false, packed = false;
   char codec = 'B';
   for (size_t i = 1; i < args.size(); i++) {

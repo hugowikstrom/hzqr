@@ -22,8 +22,8 @@ anywhere `brotli` is on PATH. The catalogue uses brotli.
     hzqr.py encode --config profile-<ID>.json < data.json
     hzqr.py encode --packed [--codec B|Z] < data.json
 
-Reading a profile from the catalogue needs no server: point --base at the
-GitHub raw URL (the default) and the profile is fetched from the repository.
+Catalogue profiles are served by the hzQR server alongside user profiles, so
+`fetch --id <ID>` works for either. Point --base elsewhere to use your own.
 """
 
 from __future__ import annotations
@@ -38,8 +38,13 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-GITHUB_BASE = "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles"
+# The catalogue is published on its own, publicly: a printed code must stay
+# decodable without an account and without this particular server. The code
+# repository is private, the artifacts are not.
+CATALOGUE_BASE = ("https://raw.githubusercontent.com/hugowikstrom/"
+                  "hzqr-catalog/main/profiles")
 SERVER_BASE = "https://hzqr.nattviken.com"
+DEFAULT_BASE = CATALOGUE_BASE
 
 # ------------------------------------------------------------------ Base45
 B45 = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:"
@@ -421,7 +426,7 @@ def main(argv=None):
 
     f = sub.add_parser("fetch", help="download a profile and its dictionaries")
     f.add_argument("--id", required=True)
-    f.add_argument("--base", default=GITHUB_BASE)
+    f.add_argument("--base", default=DEFAULT_BASE)
     f.add_argument("--dir", default=".")
 
     d = sub.add_parser("decode", help="decode a payload to JSON")
