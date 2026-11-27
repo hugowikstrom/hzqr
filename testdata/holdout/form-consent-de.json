@@ -1,0 +1,60 @@
+{
+  "formId": "FRM-2088",
+  "kind": "consent",
+  "title": "Einwilligung zur Verarbeitung von Gesundheitsdaten",
+  "version": "2.1",
+  "submittedAt": null,
+  "type": "form-consent-de",
+  "lang": "de",
+  "fields": [
+    {
+      "name": "field_1",
+      "label": "Ich willige in die Verarbeitung meiner Gesundheitsdaten zum genannten Zweck ein",
+      "type": "checkbox",
+      "required": true,
+      "options": [
+        "ja",
+        "nein"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_2",
+      "label": "Die Einwilligung kann jederzeit mit Wirkung für die Zukunft widerrufen werden",
+      "type": "checkbox",
+      "required": true,
+      "options": [
+        "zur Kenntnis genommen"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_3",
+      "label": "Weitergabe an die behandelnde Hausarztpraxis",
+      "type": "select",
+      "required": false,
+      "options": [
+        "ja",
+        "nein",
+        "nur im Notfall"
+      ],
+      "value": null
+    },
+    {
+      "name": "field_4",
+      "label": "Datum der Unterschrift",
+      "type": "date",
+      "required": true,
+      "options": [],
+      "value": null
+    },
+    {
+      "name": "field_5",
+      "label": "Anmerkungen der betroffenen Person",
+      "type": "text",
+      "required": false,
+      "options": [],
+      "value": null
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "manifestId": "MAN-2027-0914",
+  "kind": "customs",
+  "vehicle": {
+    "registration": "RHT47X",
+    "driver": "Teodors Bērziņš"
+  },
+  "departure": "2027-02-24T04:30:00Z",
+  "type": "shipping-customs-en",
+  "lang": "en",
+  "consignments": [
+    {
+      "waybill": "WB814455",
+      "receiver": {
+        "name": "Baltic Marine Supply",
+        "street": "Ostas iela 7",
+        "city": "Ventspils"
+      },
+      "packages": 6,
+      "weightKg": 412.5,
+      "service": "standard",
+      "unCode": null
+    },
+    {
+      "waybill": "WB814456",
+      "receiver": {
+        "name": "Kaunas Hydraulics UAB",
+        "street": "Pramones pr. 112",
+        "city": "Kaunas"
+      },
+      "packages": 2,
+      "weightKg": 88.0,
+      "service": "express",
+      "unCode": null
+    },
+    {
+      "waybill": "WB814457",
+      "receiver": {
+        "name": "Nordic Coatings OY",
+        "street": "Satamakatu 19",
+        "city": "Turku"
+      },
+      "packages": 14,
+      "weightKg": 1960.4,
+      "service": "dangerous goods",
+      "unCode": "UN1263"
+    },
+    {
+      "waybill": "WB814458",
+      "receiver": {
+        "name": "Gdansk Shipyard Services",
+        "street": "Doki 1",
+        "city": "Gdansk"
+      },
+      "packages": 1,
+      "weightKg": 27.8,
+      "service": "temperature controlled",
+      "unCode": null
+    }
+  ]
+}

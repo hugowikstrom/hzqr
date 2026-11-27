@@ -1,0 +1,50 @@
+{
+  "invoiceNumber": "INV-2027-3318",
+  "kind": "reminder",
+  "issued": "2027-02-28",
+  "due": "2027-01-31",
+  "seller": {
+    "name": "Talleres Ribera S.L.",
+    "orgNumber": "B-88214507",
+    "address": {
+      "street": "Polígono La Vega, nave 14",
+      "city": "Zaragoza"
+    }
+  },
+  "buyer": {
+    "name": "Construcciones Peñalba",
+    "address": {
+      "street": "Avenida del Ebro 203",
+      "city": "Huesca"
+    }
+  },
+  "paymentTermsDays": 30,
+  "type": "invoice-reminder-es",
+  "lang": "es",
+  "lines": [
+    {
+      "line": 1,
+      "description": "Factura original INV-2027-3102, vencida",
+      "quantity": 1,
+      "unitPriceSek": 48200.0,
+      "vatRate": 21,
+      "accountCode": 3010
+    },
+    {
+      "line": 2,
+      "description": "Intereses de demora conforme a la Ley 3/2004",
+      "quantity": 1,
+      "unitPriceSek": 964.0,
+      "vatRate": 0,
+      "accountCode": 3960
+    },
+    {
+      "line": 3,
+      "description": "Gastos de reclamación",
+      "quantity": 1,
+      "unitPriceSek": 400.0,
+      "vatRate": 0,
+      "accountCode": 3961
+    }
+  ]
+}

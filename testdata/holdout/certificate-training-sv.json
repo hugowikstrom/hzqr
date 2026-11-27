@@ -1,0 +1,47 @@
+{
+  "certificateId": "CERT-41907",
+  "kind": "training",
+  "subject": {
+    "name": "Ingemar Sollerud",
+    "reference": "PN-7741"
+  },
+  "issuer": {
+    "name": "Norrlands Lyftutbildning AB",
+    "accreditation": "SWEDAC 2219"
+  },
+  "issued": "2027-03-02",
+  "expires": "2032-03-01",
+  "signature": "c1f0a93b7e52d4486a0fbb2719cd3e80",
+  "type": "certificate-training-sv",
+  "lang": "sv",
+  "attestations": [
+    {
+      "clause": 1,
+      "standard": "SS-ISO 23853:2019",
+      "statement": "Deltagaren har genomfört teoridelen om lastkoppling och signalgivning med godkänt resultat på samtliga delmoment.",
+      "result": "godkänd",
+      "verifiedBy": "Marianne Töyrä"
+    },
+    {
+      "clause": 2,
+      "standard": "AFS 2006:6",
+      "statement": "Praktisk körning med travers och tellerlyft har bedömts enligt arbetsmiljöverkets krav på säker användning av lyftanordningar.",
+      "result": "godkänd",
+      "verifiedBy": "Marianne Töyrä"
+    },
+    {
+      "clause": 3,
+      "standard": "SS-EN 13155:2020",
+      "statement": "Kontroll av lyftredskap före användning samt kassationsgrunder för kätting och band har redovisats muntligt.",
+      "result": "godkänd med anmärkning",
+      "verifiedBy": "Bo Hägglund"
+    },
+    {
+      "clause": 4,
+      "standard": "SS-ISO 23853:2019",
+      "statement": "Repetitionsutbildning rekommenderas efter tre år, eller tidigare om arbetsuppgifterna ändras väsentligt.",
+      "result": "utfärdad",
+      "verifiedBy": "Bo Hägglund"
+    }
+  ]
+}

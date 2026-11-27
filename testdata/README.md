@@ -55,6 +55,15 @@ prose, the less a dictionary helps. `contract-nda-en` is almost all unique
 legal sentences and barely improves (90 %); `ticket-train-en` is mostly
 structure and improves a lot (56 %).
 
+## `holdout/` — never used for anything
+
+Fifteen further documents, fifteen different catalogue types, all five
+languages, written **after** every bug these other sets exposed was already
+fixed. Measured once: **73.6 %**, zero failures. See
+[holdout/README.md](holdout/README.md) — the point is that it agrees with the
+74.8 % below, which means that number was not flattered by having been tuned
+against.
+
 ## `wild/` — real API responses, no profile at all
 
 Unmodified downloads from public open-data APIs, used to measure the **Packed**

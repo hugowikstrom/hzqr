@@ -1,0 +1,46 @@
+{
+  "product": "Nattviken Cirkulationspump 440",
+  "chapter": "troubleshooting",
+  "revision": "4.2",
+  "language": "sv",
+  "pages": 18,
+  "type": "manual-troubleshooting-sv",
+  "lang": "sv",
+  "steps": [
+    {
+      "step": 1,
+      "text": "Pumpen startar inte alls. Kontrollera först att matningsspänningen ligger på plinten och att motorskyddet inte har löst ut. Ett utlöst motorskydd återställs för hand och ska alltid följas av en kontroll av strömförbrukningen under drift.",
+      "warning": "Bryt spänningen och lås förregleringen innan kåpan öppnas.",
+      "tool": "universalinstrument",
+      "durationMinutes": 15
+    },
+    {
+      "step": 2,
+      "text": "Pumpen går men ger inget flöde. Troligaste orsaken är luft i pumphuset. Öppna avluftningsskruven långsamt tills vatten rinner jämnt och dra åt igen. Upprepa vid behov efter fem minuters drift.",
+      "warning": "Vattnet kan vara skållhett. Använd handskar och rikta aldrig skruven mot dig själv.",
+      "tool": "insexnyckel 5 mm",
+      "durationMinutes": 10
+    },
+    {
+      "step": 3,
+      "text": "Missljud eller skrapljud från pumphuset tyder på slitet lager eller främmande föremål i löphjulet. Demontera pumphuvudet och snurra axeln för hand. Känns motstånd eller glapp ska hela pumphuvudet bytas.",
+      "warning": null,
+      "tool": "skruvmejsel",
+      "durationMinutes": 40
+    },
+    {
+      "step": 4,
+      "text": "Pumpen stannar återkommande efter en stunds drift. Mät temperaturen på motorhuset. Överstiger den 70 grader är det oftast för låg systemtryck eller igensatt smutsfilter före pumpen.",
+      "warning": null,
+      "tool": "temperaturmätare",
+      "durationMinutes": 25
+    },
+    {
+      "step": 5,
+      "text": "Läckage vid flänsen åtgärdas genom att byta packningen, aldrig genom att dra hårdare. En övermomentdragen fläns spricker och felet blir då betydligt dyrare.",
+      "warning": "Töm systemet innan flänsen lossas.",
+      "tool": "momentnyckel",
+      "durationMinutes": 30
+    }
+  ]
+}

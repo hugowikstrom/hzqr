@@ -1,0 +1,45 @@
+{
+  "listName": "emergency",
+  "owner": "Dolores Cañizares",
+  "updated": "2027-03-05",
+  "type": "contact-emergency-es",
+  "lang": "es",
+  "contacts": [
+    {
+      "id": 4101,
+      "name": "Dolores Cañizares",
+      "role": "Dirección",
+      "email": "user0@example.es",
+      "phone": "+4670-221 44 18",
+      "city": "Zaragoza",
+      "preferred": true
+    },
+    {
+      "id": 4102,
+      "name": "Joaquín Ferrer",
+      "role": "Guardia",
+      "email": "user1@example.es",
+      "phone": "+4673-118 02 57",
+      "city": "Huesca",
+      "preferred": true
+    },
+    {
+      "id": 4103,
+      "name": "Rosalía Mendoza",
+      "role": "Ingeniería",
+      "email": "user2@example.es",
+      "phone": "+4676-904 31 62",
+      "city": "Zaragoza",
+      "preferred": false
+    },
+    {
+      "id": 4104,
+      "name": "Álvaro Pinilla",
+      "role": "Soporte",
+      "email": "user3@example.es",
+      "phone": "+4670-553 77 09",
+      "city": "Teruel",
+      "preferred": false
+    }
+  ]
+}

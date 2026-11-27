@@ -1,0 +1,55 @@
+{
+  "source": "security",
+  "host": "gw-edge-02",
+  "from": "2027-03-11T00:00:00Z",
+  "to": "2027-03-11T06:00:00Z",
+  "type": "log-security-en",
+  "lang": "en",
+  "entries": [
+    {
+      "ts": "2027-03-11T00:14:00Z",
+      "level": "WARN",
+      "event": "login",
+      "actor": "svc-backup",
+      "message": "Authentication failed three times from an unfamiliar address, then succeeded.",
+      "durationMs": 1840,
+      "correlationId": "a41c9e2fb7d05863"
+    },
+    {
+      "ts": "2027-03-11T01:02:00Z",
+      "level": "INFO",
+      "event": "change",
+      "actor": "Priya Raghunathan",
+      "message": "Firewall rule set reloaded after a scheduled policy update.",
+      "durationMs": 320,
+      "correlationId": "77be10d4a9c3f215"
+    },
+    {
+      "ts": "2027-03-11T02:47:00Z",
+      "level": "ERROR",
+      "event": "error",
+      "actor": "system",
+      "message": "Certificate renewal failed; the ACME challenge timed out twice in a row.",
+      "durationMs": 60000,
+      "correlationId": "0f9a2c8e6b1d4473"
+    },
+    {
+      "ts": "2027-03-11T03:15:00Z",
+      "level": "INFO",
+      "event": "restart",
+      "actor": "cron",
+      "message": "Edge proxy restarted cleanly and resumed serving within four seconds.",
+      "durationMs": 4120,
+      "correlationId": "5c3d81970ae2b6f4"
+    },
+    {
+      "ts": "2027-03-11T05:58:00Z",
+      "level": "WARN",
+      "event": "deletion",
+      "actor": "admin",
+      "message": "Audit retention job removed records older than the configured ninety days.",
+      "durationMs": 9400,
+      "correlationId": "e820b4af16d93c57"
+    }
+  ]
+}
