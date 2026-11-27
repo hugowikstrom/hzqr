@@ -1,0 +1,245 @@
+"use strict";
+
+// Minimal i18n: markup carries data-i18n keys, scripts call t("key", ...args).
+// English is the source language and the fallback — a missing Swedish string
+// shows the English one rather than a key, because a half-translated page is
+// still usable while a page full of dotted identifiers is not.
+
+const STRINGS = {
+  en: {
+    "nav.encode": "Encode", "nav.decode": "Decode", "nav.manage": "Manage",
+    "tag.scanner": "scanner", "tag.demo": "demo",
+
+    "head.tagline": "Pack JSON into a single QR code — analyze your data, pick a type, scan.",
+    "head.new": "New here?", "head.demo": "Watch the demo",
+    "head.phone": "On your phone?", "head.scanner": "Open the scanner",
+    "head.source": "Source and decoders:",
+
+    "enc.input": "Data to pack (JSON — or any text for the Standard type)",
+    "enc.placeholder": '{"example": "paste your JSON here"}',
+    "enc.analyze": "Analyze",
+    "enc.profile": "Data profile",
+    "enc.pick": "Pick a type",
+    "enc.pickHelp": "Every option below is measured on your actual data. Green fits in a single QR code; the leanest self-contained option is recommended.",
+    "enc.create": "Create the QR code",
+    "enc.ecc": "Error correction",
+    "enc.payload": "Payload",
+    "enc.plain": "Plain (max capacity)",
+    "enc.fragment": "Link fragment — phones open the decoder",
+    "enc.createBtn": "Create QR",
+    "enc.pipeline": "The pipeline",
+    "enc.original": "Original", "enc.minified": "Minified",
+    "enc.compressed": "Compressed", "enc.payloadRow": "Payload",
+    "enc.fits": "Does it fit?",
+    "enc.eccCol": "ECC", "enc.versionCol": "QR version needed",
+    "enc.printNote": "Version 40 is dense (177×177 modules) — fine on screens, but for print on paper aim for version ≤ 25 with ECC M.",
+    "enc.theCode": "The QR code",
+    "enc.download": "Download PNG", "enc.copy": "Copy payload",
+    "enc.select": "Select", "enc.recommended": "Recommended",
+    "enc.tooLarge": "The payload is too large for a single QR code at the chosen error correction level. Try ECC L, a profile, or the Link type.",
+
+    "dec.input": "Payload — the text from your scanner, an HZ1 string, a link, or legacy bare Base45",
+    "dec.placeholder": "Paste what the QR scanner gave you",
+    "dec.unpack": "Unpack",
+    "dec.type": "Type", "dec.codec": "codec", "dec.profileWord": "profile",
+    "dec.dictionary": "dictionary", "dec.record": "record",
+    "dec.legacy": "legacy bare Base45 format",
+    "type.standard": "Plain text", "type.packad": "Packed",
+    "type.profil": "Profile", "type.lank": "Link",
+
+    "man.profiles": "Profiles",
+    "man.profilesHelp": "A profile is an encoder and decoder published on the server: a dictionary built from your sample files, an optional schema or custom JS codec, and a codec choice. The QR code carries only the profile id and the packed data.",
+    "man.id": "Id", "man.name": "Name", "man.codec": "Codec",
+    "man.samples": "Samples", "man.avg": "Est. payload", "man.schema": "Schema",
+    "man.dictV": "Dict v", "man.config": "Config", "man.delete": "Delete",
+    "man.create": "Create a profile",
+    "man.schemaEnc": "Schema encoding",
+    "man.auto": "Suggest automatically from samples",
+    "man.off": "Off — dictionary only", "man.custom": "Custom schema (JSON below)",
+    "man.sampleFiles": "Sample files (2–32 JSON files — more samples, better dictionary)",
+    "man.createBtn": "Create profile",
+    "man.extend": "Extend a profile",
+    "man.extendHelp": "Add more sample files to an existing profile. This builds a new dictionary version — older versions are immutable and kept forever, so every already-printed QR code keeps decoding. The schema is frozen: new samples must fit it, or the extension is refused.",
+    "man.newSamples": "New sample files", "man.extendBtn": "Extend",
+    "man.links": "Links",
+    "man.linksHelp": "Link records are created from the Encode tab (the Link type). They stay until you delete them here — a printed QR code should never die.",
+    "man.created": "Created", "man.size": "Size", "man.hits": "Hits",
+    "man.noProfiles": "No profiles yet.", "man.noLinks": "No links yet.",
+    "man.declarative": "declarative", "man.jsCodec": "JS codec",
+
+    "scan.tagline": "Point the camera at an hzQR code — the JSON unpacks right here. Works with profile, packed, link and plain codes.",
+    "scan.start": "Start camera", "scan.orPhoto": "Or decode a photo of a code:",
+    "scan.pick": "Pick an image", "scan.again": "Scan again", "scan.copy": "Copy JSON",
+    "scan.scanning": "Scanning…", "scan.native": "Scanning… (native detector)",
+    "scan.decoding": "Decoding…", "scan.reading": "Reading image…",
+    "scan.noCamera": "Camera unavailable ({0}). You can still decode a photo with the image picker.",
+    "scan.notFound": "No QR code found in the image — try a sharper, closer photo.",
+    "scan.rawText": "Raw scanned text",
+    "scan.decodeFailed": "Decode failed: {0} — raw text below.",
+    "scan.homescreen": "Add this page to your home screen to use it as an app.",
+
+    "explain.standard": "The QR code carries the text as-is — a URL, plain text, a vCard. No compression, no server: every scanner in the world reads it directly. The ceiling is low (4,296 alphanumeric characters or 2,953 bytes), so it suits short payloads where compatibility matters most.",
+    "explain.packad": "Self-contained: the data is minified, compressed (brotli or zstd) and Base45-encoded into the QR code itself. Decoded on this site but needs no stored profile — the payload carries everything and keeps working even if the server's data disappears. Holds ~2,860 bytes compressed.",
+    "explain.profil": "The encoder and decoder are published on the server: the profile owns a dictionary built from sample files, optional schema encoding (keys and known values are never transmitted) and the codec choice. The QR code carries only the profile id and packed data — maximum capacity for known formats, but the decoder must reach the server or carry a downloaded copy.",
+    "explain.lank": "The data is stored on the server and the QR code holds just a short address that returns it directly. Unlimited size and a tiny, easily scanned code — but the reader needs connectivity, and the code dies if the record is deleted or the server goes away.",
+    "matt.sizes": "{0} original, {1} minified.",
+    "matt.keys": "{0} unique keys across {1} occurrences — keys are ~{2} % of the data.",
+    "matt.values": "Values: {0} strings, {1} numbers, {2} booleans.",
+    "matt.entropy": "String entropy: {0} bits/char.",
+    "matt.enums": "{0} fields are enumerable (e.g. {1}: {2} unique values across {3} occurrences).",
+    "err.unreadable": "Unreadable response from the server",
+    "ecc.L": "L — 7 % (largest capacity)", "ecc.M": "M — 15 % (recommended for print)",
+    "ecc.Q": "Q — 25 %", "ecc.H": "H — 30 %",
+    "cod.B": "Brotli (packs hardest)", "cod.Z": "zstd (faster)",
+    "man.jsSummary": "Custom JS codec (advanced — replaces the schema)",
+    "man.jsHelp": "Define koda(obj) returning a Uint8Array or string, and avkoda(buf) returning the object. Runs in a sandbox with no filesystem, network or modules; 2-second time limit. The round-trip is test-run against every sample before the profile is accepted.",
+    "foot.pipeline": "The pipeline: minify → brotli/zstd (optionally with a profile dictionary and schema encoding) → Base45 (RFC 9285, same as the EU covid certificate) → QR. A version 40/L code holds ~2.9 kB compressed. Source:",
+    "unit.bytes": "bytes", "unit.chars": "chars",
+    "msg.fitsVersion": "✓ fits (version {0}/L{1})", "msg.noFit": "✗ does not fit in one QR code",
+    "msg.fitsShort": "✓ fits", "msg.tooLargeShort": "✗ too large",
+  },
+
+  sv: {
+    "nav.encode": "Koda", "nav.decode": "Avkoda", "nav.manage": "Hantera",
+
+    "head.tagline": "Packa JSON i en enda QR-kod — analysera datat, välj typ, skanna.",
+    "head.new": "Ny här?", "head.demo": "Se demon",
+    "head.phone": "På mobilen?", "head.scanner": "Öppna skannern",
+    "head.source": "Källkod och avkodare:",
+
+    "enc.input": "Data att packa (JSON — eller valfri text för typen Standard)",
+    "enc.placeholder": '{"exempel": "klistra in din JSON här"}',
+    "enc.analyze": "Analysera",
+    "enc.profile": "Datamått",
+    "enc.pick": "Välj typ",
+    "enc.pickHelp": "Varje alternativ nedan är uppmätt på just ditt data. Grönt ryms i en enda QR-kod; det snålaste självbärande alternativet rekommenderas.",
+    "enc.create": "Skapa QR-koden",
+    "enc.ecc": "Felkorrigering",
+    "enc.payload": "Payload",
+    "enc.plain": "Ren (max kapacitet)",
+    "enc.fragment": "Länkfragment — mobilen öppnar avkodaren",
+    "enc.createBtn": "Skapa QR",
+    "enc.pipeline": "Kedjan",
+    "enc.original": "Original", "enc.minified": "Minifierad",
+    "enc.compressed": "Komprimerad", "enc.payloadRow": "Payload",
+    "enc.fits": "Får den plats?",
+    "enc.eccCol": "ECC", "enc.versionCol": "Kräver QR-version",
+    "enc.printNote": "Version 40 är tät (177×177 moduler) — funkar på skärm, men för tryck på papper sikta på version ≤ 25 med ECC M.",
+    "enc.theCode": "QR-koden",
+    "enc.download": "Ladda ner PNG", "enc.copy": "Kopiera payload",
+    "enc.select": "Välj", "enc.recommended": "Rekommenderad",
+    "enc.tooLarge": "Payloaden är för stor för en enda QR-kod på vald felkorrigeringsnivå. Prova ECC L, en profil eller typen Länk.",
+
+    "dec.input": "Payload — texten från skannern, en HZ1-sträng, en länk eller gammal naken Base45",
+    "dec.placeholder": "Klistra in det QR-skannern gav dig",
+    "dec.unpack": "Packa upp",
+    "dec.type": "Typ", "dec.codec": "kodek", "dec.profileWord": "profilen",
+    "dec.dictionary": "ordbok", "dec.record": "posten",
+    "dec.legacy": "äldre naket Base45-format",
+    "type.standard": "Klartext", "type.packad": "Packad",
+    "type.profil": "Profil", "type.lank": "Länk",
+
+    "man.profiles": "Profiler",
+    "man.profilesHelp": "En profil är en kodning och avkodning publicerad på servern: en ordbok byggd av dina exempelfiler, ett valfritt schema eller en egen JS-kodek, och ett kodekval. QR-koden bär bara profil-id:t och det packade datat.",
+    "man.id": "Id", "man.name": "Namn", "man.codec": "Kodek",
+    "man.samples": "Prov", "man.avg": "Uppskattad payload", "man.schema": "Schema",
+    "man.dictV": "Ordbok v", "man.config": "Konfig", "man.delete": "Ta bort",
+    "man.create": "Skapa profil",
+    "man.schemaEnc": "Schemakodning",
+    "man.auto": "Föreslå automatiskt ur proven",
+    "man.off": "Av — bara ordbok", "man.custom": "Eget schema (JSON nedan)",
+    "man.sampleFiles": "Exempelfiler (2–32 JSON-filer — fler prov ger bättre ordbok)",
+    "man.createBtn": "Skapa profil",
+    "man.extend": "Utöka en profil",
+    "man.extendHelp": "Lägg till fler exempelfiler i en befintlig profil. Det bygger en ny ordboksversion — äldre versioner är oföränderliga och sparas för alltid, så varje redan tryckt QR-kod fortsätter gå att avkoda. Schemat är fruset: nya prov måste passa det, annars nekas utökningen.",
+    "man.newSamples": "Nya exempelfiler", "man.extendBtn": "Utöka",
+    "man.links": "Länkar",
+    "man.linksHelp": "Länkposter skapas från Koda-fliken (typen Länk). De ligger kvar tills du tar bort dem här — en tryckt QR-kod ska aldrig dö.",
+    "man.created": "Skapad", "man.size": "Storlek", "man.hits": "Träffar",
+    "man.noProfiles": "Inga profiler ännu.", "man.noLinks": "Inga länkar ännu.",
+    "man.declarative": "deklarativt", "man.jsCodec": "JS-kodek",
+
+    "scan.tagline": "Rikta kameran mot en hzQR-kod — JSON:en packas upp direkt här. Fungerar med profil-, packade, länk- och klartextkoder.",
+    "scan.start": "Starta kameran", "scan.orPhoto": "Eller avkoda ett foto av en kod:",
+    "scan.pick": "Välj en bild", "scan.again": "Skanna igen", "scan.copy": "Kopiera JSON",
+    "scan.scanning": "Skannar…", "scan.native": "Skannar… (inbyggd avläsare)",
+    "scan.decoding": "Avkodar…", "scan.reading": "Läser bilden…",
+    "scan.noCamera": "Kameran är inte tillgänglig ({0}). Du kan fortfarande avkoda ett foto med bildväljaren.",
+    "scan.notFound": "Ingen QR-kod hittades i bilden — prova ett skarpare foto närmare koden.",
+    "scan.rawText": "Rå skannad text",
+    "scan.decodeFailed": "Avkodningen misslyckades: {0} — rå text nedan.",
+    "scan.homescreen": "Lägg till sidan på hemskärmen för att använda den som en app.",
+
+    "explain.standard": "QR-koden bär texten rakt av — en URL, text, ett vCard. Ingen kompression, ingen server: varenda skanner i världen läser den direkt. Taket är lågt (4 296 alfanumeriska tecken eller 2 953 byte), så den passar korta payloads där kompatibilitet väger tyngst.",
+    "explain.packad": "Självbärande: datat minifieras, komprimeras (brotli eller zstd) och Base45-kodas in i själva QR-koden. Avkodas på den här sajten men kräver ingen lagrad profil — payloaden bär allt och fungerar även om serverns data försvinner. Rymmer ~2 860 byte komprimerat.",
+    "explain.profil": "Kodningen och avkodningen är publicerade på servern: profilen äger en ordbok byggd av exempelfiler, eventuell schemakodning (nycklar och kända värden skickas aldrig) och kodekvalet. QR-koden bär bara profil-id och packat data — maximal kapacitet för kända format, men avkodaren måste nå servern eller ha en nedladdad kopia.",
+    "explain.lank": "Datat lagras på servern och QR-koden bär bara en kort adress som returnerar det rakt av. Obegränsad mängd och en pytteliten, lättskannad kod — men läsaren behöver nät, och koden dör om posten tas bort eller servern försvinner.",
+    "matt.sizes": "{0} original, {1} minifierat.",
+    "matt.keys": "{0} unika nycklar på {1} förekomster — nycklarna är ~{2} % av datat.",
+    "matt.values": "Värden: {0} strängar, {1} tal, {2} booleska.",
+    "matt.entropy": "Strängentropi: {0} bit/tecken.",
+    "matt.enums": "{0} fält är uppräkningsbara (t.ex. {1}: {2} unika värden på {3} förekomster).",
+    "err.unreadable": "Oläsbart svar från servern",
+    "ecc.L": "L — 7 % (störst kapacitet)", "ecc.M": "M — 15 % (rekommenderas för tryck)",
+    "ecc.Q": "Q — 25 %", "ecc.H": "H — 30 %",
+    "cod.B": "Brotli (packar hårdast)", "cod.Z": "zstd (snabbare)",
+    "man.jsSummary": "Egen JS-kodek (avancerat — ersätter schemat)",
+    "man.jsHelp": "Definiera koda(obj) som returnerar en Uint8Array eller sträng, och avkoda(buf) som returnerar objektet. Körs i sandlåda utan filsystem, nät och moduler; 2 sekunders tidsgräns. Rundturen provkörs mot varje prov innan profilen godkänns.",
+    "foot.pipeline": "Kedjan: minifiering → brotli/zstd (eventuellt med profilordbok och schemakodning) → Base45 (RFC 9285, samma som EU:s covidbevis) → QR. En version 40/L rymmer ~2,9 kB komprimerat. Källkod:",
+    "unit.bytes": "byte", "unit.chars": "tecken",
+    "msg.fitsVersion": "✓ ryms (version {0}/L{1})", "msg.noFit": "✗ ryms inte i en QR-kod",
+    "msg.fitsShort": "✓ ryms", "msg.tooLargeShort": "✗ för stor",
+  },
+};
+
+const SPRAK = ["en", "sv"];
+const NAMN = { en: "English", sv: "Svenska" };
+
+function valtSprak() {
+  const sparat = localStorage.getItem("hzqr-lang");
+  if (sparat && SPRAK.includes(sparat)) return sparat;
+  return (navigator.language || "en").startsWith("sv") ? "sv" : "en";
+}
+
+let AKTIV = valtSprak();
+
+// t("key", a, b) replaces {0} and {1}. Falls back to English, then the key.
+function t(nyckel, ...args) {
+  const s = STRINGS[AKTIV]?.[nyckel] ?? STRINGS.en[nyckel] ?? nyckel;
+  return args.length ? s.replace(/\{(\d+)\}/g, (_, i) => args[i] ?? "") : s;
+}
+
+function sprakKod() { return AKTIV; }
+
+// Locale for number formatting follows the chosen language.
+function locale() { return AKTIV === "sv" ? "sv-SE" : "en-GB"; }
+
+function tillampa() {
+  document.documentElement.lang = AKTIV;
+  for (const el of document.querySelectorAll("[data-i18n]"))
+    el.textContent = t(el.dataset.i18n);
+  for (const el of document.querySelectorAll("[data-i18n-ph]"))
+    el.placeholder = t(el.dataset.i18nPh);
+  for (const el of document.querySelectorAll("[data-i18n-title]"))
+    el.title = t(el.dataset.i18nTitle);
+  document.dispatchEvent(new CustomEvent("i18n"));
+}
+
+function byggValjare() {
+  const v = document.createElement("select");
+  v.className = "sprakval";
+  v.setAttribute("aria-label", "Language");
+  for (const k of SPRAK) {
+    const o = document.createElement("option");
+    o.value = k; o.textContent = NAMN[k]; o.selected = k === AKTIV;
+    v.appendChild(o);
+  }
+  v.addEventListener("change", () => {
+    AKTIV = v.value;
+    localStorage.setItem("hzqr-lang", AKTIV);
+    tillampa();
+  });
+  document.querySelector("header")?.appendChild(v);
+}
+
+document.addEventListener("DOMContentLoaded", () => { byggValjare(); tillampa(); });

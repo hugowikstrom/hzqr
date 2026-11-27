@@ -35,8 +35,7 @@ async function startaKamera() {
       audio: false,
     });
   } catch (e) {
-    return fel(new Error("Camera unavailable (" + (e.name || e.message) +
-      "). You can still decode a photo with the image picker."));
+    return fel(new Error(t("scan.noCamera", e.name || e.message)));
   }
   video.srcObject = stream;
   video.hidden = false;
@@ -44,7 +43,7 @@ async function startaKamera() {
   $("start-ruta").hidden = true;
   await video.play();
   aktiv = true;
-  status(detektor ? "Scanning… (native detector)" : "Scanning…");
+  status(t(detektor ? "scan.native" : "scan.scanning"));
   loop();
 }
 
@@ -86,7 +85,7 @@ $("fil-in").addEventListener("change", async () => {
   $("skan-fel").hidden = true;
   const fil = $("fil-in").files[0];
   if (!fil) return;
-  status("Reading image…");
+  status(t("scan.reading"));
   try {
     const bitmap = await createImageBitmap(fil);
     // Try a few sizes — tiny or huge photos both trip up the detector.
@@ -100,7 +99,7 @@ $("fil-in").addEventListener("change", async () => {
       if (kod) { traff(kod.data); return; }
     }
     status("");
-    fel(new Error("No QR code found in the image — try a sharper, closer photo."));
+    fel(new Error(t("scan.notFound")));
   } catch (e) { status(""); fel(e); }
   $("fil-in").value = "";
 });
@@ -110,7 +109,7 @@ async function traff(text) {
   stoppaKamera();
   $("start-ruta").hidden = false;
   if (navigator.vibrate) navigator.vibrate(80);
-  status("Decoding…");
+  status(t("scan.decoding"));
   let r;
   try {
     const svar = await fetch("/api/decode", {
@@ -122,20 +121,19 @@ async function traff(text) {
     if (!svar.ok) throw new Error(r.fel || `HTTP ${svar.status}`);
   } catch (e) {
     status("");
-    fel(new Error("Decode failed: " + e.message + " — raw text below."));
-    $("traff-typ").textContent = "Raw scanned text";
+    fel(new Error(t("scan.decodeFailed", e.message)));
+    $("traff-typ").textContent = t("scan.rawText");
     $("traff-json").textContent = text;
     $("traff").hidden = false;
     return;
   }
   status("");
-  const etiketter = { standard: "Plain text", packad: "Packed", profil: "Profile", lank: "Link" };
   $("traff-typ").textContent =
-    `✓ ${etiketter[r.typ] || r.typ}` +
+    `✓ ${t("type." + r.typ) !== "type." + r.typ ? t("type." + r.typ) : r.typ}` +
     (r.kodek ? ` (${r.kodek === "B" ? "brotli" : "zstd"})` : "") +
-    (r.profilNamn ? ` — profile ${r.profilNamn} (${r.profil})` : "") +
-    (r.ordbokVersion ? `, dictionary v${r.ordbokVersion}` : "") +
-    (r.aldreFormat ? " — legacy format" : "");
+    (r.profilNamn ? ` — ${t("dec.profileWord")} ${r.profilNamn} (${r.profil})` : "") +
+    (r.ordbokVersion ? `, ${t("dec.dictionary")} v${r.ordbokVersion}` : "") +
+    (r.aldreFormat ? ` — ${t("dec.legacy")}` : "");
   $("traff-json").textContent = r.json ?? r.text;
   $("traff").hidden = false;
 }

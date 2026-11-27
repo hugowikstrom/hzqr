@@ -9,82 +9,81 @@
 <body>
 <header>
   <h1><span class="hz">hz</span>QR</h1>
-  <p class="under">Pack JSON into a single QR code — analyze your data, pick a type, scan.
-  New here? <a href="/demo">Watch the demo</a>. On your phone?
-  <a href="/scan">Open the scanner</a>. Source and C++ decoder:
+  <p class="under"><span data-i18n="head.tagline"></span>
+  <span data-i18n="head.new"></span> <a href="/demo" data-i18n="head.demo"></a>.
+  <span data-i18n="head.phone"></span> <a href="/scan" data-i18n="head.scanner"></a>.
+  <span data-i18n="head.source"></span>
   <a href="https://github.com/hugowikstrom/hzqr">github.com/hugowikstrom/hzqr</a>.</p>
 </header>
 
 <nav>
-  <button id="flik-koda" class="flik aktiv" data-flik="koda">Encode</button>
-  <button id="flik-avkoda" class="flik" data-flik="avkoda">Decode</button>
-  <button id="flik-hantera" class="flik" data-flik="hantera">Manage</button>
+  <button id="flik-koda" class="flik aktiv" data-flik="koda" data-i18n="nav.encode"></button>
+  <button id="flik-avkoda" class="flik" data-flik="avkoda" data-i18n="nav.decode"></button>
+  <button id="flik-hantera" class="flik" data-flik="hantera" data-i18n="nav.manage"></button>
 </nav>
 
 <main>
 <!-- ======================================================== ENCODE -->
 <section id="vy-koda">
-  <label for="json-in">Data to pack (JSON — or any text for the Standard type)</label>
+  <label for="json-in" data-i18n="enc.input"></label>
   <textarea id="json-in" rows="10" spellcheck="false"
-    placeholder='{"example": "paste your JSON here"}'></textarea>
+    data-i18n-ph="enc.placeholder"></textarea>
   <div class="rad">
-    <button id="analys-knapp" class="primar">Analyze</button>
+    <button id="analys-knapp" class="primar" data-i18n="enc.analyze"></button>
   </div>
   <div id="koda-fel" class="fel" hidden></div>
 
   <div id="analys-resultat" hidden>
-    <h2>Data profile</h2>
+    <h2 data-i18n="enc.profile"></h2>
     <p id="matt-rad" class="not"></p>
-    <h2>Pick a type</h2>
-    <p class="not">Every option below is measured on your actual data. Green fits in
-    a single QR code; the leanest self-contained option is recommended.</p>
+    <h2 data-i18n="enc.pick"></h2>
+    <p class="not" data-i18n="enc.pickHelp"></p>
     <div id="kort-lista"></div>
   </div>
 
   <div id="koda-val" hidden>
-    <h2>Create the QR code</h2>
+    <h2 data-i18n="enc.create"></h2>
     <div class="rad">
-      <label>Error correction
+      <label><span data-i18n="enc.ecc"></span>
         <select id="ecc">
-          <option value="L" selected>L — 7 % (largest capacity)</option>
-          <option value="M">M — 15 % (recommended for print)</option>
-          <option value="Q">Q — 25 %</option>
-          <option value="H">H — 30 %</option>
+          <option value="L" selected data-i18n="ecc.L"></option>
+          <option value="M" data-i18n="ecc.M"></option>
+          <option value="Q" data-i18n="ecc.Q"></option>
+          <option value="H" data-i18n="ecc.H"></option>
         </select>
       </label>
-      <label id="lage-ruta" hidden>Payload
+      <label id="lage-ruta" hidden><span data-i18n="enc.payload"></span>
         <select id="lage">
-          <option value="ren" selected>Plain (max capacity)</option>
-          <option value="lank">Link fragment — phones open the decoder</option>
+          <option value="ren" selected data-i18n="enc.plain"></option>
+          <option value="lank" data-i18n="enc.fragment"></option>
         </select>
       </label>
-      <button id="koda-knapp" class="primar">Create QR</button>
+      <button id="koda-knapp" class="primar" data-i18n="enc.createBtn"></button>
     </div>
   </div>
 
   <div id="resultat" hidden>
-    <h2>The pipeline</h2>
+    <h2 data-i18n="enc.pipeline"></h2>
     <table>
       <tbody>
-        <tr><td>Original</td><td id="st-orig"></td></tr>
-        <tr id="rad-min"><td>Minified</td><td id="st-min"></td></tr>
-        <tr id="rad-pressad"><td>Compressed</td><td id="st-pressad"></td></tr>
-        <tr><td>Payload</td><td id="st-payload"></td></tr>
+        <tr><td data-i18n="enc.original"></td><td id="st-orig"></td></tr>
+        <tr id="rad-min"><td data-i18n="enc.minified"></td><td id="st-min"></td></tr>
+        <tr id="rad-pressad"><td data-i18n="enc.compressed"></td><td id="st-pressad"></td></tr>
+        <tr><td data-i18n="enc.payloadRow"></td><td id="st-payload"></td></tr>
       </tbody>
     </table>
-    <h2>Does it fit?</h2>
+    <h2 data-i18n="enc.fits"></h2>
     <table id="passar-tabell">
-      <thead><tr><th>ECC</th><th>QR version needed</th><th></th></tr></thead>
+      <thead><tr><th data-i18n="enc.eccCol"></th><th data-i18n="enc.versionCol"></th><th></th></tr></thead>
       <tbody></tbody>
     </table>
-    <p class="not">Version 40 is dense (177×177 modules) — fine on screens, but for
-    print on paper aim for version ≤ 25 with ECC M.</p>
+    <p class="not" data-i18n="enc.printNote"></p>
     <div id="qr-ruta" hidden>
-      <h2>The QR code</h2>
+      <h2 data-i18n="enc.theCode"></h2>
       <img id="qr-bild" alt="Generated QR code">
       <div class="rad">
-        <a id="qr-ladda" class="knappa" download="hzqr.png">Download PNG</a>
-        <button id="kopiera-payload" class="knappa">Copy payload</button>
+        <a id="qr-ladda" class="knappa" download="hzqr.png" data-i18n="enc.download"></a>
+        <button id="kopiera-payload" class="knappa" data-i18n="enc.copy"></button>
       </div>
     </div>
     <div id="qr-saknas" class="fel" hidden></div>
@@ -93,12 +92,11 @@
 
 <!-- ====================================================== DECODE -->
 <section id="vy-avkoda" hidden>
-  <label for="payload-in">Payload — the text from your scanner, an HZ1 string, a link,
-  or legacy bare Base45</label>
+  <label for="payload-in" data-i18n="dec.input"></label>
   <textarea id="payload-in" rows="8" spellcheck="false"
-    placeholder="Paste what the QR scanner gave you"></textarea>
+    data-i18n-ph="dec.placeholder"></textarea>
   <div class="rad">
-    <button id="avkoda-knapp" class="primar">Unpack</button>
+    <button id="avkoda-knapp" class="primar" data-i18n="dec.unpack"></button>
   </div>
   <div id="avkoda-fel" class="fel" hidden></div>
   <p id="avkoda-typ" class="not" hidden></p>
@@ -107,89 +105,80 @@
 
 <!-- ====================================================== MANAGE -->
 <section id="vy-hantera" hidden>
-  <h2>Profiles</h2>
-  <p class="not">A profile is an encoder and decoder published on the server: a
-  dictionary built from your sample files, an optional schema or custom JS codec,
-  and a codec choice. The QR code carries only the profile id and the packed data.
-  Download a profile's configuration to decode offline with the
-  <a href="https://github.com/hugowikstrom/hzqr">C++ CLI</a>.</p>
+  <h2 data-i18n="man.profiles"></h2>
+  <p class="not" data-i18n="man.profilesHelp"></p>
   <table id="profil-tabell">
-    <thead><tr><th>Id</th><th>Name</th><th>Codec</th><th>Samples</th>
-      <th>Avg payload</th><th>Schema</th><th>Dict v</th><th></th></tr></thead>
+    <thead><tr><th data-i18n="man.id"></th><th data-i18n="man.name"></th>
+      <th data-i18n="man.codec"></th><th data-i18n="man.samples"></th>
+      <th data-i18n="man.avg"></th><th data-i18n="man.schema"></th>
+      <th data-i18n="man.dictV"></th><th></th></tr></thead>
     <tbody></tbody>
   </table>
 
-  <h3>Create a profile</h3>
+  <h3 data-i18n="man.create"></h3>
   <div class="rad">
-    <label>Name <input id="p-namn" maxlength="80"></label>
-    <label>Codec
+    <label><span data-i18n="man.name"></span> <input id="p-namn" maxlength="80"></label>
+    <label><span data-i18n="man.codec"></span>
       <select id="p-kodek">
-        <option value="B" selected>Brotli (packs hardest)</option>
-        <option value="Z">zstd (faster)</option>
+        <option value="B" selected data-i18n="cod.B"></option>
+        <option value="Z" data-i18n="cod.Z"></option>
       </select>
     </label>
-    <label>Schema encoding
+    <label><span data-i18n="man.schemaEnc"></span>
       <select id="p-schema">
-        <option value="auto" selected>Suggest automatically from samples</option>
-        <option value="av">Off — dictionary only</option>
-        <option value="egen">Custom schema (JSON below)</option>
+        <option value="auto" selected data-i18n="man.auto"></option>
+        <option value="av" data-i18n="man.off"></option>
+        <option value="egen" data-i18n="man.custom"></option>
       </select>
     </label>
   </div>
-  <label>Sample files (2–32 JSON files — more samples, better dictionary)
+  <label><span data-i18n="man.sampleFiles"></span>
     <input type="file" id="p-filer" multiple accept=".json,application/json"></label>
   <p id="p-filinfo" class="not"></p>
   <details id="p-schema-ruta" hidden>
-    <summary>Custom schema</summary>
+    <summary data-i18n="man.custom"></summary>
     <textarea id="p-schemajson" rows="8" spellcheck="false"
       placeholder='{"falt":[{"namn":"status","typ":"enum","tabell":["a","b"]}]}'></textarea>
   </details>
   <details>
-    <summary>Custom JS codec (advanced — replaces the schema)</summary>
-    <p class="not">Define <code>koda(obj)</code> returning a Uint8Array or string,
-    and <code>avkoda(buf)</code> returning the object. Runs in a sandbox with no
-    filesystem, network or modules; 2-second time limit. The round-trip is
-    test-run against every sample before the profile is accepted.</p>
+    <summary data-i18n="man.jsSummary"></summary>
+    <p class="not" data-i18n="man.jsHelp"></p>
     <textarea id="p-jskodek" rows="8" spellcheck="false"
       placeholder="function koda(obj) { ... }&#10;function avkoda(buf) { ... }"></textarea>
   </details>
-  <div class="rad"><button id="p-skapa" class="primar">Create profile</button></div>
+  <div class="rad"><button id="p-skapa" class="primar" data-i18n="man.createBtn"></button></div>
 
-  <h3>Extend a profile</h3>
-  <p class="not">Add more sample files to an existing profile. This builds a
-  <strong>new dictionary version</strong> — older versions are immutable and kept
-  forever, so every already-printed QR code keeps decoding. The schema is frozen:
-  new samples must fit it, or the extension is refused.</p>
+  <h3 data-i18n="man.extend"></h3>
+  <p class="not" data-i18n="man.extendHelp"></p>
   <div class="rad">
-    <label>Profile
+    <label><span data-i18n="type.profil"></span>
       <select id="u-profil"></select>
     </label>
-    <label>New sample files
+    <label><span data-i18n="man.newSamples"></span>
       <input type="file" id="u-filer" multiple accept=".json,application/json"></label>
-    <button id="u-utoka" class="primar">Extend</button>
+    <button id="u-utoka" class="primar" data-i18n="man.extendBtn"></button>
   </div>
   <p id="u-filinfo" class="not"></p>
 
   <div id="p-fel" class="fel" hidden></div>
   <div id="p-ok" class="okruta" hidden></div>
 
-  <h2>Links</h2>
-  <p class="not">Link records are created from the Encode tab (the Link type). They
-  stay until you delete them here — a printed QR code should never die.</p>
+  <h2 data-i18n="man.links"></h2>
+  <p class="not" data-i18n="man.linksHelp"></p>
   <table id="lank-tabell">
-    <thead><tr><th>Id</th><th>Created</th><th>Size</th><th>Hits</th><th></th></tr></thead>
+    <thead><tr><th data-i18n="man.id"></th><th data-i18n="man.created"></th>
+      <th data-i18n="man.size"></th><th data-i18n="man.hits"></th><th></th></tr></thead>
     <tbody></tbody>
   </table>
 </section>
 </main>
 
 <footer>
-  <p>The pipeline: minify → brotli/zstd (optionally with a profile dictionary and
-  schema encoding) → Base45 (RFC 9285, same as the EU covid certificate) → QR.
-  A version 40/L code holds ~2.9 KB compressed. Source:
+  <p><span data-i18n="foot.pipeline"></span>
   <a href="https://github.com/hugowikstrom/hzqr">github.com/hugowikstrom/hzqr</a>.</p>
 </footer>
 
+<script src="i18n.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

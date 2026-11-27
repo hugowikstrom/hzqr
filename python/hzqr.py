@@ -1,0 +1,452 @@
+#!/usr/bin/env python3
+"""hzqr — encode and decode hzQR payloads from Python.
+
+A third implementation of the format alongside the Node server and the C++
+CLI. Same payload grammar, same schema engine, same Base45:
+
+    HZ1:P<K>:<Base45>            packed, self-contained (K: B=brotli, Z=zstd)
+    HZ1:R<K><ID>[.<V>]:<Base45>  profile payload; <V> is the dictionary version
+    <bare Base45>                legacy: packed zstd
+    ...#<base64url>              legacy fragment
+
+Dependencies, in order of preference:
+  * zstd  — Python 3.14's `compression.zstd`, standard library, nothing to install
+  * brotli — the `brotli` PyPI package if present, otherwise the `brotli`
+    command-line tool, which ships with most Linux distributions
+
+So a zstd payload decodes on a bare Python 3.14, and a brotli payload decodes
+anywhere `brotli` is on PATH. The catalogue uses brotli.
+
+    hzqr.py fetch  --id <ID> [--base URL] [--dir DIR]
+    hzqr.py decode --config profile-<ID>.json [--payload STR] [--offline]
+    hzqr.py encode --config profile-<ID>.json < data.json
+    hzqr.py encode --packed [--codec B|Z] < data.json
+
+Reading a profile from the catalogue needs no server: point --base at the
+GitHub raw URL (the default) and the profile is fetched from the repository.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import shutil
+import subprocess
+import sys
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+GITHUB_BASE = "https://raw.githubusercontent.com/hugowikstrom/hzqr/master/catalog/profiles"
+SERVER_BASE = "https://hzqr.nattviken.com"
+
+# ------------------------------------------------------------------ Base45
+B45 = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:"
+_B45REV = {c: i for i, c in enumerate(B45)}
+
+
+def base45_encode(data: bytes) -> str:
+    out = []
+    for i in range(0, len(data) - 1, 2):
+        v = data[i] * 256 + data[i + 1]
+        out += [B45[v % 45], B45[v // 45 % 45], B45[v // 2025]]
+    if len(data) % 2:
+        v = data[-1]
+        out += [B45[v % 45], B45[v // 45]]
+    return "".join(out)
+
+
+def base45_decode(s: str) -> bytes:
+    if len(s) % 3 == 1:
+        raise ValueError("Base45: invalid length")
+    out = bytearray()
+    for i in range(0, len(s) - 2, 3):
+        try:
+            v = _B45REV[s[i]] + _B45REV[s[i + 1]] * 45 + _B45REV[s[i + 2]] * 2025
+        except KeyError:
+            raise ValueError(f"Base45: illegal character near position {i}") from None
+        if v > 0xFFFF:
+            raise ValueError(f"Base45: invalid triplet at position {i}")
+        out += bytes((v >> 8, v & 0xFF))
+    if len(s) % 3 == 2:
+        try:
+            v = _B45REV[s[-2]] + _B45REV[s[-1]] * 45
+        except KeyError:
+            raise ValueError("Base45: illegal character in tail") from None
+        if v > 0xFF:
+            raise ValueError("Base45: invalid tail")
+        out.append(v)
+    return bytes(out)
+
+
+# ------------------------------------------------------------------ codecs
+def _brotli_cli(args: list[str], data: bytes) -> bytes:
+    exe = shutil.which("brotli")
+    if not exe:
+        raise RuntimeError(
+            "brotli is unavailable: install the `brotli` PyPI package or the "
+            "brotli command-line tool"
+        )
+    p = subprocess.run([exe, *args], input=data, capture_output=True)
+    if p.returncode != 0:
+        raise RuntimeError(f"brotli failed: {p.stderr.decode()[:200]}")
+    return p.stdout
+
+
+def compress(data: bytes, codec: str = "B", dictionary: bytes | None = None) -> bytes:
+    if codec == "Z":
+        from compression import zstd
+        opts = {zstd.CompressionParameter.compression_level: 19}
+        if dictionary:
+            return zstd.compress(data, options=opts,
+                                 zstd_dict=zstd.ZstdDict(dictionary, is_raw=True))
+        return zstd.compress(data, options=opts)
+    if codec != "B":
+        raise ValueError(f"unknown codec: {codec}")
+    try:
+        import brotli  # type: ignore
+        if dictionary:
+            # The PyPI package exposes dictionaries only on the Compressor
+            # object, and not in every build — fall back to the CLI rather
+            # than silently produce a payload no one else can read.
+            raise ImportError
+        return brotli.compress(data, quality=11)
+    except ImportError:
+        pass
+    with _tmpdict(dictionary) as d:
+        return _brotli_cli(["-q", "11", "-c", *(["-D", d] if d else [])], data)
+
+
+def decompress(data: bytes, codec: str = "B", dictionary: bytes | None = None) -> bytes:
+    if codec == "Z":
+        from compression import zstd
+        if dictionary:
+            return zstd.decompress(data, zstd_dict=zstd.ZstdDict(dictionary, is_raw=True))
+        return zstd.decompress(data)
+    if codec != "B":
+        raise ValueError(f"unknown codec: {codec}")
+    if not dictionary:
+        try:
+            import brotli  # type: ignore
+            return brotli.decompress(data)
+        except ImportError:
+            pass
+    with _tmpdict(dictionary) as d:
+        return _brotli_cli(["-d", "-c", *(["-D", d] if d else [])], data)
+
+
+class _tmpdict:
+    """Write a dictionary to a temp file for the brotli CLI, which wants a path."""
+
+    def __init__(self, data: bytes | None):
+        self.data, self.path = data, None
+
+    def __enter__(self):
+        if self.data is None:
+            return None
+        import tempfile
+        fd = tempfile.NamedTemporaryFile(delete=False, suffix=".bin")
+        fd.write(self.data)
+        fd.close()
+        self.path = fd.name
+        return self.path
+
+    def __exit__(self, *exc):
+        if self.path:
+            Path(self.path).unlink(missing_ok=True)
+
+
+# ------------------------------------------------------------ schema engine
+# Mirrors server/schema.mjs and cpp/hzqr.cpp exactly. Field types: konst, int,
+# tal, str, bool, enum, datumMin, decimal2, monster, objekt, lista. Missing
+# fields encode as null. Constants are verified on encode — a mismatch is an
+# error, never a silent rewrite.
+_ISO = re.compile(r"^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?")
+
+
+def _iso_to_minutes(s: str) -> int:
+    m = _ISO.match(s)
+    if not m:
+        raise ValueError(f"cannot parse date: {s}")
+    y, mo, d, h, mi = (int(m.group(i)) for i in range(1, 6))
+    sec = int(m.group(6) or 0)
+    base = datetime(y, mo, d, h, mi, sec, tzinfo=timezone.utc)
+    tail = s[m.end():]
+    if tail and tail[0] in "+-":
+        oh, om = int(tail[1:3]), int(tail[-2:])
+        off = (oh * 3600 + om * 60) * (1 if tail[0] == "+" else -1)
+        base = base.timestamp() - off
+        return round(base / 60)
+    return round(base.timestamp() / 60)
+
+
+def _minutes_to_iso(m: int) -> str:
+    return datetime.fromtimestamp(m * 60, timezone.utc).strftime("%Y-%m-%dT%H:%M:00Z")
+
+
+def _pattern_parts(pat: str) -> tuple[str, str]:
+    i = pat.index("{tal}")
+    return pat[:i], pat[i + 5:]
+
+
+def _encode_value(v, f):
+    if v is None:
+        return None
+    t = f["typ"]
+    if t in ("int", "tal", "str"):
+        return v
+    if t == "bool":
+        return 1 if v else 0
+    if t == "enum":
+        tab = f["tabell"]
+        return tab.index(v) if v in tab else v
+    if t == "datumMin":
+        return _iso_to_minutes(v)
+    if t == "decimal2":
+        return round(v * 100)
+    if t == "monster":
+        pre, suf = _pattern_parts(f["monster"])
+        s = str(v)
+        if not (s.startswith(pre) and s.endswith(suf)):
+            raise ValueError(f'{f["namn"]}: "{s}" does not match {f["monster"]}')
+        return int(s[len(pre):len(s) - len(suf)] if suf else s[len(pre):])
+    if t == "objekt":
+        return _encode_object(v, f["falt"])
+    if t == "lista":
+        return [_encode_object(x, f["falt"]) for x in v]
+    raise ValueError(f"unknown field type: {t}")
+
+
+def _encode_object(obj, falt):
+    if not isinstance(obj, dict):
+        raise ValueError("expected an object")
+    for f in falt:
+        if f["typ"] == "konst" and obj.get(f["namn"]) != f["varde"]:
+            raise ValueError(
+                f'{f["namn"]}: value {json.dumps(obj.get(f["namn"]))} differs from '
+                f'the schema constant {json.dumps(f["varde"])}')
+    return [_encode_value(obj.get(f["namn"]), f) for f in falt if f["typ"] != "konst"]
+
+
+def _decode_value(v, f):
+    if v is None:
+        return None
+    t = f["typ"]
+    if t in ("int", "tal", "str"):
+        return v
+    if t == "bool":
+        return v == 1
+    if t == "enum":
+        return f["tabell"][v] if isinstance(v, int) else v
+    if t == "datumMin":
+        return _minutes_to_iso(v)
+    if t == "decimal2":
+        return v // 100 if v % 100 == 0 else v / 100
+    if t == "monster":
+        pre, suf = _pattern_parts(f["monster"])
+        return f"{pre}{v}{suf}"
+    if t == "objekt":
+        return _decode_object(v, f["falt"])
+    if t == "lista":
+        return [_decode_object(x, f["falt"]) for x in v]
+    raise ValueError(f"unknown field type: {t}")
+
+
+def _decode_object(tup, falt):
+    out, i = {}, 0
+    for f in falt:
+        if f["typ"] == "konst":
+            out[f["namn"]] = f["varde"]
+            continue
+        out[f["namn"]] = _decode_value(tup[i], f)
+        i += 1
+    return out
+
+
+def schema_encode(doc, spec):
+    return _encode_object(doc, spec["falt"])
+
+
+def schema_decode(tup, spec):
+    return _decode_object(tup, spec["falt"])
+
+
+# ----------------------------------------------------------------- profiles
+class Profile:
+    """A profile configuration plus its dictionaries, loaded from disk."""
+
+    def __init__(self, config_path: str | Path, offline: bool = False):
+        self.path = Path(config_path)
+        self.config = json.loads(self.path.read_text(encoding="utf8"))
+        if self.config.get("format") != "hzqr-profil-1":
+            raise ValueError('not an hzQR profile config (expected "hzqr-profil-1")')
+        if self.config.get("harJsKodek"):
+            raise ValueError(f'profile {self.config["id"]} uses a custom JS codec — '
+                             "web only, not supported here")
+        self.dir = self.path.parent
+        self.id = self.config["id"]
+        self.codec = self.config["kodek"]
+        self.schema = self.config.get("schema")
+        self.offline = offline
+
+    def dictionary(self, version: int) -> bytes:
+        """Load dictionary <version>, fetching it on demand when online.
+
+        Versions are immutable, so a payload always decodes against exactly the
+        dictionary it was packed with — that is what keeps printed codes alive
+        as a profile grows.
+        """
+        p = self.dir / f"ordbok-v{version}.bin"
+        if not p.exists():
+            base = self.config.get("bas")
+            if self.offline or not base:
+                raise FileNotFoundError(
+                    f"dictionary v{version} for profile {self.id} is missing ({p})"
+                    + (" and --offline is set" if self.offline else
+                       " and the config has no base URL"))
+            print(f"hzqr: fetching dictionary v{version} for {self.id}...", file=sys.stderr)
+            p.write_bytes(_get(f"{self._dict_url(base, version)}"))
+        return p.read_bytes()
+
+    def _dict_url(self, base: str, version: int) -> str:
+        # The catalogue serves static files per profile id; the server has an
+        # API route. Tell them apart by shape rather than by configuration.
+        if "/catalog/profiles" in base or base.endswith("/profiles"):
+            return f"{base}/{self.id}/ordbok-v{version}.bin"
+        return f"{base}/api/profiler/{self.id}/ordbok/{version}"
+
+
+def _get(url: str) -> bytes:
+    with urllib.request.urlopen(url, timeout=30) as r:
+        return r.read()
+
+
+def fetch(profile_id: str, base: str, out_dir: str | Path) -> Path:
+    """Download a profile configuration plus every dictionary version."""
+    if not re.fullmatch(r"[A-Z2-9]{6}", profile_id):
+        raise ValueError(f"invalid profile id: {profile_id}")
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    catalogue = "/catalog/profiles" in base or base.endswith("/profiles")
+    cfg_url = (f"{base}/{profile_id}/profile.json" if catalogue
+               else f"{base}/api/profiler/{profile_id}/export")
+    cfg = json.loads(_get(cfg_url))
+    cfg["bas"] = base          # remember where it actually came from
+    target = out / f"profile-{profile_id}.json"
+    target.write_text(json.dumps(cfg, indent=2, ensure_ascii=False), encoding="utf8")
+    for v in range(1, cfg.get("ordbokVersion", 1) + 1):
+        url = (f"{base}/{profile_id}/ordbok-v{v}.bin" if catalogue
+               else f"{base}/api/profiler/{profile_id}/ordbok/{v}")
+        (out / f"ordbok-v{v}.bin").write_bytes(_get(url))
+    return target
+
+
+# ------------------------------------------------------------ payload layer
+_HZ1_P = re.compile(r"^HZ1:P([BZ]):(.+)$", re.S)
+_HZ1_R = re.compile(r"^HZ1:R([BZ])([A-Z2-9]{6})(?:\.(\d+))?:(.+)$", re.S)
+_ZSTD_MAGIC = b"\x28\xb5\x2f\xfd"
+
+
+def decode(payload: str, profile: Profile | None = None):
+    """Decode any hzQR payload. Returns the parsed document."""
+    # Strip line breaks but NEVER spaces — space is a valid Base45 character.
+    s = re.sub(r"[\r\n\t]+", "", payload)
+    if not s:
+        raise ValueError("empty payload")
+
+    m = _HZ1_P.match(s)
+    if m:
+        return json.loads(decompress(base45_decode(m[2]), m[1]))
+
+    m = _HZ1_R.match(s)
+    if m:
+        if profile is None:
+            raise ValueError(f"profile payload for {m[2]} — pass a config "
+                             f"(hzqr.py fetch --id {m[2]})")
+        if m[2] != profile.id:
+            raise ValueError(f"payload is for profile {m[2]}, config is {profile.id}")
+        version = int(m[3]) if m[3] else 1
+        raw = decompress(base45_decode(m[4]), m[1], profile.dictionary(version))
+        packed = json.loads(raw)
+        return schema_decode(packed, profile.schema) if profile.schema else packed
+
+    if "#" in s:
+        frag = s[s.index("#") + 1:]
+        raw = _b64url(frag)
+        if raw[:4] == _ZSTD_MAGIC:
+            return json.loads(decompress(raw, "Z"))
+        if frag[:1] in ("B", "Z"):
+            return json.loads(decompress(_b64url(frag[1:]), frag[0]))
+        raise ValueError("could not decode the fragment")
+
+    if all(c in _B45REV for c in s):
+        raw = base45_decode(s)
+        for k in ("Z", "B"):
+            try:
+                return json.loads(decompress(raw, k))
+            except Exception:
+                continue
+    raise ValueError("unrecognized payload format")
+
+
+def _b64url(s: str) -> bytes:
+    import base64
+    return base64.urlsafe_b64decode(s + "=" * (-len(s) % 4))
+
+
+def encode(doc, profile: Profile | None = None, codec: str = "B") -> str:
+    """Encode a document to a payload string."""
+    if profile is None:
+        return f"HZ1:P{codec}:{base45_encode(compress(json.dumps(doc, ensure_ascii=False).encode(), codec))}"
+    tup = schema_encode(doc, profile.schema) if profile.schema else doc
+    version = profile.config.get("ordbokVersion", 1)
+    packed = compress(json.dumps(tup, ensure_ascii=False).encode(),
+                      profile.codec, profile.dictionary(version))
+    suffix = f".{version}" if version > 1 else ""
+    return f"HZ1:R{profile.codec}{profile.id}{suffix}:{base45_encode(packed)}"
+
+
+# ------------------------------------------------------------------- CLI
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog="hzqr.py", description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    f = sub.add_parser("fetch", help="download a profile and its dictionaries")
+    f.add_argument("--id", required=True)
+    f.add_argument("--base", default=GITHUB_BASE)
+    f.add_argument("--dir", default=".")
+
+    d = sub.add_parser("decode", help="decode a payload to JSON")
+    d.add_argument("--config")
+    d.add_argument("--payload")
+    d.add_argument("--offline", action="store_true")
+
+    e = sub.add_parser("encode", help="encode JSON from stdin to a payload")
+    e.add_argument("--config")
+    e.add_argument("--packed", action="store_true")
+    e.add_argument("--codec", default="B", choices=["B", "Z"])
+    e.add_argument("--offline", action="store_true")
+
+    a = ap.parse_args(argv)
+    try:
+        if a.cmd == "fetch":
+            print(fetch(a.id, a.base, a.dir))
+            return 0
+        prof = Profile(a.config, getattr(a, "offline", False)) if a.config else None
+        if a.cmd == "decode":
+            payload = a.payload if a.payload else sys.stdin.read()
+            print(json.dumps(decode(payload, prof), indent=2, ensure_ascii=False))
+        else:
+            if not prof and not a.packed:
+                raise ValueError("encode needs --config or --packed")
+            print(encode(json.load(sys.stdin), None if a.packed else prof, a.codec))
+        return 0
+    except Exception as exc:
+        print(f"hzqr: {exc}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -8,7 +8,7 @@ async function api(vag, metod = "GET", kropp = null) {
     headers: kropp ? { "Content-Type": "application/json" } : {},
     body: kropp ? JSON.stringify(kropp) : null,
   });
-  const data = await svar.json().catch(() => ({ fel: "Unreadable response from the server" }));
+  const data = await svar.json().catch(() => ({ fel: t("err.unreadable") }));
   if (!svar.ok) throw new Error(data.fel || `HTTP ${svar.status}`);
   return data;
 }
@@ -26,38 +26,20 @@ function visaFlik(namn) {
 for (const b of document.querySelectorAll(".flik"))
   b.addEventListener("click", () => visaFlik(b.dataset.flik));
 
-// --------------------------------------------------------- type explainers
-const FORKLARING = {
-  standard: {
-    text: "The QR code carries the text as-is — a URL, plain text, a vCard. No " +
-      "compression, no server: every scanner in the world reads it directly. " +
-      "The ceiling is low (4,296 alphanumeric characters or 2,953 bytes), so " +
-      "it suits short payloads where compatibility matters most.",
-  },
-  packad: {
-    text: "Self-contained: the data is minified, compressed (brotli or zstd) and " +
-      "Base45-encoded into the QR code itself. Decoded on this site but needs " +
-      "no stored profile — the payload carries everything and keeps working " +
-      "even if the server's data disappears. Holds ~2,860 bytes compressed.",
-  },
-  profil: {
-    text: "The encoder and decoder are published on the server: the profile owns " +
-      "a dictionary built from your sample files, optional schema encoding " +
-      "(keys and known values are never transmitted) and the codec choice. The " +
-      "QR code carries only the profile id and packed data — maximum capacity " +
-      "for known formats, but the decoder must reach the server (or carry a " +
-      "downloaded copy of the profile).",
-  },
-  lank: {
-    text: "The data is stored on the server and the QR code holds just a short " +
-      "address that returns the data directly. Unlimited size and a tiny, " +
-      "easily scanned code — but the reader needs connectivity, and the code " +
-      "dies if the record is deleted or the server goes away.",
-  },
-};
+
+// Alternativens rubriker byggs här, inte på servern — UI-text hör hemma i
+// klienten där språkvalet bor. Servern skickar typ, kodek och profil-id.
+function etikett(a) {
+  const namn = t("type." + a.typ);
+  if (a.typ === "packad") return `${namn} — ${a.kodek === "B" ? "brotli" : "zstd"}`;
+  if (a.typ === "profil") return `${namn} ${a.etikett.replace(/^Profile /, "")}`;
+  return namn;
+}
 
 // ----------------------------------------------------------- encode: analyze
 let valt = null; // {typ, kodek?, profil?}
+
+let senasteAnalys = null;
 
 $("analys-knapp").addEventListener("click", async () => {
   $("koda-fel").hidden = true;
@@ -65,40 +47,42 @@ $("analys-knapp").addEventListener("click", async () => {
   $("koda-val").hidden = true;
   $("resultat").hidden = true;
   valt = null;
-  let r;
-  try { r = await api("/api/analys", "POST", { json: $("json-in").value }); }
+  try { senasteAnalys = await api("/api/analys", "POST", { json: $("json-in").value }); }
   catch (e) { return visaFel("koda-fel", e); }
+  ritaAnalys();
+});
 
+function ritaAnalys() {
+  const r = senasteAnalys;
+  if (!r) return;
   const m = r.matt;
-  const upp = m.uppraknbara.length
-    ? ` ${m.uppraknbara.length} fields are enumerable (e.g. ${m.uppraknbara[0].falt}: ${m.uppraknbara[0].unika} unique values across ${m.uppraknbara[0].forekomster} occurrences).`
-    : "";
   $("matt-rad").textContent =
-    `${fmtB(m.originalByte)} original, ${fmtB(m.minifieradByte)} minified. ` +
-    `${m.unikaNycklar} unique keys across ${m.nyckelforekomster} occurrences — ` +
-    `keys are ~${m.nyckelandel} % of the data. ` +
-    `Values: ${m.varden.strangar} strings, ${m.varden.tal} numbers, ${m.varden.boolska} booleans.` +
+    t("matt.sizes", fmtB(m.originalByte), fmtB(m.minifieradByte)) + " " +
+    t("matt.keys", m.unikaNycklar, m.nyckelforekomster, m.nyckelandel) + " " +
+    t("matt.values", m.varden.strangar, m.varden.tal, m.varden.boolska) +
     (m.strangEntropiBitPerTecken !== null
-      ? ` String entropy: ${m.strangEntropiBitPerTecken} bits/char.` : "") + upp;
+      ? " " + t("matt.entropy", m.strangEntropiBitPerTecken) : "") +
+    (m.uppraknbara.length
+      ? " " + t("matt.enums", m.uppraknbara.length, m.uppraknbara[0].falt,
+                m.uppraknbara[0].unika, m.uppraknbara[0].forekomster) : "");
 
   const lista = $("kort-lista");
   lista.innerHTML = "";
   for (const a of r.alternativ) {
-    const f = FORKLARING[a.typ];
     const kort = document.createElement("div");
     kort.className = "kort" + (a.farPlats ? " ryms" : " ryms-ej");
     const matt = a.fel
       ? `<span class="nej">${a.fel}</span>`
-      : `${a.payloadTecken.toLocaleString("en-GB")} chars of payload — ` +
+      : `${a.payloadTecken.toLocaleString(locale())} ${t("unit.chars")} — ` +
         (a.farPlats
-          ? `<span class="ok">✓ fits (version ${a.versionL}/L${a.versionM ? `, ${a.versionM}/M` : ""})</span>`
-          : `<span class="nej">✗ does not fit in one QR code</span>`);
+          ? `<span class="ok">${t("msg.fitsVersion", a.versionL, a.versionM ? `, ${a.versionM}/M` : "")}</span>`
+          : `<span class="nej">${t("msg.noFit")}</span>`);
     kort.innerHTML =
-      `<h3>${a.etikett}${a.rekommenderad ? ' <span class="rek">Recommended</span>' : ""}</h3>` +
-      `<p class="kort-matt">${matt}</p><p class="kort-text">${f.text}</p>`;
+      `<h3>${etikett(a)}${a.rekommenderad ? ` <span class="rek">${t("enc.recommended")}</span>` : ""}</h3>` +
+      `<p class="kort-matt">${matt}</p><p class="kort-text">${t("explain." + a.typ)}</p>`;
     const knapp = document.createElement("button");
     knapp.className = "knappa";
-    knapp.textContent = "Select";
+    knapp.textContent = t("enc.select");
     knapp.disabled = !!a.fel;
     knapp.addEventListener("click", () => {
       valt = { typ: a.typ, kodek: a.kodek || "B", profil: a.profil || null };
@@ -112,10 +96,10 @@ $("analys-knapp").addEventListener("click", async () => {
     lista.appendChild(kort);
   }
   $("analys-resultat").hidden = false;
-});
+}
 
 // ----------------------------------------------------------- encode: build QR
-const fmtB = (n) => n.toLocaleString("en-GB") + " bytes";
+const fmtB = (n) => n.toLocaleString(locale()) + " " + t("unit.bytes");
 
 $("koda-knapp").addEventListener("click", async () => {
   if (!valt) return;
@@ -136,7 +120,7 @@ $("koda-knapp").addEventListener("click", async () => {
   if (s.minifierad !== null) $("st-min").textContent = fmtB(s.minifierad);
   $("rad-pressad").hidden = s.pressad === null;
   if (s.pressad !== null) $("st-pressad").textContent = fmtB(s.pressad);
-  $("st-payload").textContent = s.payloadTecken.toLocaleString("en-GB") + " chars";
+  $("st-payload").textContent = s.payloadTecken.toLocaleString(locale()) + " " + t("unit.chars");
 
   const kropp = $("passar-tabell").querySelector("tbody");
   kropp.innerHTML = "";
@@ -144,7 +128,7 @@ $("koda-knapp").addEventListener("click", async () => {
     const rad = document.createElement("tr");
     const far = version !== null;
     rad.innerHTML = `<td>${ecc}</td><td>${far ? "version " + version : "—"}</td>` +
-      `<td class="${far ? "ok" : "nej"}">${far ? "✓ fits" : "✗ too large"}</td>`;
+      `<td class="${far ? "ok" : "nej"}">${t(far ? "msg.fitsShort" : "msg.tooLargeShort")}</td>`;
     kropp.appendChild(rad);
   }
 
@@ -156,9 +140,7 @@ $("koda-knapp").addEventListener("click", async () => {
     $("qr-saknas").hidden = true;
   } else {
     $("qr-ruta").hidden = true;
-    $("qr-saknas").textContent =
-      "The payload is too large for a single QR code at the chosen error " +
-      "correction level. Try ECC L, a profile, or the Link type.";
+    $("qr-saknas").textContent = t("enc.tooLarge");
     $("qr-saknas").hidden = false;
   }
   $("kopiera-payload").onclick = () => navigator.clipboard.writeText(r.payload);
@@ -173,14 +155,13 @@ async function avkoda(payload) {
   let r;
   try { r = await api("/api/decode", "POST", { payload }); }
   catch (e) { return visaFel("avkoda-fel", e); }
-  const etiketter = { standard: "Plain text", packad: "Packed", profil: "Profile", lank: "Link" };
   $("avkoda-typ").textContent =
-    `Type: ${etiketter[r.typ] || r.typ}` +
-    (r.kodek ? ` (codec ${r.kodek === "B" ? "brotli" : "zstd"})` : "") +
-    (r.profilNamn ? ` — profile ${r.profilNamn} (${r.profil})` : "") +
-    (r.ordbokVersion ? `, dictionary v${r.ordbokVersion}` : "") +
-    (r.lankId ? ` — record ${r.lankId}` : "") +
-    (r.aldreFormat ? " — legacy bare Base45 format" : "");
+    `${t("dec.type")}: ${t("type." + r.typ) !== "type." + r.typ ? t("type." + r.typ) : r.typ}` +
+    (r.kodek ? ` (${t("dec.codec")} ${r.kodek === "B" ? "brotli" : "zstd"})` : "") +
+    (r.profilNamn ? ` — ${t("dec.profileWord")} ${r.profilNamn} (${r.profil})` : "") +
+    (r.ordbokVersion ? `, ${t("dec.dictionary")} v${r.ordbokVersion}` : "") +
+    (r.lankId ? ` — ${t("dec.record")} ${r.lankId}` : "") +
+    (r.aldreFormat ? ` — ${t("dec.legacy")}` : "");
   $("avkoda-typ").hidden = false;
   $("json-ut").textContent = r.json ?? r.text;
   $("json-ut").hidden = false;
@@ -279,18 +260,18 @@ async function laddaHantera() {
       `<td><code>${p.id}</code></td><td>${p.namn}</td>` +
       `<td>${p.kodek === "B" ? "brotli" : "zstd"}</td><td>${p.antalProver}</td>` +
       `<td>${p.snittPayload ? fmtB(p.snittPayload) : "—"}</td>` +
-      `<td>${p.harJsKodek ? "JS codec" : p.harSchema ? "declarative" : "—"}</td>` +
+      `<td>${p.harJsKodek ? t("man.jsCodec") : p.harSchema ? t("man.declarative") : "—"}</td>` +
       `<td>v${p.ordbokVersion || 1}</td>`;
     const c = document.createElement("td");
     const exp = document.createElement("a");
     exp.className = "knappa";
-    exp.textContent = "Config";
+    exp.textContent = t("man.config");
     exp.href = `/api/profiler/${p.id}/export`;
     exp.download = `profile-${p.id}.json`;
     exp.title = "Download the profile configuration (for the C++ CLI)";
     const bort = document.createElement("button");
     bort.className = "knappa farlig";
-    bort.textContent = "Delete";
+    bort.textContent = t("man.delete");
     bort.addEventListener("click", async () => {
       try { await api(`/api/profiler/${p.id}`, "DELETE"); await laddaHantera(); }
       catch (e) { visaFel("p-fel", e); }
@@ -305,7 +286,7 @@ async function laddaHantera() {
     val.appendChild(o);
   }
   if (!profiler.length) {
-    pt.innerHTML = '<tr><td colspan="8" class="not">No profiles yet.</td></tr>';
+    pt.innerHTML = `<tr><td colspan="8" class="not">${t("man.noProfiles")}</td></tr>`;
     val.innerHTML = '<option value="">— none —</option>';
   }
 
@@ -320,7 +301,7 @@ async function laddaHantera() {
     const c = document.createElement("td");
     const bort = document.createElement("button");
     bort.className = "knappa farlig";
-    bort.textContent = "Delete";
+    bort.textContent = t("man.delete");
     bort.addEventListener("click", async () => {
       try { await api(`/api/lankar/${l.id}`, "DELETE"); await laddaHantera(); }
       catch (e) { visaFel("p-fel", e); }
@@ -329,5 +310,11 @@ async function laddaHantera() {
     rad.appendChild(c);
     lt.appendChild(rad);
   }
-  if (!lankar.length) lt.innerHTML = '<tr><td colspan="5" class="not">No links yet.</td></tr>';
+  if (!lankar.length) lt.innerHTML = `<tr><td colspan="5" class="not">${t("man.noLinks")}</td></tr>`;
 }
+
+// Byt språk → rita om det som redan ritats av skript.
+document.addEventListener("i18n", () => {
+  if (!$("analys-resultat").hidden) ritaAnalys();
+  if (!$("vy-hantera").hidden) laddaHantera().catch(() => {});
+});

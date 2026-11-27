@@ -101,3 +101,25 @@ cpp/      standalone C++ CLI (hzqr-cli)
 Example data: [`exempel-35kb.json`](exempel-35kb.json) (35 kB, 49 orders) and
 [`exempel-53kb.json`](exempel-53kb.json) (53 kB, 79 orders) — synthetic order
 lists matching the demo profile `ZZBEDU` on the live server.
+
+## Other implementations
+
+| Language | Path | Notes |
+|---|---|---|
+| JavaScript | `server/` | the server and web UI |
+| C++ | `cpp/` | CLI, NDK-ready core; brotli + zstd via system libraries |
+| Python | `python/hzqr.py` | single file, no pip install for zstd (Python 3.14's `compression.zstd`); brotli via the `brotli` package or the `brotli` CLI |
+
+```sh
+python3 python/hzqr.py fetch --id <ID>            # from the catalogue on GitHub
+python3 python/hzqr.py decode --config profile-<ID>.json --payload 'HZ1:RB...'
+python3 python/hzqr.py encode --packed --codec Z < data.json   # pure stdlib
+```
+
+All three are verified interoperable in both directions: a payload produced by
+any one of them decodes in the other two, byte-identically.
+
+The web UI is available in English and Swedish; the picker is in the page
+header and the choice is remembered. Adding a language means adding a block to
+`public/i18n.js` — missing strings fall back to English rather than showing
+keys.

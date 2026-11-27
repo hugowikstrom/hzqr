@@ -13,17 +13,16 @@
 <body class="skanner">
 <header>
   <h1><span class="hz">hz</span>QR <span class="demo-tag">scanner</span></h1>
-  <p class="under">Point the camera at an hzQR code — the JSON unpacks right here.
-  Works with profile, packed, link and plain codes.</p>
+  <p class="under" data-i18n="scan.tagline"></p>
 </header>
 
 <div id="skan-ruta">
   <video id="video" playsinline muted hidden></video>
   <div id="sikte" hidden></div>
   <div id="start-ruta">
-    <button id="start-knapp" class="primar">Start camera</button>
-    <p class="not">Or decode a photo of a code:</p>
-    <label class="knappa filknapp">Pick an image
+    <button id="start-knapp" class="primar" data-i18n="scan.start"></button>
+    <p class="not" data-i18n="scan.orPhoto"></p>
+    <label class="knappa filknapp"><span data-i18n="scan.pick"></span>
       <input type="file" id="fil-in" accept="image/*" capture="environment" hidden>
     </label>
   </div>
@@ -36,17 +35,18 @@
   <p id="traff-typ" class="not"></p>
   <pre id="traff-json"></pre>
   <div class="rad">
-    <button id="kopiera-knapp" class="knappa">Copy JSON</button>
-    <button id="igen-knapp" class="primar">Scan again</button>
+    <button id="kopiera-knapp" class="knappa" data-i18n="scan.copy"></button>
+    <button id="igen-knapp" class="primar" data-i18n="scan.again"></button>
   </div>
 </div>
 
 <footer>
   <p><a href="/">Encoder &amp; decoder</a> · <a href="/demo">Demo</a> ·
-  <a href="https://github.com/hugowikstrom/hzqr">Source</a>. Add this page to
-  your home screen to use it as an app.</p>
+  <a href="https://github.com/hugowikstrom/hzqr">Source</a>.
+  <span data-i18n="scan.homescreen"></span></p>
 </footer>
 
+<script src="i18n.js"></script>
 <script src="jsqr.js"></script>
 <script src="scan.js"></script>
 </body>
