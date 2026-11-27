@@ -23,12 +23,6 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import androidx.lifecycle.lifecycleScope
-import com.google.zxing.BinaryBitmap
-import com.google.zxing.DecodeHintType
-import com.google.zxing.MultiFormatReader
-import com.google.zxing.PlanarYUVLuminanceSource
-import com.google.zxing.BarcodeFormat
-import com.google.zxing.common.HybridBinarizer
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -59,9 +53,7 @@ class MainActivity : AppCompatActivity() {
     private var scanning = false
     private var lastJson: String? = null
 
-    private val reader = MultiFormatReader().apply {
-        setHints(mapOf(DecodeHintType.POSSIBLE_FORMATS to listOf(BarcodeFormat.QR_CODE)))
-    }
+    private val frames = FrameReader()
 
     private val askCamera = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
@@ -173,6 +165,9 @@ class MainActivity : AppCompatActivity() {
             runCatching {
                 provider?.unbindAll()
                 provider?.bindToLifecycle(this, CameraSelector.DEFAULT_BACK_CAMERA, p, analysis)
+                // A new scan is a new scene: the frame history from the last
+                // one would only poison the average.
+                frames.reset()
                 scanning = true
                 showScanning(true)
             }.onFailure { say(it.message ?: "camera failed") }
@@ -192,29 +187,46 @@ class MainActivity : AppCompatActivity() {
         if (on) status.setText(R.string.scanning)
     }
 
-    /** One frame. ZXing reads the Y plane directly — no bitmap, no copy. */
+    /**
+     * One frame, handed to the multi-frame reader. It keeps a short history
+     * and cycles through its remedies, so a code that will not read in any
+     * single frame can still come out of several — which is the whole reason
+     * scanning continues instead of giving up on the first failure.
+     */
     private fun analyse(image: ImageProxy) {
         if (!scanning) { image.close(); return }
         try {
             val plane = image.planes[0]
             val data = ByteArray(plane.buffer.remaining()).also { plane.buffer.get(it) }
-            val source = PlanarYUVLuminanceSource(
-                data, plane.rowStride, image.height,
-                0, 0, minOf(plane.rowStride, image.width), image.height, false
-            )
-            val text = runCatching {
-                reader.decodeWithState(BinaryBitmap(HybridBinarizer(source))).text
-            }.getOrNull()
-            reader.reset()
+            val width = minOf(plane.rowStride, image.width)
+            val text = frames.read(data, plane.rowStride, width, image.height)
             if (text != null) runOnUiThread {
                 stopCamera()
                 handlePayload(text)
+            } else if (frames.attempts > 8 && frames.attempts % 6 == 0) {
+                // Say it is working, not stuck. A difficult code is SUPPOSED
+                // to take several frames, and the count makes that visible.
+                val variant = frames.currentVariant()
+                runOnUiThread {
+                    if (scanning)
+                        status.text = getString(R.string.trying, frames.attempts,
+                            getString(variantLabel(variant)))
+                }
             }
         } catch (_: Exception) {
             // A frame that will not read is not news.
         } finally {
             image.close()
         }
+    }
+
+    private fun variantLabel(name: String): Int = when (name) {
+        "averaged" -> R.string.v_averaged
+        "contrast" -> R.string.v_contrast
+        "denoised" -> R.string.v_denoised
+        "otsu" -> R.string.v_otsu
+        "adaptive" -> R.string.v_adaptive
+        else -> R.string.v_plain
     }
 
     // ------------------------------------------------------------ decoding

@@ -251,6 +251,17 @@ static int cmd_fetch(const std::string& id, const std::string& bas, const std::s
   return 0;
 }
 
+// A packed payload carries bytes, and those bytes need not be a JSON
+// document — plain content is packed just as happily. Pretty-print it when it
+// is JSON, because that is what makes a document readable, and otherwise
+// write back exactly what was packed.
+static void print_content(const bytes& out) {
+  const std::string text(out.begin(), out.end());
+  const json v = json::parse(text, nullptr, false);   // no-throw overload
+  if (!v.is_discarded() && (v.is_object() || v.is_array())) std::cout << v.dump(2) << "\n";
+  else std::cout << text << "\n";
+}
+
 static int cmd_decode(Profile* profile, std::string payload) {
   // Strip line breaks but NEVER spaces — space is a valid Base45 character.
   std::string s;
@@ -263,7 +274,7 @@ static int cmd_decode(Profile* profile, std::string payload) {
     static const std::regex rx_r("^HZ1:R([BZ])([A-Z2-9]{6})(?:\\.([0-9]+))?:(.+)$");
     if (std::regex_match(s, m, rx_p)) {
       bytes out = decompress_with(m[1].str()[0], base45_decode(m[2]), nullptr);
-      std::cout << json::parse(out.begin(), out.end()).dump(2) << "\n";
+      print_content(out);
       return 0;
     }
     if (std::regex_match(s, m, rx_r)) {
@@ -298,17 +309,21 @@ static int cmd_decode(Profile* profile, std::string payload) {
     bytes raw = base64url_decode(frag);
     if (raw.size() >= 4 && raw[0] == 0x28 && raw[1] == 0xb5 && raw[2] == 0x2f && raw[3] == 0xfd) {
       bytes out = zstd_decompress(raw, nullptr);
-      std::cout << json::parse(out.begin(), out.end()).dump(2) << "\n";
+      print_content(out);
       return 0;
     }
     if (frag[0] == 'B' || frag[0] == 'Z') {
       bytes body = base64url_decode(frag.substr(1));
       bytes out = decompress_with(frag[0], body, nullptr);
-      std::cout << json::parse(out.begin(), out.end()).dump(2) << "\n";
+      print_content(out);
       return 0;
     }
     die("could not decode the fragment");
   }
+  // Bare Base45 has no header to say which codec made it, so a wrong guess
+  // can still "decompress" into noise. Only JSON is accepted here — it is the
+  // one thing that confirms the guess was right. Content that is not JSON has
+  // a HZ1: header saying so.
   if (looks_like_base45(s)) {
     bytes raw = base45_decode(s);
     for (char k : {'Z', 'B'}) {
@@ -323,15 +338,23 @@ static int cmd_decode(Profile* profile, std::string payload) {
 }
 
 static int cmd_encode(Profile* profile, char packed_codec) {
-  json data = json::parse(read_stdin());
+  const std::string input = read_stdin();
+  // Only a profile needs JSON — it has a schema to satisfy. Packing takes
+  // whatever it is given: JSON gets minified first, which is free and usually
+  // saves a fifth, and anything else is packed exactly as it was written,
+  // because for plain content every byte is content.
+  const json data = json::parse(input, nullptr, false);   // no-throw overload
+  const bool is_json = !data.is_discarded() && (data.is_object() || data.is_array());
+
   if (!profile) {
-    bytes packed = compress_with(packed_codec, [&] {
-      std::string s = data.dump();
-      return bytes(s.begin(), s.end());
-    }(), nullptr);
+    const std::string body = is_json ? data.dump() : input;
+    bytes packed = compress_with(packed_codec, bytes(body.begin(), body.end()), nullptr);
     std::cout << "HZ1:P" << packed_codec << ":" << base45_encode(packed) << "\n";
     return 0;
   }
+  if (!is_json)
+    die("a profile encodes a JSON document against its schema — this input is "
+        "not JSON; use --packed instead");
   const json& schema = profile->config.at("schema");
   json tuple = schema.is_null() ? data : encode_object(data, schema.at("fields"));
   std::string ser = tuple.dump();

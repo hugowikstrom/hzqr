@@ -60,7 +60,7 @@ async function korDemo() {
       if (a.recommended) rad.classList.add("vald-rad");
     }
     const rek = analys.options.find((x) => x.recommended);
-    const packadB = analys.options.find((x) => x.type === "packed" && x.kodek === "B");
+    const packadB = analys.options.find((x) => x.type === "packed" && x.codec === "B");
     $("s2-slutsats").textContent =
       rek.type === "profile"
         ? (packadB?.fits
@@ -77,8 +77,8 @@ async function korDemo() {
 
     // -------------------------------------------------- step 3: the QR code
     const enc = await api("/api/encode", {
-      json: js, typ: rek.type, ecc: "L",
-      kodek: rek.codec || "B", profil: rek.profile || null,
+      json: js, type: rek.type, ecc: "L",
+      codec: rek.codec || "B", profile: rek.profile || null,
     });
     const s = enc.sizes;
     $("s3-berattelse").textContent =
@@ -105,14 +105,16 @@ async function korDemo() {
 
     // ------------------------------------------------- step 4: decoding
     const dec = await api("/api/decode", { payload: enc.payload });
-    const identisk =
-      JSON.stringify(JSON.parse(dec.json)) === JSON.stringify(JSON.parse(js));
+    // The demo always sends JSON, but a decode can now come back as text, so
+    // read whichever field is there rather than assuming.
+    const ut = dec.json ?? dec.text;
+    const identisk = JSON.stringify(JSON.parse(ut)) === JSON.stringify(JSON.parse(js));
     $("s4-resultat").innerHTML = identisk
       ? `<span class="ok">✓ Bit-for-bit identical</span> — all ${JSON.parse(js).records.length} ` +
         `orders back, decoded as <em>${dec.profileName ? `profile ${dec.profileName}` : dec.type}</em>` +
         (dec.dictVersion ? ` with dictionary v${dec.dictVersion}` : "") + `.`
       : `<span class="nej">✗ Differs — this should never happen.</span>`;
-    $("s4-utdrag").textContent = dec.json.split("\n").slice(0, 14).join("\n") + "\n…";
+    $("s4-utdrag").textContent = ut.split("\n").slice(0, 14).join("\n") + "\n…";
     await visaSteg(4);
     await paus(1600);
 

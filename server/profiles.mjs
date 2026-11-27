@@ -366,19 +366,26 @@ export function exportProfile(id) {
 }
 
 // ---------------------------------------------------------------------- links
-export function createLink(jsonText) {
-  if (typeof jsonText !== "string" || Buffer.byteLength(jsonText) > MAX_LINK_BYTES)
+// A link may hold JSON or plain text. JSON is stored parsed, under "data",
+// which is also the shape every link written before text was allowed has;
+// text is stored verbatim under "text". The two are kept apart on disk so a
+// JSON document is still served as JSON rather than as a quoted string.
+export function createLink(bodyText) {
+  if (typeof bodyText !== "string" || Buffer.byteLength(bodyText) > MAX_LINK_BYTES)
     throw new HttpError(400, "Link data: max 64 KB");
-  let data;
-  try { data = JSON.parse(jsonText); }
-  catch (e) { throw new HttpError(400, `Not valid JSON: ${e.message}`); }
-  requireQuota(Buffer.byteLength(jsonText));
+  if (!bodyText.length) throw new HttpError(400, "Link data is empty");
+  let post;
+  try { post = { data: JSON.parse(bodyText) }; }
+  catch { post = { text: bodyText }; }
+  requireQuota(Buffer.byteLength(bodyText));
   const id = newId(8, ID_ALPHABET);
   fs.writeFileSync(path.join(LINK_DIR, `${id}.json`),
-    JSON.stringify({ data, created: new Date().toISOString(), hits: 0 }));
+    JSON.stringify({ ...post, created: new Date().toISOString(), hits: 0 }));
   return { id, url: LINK_BASE + id };
 }
 
+// Returns { kind: "json" | "text", value }. The caller decides how to serve
+// it, because a text link must not come back wrapped in JSON quotes.
 export function readLink(id) {
   const ren = String(id).toUpperCase();
   if (!/^[A-Z2-9]{8}$/.test(ren)) throw new HttpError(404, "Invalid link id");
@@ -388,15 +395,19 @@ export function readLink(id) {
   catch { throw new HttpError(404, `Link ${ren} does not exist`); }
   post.hits = (post.hits || 0) + 1;
   try { fs.writeFileSync(vag, JSON.stringify(post)); } catch {}
-  return post.data;
+  return typeof post.text === "string"
+    ? { kind: "text", value: post.text }
+    : { kind: "json", value: post.data };
 }
 
 export function listLinks() {
   return fs.readdirSync(LINK_DIR).filter((f) => f.endsWith(".json")).sort().map((f) => {
     try {
       const p = JSON.parse(fs.readFileSync(path.join(LINK_DIR, f), "utf8"));
+      const text = typeof p.text === "string";
       return { id: f.slice(0, -5), created: p.created, hits: p.hits || 0,
-               bytes: Buffer.byteLength(JSON.stringify(p.data)) };
+               kind: text ? "text" : "json",
+               bytes: Buffer.byteLength(text ? p.text : JSON.stringify(p.data)) };
     } catch { return null; }
   }).filter(Boolean);
 }

@@ -76,7 +76,7 @@ async function fyllExempel() {
 fyllExempel();
 
 // ----------------------------------------------------------- encode: analyze
-let valt = null; // {typ, kodek?, profil?}
+let valt = null; // {type, codec?, profile?} — the shape /api/encode wants
 
 let senasteAnalys = null;
 
@@ -95,15 +95,21 @@ function ritaAnalys() {
   const r = senasteAnalys;
   if (!r) return;
   const m = r.metrics;
-  $("metrics-rad").textContent =
-    t("metrics.sizes", fmtB(m.originalBytes), fmtB(m.minifiedBytes)) + " " +
-    t("metrics.keys", m.uniqueKeys, m.keyOccurrences, m.keyShare) + " " +
-    t("metrics.values", m.values.strings, m.values.tal, m.values.booleans) +
-    (m.stringEntropyBitsPerChar !== null
-      ? " " + t("metrics.entropy", m.stringEntropyBitsPerChar) : "") +
-    (m.enumerable.length
-      ? " " + t("metrics.enums", m.enumerable.length, m.enumerable[0].field,
-                m.enumerable[0].unique, m.enumerable[0].occurrences) : "");
+  // Content that is not JSON has no keys and no schema, so it gets its own
+  // line — and no profile cards, which the server has already left out.
+  $("metrics-rad").textContent = m.kind === "text"
+    ? t("metrics.text", fmtB(m.originalBytes), m.chars.toLocaleString(locale()),
+        m.lines.toLocaleString(locale()), m.distinctChars) +
+      (m.stringEntropyBitsPerChar !== null
+        ? " " + t("metrics.entropy", m.stringEntropyBitsPerChar) : "")
+    : t("metrics.sizes", fmtB(m.originalBytes), fmtB(m.minifiedBytes)) + " " +
+      t("metrics.keys", m.uniqueKeys, m.keyOccurrences, m.keyShare) + " " +
+      t("metrics.values", m.values.strings, m.values.tal, m.values.booleans) +
+      (m.stringEntropyBitsPerChar !== null
+        ? " " + t("metrics.entropy", m.stringEntropyBitsPerChar) : "") +
+      (m.enumerable.length
+        ? " " + t("metrics.enums", m.enumerable.length, m.enumerable[0].field,
+                  m.enumerable[0].unique, m.enumerable[0].occurrences) : "");
 
   // Bara det som faktiskt fungerar visas. Ett alternativ som inte ryms, eller
   // en profil som inte passar datat, är inte ett val — det är brus mellan de
@@ -129,7 +135,7 @@ function ritaAnalys() {
     knapp.textContent = t("enc.select");
     knapp.disabled = !!a.error;
     knapp.addEventListener("click", () => {
-      valt = { type: a.type, kodek: a.codec || "B", profil: a.profile || null };
+      valt = { type: a.type, codec: a.codec || "B", profile: a.profile || null };
       for (const k of lista.querySelectorAll(".kort")) k.classList.remove("vald");
       kort.classList.add("vald");
       $("lage-ruta").hidden = a.type !== "packed";
@@ -166,7 +172,7 @@ function fyllProfilval(forvalt) {
   for (const a of (senasteAnalys?.options ?? []).filter((x) => x.type === "profile" && !x.error)) {
     const o = document.createElement("option");
     o.value = a.profile;
-    o.textContent = `${a.profileeName ?? a.profile} (${a.profile})` +
+    o.textContent = `${a.profileName ?? a.profile} (${a.profile})` +
       (a.payloadChars ? ` — ${a.payloadChars} ${t("unit.chars")}` : "");
     o.selected = a.profile === forvalt;
     v.appendChild(o);
@@ -186,7 +192,7 @@ $("koda-knapp").addEventListener("click", async () => {
   try {
     r = await api("/api/encode", "POST", {
       json: $("json-in").value, type: valt.type, ecc: $("ecc").value,
-      codec: valt.codec, profile: valt.profilee,
+      codec: valt.codec, profile: valt.profile,
       mode: valt.type === "packed" ? $("lage").value : "plain",
     });
   } catch (e) { return visaFel("koda-error", e); }
@@ -234,8 +240,8 @@ async function avkoda(payload) {
   catch (e) { return visaFel("avkoda-error", e); }
   $("avkoda-typ").textContent =
     `${t("dec.typee")}: ${t("type." + r.type) !== "type." + r.type ? t("type." + r.type) : r.type}` +
-    (r.kodek ? ` (${t("dec.codec")} ${r.kodek === "B" ? "brotli" : "zstd"})` : "") +
-    (r.profileName ? ` — ${t("dec.profileWord")} ${r.profileName} (${r.profil})` : "") +
+    (r.codec ? ` (${t("dec.codec")} ${r.codec === "B" ? "brotli" : "zstd"})` : "") +
+    (r.profileName ? ` — ${t("dec.profileWord")} ${r.profileName} (${r.profile})` : "") +
     (r.dictVersion ? `, ${t("dec.dictionary")} v${r.dictVersion}` : "") +
     (r.linkId ? ` — ${t("dec.record")} ${r.linkId}` : "") +
     (r.legacyFormat ? ` — ${t("dec.legacy")}` : "") +

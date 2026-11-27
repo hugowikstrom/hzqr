@@ -105,6 +105,17 @@ Java_com_nattviken_hzqr_Native_dictVersion(JNIEnv* env, jclass, jstring payload)
 }
 
 // configJson may be empty for packed payloads; dict may be null.
+// A packed payload carries bytes, and those bytes need not be a JSON
+// document — plain content is packed just as happily. Pretty-print it when it
+// is JSON, because that is what makes a document readable, and otherwise hand
+// back exactly what was packed.
+static std::string prettyOrRaw(const bytes& out) {
+  const std::string text(out.begin(), out.end());
+  const json v = json::parse(text, nullptr, false);   // no-throw overload
+  if (!v.is_discarded() && (v.is_object() || v.is_array())) return v.dump(2);
+  return text;
+}
+
 JNIEXPORT jstring JNICALL
 Java_com_nattviken_hzqr_Native_decode(JNIEnv* env, jclass, jstring payload,
                                       jstring configJson, jbyteArray dict) {
@@ -122,8 +133,7 @@ Java_com_nattviken_hzqr_Native_decode(JNIEnv* env, jclass, jstring payload,
       for (char k : {p.codec, static_cast<char>(p.codec == 'Z' ? 'B' : 'Z')}) {
         try {
           const bytes out = hzqr::decompress_with(k, raw, nullptr);
-          return env->NewStringUTF(
-              json::parse(out.begin(), out.end()).dump(2).c_str());
+          return env->NewStringUTF(prettyOrRaw(out).c_str());
         } catch (...) { if (p.kind == 'P') throw; }
       }
       throw std::runtime_error("could not decompress the payload");

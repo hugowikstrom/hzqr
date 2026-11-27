@@ -7,9 +7,18 @@
     <string name="stop_camera">Stop camera</string>
     <string name="paste_hint">…or paste a payload</string>
     <string name="unpack">Unpack</string>
-    <string name="copy_json">Copy JSON</string>
+    <string name="copy_json">Copy result</string>
     <string name="profiles">Profiles</string>
     <string name="scanning">Scanning…</string>
+    <!-- Shown while the reader keeps trying: scanning a difficult code is
+         meant to take several frames, so say so rather than look stuck. -->
+    <string name="trying">Still reading — attempt %1$d, %2$s…</string>
+    <string name="v_plain">as it came</string>
+    <string name="v_averaged">averaging frames</string>
+    <string name="v_contrast">boosting contrast</string>
+    <string name="v_denoised">removing noise</string>
+    <string name="v_otsu">hard threshold</string>
+    <string name="v_adaptive">uneven light</string>
     <string name="decoding">Decoding…</string>
     <string name="unpacking">Unpacking the catalogue…</string>
     <string name="unpacking_n">Unpacking the catalogue… %1$d profiles</string>

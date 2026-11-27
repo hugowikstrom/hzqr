@@ -148,6 +148,13 @@ self-contained: the content never leaves the code. The Link type is a pointer,
 and whoever runs the server has your content in plain sight. It buys unlimited
 size and a tiny code; it costs privacy and permanence.
 
+**Only the Profile type needs JSON**, because only it has a schema to satisfy.
+Standard, Packed and Link take whatever you give them — an iCalendar file, a
+CSV, a vCard, a log, prose. JSON is minified before packing, which is free;
+everything else is packed exactly as written, because for plain content every
+byte is content. A 13 kB calendar file with 80 events packs to a 747-character
+payload and a version 15 code, with no profile involved at all.
+
 The payload grammar:
 
 ```
@@ -372,6 +379,28 @@ Link code reaches out, and the app says which happened on every result.
 
 There is also a mobile web app at `/scan` — an installable PWA that works on
 both Android and iPhone, with camera scanning, photo decoding and paste.
+
+### Reading a code that will not read
+
+A frame that fails is usually not unreadable — it is noisy, dim, unevenly lit,
+or the hand moved. Each has a different remedy and the one that rescues a
+given frame spoils another, so both scanners keep reading and cycle through
+six treatments: the frame as it came, several frames averaged, contrast
+stretched, a 3×3 median against speckle, a hard Otsu threshold, and a local
+adaptive threshold for uneven light.
+
+Averaging is the one that genuinely needs more than one photo, and it is the
+strongest. Sensor noise differs in every frame while the code does not, so
+averaging cancels the noise and leaves the code. Measured across 12 synthetic
+cases where **no single frame could be read at all** (Gaussian noise, σ 70 to
+120), averaging plus a median plus a stretch read the code in **all 12**; a
+bare average managed 5. Six frames beat four, so six is the history depth.
+A frame taken while the camera moved is discarded rather than averaged in.
+
+The remedies also pay on a single still photo. On deliberately degraded test
+images, heavy speckle was read **only** by the median pass, and a washed-out
+code **only** after a contrast stretch — in both cases the untouched image
+could not be read by anything.
 
 ---
 

@@ -27,7 +27,7 @@ import { fileURLToPath } from "node:url";
 
 import { base45Encode, base45Decode, looksLikeBase45 } from "./base45.mjs";
 import { compress, decompress, CODECS } from "./codec.mjs";
-import { measureData, measureOptions } from "./analysis.mjs";
+import { measureData, measureText, measureOptions } from "./analysis.mjs";
 import { shortlist, catalogProfileCount } from "./catalog.mjs";
 import {
   HttpError, mayWrite, LINK_BASE,
@@ -177,7 +177,11 @@ async function buildPayload({ type, obj, text, codec, profilId, mode }) {
     case "standard":
       return { payload: text };
     case "packed": {
-      const compressed = await compress(Buffer.from(JSON.stringify(obj)), codec);
+      // JSON is minified first, which is free and usually saves a fifth.
+      // Anything else is compressed exactly as it was typed, because for
+      // plain content every byte is content — whitespace included.
+      const source = obj !== null ? JSON.stringify(obj) : text;
+      const compressed = await compress(Buffer.from(source, "utf8"), codec);
       if (mode === "link")
         return { payload: FRAGMENT_BASE + codec + compressed.toString("base64url"), packedBytes: compressed.length };
       return { payload: `HZ1:P${codec}:${base45Encode(compressed)}`, compressedBytes: compressed.length };
@@ -203,12 +207,24 @@ async function buildPayload({ type, obj, text, codec, profilId, mode }) {
                dictVersion: meta.dictVersion };
     }
     case "link": {
-      const { id, url } = createLink(JSON.stringify(obj));
+      const { id, url } = createLink(obj !== null ? JSON.stringify(obj) : text);
       return { payload: url, linkId: id };
     }
     default:
       throw new HttpError(400, `Unknown type: ${type} (standard, packed, profile or link)`);
   }
+}
+
+// A packed payload carries bytes, not necessarily a JSON document. Report it
+// as whichever it turns out to be, so that content packed as plain text comes
+// back as plain text instead of failing to parse.
+function asContent(buf) {
+  const text = buf.toString("utf8");
+  try {
+    const v = JSON.parse(text);
+    if (v !== null && typeof v === "object") return { json: v };
+  } catch { /* not JSON — it is text, which is allowed */ }
+  return { text };
 }
 
 // ------------------------------------------------------------ payloadtolkning
@@ -223,7 +239,7 @@ async function parsePayload(ratt) {
     let m;
     if ((m = rest.match(/^P([BZ]):(.+)$/s))) {
       const buf = await decompress(base45Decode(m[2]), m[1]);
-      return { type: "packed", codec: m[1], json: JSON.parse(buf.toString("utf8")) };
+      return { type: "packed", codec: m[1], ...asContent(buf) };
     }
     if ((m = rest.match(/^R([BZ])([A-Z2-9]{6})(?:\.(\d+))?:(.+)$/s))) {
       const { meta, jsCode } = readProfile(m[2]);
@@ -241,7 +257,11 @@ async function parsePayload(ratt) {
 
   // A link to /R/<ID> — look it up locally.
   let m = s.match(/^HTTPS?:\/\/[^\/]+\/R\/([A-Z2-9]{8})\/?$/i);
-  if (m) return { type: "link", linkId: m[1].toUpperCase(), json: readLink(m[1]) };
+  if (m) {
+    const { kind, value } = readLink(m[1]);
+    return { type: "link", linkId: m[1].toUpperCase(),
+             ...(kind === "text" ? { text: value } : { json: value }) };
+  }
 
   // Fragment: #<K><base64url> (new) or #<base64url> (old = zstd). Without an
   // explicit #, lowercase is only a HINT — plain text that happens to look
@@ -252,12 +272,10 @@ async function parsePayload(ratt) {
     try {
       const hel = Buffer.from(frag, "base64url");
       if (hel.length >= 4 && hel.subarray(0, 4).equals(ZSTD_MAGIC))
-        return { type: "packed", codec: "Z",
-                 json: JSON.parse((await decompress(hel, "Z")).toString("utf8")) };
+        return { type: "packed", codec: "Z", ...asContent(await decompress(hel, "Z")) };
       if (CODECS.includes(frag[0])) {
         const buf = Buffer.from(frag.slice(1), "base64url");
-        return { type: "packed", codec: frag[0],
-                 json: JSON.parse((await decompress(buf, frag[0])).toString("utf8")) };
+        return { type: "packed", codec: frag[0], ...asContent(await decompress(buf, frag[0])) };
       }
       throw new Error("okänt fragmentformat");
     } catch (e) {
@@ -270,8 +288,11 @@ async function parsePayload(ratt) {
   if (looksLikeBase45(s)) {
     const buf = base45Decode(s);
     for (const k of ["Z", "B"]) {
-      try { return { type: "packed", codec: k, legacyFormat: true,
-                     json: JSON.parse((await decompress(buf, k)).toString("utf8")) }; }
+      // Bare Base45 has no header to confirm the codec, so a wrong guess can
+      // still "decompress" into noise. Only accept it if the result is JSON.
+      try { const v = JSON.parse((await decompress(buf, k)).toString("utf8"));
+            if (v !== null && typeof v === "object")
+              return { type: "packed", codec: k, legacyFormat: true, json: v }; }
       catch {}
     }
   }
@@ -285,11 +306,16 @@ async function apiAnalyze(req, res) {
   const { json } = await readJsonBody(req);
   if (typeof json !== "string" || !json.trim())
     throw new HttpError(400, "The json field is missing or empty");
-  let obj;
+  // Content is content. JSON unlocks the schema layer and therefore profiles;
+  // anything else is still compressible, still fits in a code, and is still
+  // worth analysing. Not parsing is a fact about the input, not an error.
+  let obj = null;
   try { obj = JSON.parse(json); }
-  catch (e) { throw new HttpError(400, `Your input is not valid JSON: ${e.message}`); }
+  catch { obj = null; }
+  if (obj === null || typeof obj !== "object") obj = null;
 
-  const [metrics, options] = [measureData(obj, json), await measureOptions(obj, json, tryEcc)];
+  const metrics = obj ? measureData(obj, json) : measureText(json);
+  const options = await measureOptions(obj, json, tryEcc);
   sendJson(res, 200, { metrics, options });
 }
 
@@ -305,11 +331,17 @@ async function apiEncode(req, res) {
   if (profile !== null && profile !== "auto" && !/^[A-Z2-9]{6}$/.test(profile))
     throw new HttpError(400, 'profil must be a 6-character id or "auto"');
 
+  // Only the profile type genuinely needs JSON — it has a schema to satisfy.
+  // Packed and link take whatever they are given.
   let obj = null;
   if (type !== "standard") {
-    try { obj = JSON.parse(json); }
-    catch (e) { throw new HttpError(400, `Your input is not valid JSON: ${e.message}`); }
+    try { obj = JSON.parse(json); } catch { obj = null; }
+    if (typeof obj !== "object" || obj === null) obj = null;
   }
+  if (type === "profile" && obj === null)
+    throw new HttpError(400,
+      "A profile encodes a JSON document against its schema — this content is not JSON. " +
+      "Use type \"packed\" instead.");
   if (type === "link") requireWriteBudget(req);
 
   const build = await buildPayload({ type, obj, text: json, codec, profilId: profile, mode });
@@ -434,9 +466,16 @@ const server = http.createServer(async (req, res) => {
         return res.end(data);
       }
       if (vag === "/api/links") return sendJson(res, 200, listLinks());
-      // The link type: return the data directly.
+      // The link type: return the content directly, in its own form. A text
+      // link must come back as text/plain and not as a quoted JSON string —
+      // a reader following the link wants what was stored, byte for byte.
       m = vag.match(/^\/[rR]\/([A-Za-z0-9]{8})\/?$/);
-      if (m) return sendJson(res, 200, readLink(m[1]));
+      if (m) {
+        const { kind, value } = readLink(m[1]);
+        if (kind === "json") return sendJson(res, 200, value);
+        res.writeHead(200, { "Content-Type": "text/plain; charset=utf-8" });
+        return res.end(req.method === "HEAD" ? undefined : value);
+      }
     }
 
     if (req.method === "DELETE") {

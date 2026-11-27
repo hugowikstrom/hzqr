@@ -427,6 +427,20 @@ _HZ1_R = re.compile(r"^HZ1:R([BZ])([A-Z2-9]{6})(?:\.(\d+))?:(.+)$", re.S)
 _ZSTD_MAGIC = b"\x28\xb5\x2f\xfd"
 
 
+def _content(raw: bytes):
+    """
+    A packed payload carries bytes, and those bytes need not be a JSON
+    document — plain content is packed just as happily. Return the parsed
+    document when it is JSON, and the text itself when it is not.
+    """
+    text = raw.decode("utf8")
+    try:
+        v = json.loads(text)
+    except ValueError:
+        return text
+    return v if isinstance(v, (dict, list)) else text
+
+
 def decode(payload: str, profile: Profile | None = None):
     """Decode any hzQR payload. Returns the parsed document."""
     # Strip line breaks but NEVER spaces — space is a valid Base45 character.
@@ -436,7 +450,7 @@ def decode(payload: str, profile: Profile | None = None):
 
     m = _HZ1_P.match(s)
     if m:
-        return json.loads(decompress(base45_decode(m[2]), m[1]))
+        return _content(decompress(base45_decode(m[2]), m[1]))
 
     m = _HZ1_R.match(s)
     if m:
@@ -461,16 +475,21 @@ def decode(payload: str, profile: Profile | None = None):
         frag = s[s.index("#") + 1:]
         raw = _b64url(frag)
         if raw[:4] == _ZSTD_MAGIC:
-            return json.loads(decompress(raw, "Z"))
+            return _content(decompress(raw, "Z"))
         if frag[:1] in ("B", "Z"):
-            return json.loads(decompress(_b64url(frag[1:]), frag[0]))
+            return _content(decompress(_b64url(frag[1:]), frag[0]))
         raise ValueError("could not decode the fragment")
 
+    # Bare Base45 has no header naming the codec, so a wrong guess can still
+    # "decompress" into noise. Only JSON is accepted here — parsing is what
+    # confirms the guess. Non-JSON content always carries an HZ1: header.
     if all(c in _B45REV for c in s):
         raw = base45_decode(s)
         for k in ("Z", "B"):
             try:
-                return json.loads(decompress(raw, k))
+                v = json.loads(decompress(raw, k))
+                if isinstance(v, (dict, list)):
+                    return v
             except Exception:
                 continue
     raise ValueError("unrecognized payload format")
@@ -482,9 +501,21 @@ def _b64url(s: str) -> bytes:
 
 
 def encode(doc, profile: Profile | None = None, codec: str = "B") -> str:
-    """Encode a document to a payload string."""
+    """
+    Encode a document to a payload string.
+
+    `doc` may be a parsed JSON document or a plain string. Only a profile
+    needs JSON — it has a schema to satisfy. Packing takes either: JSON is
+    minified first, which is free and usually saves a fifth, and a string is
+    packed exactly as it was given, because for plain content every byte is
+    content.
+    """
     if profile is None:
-        return f"HZ1:P{codec}:{base45_encode(compress(json.dumps(doc, ensure_ascii=False).encode(), codec))}"
+        body = doc if isinstance(doc, str) else json.dumps(doc, ensure_ascii=False)
+        return f"HZ1:P{codec}:{base45_encode(compress(body.encode(), codec))}"
+    if isinstance(doc, str):
+        raise ValueError("a profile encodes a JSON document against its schema — "
+                         "this input is not JSON; use --packed instead")
     tup = schema_encode(doc, profile.schema) if profile.schema else doc
     version = profile.config.get("dictVersion", 1)
     packed = compress(json.dumps(tup, ensure_ascii=False).encode(),
@@ -537,11 +568,22 @@ def main(argv=None):
         prof = Profile(config, getattr(a, "offline", False)) if config else None
         if a.cmd == "decode":
             payload = a.payload if a.payload else sys.stdin.read()
-            print(json.dumps(decode(payload, prof), indent=2, ensure_ascii=False))
+            out = decode(payload, prof)
+            # A text payload is printed as the text it is, not as a quoted
+            # JSON string — the point is to get back what was packed.
+            print(out if isinstance(out, str)
+                  else json.dumps(out, indent=2, ensure_ascii=False))
         else:
             if not prof and not a.packed:
                 raise ValueError("encode needs --config, --id or --packed")
-            print(encode(json.load(sys.stdin), None if a.packed else prof, a.codec))
+            raw = sys.stdin.read()
+            try:
+                doc = json.loads(raw)
+                if not isinstance(doc, (dict, list)):
+                    doc = raw
+            except ValueError:
+                doc = raw
+            print(encode(doc, None if a.packed else prof, a.codec))
         return 0
     except Exception as exc:
         print(f"hzqr: {exc}", file=sys.stderr)

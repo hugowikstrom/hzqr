@@ -64,9 +64,37 @@ export function measureData(obj, originalText) {
   };
 }
 
+// Content that is not JSON. There are no keys to count and no schema to fit,
+// so the useful questions are how big it is and how repetitive — which is
+// what decides whether compressing it is worth anything.
+export function measureText(text) {
+  const frekvens = new Map();
+  for (const c of text) frekvens.set(c, (frekvens.get(c) || 0) + 1);
+  let H = 0;
+  for (const n of frekvens.values()) {
+    const p = n / text.length;
+    H -= p * Math.log2(p);
+  }
+  return {
+    kind: "text",
+    originalBytes: Buffer.byteLength(text, "utf8"),
+    minifiedBytes: null,
+    chars: text.length,
+    lines: text.split("\n").length,
+    distinctChars: frekvens.size,
+    stringEntropyBitsPerChar: text.length ? Math.round(H * 100) / 100 : null,
+    stringMassChars: text.length,
+  };
+}
+
 // ------------------------------------------------------- measuring options
 // tryEcc is passed in from index.mjs, which owns the qrencode logic.
+//
+// obj is null when the content is not JSON. Then the profile options are
+// skipped — a profile needs a schema and a shape — but standard, packed and
+// link all work on arbitrary bytes, so they are still measured and ranked.
 export async function measureOptions(obj, originalText, tryEcc) {
+  if (obj === null) return measureTextOptions(originalText, tryEcc);
   const minified = Buffer.from(JSON.stringify(obj));
   const options = [];
 
@@ -99,7 +127,7 @@ export async function measureOptions(obj, originalText, tryEcc) {
       const ver = meta.dictVersion > 1 ? `.${meta.dictVersion}` : "";
       await lagg("profile", `Profile ${p.name} (${p.id})`,
                  `HZ1:R${meta.codec}${p.id}${ver}:${base45Encode(compressed)}`,
-                 { profile: p.id, profileName: p.name, katalog: !p.egen,
+                 { profile: p.id, profileName: p.name, catalogue: !p.own,
                    codec: meta.codec, dictVersion: meta.dictVersion });
     } catch {
       // A candidate that does not fit the data is dropped silently — it came
@@ -115,11 +143,43 @@ export async function measureOptions(obj, originalText, tryEcc) {
 
   // Rank: the smallest payload that fits wins; the link only wins when no
   // self-contained option fits, since it depends on the network and server.
+  rank(options);
+  return options;
+}
+
+// The same ranking for both paths: the smallest self-contained payload that
+// fits wins, and the link only wins when nothing self-contained fits — it
+// depends on the network and on this server staying alive.
+function rank(options) {
   const sjalvbarande = options.filter((a) => a.fits && a.type !== "link");
   const recommended = sjalvbarande.length
     ? sjalvbarande.reduce((b, a) => (a.payloadChars < b.payloadChars ? a : b))
     : options.find((a) => a.type === "link");
   if (recommended) recommended.recommended = true;
+}
 
+async function measureTextOptions(text, tryEcc) {
+  const raw = Buffer.from(text, "utf8");
+  const options = [];
+
+  async function lagg(type, label, payload, extra = {}) {
+    const [vL, vM] = await Promise.all([tryEcc(payload, "L"), tryEcc(payload, "M")]);
+    options.push({ type, label, payloadChars: payload.length,
+                   versionL: vL, versionM: vM, fits: vL !== null, ...extra });
+  }
+
+  // Standard means the text itself, unchanged — for short content that is
+  // usually both the smallest option and the one any scanner can read.
+  await lagg("standard", "Standard (text as-is)", text);
+
+  for (const k of ["B", "Z"]) {
+    const compressed = await compress(raw, k);
+    await lagg("packed", `Packed — ${k === "B" ? "brotli" : "zstd"}`,
+               `HZ1:P${k}:${base45Encode(compressed)}`, { codec: k, zstdByte: compressed.length });
+  }
+
+  await lagg("link", "Link (data served by the server)", LINK_BASE + "XXXXXXXX");
+
+  rank(options);
   return options;
 }
