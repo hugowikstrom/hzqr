@@ -285,15 +285,25 @@ def _encode_value(v, f):
     raise ValueError(f"unknown field type: {t}")
 
 
-def _encode_object(obj, falt):
+def _encode_object(obj, fields):
     if not isinstance(obj, dict):
         raise ValueError("expected an object")
-    for f in falt:
+    # The schema is a contract, not a filter: an unknown key would be dropped
+    # silently and a missing one would decode back as an explicit null. Either
+    # way the document would not survive the round-trip. Refuse instead.
+    known = {f["name"] for f in fields}
+    for k in obj:
+        if k not in known:
+            raise ValueError(f"{k}: not described by this schema")
+    for f in fields:
+        if f["name"] not in obj:
+            raise ValueError(f'{f["name"]}: missing, but the schema requires it')
+    for f in fields:
         if f["type"] == "const" and obj.get(f["name"]) != f["value"]:
             raise ValueError(
                 f'{f["name"]}: value {json.dumps(obj.get(f["name"]))} differs from '
                 f'the schema constant {json.dumps(f["value"])}')
-    return [_encode_value(obj.get(f["name"]), f) for f in falt if f["type"] != "const"]
+    return [_encode_value(obj.get(f["name"]), f) for f in fields if f["type"] != "const"]
 
 
 def _decode_value(v, f):
@@ -322,9 +332,9 @@ def _decode_value(v, f):
     raise ValueError(f"unknown field type: {t}")
 
 
-def _decode_object(tup, falt):
+def _decode_object(tup, fields):
     out, i = {}, 0
-    for f in falt:
+    for f in fields:
         if f["type"] == "const":
             out[f["name"]] = f["value"]
             continue

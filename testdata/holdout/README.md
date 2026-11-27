@@ -54,6 +54,24 @@ The spread is the same shape as everywhere else: short structured records gain
 most (`contact-emergency-es` 60 %, `shipping-customs-en` 62 %), long prose
 gains least (`manual-troubleshooting-sv` 85 %, `report-audit-es` 84 %).
 
+## What a sweep across every example then found
+
+Measuring all 81 bundled documents through automatic profile selection turned
+up something the per-type measurements could not: a 41 kB ticket list
+"compressing" to **16 bytes**. It did not round-trip. Schema encoding read the
+*schema's* fields out of the document and silently dropped every key the
+schema did not know about, so a mismatched profile produced a tiny payload
+that decoded into a different document entirely — and automatic selection,
+which optimises bytes, preferred it precisely because it was so small.
+
+The schema is now a contract rather than a filter: an unknown key or a missing
+one is refused, in all three implementations. Selection additionally verifies
+the round-trip rather than trusting size alone. Re-swept afterwards: 70
+documents encode through a profile, none loses data, and nothing compresses
+implausibly small. The holdout figure is unchanged at 73.6 %, because these
+documents always matched their own schema — the bug only ever bit when a
+profile was applied to a document it did not describe.
+
 ## Keeping it honest
 
 If a future change is made *because of* something these files reveal, they

@@ -58,8 +58,23 @@ function encodeValue(v, f) {
 
 function encodeObject(obj, fields) {
   if (typeof obj !== "object" || obj === null) throw new Error("Expected an object");
-  // A const field is never transmitted — so the value MUST match, or the
-  // decoder would silently reconstruct the wrong one. Refuse rather than corrupt.
+  // The schema is a contract, not a filter. Encoding reads the SCHEMA's fields
+  // out of the object, so a key the schema does not know about would be
+  // silently dropped and a key it expects but the object lacks would come back
+  // as an explicit null. Either way the document that comes out is not the one
+  // that went in. Refuse instead: a document that does not match this schema
+  // belongs to a different profile.
+  //
+  // Found 2026-11-27 by a 41 kB ticket list "compressing" to 16 bytes — the
+  // profile had thrown away everything it did not recognise, and automatic
+  // selection then preferred it precisely because the result was so small.
+  const known = new Set(fields.map((f) => f.name));
+  for (const k of Object.keys(obj))
+    if (!known.has(k))
+      throw new Error(`${k}: not described by this schema`);
+  for (const f of fields)
+    if (!(f.name in obj))
+      throw new Error(`${f.name}: missing, but the schema requires it`);
   for (const f of fields)
     if (f.type === "const" && JSON.stringify(obj[f.name]) !== JSON.stringify(f.value))
       throw new Error(`${f.name}: value ${JSON.stringify(obj[f.name])} differs from ` +

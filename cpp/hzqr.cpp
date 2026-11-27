@@ -48,6 +48,7 @@
 #include <iostream>
 #include <optional>
 #include <regex>
+#include <set>
 #include <sstream>
 #include <stdexcept>
 #include <string>
@@ -258,8 +259,8 @@ static bytes decompress_with(char codec, const bytes& in, const bytes* dict) {
 // as null and decodes to null. Constants are verified on encode: a mismatch
 // is an error, never a silent rewrite.
 
-static json encode_object(const json& obj, const json& falt);
-static json decode_object(const json& tuple, const json& falt);
+static json encode_object(const json& obj, const json& fields);
+static json decode_object(const json& tuple, const json& fields);
 
 static int64_t parse_iso_minutes(const std::string& s) {
   // Accepts YYYY-MM-DDTHH:MM[:SS][.fff](Z|±HH[:]MM)
@@ -328,9 +329,21 @@ static json encode_value(const json& v, const json& f) {
   throw std::runtime_error("unknown field type: " + typ);
 }
 
-static json encode_object(const json& obj, const json& falt) {
+static json encode_object(const json& obj, const json& fields) {
   if (!obj.is_object()) throw std::runtime_error("expected an object");
-  for (const auto& f : falt)
+  // The schema is a contract, not a filter: an unknown key would be dropped
+  // silently and a missing one would decode back as an explicit null. Refuse.
+  std::set<std::string> known;
+  for (const auto& f : fields) known.insert(f.at("name").get<std::string>());
+  for (auto it = obj.begin(); it != obj.end(); ++it)
+    if (!known.count(it.key()))
+      throw std::runtime_error(it.key() + ": not described by this schema");
+  for (const auto& f : fields) {
+    const std::string n = f.at("name").get<std::string>();
+    if (!obj.contains(n))
+      throw std::runtime_error(n + ": missing, but the schema requires it");
+  }
+  for (const auto& f : fields)
     if (f.at("type") == "const") {
       const std::string name = f.at("name");
       json have = obj.contains(name) ? obj.at(name) : json(nullptr);
@@ -339,7 +352,7 @@ static json encode_object(const json& obj, const json& falt) {
           " differs from the schema constant " + f.at("value").dump());
     }
   json out = json::array();
-  for (const auto& f : falt) {
+  for (const auto& f : fields) {
     if (f.at("type") == "const") continue;
     const std::string name = f.at("name");
     out.push_back(encode_value(obj.contains(name) ? obj.at(name) : json(nullptr), f));
@@ -374,10 +387,10 @@ static json decode_value(const json& v, const json& f) {
   throw std::runtime_error("unknown field type: " + typ);
 }
 
-static json decode_object(const json& tuple, const json& falt) {
+static json decode_object(const json& tuple, const json& fields) {
   json out = json::object();
   size_t i = 0;
-  for (const auto& f : falt) {
+  for (const auto& f : fields) {
     const std::string name = f.at("name");
     if (f.at("type") == "const") { out[name] = f.at("value"); continue; }
     out[name] = decode_value(tuple.at(i++), f);
