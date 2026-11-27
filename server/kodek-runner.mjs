@@ -32,7 +32,7 @@ process.stdin.on("end", () => {
     vm.runInContext(kod, kontext, { timeout: 1500 });
     const fn = kontext[riktning];
     if (typeof fn !== "function")
-      throw new Error(`Kodeken definierar ingen funktion ${riktning}(...)`);
+      throw new Error(`The codec does not define a function ${riktning}(...)`);
 
     const indata = Buffer.from(dataB64, "base64");
     let ut;
@@ -41,7 +41,7 @@ process.stdin.on("end", () => {
       ut = vm.runInContext("__fn(__arg)", Object.assign(kontext, { __fn: fn, __arg: obj }), { timeout: 1500 });
       if (typeof ut === "string") ut = Buffer.from(ut, "utf8");
       else if (ut instanceof Uint8Array) ut = Buffer.from(ut);
-      else throw new Error("koda() måste returnera Uint8Array eller sträng");
+      else throw new Error("koda() must return a Uint8Array or a string");
     } else {
       ut = vm.runInContext("__fn(__arg)", Object.assign(kontext, { __fn: fn, __arg: new Uint8Array(indata) }), { timeout: 1500 });
       ut = Buffer.from(JSON.stringify(ut), "utf8");

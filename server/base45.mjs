@@ -19,21 +19,21 @@ export function base45Koda(buf) {
 }
 
 export function base45Avkoda(s) {
-  if (s.length % 3 === 1) throw new Error("Base45: ogiltig längd (jämnt 3 eller 3k+2 krävs)");
+  if (s.length % 3 === 1) throw new Error("Base45: invalid length (multiple of 3, or 3k+2, required)");
   const ut = [];
   for (let i = 0; i + 3 <= s.length; i += 3) {
     const [a, b, c] = [B45REV.get(s[i]), B45REV.get(s[i + 1]), B45REV.get(s[i + 2])];
     if (a === undefined || b === undefined || c === undefined)
-      throw new Error(`Base45: otillåtet tecken nära position ${i}`);
+      throw new Error(`Base45: illegal character near position ${i}`);
     const v = a + b * 45 + c * 2025;
-    if (v > 0xffff) throw new Error(`Base45: ogiltig triplett vid position ${i}`);
+    if (v > 0xffff) throw new Error(`Base45: invalid triplet at position ${i}`);
     ut.push(v >> 8, v & 255);
   }
   if (s.length % 3 === 2) {
     const [a, b] = [B45REV.get(s[s.length - 2]), B45REV.get(s[s.length - 1])];
-    if (a === undefined || b === undefined) throw new Error("Base45: otillåtet tecken i svansen");
+    if (a === undefined || b === undefined) throw new Error("Base45: illegal character in the tail");
     const v = a + b * 45;
-    if (v > 0xff) throw new Error("Base45: ogiltig svans");
+    if (v > 0xff) throw new Error("Base45: invalid tail");
     ut.push(v);
   }
   return Buffer.from(ut);

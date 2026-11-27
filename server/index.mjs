@@ -29,6 +29,7 @@ import { matData, matAlternativ } from "./analys.mjs";
 import {
   FelMedStatus, fårSkriva, LANKBAS,
   listaProfiler, lasProfil, skapaProfil, taBortProfil,
+  utokaProfil, exportProfil, ordbokVagForVersion,
   skapaLank, lasLank, listaLankar, taBortLank,
   transformera, transformeraTillbaka,
 } from "./profiler.mjs";
@@ -73,7 +74,7 @@ function lasKropp(req) {
     let n = 0;
     req.on("data", (d) => {
       n += d.length;
-      if (n > MAX_KROPP) { fall(new FelMedStatus(413, "För stor förfrågan (max 3 MB)")); req.destroy(); }
+      if (n > MAX_KROPP) { fall(new FelMedStatus(413, "Request too large (max 3 MB)")); req.destroy(); }
       else bitar.push(d);
     });
     req.on("end", () => los(Buffer.concat(bitar)));
@@ -84,7 +85,7 @@ function lasKropp(req) {
 async function lasJsonKropp(req) {
   const kropp = await lasKropp(req);
   try { return JSON.parse(kropp.toString("utf8")); }
-  catch { throw new FelMedStatus(400, "Kroppen är inte giltig JSON"); }
+  catch { throw new FelMedStatus(400, "Request body is not valid JSON"); }
 }
 
 function svaraJson(res, status, obj) {
@@ -99,7 +100,7 @@ function klientIp(req) {
 
 function kravSkrivbroms(req) {
   if (!fårSkriva(klientIp(req)))
-    throw new FelMedStatus(429, "För många skrivningar — max 30 per timme och IP");
+    throw new FelMedStatus(429, "Too many writes — max 30 per hour per IP");
 }
 
 // ------------------------------------------------------------- payloadbygge
@@ -116,18 +117,22 @@ async function byggPayload({ typ, objekt, text, kodek, profilId, lage }) {
     case "profil": {
       const { id, meta, ordbokVag, jsKod } = lasProfil(profilId);
       const buf = await transformera(objekt, meta, jsKod).catch((e) => {
-        throw new FelMedStatus(400, `Profilen ${id} passar inte datat: ${e.message}`);
+        throw new FelMedStatus(400, `Profile ${id} does not fit this data: ${e.message}`);
       });
       const pressad = await packa(buf, meta.kodek, ordbokVag);
-      return { payload: `HZ1:R${meta.kodek}${id}:${base45Koda(pressad)}`,
-               pressadByte: pressad.length, profil: id };
+      // Ordboksversionen bäddas in som .{V} — men bara när V > 1, så att
+      // payloads mot ouppgraderade profiler ser ut exakt som före versioneringen.
+      const ver = meta.ordbokVersion > 1 ? `.${meta.ordbokVersion}` : "";
+      return { payload: `HZ1:R${meta.kodek}${id}${ver}:${base45Koda(pressad)}`,
+               pressadByte: pressad.length, profil: id,
+               ordbokVersion: meta.ordbokVersion };
     }
     case "lank": {
       const { id, url } = skapaLank(JSON.stringify(objekt));
       return { payload: url, lankId: id };
     }
     default:
-      throw new FelMedStatus(400, `Okänd typ: ${typ} (standard, packad, profil eller lank)`);
+      throw new FelMedStatus(400, `Unknown type: ${typ} (standard, packad, profil or lank)`);
   }
 }
 
@@ -135,7 +140,7 @@ async function byggPayload({ typ, objekt, text, kodek, profilId, lage }) {
 async function tolkaPayload(ratt) {
   // Radbrytningar bort men ALDRIG mellanslag — blanksteg är giltigt Base45.
   const s = String(ratt).replace(/[\r\n\t]+/g, "");
-  if (!s) throw new FelMedStatus(400, "Tom payload");
+  if (!s) throw new FelMedStatus(400, "Empty payload");
 
   // HZ1-headern: P<K>: eller R<K><ID>:
   if (s.startsWith("HZ1:")) {
@@ -145,13 +150,17 @@ async function tolkaPayload(ratt) {
       const buf = await packaUpp(base45Avkoda(m[2]), m[1]);
       return { typ: "packad", kodek: m[1], json: JSON.parse(buf.toString("utf8")) };
     }
-    if ((m = rest.match(/^R([BZ])([A-Z2-9]{6}):(.+)$/s))) {
-      const { meta, ordbokVag, jsKod } = lasProfil(m[2]);
-      const buf = await packaUpp(base45Avkoda(m[3]), m[1], ordbokVag);
-      return { typ: "profil", profil: m[2], profilNamn: meta.namn,
+    if ((m = rest.match(/^R([BZ])([A-Z2-9]{6})(?:\.(\d+))?:(.+)$/s))) {
+      const { meta, jsKod } = lasProfil(m[2]);
+      // Utan .{V} är payloaden från version 1 — ordböcker är oföränderliga,
+      // så en gammal kod avkodas alltid med exakt den ordbok den packades mot.
+      const ver = m[3] ? Number(m[3]) : 1;
+      const ordbokVag = ordbokVagForVersion(m[2], ver);
+      const buf = await packaUpp(base45Avkoda(m[4]), m[1], ordbokVag);
+      return { typ: "profil", profil: m[2], profilNamn: meta.namn, ordbokVersion: ver,
                json: await transformeraTillbaka(buf, meta, jsKod) };
     }
-    throw new FelMedStatus(400, "HZ1-payload med okänt typtecken");
+    throw new FelMedStatus(400, "HZ1 payload with unknown type marker");
   }
 
   // Länk till /R/<ID> — slå upp lokalt.
@@ -176,7 +185,7 @@ async function tolkaPayload(ratt) {
       }
       throw new Error("okänt fragmentformat");
     } catch (e) {
-      if (brunn !== -1) throw new FelMedStatus(400, `Fragmentet gick inte att avkoda: ${e.message}`);
+      if (brunn !== -1) throw new FelMedStatus(400, `Could not decode the fragment: ${e.message}`);
       // ingen # → troligen vanlig text, fall igenom
     }
   }
@@ -199,10 +208,10 @@ async function tolkaPayload(ratt) {
 async function apiAnalys(req, res) {
   const { json } = await lasJsonKropp(req);
   if (typeof json !== "string" || !json.trim())
-    throw new FelMedStatus(400, "Fältet json saknas eller är tomt");
+    throw new FelMedStatus(400, "The json field is missing or empty");
   let objekt;
   try { objekt = JSON.parse(json); }
-  catch (e) { throw new FelMedStatus(400, `Din indata är inte giltig JSON: ${e.message}`); }
+  catch (e) { throw new FelMedStatus(400, `Your input is not valid JSON: ${e.message}`); }
 
   const [matt, alternativ] = [matData(objekt, json), await matAlternativ(objekt, json, provaEcc)];
   svaraJson(res, 200, { matt, alternativ });
@@ -212,16 +221,16 @@ async function apiKoda(req, res) {
   const { json, typ = "packad", ecc = "L", kodek = "B", profil = null, lage = "ren" }
     = await lasJsonKropp(req);
   if (typeof json !== "string" || !json.trim())
-    throw new FelMedStatus(400, "Fältet json saknas eller är tomt");
+    throw new FelMedStatus(400, "The json field is missing or empty");
   if (!["L", "M", "Q", "H"].includes(ecc))
-    throw new FelMedStatus(400, "ecc måste vara L, M, Q eller H");
+    throw new FelMedStatus(400, "ecc must be L, M, Q or H");
   if (!KODEKAR.includes(kodek))
-    throw new FelMedStatus(400, "kodek måste vara B (brotli) eller Z (zstd)");
+    throw new FelMedStatus(400, "kodek must be B (brotli) or Z (zstd)");
 
   let objekt = null;
   if (typ !== "standard") {
     try { objekt = JSON.parse(json); }
-    catch (e) { throw new FelMedStatus(400, `Din indata är inte giltig JSON: ${e.message}`); }
+    catch (e) { throw new FelMedStatus(400, `Your input is not valid JSON: ${e.message}`); }
   }
   if (typ === "lank") kravSkrivbroms(req);
 
@@ -253,12 +262,12 @@ async function apiKoda(req, res) {
 async function apiAvkoda(req, res) {
   const { payload } = await lasJsonKropp(req);
   if (typeof payload !== "string" || !payload)
-    throw new FelMedStatus(400, "Fältet payload saknas");
+    throw new FelMedStatus(400, "The payload field is missing");
   let svar;
   try { svar = await tolkaPayload(payload); }
   catch (e) {
     if (e instanceof FelMedStatus) throw e;
-    throw new FelMedStatus(400, `Kunde inte avkoda: ${e.message}`);
+    throw new FelMedStatus(400, `Could not decode: ${e.message}`);
   }
   if (svar.json !== undefined) svar.json = JSON.stringify(svar.json, null, 2);
   svaraJson(res, 200, svar);
@@ -289,6 +298,12 @@ const server = http.createServer(async (req, res) => {
         const { json } = await lasJsonKropp(req);
         return svaraJson(res, 201, skapaLank(json));
       }
+      let m = vag.match(/^\/api\/profiler\/([A-Z2-9]{6})\/utoka$/);
+      if (m) {
+        kravSkrivbroms(req);
+        const { prover } = await lasJsonKropp(req);
+        return svaraJson(res, 200, await utokaProfil(m[1], prover));
+      }
     }
 
     if (req.method === "GET") {
@@ -298,6 +313,27 @@ const server = http.createServer(async (req, res) => {
       if (m) {
         const { id, meta } = lasProfil(m[1]);
         return svaraJson(res, 200, { id, ...meta });
+      }
+      // Konfigurationsfilen en fristående avläsare laddar ner.
+      m = vag.match(/^\/api\/profiler\/([A-Z2-9]{6})\/export$/);
+      if (m) {
+        const paket = exportProfil(m[1]);
+        res.writeHead(200, {
+          "Content-Type": "application/json; charset=utf-8",
+          "Content-Disposition": `attachment; filename="profile-${m[1]}.json"`,
+        });
+        return res.end(JSON.stringify(paket, null, 2));
+      }
+      // Ordboksversionerna binärt. Versioner är oföränderliga — cacha hårt.
+      m = vag.match(/^\/api\/profiler\/([A-Z2-9]{6})\/ordbok\/(\d{1,4})$/);
+      if (m) {
+        const data = readFileSync(ordbokVagForVersion(m[1], Number(m[2])));
+        res.writeHead(200, {
+          "Content-Type": "application/octet-stream",
+          "Content-Disposition": `attachment; filename="ordbok-v${Number(m[2])}.bin"`,
+          "Cache-Control": "public, max-age=31536000, immutable",
+        });
+        return res.end(data);
       }
       if (vag === "/api/lankar") return svaraJson(res, 200, listaLankar());
       // Länk-typen: returnera datat rakt av.
@@ -316,13 +352,13 @@ const server = http.createServer(async (req, res) => {
       let fil = vag;
       if (fil === "/" || fil.toLowerCase() === "/d") fil = "/index.html";
       if (fil.toLowerCase() === "/demo") fil = "/demo.html";
-      if (!/^\/[a-z0-9._-]+$/i.test(fil)) { res.writeHead(404); return res.end("finns inte"); }
+      if (!/^\/[a-z0-9._-]+$/i.test(fil)) { res.writeHead(404); return res.end("not found"); }
       try {
         const data = readFileSync(path.join(PUBLIK, fil));
         res.writeHead(200, { "Content-Type": MIME[path.extname(fil)] ?? "application/octet-stream" });
         return res.end(req.method === "HEAD" ? undefined : data);
       } catch {
-        res.writeHead(404); return res.end("finns inte");
+        res.writeHead(404); return res.end("not found");
       }
     }
     res.writeHead(405); res.end();

@@ -35,28 +35,28 @@ function kodaVarde(v, f) {
     }
     case "datumMin": {
       const t = Date.parse(v);
-      if (Number.isNaN(t)) throw new Error(`${f.namn}: kan inte tolka "${v}" som datum`);
+      if (Number.isNaN(t)) throw new Error(`${f.namn}: cannot parse "${v}" as a date`);
       return Math.round(t / 60000);
     }
     case "decimal2": return Math.round(v * 100);
     case "monster": {
       const m = String(v).match(monsterRegex(f.monster));
-      if (!m) throw new Error(`${f.namn}: "${v}" matchar inte mönstret ${f.monster}`);
+      if (!m) throw new Error(`${f.namn}: "${v}" does not match the pattern ${f.monster}`);
       return Number(m[1]);
     }
     case "objekt": return kodaObjekt(v, f.falt);
     case "lista": return v.map((p) => kodaObjekt(p, f.falt));
-    default: throw new Error(`Okänd fälttyp: ${f.typ}`);
+    default: throw new Error(`Unknown field type: ${f.typ}`);
   }
 }
 
 function kodaObjekt(obj, falt) {
-  if (typeof obj !== "object" || obj === null) throw new Error("Väntade objekt");
+  if (typeof obj !== "object" || obj === null) throw new Error("Expected an object");
   // Konstantfält skickas aldrig — men då MÅSTE värdet stämma, annars skulle
   // avkodaren tyst återskapa fel värde. Vägra hellre än förvanska.
   for (const f of falt)
     if (f.typ === "konst" && JSON.stringify(obj[f.namn]) !== JSON.stringify(f.varde))
-      throw new Error(`${f.namn}: värdet ${JSON.stringify(obj[f.namn])} avviker från schemats konstant ${JSON.stringify(f.varde)}`);
+      throw new Error(`${f.namn}: value ${JSON.stringify(obj[f.namn])} differs from the schema constant ${JSON.stringify(f.varde)}`);
   return falt.filter((f) => f.typ !== "konst").map((f) => kodaVarde(obj[f.namn], f));
 }
 
@@ -75,7 +75,7 @@ function avkodaVarde(v, f) {
     case "monster": return f.monster.replace("{tal}", String(v));
     case "objekt": return avkodaObjekt(v, f.falt);
     case "lista": return v.map((p) => avkodaObjekt(p, f.falt));
-    default: throw new Error(`Okänd fälttyp: ${f.typ}`);
+    default: throw new Error(`Unknown field type: ${f.typ}`);
   }
 }
 
@@ -100,9 +100,9 @@ export function validera(spec, prover) {
   for (let i = 0; i < prover.length; i++) {
     let tillbaka;
     try { tillbaka = schemaAvkoda(JSON.parse(JSON.stringify(schemaKoda(prover[i], spec))), spec); }
-    catch (e) { return `Prov ${i + 1}: ${e.message}`; }
+    catch (e) { return `Sample ${i + 1}: ${e.message}`; }
     const skillnad = forstaSkillnad(prover[i], tillbaka, "");
-    if (skillnad) return `Prov ${i + 1} överlever inte rundturen: ${skillnad}`;
+    if (skillnad) return `Sample ${i + 1} does not survive the round-trip: ${skillnad}`;
   }
   return null;
 }
@@ -110,9 +110,9 @@ export function validera(spec, prover) {
 function forstaSkillnad(a, b, vag) {
   if (a === b) return null;
   if (typeof a !== typeof b || a === null || b === null)
-    return `${vag || "roten"}: ${JSON.stringify(a)} ≠ ${JSON.stringify(b)}`;
+    return `${vag || "root"}: ${JSON.stringify(a)} ≠ ${JSON.stringify(b)}`;
   if (Array.isArray(a)) {
-    if (!Array.isArray(b) || a.length !== b.length) return `${vag}: olika listlängd`;
+    if (!Array.isArray(b) || a.length !== b.length) return `${vag}: different array length`;
     for (let i = 0; i < a.length; i++) {
       const s = forstaSkillnad(a[i], b[i], `${vag}[${i}]`);
       if (s) return s;
@@ -122,7 +122,7 @@ function forstaSkillnad(a, b, vag) {
   if (typeof a === "object") {
     const na = Object.keys(a), nb = Object.keys(b);
     if (na.length !== nb.length || na.some((k) => !nb.includes(k)))
-      return `${vag || "roten"}: olika nyckeluppsättning (${na.join(",")}) ≠ (${nb.join(",")})`;
+      return `${vag || "root"}: different key sets (${na.join(",")}) ≠ (${nb.join(",")})`;
     for (const k of na) {
       const s = forstaSkillnad(a[k], b[k], vag ? `${vag}.${k}` : k);
       if (s) return s;
@@ -196,7 +196,7 @@ function gissaFaltlista(objekt) {
   const falt = [];
   for (const n of nycklar) {
     const f = gissaFalt(n, objekt.map((o) => o[n]));
-    if (!f) throw new Error(`Fältet "${n}" har blandade typer — kan inte föreslå schema`);
+    if (!f) throw new Error(`Field "${n}" has mixed types — cannot suggest a schema`);
     falt.push(f);
   }
   return falt;
@@ -208,6 +208,6 @@ export function foreslaSchema(prover) {
   if (prover.length < 2)
     for (const f of spec.falt) if (f.typ === "konst") { f.typ = typeof f.varde === "number" ? "tal" : "str"; delete f.varde; }
   const fel = validera(spec, prover);
-  if (fel) throw new Error(`Föreslaget schema föll på validering: ${fel}`);
+  if (fel) throw new Error(`Suggested schema failed validation: ${fel}`);
   return spec;
 }

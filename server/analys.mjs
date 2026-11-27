@@ -75,11 +75,11 @@ export async function matAlternativ(objekt, originalText, provaEcc) {
                       versionL: vL, versionM: vM, farPlats: vL !== null, ...extra });
   }
 
-  await lagg("standard", "Standard (texten rakt av)", JSON.stringify(objekt));
+  await lagg("standard", "Standard (text as-is)", JSON.stringify(objekt));
 
   for (const k of ["B", "Z"]) {
     const pressad = await packa(minifierad, k);
-    await lagg("packad", `Packad — ${k === "B" ? "brotli" : "zstd"}`,
+    await lagg("packad", `Packed — ${k === "B" ? "brotli" : "zstd"}`,
                `HZ1:P${k}:${base45Koda(pressad)}`, { kodek: k, zstdByte: pressad.length });
   }
 
@@ -88,17 +88,18 @@ export async function matAlternativ(objekt, originalText, provaEcc) {
       const { meta, ordbokVag, jsKod } = lasProfil(p.id);
       const buf = await transformera(objekt, meta, jsKod);
       const pressad = await packa(buf, meta.kodek, ordbokVag);
-      await lagg("profil", `Profil ${p.namn} (${p.id})`,
-                 `HZ1:R${meta.kodek}${p.id}:${base45Koda(pressad)}`,
-                 { profil: p.id, kodek: meta.kodek });
+      const ver = meta.ordbokVersion > 1 ? `.${meta.ordbokVersion}` : "";
+      await lagg("profil", `Profile ${p.namn} (${p.id})`,
+                 `HZ1:R${meta.kodek}${p.id}${ver}:${base45Koda(pressad)}`,
+                 { profil: p.id, kodek: meta.kodek, ordbokVersion: meta.ordbokVersion });
     } catch (e) {
-      alternativ.push({ typ: "profil", etikett: `Profil ${p.namn} (${p.id})`,
-                        profil: p.id, fel: `Passar inte datat: ${e.message}`.slice(0, 200),
+      alternativ.push({ typ: "profil", etikett: `Profile ${p.namn} (${p.id})`,
+                        profil: p.id, fel: `Does not fit this data: ${e.message}`.slice(0, 200),
                         farPlats: false });
     }
   }
 
-  await lagg("lank", "Länk (datat hämtas från servern)", LANKBAS + "XXXXXXXX");
+  await lagg("lank", "Link (data served by the server)", LANKBAS + "XXXXXXXX");
 
   // Ranka: minst payload som får plats vinner; länken vinner bara om inget
   // självbärande alternativ ryms (den är beroende av nät och server).

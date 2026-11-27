@@ -29,7 +29,7 @@ export function korProcess(cmd, argv, indata, timeoutMs = 10_000) {
     p.on("close", (kod) => {
       clearTimeout(timer);
       if (kod === 0) los(Buffer.concat(ut));
-      else fall(new Error(`${cmd} avslutades med kod ${kod}: ${Buffer.concat(fel).toString().slice(0, 200)}`));
+      else fall(new Error(`${cmd} exited with code ${kod}: ${Buffer.concat(fel).toString().slice(0, 200)}`));
     });
     p.stdin.on("error", () => {}); // EPIPE om processen dör tidigt — close-hanteraren tar felet
     p.stdin.end(indata);
@@ -45,7 +45,7 @@ export async function packa(buf, kodek = "B", ordbokVag = null) {
     if (!ordbokVag) return zlib.zstdCompressSync(buf, ZSTD_OPT);
     return korProcess("zstd", ["-19", "-q", "-D", ordbokVag, "-c"], buf);
   }
-  throw new Error(`Okänd kodek: ${kodek}`);
+  throw new Error(`Unknown codec: ${kodek}`);
 }
 
 export async function packaUpp(buf, kodek = "B", ordbokVag = null) {
@@ -57,5 +57,5 @@ export async function packaUpp(buf, kodek = "B", ordbokVag = null) {
     if (!ordbokVag) return zlib.zstdDecompressSync(buf, { maxOutputLength: MAX_UT });
     return korProcess("zstd", ["-d", "-q", "-D", ordbokVag, "-c"], buf);
   }
-  throw new Error(`Okänd kodek: ${kodek}`);
+  throw new Error(`Unknown codec: ${kodek}`);
 }

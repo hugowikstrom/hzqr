@@ -1,0 +1,102 @@
+# hzQR
+
+Pack ~35 kB of JSON into a **single QR code**.
+
+Live tool: **https://hzqr.nattviken.com** · Guided demo: **https://hzqr.nattviken.com/demo**
+
+A QR code holds at most ~3 kB. hzQR gets an order of magnitude more through it by
+combining schema encoding (keys and known values are never transmitted),
+dictionary compression (brotli/zstd against a dictionary built from sample files)
+and Base45 (RFC 9285 — the QR alphanumeric-mode encoding the EU covid certificate
+used). Measured on the reference data set: 35 kB of JSON → **1.8 kB payload**,
+QR version 32/L, bit-for-bit identical round-trip.
+
+## The four payload types
+
+| Type | QR carries | Needs | Capacity |
+|---|---|---|---|
+| **Standard** | the text as-is | any scanner | 4,296 alnum chars / 2,953 bytes |
+| **Packed** | `HZ1:P<K>:<Base45>` — self-contained compressed data | the hzQR decoder (web or CLI) | ~2,860 bytes compressed |
+| **Profile** | `HZ1:R<K><ID>[.<V>]:<Base45>` — profile id + packed data | the decoder plus the profile (server or downloaded copy) | best by far for known formats |
+| **Link** | a short URL; the server returns the data directly | connectivity + the server | unlimited |
+
+`<K>` is the codec: `B` = brotli -q 11 (default; measured 5–9 % smaller than
+zstd -19 on JSON), `Z` = zstd -19. The web tool's **Analyze** step measures every
+option — payload actually built, QR encoder actually asked — and recommends one.
+
+## Versioned, immutable dictionaries
+
+A brotli raw dictionary is an LZ prefix: back-reference distances are measured
+from the start of the data, so growing an existing dictionary would shift every
+distance and silently break all previously printed codes. hzQR therefore never
+mutates a dictionary:
+
+- Extending a profile with new samples builds a **new dictionary version**;
+  every older version is kept forever.
+- Payloads carry the version they were packed with (`.<V>` in the header;
+  absent means version 1), so a code printed today decodes forever.
+- The schema is **frozen** on extension — new samples must round-trip through
+  it, or the extension is refused.
+
+## The C++ CLI
+
+A standalone encoder/decoder in [`cpp/`](cpp/) that works offline from a
+downloaded profile configuration — and, when online, upgrades its own
+dictionaries on demand.
+
+```sh
+sudo apt install libbrotli-dev libzstd-dev   # curl needed at runtime for fetch
+cd cpp && make                               # -> hzqr-cli
+```
+
+```sh
+# Download a profile: configuration JSON + every dictionary version
+./hzqr-cli fetch -i ZZBEDU                   # -b <base-url> to use another server
+
+# Decode a scanned payload (profile, packed, legacy bare Base45, or fragment)
+./hzqr-cli decode -c profile-ZZBEDU.json -p 'HZ1:RBZZBEDU:...'
+
+# Encode JSON to a profile payload
+./hzqr-cli encode -c profile-ZZBEDU.json < data.json
+
+# Self-contained packed payload, no profile needed
+./hzqr-cli encode --packed -k B < data.json
+```
+
+If a payload names a dictionary version missing locally, `decode` fetches just
+that version from the profile's base URL and continues; `--offline` turns this
+off and fails with a clear message instead. Profiles that use a custom JS codec
+are web-only (the CLI refuses them explicitly).
+
+## Server API
+
+The server (Node, zero dependencies, [`server/`](server/)) exposes:
+
+| Endpoint | Purpose |
+|---|---|
+| `POST /api/analys` | measure the data and every type/profile option, with a recommendation |
+| `POST /api/encode`, `POST /api/decode` | the pipeline itself |
+| `GET /api/profiler` · `POST /api/profiler` | list / create profiles (samples → dictionary + auto-suggested schema) |
+| `GET /api/profiler/<ID>/export` | downloadable profile configuration (what the CLI consumes) |
+| `GET /api/profiler/<ID>/ordbok/<V>` | dictionary version `<V>`, immutable, cacheable forever |
+| `POST /api/profiler/<ID>/utoka` | extend with new samples → new dictionary version |
+| `POST /api/lankar` · `GET /r/<id>` | store data / have the QR return it directly |
+
+Profile schemas are declarative JSON (field types: `konst`, `int`, `tal`, `str`,
+`bool`, `enum`, `datumMin`, `decimal2`, `monster`, `objekt`, `lista` — the
+Swedish identifiers are frozen format vocabulary). Constants are verified at
+encode time: a mismatch is refused, never silently rewritten. Custom JS codecs
+run in a sandboxed child process (`node --permission`, isolated vm context,
+memory cap, kill timer).
+
+## Repository layout
+
+```
+server/   Node server: pipeline, profiles, analysis, sandbox (Swedish comments)
+public/   web UI + guided demo
+cpp/      standalone C++ CLI (hzqr-cli)
+```
+
+Example data: [`exempel-35kb.json`](exempel-35kb.json) (35 kB, 49 orders) and
+[`exempel-53kb.json`](exempel-53kb.json) (53 kB, 79 orders) — synthetic order
+lists matching the demo profile `ZZBEDU` on the live server.

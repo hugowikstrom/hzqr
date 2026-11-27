@@ -8,14 +8,14 @@ async function api(vag, metod = "GET", kropp = null) {
     headers: kropp ? { "Content-Type": "application/json" } : {},
     body: kropp ? JSON.stringify(kropp) : null,
   });
-  const data = await svar.json().catch(() => ({ fel: "Oläsbart svar från servern" }));
+  const data = await svar.json().catch(() => ({ fel: "Unreadable response from the server" }));
   if (!svar.ok) throw new Error(data.fel || `HTTP ${svar.status}`);
   return data;
 }
 
 function visaFel(id, e) { $(id).textContent = String(e.message || e); $(id).hidden = false; }
 
-// ------------------------------------------------------------------ flikar
+// ------------------------------------------------------------------ tabs
 function visaFlik(namn) {
   for (const v of ["koda", "avkoda", "hantera"]) {
     $(`vy-${v}`).hidden = v !== namn;
@@ -26,40 +26,37 @@ function visaFlik(namn) {
 for (const b of document.querySelectorAll(".flik"))
   b.addEventListener("click", () => visaFlik(b.dataset.flik));
 
-// --------------------------------------------------------- typförklaringar
+// --------------------------------------------------------- type explainers
 const FORKLARING = {
   standard: {
-    rubrik: "Standard",
-    text: "QR-koden innehåller texten rakt av — URL, text, vCard. Ingen " +
-      "kompression, inget serverberoende: varenda skanner i världen läser den " +
-      "direkt. Taket är lågt (4 296 alfanumeriska tecken eller 2 953 byte), " +
-      "så den passar korta payloads där kompatibilitet väger tyngst.",
+    text: "The QR code carries the text as-is — a URL, plain text, a vCard. No " +
+      "compression, no server: every scanner in the world reads it directly. " +
+      "The ceiling is low (4,296 alphanumeric characters or 2,953 bytes), so " +
+      "it suits short payloads where compatibility matters most.",
   },
   packad: {
-    rubrik: "Packad",
-    text: "Självbärande: datat minifieras, komprimeras (brotli eller zstd) och " +
-      "Base45-kodas in i själva QR-koden. Avkodas på den här sajten men kräver " +
-      "ingen lagrad profil — payloaden bär allt och fungerar även om serverns " +
-      "data försvinner. Rymmer ~2 860 byte komprimerat.",
+    text: "Self-contained: the data is minified, compressed (brotli or zstd) and " +
+      "Base45-encoded into the QR code itself. Decoded on this site but needs " +
+      "no stored profile — the payload carries everything and keeps working " +
+      "even if the server's data disappears. Holds ~2,860 bytes compressed.",
   },
   profil: {
-    rubrik: "Profil",
-    text: "Kodningen och avkodningen är publicerad på servern: profilen äger en " +
-      "ordbok byggd av dina exempelfiler, eventuell schemakodning (nycklar och " +
-      "kända värden skickas aldrig) och kodekvalet. QR-koden bär bara profil-id " +
-      "och hoppackat data — maximal kapacitet för kända format, men avkodaren " +
-      "måste nå servern.",
+    text: "The encoder and decoder are published on the server: the profile owns " +
+      "a dictionary built from your sample files, optional schema encoding " +
+      "(keys and known values are never transmitted) and the codec choice. The " +
+      "QR code carries only the profile id and packed data — maximum capacity " +
+      "for known formats, but the decoder must reach the server (or carry a " +
+      "downloaded copy of the profile).",
   },
   lank: {
-    rubrik: "Länk",
-    text: "Datat lagras på servern och QR-koden innehåller bara en kort adress " +
-      "som returnerar datat rakt av. Obegränsad datamängd och en pytteliten, " +
-      "lättskannad kod — men mottagaren behöver nätuppkoppling och koden dör om " +
-      "posten tas bort eller servern försvinner.",
+    text: "The data is stored on the server and the QR code holds just a short " +
+      "address that returns the data directly. Unlimited size and a tiny, " +
+      "easily scanned code — but the reader needs connectivity, and the code " +
+      "dies if the record is deleted or the server goes away.",
   },
 };
 
-// ----------------------------------------------------------- koda: analys
+// ----------------------------------------------------------- encode: analyze
 let valt = null; // {typ, kodek?, profil?}
 
 $("analys-knapp").addEventListener("click", async () => {
@@ -74,15 +71,15 @@ $("analys-knapp").addEventListener("click", async () => {
 
   const m = r.matt;
   const upp = m.uppraknbara.length
-    ? ` ${m.uppraknbara.length} fält är uppräkningsbara (t.ex. ${m.uppraknbara[0].falt}: ${m.uppraknbara[0].unika} unika värden på ${m.uppraknbara[0].forekomster} förekomster).`
+    ? ` ${m.uppraknbara.length} fields are enumerable (e.g. ${m.uppraknbara[0].falt}: ${m.uppraknbara[0].unika} unique values across ${m.uppraknbara[0].forekomster} occurrences).`
     : "";
   $("matt-rad").textContent =
-    `${fmtB(m.originalByte)} original, ${fmtB(m.minifieradByte)} minifierat. ` +
-    `${m.unikaNycklar} unika nycklar på ${m.nyckelforekomster} förekomster — ` +
-    `nycklarna är ~${m.nyckelandel} % av datat. ` +
-    `Värden: ${m.varden.strangar} strängar, ${m.varden.tal} tal, ${m.varden.boolska} boolska.` +
+    `${fmtB(m.originalByte)} original, ${fmtB(m.minifieradByte)} minified. ` +
+    `${m.unikaNycklar} unique keys across ${m.nyckelforekomster} occurrences — ` +
+    `keys are ~${m.nyckelandel} % of the data. ` +
+    `Values: ${m.varden.strangar} strings, ${m.varden.tal} numbers, ${m.varden.boolska} booleans.` +
     (m.strangEntropiBitPerTecken !== null
-      ? ` Strängmassans entropi: ${m.strangEntropiBitPerTecken} bit/tecken.` : "") + upp;
+      ? ` String entropy: ${m.strangEntropiBitPerTecken} bits/char.` : "") + upp;
 
   const lista = $("kort-lista");
   lista.innerHTML = "";
@@ -92,16 +89,16 @@ $("analys-knapp").addEventListener("click", async () => {
     kort.className = "kort" + (a.farPlats ? " ryms" : " ryms-ej");
     const matt = a.fel
       ? `<span class="nej">${a.fel}</span>`
-      : `${a.payloadTecken.toLocaleString("sv-SE")} tecken payload — ` +
+      : `${a.payloadTecken.toLocaleString("en-GB")} chars of payload — ` +
         (a.farPlats
-          ? `<span class="ok">✓ ryms (version ${a.versionL}/L${a.versionM ? `, ${a.versionM}/M` : ""})</span>`
-          : `<span class="nej">✗ ryms inte i en QR-kod</span>`);
+          ? `<span class="ok">✓ fits (version ${a.versionL}/L${a.versionM ? `, ${a.versionM}/M` : ""})</span>`
+          : `<span class="nej">✗ does not fit in one QR code</span>`);
     kort.innerHTML =
-      `<h3>${a.etikett}${a.rekommenderad ? ' <span class="rek">Rekommenderad</span>' : ""}</h3>` +
+      `<h3>${a.etikett}${a.rekommenderad ? ' <span class="rek">Recommended</span>' : ""}</h3>` +
       `<p class="kort-matt">${matt}</p><p class="kort-text">${f.text}</p>`;
     const knapp = document.createElement("button");
     knapp.className = "knappa";
-    knapp.textContent = "Välj";
+    knapp.textContent = "Select";
     knapp.disabled = !!a.fel;
     knapp.addEventListener("click", () => {
       valt = { typ: a.typ, kodek: a.kodek || "B", profil: a.profil || null };
@@ -117,8 +114,8 @@ $("analys-knapp").addEventListener("click", async () => {
   $("analys-resultat").hidden = false;
 });
 
-// ----------------------------------------------------------- koda: skapa QR
-const fmtB = (n) => n.toLocaleString("sv-SE") + " byte";
+// ----------------------------------------------------------- encode: build QR
+const fmtB = (n) => n.toLocaleString("en-GB") + " bytes";
 
 $("koda-knapp").addEventListener("click", async () => {
   if (!valt) return;
@@ -139,7 +136,7 @@ $("koda-knapp").addEventListener("click", async () => {
   if (s.minifierad !== null) $("st-min").textContent = fmtB(s.minifierad);
   $("rad-pressad").hidden = s.pressad === null;
   if (s.pressad !== null) $("st-pressad").textContent = fmtB(s.pressad);
-  $("st-payload").textContent = s.payloadTecken.toLocaleString("sv-SE") + " tecken";
+  $("st-payload").textContent = s.payloadTecken.toLocaleString("en-GB") + " chars";
 
   const kropp = $("passar-tabell").querySelector("tbody");
   kropp.innerHTML = "";
@@ -147,7 +144,7 @@ $("koda-knapp").addEventListener("click", async () => {
     const rad = document.createElement("tr");
     const far = version !== null;
     rad.innerHTML = `<td>${ecc}</td><td>${far ? "version " + version : "—"}</td>` +
-      `<td class="${far ? "ok" : "nej"}">${far ? "✓ får plats" : "✗ för stor"}</td>`;
+      `<td class="${far ? "ok" : "nej"}">${far ? "✓ fits" : "✗ too large"}</td>`;
     kropp.appendChild(rad);
   }
 
@@ -160,15 +157,15 @@ $("koda-knapp").addEventListener("click", async () => {
   } else {
     $("qr-ruta").hidden = true;
     $("qr-saknas").textContent =
-      "Payloaden är för stor för en enda QR-kod på vald felkorrigeringsnivå. " +
-      "Prova ECC L, en profil eller typen Länk.";
+      "The payload is too large for a single QR code at the chosen error " +
+      "correction level. Try ECC L, a profile, or the Link type.";
     $("qr-saknas").hidden = false;
   }
   $("kopiera-payload").onclick = () => navigator.clipboard.writeText(r.payload);
   $("resultat").hidden = false;
 });
 
-// ------------------------------------------------------------------ avkoda
+// ------------------------------------------------------------------ decode
 async function avkoda(payload) {
   $("avkoda-fel").hidden = true;
   $("json-ut").hidden = true;
@@ -176,13 +173,14 @@ async function avkoda(payload) {
   let r;
   try { r = await api("/api/decode", "POST", { payload }); }
   catch (e) { return visaFel("avkoda-fel", e); }
-  const etiketter = { standard: "Standardtext", packad: "Packad", profil: "Profil", lank: "Länk" };
+  const etiketter = { standard: "Plain text", packad: "Packed", profil: "Profile", lank: "Link" };
   $("avkoda-typ").textContent =
-    `Typ: ${etiketter[r.typ] || r.typ}` +
-    (r.kodek ? ` (kodek ${r.kodek === "B" ? "brotli" : "zstd"})` : "") +
-    (r.profilNamn ? ` — profilen ${r.profilNamn} (${r.profil})` : "") +
-    (r.lankId ? ` — posten ${r.lankId}` : "") +
-    (r.aldreFormat ? " — äldre naket Base45-format" : "");
+    `Type: ${etiketter[r.typ] || r.typ}` +
+    (r.kodek ? ` (codec ${r.kodek === "B" ? "brotli" : "zstd"})` : "") +
+    (r.profilNamn ? ` — profile ${r.profilNamn} (${r.profil})` : "") +
+    (r.ordbokVersion ? `, dictionary v${r.ordbokVersion}` : "") +
+    (r.lankId ? ` — record ${r.lankId}` : "") +
+    (r.aldreFormat ? " — legacy bare Base45 format" : "");
   $("avkoda-typ").hidden = false;
   $("json-ut").textContent = r.json ?? r.text;
   $("json-ut").hidden = false;
@@ -190,8 +188,8 @@ async function avkoda(payload) {
 
 $("avkoda-knapp").addEventListener("click", () => avkoda($("payload-in").value));
 
-// Fragment-läget: /d#<payload> — payloaden ligger i fragmentet och lämnar
-// aldrig webbläsaren förrän vi POST:ar den själva.
+// Fragment mode: /d#<payload> — the payload lives in the URL fragment and never
+// leaves the browser until we POST it ourselves.
 if (location.pathname.toLowerCase() === "/d" || location.hash.length > 1) {
   visaFlik("avkoda");
   if (location.hash.length > 1) {
@@ -201,13 +199,21 @@ if (location.pathname.toLowerCase() === "/d" || location.hash.length > 1) {
   }
 }
 
-// ------------------------------------------------------------------ hantera
+// ------------------------------------------------------------------ manage
 let provFiler = [];
+let utokaFiler = [];
 
 $("p-filer").addEventListener("change", async () => {
   provFiler = await Promise.all([...$("p-filer").files].map((f) => f.text()));
   $("p-filinfo").textContent = provFiler.length
-    ? `${provFiler.length} filer inlästa (${fmtB(provFiler.reduce((a, t) => a + t.length, 0))})`
+    ? `${provFiler.length} files loaded (${fmtB(provFiler.reduce((a, t) => a + t.length, 0))})`
+    : "";
+});
+
+$("u-filer").addEventListener("change", async () => {
+  utokaFiler = await Promise.all([...$("u-filer").files].map((f) => f.text()));
+  $("u-filinfo").textContent = utokaFiler.length
+    ? `${utokaFiler.length} files loaded (${fmtB(utokaFiler.reduce((a, t) => a + t.length, 0))})`
     : "";
 });
 
@@ -224,7 +230,7 @@ $("p-skapa").addEventListener("click", async () => {
   if (schemaVal === "av") schema = null;
   if (schemaVal === "egen") {
     try { schema = JSON.parse($("p-schemajson").value); }
-    catch (e) { return visaFel("p-fel", new Error(`Schemat är inte giltig JSON: ${e.message}`)); }
+    catch (e) { return visaFel("p-fel", new Error(`The schema is not valid JSON: ${e.message}`)); }
   }
   try {
     const r = await api("/api/profiler", "POST", {
@@ -232,11 +238,30 @@ $("p-skapa").addEventListener("click", async () => {
       prover: provFiler, schema,
       jsKodek: $("p-jskodek").value.trim() || null,
     });
-    $("p-ok").textContent = `Profilen ${r.namn} skapad med id ${r.id} — ` +
-      `snittpayload ${fmtB(r.snittPayload)} på de egna proverna` +
-      (r.schema ? ", schema föreslaget och validerat" : "") +
-      (r.harJsKodek ? ", JS-kodek provkörd" : "") + ".";
+    $("p-ok").textContent = `Profile ${r.namn} created with id ${r.id} — ` +
+      `average payload ${fmtB(r.snittPayload)} on its own samples` +
+      (r.schema ? ", schema suggested and validated" : "") +
+      (r.harJsKodek ? ", JS codec test-run" : "") + ".";
     $("p-ok").hidden = false;
+    await laddaHantera();
+  } catch (e) { visaFel("p-fel", e); }
+});
+
+$("u-utoka").addEventListener("click", async () => {
+  $("p-fel").hidden = true;
+  $("p-ok").hidden = true;
+  const id = $("u-profil").value;
+  if (!id) return visaFel("p-fel", new Error("No profile selected"));
+  if (!utokaFiler.length) return visaFel("p-fel", new Error("Pick at least one new sample file"));
+  try {
+    const r = await api(`/api/profiler/${id}/utoka`, "POST", { prover: utokaFiler });
+    $("p-ok").textContent = `Profile ${r.namn} extended to dictionary version ` +
+      `${r.ordbokVersion} (${r.antalProver} samples total, average payload ` +
+      `${fmtB(r.snittPayload)}). Older versions are kept — printed codes keep working.`;
+    $("p-ok").hidden = false;
+    $("u-filer").value = "";
+    utokaFiler = [];
+    $("u-filinfo").textContent = "";
     await laddaHantera();
   } catch (e) { visaFel("p-fel", e); }
 });
@@ -246,26 +271,43 @@ async function laddaHantera() {
 
   const pt = $("profil-tabell").querySelector("tbody");
   pt.innerHTML = "";
+  const val = $("u-profil");
+  val.innerHTML = "";
   for (const p of profiler) {
     const rad = document.createElement("tr");
     rad.innerHTML =
       `<td><code>${p.id}</code></td><td>${p.namn}</td>` +
       `<td>${p.kodek === "B" ? "brotli" : "zstd"}</td><td>${p.antalProver}</td>` +
       `<td>${p.snittPayload ? fmtB(p.snittPayload) : "—"}</td>` +
-      `<td>${p.harJsKodek ? "JS-kodek" : p.harSchema ? "deklarativt" : "—"}</td>`;
+      `<td>${p.harJsKodek ? "JS codec" : p.harSchema ? "declarative" : "—"}</td>` +
+      `<td>v${p.ordbokVersion || 1}</td>`;
     const c = document.createElement("td");
+    const exp = document.createElement("a");
+    exp.className = "knappa";
+    exp.textContent = "Config";
+    exp.href = `/api/profiler/${p.id}/export`;
+    exp.download = `profile-${p.id}.json`;
+    exp.title = "Download the profile configuration (for the C++ CLI)";
     const bort = document.createElement("button");
     bort.className = "knappa farlig";
-    bort.textContent = "Ta bort";
+    bort.textContent = "Delete";
     bort.addEventListener("click", async () => {
       try { await api(`/api/profiler/${p.id}`, "DELETE"); await laddaHantera(); }
       catch (e) { visaFel("p-fel", e); }
     });
-    c.appendChild(bort);
+    c.append(exp, " ", bort);
     rad.appendChild(c);
     pt.appendChild(rad);
+
+    const o = document.createElement("option");
+    o.value = p.id;
+    o.textContent = `${p.namn} (${p.id}, v${p.ordbokVersion || 1})`;
+    val.appendChild(o);
   }
-  if (!profiler.length) pt.innerHTML = '<tr><td colspan="7" class="not">Inga profiler ännu.</td></tr>';
+  if (!profiler.length) {
+    pt.innerHTML = '<tr><td colspan="8" class="not">No profiles yet.</td></tr>';
+    val.innerHTML = '<option value="">— none —</option>';
+  }
 
   const lt = $("lank-tabell").querySelector("tbody");
   lt.innerHTML = "";
@@ -278,7 +320,7 @@ async function laddaHantera() {
     const c = document.createElement("td");
     const bort = document.createElement("button");
     bort.className = "knappa farlig";
-    bort.textContent = "Ta bort";
+    bort.textContent = "Delete";
     bort.addEventListener("click", async () => {
       try { await api(`/api/lankar/${l.id}`, "DELETE"); await laddaHantera(); }
       catch (e) { visaFel("p-fel", e); }
@@ -287,5 +329,5 @@ async function laddaHantera() {
     rad.appendChild(c);
     lt.appendChild(rad);
   }
-  if (!lankar.length) lt.innerHTML = '<tr><td colspan="5" class="not">Inga länkar ännu.</td></tr>';
+  if (!lankar.length) lt.innerHTML = '<tr><td colspan="5" class="not">No links yet.</td></tr>';
 }

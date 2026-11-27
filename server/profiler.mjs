@@ -1,14 +1,15 @@
-// Profil- och länklagret: lagring under ~/hzqr/data/, ordboksbygge,
-// provvalidering, sandlådekörning av JS-kodekar samt missbruksbromsarna
-// (token-bucket per IP och total diskkvot). Sajten är medvetet helt öppen —
-// bromsarna är just bromsar, inte säkerhet.
+// Profil- och länklagret: lagring under ~/hzqr/data/, ordboksbygge med
+// oföränderliga versioner, provvalidering, sandlådekörning av JS-kodekar
+// samt missbruksbromsarna (token-bucket per IP och total diskkvot).
+// Sajten är medvetet helt öppen — bromsarna är just bromsar, inte säkerhet.
+// Felsträngar på engelska (de når UI:t); kommentarer på svenska.
 
 import { spawn } from "node:child_process";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { packa, packaUpp, korProcess, KODEKAR } from "./kodek.mjs";
+import { packa, korProcess, KODEKAR } from "./kodek.mjs";
 import { schemaKoda, schemaAvkoda, validera, foreslaSchema } from "./schema.mjs";
 
 const ROT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
@@ -18,7 +19,9 @@ const LANKAR = path.join(DATA, "lankar");
 const RUNNER = path.join(ROT, "server", "kodek-runner.mjs");
 
 export const LANKBAS = "HTTPS://HZQR.NATTVIKEN.COM/R/";
-const MAX_PROVER = 32;
+export const BAS_URL = "https://hzqr.nattviken.com";
+const MAX_PROVER_SKAPA = 32;
+const MAX_PROVER_TOTALT = 128;
 const MAX_PROV_BYTE = 2 * 1024 * 1024;
 const MAX_LANK_BYTE = 64 * 1024;
 const MAX_ORDBOK = 110 * 1024;      // brotlis LZ-fönster
@@ -50,7 +53,7 @@ function katalogStorlek(dir) {
 
 function kravKvot(tillkommande) {
   if (katalogStorlek(DATA) + tillkommande > KVOT_BYTE)
-    throw new FelMedStatus(507, "Lagringskvoten (100 MB) är full — ta bort profiler eller länkar först");
+    throw new FelMedStatus(507, "Storage quota (100 MB) is full — delete profiles or links first");
 }
 
 export class FelMedStatus extends Error {
@@ -73,11 +76,11 @@ export function korJsKodek(kod, riktning, dataBuf, timeoutMs = 2000) {
     p.on("error", (e) => { clearTimeout(timer); fall(e); });
     p.on("close", (kod_, signal) => {
       clearTimeout(timer);
-      if (signal === "SIGKILL") return fall(new Error("Kodeken tog för lång tid (2 s) och dödades"));
+      if (signal === "SIGKILL") return fall(new Error("Codec timed out (2 s) and was killed"));
       let svar;
       try { svar = JSON.parse(Buffer.concat(ut).toString("utf8")); }
-      catch { return fall(new Error(`Kodeken kraschade (avslutskod ${kod_})`)); }
-      if (svar.fel) return fall(new Error(`Kodekfel: ${svar.fel}`));
+      catch { return fall(new Error(`Codec crashed (exit code ${kod_})`)); }
+      if (svar.fel) return fall(new Error(`Codec error: ${svar.fel}`));
       los(Buffer.from(svar.okB64, "base64"));
     });
     p.stdin.on("error", () => {});
@@ -100,6 +103,63 @@ export async function transformeraTillbaka(buf, meta, jsKod) {
   return JSON.parse(buf.toString("utf8"));
 }
 
+// -------------------------------------------------------------- hjälpare
+function tolkaProver(prover, minst, hogst) {
+  if (!Array.isArray(prover) || prover.length < minst || prover.length > hogst)
+    throw new FelMedStatus(400, `${minst}–${hogst} sample files required`);
+  return prover.map((p, i) => {
+    if (typeof p !== "string" || Buffer.byteLength(p) > MAX_PROV_BYTE)
+      throw new FelMedStatus(400, `Sample ${i + 1}: too large (max 2 MB)`);
+    try { return JSON.parse(p); }
+    catch (e) { throw new FelMedStatus(400, `Sample ${i + 1} is not valid JSON: ${e.message}`); }
+  });
+}
+
+// Rundturskravet: varje prov måste överleva JS-kodeken oförändrat.
+async function kravJsRundtur(tolkade, jsKodek) {
+  for (let i = 0; i < tolkade.length; i++) {
+    const fram = await korJsKodek(jsKodek, "koda", Buffer.from(JSON.stringify(tolkade[i])))
+      .catch((e) => { throw new FelMedStatus(400, `JS codec failed on sample ${i + 1} (encode): ${e.message}`); });
+    const ater = await korJsKodek(jsKodek, "avkoda", fram)
+      .catch((e) => { throw new FelMedStatus(400, `JS codec failed on sample ${i + 1} (decode): ${e.message}`); });
+    if (JSON.stringify(JSON.parse(ater.toString("utf8"))) !== JSON.stringify(tolkade[i]))
+      throw new FelMedStatus(400, `JS codec: sample ${i + 1} does not survive the round-trip`);
+  }
+}
+
+// Bygg och skriv ordboksversion <version> ur transformerade prover.
+// Brotli: rått prefix (senaste 110 KB). zstd: --train, rått prefix som reserv.
+async function byggOrdbok(dir, kodek, transformerade, version) {
+  const malFil = version <= 1 ? "ordbok.bin" : `ordbok-v${version}.bin`;
+  const mal = path.join(dir, malFil);
+  if (kodek === "Z") {
+    const tDir = path.join(dir, "ttmp");
+    fs.mkdirSync(tDir, { recursive: true });
+    try {
+      transformerade.forEach((b, i) => fs.writeFileSync(path.join(tDir, `t${i}`), b));
+      await korProcess("zstd", ["--train", ...transformerade.map((_, i) => path.join(tDir, `t${i}`)),
+                                "-o", mal, "--maxdict=65536", "-q", "-f"]);
+    } catch {
+      let prefix = Buffer.concat(transformerade);
+      if (prefix.length > MAX_ORDBOK) prefix = prefix.subarray(prefix.length - MAX_ORDBOK);
+      fs.writeFileSync(mal, prefix);
+    } finally {
+      fs.rmSync(tDir, { recursive: true, force: true });
+    }
+  } else {
+    let prefix = Buffer.concat(transformerade);
+    if (prefix.length > MAX_ORDBOK) prefix = prefix.subarray(prefix.length - MAX_ORDBOK);
+    fs.writeFileSync(mal, prefix);
+  }
+  return mal;
+}
+
+async function snittPayload(transformerade, kodek, ordbokVag) {
+  let summa = 0;
+  for (const b of transformerade) summa += (await packa(b, kodek, ordbokVag)).length;
+  return Math.round(summa / transformerade.length);
+}
+
 // ------------------------------------------------------------------- profiler
 export function listaProfiler() {
   return fs.readdirSync(PROFILER).sort().map((id) => {
@@ -107,63 +167,37 @@ export function listaProfiler() {
       const m = JSON.parse(fs.readFileSync(path.join(PROFILER, id, "meta.json"), "utf8"));
       return { id, namn: m.namn, beskrivning: m.beskrivning, kodek: m.kodek,
                skapad: m.skapad, antalProver: m.antalProver, harSchema: !!m.schema,
-               harJsKodek: m.harJsKodek, snittPayload: m.snittPayload };
+               harJsKodek: m.harJsKodek, snittPayload: m.snittPayload,
+               ordbokVersion: m.ordbokVersion || 1 };
     } catch { return null; }
   }).filter(Boolean);
 }
 
-export function lasProfil(id) {
-  if (!/^[A-Z2-9]{6}$/.test(id)) throw new FelMedStatus(400, `Ogiltigt profil-id: ${id}`);
-  const dir = path.join(PROFILER, id);
-  let meta;
-  try { meta = JSON.parse(fs.readFileSync(path.join(dir, "meta.json"), "utf8")); }
-  catch { throw new FelMedStatus(404, `Profilen ${id} finns inte`); }
-  const ordbokVag = fs.existsSync(path.join(dir, "ordbok.bin")) ? path.join(dir, "ordbok.bin") : null;
-  const jsVag = path.join(dir, "kodek.mjs");
-  const jsKod = fs.existsSync(jsVag) ? fs.readFileSync(jsVag, "utf8") : null;
-  return { id, meta, ordbokVag, jsKod };
-}
-
 export function taBortProfil(id) {
-  if (!/^[A-Z2-9]{6}$/.test(id)) throw new FelMedStatus(400, "Ogiltigt profil-id");
+  if (!/^[A-Z2-9]{6}$/.test(id)) throw new FelMedStatus(400, "Invalid profile id");
   const dir = path.join(PROFILER, id);
-  if (!fs.existsSync(dir)) throw new FelMedStatus(404, `Profilen ${id} finns inte`);
+  if (!fs.existsSync(dir)) throw new FelMedStatus(404, `Profile ${id} does not exist`);
   fs.rmSync(dir, { recursive: true });
 }
 
 export async function skapaProfil({ namn, beskrivning = "", kodek = "B", prover, schema = "auto", jsKodek = null }) {
   if (!namn || typeof namn !== "string" || namn.length > 80)
-    throw new FelMedStatus(400, "namn krävs (max 80 tecken)");
-  if (!KODEKAR.includes(kodek)) throw new FelMedStatus(400, "kodek måste vara B eller Z");
-  if (!Array.isArray(prover) || prover.length < 2 || prover.length > MAX_PROVER)
-    throw new FelMedStatus(400, `2–${MAX_PROVER} prover krävs (ju fler desto bättre ordbok)`);
-
-  const tolkade = prover.map((p, i) => {
-    if (typeof p !== "string" || Buffer.byteLength(p) > MAX_PROV_BYTE)
-      throw new FelMedStatus(400, `Prov ${i + 1}: för stort (max 2 MB)`);
-    try { return JSON.parse(p); }
-    catch (e) { throw new FelMedStatus(400, `Prov ${i + 1} är inte giltig JSON: ${e.message}`); }
-  });
+    throw new FelMedStatus(400, "namn (name) is required, max 80 characters");
+  if (!KODEKAR.includes(kodek)) throw new FelMedStatus(400, "kodek must be B (brotli) or Z (zstd)");
+  const tolkade = tolkaProver(prover, 2, MAX_PROVER_SKAPA);
 
   // Schema: "auto" föreslår ur proverna, null/false stänger av, objekt valideras.
   let spec = null;
   if (jsKodek) {
     if (typeof jsKodek !== "string" || jsKodek.length > 64 * 1024)
-      throw new FelMedStatus(400, "JS-kodek: max 64 KB källkod");
-    for (let i = 0; i < tolkade.length; i++) {
-      const fram = await korJsKodek(jsKodek, "koda", Buffer.from(JSON.stringify(tolkade[i])))
-        .catch((e) => { throw new FelMedStatus(400, `JS-kodek föll på prov ${i + 1} (koda): ${e.message}`); });
-      const ater = await korJsKodek(jsKodek, "avkoda", fram)
-        .catch((e) => { throw new FelMedStatus(400, `JS-kodek föll på prov ${i + 1} (avkoda): ${e.message}`); });
-      if (JSON.stringify(JSON.parse(ater.toString("utf8"))) !== JSON.stringify(tolkade[i]))
-        throw new FelMedStatus(400, `JS-kodek: prov ${i + 1} överlever inte rundturen`);
-    }
+      throw new FelMedStatus(400, "JS codec: max 64 KB of source");
+    await kravJsRundtur(tolkade, jsKodek);
   } else if (schema === "auto") {
     try { spec = foreslaSchema(tolkade); }
     catch { spec = null; } // ingen deklarativ väg — kör ren JSON, ordboken gör jobbet
   } else if (schema && typeof schema === "object") {
     const fel = validera(schema, tolkade);
-    if (fel) throw new FelMedStatus(400, `Schemat underkänt: ${fel}`);
+    if (fel) throw new FelMedStatus(400, `Schema rejected: ${fel}`);
     spec = schema;
   }
 
@@ -171,48 +205,23 @@ export async function skapaProfil({ namn, beskrivning = "", kodek = "B", prover,
   const transformerade = [];
   for (const t of tolkade) transformerade.push(await transformera(t, metaStub, jsKodek));
 
-  // Ordbok: brotli vill ha ett rått prefix (ihopklistrade prover, senaste
-  // 110 KB); zstd vill helst tränas, med rått prefix som reservutgång.
-  let ordbok = Buffer.concat(transformerade);
-  if (ordbok.length > MAX_ORDBOK) ordbok = ordbok.subarray(ordbok.length - MAX_ORDBOK);
-
   const id = nyttId(6, PROFIL_ALFABET);
   const dir = path.join(PROFILER, id);
   const provDir = path.join(dir, "prover");
 
-  kravKvot(ordbok.length + transformerade.reduce((s, b) => s + b.length, 0));
+  kravKvot(transformerade.reduce((s, b) => s + b.length, 0) * 2);
   fs.mkdirSync(provDir, { recursive: true });
   try {
     tolkade.forEach((t, i) =>
       fs.writeFileSync(path.join(provDir, `prov-${i + 1}.json`), JSON.stringify(t)));
-
-    if (kodek === "Z") {
-      // zstd --train kräver filer på disk; transformerade prover som underlag.
-      const tDir = path.join(dir, "ttmp");
-      fs.mkdirSync(tDir);
-      transformerade.forEach((b, i) => fs.writeFileSync(path.join(tDir, `t${i}`), b));
-      try {
-        await korProcess("zstd", ["--train", ...transformerade.map((_, i) => path.join(tDir, `t${i}`)),
-                                  "-o", path.join(dir, "ordbok.bin"), "--maxdict=65536", "-q"]);
-      } catch {
-        fs.writeFileSync(path.join(dir, "ordbok.bin"), ordbok); // rått prefix duger åt zstd med
-      }
-      fs.rmSync(tDir, { recursive: true });
-    } else {
-      fs.writeFileSync(path.join(dir, "ordbok.bin"), ordbok);
-    }
-
+    const ordbokVag = await byggOrdbok(dir, kodek, transformerade, 1);
     if (jsKodek) fs.writeFileSync(path.join(dir, "kodek.mjs"), jsKodek);
-
-    // Mät vad profilen ger på sina egna prover.
-    const ordbokVag = path.join(dir, "ordbok.bin");
-    let summa = 0;
-    for (const b of transformerade) summa += (await packa(b, kodek, ordbokVag)).length;
 
     const meta = {
       namn, beskrivning, kodek, schema: spec, harJsKodek: !!jsKodek,
       skapad: new Date().toISOString(), antalProver: tolkade.length,
-      snittPayload: Math.round(summa / transformerade.length),
+      ordbokVersion: 1,
+      snittPayload: await snittPayload(transformerade, kodek, ordbokVag),
     };
     fs.writeFileSync(path.join(dir, "meta.json"), JSON.stringify(meta, null, 2));
     return { id, ...meta };
@@ -222,13 +231,114 @@ export async function skapaProfil({ namn, beskrivning = "", kodek = "B", prover,
   }
 }
 
+// Utöka en profil med nya prover → NY ordboksversion. Gamla versioner är
+// oföränderliga och raderas aldrig; schemat är fruset (ändrat schema hade
+// knäckt redan tryckta koder precis som en muterad ordbok).
+export async function utokaProfil(id, prover) {
+  if (!/^[A-Z2-9]{6}$/.test(id)) throw new FelMedStatus(400, "Invalid profile id");
+  const dir = path.join(PROFILER, id);
+  let meta;
+  try { meta = JSON.parse(fs.readFileSync(path.join(dir, "meta.json"), "utf8")); }
+  catch { throw new FelMedStatus(404, `Profile ${id} does not exist`); }
+  meta.ordbokVersion = meta.ordbokVersion || 1;
+
+  const provDir = path.join(dir, "prover");
+  const gamlaFiler = fs.readdirSync(provDir).filter((f) => f.endsWith(".json")).sort(
+    (a, b) => Number(a.match(/\d+/)) - Number(b.match(/\d+/)));
+  const nya = tolkaProver(prover, 1, MAX_PROVER_TOTALT - gamlaFiler.length);
+
+  // Frysta kontraktet: varje nytt prov måste överleva befintligt schema/kodek.
+  const jsVag = path.join(dir, "kodek.mjs");
+  const jsKod = fs.existsSync(jsVag) ? fs.readFileSync(jsVag, "utf8") : null;
+  if (jsKod) await kravJsRundtur(nya, jsKod);
+  else if (meta.schema) {
+    const fel = validera(meta.schema, nya);
+    if (fel) throw new FelMedStatus(400,
+      `New samples do not fit the frozen schema (extending must not break already-printed codes): ${fel}`);
+  }
+
+  const allaTolkade = [
+    ...gamlaFiler.map((f) => JSON.parse(fs.readFileSync(path.join(provDir, f), "utf8"))),
+    ...nya,
+  ];
+  const transformerade = [];
+  for (const t of allaTolkade) transformerade.push(await transformera(t, meta, jsKod));
+
+  kravKvot(transformerade.reduce((s, b) => s + b.length, 0));
+  nya.forEach((t, i) =>
+    fs.writeFileSync(path.join(provDir, `prov-${gamlaFiler.length + i + 1}.json`), JSON.stringify(t)));
+
+  const nyVersion = meta.ordbokVersion + 1;
+  const ordbokVag = await byggOrdbok(dir, meta.kodek, transformerade, nyVersion);
+
+  meta.ordbokVersion = nyVersion;
+  meta.antalProver = allaTolkade.length;
+  meta.snittPayload = await snittPayload(transformerade, meta.kodek, ordbokVag);
+  fs.writeFileSync(path.join(dir, "meta.json"), JSON.stringify(meta, null, 2));
+  return { id, ...meta };
+}
+
+// Ordboksversion 1 heter ordbok.bin (ursprungsformatet, befintliga profiler
+// orörda); version N>1 heter ordbok-v<N>.bin. Versioner är OFÖRÄNDERLIGA —
+// brotlis bakåtreferenser räknas från datats start, så en växande ordbok
+// hade förskjutit avstånden och knäckt varje redan tryckt QR-kod.
+export function ordbokVagForVersion(id, version) {
+  const fil = version <= 1 ? "ordbok.bin" : `ordbok-v${version}.bin`;
+  const vag = path.join(PROFILER, id, fil);
+  if (!fs.existsSync(vag))
+    throw new FelMedStatus(404, `Profile ${id} has no dictionary version ${version}`);
+  return vag;
+}
+
+export function lasProfil(id) {
+  if (!/^[A-Z2-9]{6}$/.test(id)) throw new FelMedStatus(400, `Invalid profile id: ${id}`);
+  const dir = path.join(PROFILER, id);
+  let meta;
+  try { meta = JSON.parse(fs.readFileSync(path.join(dir, "meta.json"), "utf8")); }
+  catch { throw new FelMedStatus(404, `Profile ${id} does not exist`); }
+  meta.ordbokVersion = meta.ordbokVersion || 1;
+  const ordbokVag = fs.existsSync(path.join(dir, "ordbok.bin"))
+    ? ordbokVagForVersion(id, meta.ordbokVersion) : null;
+  const jsVag = path.join(dir, "kodek.mjs");
+  const jsKod = fs.existsSync(jsVag) ? fs.readFileSync(jsVag, "utf8") : null;
+  return { id, meta, ordbokVag, jsKod };
+}
+
+// Exportpaketet: konfigurations-JSON:en en fristående avläsare laddar ner.
+export function exportProfil(id) {
+  const { meta } = lasProfil(id);
+  const dir = path.join(PROFILER, id);
+  const ordbocker = [];
+  for (let v = 1; v <= meta.ordbokVersion; v++) {
+    const fil = v === 1 ? "ordbok.bin" : `ordbok-v${v}.bin`;
+    const vag = path.join(dir, fil);
+    if (fs.existsSync(vag))
+      ordbocker.push({ version: v, fil: `ordbok-v${v}.bin`, byte: fs.statSync(vag).size });
+  }
+  const jsVag = path.join(dir, "kodek.mjs");
+  return {
+    format: "hzqr-profil-1",
+    bas: BAS_URL,
+    id,
+    namn: meta.namn,
+    beskrivning: meta.beskrivning,
+    kodek: meta.kodek,
+    schema: meta.schema ?? null,
+    harJsKodek: !!meta.harJsKodek,
+    jsKodek: fs.existsSync(jsVag) ? fs.readFileSync(jsVag, "utf8") : null,
+    ordbokVersion: meta.ordbokVersion,
+    ordbocker,
+    skapad: meta.skapad,
+  };
+}
+
 // --------------------------------------------------------------------- länkar
 export function skapaLank(jsonText) {
   if (typeof jsonText !== "string" || Buffer.byteLength(jsonText) > MAX_LANK_BYTE)
-    throw new FelMedStatus(400, "Länkdata: max 64 KB");
+    throw new FelMedStatus(400, "Link data: max 64 KB");
   let data;
   try { data = JSON.parse(jsonText); }
-  catch (e) { throw new FelMedStatus(400, `Inte giltig JSON: ${e.message}`); }
+  catch (e) { throw new FelMedStatus(400, `Not valid JSON: ${e.message}`); }
   kravKvot(Buffer.byteLength(jsonText));
   const id = nyttId(8, PROFIL_ALFABET);
   fs.writeFileSync(path.join(LANKAR, `${id}.json`),
@@ -238,11 +348,11 @@ export function skapaLank(jsonText) {
 
 export function lasLank(id) {
   const ren = String(id).toUpperCase();
-  if (!/^[A-Z2-9]{8}$/.test(ren)) throw new FelMedStatus(404, "Ogiltigt länk-id");
+  if (!/^[A-Z2-9]{8}$/.test(ren)) throw new FelMedStatus(404, "Invalid link id");
   const vag = path.join(LANKAR, `${ren}.json`);
   let post;
   try { post = JSON.parse(fs.readFileSync(vag, "utf8")); }
-  catch { throw new FelMedStatus(404, `Länken ${ren} finns inte`); }
+  catch { throw new FelMedStatus(404, `Link ${ren} does not exist`); }
   post.traffar = (post.traffar || 0) + 1;
   try { fs.writeFileSync(vag, JSON.stringify(post)); } catch {}
   return post.data;
@@ -260,8 +370,8 @@ export function listaLankar() {
 
 export function taBortLank(id) {
   const ren = String(id).toUpperCase();
-  if (!/^[A-Z2-9]{8}$/.test(ren)) throw new FelMedStatus(400, "Ogiltigt länk-id");
+  if (!/^[A-Z2-9]{8}$/.test(ren)) throw new FelMedStatus(400, "Invalid link id");
   const vag = path.join(LANKAR, `${ren}.json`);
-  if (!fs.existsSync(vag)) throw new FelMedStatus(404, `Länken ${ren} finns inte`);
+  if (!fs.existsSync(vag)) throw new FelMedStatus(404, `Link ${ren} does not exist`);
   fs.rmSync(vag);
 }
