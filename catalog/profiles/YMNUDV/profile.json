@@ -1,91 +1,91 @@
 {
-  "format": "hzqr-profil-1",
-  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "YMNUDV",
-  "typ": "receipt-refund-sv",
-  "namn": "receipt-refund-sv",
-  "beskrivning": "Catalogue type receipt-refund-sv",
-  "kodek": "B",
+  "type": "receipt-refund-sv",
+  "name": "receipt-refund-sv",
+  "description": "Catalogue type receipt-refund-sv",
+  "codec": "B",
   "schema": {
-    "falt": [
+    "fields": [
       {
-        "namn": "receiptNumber",
-        "typ": "monster",
-        "monster": "KV-{tal}"
+        "name": "receiptNumber",
+        "type": "pattern",
+        "pattern": "KV-{n}"
       },
       {
-        "namn": "type",
-        "typ": "enum",
-        "tabell": [
+        "name": "type",
+        "type": "enum",
+        "table": [
           "receipt-refund-sv"
         ]
       },
       {
-        "namn": "merchant",
-        "typ": "objekt",
-        "falt": [
+        "name": "merchant",
+        "type": "object",
+        "fields": [
           {
-            "namn": "name",
-            "typ": "str"
+            "name": "name",
+            "type": "string"
           },
           {
-            "namn": "orgNumber",
-            "typ": "enum",
-            "tabell": [
+            "name": "orgNumber",
+            "type": "enum",
+            "table": [
               "556677-8899"
             ]
           },
           {
-            "namn": "address",
-            "typ": "str"
+            "name": "address",
+            "type": "string"
           },
           {
-            "namn": "city",
-            "typ": "str"
+            "name": "city",
+            "type": "string"
           }
         ]
       },
       {
-        "namn": "soldAt",
-        "typ": "datumMin"
+        "name": "soldAt",
+        "type": "datetimeMin"
       },
       {
-        "namn": "cashier",
-        "typ": "str"
+        "name": "cashier",
+        "type": "string"
       },
       {
-        "namn": "vatSummary",
-        "typ": "lista",
-        "falt": [
+        "name": "vatSummary",
+        "type": "array",
+        "fields": [
           {
-            "namn": "rate",
-            "typ": "int"
+            "name": "rate",
+            "type": "int"
           },
           {
-            "namn": "vatSek",
-            "typ": "decimal2"
+            "name": "vatSek",
+            "type": "decimal2"
           }
         ]
       },
       {
-        "namn": "lang",
-        "typ": "enum",
-        "tabell": [
+        "name": "lang",
+        "type": "enum",
+        "table": [
           "sv"
         ]
       },
       {
-        "namn": "lines",
-        "typ": "lista",
-        "falt": [
+        "name": "lines",
+        "type": "array",
+        "fields": [
           {
-            "namn": "line",
-            "typ": "int"
+            "name": "line",
+            "type": "int"
           },
           {
-            "namn": "article",
-            "typ": "enum",
-            "tabell": [
+            "name": "article",
+            "type": "enum",
+            "table": [
               "Alvedon",
               "Bensin 95",
               "Bröd",
@@ -96,40 +96,40 @@
             ]
           },
           {
-            "namn": "quantity",
-            "typ": "int"
+            "name": "quantity",
+            "type": "int"
           },
           {
-            "namn": "unitPriceSek",
-            "typ": "decimal2"
+            "name": "unitPriceSek",
+            "type": "decimal2"
           },
           {
-            "namn": "vatRate",
-            "typ": "int"
+            "name": "vatRate",
+            "type": "int"
           },
           {
-            "namn": "discountSek",
-            "typ": "decimal2"
+            "name": "discountSek",
+            "type": "decimal2"
           }
         ]
       }
     ]
   },
-  "harJsKodek": false,
-  "jsKodek": null,
-  "ordbokVersion": 1,
-  "ordbocker": [
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "dictionaries": [
     {
       "version": 1,
-      "fil": "ordbok-v1.bin",
-      "byte": 3336
+      "file": "dict-v1.bin",
+      "bytes": 3336
     }
   ],
-  "matt": {
-    "halletByte": 1845,
-    "kanonByte": 269,
-    "utanOrdbokByte": 580,
-    "originalByte": 2564
+  "measured": {
+    "heldOutBytes": 1845,
+    "canonicalBytes": 269,
+    "withoutDictBytes": 580,
+    "originalBytes": 2564
   },
-  "skapad": "2026-11-27"
+  "created": "2026-11-27"
 }

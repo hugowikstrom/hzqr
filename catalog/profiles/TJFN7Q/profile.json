@@ -1,55 +1,55 @@
 {
-  "format": "hzqr-profil-1",
-  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "TJFN7Q",
-  "typ": "product-accessories-fr",
-  "namn": "product-accessories-fr",
-  "beskrivning": "Catalogue type product-accessories-fr",
-  "kodek": "B",
+  "type": "product-accessories-fr",
+  "name": "product-accessories-fr",
+  "description": "Catalogue type product-accessories-fr",
+  "codec": "B",
   "schema": {
-    "falt": [
+    "fields": [
       {
-        "namn": "sku",
-        "typ": "monster",
-        "monster": "ART-{tal}"
+        "name": "sku",
+        "type": "pattern",
+        "pattern": "ART-{n}"
       },
       {
-        "namn": "name",
-        "typ": "str"
+        "name": "name",
+        "type": "string"
       },
       {
-        "namn": "section",
-        "typ": "enum",
-        "tabell": [
+        "name": "section",
+        "type": "enum",
+        "table": [
           "accessories"
         ]
       },
       {
-        "namn": "updated",
-        "typ": "str"
+        "name": "updated",
+        "type": "string"
       },
       {
-        "namn": "type",
-        "typ": "enum",
-        "tabell": [
+        "name": "type",
+        "type": "enum",
+        "table": [
           "product-accessories-fr"
         ]
       },
       {
-        "namn": "lang",
-        "typ": "enum",
-        "tabell": [
+        "name": "lang",
+        "type": "enum",
+        "table": [
           "fr"
         ]
       },
       {
-        "namn": "entries",
-        "typ": "lista",
-        "falt": [
+        "name": "entries",
+        "type": "array",
+        "fields": [
           {
-            "namn": "key",
-            "typ": "enum",
-            "tabell": [
+            "name": "key",
+            "type": "enum",
+            "table": [
               "capacité",
               "dimensions",
               "garantie",
@@ -60,40 +60,40 @@
             ]
           },
           {
-            "namn": "label",
-            "typ": "str"
+            "name": "label",
+            "type": "string"
           },
           {
-            "namn": "value",
-            "typ": "str"
+            "name": "value",
+            "type": "string"
           },
           {
-            "namn": "detail",
-            "typ": "str"
+            "name": "detail",
+            "type": "string"
           },
           {
-            "namn": "sortOrder",
-            "typ": "int"
+            "name": "sortOrder",
+            "type": "int"
           }
         ]
       }
     ]
   },
-  "harJsKodek": false,
-  "jsKodek": null,
-  "ordbokVersion": 1,
-  "ordbocker": [
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "dictionaries": [
     {
       "version": 1,
-      "fil": "ordbok-v1.bin",
-      "byte": 6926
+      "file": "dict-v1.bin",
+      "bytes": 6926
     }
   ],
-  "matt": {
-    "halletByte": 2545,
-    "kanonByte": 360,
-    "utanOrdbokByte": 657,
-    "originalByte": 2719
+  "measured": {
+    "heldOutBytes": 2545,
+    "canonicalBytes": 360,
+    "withoutDictBytes": 657,
+    "originalBytes": 2719
   },
-  "skapad": "2026-11-27"
+  "created": "2026-11-27"
 }

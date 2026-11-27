@@ -1,27 +1,27 @@
 {
-  "format": "hzqr-profil-1",
-  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "6EEMWN",
-  "typ": "menu-buffet-de",
-  "namn": "menu-buffet-de",
-  "beskrivning": "Catalogue type menu-buffet-de",
-  "kodek": "B",
+  "type": "menu-buffet-de",
+  "name": "menu-buffet-de",
+  "description": "Catalogue type menu-buffet-de",
+  "codec": "B",
   "schema": null,
-  "harJsKodek": false,
-  "jsKodek": null,
-  "ordbokVersion": 1,
-  "ordbocker": [
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "dictionaries": [
     {
       "version": 1,
-      "fil": "ordbok-v1.bin",
-      "byte": 15713
+      "file": "dict-v1.bin",
+      "bytes": 15713
     }
   ],
-  "matt": {
-    "halletByte": 3506,
-    "kanonByte": 466,
-    "utanOrdbokByte": 848,
-    "originalByte": 2973
+  "measured": {
+    "heldOutBytes": 3506,
+    "canonicalBytes": 466,
+    "withoutDictBytes": 848,
+    "originalBytes": 2973
   },
-  "skapad": "2026-11-27"
+  "created": "2026-11-27"
 }

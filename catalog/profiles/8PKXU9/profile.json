@@ -1,59 +1,59 @@
 {
-  "format": "hzqr-profil-1",
-  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "8PKXU9",
-  "typ": "inventory-serial-sv",
-  "namn": "inventory-serial-sv",
-  "beskrivning": "Catalogue type inventory-serial-sv",
-  "kodek": "B",
+  "type": "inventory-serial-sv",
+  "name": "inventory-serial-sv",
+  "description": "Catalogue type inventory-serial-sv",
+  "codec": "B",
   "schema": {
-    "falt": [
+    "fields": [
       {
-        "namn": "warehouse",
-        "typ": "str"
+        "name": "warehouse",
+        "type": "string"
       },
       {
-        "namn": "view",
-        "typ": "enum",
-        "tabell": [
+        "name": "view",
+        "type": "enum",
+        "table": [
           "serial"
         ]
       },
       {
-        "namn": "countedAt",
-        "typ": "datumMin"
+        "name": "countedAt",
+        "type": "datetimeMin"
       },
       {
-        "namn": "countedBy",
-        "typ": "str"
+        "name": "countedBy",
+        "type": "string"
       },
       {
-        "namn": "type",
-        "typ": "enum",
-        "tabell": [
+        "name": "type",
+        "type": "enum",
+        "table": [
           "inventory-serial-sv"
         ]
       },
       {
-        "namn": "lang",
-        "typ": "enum",
-        "tabell": [
+        "name": "lang",
+        "type": "enum",
+        "table": [
           "sv"
         ]
       },
       {
-        "namn": "items",
-        "typ": "lista",
-        "falt": [
+        "name": "items",
+        "type": "array",
+        "fields": [
           {
-            "namn": "sku",
-            "typ": "monster",
-            "monster": "SKU-{tal}"
+            "name": "sku",
+            "type": "pattern",
+            "pattern": "SKU-{n}"
           },
           {
-            "namn": "name",
-            "typ": "enum",
-            "tabell": [
+            "name": "name",
+            "type": "enum",
+            "table": [
               "Band",
               "Bricka",
               "Hake",
@@ -64,40 +64,40 @@
             ]
           },
           {
-            "namn": "shelf",
-            "typ": "str"
+            "name": "shelf",
+            "type": "string"
           },
           {
-            "namn": "quantity",
-            "typ": "int"
+            "name": "quantity",
+            "type": "int"
           },
           {
-            "namn": "unitCostSek",
-            "typ": "decimal2"
+            "name": "unitCostSek",
+            "type": "decimal2"
           },
           {
-            "namn": "batch",
-            "typ": "str"
+            "name": "batch",
+            "type": "string"
           }
         ]
       }
     ]
   },
-  "harJsKodek": false,
-  "jsKodek": null,
-  "ordbokVersion": 1,
-  "ordbocker": [
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "dictionaries": [
     {
       "version": 1,
-      "fil": "ordbok-v1.bin",
-      "byte": 4579
+      "file": "dict-v1.bin",
+      "bytes": 4579
     }
   ],
-  "matt": {
-    "halletByte": 2055,
-    "kanonByte": 300,
-    "utanOrdbokByte": 526,
-    "originalByte": 2654
+  "measured": {
+    "heldOutBytes": 2055,
+    "canonicalBytes": 300,
+    "withoutDictBytes": 526,
+    "originalBytes": 2654
   },
-  "skapad": "2026-11-27"
+  "created": "2026-11-27"
 }

@@ -1,61 +1,61 @@
 {
-  "format": "hzqr-profil-1",
-  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "6ND6NM",
-  "typ": "log-application-fr",
-  "namn": "log-application-fr",
-  "beskrivning": "Catalogue type log-application-fr",
-  "kodek": "B",
+  "type": "log-application-fr",
+  "name": "log-application-fr",
+  "description": "Catalogue type log-application-fr",
+  "codec": "B",
   "schema": {
-    "falt": [
+    "fields": [
       {
-        "namn": "source",
-        "typ": "enum",
-        "tabell": [
+        "name": "source",
+        "type": "enum",
+        "table": [
           "application"
         ]
       },
       {
-        "namn": "host",
-        "typ": "enum",
-        "tabell": [
+        "name": "host",
+        "type": "enum",
+        "table": [
           "node-01"
         ]
       },
       {
-        "namn": "from",
-        "typ": "datumMin"
+        "name": "from",
+        "type": "datetimeMin"
       },
       {
-        "namn": "to",
-        "typ": "datumMin"
+        "name": "to",
+        "type": "datetimeMin"
       },
       {
-        "namn": "type",
-        "typ": "enum",
-        "tabell": [
+        "name": "type",
+        "type": "enum",
+        "table": [
           "log-application-fr"
         ]
       },
       {
-        "namn": "lang",
-        "typ": "enum",
-        "tabell": [
+        "name": "lang",
+        "type": "enum",
+        "table": [
           "fr"
         ]
       },
       {
-        "namn": "entries",
-        "typ": "lista",
-        "falt": [
+        "name": "entries",
+        "type": "array",
+        "fields": [
           {
-            "namn": "ts",
-            "typ": "datumMin"
+            "name": "ts",
+            "type": "datetimeMin"
           },
           {
-            "namn": "level",
-            "typ": "enum",
-            "tabell": [
+            "name": "level",
+            "type": "enum",
+            "table": [
               "DEBUG",
               "ERROR",
               "INFO",
@@ -63,9 +63,9 @@
             ]
           },
           {
-            "namn": "event",
-            "typ": "enum",
-            "tabell": [
+            "name": "event",
+            "type": "enum",
+            "table": [
               "avertissement",
               "connexion",
               "erreur",
@@ -75,40 +75,40 @@
             ]
           },
           {
-            "namn": "actor",
-            "typ": "str"
+            "name": "actor",
+            "type": "string"
           },
           {
-            "namn": "message",
-            "typ": "str"
+            "name": "message",
+            "type": "string"
           },
           {
-            "namn": "durationMs",
-            "typ": "int"
+            "name": "durationMs",
+            "type": "int"
           },
           {
-            "namn": "correlationId",
-            "typ": "str"
+            "name": "correlationId",
+            "type": "string"
           }
         ]
       }
     ]
   },
-  "harJsKodek": false,
-  "jsKodek": null,
-  "ordbokVersion": 1,
-  "ordbocker": [
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "dictionaries": [
     {
       "version": 1,
-      "fil": "ordbok-v1.bin",
-      "byte": 8380
+      "file": "dict-v1.bin",
+      "bytes": 8380
     }
   ],
-  "matt": {
-    "halletByte": 4173,
-    "kanonByte": 552,
-    "utanOrdbokByte": 980,
-    "originalByte": 3185
+  "measured": {
+    "heldOutBytes": 4173,
+    "canonicalBytes": 552,
+    "withoutDictBytes": 980,
+    "originalBytes": 3185
   },
-  "skapad": "2026-11-27"
+  "created": "2026-11-27"
 }

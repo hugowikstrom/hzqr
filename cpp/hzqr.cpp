@@ -253,8 +253,8 @@ static bytes decompress_with(char codec, const bytes& in, const bytes* dict) {
 }
 
 // ----------------------------------------------------------- schema engine
-// Mirrors server/schema.mjs exactly. Field types: konst, int, tal, str, bool,
-// enum, datumMin, decimal2, monster, objekt, lista. A missing field encodes
+// Mirrors server/schema.mjs exactly. Field types: const, int, number, string,
+// bool, enum, datetimeMin, decimal2, pattern, object, array. A missing field encodes
 // as null and decodes to null. Constants are verified on encode: a mismatch
 // is an error, never a silent rewrite.
 
@@ -294,20 +294,20 @@ static std::string minutes_to_iso(int64_t minutes) {
 
 static json encode_value(const json& v, const json& f) {
   if (v.is_null()) return nullptr;
-  const std::string typ = f.at("typ");
-  if (typ == "int" || typ == "tal" || typ == "str") return v;
+  const std::string typ = f.at("type");
+  if (typ == "int" || typ == "number" || typ == "string") return v;
   if (typ == "bool") return v.get<bool>() ? 1 : 0;
   if (typ == "enum") {
-    const auto& tab = f.at("tabell");
+    const auto& tab = f.at("table");
     for (size_t i = 0; i < tab.size(); i++) if (tab[i] == v) return (int64_t)i;
     return v; // unseen value: transmitted as a string, decoder passes it through
   }
-  if (typ == "datumMin") return parse_iso_minutes(v.get<std::string>());
+  if (typ == "datetimeMin") return parse_iso_minutes(v.get<std::string>());
   if (typ == "decimal2") return (int64_t)llround(v.get<double>() * 100.0);
-  if (typ == "monster") {
-    const std::string pat = f.at("monster");
-    auto brace = pat.find("{tal}");
-    std::string pre = pat.substr(0, brace), suf = pat.substr(brace + 5);
+  if (typ == "pattern") {
+    const std::string pat = f.at("pattern");
+    auto brace = pat.find("{n}");
+    std::string pre = pat.substr(0, brace), suf = pat.substr(brace + 3);
     const std::string s = v.get<std::string>();
     // No match: transmit the whole string. A pattern inferred from a few
     // samples must never make a profile unusable for real data.
@@ -319,10 +319,10 @@ static json encode_value(const json& v, const json& f) {
     if (mid.empty() || mid.find_first_not_of("0123456789") != std::string::npos) return s;
     return (int64_t)std::stoll(mid);
   }
-  if (typ == "objekt") return encode_object(v, f.at("falt"));
-  if (typ == "lista") {
+  if (typ == "object") return encode_object(v, f.at("fields"));
+  if (typ == "array") {
     json out = json::array();
-    for (const auto& p : v) out.push_back(encode_object(p, f.at("falt")));
+    for (const auto& p : v) out.push_back(encode_object(p, f.at("fields")));
     return out;
   }
   throw std::runtime_error("unknown field type: " + typ);
@@ -331,44 +331,44 @@ static json encode_value(const json& v, const json& f) {
 static json encode_object(const json& obj, const json& falt) {
   if (!obj.is_object()) throw std::runtime_error("expected an object");
   for (const auto& f : falt)
-    if (f.at("typ") == "konst") {
-      const std::string namn = f.at("namn");
-      json have = obj.contains(namn) ? obj.at(namn) : json(nullptr);
-      if (have != f.at("varde"))
-        throw std::runtime_error(namn + ": value " + have.dump() +
-          " differs from the schema constant " + f.at("varde").dump());
+    if (f.at("type") == "const") {
+      const std::string name = f.at("name");
+      json have = obj.contains(name) ? obj.at(name) : json(nullptr);
+      if (have != f.at("value"))
+        throw std::runtime_error(name + ": value " + have.dump() +
+          " differs from the schema constant " + f.at("value").dump());
     }
   json out = json::array();
   for (const auto& f : falt) {
-    if (f.at("typ") == "konst") continue;
-    const std::string namn = f.at("namn");
-    out.push_back(encode_value(obj.contains(namn) ? obj.at(namn) : json(nullptr), f));
+    if (f.at("type") == "const") continue;
+    const std::string name = f.at("name");
+    out.push_back(encode_value(obj.contains(name) ? obj.at(name) : json(nullptr), f));
   }
   return out;
 }
 
 static json decode_value(const json& v, const json& f) {
   if (v.is_null()) return nullptr;
-  const std::string typ = f.at("typ");
-  if (typ == "int" || typ == "tal" || typ == "str") return v;
+  const std::string typ = f.at("type");
+  if (typ == "int" || typ == "number" || typ == "string") return v;
   if (typ == "bool") return v.get<int64_t>() == 1;
-  if (typ == "enum") return v.is_number() ? f.at("tabell").at(v.get<size_t>()) : v;
-  if (typ == "datumMin") return minutes_to_iso(v.get<int64_t>());
+  if (typ == "enum") return v.is_number() ? f.at("table").at(v.get<size_t>()) : v;
+  if (typ == "datetimeMin") return minutes_to_iso(v.get<int64_t>());
   if (typ == "decimal2") {
     int64_t n = v.get<int64_t>();
     if (n % 100 == 0) return n / 100;        // keep integers integral in output
     return (double)n / 100.0;
   }
-  if (typ == "monster") {
+  if (typ == "pattern") {
     if (!v.is_number()) return v;
-    const std::string pat = f.at("monster");
-    auto brace = pat.find("{tal}");
-    return pat.substr(0, brace) + std::to_string(v.get<int64_t>()) + pat.substr(brace + 5);
+    const std::string pat = f.at("pattern");
+    auto brace = pat.find("{n}");
+    return pat.substr(0, brace) + std::to_string(v.get<int64_t>()) + pat.substr(brace + 3);
   }
-  if (typ == "objekt") return decode_object(v, f.at("falt"));
-  if (typ == "lista") {
+  if (typ == "object") return decode_object(v, f.at("fields"));
+  if (typ == "array") {
     json out = json::array();
-    for (const auto& p : v) out.push_back(decode_object(p, f.at("falt")));
+    for (const auto& p : v) out.push_back(decode_object(p, f.at("fields")));
     return out;
   }
   throw std::runtime_error("unknown field type: " + typ);
@@ -378,9 +378,9 @@ static json decode_object(const json& tuple, const json& falt) {
   json out = json::object();
   size_t i = 0;
   for (const auto& f : falt) {
-    const std::string namn = f.at("namn");
-    if (f.at("typ") == "konst") { out[namn] = f.at("varde"); continue; }
-    out[namn] = decode_value(tuple.at(i++), f);
+    const std::string name = f.at("name");
+    if (f.at("type") == "const") { out[name] = f.at("value"); continue; }
+    out[name] = decode_value(tuple.at(i++), f);
   }
   return out;
 }
@@ -399,13 +399,13 @@ static Profile load_profile(const std::string& path, bool offline) {
   if (!raw) die("cannot read profile config: " + path + " (run: hzqr-cli fetch -i <ID>)");
   Profile p;
   p.config = json::parse(raw->begin(), raw->end());
-  if (p.config.value("format", "") != "hzqr-profil-1")
-    die("not an hzqr profile config (expected format \"hzqr-profil-1\")");
+  if (p.config.value("format", "") != "hzqr-profile-1")
+    die("not an hzqr profile config (expected format \"hzqr-profile-1\")");
   p.config_dir = dir_of(path);
   p.id = p.config.at("id");
-  p.codec = p.config.at("kodek").get<std::string>()[0];
+  p.codec = p.config.at("codec").get<std::string>()[0];
   p.offline = offline;
-  if (p.config.value("harJsKodek", false))
+  if (p.config.value("hasJsCodec", false))
     die("profile " + p.id + " uses a custom JS codec — not supported by the C++ CLI");
   return p;
 }
@@ -459,8 +459,8 @@ static std::string config_url(const std::string& base, const std::string& id) {
 
 static std::string dict_url(const std::string& base, const std::string& id, int v) {
   return is_catalogue(base)
-      ? base + "/" + id + "/ordbok-v" + std::to_string(v) + ".bin"
-      : base + "/api/profiler/" + id + "/ordbok/" + std::to_string(v);
+      ? base + "/" + id + "/dict-v" + std::to_string(v) + ".bin"
+      : base + "/api/profiler/" + id + "/dict/" + std::to_string(v);
 }
 
 static void fetch_url(const std::string& url, const std::string& dest) {
@@ -472,10 +472,10 @@ static void fetch_url(const std::string& url, const std::string& dest) {
 // URL and we are online. Version files sit next to the config as
 // ordbok-v<V>.bin (the server names them the same way in its export).
 static bytes load_dictionary(Profile& p, int version) {
-  std::string path = p.config_dir + "/ordbok-v" + std::to_string(version) + ".bin";
+  std::string path = p.config_dir + "/dict-v" + std::to_string(version) + ".bin";
   auto d = read_file(path);
   if (!d) {
-    const std::string bas = p.config.value("bas", "");
+    const std::string bas = p.config.value("base", "");
     if (p.offline || bas.empty())
       die("dictionary version " + std::to_string(version) + " for profile " + p.id +
           " is missing locally (" + path + ")" +
@@ -525,12 +525,12 @@ static int cmd_fetch(const std::string& id, const std::string& bas, const std::s
   // Record the base URL we actually fetched from, so later on-demand
   // dictionary upgrades go to the same server (not the default one baked
   // into the export).
-  config["bas"] = bas;
+  config["base"] = bas;
   write_file(cfg, config.dump(2));
-  int versions = config.value("ordbokVersion", 1);
+  int versions = config.value("dictVersion", 1);
   for (int v = 1; v <= versions; v++)
-    fetch_url(dict_url(bas, id, v), dir + "/ordbok-v" + std::to_string(v) + ".bin");
-  std::cerr << "hzqr-cli: fetched profile " << id << " (" << config.value("namn", "")
+    fetch_url(dict_url(bas, id, v), dir + "/dict-v" + std::to_string(v) + ".bin");
+  std::cerr << "hzqr-cli: fetched profile " << id << " (" << config.value("name", "")
             << "), dictionary versions 1-" << versions << " -> " << dir << "\n";
   std::cout << cfg << "\n";
   return 0;
@@ -569,7 +569,7 @@ static int cmd_decode(Profile* profile, std::string payload) {
       bytes out = decompress_with(m[1].str()[0], base45_decode(m[4]), &dict);
       json packed = json::parse(out.begin(), out.end());
       const json& schema = profile->config.at("schema");
-      json result = schema.is_null() ? packed : decode_object(packed, schema.at("falt"));
+      json result = schema.is_null() ? packed : decode_object(packed, schema.at("fields"));
       std::cout << result.dump(2) << "\n";
       return 0;
     }
@@ -618,9 +618,9 @@ static int cmd_encode(Profile* profile, char packed_codec) {
     return 0;
   }
   const json& schema = profile->config.at("schema");
-  json tuple = schema.is_null() ? data : encode_object(data, schema.at("falt"));
+  json tuple = schema.is_null() ? data : encode_object(data, schema.at("fields"));
   std::string ser = tuple.dump();
-  int version = profile->config.value("ordbokVersion", 1);
+  int version = profile->config.value("dictVersion", 1);
   bytes dict = load_dictionary(*profile, version);
   bytes packed = compress_with(profile->codec, bytes(ser.begin(), ser.end()), &dict);
   std::cout << "HZ1:R" << profile->codec << profile->id

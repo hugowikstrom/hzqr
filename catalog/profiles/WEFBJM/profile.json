@@ -1,27 +1,27 @@
 {
-  "format": "hzqr-profil-1",
-  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "WEFBJM",
-  "typ": "form-registration-fr",
-  "namn": "form-registration-fr",
-  "beskrivning": "Catalogue type form-registration-fr",
-  "kodek": "B",
+  "type": "form-registration-fr",
+  "name": "form-registration-fr",
+  "description": "Catalogue type form-registration-fr",
+  "codec": "B",
   "schema": null,
-  "harJsKodek": false,
-  "jsKodek": null,
-  "ordbokVersion": 1,
-  "ordbocker": [
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "dictionaries": [
     {
       "version": 1,
-      "fil": "ordbok-v1.bin",
-      "byte": 14044
+      "file": "dict-v1.bin",
+      "bytes": 14044
     }
   ],
-  "matt": {
-    "halletByte": 2494,
-    "kanonByte": 363,
-    "utanOrdbokByte": 638,
-    "originalByte": 2614
+  "measured": {
+    "heldOutBytes": 2494,
+    "canonicalBytes": 363,
+    "withoutDictBytes": 638,
+    "originalBytes": 2614
   },
-  "skapad": "2026-11-27"
+  "created": "2026-11-27"
 }

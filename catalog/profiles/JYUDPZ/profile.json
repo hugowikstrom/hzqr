@@ -1,27 +1,27 @@
 {
-  "format": "hzqr-profil-1",
-  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "JYUDPZ",
-  "typ": "inventory-movement-es",
-  "namn": "inventory-movement-es",
-  "beskrivning": "Catalogue type inventory-movement-es",
-  "kodek": "B",
+  "type": "inventory-movement-es",
+  "name": "inventory-movement-es",
+  "description": "Catalogue type inventory-movement-es",
+  "codec": "B",
   "schema": null,
-  "harJsKodek": false,
-  "jsKodek": null,
-  "ordbokVersion": 1,
-  "ordbocker": [
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "dictionaries": [
     {
       "version": 1,
-      "fil": "ordbok-v1.bin",
-      "byte": 14067
+      "file": "dict-v1.bin",
+      "bytes": 14067
     }
   ],
-  "matt": {
-    "halletByte": 2461,
-    "kanonByte": 337,
-    "utanOrdbokByte": 549,
-    "originalByte": 2673
+  "measured": {
+    "heldOutBytes": 2461,
+    "canonicalBytes": 337,
+    "withoutDictBytes": 549,
+    "originalBytes": 2673
   },
-  "skapad": "2026-11-27"
+  "created": "2026-11-27"
 }

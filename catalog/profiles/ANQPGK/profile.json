@@ -1,81 +1,81 @@
 {
-  "format": "hzqr-profil-1",
-  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "ANQPGK",
-  "typ": "ticket-concert-sv",
-  "namn": "ticket-concert-sv",
-  "beskrivning": "Catalogue type ticket-concert-sv",
-  "kodek": "B",
+  "type": "ticket-concert-sv",
+  "name": "ticket-concert-sv",
+  "description": "Catalogue type ticket-concert-sv",
+  "codec": "B",
   "schema": {
-    "falt": [
+    "fields": [
       {
-        "namn": "ticketId",
-        "typ": "monster",
-        "monster": "TKT-{tal}"
+        "name": "ticketId",
+        "type": "pattern",
+        "pattern": "TKT-{n}"
       },
       {
-        "namn": "kind",
-        "typ": "enum",
-        "tabell": [
+        "name": "kind",
+        "type": "enum",
+        "table": [
           "concert"
         ]
       },
       {
-        "namn": "holder",
-        "typ": "objekt",
-        "falt": [
+        "name": "holder",
+        "type": "object",
+        "fields": [
           {
-            "namn": "name",
-            "typ": "str"
+            "name": "name",
+            "type": "string"
           },
           {
-            "namn": "birthYear",
-            "typ": "int"
+            "name": "birthYear",
+            "type": "int"
           }
         ]
       },
       {
-        "namn": "issued",
-        "typ": "datumMin"
+        "name": "issued",
+        "type": "datetimeMin"
       },
       {
-        "namn": "validUntil",
-        "typ": "datumMin"
+        "name": "validUntil",
+        "type": "datetimeMin"
       },
       {
-        "namn": "priceSek",
-        "typ": "decimal2"
+        "name": "priceSek",
+        "type": "decimal2"
       },
       {
-        "namn": "transferable",
-        "typ": "bool"
+        "name": "transferable",
+        "type": "bool"
       },
       {
-        "namn": "type",
-        "typ": "enum",
-        "tabell": [
+        "name": "type",
+        "type": "enum",
+        "table": [
           "ticket-concert-sv"
         ]
       },
       {
-        "namn": "lang",
-        "typ": "enum",
-        "tabell": [
+        "name": "lang",
+        "type": "enum",
+        "table": [
           "sv"
         ]
       },
       {
-        "namn": "segments",
-        "typ": "lista",
-        "falt": [
+        "name": "segments",
+        "type": "array",
+        "fields": [
           {
-            "namn": "leg",
-            "typ": "int"
+            "name": "leg",
+            "type": "int"
           },
           {
-            "namn": "from",
-            "typ": "enum",
-            "tabell": [
+            "name": "from",
+            "type": "enum",
+            "table": [
               "Härnösand",
               "Kramfors",
               "Luleå",
@@ -89,9 +89,9 @@
             ]
           },
           {
-            "namn": "to",
-            "typ": "enum",
-            "tabell": [
+            "name": "to",
+            "type": "enum",
+            "table": [
               "Härnösand",
               "Kramfors",
               "Luleå",
@@ -105,21 +105,21 @@
             ]
           },
           {
-            "namn": "departure",
-            "typ": "datumMin"
+            "name": "departure",
+            "type": "datetimeMin"
           },
           {
-            "namn": "arrival",
-            "typ": "datumMin"
+            "name": "arrival",
+            "type": "datetimeMin"
           },
           {
-            "namn": "seat",
-            "typ": "str"
+            "name": "seat",
+            "type": "string"
           },
           {
-            "namn": "label",
-            "typ": "enum",
-            "tabell": [
+            "name": "label",
+            "type": "enum",
+            "table": [
               "Ankomst",
               "Avgång",
               "Ombordstigning",
@@ -129,9 +129,9 @@
             ]
           },
           {
-            "namn": "gate",
-            "typ": "enum",
-            "tabell": [
+            "name": "gate",
+            "type": "enum",
+            "table": [
               "A",
               "B",
               "C"
@@ -141,21 +141,21 @@
       }
     ]
   },
-  "harJsKodek": false,
-  "jsKodek": null,
-  "ordbokVersion": 1,
-  "ordbocker": [
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "dictionaries": [
     {
       "version": 1,
-      "fil": "ordbok-v1.bin",
-      "byte": 3658
+      "file": "dict-v1.bin",
+      "bytes": 3658
     }
   ],
-  "matt": {
-    "halletByte": 1973,
-    "kanonByte": 264,
-    "utanOrdbokByte": 686,
-    "originalByte": 2766
+  "measured": {
+    "heldOutBytes": 1973,
+    "canonicalBytes": 264,
+    "withoutDictBytes": 686,
+    "originalBytes": 2766
   },
-  "skapad": "2026-11-27"
+  "created": "2026-11-27"
 }

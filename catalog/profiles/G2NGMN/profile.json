@@ -1,117 +1,117 @@
 {
-  "format": "hzqr-profil-1",
-  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "G2NGMN",
-  "typ": "invoice-recurring-fr",
-  "namn": "invoice-recurring-fr",
-  "beskrivning": "Catalogue type invoice-recurring-fr",
-  "kodek": "B",
+  "type": "invoice-recurring-fr",
+  "name": "invoice-recurring-fr",
+  "description": "Catalogue type invoice-recurring-fr",
+  "codec": "B",
   "schema": {
-    "falt": [
+    "fields": [
       {
-        "namn": "invoiceNumber",
-        "typ": "str"
+        "name": "invoiceNumber",
+        "type": "string"
       },
       {
-        "namn": "kind",
-        "typ": "enum",
-        "tabell": [
+        "name": "kind",
+        "type": "enum",
+        "table": [
           "recurring"
         ]
       },
       {
-        "namn": "issued",
-        "typ": "str"
+        "name": "issued",
+        "type": "string"
       },
       {
-        "namn": "due",
-        "typ": "str"
+        "name": "due",
+        "type": "string"
       },
       {
-        "namn": "seller",
-        "typ": "objekt",
-        "falt": [
+        "name": "seller",
+        "type": "object",
+        "fields": [
           {
-            "namn": "name",
-            "typ": "str"
+            "name": "name",
+            "type": "string"
           },
           {
-            "namn": "orgNumber",
-            "typ": "enum",
-            "tabell": [
+            "name": "orgNumber",
+            "type": "enum",
+            "table": [
               "556677-8899"
             ]
           },
           {
-            "namn": "address",
-            "typ": "objekt",
-            "falt": [
+            "name": "address",
+            "type": "object",
+            "fields": [
               {
-                "namn": "street",
-                "typ": "str"
+                "name": "street",
+                "type": "string"
               },
               {
-                "namn": "city",
-                "typ": "str"
+                "name": "city",
+                "type": "string"
               }
             ]
           }
         ]
       },
       {
-        "namn": "buyer",
-        "typ": "objekt",
-        "falt": [
+        "name": "buyer",
+        "type": "object",
+        "fields": [
           {
-            "namn": "name",
-            "typ": "str"
+            "name": "name",
+            "type": "string"
           },
           {
-            "namn": "address",
-            "typ": "objekt",
-            "falt": [
+            "name": "address",
+            "type": "object",
+            "fields": [
               {
-                "namn": "street",
-                "typ": "str"
+                "name": "street",
+                "type": "string"
               },
               {
-                "namn": "city",
-                "typ": "str"
+                "name": "city",
+                "type": "string"
               }
             ]
           }
         ]
       },
       {
-        "namn": "paymentTermsDays",
-        "typ": "int"
+        "name": "paymentTermsDays",
+        "type": "int"
       },
       {
-        "namn": "type",
-        "typ": "enum",
-        "tabell": [
+        "name": "type",
+        "type": "enum",
+        "table": [
           "invoice-recurring-fr"
         ]
       },
       {
-        "namn": "lang",
-        "typ": "enum",
-        "tabell": [
+        "name": "lang",
+        "type": "enum",
+        "table": [
           "fr"
         ]
       },
       {
-        "namn": "lines",
-        "typ": "lista",
-        "falt": [
+        "name": "lines",
+        "type": "array",
+        "fields": [
           {
-            "namn": "line",
-            "typ": "int"
+            "name": "line",
+            "type": "int"
           },
           {
-            "namn": "description",
-            "typ": "enum",
-            "tabell": [
+            "name": "description",
+            "type": "enum",
+            "table": [
               "Assistance",
               "Formation",
               "Heures de conseil",
@@ -120,40 +120,40 @@
             ]
           },
           {
-            "namn": "quantity",
-            "typ": "int"
+            "name": "quantity",
+            "type": "int"
           },
           {
-            "namn": "unitPriceSek",
-            "typ": "decimal2"
+            "name": "unitPriceSek",
+            "type": "decimal2"
           },
           {
-            "namn": "vatRate",
-            "typ": "int"
+            "name": "vatRate",
+            "type": "int"
           },
           {
-            "namn": "accountCode",
-            "typ": "int"
+            "name": "accountCode",
+            "type": "int"
           }
         ]
       }
     ]
   },
-  "harJsKodek": false,
-  "jsKodek": null,
-  "ordbokVersion": 1,
-  "ordbocker": [
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "dictionaries": [
     {
       "version": 1,
-      "fil": "ordbok-v1.bin",
-      "byte": 3624
+      "file": "dict-v1.bin",
+      "bytes": 3624
     }
   ],
-  "matt": {
-    "halletByte": 1864,
-    "kanonByte": 248,
-    "utanOrdbokByte": 581,
-    "originalByte": 2735
+  "measured": {
+    "heldOutBytes": 1864,
+    "canonicalBytes": 248,
+    "withoutDictBytes": 581,
+    "originalBytes": 2735
   },
-  "skapad": "2026-11-27"
+  "created": "2026-11-27"
 }

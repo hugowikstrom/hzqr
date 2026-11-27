@@ -1,27 +1,27 @@
 {
-  "format": "hzqr-profil-1",
-  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "86NF3D",
-  "typ": "menu-takeaway-fr",
-  "namn": "menu-takeaway-fr",
-  "beskrivning": "Catalogue type menu-takeaway-fr",
-  "kodek": "B",
+  "type": "menu-takeaway-fr",
+  "name": "menu-takeaway-fr",
+  "description": "Catalogue type menu-takeaway-fr",
+  "codec": "B",
   "schema": null,
-  "harJsKodek": false,
-  "jsKodek": null,
-  "ordbokVersion": 1,
-  "ordbocker": [
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "dictionaries": [
     {
       "version": 1,
-      "fil": "ordbok-v1.bin",
-      "byte": 15958
+      "file": "dict-v1.bin",
+      "bytes": 15958
     }
   ],
-  "matt": {
-    "halletByte": 3449,
-    "kanonByte": 468,
-    "utanOrdbokByte": 858,
-    "originalByte": 2895
+  "measured": {
+    "heldOutBytes": 3449,
+    "canonicalBytes": 468,
+    "withoutDictBytes": 858,
+    "originalBytes": 2895
   },
-  "skapad": "2026-11-27"
+  "created": "2026-11-27"
 }

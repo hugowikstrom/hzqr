@@ -1,27 +1,27 @@
 {
-  "format": "hzqr-profil-1",
-  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "CDYKBZ",
-  "typ": "report-research-en",
-  "namn": "report-research-en",
-  "beskrivning": "Catalogue type report-research-en",
-  "kodek": "B",
+  "type": "report-research-en",
+  "name": "report-research-en",
+  "description": "Catalogue type report-research-en",
+  "codec": "B",
   "schema": null,
-  "harJsKodek": false,
-  "jsKodek": null,
-  "ordbokVersion": 1,
-  "ordbocker": [
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "dictionaries": [
     {
       "version": 1,
-      "fil": "ordbok-v1.bin",
-      "byte": 17677
+      "file": "dict-v1.bin",
+      "bytes": 17677
     }
   ],
-  "matt": {
-    "halletByte": 4491,
-    "kanonByte": 601,
-    "utanOrdbokByte": 839,
-    "originalByte": 3371
+  "measured": {
+    "heldOutBytes": 4491,
+    "canonicalBytes": 601,
+    "withoutDictBytes": 839,
+    "originalBytes": 3371
   },
-  "skapad": "2026-11-27"
+  "created": "2026-11-27"
 }

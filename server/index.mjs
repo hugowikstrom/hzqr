@@ -19,7 +19,7 @@
 
 import http from "node:http";
 import { spawn } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -42,6 +42,38 @@ const VARD = process.env.HZQR_VARD || "0.0.0.0";
 const FRAGMENTBAS = "HTTPS://HZQR.NATTVIKEN.COM/D#";
 const MAX_KROPP = 3 * 1024 * 1024;
 const ZSTD_MAGI = Buffer.from([0x28, 0xb5, 0x2f, 0xfd]);
+
+// ------------------------------------------------------------------ exempel
+// Tre uppsättningar: handskrivna testdokument som matchar katalogtyper, rå
+// verklighet hämtad från öppna API:er, och den kurerade exempelsamlingen.
+const EXEMPELKATALOGER = [
+  ["testdata", path.join(ROT, "testdata", "catalogue")],
+  ["real", path.join(ROT, "testdata", "wild")],
+  ["examples", path.join(ROT, "examples")],
+];
+
+function listaExempel() {
+  const ut = [];
+  for (const [grupp, dir] of EXEMPELKATALOGER) {
+    let filer = [];
+    try { filer = readdirSync(dir).filter((f) => f.endsWith(".json")).sort(); } catch { continue; }
+    for (const f of filer) {
+      try {
+        ut.push({ grupp, namn: f.replace(/\.json$/, ""),
+                  byte: statSync(path.join(dir, f)).size });
+      } catch {}
+    }
+  }
+  return ut;
+}
+
+function hittaExempel(namn) {
+  for (const [, dir] of EXEMPELKATALOGER) {
+    const f = path.join(dir, `${namn}.json`);
+    if (existsSync(f)) return f;
+  }
+  return null;
+}
 
 // -------------------------------------------------------------- qrencode
 function korQrencode(payload, argv) {
@@ -128,8 +160,8 @@ async function valjBastaProfil(objekt) {
     try {
       const { meta, ordbokVag, jsKod } = lasProfil(id);
       const buf = await transformera(objekt, meta, jsKod);
-      const n = (await packa(buf, meta.kodek, ordbokVag)).length;
-      if (!bast || n < bast.pressadByte) bast = { id, pressadByte: n, namn: meta.namn };
+      const n = (await packa(buf, meta.codec, ordbokVag)).length;
+      if (!bast || n < bast.pressadByte) bast = { id, pressadByte: n, namn: meta.name };
     } catch { /* profilen passar inte datat — nästa */ }
   }
   return bast && bast.pressadByte < utan ? bast : null;
@@ -157,13 +189,13 @@ async function byggPayload({ typ, objekt, text, kodek, profilId, lage }) {
       const buf = await transformera(objekt, meta, jsKod).catch((e) => {
         throw new FelMedStatus(400, `Profile ${id} does not fit this data: ${e.message}`);
       });
-      const pressad = await packa(buf, meta.kodek, ordbokVag);
+      const pressad = await packa(buf, meta.codec, ordbokVag);
       // Ordboksversionen bäddas in som .{V} — men bara när V > 1, så att
       // payloads mot ouppgraderade profiler ser ut exakt som före versioneringen.
-      const ver = meta.ordbokVersion > 1 ? `.${meta.ordbokVersion}` : "";
-      return { payload: `HZ1:R${meta.kodek}${id}${ver}:${base45Koda(pressad)}`,
+      const ver = meta.dictVersion > 1 ? `.${meta.dictVersion}` : "";
+      return { payload: `HZ1:R${meta.codec}${id}${ver}:${base45Koda(pressad)}`,
                pressadByte: pressad.length, profil: id,
-               ordbokVersion: meta.ordbokVersion };
+               ordbokVersion: meta.dictVersion };
     }
     case "lank": {
       const { id, url } = skapaLank(JSON.stringify(objekt));
@@ -195,7 +227,7 @@ async function tolkaPayload(ratt) {
       const ver = m[3] ? Number(m[3]) : 1;
       const ordbokVag = ordbokVagForVersion(m[2], ver);
       const buf = await packaUpp(base45Avkoda(m[4]), m[1], ordbokVag);
-      return { typ: "profil", profil: m[2], profilNamn: meta.namn, ordbokVersion: ver,
+      return { typ: "profil", profil: m[2], profilNamn: meta.name, ordbokVersion: ver,
                json: await transformeraTillbaka(buf, meta, jsKod) };
     }
     throw new FelMedStatus(400, "HZ1 payload with unknown type marker");
@@ -354,6 +386,17 @@ const server = http.createServer(async (req, res) => {
 
     if (req.method === "GET") {
       if (vag === "/api/halsa") return svaraJson(res, 200, { status: "ok" });
+      // Exempelfiler att prova med direkt i gränssnittet. Listan byggs ur
+      // katalogerna vid varje anrop — den är liten, och då slipper man en
+      // genererad manifestfil som glider isär från verkligheten.
+      if (vag === "/api/examples") return svaraJson(res, 200, listaExempel());
+      let me = vag.match(/^\/api\/examples\/([a-z0-9][\w.-]{0,80})$/i);
+      if (me) {
+        const fil = hittaExempel(me[1]);
+        if (!fil) throw new FelMedStatus(404, `No example named ${me[1]}`);
+        res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
+        return res.end(readFileSync(fil));
+      }
       if (vag === "/api/profiler") return svaraJson(res, 200, listaProfiler());
       let m = vag.match(/^\/api\/profiler\/([A-Z2-9]{6})$/);
       if (m) {
@@ -376,7 +419,7 @@ const server = http.createServer(async (req, res) => {
         const data = readFileSync(ordbokVagForVersion(m[1], Number(m[2])));
         res.writeHead(200, {
           "Content-Type": "application/octet-stream",
-          "Content-Disposition": `attachment; filename="ordbok-v${Number(m[2])}.bin"`,
+          "Content-Disposition": `attachment; filename="dict-v${Number(m[2])}.bin"`,
           "Cache-Control": "public, max-age=31536000, immutable",
         });
         return res.end(data);

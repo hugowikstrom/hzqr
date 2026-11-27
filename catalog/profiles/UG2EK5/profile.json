@@ -1,27 +1,27 @@
 {
-  "format": "hzqr-profil-1",
-  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "UG2EK5",
-  "typ": "form-booking-sv",
-  "namn": "form-booking-sv",
-  "beskrivning": "Catalogue type form-booking-sv",
-  "kodek": "B",
+  "type": "form-booking-sv",
+  "name": "form-booking-sv",
+  "description": "Catalogue type form-booking-sv",
+  "codec": "B",
   "schema": null,
-  "harJsKodek": false,
-  "jsKodek": null,
-  "ordbokVersion": 1,
-  "ordbocker": [
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "dictionaries": [
     {
       "version": 1,
-      "fil": "ordbok-v1.bin",
-      "byte": 13587
+      "file": "dict-v1.bin",
+      "bytes": 13587
     }
   ],
-  "matt": {
-    "halletByte": 2545,
-    "kanonByte": 370,
-    "utanOrdbokByte": 647,
-    "originalByte": 2587
+  "measured": {
+    "heldOutBytes": 2545,
+    "canonicalBytes": 370,
+    "withoutDictBytes": 647,
+    "originalBytes": 2587
   },
-  "skapad": "2026-11-27"
+  "created": "2026-11-27"
 }

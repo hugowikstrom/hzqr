@@ -1,27 +1,27 @@
 {
-  "format": "hzqr-profil-1",
-  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "2ZVEJA",
-  "typ": "contract-lease-de",
-  "namn": "contract-lease-de",
-  "beskrivning": "Catalogue type contract-lease-de",
-  "kodek": "B",
+  "type": "contract-lease-de",
+  "name": "contract-lease-de",
+  "description": "Catalogue type contract-lease-de",
+  "codec": "B",
   "schema": null,
-  "harJsKodek": false,
-  "jsKodek": null,
-  "ordbokVersion": 1,
-  "ordbocker": [
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "dictionaries": [
     {
       "version": 1,
-      "fil": "ordbok-v1.bin",
-      "byte": 19059
+      "file": "dict-v1.bin",
+      "bytes": 19059
     }
   ],
-  "matt": {
-    "halletByte": 5000,
-    "kanonByte": 703,
-    "utanOrdbokByte": 1079,
-    "originalByte": 3616
+  "measured": {
+    "heldOutBytes": 5000,
+    "canonicalBytes": 703,
+    "withoutDictBytes": 1079,
+    "originalBytes": 3616
   },
-  "skapad": "2026-11-27"
+  "created": "2026-11-27"
 }

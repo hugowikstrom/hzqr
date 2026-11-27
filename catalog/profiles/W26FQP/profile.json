@@ -1,27 +1,27 @@
 {
-  "format": "hzqr-profil-1",
-  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "W26FQP",
-  "typ": "menu-winelist-en",
-  "namn": "menu-winelist-en",
-  "beskrivning": "Catalogue type menu-winelist-en",
-  "kodek": "B",
+  "type": "menu-winelist-en",
+  "name": "menu-winelist-en",
+  "description": "Catalogue type menu-winelist-en",
+  "codec": "B",
   "schema": null,
-  "harJsKodek": false,
-  "jsKodek": null,
-  "ordbokVersion": 1,
-  "ordbocker": [
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "dictionaries": [
     {
       "version": 1,
-      "fil": "ordbok-v1.bin",
-      "byte": 15394
+      "file": "dict-v1.bin",
+      "bytes": 15394
     }
   ],
-  "matt": {
-    "halletByte": 3518,
-    "kanonByte": 522,
-    "utanOrdbokByte": 788,
-    "originalByte": 2941
+  "measured": {
+    "heldOutBytes": 3518,
+    "canonicalBytes": 522,
+    "withoutDictBytes": 788,
+    "originalBytes": 2941
   },
-  "skapad": "2026-11-27"
+  "created": "2026-11-27"
 }

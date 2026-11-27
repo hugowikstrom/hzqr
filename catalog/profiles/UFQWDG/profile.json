@@ -1,27 +1,27 @@
 {
-  "format": "hzqr-profil-1",
-  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "UFQWDG",
-  "typ": "report-audit-fr",
-  "namn": "report-audit-fr",
-  "beskrivning": "Catalogue type report-audit-fr",
-  "kodek": "B",
+  "type": "report-audit-fr",
+  "name": "report-audit-fr",
+  "description": "Catalogue type report-audit-fr",
+  "codec": "B",
   "schema": null,
-  "harJsKodek": false,
-  "jsKodek": null,
-  "ordbokVersion": 1,
-  "ordbocker": [
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "dictionaries": [
     {
       "version": 1,
-      "fil": "ordbok-v1.bin",
-      "byte": 17956
+      "file": "dict-v1.bin",
+      "bytes": 17956
     }
   ],
-  "matt": {
-    "halletByte": 4419,
-    "kanonByte": 574,
-    "utanOrdbokByte": 879,
-    "originalByte": 3152
+  "measured": {
+    "heldOutBytes": 4419,
+    "canonicalBytes": 574,
+    "withoutDictBytes": 879,
+    "originalBytes": 3152
   },
-  "skapad": "2026-11-27"
+  "created": "2026-11-27"
 }

@@ -40,7 +40,7 @@ export function signatur(doc) {
   })(doc);
   const ord = [...frekvens.entries()].sort((a, b) => b[1] - a[1])
     .slice(0, MAX_ORD).map(([o]) => o);
-  return { nycklar: [...nycklar].sort(), ord: ord.sort() };
+  return { keys: [...nycklar].sort(), words: ord.sort() };
 }
 
 // Jaccard-likhet mellan två sorterade strängmängder.
@@ -55,18 +55,18 @@ function likhet(a, b) {
 // Nycklarna väger dubbelt: utan strukturell träff är schemat oanvändbart och
 // ordboken till begränsad nytta, medan orden bara avgör språk och nyans.
 export function poang(sig, kandidat) {
-  return 2 * likhet(sig.nycklar, kandidat.nycklar) + likhet(sig.ord, kandidat.ord);
+  return 2 * likhet(sig.keys, kandidat.keys) + likhet(sig.words, kandidat.words);
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const idx = JSON.parse(fs.readFileSync(UT, "utf8"));
   let n = 0;
-  for (const p of idx.profiler) {
-    const doc = JSON.parse(fs.readFileSync(path.join(DOK, `${p.typ}.json`), "utf8"));
+  for (const p of idx.profiles) {
+    const doc = JSON.parse(fs.readFileSync(path.join(DOK, `${p.type}.json`), "utf8"));
     p.sig = signatur(doc);
     n++;
   }
-  idx.harSignaturer = true;
+  idx.hasSignatures = true;
   fs.writeFileSync(UT, JSON.stringify(idx, null, 2));
   console.log(`${n} signaturer skrivna, index.json ${(fs.statSync(UT).size / 1048576).toFixed(1)} MB`);
 }

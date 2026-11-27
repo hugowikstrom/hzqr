@@ -1,69 +1,69 @@
 {
-  "format": "hzqr-profil-1",
-  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "FS7NAN",
-  "typ": "schedule-opening-de",
-  "namn": "schedule-opening-de",
-  "beskrivning": "Catalogue type schedule-opening-de",
-  "kodek": "B",
+  "type": "schedule-opening-de",
+  "name": "schedule-opening-de",
+  "description": "Catalogue type schedule-opening-de",
+  "codec": "B",
   "schema": {
-    "falt": [
+    "fields": [
       {
-        "namn": "scheduleFor",
-        "typ": "enum",
-        "tabell": [
+        "name": "scheduleFor",
+        "type": "enum",
+        "table": [
           "opening"
         ]
       },
       {
-        "namn": "timezone",
-        "typ": "enum",
-        "tabell": [
+        "name": "timezone",
+        "type": "enum",
+        "table": [
           "Europe/Stockholm"
         ]
       },
       {
-        "namn": "week",
-        "typ": "int"
+        "name": "week",
+        "type": "int"
       },
       {
-        "namn": "published",
-        "typ": "str"
+        "name": "published",
+        "type": "string"
       },
       {
-        "namn": "type",
-        "typ": "enum",
-        "tabell": [
+        "name": "type",
+        "type": "enum",
+        "table": [
           "schedule-opening-de"
         ]
       },
       {
-        "namn": "lang",
-        "typ": "enum",
-        "tabell": [
+        "name": "lang",
+        "type": "enum",
+        "table": [
           "de"
         ]
       },
       {
-        "namn": "slots",
-        "typ": "lista",
-        "falt": [
+        "name": "slots",
+        "type": "array",
+        "fields": [
           {
-            "namn": "day",
-            "typ": "int"
+            "name": "day",
+            "type": "int"
           },
           {
-            "namn": "start",
-            "typ": "str"
+            "name": "start",
+            "type": "string"
           },
           {
-            "namn": "end",
-            "typ": "str"
+            "name": "end",
+            "type": "string"
           },
           {
-            "namn": "title",
-            "typ": "enum",
-            "tabell": [
+            "name": "title",
+            "type": "enum",
+            "table": [
               "Abfahrt",
               "Geöffnet",
               "Schicht",
@@ -74,9 +74,9 @@
             ]
           },
           {
-            "namn": "resource",
-            "typ": "enum",
-            "tabell": [
+            "name": "resource",
+            "type": "enum",
+            "table": [
               "Foyer",
               "Großer Saal",
               "Raum A",
@@ -85,28 +85,28 @@
             ]
           },
           {
-            "namn": "staff",
-            "typ": "str"
+            "name": "staff",
+            "type": "string"
           }
         ]
       }
     ]
   },
-  "harJsKodek": false,
-  "jsKodek": null,
-  "ordbokVersion": 1,
-  "ordbocker": [
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "dictionaries": [
     {
       "version": 1,
-      "fil": "ordbok-v1.bin",
-      "byte": 4855
+      "file": "dict-v1.bin",
+      "bytes": 4855
     }
   ],
-  "matt": {
-    "halletByte": 1529,
-    "kanonByte": 215,
-    "utanOrdbokByte": 542,
-    "originalByte": 2595
+  "measured": {
+    "heldOutBytes": 1529,
+    "canonicalBytes": 215,
+    "withoutDictBytes": 542,
+    "originalBytes": 2595
   },
-  "skapad": "2026-11-27"
+  "created": "2026-11-27"
 }

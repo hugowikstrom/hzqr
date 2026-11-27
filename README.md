@@ -100,13 +100,14 @@ The server (Node, zero dependencies, [`server/`](server/)) exposes:
 | `POST /api/encode`, `POST /api/decode` | the pipeline itself |
 | `GET /api/profiler` · `POST /api/profiler` | list / create profiles (samples → dictionary + auto-suggested schema) |
 | `GET /api/profiler/<ID>/export` | downloadable profile configuration (what the CLI consumes) |
-| `GET /api/profiler/<ID>/ordbok/<V>` | dictionary version `<V>`, immutable, cacheable forever |
+| `GET /api/profiler/<ID>/ordbok/<V>` | dictionary version `<V>` (`dict-v<V>.bin`), immutable, cacheable forever |
 | `POST /api/profiler/<ID>/utoka` | extend with new samples → new dictionary version |
 | `POST /api/lankar` · `GET /r/<id>` | store data / have the QR return it directly |
+| `GET /api/examples` · `GET /api/examples/<name>` | the bundled example documents, offered as a picker in the UI |
 
-Profile schemas are declarative JSON (field types: `konst`, `int`, `tal`, `str`,
-`bool`, `enum`, `datumMin`, `decimal2`, `monster`, `objekt`, `lista` — the
-Swedish identifiers are frozen format vocabulary). Constants are verified at
+Profile schemas are declarative JSON — `{"fields": [{"name": …, "type": …}]}`
+with types `const`, `int`, `number`, `string`, `bool`, `enum`, `datetimeMin`,
+`decimal2`, `pattern`, `object`, `array`. Constants are verified at
 encode time: a mismatch is refused, never silently rewritten. Custom JS codecs
 run in a sandboxed child process (`node --permission`, isolated vm context,
 memory cap, kill timer).

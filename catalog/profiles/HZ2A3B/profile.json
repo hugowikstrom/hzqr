@@ -1,27 +1,27 @@
 {
-  "format": "hzqr-profil-1",
-  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "HZ2A3B",
-  "typ": "contract-amendment-sv",
-  "namn": "contract-amendment-sv",
-  "beskrivning": "Catalogue type contract-amendment-sv",
-  "kodek": "B",
+  "type": "contract-amendment-sv",
+  "name": "contract-amendment-sv",
+  "description": "Catalogue type contract-amendment-sv",
+  "codec": "B",
   "schema": null,
-  "harJsKodek": false,
-  "jsKodek": null,
-  "ordbokVersion": 1,
-  "ordbocker": [
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "dictionaries": [
     {
       "version": 1,
-      "fil": "ordbok-v1.bin",
-      "byte": 19415
+      "file": "dict-v1.bin",
+      "bytes": 19415
     }
   ],
-  "matt": {
-    "halletByte": 5000,
-    "kanonByte": 686,
-    "utanOrdbokByte": 1075,
-    "originalByte": 3663
+  "measured": {
+    "heldOutBytes": 5000,
+    "canonicalBytes": 686,
+    "withoutDictBytes": 1075,
+    "originalBytes": 3663
   },
-  "skapad": "2026-11-27"
+  "created": "2026-11-27"
 }

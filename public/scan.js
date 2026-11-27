@@ -41,6 +41,8 @@ async function startaKamera() {
   video.hidden = false;
   $("sikte").hidden = false;
   $("start-ruta").hidden = true;
+  $("stopp-knapp").hidden = false;
+  $("klistra-ruta").hidden = true;
   await video.play();
   aktiv = true;
   status(t(detektor ? "scan.native" : "scan.scanning"));
@@ -49,6 +51,8 @@ async function startaKamera() {
 
 function stoppaKamera() {
   aktiv = false;
+  $("stopp-knapp").hidden = true;
+  $("klistra-ruta").hidden = false;
   if (stream) { for (const t of stream.getTracks()) t.stop(); stream = null; }
   video.hidden = true;
   $("sikte").hidden = true;
@@ -108,6 +112,7 @@ $("fil-in").addEventListener("change", async () => {
 async function traff(text) {
   stoppaKamera();
   $("start-ruta").hidden = false;
+  $("skan-fel").hidden = true;
   if (navigator.vibrate) navigator.vibrate(80);
   status(t("scan.decoding"));
   let r;
@@ -136,6 +141,7 @@ async function traff(text) {
     (r.aldreFormat ? ` — ${t("dec.legacy")}` : "");
   $("traff-json").textContent = r.json ?? r.text;
   $("traff").hidden = false;
+  $("traff").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 $("kopiera-knapp").addEventListener("click", () =>
@@ -146,6 +152,26 @@ $("igen-knapp").addEventListener("click", () => {
   startaKamera();
 });
 $("start-knapp").addEventListener("click", startaKamera);
+$("stopp-knapp").addEventListener("click", () => {
+  stoppaKamera();
+  $("start-ruta").hidden = false;
+  status("");
+});
+
+// Inklistring är en likvärdig väg in, inte en nödutgång: ofta har man redan
+// texten från en annan skanner och vill bara packa upp den.
+$("klistra-knapp").addEventListener("click", () => {
+  const v = $("payload-in").value.trim();
+  if (v) traff(v);
+});
+
+// Dela finns bara där webbläsaren stöder det — på mobil är det den naturliga
+// vägen vidare till en annan app.
+if (navigator.share) {
+  $("dela-knapp").hidden = false;
+  $("dela-knapp").addEventListener("click", () =>
+    navigator.share({ title: "hzQR", text: $("traff-json").textContent }).catch(() => {}));
+}
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) { stoppaKamera(); $("start-ruta").hidden = false; }
 });

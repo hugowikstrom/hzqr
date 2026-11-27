@@ -1,59 +1,59 @@
 {
-  "format": "hzqr-profil-1",
-  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "6XCZS7",
-  "typ": "inventory-movement-fr",
-  "namn": "inventory-movement-fr",
-  "beskrivning": "Catalogue type inventory-movement-fr",
-  "kodek": "B",
+  "type": "inventory-movement-fr",
+  "name": "inventory-movement-fr",
+  "description": "Catalogue type inventory-movement-fr",
+  "codec": "B",
   "schema": {
-    "falt": [
+    "fields": [
       {
-        "namn": "warehouse",
-        "typ": "str"
+        "name": "warehouse",
+        "type": "string"
       },
       {
-        "namn": "view",
-        "typ": "enum",
-        "tabell": [
+        "name": "view",
+        "type": "enum",
+        "table": [
           "movement"
         ]
       },
       {
-        "namn": "countedAt",
-        "typ": "datumMin"
+        "name": "countedAt",
+        "type": "datetimeMin"
       },
       {
-        "namn": "countedBy",
-        "typ": "str"
+        "name": "countedBy",
+        "type": "string"
       },
       {
-        "namn": "type",
-        "typ": "enum",
-        "tabell": [
+        "name": "type",
+        "type": "enum",
+        "table": [
           "inventory-movement-fr"
         ]
       },
       {
-        "namn": "lang",
-        "typ": "enum",
-        "tabell": [
+        "name": "lang",
+        "type": "enum",
+        "table": [
           "fr"
         ]
       },
       {
-        "namn": "items",
-        "typ": "lista",
-        "falt": [
+        "name": "items",
+        "type": "array",
+        "fields": [
           {
-            "namn": "sku",
-            "typ": "monster",
-            "monster": "SKU-{tal}"
+            "name": "sku",
+            "type": "pattern",
+            "pattern": "SKU-{n}"
           },
           {
-            "namn": "name",
-            "typ": "enum",
-            "tabell": [
+            "name": "name",
+            "type": "enum",
+            "table": [
               "Crochet",
               "Câble",
               "Rondelle",
@@ -64,40 +64,40 @@
             ]
           },
           {
-            "namn": "shelf",
-            "typ": "str"
+            "name": "shelf",
+            "type": "string"
           },
           {
-            "namn": "quantity",
-            "typ": "int"
+            "name": "quantity",
+            "type": "int"
           },
           {
-            "namn": "unitCostSek",
-            "typ": "decimal2"
+            "name": "unitCostSek",
+            "type": "decimal2"
           },
           {
-            "namn": "batch",
-            "typ": "str"
+            "name": "batch",
+            "type": "string"
           }
         ]
       }
     ]
   },
-  "harJsKodek": false,
-  "jsKodek": null,
-  "ordbokVersion": 1,
-  "ordbocker": [
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "dictionaries": [
     {
       "version": 1,
-      "fil": "ordbok-v1.bin",
-      "byte": 4564
+      "file": "dict-v1.bin",
+      "bytes": 4564
     }
   ],
-  "matt": {
-    "halletByte": 1989,
-    "kanonByte": 294,
-    "utanOrdbokByte": 544,
-    "originalByte": 2656
+  "measured": {
+    "heldOutBytes": 1989,
+    "canonicalBytes": 294,
+    "withoutDictBytes": 544,
+    "originalBytes": 2656
   },
-  "skapad": "2026-11-27"
+  "created": "2026-11-27"
 }

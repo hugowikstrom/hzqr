@@ -1,27 +1,27 @@
 {
-  "format": "hzqr-profil-1",
-  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "TTGY2F",
-  "typ": "menu-lunch-fr",
-  "namn": "menu-lunch-fr",
-  "beskrivning": "Catalogue type menu-lunch-fr",
-  "kodek": "B",
+  "type": "menu-lunch-fr",
+  "name": "menu-lunch-fr",
+  "description": "Catalogue type menu-lunch-fr",
+  "codec": "B",
   "schema": null,
-  "harJsKodek": false,
-  "jsKodek": null,
-  "ordbokVersion": 1,
-  "ordbocker": [
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "dictionaries": [
     {
       "version": 1,
-      "fil": "ordbok-v1.bin",
-      "byte": 15889
+      "file": "dict-v1.bin",
+      "bytes": 15889
     }
   ],
-  "matt": {
-    "halletByte": 3434,
-    "kanonByte": 489,
-    "utanOrdbokByte": 856,
-    "originalByte": 2905
+  "measured": {
+    "heldOutBytes": 3434,
+    "canonicalBytes": 489,
+    "withoutDictBytes": 856,
+    "originalBytes": 2905
   },
-  "skapad": "2026-11-27"
+  "created": "2026-11-27"
 }

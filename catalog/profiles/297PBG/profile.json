@@ -1,67 +1,67 @@
 {
-  "format": "hzqr-profil-1",
-  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "297PBG",
-  "typ": "program-theatre-es",
-  "namn": "program-theatre-es",
-  "beskrivning": "Catalogue type program-theatre-es",
-  "kodek": "B",
+  "type": "program-theatre-es",
+  "name": "program-theatre-es",
+  "description": "Catalogue type program-theatre-es",
+  "codec": "B",
   "schema": {
-    "falt": [
+    "fields": [
       {
-        "namn": "event",
-        "typ": "str"
+        "name": "event",
+        "type": "string"
       },
       {
-        "namn": "venue",
-        "typ": "str"
+        "name": "venue",
+        "type": "string"
       },
       {
-        "namn": "city",
-        "typ": "str"
+        "name": "city",
+        "type": "string"
       },
       {
-        "namn": "startDate",
-        "typ": "str"
+        "name": "startDate",
+        "type": "string"
       },
       {
-        "namn": "endDate",
-        "typ": "str"
+        "name": "endDate",
+        "type": "string"
       },
       {
-        "namn": "type",
-        "typ": "enum",
-        "tabell": [
+        "name": "type",
+        "type": "enum",
+        "table": [
           "program-theatre-es"
         ]
       },
       {
-        "namn": "lang",
-        "typ": "enum",
-        "tabell": [
+        "name": "lang",
+        "type": "enum",
+        "table": [
           "es"
         ]
       },
       {
-        "namn": "sessions",
-        "typ": "lista",
-        "falt": [
+        "name": "sessions",
+        "type": "array",
+        "fields": [
           {
-            "namn": "slot",
-            "typ": "int"
+            "name": "slot",
+            "type": "int"
           },
           {
-            "namn": "title",
-            "typ": "str"
+            "name": "title",
+            "type": "string"
           },
           {
-            "namn": "speaker",
-            "typ": "str"
+            "name": "speaker",
+            "type": "string"
           },
           {
-            "namn": "room",
-            "typ": "enum",
-            "tabell": [
+            "name": "room",
+            "type": "enum",
+            "table": [
               "Sala A",
               "Sala B",
               "Sala principal",
@@ -70,9 +70,9 @@
             ]
           },
           {
-            "namn": "start",
-            "typ": "enum",
-            "tabell": [
+            "name": "start",
+            "type": "enum",
+            "table": [
               "08:00",
               "09:00",
               "09:30",
@@ -98,32 +98,32 @@
             ]
           },
           {
-            "namn": "durationMinutes",
-            "typ": "int"
+            "name": "durationMinutes",
+            "type": "int"
           },
           {
-            "namn": "abstract",
-            "typ": "str"
+            "name": "abstract",
+            "type": "string"
           }
         ]
       }
     ]
   },
-  "harJsKodek": false,
-  "jsKodek": null,
-  "ordbokVersion": 1,
-  "ordbocker": [
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "dictionaries": [
     {
       "version": 1,
-      "fil": "ordbok-v1.bin",
-      "byte": 10578
+      "file": "dict-v1.bin",
+      "bytes": 10578
     }
   ],
-  "matt": {
-    "halletByte": 3420,
-    "kanonByte": 455,
-    "utanOrdbokByte": 817,
-    "originalByte": 3126
+  "measured": {
+    "heldOutBytes": 3420,
+    "canonicalBytes": 455,
+    "withoutDictBytes": 817,
+    "originalBytes": 3126
   },
-  "skapad": "2026-11-27"
+  "created": "2026-11-27"
 }

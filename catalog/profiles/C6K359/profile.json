@@ -1,27 +1,27 @@
 {
-  "format": "hzqr-profil-1",
-  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "C6K359",
-  "typ": "report-environmental-en",
-  "namn": "report-environmental-en",
-  "beskrivning": "Catalogue type report-environmental-en",
-  "kodek": "B",
+  "type": "report-environmental-en",
+  "name": "report-environmental-en",
+  "description": "Catalogue type report-environmental-en",
+  "codec": "B",
   "schema": null,
-  "harJsKodek": false,
-  "jsKodek": null,
-  "ordbokVersion": 1,
-  "ordbocker": [
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "dictionaries": [
     {
       "version": 1,
-      "fil": "ordbok-v1.bin",
-      "byte": 17791
+      "file": "dict-v1.bin",
+      "bytes": 17791
     }
   ],
-  "matt": {
-    "halletByte": 4539,
-    "kanonByte": 640,
-    "utanOrdbokByte": 855,
-    "originalByte": 3493
+  "measured": {
+    "heldOutBytes": 4539,
+    "canonicalBytes": 640,
+    "withoutDictBytes": 855,
+    "originalBytes": 3493
   },
-  "skapad": "2026-11-27"
+  "created": "2026-11-27"
 }

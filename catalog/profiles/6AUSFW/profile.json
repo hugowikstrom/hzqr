@@ -1,67 +1,67 @@
 {
-  "format": "hzqr-profil-1",
-  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "6AUSFW",
-  "typ": "checklist-audit-de",
-  "namn": "checklist-audit-de",
-  "beskrivning": "Catalogue type checklist-audit-de",
-  "kodek": "B",
+  "type": "checklist-audit-de",
+  "name": "checklist-audit-de",
+  "description": "Catalogue type checklist-audit-de",
+  "codec": "B",
   "schema": {
-    "falt": [
+    "fields": [
       {
-        "namn": "checklistId",
-        "typ": "monster",
-        "monster": "CHK-{tal}"
+        "name": "checklistId",
+        "type": "pattern",
+        "pattern": "CHK-{n}"
       },
       {
-        "namn": "kind",
-        "typ": "enum",
-        "tabell": [
+        "name": "kind",
+        "type": "enum",
+        "table": [
           "audit"
         ]
       },
       {
-        "namn": "performedBy",
-        "typ": "str"
+        "name": "performedBy",
+        "type": "string"
       },
       {
-        "namn": "performedAt",
-        "typ": "datumMin"
+        "name": "performedAt",
+        "type": "datetimeMin"
       },
       {
-        "namn": "site",
-        "typ": "str"
+        "name": "site",
+        "type": "string"
       },
       {
-        "namn": "type",
-        "typ": "enum",
-        "tabell": [
+        "name": "type",
+        "type": "enum",
+        "table": [
           "checklist-audit-de"
         ]
       },
       {
-        "namn": "lang",
-        "typ": "enum",
-        "tabell": [
+        "name": "lang",
+        "type": "enum",
+        "table": [
           "de"
         ]
       },
       {
-        "namn": "checks",
-        "typ": "lista",
-        "falt": [
+        "name": "checks",
+        "type": "array",
+        "fields": [
           {
-            "namn": "no",
-            "typ": "int"
+            "name": "no",
+            "type": "int"
           },
           {
-            "namn": "item",
-            "typ": "str"
+            "name": "item",
+            "type": "string"
           },
           {
-            "namn": "status",
-            "typ": "enum",
-            "tabell": [
+            "name": "status",
+            "type": "enum",
+            "table": [
               "Anmerkung",
               "behoben",
               "nicht zutreffend",
@@ -70,32 +70,32 @@
             ]
           },
           {
-            "namn": "comment",
-            "typ": "str"
+            "name": "comment",
+            "type": "string"
           },
           {
-            "namn": "photoRequired",
-            "typ": "bool"
+            "name": "photoRequired",
+            "type": "bool"
           }
         ]
       }
     ]
   },
-  "harJsKodek": false,
-  "jsKodek": null,
-  "ordbokVersion": 1,
-  "ordbocker": [
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "dictionaries": [
     {
       "version": 1,
-      "fil": "ordbok-v1.bin",
-      "byte": 8826
+      "file": "dict-v1.bin",
+      "bytes": 8826
     }
   ],
-  "matt": {
-    "halletByte": 2742,
-    "kanonByte": 391,
-    "utanOrdbokByte": 738,
-    "originalByte": 2910
+  "measured": {
+    "heldOutBytes": 2742,
+    "canonicalBytes": 391,
+    "withoutDictBytes": 738,
+    "originalBytes": 2910
   },
-  "skapad": "2026-11-27"
+  "created": "2026-11-27"
 }

@@ -1,27 +1,27 @@
 {
-  "format": "hzqr-profil-1",
-  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "V997KA",
-  "typ": "form-consent-fr",
-  "namn": "form-consent-fr",
-  "beskrivning": "Catalogue type form-consent-fr",
-  "kodek": "B",
+  "type": "form-consent-fr",
+  "name": "form-consent-fr",
+  "description": "Catalogue type form-consent-fr",
+  "codec": "B",
   "schema": null,
-  "harJsKodek": false,
-  "jsKodek": null,
-  "ordbokVersion": 1,
-  "ordbocker": [
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "dictionaries": [
     {
       "version": 1,
-      "fil": "ordbok-v1.bin",
-      "byte": 13946
+      "file": "dict-v1.bin",
+      "bytes": 13946
     }
   ],
-  "matt": {
-    "halletByte": 2537,
-    "kanonByte": 354,
-    "utanOrdbokByte": 627,
-    "originalByte": 2603
+  "measured": {
+    "heldOutBytes": 2537,
+    "canonicalBytes": 354,
+    "withoutDictBytes": 627,
+    "originalBytes": 2603
   },
-  "skapad": "2026-11-27"
+  "created": "2026-11-27"
 }

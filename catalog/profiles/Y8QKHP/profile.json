@@ -1,74 +1,74 @@
 {
-  "format": "hzqr-profil-1",
-  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "Y8QKHP",
-  "typ": "prescription-labresult-sv",
-  "namn": "prescription-labresult-sv",
-  "beskrivning": "Catalogue type prescription-labresult-sv",
-  "kodek": "B",
+  "type": "prescription-labresult-sv",
+  "name": "prescription-labresult-sv",
+  "description": "Catalogue type prescription-labresult-sv",
+  "codec": "B",
   "schema": {
-    "falt": [
+    "fields": [
       {
-        "namn": "recordId",
-        "typ": "monster",
-        "monster": "RX-{tal}"
+        "name": "recordId",
+        "type": "pattern",
+        "pattern": "RX-{n}"
       },
       {
-        "namn": "kind",
-        "typ": "enum",
-        "tabell": [
+        "name": "kind",
+        "type": "enum",
+        "table": [
           "labresult"
         ]
       },
       {
-        "namn": "patient",
-        "typ": "objekt",
-        "falt": [
+        "name": "patient",
+        "type": "object",
+        "fields": [
           {
-            "namn": "reference",
-            "typ": "monster",
-            "monster": "PAT-{tal}"
+            "name": "reference",
+            "type": "pattern",
+            "pattern": "PAT-{n}"
           },
           {
-            "namn": "birthYear",
-            "typ": "int"
+            "name": "birthYear",
+            "type": "int"
           }
         ]
       },
       {
-        "namn": "prescriber",
-        "typ": "str"
+        "name": "prescriber",
+        "type": "string"
       },
       {
-        "namn": "issued",
-        "typ": "str"
+        "name": "issued",
+        "type": "string"
       },
       {
-        "namn": "type",
-        "typ": "enum",
-        "tabell": [
+        "name": "type",
+        "type": "enum",
+        "table": [
           "prescription-labresult-sv"
         ]
       },
       {
-        "namn": "lang",
-        "typ": "enum",
-        "tabell": [
+        "name": "lang",
+        "type": "enum",
+        "table": [
           "sv"
         ]
       },
       {
-        "namn": "entries",
-        "typ": "lista",
-        "falt": [
+        "name": "entries",
+        "type": "array",
+        "fields": [
           {
-            "namn": "item",
-            "typ": "int"
+            "name": "item",
+            "type": "int"
           },
           {
-            "namn": "substance",
-            "typ": "enum",
-            "tabell": [
+            "name": "substance",
+            "type": "enum",
+            "table": [
               "Amoxicillin",
               "Ibuprofen",
               "Levothyroxine",
@@ -78,9 +78,9 @@
             ]
           },
           {
-            "namn": "strength",
-            "typ": "enum",
-            "tabell": [
+            "name": "strength",
+            "type": "enum",
+            "table": [
               "10 mg",
               "100 mg",
               "25 mg",
@@ -90,9 +90,9 @@
             ]
           },
           {
-            "namn": "form",
-            "typ": "enum",
-            "tabell": [
+            "name": "form",
+            "type": "enum",
+            "table": [
               "injektion",
               "kapsel",
               "mixtur",
@@ -101,17 +101,17 @@
             ]
           },
           {
-            "namn": "dosage",
-            "typ": "str"
+            "name": "dosage",
+            "type": "string"
           },
           {
-            "namn": "quantity",
-            "typ": "int"
+            "name": "quantity",
+            "type": "int"
           },
           {
-            "namn": "icd10",
-            "typ": "enum",
-            "tabell": [
+            "name": "icd10",
+            "type": "enum",
+            "table": [
               "E11.9",
               "I10",
               "J06.9",
@@ -124,21 +124,21 @@
       }
     ]
   },
-  "harJsKodek": false,
-  "jsKodek": null,
-  "ordbokVersion": 1,
-  "ordbocker": [
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "dictionaries": [
     {
       "version": 1,
-      "fil": "ordbok-v1.bin",
-      "byte": 6441
+      "file": "dict-v1.bin",
+      "bytes": 6441
     }
   ],
-  "matt": {
-    "halletByte": 2661,
-    "kanonByte": 398,
-    "utanOrdbokByte": 804,
-    "originalByte": 2974
+  "measured": {
+    "heldOutBytes": 2661,
+    "canonicalBytes": 398,
+    "withoutDictBytes": 804,
+    "originalBytes": 2974
   },
-  "skapad": "2026-11-27"
+  "created": "2026-11-27"
 }

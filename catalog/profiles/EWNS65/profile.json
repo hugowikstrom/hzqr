@@ -1,69 +1,69 @@
 {
-  "format": "hzqr-profil-1",
-  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "EWNS65",
-  "typ": "schedule-broadcast-en",
-  "namn": "schedule-broadcast-en",
-  "beskrivning": "Catalogue type schedule-broadcast-en",
-  "kodek": "B",
+  "type": "schedule-broadcast-en",
+  "name": "schedule-broadcast-en",
+  "description": "Catalogue type schedule-broadcast-en",
+  "codec": "B",
   "schema": {
-    "falt": [
+    "fields": [
       {
-        "namn": "scheduleFor",
-        "typ": "enum",
-        "tabell": [
+        "name": "scheduleFor",
+        "type": "enum",
+        "table": [
           "broadcast"
         ]
       },
       {
-        "namn": "timezone",
-        "typ": "enum",
-        "tabell": [
+        "name": "timezone",
+        "type": "enum",
+        "table": [
           "Europe/Stockholm"
         ]
       },
       {
-        "namn": "week",
-        "typ": "int"
+        "name": "week",
+        "type": "int"
       },
       {
-        "namn": "published",
-        "typ": "str"
+        "name": "published",
+        "type": "string"
       },
       {
-        "namn": "type",
-        "typ": "enum",
-        "tabell": [
+        "name": "type",
+        "type": "enum",
+        "table": [
           "schedule-broadcast-en"
         ]
       },
       {
-        "namn": "lang",
-        "typ": "enum",
-        "tabell": [
+        "name": "lang",
+        "type": "enum",
+        "table": [
           "en"
         ]
       },
       {
-        "namn": "slots",
-        "typ": "lista",
-        "falt": [
+        "name": "slots",
+        "type": "array",
+        "fields": [
           {
-            "namn": "day",
-            "typ": "int"
+            "name": "day",
+            "type": "int"
           },
           {
-            "namn": "start",
-            "typ": "str"
+            "name": "start",
+            "type": "string"
           },
           {
-            "namn": "end",
-            "typ": "str"
+            "name": "end",
+            "type": "string"
           },
           {
-            "namn": "title",
-            "typ": "enum",
-            "tabell": [
+            "name": "title",
+            "type": "enum",
+            "table": [
               "Broadcast",
               "Departure",
               "Lesson",
@@ -74,9 +74,9 @@
             ]
           },
           {
-            "namn": "resource",
-            "typ": "enum",
-            "tabell": [
+            "name": "resource",
+            "type": "enum",
+            "table": [
               "Foyer",
               "Main hall",
               "Room A",
@@ -85,28 +85,28 @@
             ]
           },
           {
-            "namn": "staff",
-            "typ": "str"
+            "name": "staff",
+            "type": "string"
           }
         ]
       }
     ]
   },
-  "harJsKodek": false,
-  "jsKodek": null,
-  "ordbokVersion": 1,
-  "ordbocker": [
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "dictionaries": [
     {
       "version": 1,
-      "fil": "ordbok-v1.bin",
-      "byte": 4814
+      "file": "dict-v1.bin",
+      "bytes": 4814
     }
   ],
-  "matt": {
-    "halletByte": 1553,
-    "kanonByte": 218,
-    "utanOrdbokByte": 538,
-    "originalByte": 2633
+  "measured": {
+    "heldOutBytes": 1553,
+    "canonicalBytes": 218,
+    "withoutDictBytes": 538,
+    "originalBytes": 2633
   },
-  "skapad": "2026-11-27"
+  "created": "2026-11-27"
 }

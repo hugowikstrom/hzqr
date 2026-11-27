@@ -95,12 +95,12 @@ export async function matAlternativ(objekt, originalText, provaEcc) {
     try {
       const { meta, ordbokVag, jsKod } = lasProfil(p.id);
       const buf = await transformera(objekt, meta, jsKod);
-      const pressad = await packa(buf, meta.kodek, ordbokVag);
-      const ver = meta.ordbokVersion > 1 ? `.${meta.ordbokVersion}` : "";
+      const pressad = await packa(buf, meta.codec, ordbokVag);
+      const ver = meta.dictVersion > 1 ? `.${meta.dictVersion}` : "";
       await lagg("profil", `Profile ${p.namn} (${p.id})`,
-                 `HZ1:R${meta.kodek}${p.id}${ver}:${base45Koda(pressad)}`,
+                 `HZ1:R${meta.codec}${p.id}${ver}:${base45Koda(pressad)}`,
                  { profil: p.id, profilNamn: p.namn, katalog: !p.egen,
-                   kodek: meta.kodek, ordbokVersion: meta.ordbokVersion });
+                   kodek: meta.codec, ordbokVersion: meta.dictVersion });
     } catch {
       // En kandidat som inte passar datat tas bort tyst — den kom från en
       // signaturgissning, inte från ett val användaren gjort.

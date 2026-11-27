@@ -1,27 +1,27 @@
 {
-  "format": "hzqr-profil-1",
-  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "5YF534",
-  "typ": "contract-sla-sv",
-  "namn": "contract-sla-sv",
-  "beskrivning": "Catalogue type contract-sla-sv",
-  "kodek": "B",
+  "type": "contract-sla-sv",
+  "name": "contract-sla-sv",
+  "description": "Catalogue type contract-sla-sv",
+  "codec": "B",
   "schema": null,
-  "harJsKodek": false,
-  "jsKodek": null,
-  "ordbokVersion": 1,
-  "ordbocker": [
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "dictionaries": [
     {
       "version": 1,
-      "fil": "ordbok-v1.bin",
-      "byte": 19544
+      "file": "dict-v1.bin",
+      "bytes": 19544
     }
   ],
-  "matt": {
-    "halletByte": 5033,
-    "kanonByte": 636,
-    "utanOrdbokByte": 996,
-    "originalByte": 3439
+  "measured": {
+    "heldOutBytes": 5033,
+    "canonicalBytes": 636,
+    "withoutDictBytes": 996,
+    "originalBytes": 3439
   },
-  "skapad": "2026-11-27"
+  "created": "2026-11-27"
 }

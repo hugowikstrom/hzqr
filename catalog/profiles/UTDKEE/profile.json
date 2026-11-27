@@ -1,27 +1,27 @@
 {
-  "format": "hzqr-profil-1",
-  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "UTDKEE",
-  "typ": "contract-purchase-fr",
-  "namn": "contract-purchase-fr",
-  "beskrivning": "Catalogue type contract-purchase-fr",
-  "kodek": "B",
+  "type": "contract-purchase-fr",
+  "name": "contract-purchase-fr",
+  "description": "Catalogue type contract-purchase-fr",
+  "codec": "B",
   "schema": null,
-  "harJsKodek": false,
-  "jsKodek": null,
-  "ordbokVersion": 1,
-  "ordbocker": [
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "dictionaries": [
     {
       "version": 1,
-      "fil": "ordbok-v1.bin",
-      "byte": 19844
+      "file": "dict-v1.bin",
+      "bytes": 19844
     }
   ],
-  "matt": {
-    "halletByte": 5071,
-    "kanonByte": 633,
-    "utanOrdbokByte": 1008,
-    "originalByte": 3447
+  "measured": {
+    "heldOutBytes": 5071,
+    "canonicalBytes": 633,
+    "withoutDictBytes": 1008,
+    "originalBytes": 3447
   },
-  "skapad": "2026-11-27"
+  "created": "2026-11-27"
 }

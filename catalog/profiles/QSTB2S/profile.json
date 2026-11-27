@@ -1,103 +1,103 @@
 {
-  "format": "hzqr-profil-1",
-  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "QSTB2S",
-  "typ": "certificate-insurance-fr",
-  "namn": "certificate-insurance-fr",
-  "beskrivning": "Catalogue type certificate-insurance-fr",
-  "kodek": "B",
+  "type": "certificate-insurance-fr",
+  "name": "certificate-insurance-fr",
+  "description": "Catalogue type certificate-insurance-fr",
+  "codec": "B",
   "schema": {
-    "falt": [
+    "fields": [
       {
-        "namn": "certificateId",
-        "typ": "monster",
-        "monster": "CERT-{tal}"
+        "name": "certificateId",
+        "type": "pattern",
+        "pattern": "CERT-{n}"
       },
       {
-        "namn": "kind",
-        "typ": "enum",
-        "tabell": [
+        "name": "kind",
+        "type": "enum",
+        "table": [
           "insurance"
         ]
       },
       {
-        "namn": "subject",
-        "typ": "objekt",
-        "falt": [
+        "name": "subject",
+        "type": "object",
+        "fields": [
           {
-            "namn": "name",
-            "typ": "str"
+            "name": "name",
+            "type": "string"
           },
           {
-            "namn": "reference",
-            "typ": "monster",
-            "monster": "PN-{tal}"
+            "name": "reference",
+            "type": "pattern",
+            "pattern": "PN-{n}"
           }
         ]
       },
       {
-        "namn": "issuer",
-        "typ": "objekt",
-        "falt": [
+        "name": "issuer",
+        "type": "object",
+        "fields": [
           {
-            "namn": "name",
-            "typ": "str"
+            "name": "name",
+            "type": "string"
           },
           {
-            "namn": "accreditation",
-            "typ": "enum",
-            "tabell": [
+            "name": "accreditation",
+            "type": "enum",
+            "table": [
               "SWEDAC 1234"
             ]
           }
         ]
       },
       {
-        "namn": "issued",
-        "typ": "str"
+        "name": "issued",
+        "type": "string"
       },
       {
-        "namn": "expires",
-        "typ": "str"
+        "name": "expires",
+        "type": "string"
       },
       {
-        "namn": "signature",
-        "typ": "str"
+        "name": "signature",
+        "type": "string"
       },
       {
-        "namn": "type",
-        "typ": "enum",
-        "tabell": [
+        "name": "type",
+        "type": "enum",
+        "table": [
           "certificate-insurance-fr"
         ]
       },
       {
-        "namn": "lang",
-        "typ": "enum",
-        "tabell": [
+        "name": "lang",
+        "type": "enum",
+        "table": [
           "fr"
         ]
       },
       {
-        "namn": "attestations",
-        "typ": "lista",
-        "falt": [
+        "name": "attestations",
+        "type": "array",
+        "fields": [
           {
-            "namn": "clause",
-            "typ": "int"
+            "name": "clause",
+            "type": "int"
           },
           {
-            "namn": "standard",
-            "typ": "str"
+            "name": "standard",
+            "type": "string"
           },
           {
-            "namn": "statement",
-            "typ": "str"
+            "name": "statement",
+            "type": "string"
           },
           {
-            "namn": "result",
-            "typ": "enum",
-            "tabell": [
+            "name": "result",
+            "type": "enum",
+            "table": [
               "conforme",
               "conforme avec réserve",
               "délivré",
@@ -106,28 +106,28 @@
             ]
           },
           {
-            "namn": "verifiedBy",
-            "typ": "str"
+            "name": "verifiedBy",
+            "type": "string"
           }
         ]
       }
     ]
   },
-  "harJsKodek": false,
-  "jsKodek": null,
-  "ordbokVersion": 1,
-  "ordbocker": [
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "dictionaries": [
     {
       "version": 1,
-      "fil": "ordbok-v1.bin",
-      "byte": 11500
+      "file": "dict-v1.bin",
+      "bytes": 11500
     }
   ],
-  "matt": {
-    "halletByte": 3986,
-    "kanonByte": 543,
-    "utanOrdbokByte": 972,
-    "originalByte": 3283
+  "measured": {
+    "heldOutBytes": 3986,
+    "canonicalBytes": 543,
+    "withoutDictBytes": 972,
+    "originalBytes": 3283
   },
-  "skapad": "2026-11-27"
+  "created": "2026-11-27"
 }

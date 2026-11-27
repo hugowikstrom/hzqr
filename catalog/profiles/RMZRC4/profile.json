@@ -1,27 +1,27 @@
 {
-  "format": "hzqr-profil-1",
-  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "RMZRC4",
-  "typ": "report-financial-en",
-  "namn": "report-financial-en",
-  "beskrivning": "Catalogue type report-financial-en",
-  "kodek": "B",
+  "type": "report-financial-en",
+  "name": "report-financial-en",
+  "description": "Catalogue type report-financial-en",
+  "codec": "B",
   "schema": null,
-  "harJsKodek": false,
-  "jsKodek": null,
-  "ordbokVersion": 1,
-  "ordbocker": [
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "dictionaries": [
     {
       "version": 1,
-      "fil": "ordbok-v1.bin",
-      "byte": 17814
+      "file": "dict-v1.bin",
+      "bytes": 17814
     }
   ],
-  "matt": {
-    "halletByte": 4521,
-    "kanonByte": 588,
-    "utanOrdbokByte": 818,
-    "originalByte": 3218
+  "measured": {
+    "heldOutBytes": 4521,
+    "canonicalBytes": 588,
+    "withoutDictBytes": 818,
+    "originalBytes": 3218
   },
-  "skapad": "2026-11-27"
+  "created": "2026-11-27"
 }

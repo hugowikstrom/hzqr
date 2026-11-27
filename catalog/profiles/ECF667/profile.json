@@ -1,27 +1,27 @@
 {
-  "format": "hzqr-profil-1",
-  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "ECF667",
-  "typ": "menu-tasting-es",
-  "namn": "menu-tasting-es",
-  "beskrivning": "Catalogue type menu-tasting-es",
-  "kodek": "B",
+  "type": "menu-tasting-es",
+  "name": "menu-tasting-es",
+  "description": "Catalogue type menu-tasting-es",
+  "codec": "B",
   "schema": null,
-  "harJsKodek": false,
-  "jsKodek": null,
-  "ordbokVersion": 1,
-  "ordbocker": [
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "dictionaries": [
     {
       "version": 1,
-      "fil": "ordbok-v1.bin",
-      "byte": 15952
+      "file": "dict-v1.bin",
+      "bytes": 15952
     }
   ],
-  "matt": {
-    "halletByte": 3365,
-    "kanonByte": 482,
-    "utanOrdbokByte": 827,
-    "originalByte": 3009
+  "measured": {
+    "heldOutBytes": 3365,
+    "canonicalBytes": 482,
+    "withoutDictBytes": 827,
+    "originalBytes": 3009
   },
-  "skapad": "2026-11-27"
+  "created": "2026-11-27"
 }

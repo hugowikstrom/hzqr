@@ -1,27 +1,27 @@
 {
-  "format": "hzqr-profil-1",
-  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "VMKQ7W",
-  "typ": "report-incident-es",
-  "namn": "report-incident-es",
-  "beskrivning": "Catalogue type report-incident-es",
-  "kodek": "B",
+  "type": "report-incident-es",
+  "name": "report-incident-es",
+  "description": "Catalogue type report-incident-es",
+  "codec": "B",
   "schema": null,
-  "harJsKodek": false,
-  "jsKodek": null,
-  "ordbokVersion": 1,
-  "ordbocker": [
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "dictionaries": [
     {
       "version": 1,
-      "fil": "ordbok-v1.bin",
-      "byte": 17999
+      "file": "dict-v1.bin",
+      "bytes": 17999
     }
   ],
-  "matt": {
-    "halletByte": 4401,
-    "kanonByte": 599,
-    "utanOrdbokByte": 891,
-    "originalByte": 3440
+  "measured": {
+    "heldOutBytes": 4401,
+    "canonicalBytes": 599,
+    "withoutDictBytes": 891,
+    "originalBytes": 3440
   },
-  "skapad": "2026-11-27"
+  "created": "2026-11-27"
 }

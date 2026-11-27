@@ -18,7 +18,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { packa } from "../server/kodek.mjs";
-import { foreslaSchema, schemaKoda, validera } from "../server/schema.mjs";
+import { suggestSchema, schemaEncode, validate } from "../server/schema.mjs";
 
 const ROT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const TRAN = path.join(ROT, ".traning", "catalog");
@@ -66,15 +66,15 @@ for (const typ of typer) {
   try {
     // Katalogprofiler ska passa ALL data av sin typ, aldrig bara
     // träningsproven — därför inga konstanter alls här.
-    const kandidat = foreslaSchema(tran, { tillatKonst: false });
+    const kandidat = suggestSchema(tran, { allowConst: false });
     // Validera mot alla prov OCH mot katalogdokumentet (annan seed) — ett
     // schema som inte klarar det är överanpassat och kasseras.
     const kanonProv = las(path.join(DOK, `${typ}.json`));
-    if (!validera(kandidat, [...prov, kanonProv])) spec = kandidat;
+    if (!validate(kandidat, [...prov, kanonProv])) spec = kandidat;
   } catch { spec = null; }
   if (!spec) utanSchema++;
 
-  const tf = (d) => Buffer.from(JSON.stringify(spec ? schemaKoda(d, spec) : d));
+  const tf = (d) => Buffer.from(JSON.stringify(spec ? schemaEncode(d, spec) : d));
   let ordbok = Buffer.concat(tran.map(tf));
   if (ordbok.length > TAK) ordbok = ordbok.subarray(ordbok.length - TAK);
 

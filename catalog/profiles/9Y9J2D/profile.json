@@ -1,70 +1,70 @@
 {
-  "format": "hzqr-profil-1",
-  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "9Y9J2D",
-  "typ": "route-delivery-fr",
-  "namn": "route-delivery-fr",
-  "beskrivning": "Catalogue type route-delivery-fr",
-  "kodek": "B",
+  "type": "route-delivery-fr",
+  "name": "route-delivery-fr",
+  "description": "Catalogue type route-delivery-fr",
+  "codec": "B",
   "schema": {
-    "falt": [
+    "fields": [
       {
-        "namn": "routeName",
-        "typ": "str"
+        "name": "routeName",
+        "type": "string"
       },
       {
-        "namn": "profile",
-        "typ": "enum",
-        "tabell": [
+        "name": "profile",
+        "type": "enum",
+        "table": [
           "delivery"
         ]
       },
       {
-        "namn": "lengthKm",
-        "typ": "decimal2"
+        "name": "lengthKm",
+        "type": "decimal2"
       },
       {
-        "namn": "ascentM",
-        "typ": "int"
+        "name": "ascentM",
+        "type": "int"
       },
       {
-        "namn": "type",
-        "typ": "enum",
-        "tabell": [
+        "name": "type",
+        "type": "enum",
+        "table": [
           "route-delivery-fr"
         ]
       },
       {
-        "namn": "lang",
-        "typ": "enum",
-        "tabell": [
+        "name": "lang",
+        "type": "enum",
+        "table": [
           "fr"
         ]
       },
       {
-        "namn": "waypoints",
-        "typ": "lista",
-        "falt": [
+        "name": "waypoints",
+        "type": "array",
+        "fields": [
           {
-            "namn": "seq",
-            "typ": "int"
+            "name": "seq",
+            "type": "int"
           },
           {
-            "namn": "lat",
-            "typ": "tal"
+            "name": "lat",
+            "type": "number"
           },
           {
-            "namn": "lon",
-            "typ": "tal"
+            "name": "lon",
+            "type": "number"
           },
           {
-            "namn": "elevationM",
-            "typ": "int"
+            "name": "elevationM",
+            "type": "int"
           },
           {
-            "namn": "label",
-            "typ": "enum",
-            "tabell": [
+            "name": "label",
+            "type": "enum",
+            "table": [
               "Aire de repos",
               "Arrivée",
               "Départ",
@@ -74,28 +74,28 @@
             ]
           },
           {
-            "namn": "note",
-            "typ": "str"
+            "name": "note",
+            "type": "string"
           }
         ]
       }
     ]
   },
-  "harJsKodek": false,
-  "jsKodek": null,
-  "ordbokVersion": 1,
-  "ordbocker": [
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "dictionaries": [
     {
       "version": 1,
-      "fil": "ordbok-v1.bin",
-      "byte": 5583
+      "file": "dict-v1.bin",
+      "bytes": 5583
     }
   ],
-  "matt": {
-    "halletByte": 2950,
-    "kanonByte": 417,
-    "utanOrdbokByte": 633,
-    "originalByte": 2622
+  "measured": {
+    "heldOutBytes": 2950,
+    "canonicalBytes": 417,
+    "withoutDictBytes": 633,
+    "originalBytes": 2622
   },
-  "skapad": "2026-11-27"
+  "created": "2026-11-27"
 }

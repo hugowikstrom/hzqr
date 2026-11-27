@@ -1,27 +1,27 @@
 {
-  "format": "hzqr-profil-1",
-  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "DYGDBS",
-  "typ": "form-registration-sv",
-  "namn": "form-registration-sv",
-  "beskrivning": "Catalogue type form-registration-sv",
-  "kodek": "B",
+  "type": "form-registration-sv",
+  "name": "form-registration-sv",
+  "description": "Catalogue type form-registration-sv",
+  "codec": "B",
   "schema": null,
-  "harJsKodek": false,
-  "jsKodek": null,
-  "ordbokVersion": 1,
-  "ordbocker": [
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "dictionaries": [
     {
       "version": 1,
-      "fil": "ordbok-v1.bin",
-      "byte": 14055
+      "file": "dict-v1.bin",
+      "bytes": 14055
     }
   ],
-  "matt": {
-    "halletByte": 2555,
-    "kanonByte": 356,
-    "utanOrdbokByte": 635,
-    "originalByte": 2604
+  "measured": {
+    "heldOutBytes": 2555,
+    "canonicalBytes": 356,
+    "withoutDictBytes": 635,
+    "originalBytes": 2604
   },
-  "skapad": "2026-11-27"
+  "created": "2026-11-27"
 }

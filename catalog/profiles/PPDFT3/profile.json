@@ -1,73 +1,73 @@
 {
-  "format": "hzqr-profil-1",
-  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "PPDFT3",
-  "typ": "manual-wiring-es",
-  "namn": "manual-wiring-es",
-  "beskrivning": "Catalogue type manual-wiring-es",
-  "kodek": "B",
+  "type": "manual-wiring-es",
+  "name": "manual-wiring-es",
+  "description": "Catalogue type manual-wiring-es",
+  "codec": "B",
   "schema": {
-    "falt": [
+    "fields": [
       {
-        "namn": "product",
-        "typ": "str"
+        "name": "product",
+        "type": "string"
       },
       {
-        "namn": "chapter",
-        "typ": "enum",
-        "tabell": [
+        "name": "chapter",
+        "type": "enum",
+        "table": [
           "wiring"
         ]
       },
       {
-        "namn": "revision",
-        "typ": "str"
+        "name": "revision",
+        "type": "string"
       },
       {
-        "namn": "language",
-        "typ": "enum",
-        "tabell": [
+        "name": "language",
+        "type": "enum",
+        "table": [
           "es"
         ]
       },
       {
-        "namn": "pages",
-        "typ": "int"
+        "name": "pages",
+        "type": "int"
       },
       {
-        "namn": "type",
-        "typ": "enum",
-        "tabell": [
+        "name": "type",
+        "type": "enum",
+        "table": [
           "manual-wiring-es"
         ]
       },
       {
-        "namn": "lang",
-        "typ": "enum",
-        "tabell": [
+        "name": "lang",
+        "type": "enum",
+        "table": [
           "es"
         ]
       },
       {
-        "namn": "steps",
-        "typ": "lista",
-        "falt": [
+        "name": "steps",
+        "type": "array",
+        "fields": [
           {
-            "namn": "step",
-            "typ": "int"
+            "name": "step",
+            "type": "int"
           },
           {
-            "namn": "text",
-            "typ": "str"
+            "name": "text",
+            "type": "string"
           },
           {
-            "namn": "warning",
-            "typ": "str"
+            "name": "warning",
+            "type": "string"
           },
           {
-            "namn": "tool",
-            "typ": "enum",
-            "tabell": [
+            "name": "tool",
+            "type": "enum",
+            "table": [
               "alicates",
               "destornillador",
               "llave Allen",
@@ -76,28 +76,28 @@
             ]
           },
           {
-            "namn": "durationMinutes",
-            "typ": "int"
+            "name": "durationMinutes",
+            "type": "int"
           }
         ]
       }
     ]
   },
-  "harJsKodek": false,
-  "jsKodek": null,
-  "ordbokVersion": 1,
-  "ordbocker": [
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "dictionaries": [
     {
       "version": 1,
-      "fil": "ordbok-v1.bin",
-      "byte": 12093
+      "file": "dict-v1.bin",
+      "bytes": 12093
     }
   ],
-  "matt": {
-    "halletByte": 3776,
-    "kanonByte": 480,
-    "utanOrdbokByte": 788,
-    "originalByte": 3350
+  "measured": {
+    "heldOutBytes": 3776,
+    "canonicalBytes": 480,
+    "withoutDictBytes": 788,
+    "originalBytes": 3350
   },
-  "skapad": "2026-11-27"
+  "created": "2026-11-27"
 }

@@ -1,73 +1,73 @@
 {
-  "format": "hzqr-profil-1",
-  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "V7XAUF",
-  "typ": "manual-assembly-de",
-  "namn": "manual-assembly-de",
-  "beskrivning": "Catalogue type manual-assembly-de",
-  "kodek": "B",
+  "type": "manual-assembly-de",
+  "name": "manual-assembly-de",
+  "description": "Catalogue type manual-assembly-de",
+  "codec": "B",
   "schema": {
-    "falt": [
+    "fields": [
       {
-        "namn": "product",
-        "typ": "str"
+        "name": "product",
+        "type": "string"
       },
       {
-        "namn": "chapter",
-        "typ": "enum",
-        "tabell": [
+        "name": "chapter",
+        "type": "enum",
+        "table": [
           "assembly"
         ]
       },
       {
-        "namn": "revision",
-        "typ": "str"
+        "name": "revision",
+        "type": "string"
       },
       {
-        "namn": "language",
-        "typ": "enum",
-        "tabell": [
+        "name": "language",
+        "type": "enum",
+        "table": [
           "de"
         ]
       },
       {
-        "namn": "pages",
-        "typ": "int"
+        "name": "pages",
+        "type": "int"
       },
       {
-        "namn": "type",
-        "typ": "enum",
-        "tabell": [
+        "name": "type",
+        "type": "enum",
+        "table": [
           "manual-assembly-de"
         ]
       },
       {
-        "namn": "lang",
-        "typ": "enum",
-        "tabell": [
+        "name": "lang",
+        "type": "enum",
+        "table": [
           "de"
         ]
       },
       {
-        "namn": "steps",
-        "typ": "lista",
-        "falt": [
+        "name": "steps",
+        "type": "array",
+        "fields": [
           {
-            "namn": "step",
-            "typ": "int"
+            "name": "step",
+            "type": "int"
           },
           {
-            "namn": "text",
-            "typ": "str"
+            "name": "text",
+            "type": "string"
           },
           {
-            "namn": "warning",
-            "typ": "str"
+            "name": "warning",
+            "type": "string"
           },
           {
-            "namn": "tool",
-            "typ": "enum",
-            "tabell": [
+            "name": "tool",
+            "type": "enum",
+            "table": [
               "Drehmomentschlüssel",
               "Inbusschlüssel",
               "Maulschlüssel",
@@ -76,28 +76,28 @@
             ]
           },
           {
-            "namn": "durationMinutes",
-            "typ": "int"
+            "name": "durationMinutes",
+            "type": "int"
           }
         ]
       }
     ]
   },
-  "harJsKodek": false,
-  "jsKodek": null,
-  "ordbokVersion": 1,
-  "ordbocker": [
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "dictionaries": [
     {
       "version": 1,
-      "fil": "ordbok-v1.bin",
-      "byte": 14735
+      "file": "dict-v1.bin",
+      "bytes": 14735
     }
   ],
-  "matt": {
-    "halletByte": 4583,
-    "kanonByte": 603,
-    "utanOrdbokByte": 985,
-    "originalByte": 3518
+  "measured": {
+    "heldOutBytes": 4583,
+    "canonicalBytes": 603,
+    "withoutDictBytes": 985,
+    "originalBytes": 3518
   },
-  "skapad": "2026-11-27"
+  "created": "2026-11-27"
 }

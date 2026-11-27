@@ -1,222 +1,225 @@
-// Deklarativ schemakodning: avsändare och mottagare delar schemat (det bor i
-// profilen på servern), så nycklar skickas aldrig — varje objekt blir en
-// positionstupel, uppräkningsbara värden blir tabellindex, datum blir
-// epokminuter och tvådecimalstal blir heltal. Det är det här steget som tog
-// referensdatat från 3,1 KB till 2,7 KB komprimerat, och poängen är större ju
-// pratigare JSON-formatet är.
+// Declarative schema encoding: sender and receiver share the schema (it lives
+// in the profile on the server), so keys are never transmitted. Every object
+// becomes a positional tuple, enumerable values become table indices, dates
+// become epoch minutes and two-decimal numbers become integers. This is the
+// step that took the reference data from 3.1 kB to 2.7 kB compressed, and it
+// pays more the chattier the JSON format is.
 //
-// Fälttyper:
-//   konst     — fast värde; skickas aldrig, återställs vid avkodning
-//   int, tal  — tal rakt av (int finns för läsbarhet i schemat)
-//   str       — sträng rakt av
-//   bool      — 1/0
-//   enum      — index i `tabell`; värde utanför tabellen skickas som sträng
-//               (JSON skiljer tal från sträng, så avkodaren vet)
-//   datumMin  — ISO-tidsstämpel → minuter sedan epok (sekunder antas :00)
-//   decimal2  — tal med max 2 decimaler → heltal·100
-//   monster   — "PREFIX{tal}SUFFIX" → bara talet skickas
-//   objekt    — nästlat objekt med egna `falt`
-//   lista     — array av objekt, varje post kodas med `falt`
+// Field types:
+//   const        fixed value; never transmitted, restored on decode
+//   int, number  the number as-is (int exists for readability in the schema)
+//   string       the string as-is
+//   bool         1/0
+//   enum         index into `table`; a value outside the table is sent as a
+//                string instead (JSON distinguishes number from string, so
+//                the decoder knows which it got)
+//   datetimeMin  ISO timestamp -> minutes since the epoch (seconds assumed :00)
+//   decimal2     number with at most 2 decimals -> integer x 100
+//   pattern      "PREFIX{n}SUFFIX" -> only the number is sent; a value that
+//                does not match is sent whole, like enum
+//   object       nested object with its own `fields`
+//   array        array of objects, each encoded with `fields`
 //
-// Saknat fält kodas som null och avkodas till null. Profilskapandet kräver
-// identisk rundtur på alla prover, så ett schema som tappar information på
-// riktig data nekas innan det sparas.
+// A missing field encodes as null and decodes to null. Creating a profile
+// requires an identical round-trip on every sample, so a schema that loses
+// information on real data is rejected before it is ever stored.
 
-// ---------------------------------------------------------------- kodning
-function kodaVarde(v, f) {
+// ----------------------------------------------------------------- encoding
+function encodeValue(v, f) {
   if (v === undefined || v === null) return null;
-  switch (f.typ) {
-    case "konst": return undefined; // utelämnas helt
-    case "int": case "tal": case "str": return v;
+  switch (f.type) {
+    case "const": return undefined;            // omitted entirely
+    case "int": case "number": case "string": return v;
     case "bool": return v ? 1 : 0;
     case "enum": {
-      const i = f.tabell.indexOf(v);
+      const i = f.table.indexOf(v);
       return i === -1 ? String(v) : i;
     }
-    case "datumMin": {
+    case "datetimeMin": {
       const t = Date.parse(v);
-      if (Number.isNaN(t)) throw new Error(`${f.namn}: cannot parse "${v}" as a date`);
+      if (Number.isNaN(t)) throw new Error(`${f.name}: cannot parse "${v}" as a date`);
       return Math.round(t / 60000);
     }
     case "decimal2": return Math.round(v * 100);
-    case "monster": {
-      // Matchar värdet mönstret skickas bara talet; annars hela strängen.
-      // Samma reservutgång som enum har, och av samma skäl: ett mönster som
-      // härletts ur några få prov får ALDRIG göra profilen oanvändbar för
-      // äkta data som ser lite annorlunda ut. Avkodaren skiljer tal från
-      // sträng och vet därmed vilket fall det är.
-      const m = String(v).match(monsterRegex(f.monster));
+    case "pattern": {
+      // Matches the pattern? Send just the number. Otherwise send the whole
+      // string. Same escape hatch as enum, for the same reason: a pattern
+      // inferred from a handful of samples must NEVER make the profile
+      // unusable for real data that looks slightly different. The decoder
+      // tells number from string and knows which case it is.
+      const m = String(v).match(patternRegex(f.pattern));
       return m ? Number(m[1]) : String(v);
     }
-    case "objekt": return kodaObjekt(v, f.falt);
-    case "lista": return v.map((p) => kodaObjekt(p, f.falt));
-    default: throw new Error(`Unknown field type: ${f.typ}`);
+    case "object": return encodeObject(v, f.fields);
+    case "array": return v.map((p) => encodeObject(p, f.fields));
+    default: throw new Error(`Unknown field type: ${f.type}`);
   }
 }
 
-function kodaObjekt(obj, falt) {
+function encodeObject(obj, fields) {
   if (typeof obj !== "object" || obj === null) throw new Error("Expected an object");
-  // Konstantfält skickas aldrig — men då MÅSTE värdet stämma, annars skulle
-  // avkodaren tyst återskapa fel värde. Vägra hellre än förvanska.
-  for (const f of falt)
-    if (f.typ === "konst" && JSON.stringify(obj[f.namn]) !== JSON.stringify(f.varde))
-      throw new Error(`${f.namn}: value ${JSON.stringify(obj[f.namn])} differs from the schema constant ${JSON.stringify(f.varde)}`);
-  return falt.filter((f) => f.typ !== "konst").map((f) => kodaVarde(obj[f.namn], f));
+  // A const field is never transmitted — so the value MUST match, or the
+  // decoder would silently reconstruct the wrong one. Refuse rather than corrupt.
+  for (const f of fields)
+    if (f.type === "const" && JSON.stringify(obj[f.name]) !== JSON.stringify(f.value))
+      throw new Error(`${f.name}: value ${JSON.stringify(obj[f.name])} differs from ` +
+        `the schema constant ${JSON.stringify(f.value)}`);
+  return fields.filter((f) => f.type !== "const").map((f) => encodeValue(obj[f.name], f));
 }
 
-// --------------------------------------------------------------- avkodning
-function avkodaVarde(v, f) {
+// ----------------------------------------------------------------- decoding
+function decodeValue(v, f) {
   if (v === null) return null;
-  switch (f.typ) {
-    case "int": case "tal": case "str": return v;
+  switch (f.type) {
+    case "int": case "number": case "string": return v;
     case "bool": return v === 1;
-    case "enum": return typeof v === "number" ? f.tabell[v] : v;
-    case "datumMin": {
+    case "enum": return typeof v === "number" ? f.table[v] : v;
+    case "datetimeMin": {
       const d = new Date(v * 60000);
       return d.toISOString().replace(/\.\d{3}Z$/, "Z");
     }
     case "decimal2": return v / 100;
-    case "monster": return typeof v === "number" ? f.monster.replace("{tal}", String(v)) : v;
-    case "objekt": return avkodaObjekt(v, f.falt);
-    case "lista": return v.map((p) => avkodaObjekt(p, f.falt));
-    default: throw new Error(`Unknown field type: ${f.typ}`);
+    case "pattern":
+      return typeof v === "number" ? f.pattern.replace("{n}", String(v)) : v;
+    case "object": return decodeObject(v, f.fields);
+    case "array": return v.map((p) => decodeObject(p, f.fields));
+    default: throw new Error(`Unknown field type: ${f.type}`);
   }
 }
 
-function avkodaObjekt(tupel, falt) {
-  const ut = {};
+function decodeObject(tuple, fields) {
+  const out = {};
   let i = 0;
-  for (const f of falt) {
-    if (f.typ === "konst") { ut[f.namn] = f.varde; continue; }
-    ut[f.namn] = avkodaVarde(tupel[i++], f);
+  for (const f of fields) {
+    if (f.type === "const") { out[f.name] = f.value; continue; }
+    out[f.name] = decodeValue(tuple[i++], f);
   }
-  return ut;
+  return out;
 }
 
-const monsterRegex = (m) =>
-  new RegExp("^" + m.split("{tal}").map((d) => d.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("(\\d+)") + "$");
+const patternRegex = (m) =>
+  new RegExp("^" + m.split("{n}").map((d) => d.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("(\\d+)") + "$");
 
-export function schemaKoda(doc, spec) { return kodaObjekt(doc, spec.falt); }
-export function schemaAvkoda(tupel, spec) { return avkodaObjekt(tupel, spec.falt); }
+export function schemaEncode(doc, spec) { return encodeObject(doc, spec.fields); }
+export function schemaDecode(tuple, spec) { return decodeObject(tuple, spec.fields); }
 
-// Validera ett schema mot prover: rundturen måste vara identisk.
-export function validera(spec, prover) {
-  for (let i = 0; i < prover.length; i++) {
-    let tillbaka;
-    try { tillbaka = schemaAvkoda(JSON.parse(JSON.stringify(schemaKoda(prover[i], spec))), spec); }
+// Validate a schema against samples: the round-trip must be identical.
+export function validate(spec, samples) {
+  for (let i = 0; i < samples.length; i++) {
+    let back;
+    try { back = schemaDecode(JSON.parse(JSON.stringify(schemaEncode(samples[i], spec))), spec); }
     catch (e) { return `Sample ${i + 1}: ${e.message}`; }
-    const skillnad = forstaSkillnad(prover[i], tillbaka, "");
-    if (skillnad) return `Sample ${i + 1} does not survive the round-trip: ${skillnad}`;
+    const diff = firstDifference(samples[i], back, "");
+    if (diff) return `Sample ${i + 1} does not survive the round-trip: ${diff}`;
   }
   return null;
 }
 
-function forstaSkillnad(a, b, vag) {
+function firstDifference(a, b, path) {
   if (a === b) return null;
   if (typeof a !== typeof b || a === null || b === null)
-    return `${vag || "root"}: ${JSON.stringify(a)} ≠ ${JSON.stringify(b)}`;
+    return `${path || "root"}: ${JSON.stringify(a)} ≠ ${JSON.stringify(b)}`;
   if (Array.isArray(a)) {
-    if (!Array.isArray(b) || a.length !== b.length) return `${vag}: different array length`;
+    if (!Array.isArray(b) || a.length !== b.length) return `${path}: different array length`;
     for (let i = 0; i < a.length; i++) {
-      const s = forstaSkillnad(a[i], b[i], `${vag}[${i}]`);
-      if (s) return s;
+      const d = firstDifference(a[i], b[i], `${path}[${i}]`);
+      if (d) return d;
     }
     return null;
   }
   if (typeof a === "object") {
-    const na = Object.keys(a), nb = Object.keys(b);
-    if (na.length !== nb.length || na.some((k) => !nb.includes(k)))
-      return `${vag || "root"}: different key sets (${na.join(",")}) ≠ (${nb.join(",")})`;
-    for (const k of na) {
-      const s = forstaSkillnad(a[k], b[k], vag ? `${vag}.${k}` : k);
-      if (s) return s;
+    const ka = Object.keys(a), kb = Object.keys(b);
+    if (ka.length !== kb.length || ka.some((k) => !kb.includes(k)))
+      return `${path || "root"}: different key sets (${ka.join(",")}) ≠ (${kb.join(",")})`;
+    for (const k of ka) {
+      const d = firstDifference(a[k], b[k], path ? `${path}.${k}` : k);
+      if (d) return d;
     }
     return null;
   }
-  return `${vag}: ${JSON.stringify(a)} ≠ ${JSON.stringify(b)}`;
+  return `${path}: ${JSON.stringify(a)} ≠ ${JSON.stringify(b)}`;
 }
 
-// ---------------------------------------------------- automatiskt förslag
-// Gissa ett schema ur proverna: samma värde överallt → konst; få unika
-// strängvärden med många förekomster → enum; ISO-datum → datumMin;
-// max 2 decimaler → decimal2; "PREFIX123SUFFIX" med stabil ram → monster.
-// Förslaget valideras alltid med rundtur innan det används.
+// -------------------------------------------------------- automatic proposal
+// Guess a schema from samples: the same value everywhere -> const; few unique
+// string values with many occurrences -> enum; ISO dates -> datetimeMin; at
+// most 2 decimals -> decimal2; "PREFIX123SUFFIX" with a stable frame ->
+// pattern. The proposal is always round-trip validated before it is used.
 
 const ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?(\.\d+)?(Z|[+-]\d{2}:?\d{2})$/;
 
-function samlaVarden(prover, hamta) {
-  const varden = [];
-  for (const p of prover) hamta(p, varden);
-  return varden;
-}
+function guessField(name, values, allowConst = true) {
+  const set = values.filter((v) => v !== null && v !== undefined);
+  if (!set.length) return { name, type: "string" };
 
-function gissaFalt(namn, varden, tillatKonst = true) {
-  const satta = varden.filter((v) => v !== null && v !== undefined);
-  if (!satta.length) return { namn, typ: "str" };
+  const unique = [...new Set(set.map((v) => JSON.stringify(v)))];
+  // const saves space but LOCKS the value: data that differs is refused at
+  // encode time. The bar is therefore high, and booleans are excluded
+  // entirely — five samples happening to be true means nothing (it occurs
+  // once in sixteen, and across a thousand catalogue types it occurs
+  // constantly).
+  if (allowConst && unique.length === 1 && values.length >= 8 &&
+      set.length === values.length && typeof set[0] !== "boolean")
+    return { name, type: "const", value: set[0] };
 
-  const unika = [...new Set(satta.map((v) => JSON.stringify(v)))];
-  // konst sparar plats men LÅSER värdet: data som avviker vägras vid kodning.
-  // Tröskeln är därför högt satt, och booleaner undantas helt — att fem prov
-  // i rad råkar vara true betyder ingenting (det inträffar var sextonde gång,
-  // och över tusen katalogtyper inträffar det hela tiden).
-  if (tillatKonst && unika.length === 1 && varden.length >= 8 &&
-      satta.length === varden.length && typeof satta[0] !== "boolean")
-    return { namn, typ: "konst", varde: satta[0] };
+  if (set.every((v) => typeof v === "boolean")) return { name, type: "bool" };
 
-  if (satta.every((v) => typeof v === "boolean")) return { namn, typ: "bool" };
-
-  if (satta.every((v) => typeof v === "number")) {
-    if (satta.every(Number.isInteger)) return { namn, typ: "int" };
-    if (satta.every((v) => Math.abs(v * 100 - Math.round(v * 100)) < 1e-6))
-      return { namn, typ: "decimal2" };
-    return { namn, typ: "tal" };
+  if (set.every((v) => typeof v === "number")) {
+    if (set.every(Number.isInteger)) return { name, type: "int" };
+    if (set.every((v) => Math.abs(v * 100 - Math.round(v * 100)) < 1e-6))
+      return { name, type: "decimal2" };
+    return { name, type: "number" };
   }
 
-  if (satta.every((v) => typeof v === "string")) {
-    if (satta.every((v) => ISO.test(v) && Date.parse(v) % 60000 === 0))
-      return { namn, typ: "datumMin" };
-    if (unika.length <= 24 && satta.length >= unika.length * 3)
-      return { namn, typ: "enum", tabell: [...new Set(satta)].sort() };
-    // Mönster: samma icke-siffriga ram runt exakt en siffergrupp?
-    const delar = satta.map((v) => v.match(/^(\D*)(\d+)(\D*)$/));
-    if (delar.every(Boolean)) {
-      const [pre, suf] = [delar[0][1], delar[0][3]];
-      if ((pre || suf) && delar.every((d) => d[1] === pre && d[3] === suf) &&
-          delar.every((d) => String(Number(d[2])) === d[2]))
-        return { namn, typ: "monster", monster: `${pre}{tal}${suf}` };
+  if (set.every((v) => typeof v === "string")) {
+    if (set.every((v) => ISO.test(v) && Date.parse(v) % 60000 === 0))
+      return { name, type: "datetimeMin" };
+    if (unique.length <= 24 && set.length >= unique.length * 3)
+      return { name, type: "enum", table: [...new Set(set)].sort() };
+    // Pattern: the same non-digit frame around exactly one group of digits?
+    const parts = set.map((v) => v.match(/^(\D*)(\d+)(\D*)$/));
+    if (parts.every(Boolean)) {
+      const [pre, suf] = [parts[0][1], parts[0][3]];
+      if ((pre || suf) && parts.every((d) => d[1] === pre && d[3] === suf) &&
+          parts.every((d) => String(Number(d[2])) === d[2]))
+        return { name, type: "pattern", pattern: `${pre}{n}${suf}` };
     }
-    return { namn, typ: "str" };
+    return { name, type: "string" };
   }
 
-  const ettProv = satta[0];
-  if (Array.isArray(ettProv) && satta.every(Array.isArray) &&
-      satta.flat().every((p) => typeof p === "object" && p !== null && !Array.isArray(p)))
-    return { namn, typ: "lista", falt: gissaFaltlista(satta.flat(), tillatKonst) };
+  const one = set[0];
+  if (Array.isArray(one) && set.every(Array.isArray) &&
+      set.flat().every((p) => typeof p === "object" && p !== null && !Array.isArray(p)))
+    return { name, type: "array", fields: guessFields(set.flat(), allowConst) };
 
-  if (typeof ettProv === "object" && !Array.isArray(ettProv) &&
-      satta.every((v) => typeof v === "object" && !Array.isArray(v)))
-    return { namn, typ: "objekt", falt: gissaFaltlista(satta, tillatKonst) };
+  if (typeof one === "object" && !Array.isArray(one) &&
+      set.every((v) => typeof v === "object" && !Array.isArray(v)))
+    return { name, type: "object", fields: guessFields(set, allowConst) };
 
-  return null; // blandade typer — ingen deklarativ väg
+  return null; // mixed types — no declarative route
 }
 
-function gissaFaltlista(objekt, tillatKonst = true) {
-  const nycklar = [...new Set(objekt.flatMap(Object.keys))];
-  const falt = [];
-  for (const n of nycklar) {
-    const f = gissaFalt(n, objekt.map((o) => o[n]), tillatKonst);
-    if (!f) throw new Error(`Field "${n}" has mixed types — cannot suggest a schema`);
-    falt.push(f);
+function guessFields(objects, allowConst = true) {
+  const keys = [...new Set(objects.flatMap(Object.keys))];
+  const fields = [];
+  for (const k of keys) {
+    const f = guessField(k, objects.map((o) => o[k]), allowConst);
+    if (!f) throw new Error(`Field "${k}" has mixed types — cannot suggest a schema`);
+    fields.push(f);
   }
-  return falt;
+  return fields;
 }
 
-export function foreslaSchema(prover, { tillatKonst = true } = {}) {
-  const spec = { falt: gissaFaltlista(prover, tillatKonst) };
-  // konst på toppnivå kräver fler prover än 1 för att vara trovärdigt
-  if (prover.length < 2)
-    for (const f of spec.falt) if (f.typ === "konst") { f.typ = typeof f.varde === "number" ? "tal" : "str"; delete f.varde; }
-  const fel = validera(spec, prover);
-  if (fel) throw new Error(`Suggested schema failed validation: ${fel}`);
+export function suggestSchema(samples, { allowConst = true } = {}) {
+  const spec = { fields: guessFields(samples, allowConst) };
+  // const on the top level needs more than one sample to be credible
+  if (samples.length < 2)
+    for (const f of spec.fields)
+      if (f.type === "const") {
+        f.type = typeof f.value === "number" ? "number" : "string";
+        delete f.value;
+      }
+  const err = validate(spec, samples);
+  if (err) throw new Error(`Suggested schema failed validation: ${err}`);
   return spec;
 }

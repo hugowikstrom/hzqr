@@ -1,58 +1,58 @@
 {
-  "format": "hzqr-profil-1",
-  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "6E9U7Q",
-  "typ": "contact-personal-es",
-  "namn": "contact-personal-es",
-  "beskrivning": "Catalogue type contact-personal-es",
-  "kodek": "B",
+  "type": "contact-personal-es",
+  "name": "contact-personal-es",
+  "description": "Catalogue type contact-personal-es",
+  "codec": "B",
   "schema": {
-    "falt": [
+    "fields": [
       {
-        "namn": "listName",
-        "typ": "enum",
-        "tabell": [
+        "name": "listName",
+        "type": "enum",
+        "table": [
           "personal"
         ]
       },
       {
-        "namn": "owner",
-        "typ": "str"
+        "name": "owner",
+        "type": "string"
       },
       {
-        "namn": "updated",
-        "typ": "str"
+        "name": "updated",
+        "type": "string"
       },
       {
-        "namn": "type",
-        "typ": "enum",
-        "tabell": [
+        "name": "type",
+        "type": "enum",
+        "table": [
           "contact-personal-es"
         ]
       },
       {
-        "namn": "lang",
-        "typ": "enum",
-        "tabell": [
+        "name": "lang",
+        "type": "enum",
+        "table": [
           "es"
         ]
       },
       {
-        "namn": "contacts",
-        "typ": "lista",
-        "falt": [
+        "name": "contacts",
+        "type": "array",
+        "fields": [
           {
-            "namn": "id",
-            "typ": "int"
+            "name": "id",
+            "type": "int"
           },
           {
-            "namn": "name",
-            "typ": "str"
+            "name": "name",
+            "type": "string"
           },
           {
-            "namn": "role",
-            "typ": "enum",
-            "tabell": [
+            "name": "role",
+            "type": "enum",
+            "table": [
               "Compras",
               "Dirección",
               "Finanzas",
@@ -62,18 +62,18 @@
             ]
           },
           {
-            "namn": "email",
-            "typ": "monster",
-            "monster": "user{tal}@example.es"
+            "name": "email",
+            "type": "pattern",
+            "pattern": "user{n}@example.es"
           },
           {
-            "namn": "phone",
-            "typ": "str"
+            "name": "phone",
+            "type": "string"
           },
           {
-            "namn": "city",
-            "typ": "enum",
-            "tabell": [
+            "name": "city",
+            "type": "enum",
+            "table": [
               "Härnösand",
               "Kramfors",
               "Luleå",
@@ -87,28 +87,28 @@
             ]
           },
           {
-            "namn": "preferred",
-            "typ": "bool"
+            "name": "preferred",
+            "type": "bool"
           }
         ]
       }
     ]
   },
-  "harJsKodek": false,
-  "jsKodek": null,
-  "ordbokVersion": 1,
-  "ordbocker": [
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "dictionaries": [
     {
       "version": 1,
-      "fil": "ordbok-v1.bin",
-      "byte": 5342
+      "file": "dict-v1.bin",
+      "bytes": 5342
     }
   ],
-  "matt": {
-    "halletByte": 2186,
-    "kanonByte": 285,
-    "utanOrdbokByte": 624,
-    "originalByte": 2825
+  "measured": {
+    "heldOutBytes": 2186,
+    "canonicalBytes": 285,
+    "withoutDictBytes": 624,
+    "originalBytes": 2825
   },
-  "skapad": "2026-11-27"
+  "created": "2026-11-27"
 }

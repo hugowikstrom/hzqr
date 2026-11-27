@@ -1,27 +1,27 @@
 {
-  "format": "hzqr-profil-1",
-  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "3HTEW9",
-  "typ": "report-progress-de",
-  "namn": "report-progress-de",
-  "beskrivning": "Catalogue type report-progress-de",
-  "kodek": "B",
+  "type": "report-progress-de",
+  "name": "report-progress-de",
+  "description": "Catalogue type report-progress-de",
+  "codec": "B",
   "schema": null,
-  "harJsKodek": false,
-  "jsKodek": null,
-  "ordbokVersion": 1,
-  "ordbocker": [
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "dictionaries": [
     {
       "version": 1,
-      "fil": "ordbok-v1.bin",
-      "byte": 18129
+      "file": "dict-v1.bin",
+      "bytes": 18129
     }
   ],
-  "matt": {
-    "halletByte": 4433,
-    "kanonByte": 607,
-    "utanOrdbokByte": 955,
-    "originalByte": 3391
+  "measured": {
+    "heldOutBytes": 4433,
+    "canonicalBytes": 607,
+    "withoutDictBytes": 955,
+    "originalBytes": 3391
   },
-  "skapad": "2026-11-27"
+  "created": "2026-11-27"
 }

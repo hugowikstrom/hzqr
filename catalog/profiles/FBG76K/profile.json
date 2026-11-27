@@ -1,27 +1,27 @@
 {
-  "format": "hzqr-profil-1",
-  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "FBG76K",
-  "typ": "form-survey-en",
-  "namn": "form-survey-en",
-  "beskrivning": "Catalogue type form-survey-en",
-  "kodek": "B",
+  "type": "form-survey-en",
+  "name": "form-survey-en",
+  "description": "Catalogue type form-survey-en",
+  "codec": "B",
   "schema": null,
-  "harJsKodek": false,
-  "jsKodek": null,
-  "ordbokVersion": 1,
-  "ordbocker": [
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "dictionaries": [
     {
       "version": 1,
-      "fil": "ordbok-v1.bin",
-      "byte": 13883
+      "file": "dict-v1.bin",
+      "bytes": 13883
     }
   ],
-  "matt": {
-    "halletByte": 2596,
-    "kanonByte": 352,
-    "utanOrdbokByte": 564,
-    "originalByte": 2594
+  "measured": {
+    "heldOutBytes": 2596,
+    "canonicalBytes": 352,
+    "withoutDictBytes": 564,
+    "originalBytes": 2594
   },
-  "skapad": "2026-11-27"
+  "created": "2026-11-27"
 }

@@ -1,27 +1,27 @@
 {
-  "format": "hzqr-profil-1",
-  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "JXV5EU",
-  "typ": "menu-drinks-es",
-  "namn": "menu-drinks-es",
-  "beskrivning": "Catalogue type menu-drinks-es",
-  "kodek": "B",
+  "type": "menu-drinks-es",
+  "name": "menu-drinks-es",
+  "description": "Catalogue type menu-drinks-es",
+  "codec": "B",
   "schema": null,
-  "harJsKodek": false,
-  "jsKodek": null,
-  "ordbokVersion": 1,
-  "ordbocker": [
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "dictionaries": [
     {
       "version": 1,
-      "fil": "ordbok-v1.bin",
-      "byte": 15692
+      "file": "dict-v1.bin",
+      "bytes": 15692
     }
   ],
-  "matt": {
-    "halletByte": 3424,
-    "kanonByte": 473,
-    "utanOrdbokByte": 822,
-    "originalByte": 3019
+  "measured": {
+    "heldOutBytes": 3424,
+    "canonicalBytes": 473,
+    "withoutDictBytes": 822,
+    "originalBytes": 3019
   },
-  "skapad": "2026-11-27"
+  "created": "2026-11-27"
 }

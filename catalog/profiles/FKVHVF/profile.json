@@ -1,68 +1,68 @@
 {
-  "format": "hzqr-profil-1",
-  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "FKVHVF",
-  "typ": "warranty-exclusions-es",
-  "namn": "warranty-exclusions-es",
-  "beskrivning": "Catalogue type warranty-exclusions-es",
-  "kodek": "B",
+  "type": "warranty-exclusions-es",
+  "name": "warranty-exclusions-es",
+  "description": "Catalogue type warranty-exclusions-es",
+  "codec": "B",
   "schema": {
-    "falt": [
+    "fields": [
       {
-        "namn": "policyNumber",
-        "typ": "monster",
-        "monster": "W-{tal}"
+        "name": "policyNumber",
+        "type": "pattern",
+        "pattern": "W-{n}"
       },
       {
-        "namn": "scope",
-        "typ": "enum",
-        "tabell": [
+        "name": "scope",
+        "type": "enum",
+        "table": [
           "exclusions"
         ]
       },
       {
-        "namn": "product",
-        "typ": "monster",
-        "monster": "ART-{tal}"
+        "name": "product",
+        "type": "pattern",
+        "pattern": "ART-{n}"
       },
       {
-        "namn": "purchased",
-        "typ": "str"
+        "name": "purchased",
+        "type": "string"
       },
       {
-        "namn": "months",
-        "typ": "int"
+        "name": "months",
+        "type": "int"
       },
       {
-        "namn": "holder",
-        "typ": "str"
+        "name": "holder",
+        "type": "string"
       },
       {
-        "namn": "type",
-        "typ": "enum",
-        "tabell": [
+        "name": "type",
+        "type": "enum",
+        "table": [
           "warranty-exclusions-es"
         ]
       },
       {
-        "namn": "lang",
-        "typ": "enum",
-        "tabell": [
+        "name": "lang",
+        "type": "enum",
+        "table": [
           "es"
         ]
       },
       {
-        "namn": "clauses",
-        "typ": "lista",
-        "falt": [
+        "name": "clauses",
+        "type": "array",
+        "fields": [
           {
-            "namn": "section",
-            "typ": "str"
+            "name": "section",
+            "type": "string"
           },
           {
-            "namn": "heading",
-            "typ": "enum",
-            "tabell": [
+            "name": "heading",
+            "type": "enum",
+            "table": [
               "Alcance",
               "Compensación",
               "Exclusiones",
@@ -71,28 +71,28 @@
             ]
           },
           {
-            "namn": "body",
-            "typ": "str"
+            "name": "body",
+            "type": "string"
           }
         ]
       }
     ]
   },
-  "harJsKodek": false,
-  "jsKodek": null,
-  "ordbokVersion": 1,
-  "ordbocker": [
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "dictionaries": [
     {
       "version": 1,
-      "fil": "ordbok-v1.bin",
-      "byte": 16167
+      "file": "dict-v1.bin",
+      "bytes": 16167
     }
   ],
-  "matt": {
-    "halletByte": 4776,
-    "kanonByte": 627,
-    "utanOrdbokByte": 957,
-    "originalByte": 3672
+  "measured": {
+    "heldOutBytes": 4776,
+    "canonicalBytes": 627,
+    "withoutDictBytes": 957,
+    "originalBytes": 3672
   },
-  "skapad": "2026-11-27"
+  "created": "2026-11-27"
 }

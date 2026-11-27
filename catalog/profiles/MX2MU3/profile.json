@@ -1,77 +1,77 @@
 {
-  "format": "hzqr-profil-1",
-  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "MX2MU3",
-  "typ": "telemetry-gps-es",
-  "namn": "telemetry-gps-es",
-  "beskrivning": "Catalogue type telemetry-gps-es",
-  "kodek": "B",
+  "type": "telemetry-gps-es",
+  "name": "telemetry-gps-es",
+  "description": "Catalogue type telemetry-gps-es",
+  "codec": "B",
   "schema": {
-    "falt": [
+    "fields": [
       {
-        "namn": "deviceId",
-        "typ": "monster",
-        "monster": "dev-{tal}"
+        "name": "deviceId",
+        "type": "pattern",
+        "pattern": "dev-{n}"
       },
       {
-        "namn": "metric",
-        "typ": "enum",
-        "tabell": [
+        "name": "metric",
+        "type": "enum",
+        "table": [
           "gps"
         ]
       },
       {
-        "namn": "quantity",
-        "typ": "str"
+        "name": "quantity",
+        "type": "string"
       },
       {
-        "namn": "interval",
-        "typ": "str"
+        "name": "interval",
+        "type": "string"
       },
       {
-        "namn": "location",
-        "typ": "objekt",
-        "falt": [
+        "name": "location",
+        "type": "object",
+        "fields": [
           {
-            "namn": "lat",
-            "typ": "tal"
+            "name": "lat",
+            "type": "number"
           },
           {
-            "namn": "lon",
-            "typ": "tal"
+            "name": "lon",
+            "type": "number"
           }
         ]
       },
       {
-        "namn": "type",
-        "typ": "enum",
-        "tabell": [
+        "name": "type",
+        "type": "enum",
+        "table": [
           "telemetry-gps-es"
         ]
       },
       {
-        "namn": "lang",
-        "typ": "enum",
-        "tabell": [
+        "name": "lang",
+        "type": "enum",
+        "table": [
           "es"
         ]
       },
       {
-        "namn": "samples",
-        "typ": "lista",
-        "falt": [
+        "name": "samples",
+        "type": "array",
+        "fields": [
           {
-            "namn": "t",
-            "typ": "int"
+            "name": "t",
+            "type": "int"
           },
           {
-            "namn": "v",
-            "typ": "decimal2"
+            "name": "v",
+            "type": "decimal2"
           },
           {
-            "namn": "q",
-            "typ": "enum",
-            "tabell": [
+            "name": "q",
+            "type": "enum",
+            "table": [
               "bad",
               "est",
               "ok"
@@ -81,21 +81,21 @@
       }
     ]
   },
-  "harJsKodek": false,
-  "jsKodek": null,
-  "ordbokVersion": 1,
-  "ordbocker": [
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "dictionaries": [
     {
       "version": 1,
-      "fil": "ordbok-v1.bin",
-      "byte": 5712
+      "file": "dict-v1.bin",
+      "bytes": 5712
     }
   ],
-  "matt": {
-    "halletByte": 2070,
-    "kanonByte": 239,
-    "utanOrdbokByte": 477,
-    "originalByte": 2102
+  "measured": {
+    "heldOutBytes": 2070,
+    "canonicalBytes": 239,
+    "withoutDictBytes": 477,
+    "originalBytes": 2102
   },
-  "skapad": "2026-11-27"
+  "created": "2026-11-27"
 }

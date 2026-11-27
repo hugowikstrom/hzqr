@@ -1,27 +1,27 @@
 {
-  "format": "hzqr-profil-1",
-  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "AETMK4",
-  "typ": "form-application-fr",
-  "namn": "form-application-fr",
-  "beskrivning": "Catalogue type form-application-fr",
-  "kodek": "B",
+  "type": "form-application-fr",
+  "name": "form-application-fr",
+  "description": "Catalogue type form-application-fr",
+  "codec": "B",
   "schema": null,
-  "harJsKodek": false,
-  "jsKodek": null,
-  "ordbokVersion": 1,
-  "ordbocker": [
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "dictionaries": [
     {
       "version": 1,
-      "fil": "ordbok-v1.bin",
-      "byte": 14055
+      "file": "dict-v1.bin",
+      "bytes": 14055
     }
   ],
-  "matt": {
-    "halletByte": 2515,
-    "kanonByte": 365,
-    "utanOrdbokByte": 603,
-    "originalByte": 2634
+  "measured": {
+    "heldOutBytes": 2515,
+    "canonicalBytes": 365,
+    "withoutDictBytes": 603,
+    "originalBytes": 2634
   },
-  "skapad": "2026-11-27"
+  "created": "2026-11-27"
 }

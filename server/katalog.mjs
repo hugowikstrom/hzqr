@@ -23,7 +23,7 @@ function las() {
   if (INDEX !== null) return INDEX;
   try {
     const rå = JSON.parse(fs.readFileSync(path.join(KATALOG, "index.json"), "utf8"));
-    INDEX = new Map(rå.profiler.map((p) => [p.id, p]));
+    INDEX = new Map(rå.profiles.map((p) => [p.id, p]));
   } catch {
     INDEX = new Map();   // katalogen är valfri — servern ska starta utan den
   }
@@ -46,14 +46,14 @@ export function lasKatalogProfil(id) {
   const meta = JSON.parse(fs.readFileSync(path.join(dir, "profile.json"), "utf8"));
   return {
     id,
-    meta: { ...meta, ordbokVersion: meta.ordbokVersion || 1, katalog: true },
-    ordbokVag: path.join(dir, `ordbok-v${meta.ordbokVersion || 1}.bin`),
+    meta: { ...meta, dictVersion: meta.dictVersion || 1, catalogue: true },
+    ordbokVag: path.join(dir, `dict-v${meta.dictVersion || 1}.bin`),
     jsKod: null,
   };
 }
 
 export function ordbokVagKatalog(id, version) {
-  const vag = path.join(KATALOG, id, `ordbok-v${version}.bin`);
+  const vag = path.join(KATALOG, id, `dict-v${version}.bin`);
   return fs.existsSync(vag) ? vag : null;
 }
 
@@ -71,7 +71,7 @@ export function kortlista(objekt, n = 16) {
   const rankade = [];
   for (const p of idx.values()) {
     if (!p.sig) continue;
-    rankade.push({ id: p.id, typ: p.typ, poang: poang(sig, p.sig) });
+    rankade.push({ id: p.id, typ: p.type, poang: poang(sig, p.sig) });
   }
   rankade.sort((a, b) => b.poang - a.poang);
   const valda = rankade.filter((r) => r.poang > 0.15).slice(0, n);

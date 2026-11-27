@@ -1,27 +1,27 @@
 {
-  "format": "hzqr-profil-1",
-  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "QEDUJ6",
-  "typ": "telemetry-gps-de",
-  "namn": "telemetry-gps-de",
-  "beskrivning": "Catalogue type telemetry-gps-de",
-  "kodek": "B",
+  "type": "telemetry-gps-de",
+  "name": "telemetry-gps-de",
+  "description": "Catalogue type telemetry-gps-de",
+  "codec": "B",
   "schema": null,
-  "harJsKodek": false,
-  "jsKodek": null,
-  "ordbokVersion": 1,
-  "ordbocker": [
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "dictionaries": [
     {
       "version": 1,
-      "fil": "ordbok-v1.bin",
-      "byte": 11210
+      "file": "dict-v1.bin",
+      "bytes": 11210
     }
   ],
-  "matt": {
-    "halletByte": 2534,
-    "kanonByte": 340,
-    "utanOrdbokByte": 478,
-    "originalByte": 2096
+  "measured": {
+    "heldOutBytes": 2534,
+    "canonicalBytes": 340,
+    "withoutDictBytes": 478,
+    "originalBytes": 2096
   },
-  "skapad": "2026-11-27"
+  "created": "2026-11-27"
 }

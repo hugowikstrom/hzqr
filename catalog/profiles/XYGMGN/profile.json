@@ -1,27 +1,27 @@
 {
-  "format": "hzqr-profil-1",
-  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "XYGMGN",
-  "typ": "report-audit-es",
-  "namn": "report-audit-es",
-  "beskrivning": "Catalogue type report-audit-es",
-  "kodek": "B",
+  "type": "report-audit-es",
+  "name": "report-audit-es",
+  "description": "Catalogue type report-audit-es",
+  "codec": "B",
   "schema": null,
-  "harJsKodek": false,
-  "jsKodek": null,
-  "ordbokVersion": 1,
-  "ordbocker": [
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "dictionaries": [
     {
       "version": 1,
-      "fil": "ordbok-v1.bin",
-      "byte": 18262
+      "file": "dict-v1.bin",
+      "bytes": 18262
     }
   ],
-  "matt": {
-    "halletByte": 4350,
-    "kanonByte": 614,
-    "utanOrdbokByte": 909,
-    "originalByte": 3534
+  "measured": {
+    "heldOutBytes": 4350,
+    "canonicalBytes": 614,
+    "withoutDictBytes": 909,
+    "originalBytes": 3534
   },
-  "skapad": "2026-11-27"
+  "created": "2026-11-27"
 }

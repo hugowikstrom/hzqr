@@ -1,27 +1,27 @@
 {
-  "format": "hzqr-profil-1",
-  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "EMXM3M",
-  "typ": "menu-allergen-en",
-  "namn": "menu-allergen-en",
-  "beskrivning": "Catalogue type menu-allergen-en",
-  "kodek": "B",
+  "type": "menu-allergen-en",
+  "name": "menu-allergen-en",
+  "description": "Catalogue type menu-allergen-en",
+  "codec": "B",
   "schema": null,
-  "harJsKodek": false,
-  "jsKodek": null,
-  "ordbokVersion": 1,
-  "ordbocker": [
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "dictionaries": [
     {
       "version": 1,
-      "fil": "ordbok-v1.bin",
-      "byte": 15506
+      "file": "dict-v1.bin",
+      "bytes": 15506
     }
   ],
-  "matt": {
-    "halletByte": 3516,
-    "kanonByte": 464,
-    "utanOrdbokByte": 774,
-    "originalByte": 2894
+  "measured": {
+    "heldOutBytes": 3516,
+    "canonicalBytes": 464,
+    "withoutDictBytes": 774,
+    "originalBytes": 2894
   },
-  "skapad": "2026-11-27"
+  "created": "2026-11-27"
 }

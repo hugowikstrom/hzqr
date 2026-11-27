@@ -1,27 +1,27 @@
 {
-  "format": "hzqr-profil-1",
-  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "ZHHHSU",
-  "typ": "report-financial-de",
-  "namn": "report-financial-de",
-  "beskrivning": "Catalogue type report-financial-de",
-  "kodek": "B",
+  "type": "report-financial-de",
+  "name": "report-financial-de",
+  "description": "Catalogue type report-financial-de",
+  "codec": "B",
   "schema": null,
-  "harJsKodek": false,
-  "jsKodek": null,
-  "ordbokVersion": 1,
-  "ordbocker": [
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "dictionaries": [
     {
       "version": 1,
-      "fil": "ordbok-v1.bin",
-      "byte": 17691
+      "file": "dict-v1.bin",
+      "bytes": 17691
     }
   ],
-  "matt": {
-    "halletByte": 4422,
-    "kanonByte": 597,
-    "utanOrdbokByte": 956,
-    "originalByte": 3391
+  "measured": {
+    "heldOutBytes": 4422,
+    "canonicalBytes": 597,
+    "withoutDictBytes": 956,
+    "originalBytes": 3391
   },
-  "skapad": "2026-11-27"
+  "created": "2026-11-27"
 }

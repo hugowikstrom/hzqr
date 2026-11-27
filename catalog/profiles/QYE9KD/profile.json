@@ -1,27 +1,27 @@
 {
-  "format": "hzqr-profil-1",
-  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "QYE9KD",
-  "typ": "report-inspection-sv",
-  "namn": "report-inspection-sv",
-  "beskrivning": "Catalogue type report-inspection-sv",
-  "kodek": "B",
+  "type": "report-inspection-sv",
+  "name": "report-inspection-sv",
+  "description": "Catalogue type report-inspection-sv",
+  "codec": "B",
   "schema": null,
-  "harJsKodek": false,
-  "jsKodek": null,
-  "ordbokVersion": 1,
-  "ordbocker": [
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "dictionaries": [
     {
       "version": 1,
-      "fil": "ordbok-v1.bin",
-      "byte": 18251
+      "file": "dict-v1.bin",
+      "bytes": 18251
     }
   ],
-  "matt": {
-    "halletByte": 4375,
-    "kanonByte": 586,
-    "utanOrdbokByte": 904,
-    "originalByte": 3238
+  "measured": {
+    "heldOutBytes": 4375,
+    "canonicalBytes": 586,
+    "withoutDictBytes": 904,
+    "originalBytes": 3238
   },
-  "skapad": "2026-11-27"
+  "created": "2026-11-27"
 }

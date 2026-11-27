@@ -10,7 +10,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { packa, korProcess, KODEKAR } from "./kodek.mjs";
-import { schemaKoda, schemaAvkoda, validera, foreslaSchema } from "./schema.mjs";
+import { schemaEncode, schemaDecode, validate, suggestSchema } from "./schema.mjs";
 import { lasKatalogProfil, ordbokVagKatalog, finnsIKatalogen } from "./katalog.mjs";
 
 const ROT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
@@ -99,13 +99,13 @@ export function korJsKodek(kod, riktning, dataBuf, timeoutMs = 2000) {
 // minifierad JSON. Returnerar Buffer.
 export async function transformera(objekt, meta, jsKod) {
   if (jsKod) return korJsKodek(jsKod, "koda", Buffer.from(JSON.stringify(objekt)));
-  if (meta?.schema) return Buffer.from(JSON.stringify(schemaKoda(objekt, meta.schema)));
+  if (meta?.schema) return Buffer.from(JSON.stringify(schemaEncode(objekt, meta.schema)));
   return Buffer.from(JSON.stringify(objekt));
 }
 
 export async function transformeraTillbaka(buf, meta, jsKod) {
   if (jsKod) return JSON.parse((await korJsKodek(jsKod, "avkoda", buf)).toString("utf8"));
-  if (meta?.schema) return schemaAvkoda(JSON.parse(buf.toString("utf8")), meta.schema);
+  if (meta?.schema) return schemaDecode(JSON.parse(buf.toString("utf8")), meta.schema);
   return JSON.parse(buf.toString("utf8"));
 }
 
@@ -136,7 +136,7 @@ async function kravJsRundtur(tolkade, jsKodek) {
 // Bygg och skriv ordboksversion <version> ur transformerade prover.
 // Brotli: rått prefix (senaste 110 KB). zstd: --train, rått prefix som reserv.
 async function byggOrdbok(dir, kodek, transformerade, version) {
-  const malFil = version <= 1 ? "ordbok.bin" : `ordbok-v${version}.bin`;
+  const malFil = `dict-v${version}.bin`;
   return byggOrdbokTill(path.join(dir, malFil), kodek, transformerade);
 }
 
@@ -189,10 +189,10 @@ export function listaProfiler() {
   return fs.readdirSync(PROFILER).sort().map((id) => {
     try {
       const m = JSON.parse(fs.readFileSync(path.join(PROFILER, id, "meta.json"), "utf8"));
-      return { id, namn: m.namn, beskrivning: m.beskrivning, kodek: m.kodek,
-               skapad: m.skapad, antalProver: m.antalProver, harSchema: !!m.schema,
-               harJsKodek: m.harJsKodek, snittPayload: m.snittPayload,
-               ordbokVersion: m.ordbokVersion || 1 };
+      return { id, name: m.name, description: m.description, codec: m.codec,
+               created: m.created, sampleCount: m.sampleCount, hasSchema: !!m.schema,
+               hasJsCodec: m.hasJsCodec, estimatedPayload: m.estimatedPayload,
+               dictVersion: m.dictVersion || 1 };
     } catch { return null; }
   }).filter(Boolean);
 }
@@ -217,10 +217,10 @@ export async function skapaProfil({ namn, beskrivning = "", kodek = "B", prover,
       throw new FelMedStatus(400, "JS codec: max 64 KB of source");
     await kravJsRundtur(tolkade, jsKodek);
   } else if (schema === "auto") {
-    try { spec = foreslaSchema(tolkade); }
+    try { spec = suggestSchema(tolkade); }
     catch { spec = null; } // ingen deklarativ väg — kör ren JSON, ordboken gör jobbet
   } else if (schema && typeof schema === "object") {
-    const fel = validera(schema, tolkade);
+    const fel = validate(schema, tolkade);
     if (fel) throw new FelMedStatus(400, `Schema rejected: ${fel}`);
     spec = schema;
   }
@@ -242,10 +242,10 @@ export async function skapaProfil({ namn, beskrivning = "", kodek = "B", prover,
     if (jsKodek) fs.writeFileSync(path.join(dir, "kodek.mjs"), jsKodek);
 
     const meta = {
-      namn, beskrivning, kodek, schema: spec, harJsKodek: !!jsKodek,
-      skapad: new Date().toISOString(), antalProver: tolkade.length,
-      ordbokVersion: 1,
-      snittPayload: await uppskattadPayload(dir, transformerade, kodek),
+      name: namn, description: beskrivning, codec: kodek, schema: spec,
+      hasJsCodec: !!jsKodek, created: new Date().toISOString(),
+      sampleCount: tolkade.length, dictVersion: 1,
+      estimatedPayload: await uppskattadPayload(dir, transformerade, kodek),
     };
     fs.writeFileSync(path.join(dir, "meta.json"), JSON.stringify(meta, null, 2));
     return { id, ...meta };
@@ -264,7 +264,7 @@ export async function utokaProfil(id, prover) {
   let meta;
   try { meta = JSON.parse(fs.readFileSync(path.join(dir, "meta.json"), "utf8")); }
   catch { throw new FelMedStatus(404, `Profile ${id} does not exist`); }
-  meta.ordbokVersion = meta.ordbokVersion || 1;
+  meta.dictVersion = meta.dictVersion || 1;
 
   const provDir = path.join(dir, "prover");
   const gamlaFiler = fs.readdirSync(provDir).filter((f) => f.endsWith(".json")).sort(
@@ -276,7 +276,7 @@ export async function utokaProfil(id, prover) {
   const jsKod = fs.existsSync(jsVag) ? fs.readFileSync(jsVag, "utf8") : null;
   if (jsKod) await kravJsRundtur(nya, jsKod);
   else if (meta.schema) {
-    const fel = validera(meta.schema, nya);
+    const fel = validate(meta.schema, nya);
     if (fel) throw new FelMedStatus(400,
       `New samples do not fit the frozen schema (extending must not break already-printed codes): ${fel}`);
   }
@@ -292,12 +292,12 @@ export async function utokaProfil(id, prover) {
   nya.forEach((t, i) =>
     fs.writeFileSync(path.join(provDir, `prov-${gamlaFiler.length + i + 1}.json`), JSON.stringify(t)));
 
-  const nyVersion = meta.ordbokVersion + 1;
-  const ordbokVag = await byggOrdbok(dir, meta.kodek, transformerade, nyVersion);
+  const nyVersion = meta.dictVersion + 1;
+  const ordbokVag = await byggOrdbok(dir, meta.codec, transformerade, nyVersion);
 
-  meta.ordbokVersion = nyVersion;
-  meta.antalProver = allaTolkade.length;
-  meta.snittPayload = await uppskattadPayload(dir, transformerade, meta.kodek);
+  meta.dictVersion = nyVersion;
+  meta.sampleCount = allaTolkade.length;
+  meta.estimatedPayload = await uppskattadPayload(dir, transformerade, meta.codec);
   fs.writeFileSync(path.join(dir, "meta.json"), JSON.stringify(meta, null, 2));
   return { id, ...meta };
 }
@@ -307,7 +307,7 @@ export async function utokaProfil(id, prover) {
 // brotlis bakåtreferenser räknas från datats start, så en växande ordbok
 // hade förskjutit avstånden och knäckt varje redan tryckt QR-kod.
 export function ordbokVagForVersion(id, version) {
-  const fil = version <= 1 ? "ordbok.bin" : `ordbok-v${version}.bin`;
+  const fil = `dict-v${version}.bin`;
   const vag = path.join(PROFILER, id, fil);
   if (fs.existsSync(vag)) return vag;
   const kat = ordbokVagKatalog(id, version);   // katalogprofil?
@@ -328,9 +328,9 @@ export function lasProfil(id) {
     if (k) return k;
     throw new FelMedStatus(404, `Profile ${id} does not exist`);
   }
-  meta.ordbokVersion = meta.ordbokVersion || 1;
-  const ordbokVag = fs.existsSync(path.join(dir, "ordbok.bin"))
-    ? ordbokVagForVersion(id, meta.ordbokVersion) : null;
+  meta.dictVersion = meta.dictVersion || 1;
+  const ordbokVag = fs.existsSync(path.join(dir, "dict-v1.bin"))
+    ? ordbokVagForVersion(id, meta.dictVersion) : null;
   const jsVag = path.join(dir, "kodek.mjs");
   const jsKod = fs.existsSync(jsVag) ? fs.readFileSync(jsVag, "utf8") : null;
   return { id, meta, ordbokVag, jsKod };
@@ -341,26 +341,26 @@ export function exportProfil(id) {
   const { meta } = lasProfil(id);
   const dir = path.join(PROFILER, id);
   const ordbocker = [];
-  for (let v = 1; v <= meta.ordbokVersion; v++) {
-    const fil = v === 1 ? "ordbok.bin" : `ordbok-v${v}.bin`;
+  for (let v = 1; v <= meta.dictVersion; v++) {
+    const fil = `dict-v${v}.bin`;
     const vag = path.join(dir, fil);
     if (fs.existsSync(vag))
-      ordbocker.push({ version: v, fil: `ordbok-v${v}.bin`, byte: fs.statSync(vag).size });
+      ordbocker.push({ version: v, file: `dict-v${v}.bin`, bytes: fs.statSync(vag).size });
   }
   const jsVag = path.join(dir, "kodek.mjs");
   return {
-    format: "hzqr-profil-1",
-    bas: BAS_URL,
+    format: "hzqr-profile-1",
+    base: BAS_URL,
     id,
-    namn: meta.namn,
-    beskrivning: meta.beskrivning,
-    kodek: meta.kodek,
+    name: meta.name,
+    description: meta.description,
+    codec: meta.codec,
     schema: meta.schema ?? null,
-    harJsKodek: !!meta.harJsKodek,
-    jsKodek: fs.existsSync(jsVag) ? fs.readFileSync(jsVag, "utf8") : null,
-    ordbokVersion: meta.ordbokVersion,
-    ordbocker,
-    skapad: meta.skapad,
+    hasJsCodec: !!meta.hasJsCodec,
+    jsCodec: fs.existsSync(jsVag) ? fs.readFileSync(jsVag, "utf8") : null,
+    dictVersion: meta.dictVersion,
+    dictionaries: ordbocker,
+    created: meta.created,
   };
 }
 

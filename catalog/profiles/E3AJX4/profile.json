@@ -1,27 +1,27 @@
 {
-  "format": "hzqr-profil-1",
-  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "E3AJX4",
-  "typ": "form-incident-fr",
-  "namn": "form-incident-fr",
-  "beskrivning": "Catalogue type form-incident-fr",
-  "kodek": "B",
+  "type": "form-incident-fr",
+  "name": "form-incident-fr",
+  "description": "Catalogue type form-incident-fr",
+  "codec": "B",
   "schema": null,
-  "harJsKodek": false,
-  "jsKodek": null,
-  "ordbokVersion": 1,
-  "ordbocker": [
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "dictionaries": [
     {
       "version": 1,
-      "fil": "ordbok-v1.bin",
-      "byte": 14390
+      "file": "dict-v1.bin",
+      "bytes": 14390
     }
   ],
-  "matt": {
-    "halletByte": 2521,
-    "kanonByte": 384,
-    "utanOrdbokByte": 662,
-    "originalByte": 2710
+  "measured": {
+    "heldOutBytes": 2521,
+    "canonicalBytes": 384,
+    "withoutDictBytes": 662,
+    "originalBytes": 2710
   },
-  "skapad": "2026-11-27"
+  "created": "2026-11-27"
 }

@@ -1,105 +1,105 @@
 {
-  "format": "hzqr-profil-1",
-  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "XJ99TW",
-  "typ": "payment-swish-es",
-  "namn": "payment-swish-es",
-  "beskrivning": "Catalogue type payment-swish-es",
-  "kodek": "B",
+  "type": "payment-swish-es",
+  "name": "payment-swish-es",
+  "description": "Catalogue type payment-swish-es",
+  "codec": "B",
   "schema": {
-    "falt": [
+    "fields": [
       {
-        "namn": "documentType",
-        "typ": "enum",
-        "tabell": [
+        "name": "documentType",
+        "type": "enum",
+        "table": [
           "payment-instruction"
         ]
       },
       {
-        "namn": "method",
-        "typ": "enum",
-        "tabell": [
+        "name": "method",
+        "type": "enum",
+        "table": [
           "swish"
         ]
       },
       {
-        "namn": "payee",
-        "typ": "objekt",
-        "falt": [
+        "name": "payee",
+        "type": "object",
+        "fields": [
           {
-            "namn": "name",
-            "typ": "str"
+            "name": "name",
+            "type": "string"
           },
           {
-            "namn": "orgNumber",
-            "typ": "enum",
-            "tabell": [
+            "name": "orgNumber",
+            "type": "enum",
+            "table": [
               "556677-8899"
             ]
           },
           {
-            "namn": "vatNumber",
-            "typ": "enum",
-            "tabell": [
+            "name": "vatNumber",
+            "type": "enum",
+            "table": [
               "SE556677889901"
             ]
           }
         ]
       },
       {
-        "namn": "reference",
-        "typ": "monster",
-        "monster": "OCR{tal}"
+        "name": "reference",
+        "type": "pattern",
+        "pattern": "OCR{n}"
       },
       {
-        "namn": "currency",
-        "typ": "enum",
-        "tabell": [
+        "name": "currency",
+        "type": "enum",
+        "table": [
           "SEK"
         ]
       },
       {
-        "namn": "issued",
-        "typ": "str"
+        "name": "issued",
+        "type": "string"
       },
       {
-        "namn": "dueDate",
-        "typ": "str"
+        "name": "dueDate",
+        "type": "string"
       },
       {
-        "namn": "totalSek",
-        "typ": "decimal2"
+        "name": "totalSek",
+        "type": "decimal2"
       },
       {
-        "namn": "type",
-        "typ": "enum",
-        "tabell": [
+        "name": "type",
+        "type": "enum",
+        "table": [
           "payment-swish-es"
         ]
       },
       {
-        "namn": "lang",
-        "typ": "enum",
-        "tabell": [
+        "name": "lang",
+        "type": "enum",
+        "table": [
           "es"
         ]
       },
       {
-        "namn": "instructions",
-        "typ": "lista",
-        "falt": [
+        "name": "instructions",
+        "type": "array",
+        "fields": [
           {
-            "namn": "step",
-            "typ": "int"
+            "name": "step",
+            "type": "int"
           },
           {
-            "namn": "instruction",
-            "typ": "str"
+            "name": "instruction",
+            "type": "string"
           },
           {
-            "namn": "field",
-            "typ": "enum",
-            "tabell": [
+            "name": "field",
+            "type": "enum",
+            "table": [
               "beneficiario",
               "concepto",
               "importe",
@@ -108,9 +108,9 @@
             ]
           },
           {
-            "namn": "value",
-            "typ": "enum",
-            "tabell": [
+            "name": "value",
+            "type": "enum",
+            "table": [
               "123 275 53 79",
               "123 339 71 29",
               "123 380 74 91",
@@ -119,28 +119,28 @@
             ]
           },
           {
-            "namn": "mandatory",
-            "typ": "bool"
+            "name": "mandatory",
+            "type": "bool"
           }
         ]
       }
     ]
   },
-  "harJsKodek": false,
-  "jsKodek": null,
-  "ordbokVersion": 1,
-  "ordbocker": [
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "dictionaries": [
     {
       "version": 1,
-      "fil": "ordbok-v1.bin",
-      "byte": 9155
+      "file": "dict-v1.bin",
+      "bytes": 9155
     }
   ],
-  "matt": {
-    "halletByte": 3001,
-    "kanonByte": 440,
-    "utanOrdbokByte": 761,
-    "originalByte": 3240
+  "measured": {
+    "heldOutBytes": 3001,
+    "canonicalBytes": 440,
+    "withoutDictBytes": 761,
+    "originalBytes": 3240
   },
-  "skapad": "2026-11-27"
+  "created": "2026-11-27"
 }

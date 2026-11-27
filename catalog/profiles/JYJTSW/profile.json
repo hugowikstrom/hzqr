@@ -1,27 +1,27 @@
 {
-  "format": "hzqr-profil-1",
-  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "JYJTSW",
-  "typ": "contract-termination-sv",
-  "namn": "contract-termination-sv",
-  "beskrivning": "Catalogue type contract-termination-sv",
-  "kodek": "B",
+  "type": "contract-termination-sv",
+  "name": "contract-termination-sv",
+  "description": "Catalogue type contract-termination-sv",
+  "codec": "B",
   "schema": null,
-  "harJsKodek": false,
-  "jsKodek": null,
-  "ordbokVersion": 1,
-  "ordbocker": [
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "dictionaries": [
     {
       "version": 1,
-      "fil": "ordbok-v1.bin",
-      "byte": 19652
+      "file": "dict-v1.bin",
+      "bytes": 19652
     }
   ],
-  "matt": {
-    "halletByte": 5118,
-    "kanonByte": 702,
-    "utanOrdbokByte": 1080,
-    "originalByte": 3760
+  "measured": {
+    "heldOutBytes": 5118,
+    "canonicalBytes": 702,
+    "withoutDictBytes": 1080,
+    "originalBytes": 3760
   },
-  "skapad": "2026-11-27"
+  "created": "2026-11-27"
 }

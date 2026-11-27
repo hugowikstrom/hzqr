@@ -1,73 +1,73 @@
 {
-  "format": "hzqr-profil-1",
-  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "38BSTU",
-  "typ": "manual-firmware-sv",
-  "namn": "manual-firmware-sv",
-  "beskrivning": "Catalogue type manual-firmware-sv",
-  "kodek": "B",
+  "type": "manual-firmware-sv",
+  "name": "manual-firmware-sv",
+  "description": "Catalogue type manual-firmware-sv",
+  "codec": "B",
   "schema": {
-    "falt": [
+    "fields": [
       {
-        "namn": "product",
-        "typ": "str"
+        "name": "product",
+        "type": "string"
       },
       {
-        "namn": "chapter",
-        "typ": "enum",
-        "tabell": [
+        "name": "chapter",
+        "type": "enum",
+        "table": [
           "firmware"
         ]
       },
       {
-        "namn": "revision",
-        "typ": "str"
+        "name": "revision",
+        "type": "string"
       },
       {
-        "namn": "language",
-        "typ": "enum",
-        "tabell": [
+        "name": "language",
+        "type": "enum",
+        "table": [
           "sv"
         ]
       },
       {
-        "namn": "pages",
-        "typ": "int"
+        "name": "pages",
+        "type": "int"
       },
       {
-        "namn": "type",
-        "typ": "enum",
-        "tabell": [
+        "name": "type",
+        "type": "enum",
+        "table": [
           "manual-firmware-sv"
         ]
       },
       {
-        "namn": "lang",
-        "typ": "enum",
-        "tabell": [
+        "name": "lang",
+        "type": "enum",
+        "table": [
           "sv"
         ]
       },
       {
-        "namn": "steps",
-        "typ": "lista",
-        "falt": [
+        "name": "steps",
+        "type": "array",
+        "fields": [
           {
-            "namn": "step",
-            "typ": "int"
+            "name": "step",
+            "type": "int"
           },
           {
-            "namn": "text",
-            "typ": "str"
+            "name": "text",
+            "type": "string"
           },
           {
-            "namn": "warning",
-            "typ": "str"
+            "name": "warning",
+            "type": "string"
           },
           {
-            "namn": "tool",
-            "typ": "enum",
-            "tabell": [
+            "name": "tool",
+            "type": "enum",
+            "table": [
               "insexnyckel",
               "momentnyckel",
               "sexkantsnyckel",
@@ -76,28 +76,28 @@
             ]
           },
           {
-            "namn": "durationMinutes",
-            "typ": "int"
+            "name": "durationMinutes",
+            "type": "int"
           }
         ]
       }
     ]
   },
-  "harJsKodek": false,
-  "jsKodek": null,
-  "ordbokVersion": 1,
-  "ordbocker": [
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "dictionaries": [
     {
       "version": 1,
-      "fil": "ordbok-v1.bin",
-      "byte": 12012
+      "file": "dict-v1.bin",
+      "bytes": 12012
     }
   ],
-  "matt": {
-    "halletByte": 3850,
-    "kanonByte": 547,
-    "utanOrdbokByte": 877,
-    "originalByte": 3364
+  "measured": {
+    "heldOutBytes": 3850,
+    "canonicalBytes": 547,
+    "withoutDictBytes": 877,
+    "originalBytes": 3364
   },
-  "skapad": "2026-11-27"
+  "created": "2026-11-27"
 }

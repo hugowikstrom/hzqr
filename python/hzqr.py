@@ -221,8 +221,8 @@ class _tmpdict:
 
 
 # ------------------------------------------------------------ schema engine
-# Mirrors server/schema.mjs and cpp/hzqr.cpp exactly. Field types: konst, int,
-# tal, str, bool, enum, datumMin, decimal2, monster, objekt, lista. Missing
+# Mirrors server/schema.mjs and cpp/hzqr.cpp exactly. Field types: const, int,
+# number, string, bool, enum, datetimeMin, decimal2, pattern, object, array. Missing
 # fields encode as null. Constants are verified on encode — a mismatch is an
 # error, never a silent rewrite.
 _ISO = re.compile(r"^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?")
@@ -249,39 +249,39 @@ def _minutes_to_iso(m: int) -> str:
 
 
 def _pattern_parts(pat: str) -> tuple[str, str]:
-    i = pat.index("{tal}")
-    return pat[:i], pat[i + 5:]
+    i = pat.index("{n}")
+    return pat[:i], pat[i + 3:]
 
 
 def _encode_value(v, f):
     if v is None:
         return None
-    t = f["typ"]
-    if t in ("int", "tal", "str"):
+    t = f["type"]
+    if t in ("int", "number", "string"):
         return v
     if t == "bool":
         return 1 if v else 0
     if t == "enum":
-        tab = f["tabell"]
+        tab = f["table"]
         return tab.index(v) if v in tab else v
-    if t == "datumMin":
+    if t == "datetimeMin":
         return _iso_to_minutes(v)
     if t == "decimal2":
         return round(v * 100)
-    if t == "monster":
+    if t == "pattern":
         # No match: send the whole string instead of failing. A pattern
         # inferred from a few samples must never make a profile unusable for
         # real data that looks slightly different.
-        pre, suf = _pattern_parts(f["monster"])
+        pre, suf = _pattern_parts(f["pattern"])
         s = str(v)
         mid = s[len(pre):len(s) - len(suf)] if suf else s[len(pre):]
         if not (s.startswith(pre) and s.endswith(suf) and mid.isdigit()):
             return s
         return int(mid)
-    if t == "objekt":
-        return _encode_object(v, f["falt"])
-    if t == "lista":
-        return [_encode_object(x, f["falt"]) for x in v]
+    if t == "object":
+        return _encode_object(v, f["fields"])
+    if t == "array":
+        return [_encode_object(x, f["fields"]) for x in v]
     raise ValueError(f"unknown field type: {t}")
 
 
@@ -289,56 +289,56 @@ def _encode_object(obj, falt):
     if not isinstance(obj, dict):
         raise ValueError("expected an object")
     for f in falt:
-        if f["typ"] == "konst" and obj.get(f["namn"]) != f["varde"]:
+        if f["type"] == "const" and obj.get(f["name"]) != f["value"]:
             raise ValueError(
-                f'{f["namn"]}: value {json.dumps(obj.get(f["namn"]))} differs from '
-                f'the schema constant {json.dumps(f["varde"])}')
-    return [_encode_value(obj.get(f["namn"]), f) for f in falt if f["typ"] != "konst"]
+                f'{f["name"]}: value {json.dumps(obj.get(f["name"]))} differs from '
+                f'the schema constant {json.dumps(f["value"])}')
+    return [_encode_value(obj.get(f["name"]), f) for f in falt if f["type"] != "const"]
 
 
 def _decode_value(v, f):
     if v is None:
         return None
-    t = f["typ"]
-    if t in ("int", "tal", "str"):
+    t = f["type"]
+    if t in ("int", "number", "string"):
         return v
     if t == "bool":
         return v == 1
     if t == "enum":
-        return f["tabell"][v] if isinstance(v, int) else v
-    if t == "datumMin":
+        return f["table"][v] if isinstance(v, int) else v
+    if t == "datetimeMin":
         return _minutes_to_iso(v)
     if t == "decimal2":
         return v // 100 if v % 100 == 0 else v / 100
-    if t == "monster":
+    if t == "pattern":
         if not isinstance(v, int):
             return v
-        pre, suf = _pattern_parts(f["monster"])
+        pre, suf = _pattern_parts(f["pattern"])
         return f"{pre}{v}{suf}"
-    if t == "objekt":
-        return _decode_object(v, f["falt"])
-    if t == "lista":
-        return [_decode_object(x, f["falt"]) for x in v]
+    if t == "object":
+        return _decode_object(v, f["fields"])
+    if t == "array":
+        return [_decode_object(x, f["fields"]) for x in v]
     raise ValueError(f"unknown field type: {t}")
 
 
 def _decode_object(tup, falt):
     out, i = {}, 0
     for f in falt:
-        if f["typ"] == "konst":
-            out[f["namn"]] = f["varde"]
+        if f["type"] == "const":
+            out[f["name"]] = f["value"]
             continue
-        out[f["namn"]] = _decode_value(tup[i], f)
+        out[f["name"]] = _decode_value(tup[i], f)
         i += 1
     return out
 
 
 def schema_encode(doc, spec):
-    return _encode_object(doc, spec["falt"])
+    return _encode_object(doc, spec["fields"])
 
 
 def schema_decode(tup, spec):
-    return _decode_object(tup, spec["falt"])
+    return _decode_object(tup, spec["fields"])
 
 
 # ----------------------------------------------------------------- profiles
@@ -348,14 +348,14 @@ class Profile:
     def __init__(self, config_path: str | Path, offline: bool = False):
         self.path = Path(config_path)
         self.config = json.loads(self.path.read_text(encoding="utf8"))
-        if self.config.get("format") != "hzqr-profil-1":
-            raise ValueError('not an hzQR profile config (expected "hzqr-profil-1")')
-        if self.config.get("harJsKodek"):
+        if self.config.get("format") != "hzqr-profile-1":
+            raise ValueError('not an hzQR profile config (expected "hzqr-profile-1")')
+        if self.config.get("hasJsCodec"):
             raise ValueError(f'profile {self.config["id"]} uses a custom JS codec — '
                              "web only, not supported here")
         self.dir = self.path.parent
         self.id = self.config["id"]
-        self.codec = self.config["kodek"]
+        self.codec = self.config["codec"]
         self.schema = self.config.get("schema")
         self.offline = offline
 
@@ -366,9 +366,9 @@ class Profile:
         dictionary it was packed with — that is what keeps printed codes alive
         as a profile grows.
         """
-        p = self.dir / f"ordbok-v{version}.bin"
+        p = self.dir / f"dict-v{version}.bin"
         if not p.exists():
-            base = self.config.get("bas")
+            base = self.config.get("base")
             if self.offline or not base:
                 raise FileNotFoundError(
                     f"dictionary v{version} for profile {self.id} is missing ({p})"
@@ -382,8 +382,8 @@ class Profile:
         # The catalogue serves static files per profile id; the server has an
         # API route. Tell them apart by shape rather than by configuration.
         if "/catalog/profiles" in base or base.endswith("/profiles"):
-            return f"{base}/{self.id}/ordbok-v{version}.bin"
-        return f"{base}/api/profiler/{self.id}/ordbok/{version}"
+            return f"{base}/{self.id}/dict-v{version}.bin"
+        return f"{base}/api/profiler/{self.id}/dict/{version}"
 
 
 def _get(url: str) -> bytes:
@@ -401,13 +401,13 @@ def fetch(profile_id: str, base: str, out_dir: str | Path) -> Path:
     cfg_url = (f"{base}/{profile_id}/profile.json" if catalogue
                else f"{base}/api/profiler/{profile_id}/export")
     cfg = json.loads(_get(cfg_url))
-    cfg["bas"] = base          # remember where it actually came from
+    cfg["base"] = base          # remember where it actually came from
     target = out / f"profile-{profile_id}.json"
     target.write_text(json.dumps(cfg, indent=2, ensure_ascii=False), encoding="utf8")
-    for v in range(1, cfg.get("ordbokVersion", 1) + 1):
-        url = (f"{base}/{profile_id}/ordbok-v{v}.bin" if catalogue
-               else f"{base}/api/profiler/{profile_id}/ordbok/{v}")
-        (out / f"ordbok-v{v}.bin").write_bytes(_get(url))
+    for v in range(1, cfg.get("dictVersion", 1) + 1):
+        url = (f"{base}/{profile_id}/dict-v{v}.bin" if catalogue
+               else f"{base}/api/profiler/{profile_id}/dict/{v}")
+        (out / f"dict-v{v}.bin").write_bytes(_get(url))
     return target
 
 
@@ -476,7 +476,7 @@ def encode(doc, profile: Profile | None = None, codec: str = "B") -> str:
     if profile is None:
         return f"HZ1:P{codec}:{base45_encode(compress(json.dumps(doc, ensure_ascii=False).encode(), codec))}"
     tup = schema_encode(doc, profile.schema) if profile.schema else doc
-    version = profile.config.get("ordbokVersion", 1)
+    version = profile.config.get("dictVersion", 1)
     packed = compress(json.dumps(tup, ensure_ascii=False).encode(),
                       profile.codec, profile.dictionary(version))
     suffix = f".{version}" if version > 1 else ""

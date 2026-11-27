@@ -1,81 +1,81 @@
 {
-  "format": "hzqr-profil-1",
-  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "NS3ZNP",
-  "typ": "ticket-train-en",
-  "namn": "ticket-train-en",
-  "beskrivning": "Catalogue type ticket-train-en",
-  "kodek": "B",
+  "type": "ticket-train-en",
+  "name": "ticket-train-en",
+  "description": "Catalogue type ticket-train-en",
+  "codec": "B",
   "schema": {
-    "falt": [
+    "fields": [
       {
-        "namn": "ticketId",
-        "typ": "monster",
-        "monster": "TKT-{tal}"
+        "name": "ticketId",
+        "type": "pattern",
+        "pattern": "TKT-{n}"
       },
       {
-        "namn": "kind",
-        "typ": "enum",
-        "tabell": [
+        "name": "kind",
+        "type": "enum",
+        "table": [
           "train"
         ]
       },
       {
-        "namn": "holder",
-        "typ": "objekt",
-        "falt": [
+        "name": "holder",
+        "type": "object",
+        "fields": [
           {
-            "namn": "name",
-            "typ": "str"
+            "name": "name",
+            "type": "string"
           },
           {
-            "namn": "birthYear",
-            "typ": "int"
+            "name": "birthYear",
+            "type": "int"
           }
         ]
       },
       {
-        "namn": "issued",
-        "typ": "datumMin"
+        "name": "issued",
+        "type": "datetimeMin"
       },
       {
-        "namn": "validUntil",
-        "typ": "datumMin"
+        "name": "validUntil",
+        "type": "datetimeMin"
       },
       {
-        "namn": "priceSek",
-        "typ": "decimal2"
+        "name": "priceSek",
+        "type": "decimal2"
       },
       {
-        "namn": "transferable",
-        "typ": "bool"
+        "name": "transferable",
+        "type": "bool"
       },
       {
-        "namn": "type",
-        "typ": "enum",
-        "tabell": [
+        "name": "type",
+        "type": "enum",
+        "table": [
           "ticket-train-en"
         ]
       },
       {
-        "namn": "lang",
-        "typ": "enum",
-        "tabell": [
+        "name": "lang",
+        "type": "enum",
+        "table": [
           "en"
         ]
       },
       {
-        "namn": "segments",
-        "typ": "lista",
-        "falt": [
+        "name": "segments",
+        "type": "array",
+        "fields": [
           {
-            "namn": "leg",
-            "typ": "int"
+            "name": "leg",
+            "type": "int"
           },
           {
-            "namn": "from",
-            "typ": "enum",
-            "tabell": [
+            "name": "from",
+            "type": "enum",
+            "table": [
               "Harnosand",
               "Kramfors",
               "Lulea",
@@ -89,9 +89,9 @@
             ]
           },
           {
-            "namn": "to",
-            "typ": "enum",
-            "tabell": [
+            "name": "to",
+            "type": "enum",
+            "table": [
               "Harnosand",
               "Kramfors",
               "Lulea",
@@ -105,21 +105,21 @@
             ]
           },
           {
-            "namn": "departure",
-            "typ": "datumMin"
+            "name": "departure",
+            "type": "datetimeMin"
           },
           {
-            "namn": "arrival",
-            "typ": "datumMin"
+            "name": "arrival",
+            "type": "datetimeMin"
           },
           {
-            "namn": "seat",
-            "typ": "str"
+            "name": "seat",
+            "type": "string"
           },
           {
-            "namn": "label",
-            "typ": "enum",
-            "tabell": [
+            "name": "label",
+            "type": "enum",
+            "table": [
               "Arrival",
               "Boarding",
               "Coach",
@@ -129,9 +129,9 @@
             ]
           },
           {
-            "namn": "gate",
-            "typ": "enum",
-            "tabell": [
+            "name": "gate",
+            "type": "enum",
+            "table": [
               "A",
               "B",
               "C"
@@ -141,21 +141,21 @@
       }
     ]
   },
-  "harJsKodek": false,
-  "jsKodek": null,
-  "ordbokVersion": 1,
-  "ordbocker": [
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "dictionaries": [
     {
       "version": 1,
-      "fil": "ordbok-v1.bin",
-      "byte": 3724
+      "file": "dict-v1.bin",
+      "bytes": 3724
     }
   ],
-  "matt": {
-    "halletByte": 1981,
-    "kanonByte": 284,
-    "utanOrdbokByte": 687,
-    "originalByte": 2878
+  "measured": {
+    "heldOutBytes": 1981,
+    "canonicalBytes": 284,
+    "withoutDictBytes": 687,
+    "originalBytes": 2878
   },
-  "skapad": "2026-11-27"
+  "created": "2026-11-27"
 }

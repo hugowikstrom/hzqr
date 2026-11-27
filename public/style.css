@@ -21,6 +21,9 @@
 }
 
 * { box-sizing: border-box; }
+/* Egna display-regler (.stor, input[type=file]) övertrumfar annars webbläsarens
+   [hidden] { display: none } och allt som skulle vara dolt syns. */
+[hidden] { display: none !important; }
 body {
   margin: 0 auto;
   max-width: 46rem;
@@ -87,19 +90,40 @@ h3 { font-size: 1rem; margin: 1.2rem 0 .4rem; }
 code { font-family: ui-monospace, monospace; }
 
 /* ------------------------------------------------------------ skannersidan */
-body.skanner { max-width: 34rem; }
-#skan-ruta { position: relative; border: 1px solid var(--ram); border-radius: 10px;
-             overflow: hidden; min-height: 14rem; display: flex;
-             align-items: center; justify-content: center; background: #000; }
+/* Mobilen först: hela sidan är smal, knapparna stora nog för tummen och
+   kameran får ta plats. Allt som rör avkodning ligger ovanför vecket. */
+body.skanner { max-width: 32rem; padding: .8rem .8rem 2rem;
+               padding-bottom: calc(2rem + env(safe-area-inset-bottom)); }
+body.skanner header { padding-right: 6.5rem; }
+body.skanner h1 { font-size: 1.6rem; }
+
+#skan-ruta { position: relative; border: 1px solid var(--ram); border-radius: 12px;
+             overflow: hidden; background: #000; }
 #skan-ruta:has(#video[hidden]) { background: var(--bg); }
-#video { width: 100%; max-height: 70vh; object-fit: cover; display: block; }
-#sikte { position: absolute; inset: 12%; border: 3px solid var(--hz);
-         border-radius: 12px; pointer-events: none;
-         box-shadow: 0 0 0 999px rgba(0,0,0,.25); }
-#start-ruta { text-align: center; padding: 2rem 1rem; }
+#video { width: 100%; max-height: 62vh; object-fit: cover; display: block; }
+#sikte { position: absolute; inset: 10%; border: 3px solid var(--hz);
+         border-radius: 14px; pointer-events: none;
+         box-shadow: 0 0 0 999px rgba(0,0,0,.3); }
+#start-ruta { display: flex; flex-direction: column; gap: .7rem;
+              padding: 1.6rem 1rem; align-items: stretch; text-align: center; }
+
+/* Fingervänliga mål: 48 px är den undre gränsen som faktiskt går att träffa. */
+.stor { min-height: 48px; display: inline-flex; align-items: center;
+        justify-content: center; font-size: 1rem; }
+.helbred { width: 100%; margin-top: .7rem; }
 .filknapp { cursor: pointer; }
-#traff-json { margin-top: .6rem; max-height: 50vh; overflow: auto; }
-#traff { margin-top: 1rem; }
+.knapprad { gap: .6rem; }
+.knapprad > * { flex: 1 1 8rem; }
+
+#klistra-ruta { margin-top: 1rem; border: 1px solid var(--ram);
+                border-radius: 10px; padding: .7rem .9rem; }
+#klistra-ruta summary { font-weight: 600; color: var(--hz); }
+#klistra-ruta textarea { margin-top: .6rem; }
+
+.traff-typ { margin: 1rem 0 0; font-weight: 600; color: var(--ok); }
+#traff-json { margin-top: .5rem; max-height: 55vh; overflow: auto;
+              font-size: 13px; }
+#traff { margin-top: .5rem; }
 
 /* ------------------------------------------------------------- demosidan */
 .demo-tag { font-size: 1rem; color: var(--dampad); font-weight: 400; }
@@ -142,3 +166,6 @@ footer { margin-top: 2.5rem; color: var(--dampad); font-size: .85rem;
             font-size: .85rem; padding: .25rem .4rem; border: 1px solid var(--ram);
             border-radius: 6px; background: var(--bg); color: var(--dampad); }
 header { position: relative; padding-right: 7rem; }
+
+.exempelrad { margin-top: 0; }
+.exempelrad select { max-width: 100%; }

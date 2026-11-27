@@ -1,81 +1,81 @@
 {
-  "format": "hzqr-profil-1",
-  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "9US3UM",
-  "typ": "shipping-dangerous-de",
-  "namn": "shipping-dangerous-de",
-  "beskrivning": "Catalogue type shipping-dangerous-de",
-  "kodek": "B",
+  "type": "shipping-dangerous-de",
+  "name": "shipping-dangerous-de",
+  "description": "Catalogue type shipping-dangerous-de",
+  "codec": "B",
   "schema": {
-    "falt": [
+    "fields": [
       {
-        "namn": "manifestId",
-        "typ": "str"
+        "name": "manifestId",
+        "type": "string"
       },
       {
-        "namn": "kind",
-        "typ": "enum",
-        "tabell": [
+        "name": "kind",
+        "type": "enum",
+        "table": [
           "dangerous"
         ]
       },
       {
-        "namn": "vehicle",
-        "typ": "objekt",
-        "falt": [
+        "name": "vehicle",
+        "type": "object",
+        "fields": [
           {
-            "namn": "registration",
-            "typ": "str"
+            "name": "registration",
+            "type": "string"
           },
           {
-            "namn": "driver",
-            "typ": "str"
+            "name": "driver",
+            "type": "string"
           }
         ]
       },
       {
-        "namn": "departure",
-        "typ": "datumMin"
+        "name": "departure",
+        "type": "datetimeMin"
       },
       {
-        "namn": "type",
-        "typ": "enum",
-        "tabell": [
+        "name": "type",
+        "type": "enum",
+        "table": [
           "shipping-dangerous-de"
         ]
       },
       {
-        "namn": "lang",
-        "typ": "enum",
-        "tabell": [
+        "name": "lang",
+        "type": "enum",
+        "table": [
           "de"
         ]
       },
       {
-        "namn": "consignments",
-        "typ": "lista",
-        "falt": [
+        "name": "consignments",
+        "type": "array",
+        "fields": [
           {
-            "namn": "waybill",
-            "typ": "monster",
-            "monster": "WB{tal}"
+            "name": "waybill",
+            "type": "pattern",
+            "pattern": "WB{n}"
           },
           {
-            "namn": "receiver",
-            "typ": "objekt",
-            "falt": [
+            "name": "receiver",
+            "type": "object",
+            "fields": [
               {
-                "namn": "name",
-                "typ": "str"
+                "name": "name",
+                "type": "string"
               },
               {
-                "namn": "street",
-                "typ": "str"
+                "name": "street",
+                "type": "string"
               },
               {
-                "namn": "city",
-                "typ": "enum",
-                "tabell": [
+                "name": "city",
+                "type": "enum",
+                "table": [
                   "Härnösand",
                   "Kramfors",
                   "Luleå",
@@ -91,17 +91,17 @@
             ]
           },
           {
-            "namn": "packages",
-            "typ": "int"
+            "name": "packages",
+            "type": "int"
           },
           {
-            "namn": "weightKg",
-            "typ": "decimal2"
+            "name": "weightKg",
+            "type": "decimal2"
           },
           {
-            "namn": "service",
-            "typ": "enum",
-            "tabell": [
+            "name": "service",
+            "type": "enum",
+            "table": [
               "Express",
               "Gefahrgut",
               "Palette",
@@ -110,29 +110,29 @@
             ]
           },
           {
-            "namn": "unCode",
-            "typ": "monster",
-            "monster": "UN{tal}"
+            "name": "unCode",
+            "type": "pattern",
+            "pattern": "UN{n}"
           }
         ]
       }
     ]
   },
-  "harJsKodek": false,
-  "jsKodek": null,
-  "ordbokVersion": 1,
-  "ordbocker": [
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "dictionaries": [
     {
       "version": 1,
-      "fil": "ordbok-v1.bin",
-      "byte": 5120
+      "file": "dict-v1.bin",
+      "bytes": 5120
     }
   ],
-  "matt": {
-    "halletByte": 1851,
-    "kanonByte": 254,
-    "utanOrdbokByte": 651,
-    "originalByte": 2640
+  "measured": {
+    "heldOutBytes": 1851,
+    "canonicalBytes": 254,
+    "withoutDictBytes": 651,
+    "originalBytes": 2640
   },
-  "skapad": "2026-11-27"
+  "created": "2026-11-27"
 }

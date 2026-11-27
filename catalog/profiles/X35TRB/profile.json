@@ -1,61 +1,61 @@
 {
-  "format": "hzqr-profil-1",
-  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "X35TRB",
-  "typ": "log-driver-de",
-  "namn": "log-driver-de",
-  "beskrivning": "Catalogue type log-driver-de",
-  "kodek": "B",
+  "type": "log-driver-de",
+  "name": "log-driver-de",
+  "description": "Catalogue type log-driver-de",
+  "codec": "B",
   "schema": {
-    "falt": [
+    "fields": [
       {
-        "namn": "source",
-        "typ": "enum",
-        "tabell": [
+        "name": "source",
+        "type": "enum",
+        "table": [
           "driver"
         ]
       },
       {
-        "namn": "host",
-        "typ": "enum",
-        "tabell": [
+        "name": "host",
+        "type": "enum",
+        "table": [
           "node-01"
         ]
       },
       {
-        "namn": "from",
-        "typ": "datumMin"
+        "name": "from",
+        "type": "datetimeMin"
       },
       {
-        "namn": "to",
-        "typ": "datumMin"
+        "name": "to",
+        "type": "datetimeMin"
       },
       {
-        "namn": "type",
-        "typ": "enum",
-        "tabell": [
+        "name": "type",
+        "type": "enum",
+        "table": [
           "log-driver-de"
         ]
       },
       {
-        "namn": "lang",
-        "typ": "enum",
-        "tabell": [
+        "name": "lang",
+        "type": "enum",
+        "table": [
           "de"
         ]
       },
       {
-        "namn": "entries",
-        "typ": "lista",
-        "falt": [
+        "name": "entries",
+        "type": "array",
+        "fields": [
           {
-            "namn": "ts",
-            "typ": "datumMin"
+            "name": "ts",
+            "type": "datetimeMin"
           },
           {
-            "namn": "level",
-            "typ": "enum",
-            "tabell": [
+            "name": "level",
+            "type": "enum",
+            "table": [
               "DEBUG",
               "ERROR",
               "INFO",
@@ -63,9 +63,9 @@
             ]
           },
           {
-            "namn": "event",
-            "typ": "enum",
-            "tabell": [
+            "name": "event",
+            "type": "enum",
+            "table": [
               "Anmeldung",
               "Fehler",
               "Löschung",
@@ -75,40 +75,40 @@
             ]
           },
           {
-            "namn": "actor",
-            "typ": "str"
+            "name": "actor",
+            "type": "string"
           },
           {
-            "namn": "message",
-            "typ": "str"
+            "name": "message",
+            "type": "string"
           },
           {
-            "namn": "durationMs",
-            "typ": "int"
+            "name": "durationMs",
+            "type": "int"
           },
           {
-            "namn": "correlationId",
-            "typ": "str"
+            "name": "correlationId",
+            "type": "string"
           }
         ]
       }
     ]
   },
-  "harJsKodek": false,
-  "jsKodek": null,
-  "ordbokVersion": 1,
-  "ordbocker": [
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "dictionaries": [
     {
       "version": 1,
-      "fil": "ordbok-v1.bin",
-      "byte": 8893
+      "file": "dict-v1.bin",
+      "bytes": 8893
     }
   ],
-  "matt": {
-    "halletByte": 4188,
-    "kanonByte": 563,
-    "utanOrdbokByte": 1018,
-    "originalByte": 3211
+  "measured": {
+    "heldOutBytes": 4188,
+    "canonicalBytes": 563,
+    "withoutDictBytes": 1018,
+    "originalBytes": 3211
   },
-  "skapad": "2026-11-27"
+  "created": "2026-11-27"
 }

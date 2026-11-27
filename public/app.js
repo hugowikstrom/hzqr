@@ -36,6 +36,43 @@ function etikett(a) {
   return namn;
 }
 
+// Exempelväljare: ladda ett färdigt dokument i stället för att klistra in.
+// Grupperna är avsiktligt åtskilda — testdokumenten matchar katalogtyper och
+// visar profilvinsten, "real" är orörda API-svar som visar hur vanlig data
+// beter sig, och examples är den kurerade uppsättningen.
+const GRUPPNAMN = { testdata: "exGroup.testdata", real: "exGroup.real", examples: "exGroup.examples" };
+
+async function fyllExempel() {
+  let lista;
+  try { lista = await api("/api/examples"); } catch { return; }
+  const v = $("exempel-val");
+  const forst = v.firstElementChild;
+  v.innerHTML = "";
+  v.appendChild(forst);
+  let grupp = null, og = null;
+  for (const e of lista) {
+    if (e.grupp !== grupp) {
+      grupp = e.grupp;
+      og = document.createElement("optgroup");
+      og.label = t(GRUPPNAMN[grupp] ?? grupp);
+      v.appendChild(og);
+    }
+    const o = document.createElement("option");
+    o.value = e.namn;
+    o.textContent = `${e.namn} — ${fmtB(e.byte)}`;
+    og.appendChild(o);
+  }
+  v.onchange = async () => {
+    if (!v.value) return;
+    try {
+      const svar = await fetch(`/api/examples/${encodeURIComponent(v.value)}`);
+      $("json-in").value = JSON.stringify(await svar.json(), null, 2);
+      $("analys-knapp").click();
+    } catch (e) { visaFel("koda-fel", e); }
+  };
+}
+fyllExempel();
+
 // ----------------------------------------------------------- encode: analyze
 let valt = null; // {typ, kodek?, profil?}
 

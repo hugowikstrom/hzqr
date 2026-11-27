@@ -1,27 +1,27 @@
 {
-  "format": "hzqr-profil-1",
-  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "ZWD4UW",
-  "typ": "contract-service-fr",
-  "namn": "contract-service-fr",
-  "beskrivning": "Catalogue type contract-service-fr",
-  "kodek": "B",
+  "type": "contract-service-fr",
+  "name": "contract-service-fr",
+  "description": "Catalogue type contract-service-fr",
+  "codec": "B",
   "schema": null,
-  "harJsKodek": false,
-  "jsKodek": null,
-  "ordbokVersion": 1,
-  "ordbocker": [
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "dictionaries": [
     {
       "version": 1,
-      "fil": "ordbok-v1.bin",
-      "byte": 19503
+      "file": "dict-v1.bin",
+      "bytes": 19503
     }
   ],
-  "matt": {
-    "halletByte": 5007,
-    "kanonByte": 634,
-    "utanOrdbokByte": 1009,
-    "originalByte": 3428
+  "measured": {
+    "heldOutBytes": 5007,
+    "canonicalBytes": 634,
+    "withoutDictBytes": 1009,
+    "originalBytes": 3428
   },
-  "skapad": "2026-11-27"
+  "created": "2026-11-27"
 }

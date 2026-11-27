@@ -1,27 +1,27 @@
 {
-  "format": "hzqr-profil-1",
-  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "5N3TCR",
-  "typ": "contract-nda-fr",
-  "namn": "contract-nda-fr",
-  "beskrivning": "Catalogue type contract-nda-fr",
-  "kodek": "B",
+  "type": "contract-nda-fr",
+  "name": "contract-nda-fr",
+  "description": "Catalogue type contract-nda-fr",
+  "codec": "B",
   "schema": null,
-  "harJsKodek": false,
-  "jsKodek": null,
-  "ordbokVersion": 1,
-  "ordbocker": [
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "dictionaries": [
     {
       "version": 1,
-      "fil": "ordbok-v1.bin",
-      "byte": 19387
+      "file": "dict-v1.bin",
+      "bytes": 19387
     }
   ],
-  "matt": {
-    "halletByte": 5042,
-    "kanonByte": 682,
-    "utanOrdbokByte": 1030,
-    "originalByte": 3534
+  "measured": {
+    "heldOutBytes": 5042,
+    "canonicalBytes": 682,
+    "withoutDictBytes": 1030,
+    "originalBytes": 3534
   },
-  "skapad": "2026-11-27"
+  "created": "2026-11-27"
 }

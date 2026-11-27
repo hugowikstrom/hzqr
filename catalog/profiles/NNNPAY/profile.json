@@ -1,27 +1,27 @@
 {
-  "format": "hzqr-profil-1",
-  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "NNNPAY",
-  "typ": "report-financial-fr",
-  "namn": "report-financial-fr",
-  "beskrivning": "Catalogue type report-financial-fr",
-  "kodek": "B",
+  "type": "report-financial-fr",
+  "name": "report-financial-fr",
+  "description": "Catalogue type report-financial-fr",
+  "codec": "B",
   "schema": null,
-  "harJsKodek": false,
-  "jsKodek": null,
-  "ordbokVersion": 1,
-  "ordbocker": [
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "dictionaries": [
     {
       "version": 1,
-      "fil": "ordbok-v1.bin",
-      "byte": 17910
+      "file": "dict-v1.bin",
+      "bytes": 17910
     }
   ],
-  "matt": {
-    "halletByte": 4438,
-    "kanonByte": 620,
-    "utanOrdbokByte": 923,
-    "originalByte": 3269
+  "measured": {
+    "heldOutBytes": 4438,
+    "canonicalBytes": 620,
+    "withoutDictBytes": 923,
+    "originalBytes": 3269
   },
-  "skapad": "2026-11-27"
+  "created": "2026-11-27"
 }

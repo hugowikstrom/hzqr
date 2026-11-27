@@ -1,27 +1,27 @@
 {
-  "format": "hzqr-profil-1",
-  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "D299SH",
-  "typ": "menu-allergen-fr",
-  "namn": "menu-allergen-fr",
-  "beskrivning": "Catalogue type menu-allergen-fr",
-  "kodek": "B",
+  "type": "menu-allergen-fr",
+  "name": "menu-allergen-fr",
+  "description": "Catalogue type menu-allergen-fr",
+  "codec": "B",
   "schema": null,
-  "harJsKodek": false,
-  "jsKodek": null,
-  "ordbokVersion": 1,
-  "ordbocker": [
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "dictionaries": [
     {
       "version": 1,
-      "fil": "ordbok-v1.bin",
-      "byte": 15860
+      "file": "dict-v1.bin",
+      "bytes": 15860
     }
   ],
-  "matt": {
-    "halletByte": 3429,
-    "kanonByte": 474,
-    "utanOrdbokByte": 841,
-    "originalByte": 2853
+  "measured": {
+    "heldOutBytes": 3429,
+    "canonicalBytes": 474,
+    "withoutDictBytes": 841,
+    "originalBytes": 2853
   },
-  "skapad": "2026-11-27"
+  "created": "2026-11-27"
 }

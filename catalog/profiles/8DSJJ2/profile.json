@@ -1,27 +1,27 @@
 {
-  "format": "hzqr-profil-1",
-  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "8DSJJ2",
-  "typ": "contract-employment-de",
-  "namn": "contract-employment-de",
-  "beskrivning": "Catalogue type contract-employment-de",
-  "kodek": "B",
+  "type": "contract-employment-de",
+  "name": "contract-employment-de",
+  "description": "Catalogue type contract-employment-de",
+  "codec": "B",
   "schema": null,
-  "harJsKodek": false,
-  "jsKodek": null,
-  "ordbokVersion": 1,
-  "ordbocker": [
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "dictionaries": [
     {
       "version": 1,
-      "fil": "ordbok-v1.bin",
-      "byte": 19439
+      "file": "dict-v1.bin",
+      "bytes": 19439
     }
   ],
-  "matt": {
-    "halletByte": 5018,
-    "kanonByte": 657,
-    "utanOrdbokByte": 1070,
-    "originalByte": 3482
+  "measured": {
+    "heldOutBytes": 5018,
+    "canonicalBytes": 657,
+    "withoutDictBytes": 1070,
+    "originalBytes": 3482
   },
-  "skapad": "2026-11-27"
+  "created": "2026-11-27"
 }

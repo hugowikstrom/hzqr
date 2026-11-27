@@ -1,27 +1,27 @@
 {
-  "format": "hzqr-profil-1",
-  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "A43297",
-  "typ": "report-annual-en",
-  "namn": "report-annual-en",
-  "beskrivning": "Catalogue type report-annual-en",
-  "kodek": "B",
+  "type": "report-annual-en",
+  "name": "report-annual-en",
+  "description": "Catalogue type report-annual-en",
+  "codec": "B",
   "schema": null,
-  "harJsKodek": false,
-  "jsKodek": null,
-  "ordbokVersion": 1,
-  "ordbocker": [
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "dictionaries": [
     {
       "version": 1,
-      "fil": "ordbok-v1.bin",
-      "byte": 18190
+      "file": "dict-v1.bin",
+      "bytes": 18190
     }
   ],
-  "matt": {
-    "halletByte": 4498,
-    "kanonByte": 608,
-    "utanOrdbokByte": 829,
-    "originalByte": 3285
+  "measured": {
+    "heldOutBytes": 4498,
+    "canonicalBytes": 608,
+    "withoutDictBytes": 829,
+    "originalBytes": 3285
   },
-  "skapad": "2026-11-27"
+  "created": "2026-11-27"
 }

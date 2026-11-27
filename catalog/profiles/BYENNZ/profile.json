@@ -1,74 +1,74 @@
 {
-  "format": "hzqr-profil-1",
-  "bas": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
+  "format": "hzqr-profile-1",
+  "base": "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles",
   "id": "BYENNZ",
-  "typ": "credential-accesskey-en",
-  "namn": "credential-accesskey-en",
-  "beskrivning": "Catalogue type credential-accesskey-en",
-  "kodek": "B",
+  "type": "credential-accesskey-en",
+  "name": "credential-accesskey-en",
+  "description": "Catalogue type credential-accesskey-en",
+  "codec": "B",
   "schema": {
-    "falt": [
+    "fields": [
       {
-        "namn": "credentialId",
-        "typ": "monster",
-        "monster": "CRD-{tal}"
+        "name": "credentialId",
+        "type": "pattern",
+        "pattern": "CRD-{n}"
       },
       {
-        "namn": "kind",
-        "typ": "enum",
-        "tabell": [
+        "name": "kind",
+        "type": "enum",
+        "table": [
           "accesskey"
         ]
       },
       {
-        "namn": "holder",
-        "typ": "objekt",
-        "falt": [
+        "name": "holder",
+        "type": "object",
+        "fields": [
           {
-            "namn": "name",
-            "typ": "str"
+            "name": "name",
+            "type": "string"
           },
           {
-            "namn": "reference",
-            "typ": "monster",
-            "monster": "ID-{tal}"
+            "name": "reference",
+            "type": "pattern",
+            "pattern": "ID-{n}"
           }
         ]
       },
       {
-        "namn": "issued",
-        "typ": "str"
+        "name": "issued",
+        "type": "string"
       },
       {
-        "namn": "expires",
-        "typ": "str"
+        "name": "expires",
+        "type": "string"
       },
       {
-        "namn": "revoked",
-        "typ": "bool"
+        "name": "revoked",
+        "type": "bool"
       },
       {
-        "namn": "type",
-        "typ": "enum",
-        "tabell": [
+        "name": "type",
+        "type": "enum",
+        "table": [
           "credential-accesskey-en"
         ]
       },
       {
-        "namn": "lang",
-        "typ": "enum",
-        "tabell": [
+        "name": "lang",
+        "type": "enum",
+        "table": [
           "en"
         ]
       },
       {
-        "namn": "grants",
-        "typ": "lista",
-        "falt": [
+        "name": "grants",
+        "type": "array",
+        "fields": [
           {
-            "namn": "resource",
-            "typ": "enum",
-            "tabell": [
+            "name": "resource",
+            "type": "enum",
+            "table": [
               "Garage",
               "Main entrance",
               "Office",
@@ -78,40 +78,40 @@
             ]
           },
           {
-            "namn": "level",
-            "typ": "int"
+            "name": "level",
+            "type": "int"
           },
           {
-            "namn": "validFrom",
-            "typ": "str"
+            "name": "validFrom",
+            "type": "string"
           },
           {
-            "namn": "validTo",
-            "typ": "str"
+            "name": "validTo",
+            "type": "string"
           },
           {
-            "namn": "note",
-            "typ": "str"
+            "name": "note",
+            "type": "string"
           }
         ]
       }
     ]
   },
-  "harJsKodek": false,
-  "jsKodek": null,
-  "ordbokVersion": 1,
-  "ordbocker": [
+  "hasJsCodec": false,
+  "jsCodec": null,
+  "dictVersion": 1,
+  "dictionaries": [
     {
       "version": 1,
-      "fil": "ordbok-v1.bin",
-      "byte": 6487
+      "file": "dict-v1.bin",
+      "bytes": 6487
     }
   ],
-  "matt": {
-    "halletByte": 1989,
-    "kanonByte": 273,
-    "utanOrdbokByte": 492,
-    "originalByte": 2769
+  "measured": {
+    "heldOutBytes": 1989,
+    "canonicalBytes": 273,
+    "withoutDictBytes": 492,
+    "originalBytes": 2769
   },
-  "skapad": "2026-11-27"
+  "created": "2026-11-27"
 }
