@@ -124,7 +124,8 @@ test("the two id shapes cannot be confused", () => {
 // dictionaries were trained on TRANSFORMED bytes. server/structure.mjs
 // implements the registry — and is imported by nothing but its own test. So
 // those dictionaries are matched against untransformed bytes and quietly
-// compress worse than they measured.
+// compress worse than they measured. E19 prices it: a median 4.5 % per
+// document, +1.1 % on the median-sized one, spread from -11 % to +99 %.
 //
 // Switching the transform on would be the obvious fix and would be WRONG.
 // Every code already printed against one of these profiles was packed

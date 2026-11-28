@@ -413,9 +413,12 @@ documents producing identical symbols.
    an error, which is what would have caught it.
 2. **31 catalogue profiles declare a transform that is never applied**, so
    their dictionaries are matched against untransformed bytes and compress
-   worse than measured. Deliberately **not** switched on: every code already
-   printed against them was packed untransformed. Recorded as a test instead,
-   with the repair being new ids alongside.
+   worse than measured. **E19 prices it at a median 4.5 % per document** —
+   +1.1 % on the median-sized one, spread from −11 % to +99 % — which is
+   real and modest. Deliberately **not** switched on: every code already
+   printed against them was packed untransformed, and `json-shape-v1`
+   cannot be reproduced in JavaScript anyway, so the repair is
+   `json-shape-v2`, a retraining cycle, and new ids alongside.
 3. `pickBestProfile` could pick a profile that demands encryption.
 4. **Codec `Z` was untested in the entire repository**, encrypted or not.
 
@@ -461,6 +464,14 @@ payload vectors, zero growth, avalanche and tamper-rejection as tests, 82
 matrix cells, 12 end-to-end tests over HTTP, and a cross-implementation
 script. Not yet built: the clinical suite with a signature, key caching for
 `HZ1:E`, and `HZ1:F` in C++ and Android, which need a vendored scrypt.
+
+Two measurements worth keeping, both from the hard-case pass:
+
+- **A wrong password was accepted 0 times in 1,000**, against 2 in 25
+  before the empty-document fix.
+- **4,000 random and adversarial payloads produced no 5xx at all** — every
+  malformed header, truncation and bad salt was refused rather than
+  crashing the decoder.
 
 ---
 
