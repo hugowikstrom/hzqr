@@ -1,0 +1,200 @@
+.\" Manual page for hzqr-invite. Render with: man -l man/hzqr-invite.1
+.TH HZQR-INVITE 1 "November 2026" "hZqr" "User Commands"
+.SH NAME
+hzqr-invite \- issue and administer invite links for an hzqr instance
+.SH SYNOPSIS
+.B hzqr-invite create
+.RB [ \-\-uses
+.IR N ]
+.RB [ \-\-note
+.IR TEXT ]
+.RB [ \-\-base
+.IR URL ]
+.RB [ \-\-json ]
+.br
+.B hzqr-invite list
+.RB [ \-\-json ]
+.br
+.B hzqr-invite show
+.I TOKEN
+.RB [ \-\-json ]
+.br
+.B hzqr-invite revoke
+.I GRANT-ID
+.br
+.B hzqr-invite gate
+.SH DESCRIPTION
+An invite link grants access to the browser it is opened in, a limited number
+of times. It asks for no account and records nothing about who was invited.
+.PP
+.B create
+prints the URL and nothing else, so the whole idiom is
+.IR "URL=$(hzqr-invite create)" .
+Everything a person needs to read goes to standard error, so a pipeline is
+never polluted by advice.
+.B \-\-json
+gives the full record wherever something has to parse it.
+.SS What a grant is bound to
+A cookie, not an IP address. An address is shared by everyone behind a router
+and changes when a phone moves between networks, so binding to one would both
+over-grant and lock people out. The cookie is a random identifier plus an HMAC
+over it under a server-side secret, verified in constant time. It can be
+withdrawn one grant at a time with
+.BR revoke .
+.SS Opening a link spends nothing
+A use is spent only when the button on the invite page is pressed, never by
+fetching the URL. Mail clients and chat applications fetch links to build
+previews, so a link that redeemed on
+.B GET
+could be empty before the person it was sent to ever clicked. Opening the link
+shows a page; only the form on it redeems.
+.SS The gate is off by default
+Invites are only meaningful if there is something to be let into, and an hzqr
+instance is open by default \(em see the header of
+.IR server/profiles.mjs :
+"deliberately wide open \(em the brakes are brakes, not security." Requiring an
+invite means setting
+.B HZQR_INVITE_ONLY
+in the server's environment, which is deliberately a separate act, because
+turning a running public instance invite-only locks out everyone already using
+it. Run
+.B hzqr-invite gate
+to see which state an instance is in.
+.PP
+Even with the gate on,
+.IR /i/ *,
+.IR /api/health ,
+the stylesheet and the icons stay reachable without a grant, or the gate could
+not be passed at all.
+.SH COMMANDS
+.TP
+.B create
+Mint an invite. Prints its URL.
+.TP
+.B list
+One invite per line, tab-separated: token, uses left, uses issued, creation
+time, note. Suitable for
+.BR cut (1)
+and
+.BR awk (1).
+.TP
+.B show \fITOKEN\fR
+The invite's record, including one line per grant already issued from it.
+Exits 4 if the invite is used up, so a script can test exhaustion without
+parsing.
+.TP
+.B revoke \fIGRANT-ID\fR
+Withdraw one grant. The browser holding it loses access at once; other grants
+from the same invite are untouched. Grant identifiers come from
+.BR show .
+.TP
+.B gate
+Print
+.B on
+or
+.BR off .
+.SH OPTIONS
+.TP
+.BI \-\-uses " N"
+How many times the link may be redeemed. Default 5, maximum 100.
+.TP
+.BI \-\-note " TEXT"
+A reminder of who it was for, stored with the invite and shown by
+.B list
+and
+.BR show .
+Keep it free of anything you would not want in a file on disk.
+.TP
+.BI \-\-base " URL"
+The origin the printed link should point at. Default
+.IR https://hzqr.nattviken.com .
+.TP
+.B \-\-json
+Machine-readable output.
+.SH EXIT STATUS
+.TP
+.B 0
+Done.
+.TP
+.B 1
+Failed.
+.TP
+.B 2
+Wrong usage.
+.TP
+.B 4
+No such invite or grant, or the invite is used up.
+.SH FILES
+.TP
+.I data/inbjudan/\fITOKEN\fP.json
+One file per invite: how many uses it was issued for, and one record per
+redemption.
+.TP
+.I data/atkomst/\fIGRANT-ID\fP.json
+One file per grant. Deleting it revokes that grant, which is what
+.B revoke
+does.
+.TP
+.I data/invite-secret
+The HMAC key for grant cookies, 32 random bytes, mode 0600, created on first
+use. Deleting it invalidates every grant at once.
+.SH ENVIRONMENT
+.TP
+.B HZQR_INVITE_ONLY
+Set to anything but
+.B 0
+in the
+.I server's
+environment to require an invite. Unset, the instance is open and an invite
+grants nothing a visitor does not already have.
+.SH EXAMPLES
+Issue a link for one person and report how many uses remain, failing loudly if
+the mint failed:
+.PP
+.RS
+.nf
+url=$(hzqr-invite create \-\-uses 5 \-\-note "pilot") || exit 1
+token=${url##*/}
+hzqr-invite show "$token" \-\-json | jq \-r '"\\(.left) of \\(.uses) left"'
+.fi
+.RE
+.PP
+Withdraw every grant issued from one invite:
+.PP
+.RS
+.nf
+hzqr-invite show "$token" \-\-json \\
+  | jq \-r '.redeemed[].id' \\
+  | while read \-r id; do hzqr-invite revoke "$id"; done
+.fi
+.RE
+.PP
+Warn when any invite is nearly spent, from
+.BR cron (8):
+.PP
+.RS
+.nf
+hzqr-invite list \-\-json \\
+  | jq \-r '.[] | select(.left == 0) | "spent: \\(.token) \\(.note)"'
+.fi
+.RE
+.SH CAVEATS
+.B An invite link is a bearer token.
+Anyone who has the URL can spend a use, so it belongs in a private message and
+never on a page. The five uses of a five-use link are five browsers, not five
+people, and nothing distinguishes them.
+.PP
+.B A grant lasts a year and survives a restart.
+It does not survive deleting
+.IR data/invite-secret ,
+which is the blunt instrument for revoking everything.
+.PP
+.B The store lives under \fPdata/\fB in the repository.
+Run this from the repository, or by its full path, or the invites it reads will
+not be the ones the server is serving.
+.SH SEE ALSO
+.BR hzqr (1)
+.PP
+The access model, including what it deliberately does not do, is in the header
+comment of
+.IR server/invite.mjs .

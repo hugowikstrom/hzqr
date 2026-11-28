@@ -86,8 +86,9 @@ the 3 % alphabet overhead described in §5.
    with four escapes for privately registered dictionaries, reducing framing
    from 13 QR characters to approximately 1.5 (§5).
 3. A payload encoding that converts the whole message in one radix conversion
-   rather than two bytes at a time, recovering the 2.9 % that Base45 discards
-   (§5.3).
+   rather than two bytes at a time, recovering most of the 2.89 % that Base45
+   discards — 2.3 % net, the remainder being the cost of dropping the space
+   character from the alphabet (§5.3).
 4. An evaluation against HC1, SHC, plain deflate and a proposed hexadecimal
    scheme across seven payload families (§6).
 5. Four negative results that constrain the design space (§7).
@@ -283,8 +284,16 @@ nonexistent dictionary, silently.
 Rather than encoding bytes pairwise, the header bits and the payload bits are
 converted as one integer into base 44, with a sentinel bit above the header so
 that leading zero bytes survive and the payload length is recovered from the
-bit length with no length field. This recovers the 2.9 % Base45 discards and
-lets the header share the payload's rounding instead of paying its own.
+bit length with no length field.
+
+This recovers most of the 2.89 % Base45 discards and lets the header share the
+payload's rounding instead of paying its own. Not all of it: the alphabet is
+44 symbols rather than 45, because QR's alphanumeric table places a space at
+index 36 and in a radix encoding the leading digit is not ours to choose — a
+leading or trailing space survives neither trimming, nor copy-paste, nor a
+scanner that strips whitespace. Dropping it costs 0.59 % of the character
+capacity, so the net recovery measured against Base45 on the same payloads is
+**2.3 %**.
 
 The cost is interoperability: the result is no longer RFC 9285, no off-the-shelf
 decoder reads it, and the conversion is bignum arithmetic over the whole
@@ -648,6 +657,14 @@ Over a variable-length message that means a wide-block tweakable
 pseudorandom permutation; an authentication tag, a transmitted nonce and a
 wrapped key each cost bytes, and there is no fourth option.
 
+This is not a novel situation but a standardised one. IEEE 1619.2-2025,
+*Wide-Block Encryption for Shared Storage Media*, specifies EME2-AES for
+precisely this shape of problem, and its own rationale states the trade we
+arrive at independently: it favours fixed-size blocks without expansion, and
+offers an *optional* expansion mode where tamper detection is required. The
+constraint and its consequence are therefore the standard's position as well as
+ours — confidentiality is available at zero expansion, and detection is not.
+
 This excludes RSA, and not marginally. An RSA ciphertext is the size of the
 modulus whatever the input; OAEP padding costs 2·hashlen + 2 = 66 bytes before
 anything else; and RSA-4096, the only modulus large enough to hold a median
@@ -738,12 +755,25 @@ signature is incompressible evidence and must be transmitted.
 A clinical suite therefore pays for what it needs: RSA-2048-OAEP wrapping an
 AES-256-GCM key together with an **RSA-PSS-2048 signature**, 544 bytes, which
 reduces the largest document a single QR code can carry from 2,929 to 2,385
-bytes. RSA is a requirement in that suite rather than a preference, because
-SITHS cards and eIDAS qualified certificates are what a deployed chain can
-verify; Ed25519 would save 192 bytes and verify against neither. A
-signature-only variant costs 260 bytes and merits separate consideration,
-since a prescription that must be *provably issued* but whose contents are not
-secret from the holder of the paper does not require the remaining 284.
+bytes.
+
+The choice of signature algorithm is constrained by deployed PKI rather than by
+cryptographic preference, and we were able to establish that constraint only
+partly. SITHS end-entity certificates are documented as RSA 2048–4096, which
+sets an RSA-PSS-2048 signature at 256 bytes; mobile SITHS is documented as also
+supporting ECDSA on P-256, whose signature is approximately 72 bytes
+DER-encoded. We found no primary specification stating what eIDAS qualified
+certificates require. We therefore report the RSA case as the conservative
+bound, and note that an ECDSA path, where the verifier's chain admits one,
+reduces the signature by a factor of three and a half. Ed25519 is not in
+evidence in either chain. **An implementer must verify this against current
+Inera documentation: it is the one assumption in this section that we did not
+measure.**
+
+A signature-only variant costs 260 bytes under RSA, or approximately 76 under
+ECDSA, and merits separate consideration: a prescription that must be *provably
+issued* but whose contents are not secret from the holder of the paper does not
+require encryption at all.
 
 Distributing a key also has a privacy cost that caching reduces but does not
 remove: a decoder fetches a key once and reads offline thereafter, so the

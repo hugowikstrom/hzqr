@@ -277,13 +277,30 @@ is the cheap lever and KDF cost is not**.
 key can mint a code that decodes perfectly, and a pharmacy cannot distinguish
 it from a genuine one. That is inherent to zero growth — not an oversight — and
 it is why a third suite exists that pays for what it needs: RSA-2048 wrapping
-an AES key plus an **RSA-PSS-2048 signature**, +544 bytes, which reduces the
-largest document a QR code can carry from 2,929 to 2,385 bytes. RSA is a
-requirement there rather than a preference, because SITHS cards and eIDAS
-qualified certificates are what an existing chain can verify. A signature-only
-variant costs +260 bytes and is worth weighing: a prescription that must be
+an AES key plus a signature.
+
+**The signature's size depends on a fact about Swedish healthcare PKI that I
+could only partly establish, and it matters a lot.** SITHS end-entity
+certificates are documented as RSA 2048–4096, which makes an RSA-PSS-2048
+signature 256 bytes. But mobile SITHS is documented as also supporting ECDSA
+on P-256, and a P-256 signature is about 72 bytes DER-encoded — a quarter of
+the size. I could not establish what eIDAS qualified certificates require, and
+found no primary specification either way.
+
+So the costs below are the **conservative RSA case**, and the P-256 case would
+be far cheaper. This needs checking against current Inera documentation before
+anyone builds on it:
+
+| suite | signature | overhead | largest document still carried |
+|---|---|--:|--:|
+| no signature | — | 0 B | 2,929 B |
+| signature only, ECDSA P-256 | ~72 B | ~+76 B | ~2,850 B |
+| signature only, RSA-PSS-2048 | 256 B | +260 B | 2,669 B |
+| encryption and signature, RSA | 256 B | +544 B | 2,385 B |
+
+The signature-only row is the one worth weighing: a prescription that must be
 *provably issued*, but whose content is not secret from whoever already holds
-the paper, does not need the other 284 bytes.
+the paper, does not need the encryption at all.
 
 **And one honest consequence of fetching keys.** A decoder caches a key once,
 so the server does not see every scan — but it does see the first, which is
@@ -293,6 +310,39 @@ four-type table on the site, not in a footnote.
 Built and verified: the cipher in both languages, 16 conformance vectors, and
 zero growth, avalanche and tamper-rejection asserted as tests rather than
 argued. Not yet wired to the wire format.
+
+---
+
+## Access, and a bug that was worth the finding
+
+The site has no access control and says so in its own source: "deliberately
+wide open — the brakes are brakes, not security." Invite links add the other
+half. A link grants access to the **browser** it is opened in, for a set number
+of uses, and keeps it for a year.
+
+A cookie rather than an IP address, because an address is shared by everyone
+behind a router and changes when a phone moves between networks — binding to
+one would both over-grant and lock people out. The cookie is a random id plus
+an HMAC over it, verified in constant time, and revocable one grant at a time.
+
+**The gate is off unless `HZQR_INVITE_ONLY` is set.** Switching a running
+public site to invite-only locks out everyone already using it, including
+whoever is reading a printed code at that moment, so it is a separate act
+rather than a side effect of shipping the feature.
+
+**And a use is spent only on POST, never on GET or HEAD.** That is not how it
+was written first. I found it by spending one use with a single `HEAD` request
+while testing: mail clients and chat applications fetch links to build
+previews, so a five-use link that redeemed on GET could be empty before the
+person it was sent to ever clicked. Opening the link now shows a page with a
+button, and only the button redeems. It is the kind of mistake that would have
+looked like someone else's fault.
+
+Administration is `bin/hzqr-invite`, built to be scripted rather than typed:
+`create` prints the URL and nothing else, so `URL=$(hzqr-invite create)` is the
+whole idiom, everything a person needs to read goes to stderr, `--json` is
+there for anything that parses, and the exit codes distinguish *failed* from
+*wrong usage* from *used up*. Both tools now have man pages.
 
 ---
 
@@ -402,4 +452,7 @@ the data it was fitted to is not a result.
 | [`catalog/v2/`](catalog/v2/) | the same dictionaries, content-addressed, 51 profiles |
 | [`python/structure.py`](python/structure.py) | the transform registry and its conformance oracle |
 | [`python/encrypt.py`](python/encrypt.py) | `hZqr-E1`, and the reasoning in its header comment |
+| [`server/invite.mjs`](server/invite.mjs) | the access model, including what it deliberately does not do |
+| [`man/`](man/) | `hzqr(1)` and `hzqr-invite(1)`, each with a CAVEATS section |
+| [`public/invitation.md`](public/invitation.md) | what this does and does not do, for someone deciding whether to use it |
 | [`scripts/test.sh`](scripts/test.sh) | everything, both languages |

@@ -293,8 +293,12 @@ the key can make a code that decodes perfectly, so a pharmacy cannot tell a
 forgery from a genuine prescription. A signature is the fix and it cannot be
 free: RSA-2048 with a signature costs 544 bytes, which cuts the largest
 document a QR code can hold from 2 929 to 2 385 bytes. For clinical use that is
-the right trade, and RSA is required there rather than chosen — it is what
-SITHS cards and eIDAS certificates can verify.
+the right trade. Which signature algorithm is set by what the reader's
+certificate chain can check: SITHS end-entity certificates are documented as
+RSA 2048–4096, giving the 544 bytes above, while mobile SITHS also documents
+ECDSA on P-256, whose signature is about 72 bytes instead of 256. We could not
+establish what eIDAS qualified certificates require, so the RSA figure is the
+conservative one and a cheaper path may well be available.
 
 ---
 

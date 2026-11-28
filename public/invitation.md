@@ -63,9 +63,19 @@ and a signature is incompressible evidence that has to be transmitted:
 | signature only, no encryption | +260 B | 2,669 B |
 | encryption and signature, RSA-2048 | +544 B | 2,385 B |
 
-RSA is a requirement in that last row rather than a preference, because RSA is
-what SITHS cards and eIDAS qualified certificates can verify against. Ed25519
-would save 192 bytes and verify against nothing already deployed.
+The signature algorithm is set by what the verifier's certificate chain can
+check, not by preference — and that is the one thing here I could only partly
+establish. SITHS end-entity certificates are documented as RSA 2048–4096, which
+makes the signature 256 bytes. But mobile SITHS is documented as also supporting
+ECDSA on P-256, whose signature is about 72 bytes — so a signature-only code
+could cost roughly +76 bytes rather than +260, leaving about 2,850 bytes of
+document. I found no primary specification for what eIDAS qualified certificates
+require.
+
+**So treat the RSA rows as the conservative case, and check the ECDSA path
+against current Inera documentation.** If P-256 is verifiable in your chain,
+authenticity is three and a half times cheaper than the table above suggests,
+which changes the trade rather than merely softening it.
 
 **If printed clinical artefacts are the goal, this is the decision to make
 first, and it is a policy question rather than a technical one.** Size and

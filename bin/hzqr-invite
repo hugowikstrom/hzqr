@@ -1,0 +1,157 @@
+#!/usr/bin/env node
+// Invite administration, for a terminal and for a script.
+//
+//     hzqr-invite create [--uses N] [--note TEXT] [--base URL] [--json]
+//     hzqr-invite list [--json]
+//     hzqr-invite show TOKEN [--json]
+//     hzqr-invite revoke GRANT-ID
+//     hzqr-invite gate
+//
+// SCRIPTABLE BY DEFAULT. `create` prints the URL and nothing else, so
+// `URL=$(hzqr-invite create)` is the whole idiom. Anything a human needs to
+// read goes to stderr, so a pipeline is never polluted by advice. `--json`
+// gives the full record for anything that has to parse it.
+//
+// Exit codes, because a script needs to tell cases apart:
+//     0  done
+//     1  failed
+//     2  wrong usage
+//     4  no such invite, or it is used up
+//
+// The invite store lives under data/ in the repository, so this must run with
+// the repository as its working directory or be invoked by its full path.
+
+import process from "node:process";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const { createInvite, listInvites, readInvite, revokeGrant, inviteOnly, DEFAULT_USES } =
+  await import(path.join(HERE, "..", "server", "invite.mjs"));
+
+const USAGE = `hzqr-invite — invite links for hzqr
+
+  hzqr-invite create [--uses N] [--note TEXT] [--base URL] [--json]
+  hzqr-invite list [--json]
+  hzqr-invite show TOKEN [--json]
+  hzqr-invite revoke GRANT-ID
+  hzqr-invite gate
+
+create prints only the URL, so URL=$(hzqr-invite create) works.
+Default uses: ${DEFAULT_USES}. Default base: https://hzqr.nattviken.com
+
+Opening an invite URL spends nothing; only the button on that page does, so a
+mail client's link preview cannot empty the invite before anyone clicks.
+
+The gate that makes invites meaningful is off unless HZQR_INVITE_ONLY is set
+in the server's environment.
+
+Exit: 0 done · 1 failed · 2 usage · 4 not found or used up`;
+
+const argv = process.argv.slice(2);
+const cmd = argv.shift();
+
+function flag(name, fallback = null) {
+  const i = argv.indexOf(`--${name}`);
+  if (i < 0) return fallback;
+  const v = argv[i + 1];
+  if (v === undefined || v.startsWith("--")) {
+    process.stderr.write(`hzqr-invite: --${name} needs a value\n`);
+    process.exit(2);
+  }
+  return v;
+}
+const has = (name) => argv.includes(`--${name}`);
+const json = has("json");
+const out = (o, plain) => {
+  process.stdout.write(json ? JSON.stringify(o, null, 2) + "\n" : plain + "\n");
+};
+
+try {
+  switch (cmd) {
+    case "create": {
+      const uses = Number(flag("uses", String(DEFAULT_USES)));
+      if (!Number.isFinite(uses) || uses < 1) {
+        process.stderr.write("hzqr-invite: --uses must be a positive number\n");
+        process.exit(2);
+      }
+      const inv = createInvite({
+        uses,
+        note: flag("note", ""),
+        base: flag("base", "https://hzqr.nattviken.com"),
+      });
+      // The URL alone on stdout. The reminder goes to stderr so it survives
+      // being read by a person and never reaches a variable.
+      out(inv, inv.url);
+      if (!json) {
+        process.stderr.write(
+          `${inv.uses} uses. Send it privately — a link on a public page is ` +
+          `a link anyone can spend.\n`);
+      }
+      break;
+    }
+
+    case "list": {
+      const rows = listInvites();
+      if (json) { out(rows, ""); break; }
+      if (!rows.length) { process.stderr.write("no invites\n"); break; }
+      process.stdout.write(
+        ["token", "left", "of", "created", "note"].join("\t") + "\n");
+      for (const r of rows) {
+        process.stdout.write(
+          [r.token, r.left, r.uses, r.created.slice(0, 19), r.note].join("\t") + "\n");
+      }
+      break;
+    }
+
+    case "show": {
+      const t = argv.find((a) => !a.startsWith("--"));
+      if (!t) { process.stderr.write("hzqr-invite: show needs a token\n"); process.exit(2); }
+      const inv = readInvite(t);
+      if (!inv) { process.stderr.write(`hzqr-invite: no invite ${t}\n`); process.exit(4); }
+      const left = inv.uses - inv.redeemed.length;
+      if (json) { out({ token: t, ...inv, left }, ""); break; }
+      process.stdout.write(`token    ${t}\nuses     ${inv.uses}\nleft     ${left}\n`
+        + `created  ${inv.created}\nnote     ${inv.note || "—"}\n`);
+      for (const r of inv.redeemed) {
+        process.stdout.write(`grant    ${r.id}  ${r.at}\n`);
+      }
+      if (left === 0) process.exit(4);
+      break;
+    }
+
+    case "revoke": {
+      const id = argv.find((a) => !a.startsWith("--"));
+      if (!id) { process.stderr.write("hzqr-invite: revoke needs a grant id\n"); process.exit(2); }
+      if (!revokeGrant(id)) {
+        process.stderr.write(`hzqr-invite: no grant ${id}\n`);
+        process.exit(4);
+      }
+      process.stderr.write(`revoked ${id}\n`);
+      break;
+    }
+
+    case "gate": {
+      const on = inviteOnly();
+      out({ inviteOnly: on }, on ? "on" : "off");
+      if (!json && !on) {
+        process.stderr.write(
+          "Set HZQR_INVITE_ONLY=1 in the server's environment to require an " +
+          "invite. Until then the site is open and an invite grants nothing " +
+          "that a visitor does not already have.\n");
+      }
+      break;
+    }
+
+    case "-h": case "--help": case "help":
+      process.stdout.write(USAGE + "\n");
+      break;
+
+    default:
+      process.stderr.write(USAGE + "\n");
+      process.exit(2);
+  }
+} catch (e) {
+  process.stderr.write(`hzqr-invite: ${e.message}\n`);
+  process.exit(1);
+}
