@@ -177,6 +177,22 @@ static std::string dict_url(const std::string& base, const std::string& id, int 
       : base + "/api/profiles/" + id + "/dict/" + std::to_string(v);
 }
 
+// The server that mints a deployment's own profiles. Not the catalogue:
+// `auto` on a server considers that server's profiles as well as the
+// published ones and picks whichever compresses best, so a printed code can
+// name a profile that exists nowhere else. Measured over the 81 example
+// documents: 2 of 154 payloads did exactly that, and this tool reported
+// "not installed" for a code the site had just produced.
+static const char* SERVER_BASE = "https://hzqr.nattviken.com";
+
+static std::string cache_dir() {
+  const char* xdg = std::getenv("XDG_CACHE_HOME");
+  const char* home = std::getenv("HOME");
+  std::string base = xdg && *xdg ? std::string(xdg)
+                   : (home ? std::string(home) + "/.cache" : std::string("."));
+  return base + "/hzqr/profiles";
+}
+
 static void fetch_url(const std::string& url, const std::string& dest) {
   std::string cmd = "curl -fsSL -o " + shell_quote(dest) + " " + shell_quote(url);
   if (std::system(cmd.c_str()) != 0) die("download failed: " + url);
@@ -251,6 +267,37 @@ static int cmd_fetch(const std::string& id, const std::string& bas, const std::s
   return 0;
 }
 
+/** Find a profile, fetching it from the server when it is not installed.
+ *
+ * Local catalogue first, then a cache, then the server's export endpoint —
+ * the same order and the same contract the Python tool uses. With --offline
+ * an unknown profile stays an error, because that is what --offline asks
+ * for. A fetched profile is cached so the download happens once.
+ */
+static std::optional<Profile> resolve_profile(const std::string& id, bool offline) {
+  std::string p = local_profile(id);
+  if (!p.empty()) return load_profile(p, offline);
+
+  const std::string dir = cache_dir() + "/" + id;
+  const std::string cfg = dir + "/profile.json";
+  { std::ifstream f(cfg); if (f.good()) return load_profile(cfg, offline); }
+  if (offline) return std::nullopt;
+
+  std::cerr << "hzqr-cli: fetching profile " << id << " from "
+            << SERVER_BASE << "...\n";
+  if (std::system(("mkdir -p " + shell_quote(dir)).c_str()) != 0)
+    die("could not create " + dir);
+  fetch_url(config_url(SERVER_BASE, id), cfg);
+  auto raw = read_file(cfg);
+  if (!raw) die("profile " + id + " could not be fetched");
+  json config = json::parse(raw->begin(), raw->end());
+  // Record where it actually came from, so the dictionary is fetched from
+  // the same place rather than from whatever the export happened to name.
+  config["base"] = SERVER_BASE;
+  write_file(cfg, config.dump(2));
+  return load_profile(cfg, offline);
+}
+
 // A packed payload carries bytes, and those bytes need not be a JSON
 // document — plain content is packed just as happily. Pretty-print it when it
 // is JSON, because that is what makes a document readable, and otherwise
@@ -282,8 +329,8 @@ static int cmd_decode(Profile* profile, std::string payload) {
       // once the bundle is installed.
       std::optional<Profile> lokal;
       if (!profile) {
-        std::string p = local_profile(m[2].str());
-        if (!p.empty()) { lokal = load_profile(p, false); profile = &*lokal; }
+        lokal = resolve_profile(m[2].str(), false);
+        if (lokal) profile = &*lokal;
       }
       if (!profile) die("profile " + m[2].str() + " is not installed — run "
                         "`hzqr-cli bundle` for the catalogue, or `hzqr-cli fetch -i "
