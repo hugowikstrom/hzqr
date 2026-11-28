@@ -6,17 +6,34 @@ Scan a code, see what it carried. Everything happens on the device.
 
 | | |
 |---|---|
-| Catalogue | all **1000 profiles**, 2.7 MB compressed in assets, unpacked on first launch |
+| Catalogue | **1000 profiles**, 2.7 MB compressed in assets, unpacked on first launch — but see below: these are the *older* library, not the 81 measured profiles the server now uses |
 | Format core | the same C++ as the command line tool, through JNI |
 | Codecs | brotli and zstd, built from source for arm64-v8a and x86_64 |
 | APK | about 20 MB |
+
+## The catalogue in this APK is the wrong one
+
+The asset holds the 1,000-profile synthetic library. `catalog/profiles/` in
+the hzqr repository holds 81 profiles chosen by measurement, and the two id
+sets were compared directly: **1000 against 81, zero in common.** A profile
+code produced by hzqr.nattviken.com today therefore names an id this APK has
+never heard of, and the published bundle it would fall back to does not have
+it either.
+
+Packed, standard and link codes are unaffected — they name no profile. So is
+every code printed against the old library, which is why the fix is to add
+the measured profiles alongside rather than replace the asset: replacing it
+would make those codes undecodable, permanently.
+
+Rebuilding the asset from `catalog/profiles` is the outstanding work.
 
 ## Network, and when it is used
 
 Catalogue and packed codes decode with **no network call at all** — the
 profiles and the format core are inside the APK. Verified on a phone in
 airplane mode: a train ticket payload decoded to `ticket-train-en (NS3ZNP),
-dictionary v1` with the full JSON.
+dictionary v1` with the full JSON. `NS3ZNP` is an old-library id; a code made
+against one of the 81 measured profiles does not decode here at all yet.
 
 The **Link** type is the exception, and the reason the app declares the
 INTERNET permission. Such a code carries an address rather than data, so the

@@ -844,6 +844,17 @@ versioned, and every version is retained. Dictionaries are published
 independently of any implementation, so that a symbol printed today decodes
 without an account and without this particular server existing.
 
+Encryption is the one feature in this work that violates the third property,
+and we state the violation rather than qualifying the property out of
+recognition. An encrypted symbol resolves a key record held by the issuing
+server; caching would reduce the dependency to a single fetch but cannot
+remove it, and a decoder that has not fetched before the key server ceases to
+exist is permanently unable to read the symbol. Nor can the key be rotated:
+for a printed artefact the key is its readability, so loss is final. The
+property therefore holds unconditionally for the three unencrypted types and
+conditionally — on one prior fetch — for the encrypted one. Deployments that
+require the unconditional guarantee should not encrypt.
+
 Admission to the fixed library should require evidence rather than assertion: a
 candidate dictionary demonstrating, on documents it was not trained on, an
 improvement over the dictionaries that already exist. The escape tiers of §5.2

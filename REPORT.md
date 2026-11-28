@@ -379,6 +379,37 @@ caching in the decoders.
 
 ---
 
+## The measured catalogue is published nowhere
+
+This is the most serious thing in this report and it is not a measurement
+problem, it is a shipping one. There are two catalogues:
+
+| | profiles | where it is |
+|---|--:|---|
+| measured | **81** | `catalog/profiles/` in this repository, and the live server |
+| older synthetic library | **1000** | `hugowikstrom/hzqr-catalog`, and inside the Android APK |
+
+The id sets were compared directly rather than assumed: **zero in common.**
+
+So a profile code produced by hzqr.nattviken.com today names an id that the
+Android app has never heard of, and that the published bundle `hzqr.py
+bundle` installs does not contain either. The decoders that reach it are the
+site itself and a CLI run from this repository, where `catalog/profiles` is
+found locally. Packed, standard and link codes are unaffected, because they
+name no profile.
+
+**The fix is to add, never to substitute.** Every QR code already printed
+against one of the 1,000 old profiles stops decoding the moment those
+profiles are removed, and nothing recovers it — the same immutability that
+makes dictionaries versioned and never edited. So the published catalogue
+and the APK asset must carry both sets, with the old one kept forever.
+
+Until that is done, the honest statement is that the measured catalogue is
+live on one server and published nowhere, and the documents now say so
+instead of implying otherwise.
+
+---
+
 ## Access, and a bug that was worth the finding
 
 The site has no access control and says so in its own source: "deliberately

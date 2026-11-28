@@ -134,7 +134,7 @@ was packed with, and a code printed today will still decode in ten years.
 
 ---
 
-## The four payload types
+## The five payload types
 
 | Type | The code carries | Needs | Who can read it from the code | Who learns you read it |
 |---|---|---|---|---|

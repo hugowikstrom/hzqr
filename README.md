@@ -32,14 +32,30 @@ and Base45 (RFC 9285 — the QR alphanumeric-mode encoding the EU covid certific
 used). Measured on the reference data set: 35 kB of JSON → **1.8 kB payload**,
 QR version 32/L, bit-for-bit identical round-trip.
 
-## The four payload types
+## The five payload types
 
 | Type | QR carries | Needs | Capacity |
 |---|---|---|---|
 | **Standard** | the text as-is | any scanner | 4,296 alnum chars / 2,953 bytes |
 | **Packed** | `HZ1:P<K>:<Base45>` — self-contained compressed data | the hZqr decoder (web or CLI) | ~2,860 bytes compressed |
 | **Profile** | `HZ1:R<K><ID>[.<V>]:<Base45>` — profile id + packed data | the decoder plus the profile (server or downloaded copy) | best by far for known formats |
+| **Encrypted** | `HZ1:E<KEYID>:<Base45>` — a key id and nothing else | the decoder, the key record, and **the password** | identical to the type it wraps |
 | **Link** | a short URL; the server returns the data directly | connectivity + the server | unlimited |
+
+The encrypted type costs nothing, which is the whole difficulty: the cipher is
+length-preserving, so the Base45 body is character for character what it would
+have been in the clear. The key id replaces the codec letter *and* the profile
+id, because the codec, profile and dictionary move into the key record — so an
+encrypted profile code is one character **shorter** than the readable one
+(measured: 308 against 309 on a FHIR bundle), and five longer than a packed
+one, whose header carries no id at all.
+
+Encryption is deliberately **not part of a profile**: a profile is public,
+shared and immutable, a key is per code, secret and revocable. A profile may
+*demand* encryption and the encoder then refuses to produce a readable code
+for it, but the key and the password never live in it. The key record is
+served publicly because every decoder must resolve it, so **the password is
+the only thing that withholds the content** — and the server never sees it.
 
 `<K>` is the codec: `B` = brotli -q 11 (default; measured 5–9 % smaller than
 zstd -19 on JSON), `Z` = zstd -19. The web tool's **Analyze** step measures every
@@ -48,7 +64,7 @@ option — payload actually built, QR encoder actually asked — and recommends 
 ### Choosing a profile: automatic, or locked
 
 Pass `profil: "auto"` to `/api/encode` and the server finds the best profile
-itself. Trying all 1000 catalogue profiles would mean 1000 compressions per
+itself. Trying every catalogue profile would mean one compression each per
 request, so each profile carries a precomputed signature — its key names and
 its most frequent words — and only a shortlist of the best-scoring candidates
 is measured for real. Typical cost: 250–500 ms.
@@ -172,6 +188,17 @@ dictionaries and schemas are published on their own at
 [hugowikstrom/hzqr-catalog](https://github.com/hugowikstrom/hzqr-catalog) under CC0, because a printed QR
 code has to stay decodable without an account and without this particular
 server surviving.
+
+**That promise holds for Standard, Packed and Profile codes and not for
+Encrypted ones**, and the exception is worth stating loudly rather than
+leaving to be discovered. An encrypted code's key record lives on the issuing
+server, and no decoder caches it yet, so an encrypted code is the one type
+that dies with the server. Caching would reduce this to "one fetch, ever" but
+not remove it: a decoder that never fetched before the key server went away
+is locked out permanently, and the key cannot be rotated because for a
+printed code the key *is* its readability. The key server is precisely the
+single point of failure the rest of this architecture exists to avoid, and
+choosing encryption is choosing to accept it.
 
 There are **two** catalogues and the difference matters, because the figures
 below are not the same for both. `catalog/profiles/` in this repository is the
