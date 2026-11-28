@@ -1,0 +1,646 @@
+# Untouched holdout set
+
+Fifteen documents written for one purpose: to be measured **once**, having
+influenced nothing.
+
+`testdata/catalogue/` is held out from dictionary training, but it is not
+innocent — two real bugs were found with it and fixed because of it (the
+pattern fallback and the constant threshold). Code tuned against a test set
+starts to flatter itself on that set. These files were authored after all of
+that was already fixed, cover fifteen **different** catalogue types across all
+five languages, and have not been used to change a single line.
+
+## The result
+
+```
+document                     orig  plain  profile  ratio  schema  round-trip
+catalog-spareparts-de        1189    582      465    80%   yes     OK
+certificate-training-sv      1252    611      445    73%   yes     OK
+contact-emergency-es          708    297      178    60%   yes     OK
+credential-badge-en           782    339      216    64%   yes     OK
+form-consent-de               943    398      279    70%   no      OK
+inventory-stock-fr            896    404      278    69%   yes     OK
+invoice-reminder-es           783    385      258    67%   yes     OK
+log-security-en              1238    496      374    75%   yes     OK
+manual-troubleshooting-sv    1773    841      716    85%   yes     OK
+product-specs-de              806    349      220    63%   yes     OK
+program-conference-fr        1202    522      368    70%   yes     OK
+report-audit-es              1452    688      576    84%   no      OK
+route-hiking-sv               938    458      317    69%   yes     OK
+shipping-customs-en           916    402      248    62%   yes     OK
+warranty-claim-fr            1155    609      491    81%   yes     OK
+
+TOTAL 5429 / 7381 = 73.6 %   failures: 0
+reference — testdata/catalogue: 74.8 %, catalogue's own synthetic: 56 %
+```
+
+Two things matter here.
+
+**73.6 % lands almost exactly on the 74.8 % the earlier set reported.** That
+agreement is the finding. It says the earlier figure was not an artifact of
+having been measured and tuned against repeatedly — real-world text really
+does cost roughly three quarters of plain compression through a catalogue
+profile, and the catalogue's own 56 % really is the optimistic number that
+only synthetic data from the same generator can produce.
+
+**Zero failures, and no profile refused its data.** Both overfitting bugs were
+of the kind that rejects valid input: a pattern inferred as `OCR{n}` turning
+away a real invoice reference, a constant inferred from five agreeing samples
+turning away a sixth that disagreed. Fifteen fresh documents written by
+someone not thinking about those fixes would have been a fair chance to trip
+them again. Nothing tripped.
+
+The spread is the same shape as everywhere else: short structured records gain
+most (`contact-emergency-es` 60 %, `shipping-customs-en` 62 %), long prose
+gains least (`manual-troubleshooting-sv` 85 %, `report-audit-es` 84 %).
+
+## What a sweep across every example then found
+
+Measuring all 81 bundled documents through automatic profile selection turned
+up something the per-type measurements could not: a 41 kB ticket list
+"compressing" to **16 bytes**. It did not round-trip. Schema encoding read the
+*schema's* fields out of the document and silently dropped every key the
+schema did not know about, so a mismatched profile produced a tiny payload
+that decoded into a different document entirely — and automatic selection,
+which optimises bytes, preferred it precisely because it was so small.
+
+The schema is now a contract rather than a filter: an unknown key or a missing
+one is refused, in all three implementations. Selection additionally verifies
+the round-trip rather than trusting size alone. Re-swept afterwards: 70
+documents encode through a profile, none loses data, and nothing compresses
+implausibly small. The holdout figure is unchanged at 73.6 %, because these
+documents always matched their own schema — the bug only ever bit when a
+profile was applied to a document it did not describe.
+
+## Keeping it honest
+
+If a future change is made *because of* something these files reveal, they
+stop being a holdout set and a new one is needed. That is not a rule about
+tidiness; it is the only thing that makes the number mean anything.
+
+All content is fictional and hand-written. Names, companies, addresses and
+reference numbers are invented.
+
+# Test data
+
+Documents to try the encoder on — and, more importantly, the **independent
+check on the catalogue's claims**. Nothing here comes from the generator that
+produced the catalogue's training data. That matters: measuring a dictionary
+against data from its own generator flatters it, because both share a bounded
+vocabulary.
+
+Two sets, two purposes.
+
+## `catalogue/` — matches a catalogue type
+
+Each file carries the key structure of a catalogue type and genuinely
+different content: real dishes, real wine descriptions, real clinical dosage
+text, a real German safety checklist, a real NDA. Ten were written by hand for
+this repository; `telemetry-weather-sv.json` holds 261 real hourly
+temperature readings from SMHI's Härnösand station.
+
+Try one:
+
+```sh
+python3 python/hzqr.py fetch --id <id-from-catalog/profiles/index.json>
+python3 python/hzqr.py encode --config profile-<ID>.json < testdata/catalogue/menu-lunch-sv.json
+```
+
+### What the honest numbers look like
+
+```
+== testdata/catalogue — mot matchande katalogprofil ==
+dokument                   orig   utan    med   kvot   syntetisk  rundtur
+checklist-safety-de         1113    533    382    72%       53%   OK
+contract-nda-en             2835    873    784    90%       67%   OK
+menu-lunch-sv               1399    610    457    75%       57%   OK
+menu-winelist-fr            1338    624    484    78%       57%   OK
+payment-iban-de             1064    531    370    70%       50%   OK
+prescription-medicine-en     752    338    214    63%       50%   OK
+receipt-retail-sv           1074    426    266    62%       49%   OK
+recipe-baking-fr            1451    648    521    80%       56%   OK
+schedule-timetable-es        840    317    211    67%       39%   OK
+telemetry-weather-sv        8619   1177    909    77%       53%   OK
+ticket-train-en              634    300    169    56%       41%   OK
+SUMMA 4767 / 6377 = 74.8 %   (syntetiska katalogmedianen: 56 %)
+```
+
+**75 % against the catalogue's own 56 %.** That gap is the whole reason this
+directory exists. The catalogue's figures are measured on documents from the
+same generator as its training samples, so they share a vocabulary of a few
+hundred words; real text does not. A catalogue profile still earns its place —
+a quarter off, and more than that on short, structured documents like tickets
+and receipts — but roughly half of the advertised benefit evaporates on real
+prose. Treat the catalogue numbers as an upper bound and these as the floor.
+
+The pattern within the table is consistent: the more of a document is real
+prose, the less a dictionary helps. `contract-nda-en` is almost all unique
+legal sentences and barely improves (90 %); `ticket-train-en` is mostly
+structure and improves a lot (56 %).
+
+## `holdout/` — never used for anything
+
+Fifteen further documents, fifteen different catalogue types, all five
+languages, written **after** every bug these other sets exposed was already
+fixed. Measured once: **73.6 %**, zero failures. See
+[holdout/README.md](holdout/README.md) — the point is that it agrees with the
+74.8 % below, which means that number was not flattered by having been tuned
+against.
+
+## `wild/` — real API responses, no profile at all
+
+Unmodified downloads from public open-data APIs, used to measure the **Packed**
+type on data nobody shaped for this project. See [SOURCES.md](SOURCES.md) for
+attribution and licences.
+
+```
+fil                              orig    packad   kvot   ryms i QR?  rundtur
+gbfs-oslo-stations.json          143500     27706   19.3%   nej (41566 tkn)             OK
+openfoodfacts-product.json         3070       916   29.8%   ja                          OK
+smhi-harnosand-temperature.json   15021      1730   11.5%   ja                          OK
+```
+
+Note the spread, which is the real lesson about QR capacity. A time series of
+numbers compresses to 11.5 % and fits comfortably. A product record with
+prose and tags compresses to 30 % and fits. 252 bike-share stations with names,
+addresses and coordinates compresses to 19 % — and still does not fit, because
+143 kB is simply too much for any QR code. No amount of cleverness changes
+that; it needs the Link type.
+
+## Round-trips
+
+Every file in both sets round-trips byte-identically through the pipeline
+(verified for all 14 on 2026-11-27). Two real bugs were found this way and
+fixed, both of them a dictionary overfitting its training samples:
+
+1. A schema inferred the pattern `OCR{tal}` for an invoice reference because
+   every training sample looked like that, then **refused** a real reference
+   reading `RE-2027-004812`. Pattern fields now fall back to transmitting the
+   whole string when it does not match, exactly as enum fields already did.
+2. Earlier, a constant was inferred from five samples that happened to agree,
+   and rejected a document that disagreed. Constants now need eight consistent
+   observations and are never inferred for booleans.
+
+Neither bug was visible from synthetic validation. That is what a separate test
+set is for.
+
+# Untouched holdout set
+
+Fifteen documents written for one purpose: to be measured **once**, having
+influenced nothing.
+
+`testdata/catalogue/` is held out from dictionary training, but it is not
+innocent — two real bugs were found with it and fixed because of it (the
+pattern fallback and the constant threshold). Code tuned against a test set
+starts to flatter itself on that set. These files were authored after all of
+that was already fixed, cover fifteen **different** catalogue types across all
+five languages, and have not been used to change a single line.
+
+## The result
+
+```
+document                     orig  plain  profile  ratio  schema  round-trip
+catalog-spareparts-de        1189    582      465    80%   yes     OK
+certificate-training-sv      1252    611      445    73%   yes     OK
+contact-emergency-es          708    297      178    60%   yes     OK
+credential-badge-en           782    339      216    64%   yes     OK
+form-consent-de               943    398      279    70%   no      OK
+inventory-stock-fr            896    404      278    69%   yes     OK
+invoice-reminder-es           783    385      258    67%   yes     OK
+log-security-en              1238    496      374    75%   yes     OK
+manual-troubleshooting-sv    1773    841      716    85%   yes     OK
+product-specs-de              806    349      220    63%   yes     OK
+program-conference-fr        1202    522      368    70%   yes     OK
+report-audit-es              1452    688      576    84%   no      OK
+route-hiking-sv               938    458      317    69%   yes     OK
+shipping-customs-en           916    402      248    62%   yes     OK
+warranty-claim-fr            1155    609      491    81%   yes     OK
+
+TOTAL 5429 / 7381 = 73.6 %   failures: 0
+reference — testdata/catalogue: 74.8 %, catalogue's own synthetic: 56 %
+```
+
+Two things matter here.
+
+**73.6 % lands almost exactly on the 74.8 % the earlier set reported.** That
+agreement is the finding. It says the earlier figure was not an artifact of
+having been measured and tuned against repeatedly — real-world text really
+does cost roughly three quarters of plain compression through a catalogue
+profile, and the catalogue's own 56 % really is the optimistic number that
+only synthetic data from the same generator can produce.
+
+**Zero failures, and no profile refused its data.** Both overfitting bugs were
+of the kind that rejects valid input: a pattern inferred as `OCR{n}` turning
+away a real invoice reference, a constant inferred from five agreeing samples
+turning away a sixth that disagreed. Fifteen fresh documents written by
+someone not thinking about those fixes would have been a fair chance to trip
+them again. Nothing tripped.
+
+The spread is the same shape as everywhere else: short structured records gain
+most (`contact-emergency-es` 60 %, `shipping-customs-en` 62 %), long prose
+gains least (`manual-troubleshooting-sv` 85 %, `report-audit-es` 84 %).
+
+## What a sweep across every example then found
+
+Measuring all 81 bundled documents through automatic profile selection turned
+up something the per-type measurements could not: a 41 kB ticket list
+"compressing" to **16 bytes**. It did not round-trip. Schema encoding read the
+*schema's* fields out of the document and silently dropped every key the
+schema did not know about, so a mismatched profile produced a tiny payload
+that decoded into a different document entirely — and automatic selection,
+which optimises bytes, preferred it precisely because it was so small.
+
+The schema is now a contract rather than a filter: an unknown key or a missing
+one is refused, in all three implementations. Selection additionally verifies
+the round-trip rather than trusting size alone. Re-swept afterwards: 70
+documents encode through a profile, none loses data, and nothing compresses
+implausibly small. The holdout figure is unchanged at 73.6 %, because these
+documents always matched their own schema — the bug only ever bit when a
+profile was applied to a document it did not describe.
+
+## Keeping it honest
+
+If a future change is made *because of* something these files reveal, they
+stop being a holdout set and a new one is needed. That is not a rule about
+tidiness; it is the only thing that makes the number mean anything.
+
+All content is fictional and hand-written. Names, companies, addresses and
+reference numbers are invented.
+
+# Test data
+
+Documents to try the encoder on — and, more importantly, the **independent
+check on the catalogue's claims**. Nothing here comes from the generator that
+produced the catalogue's training data. That matters: measuring a dictionary
+against data from its own generator flatters it, because both share a bounded
+vocabulary.
+
+Two sets, two purposes.
+
+## `catalogue/` — matches a catalogue type
+
+Each file carries the key structure of a catalogue type and genuinely
+different content: real dishes, real wine descriptions, real clinical dosage
+text, a real German safety checklist, a real NDA. Ten were written by hand for
+this repository; `telemetry-weather-sv.json` holds 261 real hourly
+temperature readings from SMHI's Härnösand station.
+
+Try one:
+
+```sh
+python3 python/hzqr.py fetch --id <id-from-catalog/profiles/index.json>
+python3 python/hzqr.py encode --config profile-<ID>.json < testdata/catalogue/menu-lunch-sv.json
+```
+
+### What the honest numbers look like
+
+```
+== testdata/catalogue — mot matchande katalogprofil ==
+dokument                   orig   utan    med   kvot   syntetisk  rundtur
+checklist-safety-de         1113    533    382    72%       53%   OK
+contract-nda-en             2835    873    784    90%       67%   OK
+menu-lunch-sv               1399    610    457    75%       57%   OK
+menu-winelist-fr            1338    624    484    78%       57%   OK
+payment-iban-de             1064    531    370    70%       50%   OK
+prescription-medicine-en     752    338    214    63%       50%   OK
+receipt-retail-sv           1074    426    266    62%       49%   OK
+recipe-baking-fr            1451    648    521    80%       56%   OK
+schedule-timetable-es        840    317    211    67%       39%   OK
+telemetry-weather-sv        8619   1177    909    77%       53%   OK
+ticket-train-en              634    300    169    56%       41%   OK
+SUMMA 4767 / 6377 = 74.8 %   (syntetiska katalogmedianen: 56 %)
+```
+
+**75 % against the catalogue's own 56 %.** That gap is the whole reason this
+directory exists. The catalogue's figures are measured on documents from the
+same generator as its training samples, so they share a vocabulary of a few
+hundred words; real text does not. A catalogue profile still earns its place —
+a quarter off, and more than that on short, structured documents like tickets
+and receipts — but roughly half of the advertised benefit evaporates on real
+prose. Treat the catalogue numbers as an upper bound and these as the floor.
+
+The pattern within the table is consistent: the more of a document is real
+prose, the less a dictionary helps. `contract-nda-en` is almost all unique
+legal sentences and barely improves (90 %); `ticket-train-en` is mostly
+structure and improves a lot (56 %).
+
+## `holdout/` — never used for anything
+
+Fifteen further documents, fifteen different catalogue types, all five
+languages, written **after** every bug these other sets exposed was already
+fixed. Measured once: **73.6 %**, zero failures. See
+[holdout/README.md](holdout/README.md) — the point is that it agrees with the
+74.8 % below, which means that number was not flattered by having been tuned
+against.
+
+## `wild/` — real API responses, no profile at all
+
+Unmodified downloads from public open-data APIs, used to measure the **Packed**
+type on data nobody shaped for this project. See [SOURCES.md](SOURCES.md) for
+attribution and licences.
+
+```
+fil                              orig    packad   kvot   ryms i QR?  rundtur
+gbfs-oslo-stations.json          143500     27706   19.3%   nej (41566 tkn)             OK
+openfoodfacts-product.json         3070       916   29.8%   ja                          OK
+smhi-harnosand-temperature.json   15021      1730   11.5%   ja                          OK
+```
+
+Note the spread, which is the real lesson about QR capacity. A time series of
+numbers compresses to 11.5 % and fits comfortably. A product record with
+prose and tags compresses to 30 % and fits. 252 bike-share stations with names,
+addresses and coordinates compresses to 19 % — and still does not fit, because
+143 kB is simply too much for any QR code. No amount of cleverness changes
+that; it needs the Link type.
+
+## Round-trips
+
+Every file in both sets round-trips byte-identically through the pipeline
+(verified for all 14 on 2026-11-27). Two real bugs were found this way and
+fixed, both of them a dictionary overfitting its training samples:
+
+1. A schema inferred the pattern `OCR{tal}` for an invoice reference because
+   every training sample looked like that, then **refused** a real reference
+   reading `RE-2027-004812`. Pattern fields now fall back to transmitting the
+   whole string when it does not match, exactly as enum fields already did.
+2. Earlier, a constant was inferred from five samples that happened to agree,
+   and rejected a document that disagreed. Constants now need eight consistent
+   observations and are never inferred for booleans.
+
+Neither bug was visible from synthetic validation. That is what a separate test
+set is for.
+
+# Untouched holdout set
+
+Fifteen documents written for one purpose: to be measured **once**, having
+influenced nothing.
+
+`testdata/catalogue/` is held out from dictionary training, but it is not
+innocent — two real bugs were found with it and fixed because of it (the
+pattern fallback and the constant threshold). Code tuned against a test set
+starts to flatter itself on that set. These files were authored after all of
+that was already fixed, cover fifteen **different** catalogue types across all
+five languages, and have not been used to change a single line.
+
+## The result
+
+```
+document                     orig  plain  profile  ratio  schema  round-trip
+catalog-spareparts-de        1189    582      465    80%   yes     OK
+certificate-training-sv      1252    611      445    73%   yes     OK
+contact-emergency-es          708    297      178    60%   yes     OK
+credential-badge-en           782    339      216    64%   yes     OK
+form-consent-de               943    398      279    70%   no      OK
+inventory-stock-fr            896    404      278    69%   yes     OK
+invoice-reminder-es           783    385      258    67%   yes     OK
+log-security-en              1238    496      374    75%   yes     OK
+manual-troubleshooting-sv    1773    841      716    85%   yes     OK
+product-specs-de              806    349      220    63%   yes     OK
+program-conference-fr        1202    522      368    70%   yes     OK
+report-audit-es              1452    688      576    84%   no      OK
+route-hiking-sv               938    458      317    69%   yes     OK
+shipping-customs-en           916    402      248    62%   yes     OK
+warranty-claim-fr            1155    609      491    81%   yes     OK
+
+TOTAL 5429 / 7381 = 73.6 %   failures: 0
+reference — testdata/catalogue: 74.8 %, catalogue's own synthetic: 56 %
+```
+
+Two things matter here.
+
+**73.6 % lands almost exactly on the 74.8 % the earlier set reported.** That
+agreement is the finding. It says the earlier figure was not an artifact of
+having been measured and tuned against repeatedly — real-world text really
+does cost roughly three quarters of plain compression through a catalogue
+profile, and the catalogue's own 56 % really is the optimistic number that
+only synthetic data from the same generator can produce.
+
+**Zero failures, and no profile refused its data.** Both overfitting bugs were
+of the kind that rejects valid input: a pattern inferred as `OCR{n}` turning
+away a real invoice reference, a constant inferred from five agreeing samples
+turning away a sixth that disagreed. Fifteen fresh documents written by
+someone not thinking about those fixes would have been a fair chance to trip
+them again. Nothing tripped.
+
+The spread is the same shape as everywhere else: short structured records gain
+most (`contact-emergency-es` 60 %, `shipping-customs-en` 62 %), long prose
+gains least (`manual-troubleshooting-sv` 85 %, `report-audit-es` 84 %).
+
+## What a sweep across every example then found
+
+Measuring all 81 bundled documents through automatic profile selection turned
+up something the per-type measurements could not: a 41 kB ticket list
+"compressing" to **16 bytes**. It did not round-trip. Schema encoding read the
+*schema's* fields out of the document and silently dropped every key the
+schema did not know about, so a mismatched profile produced a tiny payload
+that decoded into a different document entirely — and automatic selection,
+which optimises bytes, preferred it precisely because it was so small.
+
+The schema is now a contract rather than a filter: an unknown key or a missing
+one is refused, in all three implementations. Selection additionally verifies
+the round-trip rather than trusting size alone. Re-swept afterwards: 70
+documents encode through a profile, none loses data, and nothing compresses
+implausibly small. The holdout figure is unchanged at 73.6 %, because these
+documents always matched their own schema — the bug only ever bit when a
+profile was applied to a document it did not describe.
+
+## Keeping it honest
+
+If a future change is made *because of* something these files reveal, they
+stop being a holdout set and a new one is needed. That is not a rule about
+tidiness; it is the only thing that makes the number mean anything.
+
+All content is fictional and hand-written. Names, companies, addresses and
+reference numbers are invented.
+
+# Test data
+
+Documents to try the encoder on — and, more importantly, the **independent
+check on the catalogue's claims**. Nothing here comes from the generator that
+produced the catalogue's training data. That matters: measuring a dictionary
+against data from its own generator flatters it, because both share a bounded
+vocabulary.
+
+Two sets, two purposes.
+
+## `catalogue/` — matches a catalogue type
+
+Each file carries the key structure of a catalogue type and genuinely
+different content: real dishes, real wine descriptions, real clinical dosage
+text, a real German safety checklist, a real NDA. Ten were written by hand for
+this repository; `telemetry-weather-sv.json` holds 261 real hourly
+temperature readings from SMHI's Härnösand station.
+
+Try one:
+
+```sh
+python3 python/hzqr.py fetch --id <id-from-catalog/profiles/index.json>
+python3 python/hzqr.py encode --config profile-<ID>.json < testdata/catalogue/menu-lunch-sv.json
+```
+
+### What the honest numbers look like
+
+```
+== testdata/catalogue — mot matchande katalogprofil ==
+dokument                   orig   utan    med   kvot   syntetisk  rundtur
+checklist-safety-de         1113    533    382    72%       53%   OK
+contract-nda-en             2835    873    784    90%       67%   OK
+menu-lunch-sv               1399    610    457    75%       57%   OK
+menu-winelist-fr            1338    624    484    78%       57%   OK
+payment-iban-de             1064    531    370    70%       50%   OK
+prescription-medicine-en     752    338    214    63%       50%   OK
+receipt-retail-sv           1074    426    266    62%       49%   OK
+recipe-baking-fr            1451    648    521    80%       56%   OK
+schedule-timetable-es        840    317    211    67%       39%   OK
+telemetry-weather-sv        8619   1177    909    77%       53%   OK
+ticket-train-en              634    300    169    56%       41%   OK
+SUMMA 4767 / 6377 = 74.8 %   (syntetiska katalogmedianen: 56 %)
+```
+
+**75 % against the catalogue's own 56 %.** That gap is the whole reason this
+directory exists. The catalogue's figures are measured on documents from the
+same generator as its training samples, so they share a vocabulary of a few
+hundred words; real text does not. A catalogue profile still earns its place —
+a quarter off, and more than that on short, structured documents like tickets
+and receipts — but roughly half of the advertised benefit evaporates on real
+prose. Treat the catalogue numbers as an upper bound and these as the floor.
+
+The pattern within the table is consistent: the more of a document is real
+prose, the less a dictionary helps. `contract-nda-en` is almost all unique
+legal sentences and barely improves (90 %); `ticket-train-en` is mostly
+structure and improves a lot (56 %).
+
+## `holdout/` — never used for anything
+
+Fifteen further documents, fifteen different catalogue types, all five
+languages, written **after** every bug these other sets exposed was already
+fixed. Measured once: **73.6 %**, zero failures. See
+[holdout/README.md](holdout/README.md) — the point is that it agrees with the
+74.8 % below, which means that number was not flattered by having been tuned
+against.
+
+## `wild/` — real API responses, no profile at all
+
+Unmodified downloads from public open-data APIs, used to measure the **Packed**
+type on data nobody shaped for this project. See [SOURCES.md](SOURCES.md) for
+attribution and licences.
+
+```
+fil                              orig    packad   kvot   ryms i QR?  rundtur
+gbfs-oslo-stations.json          143500     27706   19.3%   nej (41566 tkn)             OK
+openfoodfacts-product.json         3070       916   29.8%   ja                          OK
+smhi-harnosand-temperature.json   15021      1730   11.5%   ja                          OK
+```
+
+Note the spread, which is the real lesson about QR capacity. A time series of
+numbers compresses to 11.5 % and fits comfortably. A product record with
+prose and tags compresses to 30 % and fits. 252 bike-share stations with names,
+addresses and coordinates compresses to 19 % — and still does not fit, because
+143 kB is simply too much for any QR code. No amount of cleverness changes
+that; it needs the Link type.
+
+## Round-trips
+
+Every file in both sets round-trips byte-identically through the pipeline
+(verified for all 14 on 2026-11-27). Two real bugs were found this way and
+fixed, both of them a dictionary overfitting its training samples:
+
+1. A schema inferred the pattern `OCR{tal}` for an invoice reference because
+   every training sample looked like that, then **refused** a real reference
+   reading `RE-2027-004812`. Pattern fields now fall back to transmitting the
+   whole string when it does not match, exactly as enum fields already did.
+2. Earlier, a constant was inferred from five samples that happened to agree,
+   and rejected a document that disagreed. Constants now need eight consistent
+   observations and are never inferred for booleans.
+
+Neither bug was visible from synthetic validation. That is what a separate test
+set is for.
+
+# Untouched holdout set
+
+Fifteen documents written for one purpose: to be measured **once**, having
+influenced nothing.
+
+`testdata/catalogue/` is held out from dictionary training, but it is not
+innocent — two real bugs were found with it and fixed because of it (the
+pattern fallback and the constant threshold). Code tuned against a test set
+starts to flatter itself on that set. These files were authored after all of
+that was already fixed, cover fifteen **different** catalogue types across all
+five languages, and have not been used to change a single line.
+
+## The result
+
+```
+document                     orig  plain  profile  ratio  schema  round-trip
+catalog-spareparts-de        1189    582      465    80%   yes     OK
+certificate-training-sv      1252    611      445    73%   yes     OK
+contact-emergency-es          708    297      178    60%   yes     OK
+credential-badge-en           782    339      216    64%   yes     OK
+form-consent-de               943    398      279    70%   no      OK
+inventory-stock-fr            896    404      278    69%   yes     OK
+invoice-reminder-es           783    385      258    67%   yes     OK
+log-security-en              1238    496      374    75%   yes     OK
+manual-troubleshooting-sv    1773    841      716    85%   yes     OK
+product-specs-de              806    349      220    63%   yes     OK
+program-conference-fr        1202    522      368    70%   yes     OK
+report-audit-es              1452    688      576    84%   no      OK
+route-hiking-sv               938    458      317    69%   yes     OK
+shipping-customs-en           916    402      248    62%   yes     OK
+warranty-claim-fr            1155    609      491    81%   yes     OK
+
+TOTAL 5429 / 7381 = 73.6 %   failures: 0
+reference — testdata/catalogue: 74.8 %, catalogue's own synthetic: 56 %
+```
+
+Two things matter here.
+
+**73.6 % lands almost exactly on the 74.8 % the earlier set reported.** That
+agreement is the finding. It says the earlier figure was not an artifact of
+having been measured and tuned against repeatedly — real-world text really
+does cost roughly three quarters of plain compression through a catalogue
+profile, and the catalogue's own 56 % really is the optimistic number that
+only synthetic data from the same generator can produce.
+
+**Zero failures, and no profile refused its data.** Both overfitting bugs were
+of the kind that rejects valid input: a pattern inferred as `OCR{n}` turning
+away a real invoice reference, a constant inferred from five agreeing samples
+turning away a sixth that disagreed. Fifteen fresh documents written by
+someone not thinking about those fixes would have been a fair chance to trip
+them again. Nothing tripped.
+
+The spread is the same shape as everywhere else: short structured records gain
+most (`contact-emergency-es` 60 %, `shipping-customs-en` 62 %), long prose
+gains least (`manual-troubleshooting-sv` 85 %, `report-audit-es` 84 %).
+
+## What a sweep across every example then found
+
+Measuring all 81 bundled documents through automatic profile selection turned
+up something the per-type measurements could not: a 41 kB ticket list
+"compressing" to **16 bytes**. It did not round-trip. Schema encoding read the
+*schema's* fields out of the document and silently dropped every key the
+schema did not know about, so a mismatched profile produced a tiny payload
+that decoded into a different document entirely — and automatic selection,
+which optimises bytes, preferred it precisely because it was so small.
+
+The schema is now a contract rather than a filter: an unknown key or a missing
+one is refused, in all three implementations. Selection additionally verifies
+the round-trip rather than trusting size alone. Re-swept afterwards: 70
+documents encode through a profile, none loses data, and nothing compresses
+implausibly small. The holdout figure is unchanged at 73.6 %, because these
+documents always matched their own schema — the bug only ever bit when a
+profile was applied to a document it did not describe.
+
+## Keeping it honest
+
+If a future change is made *because of* something these files reveal, they
+stop being a holdout set and a new one is needed. That is not a rule about
+tidiness; it is the only thing that makes the number mean anything.
+
+All content is fictional and hand-written. Names, companies, addresses and
+reference numbers are invented.
+
+# Test data
+
+Documents to try the encoder on — and, more importantly, the **independent
+check on the catalogue's claims**. Nothing here comes from the generator that
+produced the catalogue's training data. That mat

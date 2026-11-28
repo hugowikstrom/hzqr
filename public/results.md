@@ -26,7 +26,13 @@ the two ends share a **dictionary**. Here is what each combination costs, on
 | Plain deflate | zlib → Base45 | 946 B | 1,418 | 22 | 128 / 136 |
 | hZqr, no dictionary | brotli → Base45 | 800 B | 1,208 | 20 | 130 / 136 |
 | hZqr | brotli + dict → Base45 | 504 B | 770 | 16 | 130 / 136 |
-| **hZqr, full** | **brotli + dict + transform → packed base-44** | **504 B** | **741** | **15** | **132 / 136** |
+| hZqr, compact header | brotli + dict → Base45 | 504 B | 758 | 15 | 130 / 136 |
+| **hZqr, packed** | **brotli + dict → packed base-44** | **504 B** | **741** | **15** | **132 / 136** |
+
+The last three rows carry **identical payloads** and differ only in how the
+header and the alphabet are written — which is the honest way to read them,
+and why the structure transform appears nowhere in this table. It is measured
+on its own below.
 
 ### Payload size is the wrong thing to compare
 
@@ -48,7 +54,7 @@ rather than computed from a table.
 | Layer | Worth | Measured against |
 |---|---:|---|
 | **A shared dictionary** | **67.5 %** | the same codec with none |
-| Structure transform | 6.7 % | on top of a dictionary (18.3 % without one) |
+| Structure transform | 18.3 % | on top of a dictionary (35.9 % without one; 8.3 % with a real codec) |
 | Alphabet | 3.0 % | packed base-44 against Base45 |
 | Codec | 1.0 % | brotli against zlib, both with a dictionary |
 
@@ -116,7 +122,7 @@ they look like they should sum; crossed against each other, they do not.
 | | worth | note |
 |---|---|---|
 | **The dictionary** | **67.5 %** | more than the other three combined |
-| The structure layer | 6.7 % | on top of a dictionary; 18.3 % on its own |
+| The structure layer | 18.3 % | on top of a dictionary; 35.9 % on its own, 8.3 % with a codec that decodes |
 | The codec | 1.0 % | brotli over zlib; 6.9 % over zstd |
 | The alphabet | 3.0 % | Base45 to a packed base-44 bitstream |
 
@@ -140,9 +146,10 @@ entire subsystem.
 
 ---
 
-## Three times we were wrong, in the same direction
+## Four times we were wrong
 
-Every one was a measurement that flattered the thing being measured.
+Three were measurements that flattered the thing being measured. The fourth was
+different in kind, and it reached this page.
 
 **The structure layer: 35 % → 18.3 % → 8.3 %.** The first number left out the
 dictionary the layer would be competing with. The second used a one-way proxy
@@ -150,6 +157,16 @@ that emits the values and assumes the receiver already knows the shape — true
 only if the shape never varies, and in FHIR it varies in every document. A
 codec that actually decodes has to send the shape, and that costs 46 bytes of
 a 211-byte payload. The code never got worse. The measurement got honest.
+
+**A summary row that contradicted its own experiment.** The table above used to
+say the structure layer was worth "6.7 % on top of a dictionary, 18.3 % on its
+own". Both labels were wrong, and the 6.7 % had **no measured source anywhere**
+— it appeared only in summary rows, never in an experiment. 18.3 % is the
+figure for the structure layer *on top of* a dictionary, measured twice
+independently; without a dictionary it is 35.9 %. The row is corrected above,
+and recorded here rather than quietly fixed, because the first three errors were
+caught by measuring more honestly and this one was caught only by reading our
+own experiment against our own summary of it.
 
 **The corpus: 31.0 % → 24.8 %.** It was never deduplicated. An audit found 92
 byte-identical duplicates, one test document with an identical twin in
@@ -209,6 +226,75 @@ Across 33 payload families it takes the median payload from 920 to 728 bytes.
 Prose is where it stops helping: Markdown gains about 12 %, plain text
 essentially nothing. Structure is what pays, and a document that is mostly
 unique sentences has none to share.
+
+### And the size limit on those dictionaries was folklore
+
+Each dictionary is capped at 32 kB. The number came from a comment in our own
+source attributing it to brotli's compression window. **Brotli's window is
+4 MB**, so the cap was a third of a figure that was already wrong.
+
+Raising it costs storage and nothing else — no format change, no new code — and
+across 17 payload families it is worth a median **9.8 %** and a mean of 18.5 %.
+FHIR JSON improves by 56 %. And it reverses the paragraph above: with a big
+enough dictionary, **plain text becomes the best earner per kilobyte**, because
+what drives the gain is document *size*, not structure.
+
+The honest complication is that there is no single right size. The point where
+a family stops benefiting ranges from 48 kB to 2,048 kB — a factor of 43 — so
+one global cap is the wrong instrument at any value. A rule that scales with
+how much material a family has, `clamp(5 % of available, 32 kB, 256 kB)`, buys
+a median 1.9 % for 2 MB of dictionaries, and beats allocating greedily at the
+same storage.
+
+None of this is shipped yet. It is the largest unclaimed gain we have measured.
+
+---
+
+## Encryption, and what a QR code cannot carry
+
+A QR code is readable by anyone with a phone. Carrying a prescription needs
+encryption, under a constraint the channel sets: **the payload must not grow**,
+because a symbol that no longer fits one code has lost the point.
+
+That rules out RSA. An RSA ciphertext is the size of the key whatever goes in,
+its padding costs 66 bytes before anything else, and the only key size big
+enough to hold a typical payload directly caps the message *below* our median.
+What works at zero cost is a one-time key as long as the payload, combined with
+a length-preserving permutation.
+
+Both layers are needed, and this is why:
+
+| what an attacker does to the printed code | key alone | permutation | both |
+|---|--:|--:|--:|
+| flips one bit | **90 of 293 accepted** | 0 of 293 | **0 of 293** |
+| flips eight bits | 0 of 293 | 0 of 293 | 0 of 293 |
+
+A one-time key is unbreakable but **perfectly malleable** — flipping a bit in
+the code flips exactly that bit in the document, so someone who cannot read a
+prescription can still change a dose from 10 to 11, and in 31 % of real cases
+the reader accepted it. The permutation makes any change randomise the whole
+document, and then it fails to decode.
+
+How hard is it to break? Three very different answers:
+
+| the attacker has | work |
+|---|---|
+| neither the code nor the key | **impossible**, not merely hard |
+| the password but not the key | **impossible** — the password helps not at all |
+| the key but not the password | 2 042 GPU-years at 50 bits; 7.5 days on 100 000 GPUs |
+
+The first two are not "very expensive". For a 504-byte payload there are more
+possible keys than there are plausible documents by an enormous margin, so
+every possible document is equally consistent with the code and there is
+nothing to choose between them. More computing power does not help.
+
+**What no amount of cleverness provides is proof of who wrote it.** Anyone with
+the key can make a code that decodes perfectly, so a pharmacy cannot tell a
+forgery from a genuine prescription. A signature is the fix and it cannot be
+free: RSA-2048 with a signature costs 544 bytes, which cuts the largest
+document a QR code can hold from 2 929 to 2 385 bytes. For clinical use that is
+the right trade, and RSA is required there rather than chosen — it is what
+SITHS cards and eIDAS certificates can verify.
 
 ---
 

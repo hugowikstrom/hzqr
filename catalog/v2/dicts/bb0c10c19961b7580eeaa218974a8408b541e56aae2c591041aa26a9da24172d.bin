@@ -1,0 +1,894 @@
+---
+title: "Reason: CORS disabled"
+slug: Web/HTTP/Guides/CORS/Errors/CORSDisabled
+page-type: http-cors-error
+sidebar: http
+---
+
+## Reason
+
+```plain
+Reason: CORS disabled
+```
+
+## What went wrong?
+
+A request that needs to use {{Glossary("CORS")}} was attempted, but CORS is disabled in
+the user's browser. When this happens, the user needs to turn CORS back on in their
+browser.
+
+In Firefox, the preference that disables CORS is `content.cors.disable`.
+Setting this to `true` disables CORS, so whenever that's the case, CORS
+requests will always fail with this error.
+
+## See also
+
+- [CORS errors](/en-US/docs/Web/HTTP/Guides/CORS/Errors)
+- Glossary: {{Glossary("CORS")}}
+- [CORS introduction](/en-US/docs/Web/HTTP/Guides/CORS)
+
+---
+title: "Reason: CORS header 'Origin' cannot be added"
+slug: Web/HTTP/Guides/CORS/Errors/CORSOriginHeaderNotAdded
+page-type: http-cors-error
+sidebar: http
+---
+
+## Reason
+
+```plain
+Reason: CORS header 'Origin' cannot be added
+```
+
+## What went wrong?
+
+The {{Glossary("user agent")}} was unable to add the required {{HTTPHeader("Origin")}}
+header to the {{Glossary("HTTP")}} request. All CORS requests must have an
+`Origin` header.
+
+This can happen if the JavaScript code is running with enhanced privileges allowing it
+access to multiple domains' content, for example.
+
+## See also
+
+- [CORS errors](/en-US/docs/Web/HTTP/Guides/CORS/Errors)
+- Glossary: {{Glossary("CORS")}}
+- [CORS introduction](/en-US/docs/Web/HTTP/Guides/CORS)
+
+---
+title: "Reason: Multiple CORS header 'Access-Control-Allow-Origin' not allowed"
+slug: Web/HTTP/Guides/CORS/Errors/CORSMultipleAllowOriginNotAllowed
+page-type: http-cors-error
+sidebar: http
+---
+
+## Reason
+
+```plain
+Reason: Multiple CORS header 'Access-Control-Allow-Origin' not allowed
+```
+
+## What went wrong?
+
+More than one {{HTTPHeader("Access-Control-Allow-Origin")}} header was sent by the
+server. This isn't allowed.
+
+If you have access to the server you can change your implementation to echo back an
+origin in the `Access-Control-Allow-Origin` header. You cannot send back a
+list of origins, because browsers only accept a value that is either a single origin or
+null
+
+## See also
+
+- [CORS errors](/en-US/docs/Web/HTTP/Guides/CORS/Errors)
+- Glossary: {{Glossary("CORS")}}
+- [CORS introduction](/en-US/docs/Web/HTTP/Guides/CORS)
+- [Enable CORS: I want to add CORS support to my server](https://enable-cors.org/server.html)
+
+---
+title: "Reason: CORS request external redirect not allowed"
+slug: Web/HTTP/Guides/CORS/Errors/CORSExternalRedirectNotAllowed
+page-type: http-cors-error
+sidebar: http
+---
+
+## Reason
+
+```plain
+Reason: CORS request external redirect not allowed
+```
+
+## What went wrong?
+
+The {{Glossary("CORS")}} request was responded to by the server with an HTTP redirect
+to a URL on a different origin than the original request, which is not permitted during
+CORS requests.
+
+For example, if the page `https://service.tld/fetchdata` were requested, and
+the HTTP response is "301 Moved Permanently", "307 Temporary Redirect", or "308
+Permanent Redirect" with a `Location` of
+`https://anotherservice.net/getdata`, the CORS request will fail in this
+manner.
+
+To fix the problem, update your code to use the new URL as reported by the redirect,
+thereby avoiding the redirect.
+
+## See also
+
+- [CORS errors](/en-US/docs/Web/HTTP/Guides/CORS/Errors)
+- Glossary: {{Glossary("CORS")}}
+- [CORS introduction](/en-US/docs/Web/HTTP/Guides/CORS)
+
+---
+title: "Reason: CORS preflight channel did not succeed"
+slug: Web/HTTP/Guides/CORS/Errors/CORSPreflightDidNotSucceed
+page-type: http-cors-error
+sidebar: http
+---
+
+## Reason
+
+```plain
+Reason: CORS preflight channel did not succeed
+```
+
+## What went wrong?
+
+The {{Glossary("CORS")}} request requires preflight, preflighting could not be
+performed. There are a couple of reasons why preflighting might fail:
+
+- A cross-site request has previously been performed that already did a preflight, and
+  doing the preflight again is not permitted. Make sure your code only preflights once
+  per connection.
+- The preflight request suffered any kind of networking error that might ordinarily
+  occur.
+
+If the server is not under your control, see [Client-side considerations](/en-US/docs/Web/HTTP/Guides/CORS/Errors#client-side_considerations) for alternative approaches.
+
+## See also
+
+- [CORS errors](/en-US/docs/Web/HTTP/Guides/CORS/Errors)
+- Glossary: {{Glossary("CORS")}}
+- [CORS introduction](/en-US/docs/Web/HTTP/Guides/CORS)
+
+---
+title: "Reason: expected 'true' in CORS header 'Access-Control-Allow-Credentials'"
+slug: Web/HTTP/Guides/CORS/Errors/CORSMissingAllowCredentials
+page-type: http-cors-error
+sidebar: http
+---
+
+## Reason
+
+```plain
+Reason: expected 'true' in CORS header 'Access-Control-Allow-Credentials'
+```
+
+## What went wrong?
+
+The {{Glossary("CORS")}} request requires that the server permit the use of
+credentials, but the server's {{HTTPHeader("Access-Control-Allow-Credentials")}}
+header's value isn't set to `true` to enable their use.
+
+To fix this problem on the client side, revise the code to not request the use of
+credentials.
+
+- If using the [Fetch API](/en-US/docs/Web/API/Fetch_API), make sure
+  {{domxref("Request.credentials")}} is `"omit"`.
+- If the request is being issued using {{domxref("XMLHttpRequest")}}, make sure you're
+  not setting {{domxref("XMLHttpRequest.withCredentials", "withCredentials")}} to
+  `true`.
+- If using [Server-sent events](/en-US/docs/Web/API/Server-sent_events),
+  make sure {{domxref("EventSource.withCredentials")}} is `false` (it's the
+  default value).
+
+To eliminate this error by changing the server's configuration, adjust the server's
+configuration to set the `Access-Control-Allow-Credentials` header's value to
+`true`.
+
+## See also
+
+- [CORS errors](/en-US/docs/Web/HTTP/Guides/CORS/Errors)
+- Glossary: {{Glossary("CORS")}}
+- [CORS introduction](/en-US/docs/Web/HTTP/Guides/CORS)
+
+---
+title: "Reason: invalid token 'xyz' in CORS header 'Access-Control-Allow-Headers'"
+slug: Web/HTTP/Guides/CORS/Errors/CORSInvalidAllowHeader
+page-type: http-cors-error
+sidebar: http
+---
+
+## Reason
+
+```plain
+Reason: invalid token 'xyz' in CORS header 'Access-Control-Allow-Headers'
+```
+
+## What went wrong?
+
+The response to the {{Glossary("CORS")}} request that was sent by the server includes
+an {{HTTPHeader("Access-Control-Allow-Headers")}} header which includes at least one
+invalid header name.
+
+The `Access-Control-Allow-Headers` header is sent by the server in response
+to a {{Glossary("preflight request")}}; it lets the client know which [HTTP headers](/en-US/docs/Web/HTTP/Reference/Headers) are permitted in CORS requests.
+If the client {{Glossary("user agent")}} finds among the comma-delineated values
+provided by the header any header name it does not recognize, this error occurs.
+
+This is a problem that most likely can only be fixed on the server side, by modifying
+the server's configuration to no longer send the invalid or unknown header name with the
+`Access-Control-Allow-Headers` header. It may also be worth checking to
+ensure that the user agent or HTTP library you're using on the client is up-to-date.
+
+## See also
+
+- [CORS errors](/en-US/docs/Web/HTTP/Guides/CORS/Errors)
+- Glossary: {{Glossary("CORS")}}
+- [CORS introduction](/en-US/docs/Web/HTTP/Guides/CORS)
+- [HTTP headers](/en-US/docs/Web/HTTP/Reference/Headers)
+
+---
+title: "Reason: invalid token 'xyz' in CORS header 'Access-Control-Allow-Methods'"
+slug: Web/HTTP/Guides/CORS/Errors/CORSInvalidAllowMethod
+page-type: http-cors-error
+sidebar: http
+---
+
+## Reason
+
+```plain
+Reason: invalid token 'xyz' in CORS header 'Access-Control-Allow-Methods'
+```
+
+## What went wrong?
+
+The response to the {{Glossary("CORS")}} request that was sent by the server includes
+an {{HTTPHeader("Access-Control-Allow-Methods")}} header which includes at least one
+invalid method name.
+
+The `Access-Control-Allow-Methods` header is sent by the server to let the
+client know what [HTTP request methods](/en-US/docs/Web/HTTP/Reference/Methods) it
+supports for CORS requests. The header's value is a comma-delineated string of HTTP
+method names, such as {{HTTPMethod("GET")}}, {{HTTPMethod("POST")}}, or
+{{HTTPMethod("HEAD")}}. If any of the specified values are not recognized by the client
+{{Glossary("user agent")}}, this error occurs.
+
+This is a problem that most likely can only be fixed on the server side, by modifying
+the server's configuration to no longer send the invalid or unknown method name with the
+`Access-Control-Allow-Methods` header. It may also be worth checking to
+ensure that the user agent or HTTP library you're using on the client is up-to-date.
+
+## See also
+
+- [CORS errors](/en-US/docs/Web/HTTP/Guides/CORS/Errors)
+- Glossary: {{Glossary("CORS")}}
+- [CORS introduction](/en-US/docs/Web/HTTP/Guides/CORS)
+- [HTTP request methods](/en-US/docs/Web/HTTP/Reference/Methods)
+
+---
+title: "Reason: Credential is not supported if the CORS header 'Access-Control-Allow-Origin' is '*'"
+slug: Web/HTTP/Guides/CORS/Errors/CORSNotSupportingCredentials
+page-type: http-cors-error
+sidebar: http
+---
+
+## Reason
+
+```plain
+Reason: Credential is not supported if the CORS header 'Access-Control-Allow-Origin' is '*'
+```
+
+## What went wrong?
+
+The {{Glossary("CORS")}} request was attempted with the credentials flag set, but the server is configured using the wildcard (`"*"`) as the value of {{HTTPHeader("Access-Control-Allow-Origin")}}, which doesn't allow the use of credentials.
+
+To correct this problem on the client side, ensure that the credentials flag's value is `false` when issuing your CORS request.
+
+- If using the [Fetch API](/en-US/docs/Web/API/Fetch_API), make sure {{domxref("Request.credentials")}} is `"omit"`.
+- If the request is being issued using {{domxref("XMLHttpRequest")}}, make sure you're not setting {{domxref("XMLHttpRequest.withCredentials", "withCredentials")}} to `true`.
+- If using [Server-sent events](/en-US/docs/Web/API/Server-sent_events), make sure {{domxref("EventSource.withCredentials")}} is `false` (it's the default value).
+
+If, instead, you need to adjust the server's behavior, you'll need to change the value of `Access-Control-Allow-Origin` to grant access to the origin from which the client is loaded.
+
+## See also
+
+- [CORS errors](/en-US/docs/Web/HTTP/Guides/CORS/Errors)
+- Glossary: {{Glossary("CORS")}}
+- [CORS introduction](/en-US/docs/Web/HTTP/Guides/CORS)
+
+---
+title: "Reason: Did not find method in CORS header 'Access-Control-Allow-Methods'"
+slug: Web/HTTP/Guides/CORS/Errors/CORSMethodNotFound
+page-type: http-cors-error
+sidebar: http
+---
+
+## Reason
+
+```plain
+Reason: Did not find method in CORS header 'Access-Control-Allow-Methods'
+```
+
+## What went wrong?
+
+The HTTP method being used by the {{Glossary("CORS")}} request is not included in the
+list of methods specified by the response's
+{{HTTPHeader("Access-Control-Allow-Methods")}} header. This header specifies a
+comma-delimited list of the HTTP methods which may be used when using CORS to access
+the URL specified in the request; if the request is using any other method, this error
+occurs.
+
+For example, if the response includes:
+
+```http
+Access-Control-Allow-Methods: GET,HEAD,POST
+```
+
+Trying to use a {{HTTPMethod("PUT")}} request will fail with this error.
+
+Make sure your code only uses the permitted HTTP methods when accessing the service.
+
+> [!NOTE]
+> If the server includes any unrecognized or undefined method names in its `Access-Control-Allow-methods` header, a different error occurs: [Reason: invalid token 'xyz' in CORS header 'Access-Control-Allow-Methods'](/en-US/docs/Web/HTTP/Guides/CORS/Errors/CORSInvalidAllowMethod).
+
+If the server is not under your control, see [Client-side considerations](/en-US/docs/Web/HTTP/Guides/CORS/Errors#client-side_considerations) for alternative approaches.
+
+## See also
+
+- [CORS errors](/en-US/docs/Web/HTTP/Guides/CORS/Errors)
+- Glossary: {{Glossary("CORS")}}
+- [CORS introduction](/en-US/docs/Web/HTTP/Guides/CORS)
+- [HTTP request methods](/en-US/docs/Web/HTTP/Reference/Methods)
+
+---
+title: "Reason: CORS header 'Access-Control-Allow-Origin' does not match 'xyz'"
+slug: Web/HTTP/Guides/CORS/Errors/CORSAllowOriginNotMatchingOrigin
+page-type: http-cors-error
+sidebar: http
+---
+
+## Reason
+
+```plain
+Reason: CORS header 'Access-Control-Allow-Origin' does not match 'xyz'
+```
+
+## What went wrong?
+
+The origin making the request does not match the origin permitted by the {{HTTPHeader("Access-Control-Allow-Origin")}} header. This error can also occur if the response includes more than one `Access-Control-Allow-Origin` header.
+
+If the service your code is accessing uses a CORS request under your control, make
+sure it is configured to include your origin in its `Access-Control-Allow-Origin` header. In addition, confirm that only one such header is
+included in responses, and that it includes only a single origin.
+
+For example, in Apache, add a line such as the following to the server's configuration
+(within the appropriate `<Directory>`, `<Location>`,
+`<Files>`, or `<VirtualHost>` section). The
+configuration is typically found in a `.conf` file (`httpd.conf`
+and `apache.conf` are common names for these), or in an
+`.htaccess` file.
+
+> [!WARNING]
+> You must include the HTTPS or HTTP protocol as part of the origin.
+
+```apacheconf
+Header set Access-Control-Allow-Origin 'origin'
+```
+
+For Nginx, the command to set up this header is:
+
+```nginx
+add_header 'Access-Control-Allow-Origin' 'origin'
+```
+
+## See also
+
+- [CORS errors](/en-US/docs/Web/HTTP/Guides/CORS/Errors)
+- Glossary: {{Glossary("CORS")}}
+- [CORS introduction](/en-US/docs/Web/HTTP/Guides/CORS)
+- [Enable CORS: I want to add CORS support to my server](https://enable-cors.org/server.html)
+
+---
+title: "Reason: CORS request did not succeed"
+slug: Web/HTTP/Guides/CORS/Errors/CORSDidNotSucceed
+page-type: http-cors-error
+sidebar: http
+---
+
+## Reason
+
+```plain
+Reason: CORS request did not succeed
+```
+
+## What went wrong?
+
+The {{Glossary("HTTP")}} request which makes use of CORS failed because the HTTP connection failed at either the network or protocol level. The error is not directly related to CORS, but is a fundamental network error of some kind.
+
+In many cases, it is caused by a browser plugin (e.g., an ad blocker or privacy protector) blocking the request.
+
+## How to fix
+
+- Check DevTools > Network to see whether the request failed due to DNS resolution, a timeout, a connection being refused, or a TLS handshake error.
+- Disable browser extensions or try a private browsing window, as ad blockers, firewalls, and privacy tools can block network requests.
+- Fix certificate or {{Glossary("TLS")}} issues, such as expired or invalid certificates.
+- Avoid mixed content: if the page is loaded over HTTPS, requests to HTTP resources can fail.
+  Serve the API over HTTPS instead.
+- Confirm that the server is responding correctly and that the endpoint returns a response.
+
+If you are using a local dev server, ensure that the correct scheme and port are used and that the service is running.
+
+Other possible causes include:
+
+- Trying to access an `https` resource that has an invalid certificate will cause this error.
+- Trying to access an `http` resource from a page with an `https` origin will also cause this error.
+- From Firefox 68 to Firefox 84, `https` pages were not permitted to access `http://localhost`.
+  This has been changed with [Bug 1488740](https://bugzil.la/1488740).
+- The server did not respond to the actual request (even if it responded to the {{Glossary("Preflight request")}}).
+  One scenario might be an HTTP service being developed that panicked without returning any data.
+- The window is in "Private Browsing" mode (which may have security requirements that could block a CORS request).
+
+## See also
+
+- [CORS errors](/en-US/docs/Web/HTTP/Guides/CORS/Errors)
+- Glossary: {{Glossary("CORS")}}
+- [CORS introduction](/en-US/docs/Web/HTTP/Guides/CORS)
+
+---
+title: "Reason: CORS request not HTTP"
+slug: Web/HTTP/Guides/CORS/Errors/CORSRequestNotHttp
+page-type: http-cors-error
+sidebar: http
+---
+
+## Reason
+
+```plain
+Reason: CORS request not HTTP
+```
+
+## What went wrong?
+
+{{Glossary("CORS")}} requests may only use the HTTP or HTTPS URL scheme, but the URL specified by the request is of a different type.
+This often occurs if the URL specifies a local file, using the `file:///` scheme.
+
+To fix this problem, make sure you use HTTPS URLs when issuing requests involving CORS, such as {{domxref("Window/fetch", "fetch()")}}, {{domxref("XMLHttpRequest")}}, Web Fonts (`@font-face`), and [WebGL textures](/en-US/docs/Web/API/WebGL_API/Tutorial/Using_textures_in_WebGL), and XSL stylesheets.
+
+### Loading a local file
+
+Local files from the same directory and subdirectories were historically treated as being from the [same origin](/en-US/docs/Web/Security/Defenses/Same-origin_policy).
+This meant that a file and all its resources could be loaded from a local directory or subdirectory during testing, without triggering a CORS error.
+
+Unfortunately this had security implications, as noted in this advisory: [CVE-2019-11730](https://www.mozilla.org/en-US/security/advisories/mfsa2019-21/#CVE-2019-11730).
+Many browsers, including Firefox and Chrome, now treat all local files as having _opaque origins_ (by default).
+As a result, loading a local file with included local resources will now result in CORS errors.
+
+Developers who need to perform local testing should now [set up a local server](/en-US/docs/Learn_web_development/Howto/Tools_and_setup/set_up_a_local_testing_server).
+As all files are served from the same scheme and domain (`localhost`) they all have the same origin, and do not trigger cross-origin errors.
+
+> [!NOTE]
+> This change is in line with the [URL specification](https://url.spec.whatwg.org/#origin), which leaves the origin behavior for files to the implementation, but recommends that file origins are treated as opaque if in doubt.
+
+## See also
+
+- [CORS errors](/en-US/docs/Web/HTTP/Guides/CORS/Errors)
+- [CORS introduction](/en-US/docs/Web/HTTP/Guides/CORS)
+- [What is a URL?](/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL)
+
+---
+title: "Reason: CORS disabled"
+slug: Web/HTTP/Guides/CORS/Errors/CORSDisabled
+page-type: http-cors-error
+sidebar: http
+---
+
+## Reason
+
+```plain
+Reason: CORS disabled
+```
+
+## What went wrong?
+
+A request that needs to use {{Glossary("CORS")}} was attempted, but CORS is disabled in
+the user's browser. When this happens, the user needs to turn CORS back on in their
+browser.
+
+In Firefox, the preference that disables CORS is `content.cors.disable`.
+Setting this to `true` disables CORS, so whenever that's the case, CORS
+requests will always fail with this error.
+
+## See also
+
+- [CORS errors](/en-US/docs/Web/HTTP/Guides/CORS/Errors)
+- Glossary: {{Glossary("CORS")}}
+- [CORS introduction](/en-US/docs/Web/HTTP/Guides/CORS)
+
+---
+title: "Reason: CORS header 'Origin' cannot be added"
+slug: Web/HTTP/Guides/CORS/Errors/CORSOriginHeaderNotAdded
+page-type: http-cors-error
+sidebar: http
+---
+
+## Reason
+
+```plain
+Reason: CORS header 'Origin' cannot be added
+```
+
+## What went wrong?
+
+The {{Glossary("user agent")}} was unable to add the required {{HTTPHeader("Origin")}}
+header to the {{Glossary("HTTP")}} request. All CORS requests must have an
+`Origin` header.
+
+This can happen if the JavaScript code is running with enhanced privileges allowing it
+access to multiple domains' content, for example.
+
+## See also
+
+- [CORS errors](/en-US/docs/Web/HTTP/Guides/CORS/Errors)
+- Glossary: {{Glossary("CORS")}}
+- [CORS introduction](/en-US/docs/Web/HTTP/Guides/CORS)
+
+---
+title: "Reason: Multiple CORS header 'Access-Control-Allow-Origin' not allowed"
+slug: Web/HTTP/Guides/CORS/Errors/CORSMultipleAllowOriginNotAllowed
+page-type: http-cors-error
+sidebar: http
+---
+
+## Reason
+
+```plain
+Reason: Multiple CORS header 'Access-Control-Allow-Origin' not allowed
+```
+
+## What went wrong?
+
+More than one {{HTTPHeader("Access-Control-Allow-Origin")}} header was sent by the
+server. This isn't allowed.
+
+If you have access to the server you can change your implementation to echo back an
+origin in the `Access-Control-Allow-Origin` header. You cannot send back a
+list of origins, because browsers only accept a value that is either a single origin or
+null
+
+## See also
+
+- [CORS errors](/en-US/docs/Web/HTTP/Guides/CORS/Errors)
+- Glossary: {{Glossary("CORS")}}
+- [CORS introduction](/en-US/docs/Web/HTTP/Guides/CORS)
+- [Enable CORS: I want to add CORS support to my server](https://enable-cors.org/server.html)
+
+---
+title: "Reason: CORS request external redirect not allowed"
+slug: Web/HTTP/Guides/CORS/Errors/CORSExternalRedirectNotAllowed
+page-type: http-cors-error
+sidebar: http
+---
+
+## Reason
+
+```plain
+Reason: CORS request external redirect not allowed
+```
+
+## What went wrong?
+
+The {{Glossary("CORS")}} request was responded to by the server with an HTTP redirect
+to a URL on a different origin than the original request, which is not permitted during
+CORS requests.
+
+For example, if the page `https://service.tld/fetchdata` were requested, and
+the HTTP response is "301 Moved Permanently", "307 Temporary Redirect", or "308
+Permanent Redirect" with a `Location` of
+`https://anotherservice.net/getdata`, the CORS request will fail in this
+manner.
+
+To fix the problem, update your code to use the new URL as reported by the redirect,
+thereby avoiding the redirect.
+
+## See also
+
+- [CORS errors](/en-US/docs/Web/HTTP/Guides/CORS/Errors)
+- Glossary: {{Glossary("CORS")}}
+- [CORS introduction](/en-US/docs/Web/HTTP/Guides/CORS)
+
+---
+title: "Reason: CORS preflight channel did not succeed"
+slug: Web/HTTP/Guides/CORS/Errors/CORSPreflightDidNotSucceed
+page-type: http-cors-error
+sidebar: http
+---
+
+## Reason
+
+```plain
+Reason: CORS preflight channel did not succeed
+```
+
+## What went wrong?
+
+The {{Glossary("CORS")}} request requires preflight, preflighting could not be
+performed. There are a couple of reasons why preflighting might fail:
+
+- A cross-site request has previously been performed that already did a preflight, and
+  doing the preflight again is not permitted. Make sure your code only preflights once
+  per connection.
+- The preflight request suffered any kind of networking error that might ordinarily
+  occur.
+
+If the server is not under your control, see [Client-side considerations](/en-US/docs/Web/HTTP/Guides/CORS/Errors#client-side_considerations) for alternative approaches.
+
+## See also
+
+- [CORS errors](/en-US/docs/Web/HTTP/Guides/CORS/Errors)
+- Glossary: {{Glossary("CORS")}}
+- [CORS introduction](/en-US/docs/Web/HTTP/Guides/CORS)
+
+---
+title: "Reason: expected 'true' in CORS header 'Access-Control-Allow-Credentials'"
+slug: Web/HTTP/Guides/CORS/Errors/CORSMissingAllowCredentials
+page-type: http-cors-error
+sidebar: http
+---
+
+## Reason
+
+```plain
+Reason: expected 'true' in CORS header 'Access-Control-Allow-Credentials'
+```
+
+## What went wrong?
+
+The {{Glossary("CORS")}} request requires that the server permit the use of
+credentials, but the server's {{HTTPHeader("Access-Control-Allow-Credentials")}}
+header's value isn't set to `true` to enable their use.
+
+To fix this problem on the client side, revise the code to not request the use of
+credentials.
+
+- If using the [Fetch API](/en-US/docs/Web/API/Fetch_API), make sure
+  {{domxref("Request.credentials")}} is `"omit"`.
+- If the request is being issued using {{domxref("XMLHttpRequest")}}, make sure you're
+  not setting {{domxref("XMLHttpRequest.withCredentials", "withCredentials")}} to
+  `true`.
+- If using [Server-sent events](/en-US/docs/Web/API/Server-sent_events),
+  make sure {{domxref("EventSource.withCredentials")}} is `false` (it's the
+  default value).
+
+To eliminate this error by changing the server's configuration, adjust the server's
+configuration to set the `Access-Control-Allow-Credentials` header's value to
+`true`.
+
+## See also
+
+- [CORS errors](/en-US/docs/Web/HTTP/Guides/CORS/Errors)
+- Glossary: {{Glossary("CORS")}}
+- [CORS introduction](/en-US/docs/Web/HTTP/Guides/CORS)
+
+---
+title: "Reason: invalid token 'xyz' in CORS header 'Access-Control-Allow-Headers'"
+slug: Web/HTTP/Guides/CORS/Errors/CORSInvalidAllowHeader
+page-type: http-cors-error
+sidebar: http
+---
+
+## Reason
+
+```plain
+Reason: invalid token 'xyz' in CORS header 'Access-Control-Allow-Headers'
+```
+
+## What went wrong?
+
+The response to the {{Glossary("CORS")}} request that was sent by the server includes
+an {{HTTPHeader("Access-Control-Allow-Headers")}} header which includes at least one
+invalid header name.
+
+The `Access-Control-Allow-Headers` header is sent by the server in response
+to a {{Glossary("preflight request")}}; it lets the client know which [HTTP headers](/en-US/docs/Web/HTTP/Reference/Headers) are permitted in CORS requests.
+If the client {{Glossary("user agent")}} finds among the comma-delineated values
+provided by the header any header name it does not recognize, this error occurs.
+
+This is a problem that most likely can only be fixed on the server side, by modifying
+the server's configuration to no longer send the invalid or unknown header name with the
+`Access-Control-Allow-Headers` header. It may also be worth checking to
+ensure that the user agent or HTTP library you're using on the client is up-to-date.
+
+## See also
+
+- [CORS errors](/en-US/docs/Web/HTTP/Guides/CORS/Errors)
+- Glossary: {{Glossary("CORS")}}
+- [CORS introduction](/en-US/docs/Web/HTTP/Guides/CORS)
+- [HTTP headers](/en-US/docs/Web/HTTP/Reference/Headers)
+
+---
+title: "Reason: invalid token 'xyz' in CORS header 'Access-Control-Allow-Methods'"
+slug: Web/HTTP/Guides/CORS/Errors/CORSInvalidAllowMethod
+page-type: http-cors-error
+sidebar: http
+---
+
+## Reason
+
+```plain
+Reason: invalid token 'xyz' in CORS header 'Access-Control-Allow-Methods'
+```
+
+## What went wrong?
+
+The response to the {{Glossary("CORS")}} request that was sent by the server includes
+an {{HTTPHeader("Access-Control-Allow-Methods")}} header which includes at least one
+invalid method name.
+
+The `Access-Control-Allow-Methods` header is sent by the server to let the
+client know what [HTTP request methods](/en-US/docs/Web/HTTP/Reference/Methods) it
+supports for CORS requests. The header's value is a comma-delineated string of HTTP
+method names, such as {{HTTPMethod("GET")}}, {{HTTPMethod("POST")}}, or
+{{HTTPMethod("HEAD")}}. If any of the specified values are not recognized by the client
+{{Glossary("user agent")}}, this error occurs.
+
+This is a problem that most likely can only be fixed on the server side, by modifying
+the server's configuration to no longer send the invalid or unknown method name with the
+`Access-Control-Allow-Methods` header. It may also be worth checking to
+ensure that the user agent or HTTP library you're using on the client is up-to-date.
+
+## See also
+
+- [CORS errors](/en-US/docs/Web/HTTP/Guides/CORS/Errors)
+- Glossary: {{Glossary("CORS")}}
+- [CORS introduction](/en-US/docs/Web/HTTP/Guides/CORS)
+- [HTTP request methods](/en-US/docs/Web/HTTP/Reference/Methods)
+
+---
+title: "Reason: Credential is not supported if the CORS header 'Access-Control-Allow-Origin' is '*'"
+slug: Web/HTTP/Guides/CORS/Errors/CORSNotSupportingCredentials
+page-type: http-cors-error
+sidebar: http
+---
+
+## Reason
+
+```plain
+Reason: Credential is not supported if the CORS header 'Access-Control-Allow-Origin' is '*'
+```
+
+## What went wrong?
+
+The {{Glossary("CORS")}} request was attempted with the credentials flag set, but the server is configured using the wildcard (`"*"`) as the value of {{HTTPHeader("Access-Control-Allow-Origin")}}, which doesn't allow the use of credentials.
+
+To correct this problem on the client side, ensure that the credentials flag's value is `false` when issuing your CORS request.
+
+- If using the [Fetch API](/en-US/docs/Web/API/Fetch_API), make sure {{domxref("Request.credentials")}} is `"omit"`.
+- If the request is being issued using {{domxref("XMLHttpRequest")}}, make sure you're not setting {{domxref("XMLHttpRequest.withCredentials", "withCredentials")}} to `true`.
+- If using [Server-sent events](/en-US/docs/Web/API/Server-sent_events), make sure {{domxref("EventSource.withCredentials")}} is `false` (it's the default value).
+
+If, instead, you need to adjust the server's behavior, you'll need to change the value of `Access-Control-Allow-Origin` to grant access to the origin from which the client is loaded.
+
+## See also
+
+- [CORS errors](/en-US/docs/Web/HTTP/Guides/CORS/Errors)
+- Glossary: {{Glossary("CORS")}}
+- [CORS introduction](/en-US/docs/Web/HTTP/Guides/CORS)
+
+---
+title: "Reason: Did not find method in CORS header 'Access-Control-Allow-Methods'"
+slug: Web/HTTP/Guides/CORS/Errors/CORSMethodNotFound
+page-type: http-cors-error
+sidebar: http
+---
+
+## Reason
+
+```plain
+Reason: Did not find method in CORS header 'Access-Control-Allow-Methods'
+```
+
+## What went wrong?
+
+The HTTP method being used by the {{Glossary("CORS")}} request is not included in the
+list of methods specified by the response's
+{{HTTPHeader("Access-Control-Allow-Methods")}} header. This header specifies a
+comma-delimited list of the HTTP methods which may be used when using CORS to access
+the URL specified in the request; if the request is using any other method, this error
+occurs.
+
+For example, if the response includes:
+
+```http
+Access-Control-Allow-Methods: GET,HEAD,POST
+```
+
+Trying to use a {{HTTPMethod("PUT")}} request will fail with this error.
+
+Make sure your code only uses the permitted HTTP methods when accessing the service.
+
+> [!NOTE]
+> If the server includes any unrecognized or undefined method names in its `Access-Control-Allow-methods` header, a different error occurs: [Reason: invalid token 'xyz' in CORS header 'Access-Control-Allow-Methods'](/en-US/docs/Web/HTTP/Guides/CORS/Errors/CORSInvalidAllowMethod).
+
+If the server is not under your control, see [Client-side considerations](/en-US/docs/Web/HTTP/Guides/CORS/Errors#client-side_considerations) for alternative approaches.
+
+## See also
+
+- [CORS errors](/en-US/docs/Web/HTTP/Guides/CORS/Errors)
+- Glossary: {{Glossary("CORS")}}
+- [CORS introduction](/en-US/docs/Web/HTTP/Guides/CORS)
+- [HTTP request methods](/en-US/docs/Web/HTTP/Reference/Methods)
+
+---
+title: "Reason: CORS header 'Access-Control-Allow-Origin' does not match 'xyz'"
+slug: Web/HTTP/Guides/CORS/Errors/CORSAllowOriginNotMatchingOrigin
+page-type: http-cors-error
+sidebar: http
+---
+
+## Reason
+
+```plain
+Reason: CORS header 'Access-Control-Allow-Origin' does not match 'xyz'
+```
+
+## What went wrong?
+
+The origin making the request does not match the origin permitted by the {{HTTPHeader("Access-Control-Allow-Origin")}} header. This error can also occur if the response includes more than one `Access-Control-Allow-Origin` header.
+
+If the service your code is accessing uses a CORS request under your control, make
+sure it is configured to include your origin in its `Access-Control-Allow-Origin` header. In addition, confirm that only one such header is
+included in responses, and that it includes only a single origin.
+
+For example, in Apache, add a line such as the following to the server's configuration
+(within the appropriate `<Directory>`, `<Location>`,
+`<Files>`, or `<VirtualHost>` section). The
+configuration is typically found in a `.conf` file (`httpd.conf`
+and `apache.conf` are common names for these), or in an
+`.htaccess` file.
+
+> [!WARNING]
+> You must include the HTTPS or HTTP protocol as part of the origin.
+
+```apacheconf
+Header set Access-Control-Allow-Origin 'origin'
+```
+
+For Nginx, the command to set up this header is:
+
+```nginx
+add_header 'Access-Control-Allow-Origin' 'origin'
+```
+
+## See also
+
+- [CORS errors](/en-US/docs/Web/HTTP/Guides/CORS/Errors)
+- Glossary: {{Glossary("CORS")}}
+- [CORS introduction](/en-US/docs/Web/HTTP/Guides/CORS)
+- [Enable CORS: I want to add CORS support to my server](https://enable-cors.org/server.html)
+
+---
+title: "Reason: CORS request did not succeed"
+slug: Web/HTTP/Guides/CORS/Errors/CORSDidNotSucceed
+page-type: http-cors-error
+sidebar: http
+---
+
+## Reason
+
+```plain
+Reason: CORS request did not succeed
+```
+
+## What went wrong?
+
+The {{Glossary("HTTP")}} request which makes use of CORS failed because the HTTP connection failed at either the network or protocol level. The error is not directly related to CORS, but is a fundamental network error of some kind.
+
+In many cases, it is caused by a browser plugin (e.g., an ad blocker or privacy protector) blocking the request.
+
+## How to fix
+
+- Check DevTools > Network to see whether the request failed due to DNS resolution, a timeout, a connection being refused, or a TLS handshake error.
+- Disable browser extensions or try a private browsing window, as ad blockers, firewalls, and privacy tools can block network requests.
+- Fix certificate or {{Glossary("TLS")}} issues, such as expired or invalid certificates.
+- Avoid mixed content: if the page is loaded over HTTPS, req

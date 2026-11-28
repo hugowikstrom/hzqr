@@ -1,0 +1,59 @@
+{
+  "format": "hzqr-profile-2",
+  "id": 310,
+  "idText": "00000310",
+  "family": "web-ical",
+  "range": "permanent",
+  "codec": "B",
+  "transform": "none",
+  "dict": "6649da8e58f4ec1ab14e2506583afa9bf8b7104def3008f0c93204c44318e9fc",
+  "schema": null,
+  "jsCodec": null,
+  "bundleBytes": 6685,
+  "measured": {
+    "dictBytes": 6685,
+    "servesKinds": [],
+    "trainingKinds": {
+      "web-ical": 3
+    }
+  },
+  "provenance": {
+    "mintedFrom": "2A3JPM",
+    "slot": 54,
+    "v1Type": "d054-web-ical",
+    "generated": "2026-11-27",
+    "note": "re-wrapped from the v1 catalogue; dictionary bytes unchanged"
+  },
+  "supersedes": null,
+  "supersededBy": null,
+  "sig": {
+    "keys": [],
+    "words": [
+      "20111002t090000",
+      "20111002t170000",
+      "20111005t133225z",
+      "america",
+      "available",
+      "begin",
+      "bernard",
+      "byday",
+      "dtend",
+      "dtstamp",
+      "dtstart",
+      "end",
+      "europe",
+      "exdate",
+      "freq",
+      "from",
+      "montreal",
+      "rrule",
+      "summary",
+      "tzid",
+      "uid",
+      "vavailability",
+      "vienna",
+      "weekly"
+    ]
+  },
+  "created": "2026-11-27"
+}

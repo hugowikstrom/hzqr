@@ -1,0 +1,63 @@
+{
+  "format": "hzqr-profile-2",
+  "id": 326,
+  "idText": "00000326",
+  "family": "web-ical",
+  "range": "permanent",
+  "codec": "B",
+  "transform": "none",
+  "dict": "957331fae9ff0bcf98a8fc1c1f0cccfbf57d2eb7d7cfa4d31f42a66b2e1916bc",
+  "schema": null,
+  "jsCodec": null,
+  "bundleBytes": 32768,
+  "measured": {
+    "dictBytes": 32768,
+    "servesKinds": [
+      "web-ical"
+    ],
+    "trainingKinds": {
+      "web-ical": 22
+    }
+  },
+  "provenance": {
+    "mintedFrom": "P6C67U",
+    "slot": 70,
+    "v1Type": "d070-web-ical",
+    "generated": "2026-11-27",
+    "note": "re-wrapped from the v1 catalogue; dictionary bytes unchanged"
+  },
+  "supersedes": null,
+  "supersededBy": null,
+  "sig": {
+    "keys": [
+      "acme, ädmin"
+    ],
+    "words": [
+      "begin",
+      "berlin",
+      "com",
+      "confirmed",
+      "created",
+      "date",
+      "dtend",
+      "dtstamp",
+      "dtstart",
+      "end",
+      "europe",
+      "freq",
+      "google",
+      "last",
+      "modified",
+      "rrule",
+      "sequence",
+      "status",
+      "summary",
+      "transp",
+      "tzid",
+      "uid",
+      "value",
+      "vevent"
+    ]
+  },
+  "created": "2026-11-27"
+}

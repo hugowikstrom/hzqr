@@ -1,0 +1,52 @@
+{
+  "format": "hzqr-profile-2",
+  "id": 331,
+  "idText": "00000331",
+  "family": "web-csv",
+  "range": "permanent",
+  "codec": "B",
+  "transform": "none",
+  "dict": "6ba8a5e68e2a0c8001bc03075a4407fd3c35d1b967142e071b550373fc40c311",
+  "schema": null,
+  "jsCodec": null,
+  "bundleBytes": 32768,
+  "measured": {
+    "dictBytes": 32768,
+    "servesKinds": [
+      "web-csv"
+    ],
+    "trainingKinds": {
+      "web-csv": 1
+    }
+  },
+  "provenance": {
+    "mintedFrom": "AEDUCH",
+    "slot": 75,
+    "v1Type": "d075-web-csv",
+    "generated": "2026-11-27",
+    "note": "re-wrapped from the v1 catalogue; dictionary bytes unchanged"
+  },
+  "supersedes": null,
+  "supersededBy": null,
+  "sig": {
+    "keys": [],
+    "words": [
+      "2012",
+      "2013",
+      "2014",
+      "date",
+      "drizzle",
+      "fog",
+      "max",
+      "min",
+      "precipitation",
+      "rain",
+      "snow",
+      "sun",
+      "temp",
+      "weather",
+      "wind"
+    ]
+  },
+  "created": "2026-11-27"
+}

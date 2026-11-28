@@ -339,14 +339,30 @@ export function readProfile(id) {
 
 // The export bundle: the configuration JSON a standalone decoder downloads.
 export function exportProfile(id) {
-  const { meta } = readProfile(id);
-  const dir = path.join(PROFILE_DIR, id);
+  const prof = readProfile(id);
+  const { meta } = prof;
+  // The directory comes from the RESOLVED profile, not from the user tree.
+  // This used to join PROFILE_DIR unconditionally, so every catalogue profile
+  // exported with `dictionaries: []` -- a client following the export got a
+  // profile it could not decode with, and nothing failed loudly.
+  const dir = prof.dictPath ? path.dirname(prof.dictPath) : path.join(PROFILE_DIR, id);
   const ordbocker = [];
   for (let v = 1; v <= meta.dictVersion; v++) {
     const fil = `dict-v${v}.bin`;
     const vag = path.join(dir, fil);
-    if (fs.existsSync(vag))
-      ordbocker.push({ version: v, file: `dict-v${v}.bin`, bytes: fs.statSync(vag).size });
+    if (fs.existsSync(vag)) {
+      const bytes = fs.readFileSync(vag);
+      // The hash lets a client verify what it downloaded and skip what it
+      // already holds -- which is what content addressing gives for free in
+      // v2, offered here for the v1 tree too.
+      ordbocker.push({
+        version: v,
+        file: fil,
+        bytes: bytes.length,
+        sha256: crypto.createHash("sha256").update(bytes).digest("hex"),
+        url: `${SERVER_BASE}/api/profiles/${id}/dict/${v}`,
+      });
+    }
   }
   const jsVag = path.join(dir, "codec.mjs");
   return {

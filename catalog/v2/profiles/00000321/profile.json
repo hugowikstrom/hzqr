@@ -1,0 +1,75 @@
+{
+  "format": "hzqr-profile-2",
+  "id": 321,
+  "idText": "00000321",
+  "family": "web-gbfs",
+  "range": "permanent",
+  "codec": "B",
+  "transform": "none",
+  "dict": "ac0b4a5807ed8fa73826171e282130f74df33b62cdfd5043557e6f63b680f77f",
+  "schema": null,
+  "jsCodec": null,
+  "bundleBytes": 32768,
+  "measured": {
+    "dictBytes": 32768,
+    "servesKinds": [
+      "web-gbfs"
+    ],
+    "trainingKinds": {
+      "web-gbfs": 1
+    }
+  },
+  "provenance": {
+    "mintedFrom": "H5D36D",
+    "slot": 65,
+    "v1Type": "d065-web-gbfs",
+    "generated": "2026-11-27",
+    "note": "re-wrapped from the v1 catalogue; dictionary bytes unchanged"
+  },
+  "supersedes": null,
+  "supersededBy": null,
+  "sig": {
+    "keys": [
+      "data",
+      "dott_scooter",
+      "is_virtual_station",
+      "last_updated",
+      "lat",
+      "lon",
+      "name",
+      "region_id",
+      "station_id",
+      "stations",
+      "ttl",
+      "vehicle_capacity",
+      "version"
+    ],
+    "words": [
+      "01556739",
+      "04eb",
+      "140a87d98b10",
+      "16584d9a",
+      "181eeb85",
+      "1bb6cfc2",
+      "255f1c9d",
+      "258e8900",
+      "2783587",
+      "279373",
+      "3c10",
+      "453c",
+      "4acdc02a2e10",
+      "a152",
+      "c9a8959b",
+      "capacity",
+      "dott",
+      "region",
+      "scooter",
+      "station",
+      "true",
+      "univ",
+      "vehicle",
+      "virtual"
+    ]
+  },
+  "created": "2026-11-27"
+}

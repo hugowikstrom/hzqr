@@ -1,0 +1,59 @@
+{
+  "format": "hzqr-profile-2",
+  "id": 286,
+  "idText": "00000286",
+  "family": "web-rss-atom",
+  "range": "permanent",
+  "codec": "B",
+  "transform": "none",
+  "dict": "533928216bfd7aafd6afa8517b01fd8ed461e3ba2966f2a346bcae70c9238d21",
+  "schema": null,
+  "jsCodec": null,
+  "bundleBytes": 32768,
+  "measured": {
+    "dictBytes": 32768,
+    "servesKinds": [],
+    "trainingKinds": {
+      "web-rss-atom": 2
+    }
+  },
+  "provenance": {
+    "mintedFrom": "PV627V",
+    "slot": 30,
+    "v1Type": "d030-web-rss-atom",
+    "generated": "2026-11-27",
+    "note": "re-wrapped from the v1 catalogue; dictionary bytes unchanged"
+  },
+  "supersedes": null,
+  "supersededBy": null,
+  "sig": {
+    "keys": [],
+    "words": [
+      "0100",
+      "2026",
+      "att",
+      "den",
+      "description",
+      "det",
+      "efter",
+      "för",
+      "guid",
+      "har",
+      "https",
+      "item",
+      "link",
+      "lokalt",
+      "nov",
+      "nyheter",
+      "och",
+      "pubdate",
+      "som",
+      "svt",
+      "thu",
+      "till",
+      "title",
+      "www"
+    ]
+  },
+  "created": "2026-11-27"
+}

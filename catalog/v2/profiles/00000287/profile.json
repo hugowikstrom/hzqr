@@ -1,0 +1,62 @@
+{
+  "format": "hzqr-profile-2",
+  "id": 287,
+  "idText": "00000287",
+  "family": "repo-markdown",
+  "range": "permanent",
+  "codec": "B",
+  "transform": "none",
+  "dict": "b33e15ef872548b7f361019f72f5cdebb2dba8801ef2469a2e4c52a865cb8a53",
+  "schema": null,
+  "jsCodec": null,
+  "bundleBytes": 16689,
+  "measured": {
+    "dictBytes": 16689,
+    "servesKinds": [
+      "repo-markdown",
+      "system-xml"
+    ],
+    "trainingKinds": {
+      "repo-markdown": 1
+    }
+  },
+  "provenance": {
+    "mintedFrom": "XFSKSD",
+    "slot": 31,
+    "v1Type": "d031-repo-markdown",
+    "generated": "2026-11-27",
+    "note": "re-wrapped from the v1 catalogue; dictionary bytes unchanged"
+  },
+  "supersedes": null,
+  "supersededBy": null,
+  "sig": {
+    "keys": [],
+    "words": [
+      "136",
+      "against",
+      "alphabet",
+      "and",
+      "any",
+      "are",
+      "base45",
+      "byte",
+      "code",
+      "corpus",
+      "dictionary",
+      "documents",
+      "does",
+      "header",
+      "health",
+      "hzqr",
+      "more",
+      "not",
+      "one",
+      "paper",
+      "that",
+      "the",
+      "them",
+      "what"
+    ]
+  },
+  "created": "2026-11-27"
+}

@@ -1,0 +1,67 @@
+{
+  "format": "hzqr-profile-2",
+  "id": 322,
+  "idText": "00000322",
+  "family": "web-placeholder-comment",
+  "range": "permanent",
+  "codec": "B",
+  "transform": "none",
+  "dict": "f78c504e32fce9d62145af89c8773c45e30adc6805923ca28a16bd6eb5f41eb7",
+  "schema": null,
+  "jsCodec": null,
+  "bundleBytes": 18417,
+  "measured": {
+    "dictBytes": 18417,
+    "servesKinds": [
+      "web-placeholder-comment"
+    ],
+    "trainingKinds": {
+      "web-placeholder-comment": 14
+    }
+  },
+  "provenance": {
+    "mintedFrom": "WO2ZPZ",
+    "slot": 66,
+    "v1Type": "d066-web-placeholder-comment",
+    "generated": "2026-11-27",
+    "note": "re-wrapped from the v1 catalogue; dictionary bytes unchanged"
+  },
+  "supersedes": null,
+  "supersededBy": null,
+  "sig": {
+    "keys": [
+      "body",
+      "email",
+      "id",
+      "name",
+      "postId"
+    ],
+    "words": [
+      "aut",
+      "autem",
+      "consequatur",
+      "debitis",
+      "dolorem",
+      "eum",
+      "fuga",
+      "itaque",
+      "laborum",
+      "laudantium",
+      "molestiae",
+      "officiis",
+      "omnis",
+      "perspiciatis",
+      "qui",
+      "quia",
+      "quo",
+      "rerum",
+      "sed",
+      "sint",
+      "sit",
+      "tempore",
+      "veniam",
+      "voluptatem"
+    ]
+  },
+  "created": "2026-11-27"
+}

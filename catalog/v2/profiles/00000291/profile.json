@@ -1,0 +1,60 @@
+{
+  "format": "hzqr-profile-2",
+  "id": 291,
+  "idText": "00000291",
+  "family": "fhir-xml",
+  "range": "permanent",
+  "codec": "B",
+  "transform": "none",
+  "dict": "45196969fd20fe23df1bbf86c8f0ad207b3926b79188c3b971954a850a699f5c",
+  "schema": null,
+  "jsCodec": null,
+  "bundleBytes": 32768,
+  "measured": {
+    "dictBytes": 32768,
+    "servesKinds": [],
+    "trainingKinds": {
+      "fhir-xml": 35,
+      "fhir-json": 27
+    }
+  },
+  "provenance": {
+    "mintedFrom": "DR7BS6",
+    "slot": 35,
+    "v1Type": "d035-fhir-xml",
+    "generated": "2026-11-27",
+    "note": "re-wrapped from the v1 catalogue; dictionary bytes unchanged"
+  },
+  "supersedes": null,
+  "supersededBy": null,
+  "sig": {
+    "keys": [],
+    "words": [
+      "and",
+      "data",
+      "definition",
+      "div",
+      "extension",
+      "fhir",
+      "for",
+      "hl7",
+      "http",
+      "meta",
+      "operation",
+      "org",
+      "parameter",
+      "requirements",
+      "resource",
+      "structuredefinition",
+      "system",
+      "telecom",
+      "the",
+      "type",
+      "url",
+      "use",
+      "value",
+      "version"
+    ]
+  },
+  "created": "2026-11-27"
+}

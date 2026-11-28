@@ -1,0 +1,61 @@
+{
+  "format": "hzqr-profile-2",
+  "id": 297,
+  "idText": "00000297",
+  "family": "web-markdown-doc",
+  "range": "permanent",
+  "codec": "B",
+  "transform": "none",
+  "dict": "e9bb2b808da7bb5057a7d463e27ef1295398ca91527ea4ee59d40e19a7537eb7",
+  "schema": null,
+  "jsCodec": null,
+  "bundleBytes": 32768,
+  "measured": {
+    "dictBytes": 32768,
+    "servesKinds": [
+      "web-markdown-doc"
+    ],
+    "trainingKinds": {
+      "web-markdown-doc": 17
+    }
+  },
+  "provenance": {
+    "mintedFrom": "Q2OP2G",
+    "slot": 41,
+    "v1Type": "d041-web-markdown-doc",
+    "generated": "2026-11-27",
+    "note": "re-wrapped from the v1 catalogue; dictionary bytes unchanged"
+  },
+  "supersedes": null,
+  "supersededBy": null,
+  "sig": {
+    "keys": [],
+    "words": [
+      "and",
+      "api",
+      "architecture",
+      "are",
+      "cluster",
+      "components",
+      "concepts",
+      "container",
+      "docs",
+      "for",
+      "glossary",
+      "kubelet",
+      "kubernetes",
+      "node",
+      "pod",
+      "pods",
+      "runtime",
+      "scheduling",
+      "term",
+      "text",
+      "that",
+      "the",
+      "tooltip",
+      "you"
+    ]
+  },
+  "created": "2026-11-27"
+}

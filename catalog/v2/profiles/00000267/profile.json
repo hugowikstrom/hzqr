@@ -1,0 +1,75 @@
+{
+  "format": "hzqr-profile-2",
+  "id": 267,
+  "idText": "00000267",
+  "family": "web-gbfs",
+  "range": "permanent",
+  "codec": "B",
+  "transform": "none",
+  "dict": "0b6d1dd87451b31a67a53f42c22bda6168b620ad5d8878c2074075e2b05f4a70",
+  "schema": null,
+  "jsCodec": null,
+  "bundleBytes": 32768,
+  "measured": {
+    "dictBytes": 32768,
+    "servesKinds": [],
+    "trainingKinds": {
+      "web-gbfs": 1
+    }
+  },
+  "provenance": {
+    "mintedFrom": "2YMDF2",
+    "slot": 11,
+    "v1Type": "d011-web-gbfs",
+    "generated": "2026-11-27",
+    "note": "re-wrapped from the v1 catalogue; dictionary bytes unchanged"
+  },
+  "supersedes": null,
+  "supersededBy": null,
+  "sig": {
+    "keys": [
+      "count",
+      "data",
+      "is_installed",
+      "is_renting",
+      "is_returning",
+      "last_reported",
+      "last_updated",
+      "num_bikes_available",
+      "num_docks_available",
+      "station_id",
+      "stations",
+      "ttl",
+      "vehicle_type_id",
+      "vehicle_types_available",
+      "version"
+    ],
+    "words": [
+      "04da",
+      "05375e50",
+      "0c7e",
+      "0e28e5da",
+      "1795793565",
+      "42ba",
+      "56ba",
+      "720e5990b4b2",
+      "9097",
+      "available",
+      "bae2102b",
+      "bikes",
+      "docks",
+      "installed",
+      "last",
+      "num",
+      "renting",
+      "reported",
+      "returning",
+      "station",
+      "true",
+      "type",
+      "types",
+      "vehicle"
+    ]
+  },
+  "created": "2026-11-27"
+}

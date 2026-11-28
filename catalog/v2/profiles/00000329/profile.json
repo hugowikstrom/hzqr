@@ -1,0 +1,85 @@
+{
+  "format": "hzqr-profile-2",
+  "id": 329,
+  "idText": "00000329",
+  "family": "web-toml-yaml",
+  "range": "permanent",
+  "codec": "B",
+  "transform": "none",
+  "dict": "0e67dd3d88d5d311772d532f9cbb8928cbc6ed96337f663dcfb53ed4c0e69fad",
+  "schema": null,
+  "jsCodec": null,
+  "bundleBytes": 32768,
+  "measured": {
+    "dictBytes": 32768,
+    "servesKinds": [
+      "web-toml-yaml"
+    ],
+    "trainingKinds": {
+      "web-toml-yaml": 78
+    }
+  },
+  "provenance": {
+    "mintedFrom": "RYULNE",
+    "slot": 73,
+    "v1Type": "d073-web-toml-yaml",
+    "generated": "2026-11-27",
+    "note": "re-wrapped from the v1 catalogue; dictionary bytes unchanged"
+  },
+  "supersedes": null,
+  "supersededBy": null,
+  "sig": {
+    "keys": [
+      "cksum",
+      "const",
+      "default",
+      "default_features",
+      "deps",
+      "dyn",
+      "features",
+      "features2",
+      "kind",
+      "name",
+      "optional",
+      "pubtime",
+      "req",
+      "rust_version",
+      "serde",
+      "spacewalk",
+      "std",
+      "target",
+      "v",
+      "vers",
+      "wasm",
+      "wrappers",
+      "yanked"
+    ],
+    "words": [
+      "2020",
+      "2021",
+      "2026",
+      "alloc",
+      "bilingua",
+      "cfg",
+      "clap",
+      "controlled",
+      "copper",
+      "core",
+      "derive",
+      "dev",
+      "false",
+      "json",
+      "linux",
+      "macros",
+      "normal",
+      "null",
+      "option",
+      "rust",
+      "tauri",
+      "thiserror",
+      "true",
+      "version"
+    ]
+  },
+  "created": "2026-11-27"
+}

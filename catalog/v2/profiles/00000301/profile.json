@@ -1,0 +1,61 @@
+{
+  "format": "hzqr-profile-2",
+  "id": 301,
+  "idText": "00000301",
+  "family": "system-xml",
+  "range": "permanent",
+  "codec": "B",
+  "transform": "none",
+  "dict": "84b52b2c253d1b87fdbd8eba99005218484f63ca0af6c6d99293257d194214fa",
+  "schema": null,
+  "jsCodec": null,
+  "bundleBytes": 32768,
+  "measured": {
+    "dictBytes": 32768,
+    "servesKinds": [
+      "system-xml"
+    ],
+    "trainingKinds": {
+      "system-xml": 7
+    }
+  },
+  "provenance": {
+    "mintedFrom": "H4G2TS",
+    "slot": 45,
+    "v1Type": "d045-system-xml",
+    "generated": "2026-11-27",
+    "note": "re-wrapped from the v1 catalogue; dictionary bytes unchanged"
+  },
+  "supersedes": null,
+  "supersededBy": null,
+  "sig": {
+    "keys": [],
+    "words": [
+      "and",
+      "default",
+      "deprecated",
+      "description",
+      "enum",
+      "file",
+      "filechooser",
+      "for",
+      "gnu",
+      "gtk",
+      "key",
+      "license",
+      "name",
+      "nick",
+      "org",
+      "see",
+      "settings",
+      "summary",
+      "the",
+      "this",
+      "time",
+      "type",
+      "value",
+      "version"
+    ]
+  },
+  "created": "2026-11-27"
+}

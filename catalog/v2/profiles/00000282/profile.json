@@ -1,0 +1,62 @@
+{
+  "format": "hzqr-profile-2",
+  "id": 282,
+  "idText": "00000282",
+  "family": "fhir-xml",
+  "range": "permanent",
+  "codec": "B",
+  "transform": "none",
+  "dict": "282317b27213995e0043c1e1fb115a92b7d255e4d5e0f081b2458734bdd5fe37",
+  "schema": null,
+  "jsCodec": null,
+  "bundleBytes": 32768,
+  "measured": {
+    "dictBytes": 32768,
+    "servesKinds": [
+      "fhir-xml"
+    ],
+    "trainingKinds": {
+      "fhir-xml": 82,
+      "fhir-json": 8
+    }
+  },
+  "provenance": {
+    "mintedFrom": "6KGHBZ",
+    "slot": 26,
+    "v1Type": "d026-fhir-xml",
+    "generated": "2026-11-27",
+    "note": "re-wrapped from the v1 catalogue; dictionary bytes unchanged"
+  },
+  "supersedes": null,
+  "supersededBy": null,
+  "sig": {
+    "keys": [],
+    "words": [
+      "code",
+      "codesystem",
+      "coding",
+      "contained",
+      "details",
+      "display",
+      "dose",
+      "form",
+      "given",
+      "hl7",
+      "http",
+      "medication",
+      "oral",
+      "org",
+      "reference",
+      "snomed",
+      "span",
+      "substance",
+      "system",
+      "table",
+      "tablet",
+      "terminology",
+      "text",
+      "value"
+    ]
+  },
+  "created": "2026-11-27"
+}

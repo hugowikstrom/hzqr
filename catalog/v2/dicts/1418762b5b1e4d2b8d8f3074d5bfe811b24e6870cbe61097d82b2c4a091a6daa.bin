@@ -1,0 +1,937 @@
+
+
+
+
+
+
+Internet Engineering Task Force (IETF)                        J. Reschke
+Request for Comments: 7236                                    greenbytes
+Category: Informational                                        June 2014
+ISSN: 2070-1721
+
+
+               Initial Hypertext Transfer Protocol (HTTP)
+                  Authentication Scheme Registrations
+
+Abstract
+
+   This document registers Hypertext Transfer Protocol (HTTP)
+   authentication schemes that have been defined in RFCs before the IANA
+   HTTP Authentication Scheme Registry was established.
+
+Status of This Memo
+
+   This document is not an Internet Standards Track specification; it is
+   published for informational purposes.
+
+   This document is a product of the Internet Engineering Task Force
+   (IETF).  It represents the consensus of the IETF community.  It has
+   received public review and has been approved for publication by the
+   Internet Engineering Steering Group (IESG).  Not all documents
+   approved by the IESG are a candidate for any level of Internet
+   Standard; see Section 2 of RFC 5741.
+
+   Information about the current status of this document, any errata,
+   and how to provide feedback on it may be obtained at
+   http://www.rfc-editor.org/info/rfc7236.
+
+Copyright Notice
+
+   Copyright (c) 2014 IETF Trust and the persons identified as the
+   document authors.  All rights reserved.
+
+   This document is subject to BCP 78 and the IETF Trust's Legal
+   Provisions Relating to IETF Documents
+   (http://trustee.ietf.org/license-info) in effect on the date of
+   publication of this document.  Please review these documents
+   carefully, as they describe your rights and restrictions with respect
+   to this document.  Code Components extracted from this document must
+   include Simplified BSD License text as described in Section 4.e of
+   the Trust Legal Provisions and are provided without warranty as
+   described in the Simplified BSD License.
+
+
+
+
+
+
+Reschke                       Informational                     [Page 1]
+
+RFC 7236        HTTP Authentication Scheme Registrations       June 2014
+
+
+Table of Contents
+
+   1.  Introduction  . . . . . . . . . . . . . . . . . . . . . . . . . 2
+   2.  Security Considerations . . . . . . . . . . . . . . . . . . . . 2
+   3.  IANA Considerations . . . . . . . . . . . . . . . . . . . . . . 2
+   4.  Normative References  . . . . . . . . . . . . . . . . . . . . . 3
+
+1.  Introduction
+
+   This document registers Hypertext Transfer Protocol (HTTP)
+   authentication schemes that have been defined in RFCs before the IANA
+   HTTP Authentication Scheme Registry was established.
+
+2.  Security Considerations
+
+   There are no security considerations related to the registration
+   itself.
+
+   Security considerations applicable to the individual authentication
+   schemes ought to be discussed in the specifications that define them.
+
+3.  IANA Considerations
+
+   The registrations below have been added to the IANA "Hypertext
+   Transfer Protocol (HTTP) Authentication Scheme Registry" at
+   <http://www.iana.org/assignments/http-authschemes> (see Section 5.1
+   of [RFC7235]).
+
+   +----------------+------------+-------------------------------------+
+   | Authentication | Reference  | Notes                               |
+   | Scheme Name    |            |                                     |
+   +----------------+------------+-------------------------------------+
+   | Basic          | [RFC2617], |                                     |
+   |                | Section 2  |                                     |
+   | Bearer         | [RFC6750]  |                                     |
+   | Digest         | [RFC2617], |                                     |
+   |                | Section 3  |                                     |
+   | Negotiate      | [RFC4559], | This authentication scheme violates |
+   |                | Section 3  | both HTTP semantics (being          |
+   |                |            | connection-oriented) and syntax     |
+   |                |            | (use of syntax incompatible with    |
+   |                |            | the WWW-Authenticate and            |
+   |                |            | Authorization header field syntax). |
+   | OAuth          | [RFC5849], |                                     |
+   |                | Section    |                                     |
+   |                | 3.5.1      |                                     |
+   +----------------+------------+-------------------------------------+
+
+
+
+
+Reschke                       Informational                     [Page 2]
+
+RFC 7236        HTTP Authentication Scheme Registrations       June 2014
+
+
+4.  Normative References
+
+   [RFC2617]  Franks, J., Hallam-Baker, P., Hostetler, J., Lawrence, S.,
+              Leach, P., Luotonen, A., and L. Stewart, "HTTP
+              Authentication: Basic and Digest Access Authentication",
+              RFC 2617, June 1999.
+
+   [RFC4559]  Jaganathan, K., Zhu, L., and J. Brezak, "SPNEGO-based
+              Kerberos and NTLM HTTP Authentication in Microsoft
+              Windows", RFC 4559, June 2006.
+
+   [RFC5849]  Hammer-Lahav, E., "The OAuth 1.0 Protocol", RFC 5849,
+              April 2010.
+
+   [RFC6750]  Jones, M. and D. Hardt, "The OAuth 2.0 Authorization
+              Framework: Bearer Token Usage", RFC 6750, October 2012.
+
+   [RFC7235]  Fielding, R., Ed. and J. Reschke, Ed., "Hypertext Transfer
+              Protocol (HTTP/1.1): Authentication", RFC 7235, June 2014.
+
+Author's Address
+
+   Julian F. Reschke
+   greenbytes GmbH
+   Hafenweg 16
+   Muenster, NW  48155
+   Germany
+
+   EMail: julian.reschke@greenbytes.de
+   URI:   http://greenbytes.de/tech/webdav/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Reschke                       Informational                     [Page 3]
+
+
+
+
+
+
+
+
+Internet Engineering Task Force (IETF)                        J. Reschke
+Request for Comments: 7238                                    greenbytes
+Category: Experimental                                         June 2014
+ISSN: 2070-1721
+
+
+  The Hypertext Transfer Protocol Status Code 308 (Permanent Redirect)
+
+Abstract
+
+   This document specifies the additional Hypertext Transfer Protocol
+   (HTTP) status code 308 (Permanent Redirect).
+
+Status of This Memo
+
+   This document is not an Internet Standards Track specification; it is
+   published for examination, experimental implementation, and
+   evaluation.
+
+   This document defines an Experimental Protocol for the Internet
+   community.  This document is a product of the Internet Engineering
+   Task Force (IETF).  It represents the consensus of the IETF
+   community.  It has received public review and has been approved for
+   publication by the Internet Engineering Steering Group (IESG).  Not
+   all documents approved by the IESG are a candidate for any level of
+   Internet Standard; see Section 2 of RFC 5741.
+
+   Information about the current status of this document, any errata,
+   and how to provide feedback on it may be obtained at
+   http://www.rfc-editor.org/info/rfc7238.
+
+Copyright Notice
+
+   Copyright (c) 2014 IETF Trust and the persons identified as the
+   document authors.  All rights reserved.
+
+   This document is subject to BCP 78 and the IETF Trust's Legal
+   Provisions Relating to IETF Documents
+   (http://trustee.ietf.org/license-info) in effect on the date of
+   publication of this document.  Please review these documents
+   carefully, as they describe your rights and restrictions with respect
+   to this document.  Code Components extracted from this document must
+   include Simplified BSD License text as described in Section 4.e of
+   the Trust Legal Provisions and are provided without warranty as
+   described in the Simplified BSD License.
+
+
+
+
+
+
+Reschke                       Experimental                      [Page 1]
+
+RFC 7238                  HTTP Status Code 308                 June 2014
+
+
+Table of Contents
+
+   1.  Introduction  . . . . . . . . . . . . . . . . . . . . . . . . . 2
+   2.  Notational Conventions  . . . . . . . . . . . . . . . . . . . . 2
+   3.  308 Permanent Redirect  . . . . . . . . . . . . . . . . . . . . 2
+   4.  Deployment Considerations . . . . . . . . . . . . . . . . . . . 3
+   5.  Security Considerations . . . . . . . . . . . . . . . . . . . . 4
+   6.  IANA Considerations . . . . . . . . . . . . . . . . . . . . . . 4
+   7.  Acknowledgements  . . . . . . . . . . . . . . . . . . . . . . . 5
+   8.  References  . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+     8.1.  Normative References  . . . . . . . . . . . . . . . . . . . 5
+     8.2.  Informative References  . . . . . . . . . . . . . . . . . . 5
+
+1.  Introduction
+
+   HTTP defines a set of status codes for the purpose of redirecting a
+   request to a different URI ([RFC3986]).  The history of these status
+   codes is summarized in Section 6.4 of [RFC7231], which also
+   classifies the existing status codes into four categories.
+
+   The first of these categories contains the status codes 301 (Moved
+   Permanently), 302 (Found), and 307 (Temporary Redirect), which can be
+   classified as below:
+
+   +-------------------------------------------+-----------+-----------+
+   |                                           | Permanent | Temporary |
+   +-------------------------------------------+-----------+-----------+
+   | Allows changing the request method from   | 301       | 302       |
+   | POST to GET                               |           |           |
+   | Does not allow changing the request       | -         | 307       |
+   | method from POST to GET                   |           |           |
+   +-------------------------------------------+-----------+-----------+
+
+   Section 6.4.7 of [RFC7231] states that HTTP does not define a
+   permanent variant of status code 307; this specification adds the
+   status code 308, defining this missing variant (Section 3).
+
+2.  Notational Conventions
+
+   The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT",
+   "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this
+   document are to be interpreted as described in [RFC2119].
+
+3.  308 Permanent Redirect
+
+   The 308 (Permanent Redirect) status code indicates that the target
+   resource has been assigned a new permanent URI and any future
+   references to this resource ought to use one of the enclosed URIs.
+
+
+
+Reschke                       Experimental                      [Page 2]
+
+RFC 7238                  HTTP Status Code 308                 June 2014
+
+
+   Clients with link editing capabilities ought to automatically re-link
+   references to the effective request URI (Section 5.5 of [RFC7230]) to
+   one or more of the new references sent by the server, where possible.
+
+   The server SHOULD generate a Location header field ([RFC7231],
+   Section 7.1.2) in the response containing a preferred URI reference
+   for the new permanent URI.  The user agent MAY use the Location field
+   value for automatic redirection.  The server's response payload
+   usually contains a short hypertext note with a hyperlink to the new
+   URI(s).
+
+   A 308 response is cacheable by default; i.e., unless otherwise
+   indicated by the method definition or explicit cache controls (see
+   [RFC7234], Section 4.2.2).
+
+      Note: This status code is similar to 301 (Moved Permanently)
+      ([RFC7231], Section 6.4.2), except that it does not allow changing
+      the request method from POST to GET.
+
+4.  Deployment Considerations
+
+   Section 6 of [RFC7231] requires recipients to treat unknown 3xx
+   status codes the same way as status code 300 Multiple Choices
+   ([RFC7231], Section 6.4.1).  Thus, servers will not be able to rely
+   on automatic redirection happening similar to status codes 301, 302,
+   or 307.
+
+   Therefore, initial use of status code 308 will be restricted to cases
+   where the server has sufficient confidence in the client's
+   understanding the new code or when a fallback to the semantics of
+   status code 300 is not problematic.  Server implementers are advised
+   not to vary the status code based on characteristics of the request,
+   such as the User-Agent header field ("User-Agent Sniffing") -- doing
+   so usually results in code that is both hard to maintain and hard to
+   debug and would also require special attention to caching (i.e.,
+   setting a "Vary" response header field, as defined in Section 7.1.4
+   of [RFC7231]).
+
+   Note that many existing HTML-based user agents will emulate a refresh
+   when encountering an HTML <meta> refresh directive ([HTML]).  This
+   can be used as another fallback.  For example:
+
+   Client request:
+
+     GET / HTTP/1.1
+     Host: example.com
+
+
+
+
+
+Reschke                       Experimental                      [Page 3]
+
+RFC 7238                  HTTP Status Code 308                 June 2014
+
+
+   Server response:
+
+     HTTP/1.1 308 Permanent Redirect
+     Content-Type: text/html; charset=UTF-8
+     Location: http://example.com/new
+     Content-Length: 454
+
+     <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN"
+                           "http://www.w3.org/TR/html4/strict.dtd">
+     <html>
+        <head>
+           <title>Permanent Redirect</title>
+           <meta http-equiv="refresh"
+                 content="0; url=http://example.com/new">
+        </head>
+        <body>
+           <p>
+              The document has been moved to
+              <a href="http://example.com/new"
+              >http://example.com/new</a>.
+           </p>
+        </body>
+     </html>
+
+5.  Security Considerations
+
+   All security considerations that apply to HTTP redirects apply to the
+   308 status code as well (see Section 9 of [RFC7231]).
+
+6.  IANA Considerations
+
+   The registration below has been added to the "Hypertext Transfer
+   Protocol (HTTP) Status Code Registry" (defined in Section 8.2 of
+   [RFC7231] and located at
+   <http://www.iana.org/assignments/http-status-codes>):
+
+   +-------+--------------------+---------------------------------+
+   | Value | Description        | Reference                       |
+   +-------+--------------------+---------------------------------+
+   | 308   | Permanent Redirect | Section 3 of this specification |
+   +-------+--------------------+---------------------------------+
+
+
+
+
+
+
+
+
+
+
+Reschke                       Experimental                      [Page 4]
+
+RFC 7238                  HTTP Status Code 308                 June 2014
+
+
+7.  Acknowledgements
+
+   The definition for the new status code 308 reuses text from the
+   HTTP/1.1 definitions of status codes 301 and 307.
+
+   Furthermore, thanks to Ben Campbell, Cyrus Daboo, Eran Hammer-Lahav,
+   Bjoern Hoehrmann, Subramanian Moonesamy, Peter Saint-Andre, and
+   Robert Sparks for feedback on this document.
+
+8.  References
+
+8.1.  Normative References
+
+   [RFC2119]  Bradner, S., "Key words for use in RFCs to Indicate
+              Requirement Levels", BCP 14, RFC 2119, March 1997.
+
+   [RFC3986]  Berners-Lee, T., Fielding, R., and L. Masinter, "Uniform
+              Resource Identifier (URI): Generic Syntax", STD 66,
+              RFC 3986, January 2005.
+
+   [RFC7230]  Fielding, R., Ed. and J. Reschke, Ed., "Hypertext Transfer
+              Protocol (HTTP/1.1): Message Syntax and Routing",
+              RFC 7230, June 2014.
+
+   [RFC7231]  Fielding, R., Ed. and J. Reschke, Ed., "Hypertext Transfer
+              Protocol (HTTP/1.1): Semantics and Content", RFC 7231,
+              June 2014.
+
+   [RFC7234]  Fielding, R., Ed., Nottingham, M., Ed., and J. Reschke,
+              Ed., "Hypertext Transfer Protocol (HTTP/1.1): Caching",
+              RFC 7234, June 2014.
+
+8.2.  Informative References
+
+   [HTML]     Raggett, D., Le Hors, A., and I. Jacobs, "HTML 4.01
+              Specification", W3C Recommendation REC-html401-19991224,
+              December 1999,
+              <http://www.w3.org/TR/1999/REC-html401-19991224>.
+
+              Latest version available at
+              <http://www.w3.org/TR/html401>.
+
+
+
+
+
+
+
+
+
+
+Reschke                       Experimental                      [Page 5]
+
+RFC 7238                  HTTP Status Code 308                 June 2014
+
+
+Author's Address
+
+   Julian F. Reschke
+   greenbytes GmbH
+   Hafenweg 16
+   Muenster, NW  48155
+   Germany
+
+   EMail: julian.reschke@greenbytes.de
+   URI:   http://greenbytes.de/tech/webdav/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Reschke                       Experimental                      [Page 6]
+
+
+
+
+
+
+
+
+Internet Engineering Task Force (IETF)                           B. Weis
+Request for Comments: 8263                                 Cisco Systems
+Category: Standards Track                                      U. Mangla
+ISSN: 2070-1721                                    Juniper Networks Inc.
+                                                                 T. Karl
+                                                        Deutsche Telekom
+                                                           N. Maheshwari
+                                                           November 2017
+
+
+          Group Domain of Interpretation (GDOI) GROUPKEY-PUSH
+                        Acknowledgement Message
+
+Abstract
+
+   The Group Domain of Interpretation (GDOI) includes the ability of a
+   Group Controller/Key Server (GCKS) to provide a set of current Group
+   Member (GM) devices with additional security associations (e.g., to
+   rekey expiring security associations).  This memo adds the ability of
+   a GCKS to request that the GM devices return an acknowledgement of
+   receipt of its rekey message and specifies the acknowledgement
+   method.
+
+Status of This Memo
+
+   This is an Internet Standards Track document.
+
+   This document is a product of the Internet Engineering Task Force
+   (IETF).  It represents the consensus of the IETF community.  It has
+   received public review and has been approved for publication by the
+   Internet Engineering Steering Group (IESG).  Further information on
+   Internet Standards is available in Section 2 of RFC 7841.
+
+   Information about the current status of this document, any errata,
+   and how to provide feedback on it may be obtained at
+   https://www.rfc-editor.org/info/rfc8263.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Weis, et al.                 Standards Track                    [Page 1]
+
+RFC 8263                    GROUPKEY-PUSH ACK              November 2017
+
+
+Copyright Notice
+
+   Copyright (c) 2017 IETF Trust and the persons identified as the
+   document authors.  All rights reserved.
+
+   This document is subject to BCP 78 and the IETF Trust's Legal
+   Provisions Relating to IETF Documents
+   (https://trustee.ietf.org/license-info) in effect on the date of
+   publication of this document.  Please review these documents
+   carefully, as they describe your rights and restrictions with respect
+   to this document.  Code Components extracted from this document must
+   include Simplified BSD License text as described in Section 4.e of
+   the Trust Legal Provisions and are provided without warranty as
+   described in the Simplified BSD License.
+
+Table of Contents
+
+   1. Introduction ....................................................3
+      1.1. Requirements Notation ......................................4
+      1.2. Acronyms and Abbreviations .................................4
+   2. Acknowledgement Message Request .................................5
+      2.1. REKEY_ACK_KEK_SHA256 Type ..................................5
+      2.2. REKEY_ACK_LKH_SHA256 Type ..................................6
+      2.3. REKEY_ACK_KEK_SHA512 Type ..................................6
+      2.4. REKEY_ACK_LKH_SHA512 Type ..................................6
+   3. GROUPKEY-PUSH Acknowledgement Message ...........................6
+      3.1. HDR ........................................................7
+      3.2. HASH .......................................................8
+      3.3. SEQ ........................................................9
+      3.4. ID .........................................................9
+   4. Group Member Operations .........................................9
+   5. GCKS Operations ................................................10
+   6. Management Considerations ......................................10
+   7. Security Considerations ........................................12
+      7.1. Protection of the GROUPKEY-PUSH ACK .......................12
+      7.2. Transmitting a GROUPKEY-PUSH ACK ..........................13
+      7.3. Receiving a GROUPKEY-PUSH ACK .............................13
+   8. IANA Considerations ............................................14
+   9. References .....................................................15
+      9.1. Normative References ......................................15
+      9.2. Informative References ....................................16
+   Acknowledgements ..................................................17
+   Authors' Addresses ................................................17
+
+
+
+
+
+
+
+
+Weis, et al.                 Standards Track                    [Page 2]
+
+RFC 8263                    GROUPKEY-PUSH ACK              November 2017
+
+
+1.  Introduction
+
+   The Group Domain of Interpretation (GDOI) [RFC6407] is a group key
+   management method by which a Group Controller/Key Server (GCKS)
+   distributes security associations (i.e., cryptographic policy and
+   keying material) to a set of Group Member (GM) devices.  The GDOI
+   meets the requirements set forth in [RFC4046] ("Multicast Security
+   (MSEC) Group Key Management Architecture"), including a Registration
+   Protocol and a Rekey Protocol.  The GDOI describes the Rekey Protocol
+   as a GROUPKEY-PUSH message.
+
+   A GDOI GCKS uses a GROUPKEY-PUSH message (Section 4 of [RFC6407]) to
+   alert GMs to updates in policy for the group, including new policy
+   and keying material, replacement policy and keying material, and
+   indications of deleted policy and keying material.  Usually, the GCKS
+   does not require a notification that the GM actually received the
+   policy.  However, in some cases it is beneficial for a GCKS to be
+   told by each receiving GM that it received the rekey message and, by
+   implication, has reacted to the policy contained within.  For
+   example, a GCKS policy can use the acknowledgements to determine
+   which GMs are receiving the current group policy and which GMs are no
+   longer participating in the group.
+
+   This memo introduces a method by which a GM returns an
+   Acknowledgement Message to the GCKS.  Initially, a GCKS requests that
+   a GM acknowledge GROUPKEY-PUSH messages as part of a distributed
+   group policy.  Then, as shown in Figure 1, when the GCKS delivers a
+   GROUPKEY-PUSH message, each GM that honors the GCKS request returns a
+   GROUPKEY-PUSH Acknowledgement Message.  The rest of this memo
+   describes this method in detail.
+
+                GCKS                          GM1       GM2
+                 |                             |         |
+                 |                 +---------->|         |
+                 |   GROUPKEY-PUSH |           |         |
+                 |-----------------+           |         |
+                 |                 |           |         |
+                 |                 +-------------------->|
+                 |                             |         |
+                 |<----------------------------|         |
+                 |      GROUPKEY-PUSH ACK      |         |
+                 |                             |         |
+                 |<--------------------------------------|
+                 |      GROUPKEY-PUSH ACK      |         |
+
+                    Figure 1: GROUPKEY-PUSH Rekey Event
+
+
+
+
+
+Weis, et al.                 Standards Track                    [Page 3]
+
+RFC 8263                    GROUPKEY-PUSH ACK              November 2017
+
+
+   Implementation of the GROUPKEY-PUSH Acknowledgement Message is
+   OPTIONAL.
+
+1.1.  Requirements Notation
+
+   The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT",
+   "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and
+   "OPTIONAL" in this document are to be interpreted as described in
+   BCP 14 [RFC2119] [RFC8174] when, and only when, they appear in all
+   capitals, as shown here.
+
+1.2.  Acronyms and Abbreviations
+
+   The following acronyms and abbreviations are used throughout this
+   document.
+
+   ACK   Acknowledgement Message
+
+   D     Delete
+
+   GCKS  Group Controller/Key Server
+
+   GDOI  Group Domain of Interpretation
+
+   GM    Group Member
+
+   HDR   Header
+
+   HMAC  Hashed Message Authentication Code
+
+   IV    Initialization Vector
+
+   KD    Key Download
+
+   KDF   Key Derivation Function
+
+   KEK   Key Encryption Key
+
+   LKH   Logical Key Hierarchy
+
+   MSEC  Multicast Security
+
+   PRF   Pseudorandom Function
+
+   SA    Security Association
+
+
+
+
+
+
+Weis, et al.                 Standards Track                    [Page 4]
+
+RFC 8263                    GROUPKEY-PUSH ACK              November 2017
+
+
+   SEQ   Sequence Number
+
+   SIG   Signature
+
+   SPI   Security Parameter Index
+
+2.  Acknowledgement Message Request
+
+   When a GM is ready to join a group, it contacts the GCKS with a
+   GROUPKEY-PULL Registration Protocol.  When the GCKS has authenticated
+   and verified that the GM is an authorized member of the group, it
+   downloads several sets of policy in a Security Association (SA)
+   payload.  If the group includes the use of a GROUPKEY-PUSH Rekey
+   Protocol, the SA payload includes an SA Key Encryption Key (KEK)
+   payload (Section 5.3 of [RFC6407]).  When necessary, the
+   GROUPKEY-PUSH Rekey Protocol also contains an SA payload that
+   includes the SA KEK policy.  The SA KEK policy indicates how the GM
+   will be receiving and handling the GROUPKEY-PUSH Rekey Protocol.
+
+   When the GCKS policy includes the use of the GROUPKEY-PUSH
+   Acknowledgement Message, the GCKS reports this policy to the GM
+   within the SA KEK policy.  The GCKS includes a new KEK attribute with
+   the name KEK_ACK_REQUESTED (9), which indicates that the GM is
+   requested to return a GROUPKEY-PUSH Acknowledgement Message.
+
+   As part of the SA KEK policy, the GCKS specifies information on the
+   keying material that is used to protect the GROUPKEY-PUSH Rekey
+   Protocol (e.g., the presence of a KEK management algorithm).  Parts
+   of this information are used by a GM to derive the ack_key (defined
+   in Section 3.2), which protects the GROUPKEY-PUSH Acknowledgement
+   Message.  There are different types of Rekey Acknowledgement
+   Messages; they share an identical message format but differ in the
+   keying material used.
+
+   The following values of the KEK_ACK_REQUESTED attribute are defined
+   in this memo.
+
+2.1.  REKEY_ACK_KEK_SHA256 Type
+
+   This type of Rekey ACK is used when the KEK Download Type
+   (Section 5.6.2 of [RFC6407]) is part of the group policy.  The prf
+   (defined in Section 3.2) is PRF-HMAC-SHA-256 [RFC4868].  The base_key
+   (also defined in Section 3.2) is the KEK_ALGORITHM_KEY used to
+   decrypt the GROUPKEY-PUSH message.  Note that for some algorithms the
+   KEK_ALGORITHM_KEY will include an explicit Initialization Vector (IV)
+   before the actual key (Section 5.6.2.1 of [RFC6407]), but it is not
+   used in the definition of the base_key.
+
+
+
+
+Weis, et al.                 Standards Track                    [Page 5]
+
+RFC 8263                    GROUPKEY-PUSH ACK              November 2017
+
+
+2.2.  REKEY_ACK_LKH_SHA256 Type
+
+   This type of Rekey ACK can be used when the KEK_MANAGEMENT_ALGORITHM
+   KEK attribute with a value representing the Logical Key Hierarchy
+   (LKH) is part of the group policy (Section 5.3.1.1 of [RFC6407]).
+   The prf is PRF-HMAC-SHA-256.  The base_key is the Key Data field
+   value taken from the first LKH Key structure in an LKH_DOWNLOAD_ARRAY
+   attribute (see Section 5.6.3.1 of [RFC6407]).  This is a secret
+   symmetric key that the GCKS shares with the GM.  Note that for some
+   algorithms the LKH Key structure will include an explicit IV before
+   the actual key (Section 5.6.3.1 of [RFC6407]), but it is not used in
+   the definition of the base_key.
+
+2.3.  REKEY_ACK_KEK_SHA512 Type
+
+   This type of Rekey ACK is identical to the REKEY_ACK_KEK_SHA256 Type,
+   except that the prf is PRF-HMAC-SHA-512 (defined in [RFC4868]).
+
+2.4.  REKEY_ACK_LKH_SHA512 Type
+
+   This type of Rekey ACK is identical to the REKEY_ACK_LKH_SHA256 Type,
+   except that the prf is PRF-HMAC-SHA-512 (defined in [RFC4868]).
+
+3.  GROUPKEY-PUSH Acknowledgement Message
+
+   The GROUPKEY-PUSH message defined in [RFC6407] is reproduced in
+   Figure 2.  The SA and Key Download (KD) payloads contain the actual
+   policy and keying material being distributed to the GM.  The Sequence
+   Number (SEQ) payload contains a sequence number that is used by the
+   GM for replay protection.  This sequence number defines a unique
+   rekey message delivered to that GM.  One or more Delete (D) payloads
+   optionally specify the deletion of the existing group policy.  The
+   Signature (SIG) payload includes a signature of a hash of the entire
+   GROUPKEY-PUSH message (excepting the SIG payload octets) before it
+   has been encrypted.
+
+         GM                  GCKS
+         --                  ----
+                             <---- HDR*, SEQ, [D,] SA, KD, SIG
+
+         * Protected by the Rekey SA KEK; encryption occurs after HDR
+
+              Figure 2: GROUPKEY-PUSH Message (from RFC 6407)
+
+
+
+
+
+
+
+
+Weis, et al.                 Standards Track                    [Page 6]
+
+RFC 8263                    GROUPKEY-PUSH ACK              November 2017
+
+
+   When the GM has received a KEK_ACK_REQUESTED attribute in an SA KEK
+   and it chooses to respond, it returns the value of the Sequence
+   Number taken from the GROUPKEY-PUSH message to the GCKS along with
+   its identity.  This tuple alerts the GCKS that the GM has received
+   the GROUPKEY-PUSH message and implemented the policy contained
+   therein.  The GROUPKEY-PUSH Acknowledgement Message is shown in
+   Figure 3.
+
+                      GM                              GCKS
+                      --                              ----
+                         HDR, HASH, SEQ, ID   ---->
+
+              Figure 3: GROUPKEY-PUSH Acknowledgement Message
+
+   The IP header for the GROUPKEY-PUSH Acknowledgement Message is
+   constructed as if it were a reply to the GROUPKEY-PUSH message.  That
+   is, the source address of the GROUPKEY-PUSH message becomes the
+   destination address of the GROUPKEY-PUSH Acknowledgement Message, and
+   the GM includes its own IP address as the source address of the
+   GROUPKEY-PUSH Acknowledgement Message.  The source port in the
+   GROUPKEY-PUSH message UDP header becomes the destination port of the
+   GROUPKEY-PUSH Acknowledgement Message UDP header, and the destination
+   port of the GROUPKEY-PUSH message UDP header becomes the source port
+   of the GROUPKEY-PUSH Acknowledgement Message UDP header.
+
+   The following sections describe the payloads in the GROUPKEY-PUSH
+   Acknowledgement Message.
+
+3.1.  HDR
+
+   The message begins with a header as defined for the GDOI
+   GROUPKEY-PUSH message in Section 4.2 of [RFC6407].  The fields in the
+   HDR MUST be initialized as follows.  The cookies of a GROUPKEY-PUSH
+   message act as a Security Parameter Index (SPI) and are copied to the
+   Acknowledgement Message.  "Next Payload" identifies a "Hash (HASH)"
+   payload (value 8) [ISAKMP-NP].  Major Version is 1 and Minor Version
+   is 0.  The Exchange Type has value 35 for the GDOI GROUPKEY-PUSH
+   Acknowledgement Message.  Flags are set to 0.  Message ID MUST be set
+   to 0.  Length is according to Section 4.2 of [RFC6407].
+
+
+
+
+
+
+
+
+
+
+
+
+Weis, et al.                 Standards Track                    [Page 7]
+
+RFC 8263                    GROUPKEY-PUSH ACK              November 2017
+
+
+3.2.  HASH
+
+   The HASH payload is the same one used in the GDOI GROUPKEY-PULL
+   exchange defined in Section 3.2 of [RFC6407].  The hash data in the
+   HASH payload is created as follows:
+
+      HASH = prf(ack_key, SEQ | ID)
+
+   where:
+
+   o  "prf" is specific to the KEK_ACK_REQUESTED value and is described
+      as part of that description.
+
+   o  "|" indicates concatenation.
+
+   o  "SEQ" and "ID" represent the bytes comprising the Sequence Number
+      and Identification payloads.
+
+   The ack_key is computed from a Key Derivation Function (KDF) that
+   conforms to KDF in feedback mode as defined in NIST SP800-108
+   [SP800-108], where the length of the derived keying material is the
+   same as the output of the prf, there is no IV, and the optional
+   counter is not used.  Note: When the derived ack_key is smaller than
+   the prf block size (i.e., 512 bits for PRF-HMAC-SHA-256), it is
+   zero-filled to the right, as specified in Section 2.1.2 of [RFC4868].
+
+      ack_key = prf(bas

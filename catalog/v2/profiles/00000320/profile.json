@@ -1,0 +1,62 @@
+{
+  "format": "hzqr-profile-2",
+  "id": 320,
+  "idText": "00000320",
+  "family": "fhir-xml",
+  "range": "permanent",
+  "codec": "B",
+  "transform": "none",
+  "dict": "e640a3611d46f81398e4b27fdc5e7e2f46fd646f53fba842b858264121f6ff02",
+  "schema": null,
+  "jsCodec": null,
+  "bundleBytes": 32768,
+  "measured": {
+    "dictBytes": 32768,
+    "servesKinds": [
+      "fhir-xml"
+    ],
+    "trainingKinds": {
+      "fhir-xml": 397,
+      "fhir-json": 11
+    }
+  },
+  "provenance": {
+    "mintedFrom": "TA6NUO",
+    "slot": 64,
+    "v1Type": "d064-fhir-xml",
+    "generated": "2026-11-27",
+    "note": "re-wrapped from the v1 catalogue; dictionary bytes unchanged"
+  },
+  "supersedes": null,
+  "supersededBy": null,
+  "sig": {
+    "keys": [],
+    "words": [
+      "1999",
+      "code",
+      "codesystem",
+      "data",
+      "display",
+      "div",
+      "example",
+      "fhir",
+      "generated",
+      "health",
+      "hl7",
+      "http",
+      "meta",
+      "org",
+      "security",
+      "status",
+      "system",
+      "terminology",
+      "text",
+      "value",
+      "www",
+      "xhtml",
+      "xml",
+      "xmlns"
+    ]
+  },
+  "created": "2026-11-27"
+}

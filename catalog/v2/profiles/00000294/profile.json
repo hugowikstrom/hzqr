@@ -1,0 +1,61 @@
+{
+  "format": "hzqr-profile-2",
+  "id": 294,
+  "idText": "00000294",
+  "family": "web-plain-text",
+  "range": "permanent",
+  "codec": "B",
+  "transform": "none",
+  "dict": "023d05760d2dfb630b71fe5af6a06a6f38a196c5cb91982e2b312ba1f8ea9353",
+  "schema": null,
+  "jsCodec": null,
+  "bundleBytes": 32768,
+  "measured": {
+    "dictBytes": 32768,
+    "servesKinds": [
+      "web-plain-text"
+    ],
+    "trainingKinds": {
+      "web-plain-text": 2
+    }
+  },
+  "provenance": {
+    "mintedFrom": "D363SG",
+    "slot": 38,
+    "v1Type": "d038-web-plain-text",
+    "generated": "2026-11-27",
+    "note": "re-wrapped from the v1 catalogue; dictionary bytes unchanged"
+  },
+  "supersedes": null,
+  "supersededBy": null,
+  "sig": {
+    "keys": [],
+    "words": [
+      "access",
+      "and",
+      "are",
+      "auth",
+      "client",
+      "file",
+      "flavor",
+      "flavors",
+      "for",
+      "gss",
+      "kerberos",
+      "nfs",
+      "not",
+      "protocol",
+      "rpc",
+      "rpcsec",
+      "security",
+      "server",
+      "that",
+      "the",
+      "this",
+      "user",
+      "version",
+      "with"
+    ]
+  },
+  "created": "2026-11-27"
+}

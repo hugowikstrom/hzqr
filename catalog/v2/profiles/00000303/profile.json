@@ -1,0 +1,61 @@
+{
+  "format": "hzqr-profile-2",
+  "id": 303,
+  "idText": "00000303",
+  "family": "web-ical",
+  "range": "permanent",
+  "codec": "B",
+  "transform": "none",
+  "dict": "5dbc690ff52a4ced0029f9ebb87bb71c5586726f80cbcfcd50cd7f21610920f4",
+  "schema": null,
+  "jsCodec": null,
+  "bundleBytes": 6481,
+  "measured": {
+    "dictBytes": 6481,
+    "servesKinds": [],
+    "trainingKinds": {
+      "web-ical": 2
+    }
+  },
+  "provenance": {
+    "mintedFrom": "NHTUS2",
+    "slot": 47,
+    "v1Type": "d047-web-ical",
+    "generated": "2026-11-27",
+    "note": "re-wrapped from the v1 catalogue; dictionary bytes unchanged"
+  },
+  "supersedes": null,
+  "supersededBy": null,
+  "sig": {
+    "keys": [
+      "http://example.com/images/party.jpg"
+    ],
+    "words": [
+      "48ggaaaa1jrefucjlj",
+      "badge",
+      "base64",
+      "begin",
+      "binary",
+      "com",
+      "display",
+      "encoding",
+      "end",
+      "example",
+      "fmttype",
+      "http",
+      "image",
+      "images",
+      "jpg",
+      "party",
+      "png",
+      "uid",
+      "uri",
+      "value",
+      "vcalendar",
+      "vevent",
+      "vjournal",
+      "vtodo"
+    ]
+  },
+  "created": "2026-11-27"
+}

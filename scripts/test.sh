@@ -21,5 +21,15 @@ node --test server/packed44.test.mjs
 echo "== node: transform registry, and agreement with Python"
 node --test server/structure.test.mjs
 
+echo "== node: the catalogue, both trees"
+node --test server/catalog.test.mjs
+
+echo "== python: hZqr-E1, and that tampering is actually rejected"
+python3 python/encrypt.py --emit-vectors >/dev/null
+python3 python/test_encrypt.py -q
+
+echo "== node: hZqr-E1, and agreement with Python"
+node --test server/encrypt.test.mjs
+
 echo
 echo "all green"

@@ -1,0 +1,79 @@
+{
+  "format": "hzqr-profile-2",
+  "id": 266,
+  "idText": "00000266",
+  "family": "web-rss-atom",
+  "range": "permanent",
+  "codec": "B",
+  "transform": "markup-split-v1",
+  "dict": "4b0c3fb7c28bcda160c7f3a5b71f7a78e471f56e06aa441fd4ed8d00010308dc",
+  "schema": null,
+  "jsCodec": null,
+  "bundleBytes": 32768,
+  "measured": {
+    "dictBytes": 32768,
+    "servesKinds": [
+      "web-rss-atom"
+    ],
+    "trainingKinds": {
+      "web-rss-atom": 12
+    }
+  },
+  "provenance": {
+    "mintedFrom": "BNTXIB",
+    "slot": 10,
+    "v1Type": "d010-web-rss-atom",
+    "generated": "2026-11-27",
+    "note": "re-wrapped from the v1 catalogue; dictionary bytes unchanged"
+  },
+  "supersedes": null,
+  "supersededBy": null,
+  "sig": {
+    "keys": [
+      "atom:link",
+      "channel",
+      "copyright",
+      "description",
+      "generator",
+      "guid",
+      "image",
+      "item",
+      "language",
+      "lastBuildDate",
+      "link",
+      "media:thumbnail",
+      "pubDate",
+      "rss",
+      "title",
+      "ttl",
+      "url"
+    ],
+    "words": [
+      "135",
+      "2026",
+      "240",
+      "amp",
+      "articles",
+      "bbc",
+      "bbci",
+      "campaign",
+      "cdata",
+      "false",
+      "gmt",
+      "height",
+      "https",
+      "ichef",
+      "ispermalink",
+      "jpg",
+      "media",
+      "medium",
+      "news",
+      "nov",
+      "the",
+      "thumbnail",
+      "width",
+      "www"
+    ]
+  },
+  "created": "2026-11-27"
+}

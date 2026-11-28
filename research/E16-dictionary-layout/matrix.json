@@ -1,0 +1,901 @@
+{
+ "catalog-docs": {
+  "availableBytes": 4071839,
+  "heldOut": 12,
+  "medianSource": 4083.5,
+  "points": {
+   "32": {
+    "payload": 658.5,
+    "dictBytes": 32768
+   },
+   "48": {
+    "payload": 652.0,
+    "dictBytes": 49152
+   },
+   "64": {
+    "payload": 640.0,
+    "dictBytes": 65536
+   },
+   "96": {
+    "payload": 630.5,
+    "dictBytes": 98304
+   },
+   "128": {
+    "payload": 624.0,
+    "dictBytes": 131072
+   },
+   "192": {
+    "payload": 591.5,
+    "dictBytes": 196608
+   },
+   "256": {
+    "payload": 587.0,
+    "dictBytes": 262144
+   },
+   "384": {
+    "payload": 539.0,
+    "dictBytes": 393216
+   },
+   "512": {
+    "payload": 548.5,
+    "dictBytes": 524288
+   },
+   "768": {
+    "payload": 543.5,
+    "dictBytes": 786432
+   },
+   "1024": {
+    "payload": 545.5,
+    "dictBytes": 1048576
+   },
+   "2048": {
+    "payload": 470.5,
+    "dictBytes": 2097152
+   }
+  }
+ },
+ "fhir-json": {
+  "availableBytes": 21252572,
+  "heldOut": 13,
+  "medianSource": 2799,
+  "points": {
+   "32": {
+    "payload": 464,
+    "dictBytes": 32768
+   },
+   "48": {
+    "payload": 455,
+    "dictBytes": 49152
+   },
+   "64": {
+    "payload": 456,
+    "dictBytes": 65536
+   },
+   "96": {
+    "payload": 421,
+    "dictBytes": 98304
+   },
+   "128": {
+    "payload": 431,
+    "dictBytes": 131072
+   },
+   "192": {
+    "payload": 330,
+    "dictBytes": 196608
+   },
+   "256": {
+    "payload": 339,
+    "dictBytes": 262144
+   },
+   "384": {
+    "payload": 280,
+    "dictBytes": 393216
+   },
+   "512": {
+    "payload": 308,
+    "dictBytes": 524288
+   },
+   "768": {
+    "payload": 295,
+    "dictBytes": 786432
+   },
+   "1024": {
+    "payload": 293,
+    "dictBytes": 1048576
+   },
+   "2048": {
+    "payload": 203,
+    "dictBytes": 2097152
+   }
+  }
+ },
+ "fhir-xml": {
+  "availableBytes": 4650415,
+  "heldOut": 16,
+  "medianSource": 3790.0,
+  "points": {
+   "32": {
+    "payload": 625.5,
+    "dictBytes": 32768
+   },
+   "48": {
+    "payload": 613.5,
+    "dictBytes": 49152
+   },
+   "64": {
+    "payload": 610.0,
+    "dictBytes": 65536
+   },
+   "96": {
+    "payload": 603.0,
+    "dictBytes": 98304
+   },
+   "128": {
+    "payload": 590.0,
+    "dictBytes": 131072
+   },
+   "192": {
+    "payload": 520.5,
+    "dictBytes": 196608
+   },
+   "256": {
+    "payload": 507.0,
+    "dictBytes": 262144
+   },
+   "384": {
+    "payload": 481.0,
+    "dictBytes": 393216
+   },
+   "512": {
+    "payload": 451.0,
+    "dictBytes": 524288
+   },
+   "768": {
+    "payload": 392.0,
+    "dictBytes": 786432
+   },
+   "1024": {
+    "payload": 322.5,
+    "dictBytes": 1048576
+   },
+   "2048": {
+    "payload": 301.0,
+    "dictBytes": 2097152
+   }
+  }
+ },
+ "repo-examples": {
+  "availableBytes": 852519,
+  "heldOut": 16,
+  "medianSource": 18366.5,
+  "points": {
+   "32": {
+    "payload": 1585.0,
+    "dictBytes": 32768
+   },
+   "48": {
+    "payload": 1555.0,
+    "dictBytes": 49152
+   },
+   "64": {
+    "payload": 1551.5,
+    "dictBytes": 65536
+   },
+   "96": {
+    "payload": 1553.0,
+    "dictBytes": 98304
+   },
+   "128": {
+    "payload": 1551.0,
+    "dictBytes": 131072
+   },
+   "192": {
+    "payload": 1568.5,
+    "dictBytes": 196608
+   },
+   "256": {
+    "payload": 1534.5,
+    "dictBytes": 262144
+   },
+   "384": {
+    "payload": 1519.5,
+    "dictBytes": 393216
+   },
+   "512": {
+    "payload": 1528.0,
+    "dictBytes": 524288
+   },
+   "768": {
+    "payload": 1529.5,
+    "dictBytes": 786432
+   },
+   "1024": {
+    "payload": 1525.5,
+    "dictBytes": 1048576
+   },
+   "2048": {
+    "payload": 1519.0,
+    "dictBytes": 2097152
+   }
+  }
+ },
+ "system-xml": {
+  "availableBytes": 5164816,
+  "heldOut": 13,
+  "medianSource": 3345,
+  "points": {
+   "32": {
+    "payload": 659,
+    "dictBytes": 32768
+   },
+   "48": {
+    "payload": 664,
+    "dictBytes": 49152
+   },
+   "64": {
+    "payload": 639,
+    "dictBytes": 65536
+   },
+   "96": {
+    "payload": 633,
+    "dictBytes": 98304
+   },
+   "128": {
+    "payload": 638,
+    "dictBytes": 131072
+   },
+   "192": {
+    "payload": 617,
+    "dictBytes": 196608
+   },
+   "256": {
+    "payload": 600,
+    "dictBytes": 262144
+   },
+   "384": {
+    "payload": 590,
+    "dictBytes": 393216
+   },
+   "512": {
+    "payload": 558,
+    "dictBytes": 524288
+   },
+   "768": {
+    "payload": 476,
+    "dictBytes": 786432
+   },
+   "1024": {
+    "payload": 492,
+    "dictBytes": 1048576
+   },
+   "2048": {
+    "payload": 430,
+    "dictBytes": 2097152
+   }
+  }
+ },
+ "web-gbfs": {
+  "availableBytes": 2627446,
+  "heldOut": 11,
+  "medianSource": 19156,
+  "points": {
+   "32": {
+    "payload": 1870,
+    "dictBytes": 32768
+   },
+   "48": {
+    "payload": 1866,
+    "dictBytes": 49152
+   },
+   "64": {
+    "payload": 1868,
+    "dictBytes": 65536
+   },
+   "96": {
+    "payload": 1797,
+    "dictBytes": 98304
+   },
+   "128": {
+    "payload": 1785,
+    "dictBytes": 131072
+   },
+   "192": {
+    "payload": 1801,
+    "dictBytes": 196608
+   },
+   "256": {
+    "payload": 1792,
+    "dictBytes": 262144
+   },
+   "384": {
+    "payload": 1769,
+    "dictBytes": 393216
+   },
+   "512": {
+    "payload": 1767,
+    "dictBytes": 524288
+   },
+   "768": {
+    "payload": 1772,
+    "dictBytes": 786432
+   },
+   "1024": {
+    "payload": 1776,
+    "dictBytes": 1048576
+   },
+   "2048": {
+    "payload": 1787,
+    "dictBytes": 2097152
+   }
+  }
+ },
+ "web-geojson": {
+  "availableBytes": 105294,
+  "heldOut": 14,
+  "medianSource": 438.0,
+  "points": {
+   "32": {
+    "payload": 94.5,
+    "dictBytes": 32768
+   },
+   "48": {
+    "payload": 92.0,
+    "dictBytes": 49152
+   },
+   "64": {
+    "payload": 94.0,
+    "dictBytes": 65536
+   },
+   "96": {
+    "payload": 94.0,
+    "dictBytes": 98304
+   },
+   "128": {
+    "payload": 95.5,
+    "dictBytes": 131072
+   },
+   "192": {
+    "payload": 93.0,
+    "dictBytes": 196608
+   },
+   "256": {
+    "payload": 92.0,
+    "dictBytes": 262144
+   },
+   "384": {
+    "payload": 94.0,
+    "dictBytes": 393216
+   },
+   "512": {
+    "payload": 98.5,
+    "dictBytes": 422182
+   }
+  }
+ },
+ "web-ical": {
+  "availableBytes": 740781,
+  "heldOut": 12,
+  "medianSource": 709.5,
+  "points": {
+   "32": {
+    "payload": 186.0,
+    "dictBytes": 32768
+   },
+   "48": {
+    "payload": 185.0,
+    "dictBytes": 49152
+   },
+   "64": {
+    "payload": 181.5,
+    "dictBytes": 65536
+   },
+   "96": {
+    "payload": 175.0,
+    "dictBytes": 98304
+   },
+   "128": {
+    "payload": 177.0,
+    "dictBytes": 131072
+   },
+   "192": {
+    "payload": 181.5,
+    "dictBytes": 196608
+   },
+   "256": {
+    "payload": 184.5,
+    "dictBytes": 262144
+   },
+   "384": {
+    "payload": 176.0,
+    "dictBytes": 393216
+   },
+   "512": {
+    "payload": 173.5,
+    "dictBytes": 524288
+   },
+   "768": {
+    "payload": 170.0,
+    "dictBytes": 786432
+   },
+   "1024": {
+    "payload": 178.5,
+    "dictBytes": 1048576
+   },
+   "2048": {
+    "payload": 187.5,
+    "dictBytes": 2097152
+   }
+  }
+ },
+ "web-json-schema": {
+  "availableBytes": 5486028,
+  "heldOut": 16,
+  "medianSource": 16263.0,
+  "points": {
+   "32": {
+    "payload": 1670.5,
+    "dictBytes": 32768
+   },
+   "48": {
+    "payload": 1664.5,
+    "dictBytes": 49152
+   },
+   "64": {
+    "payload": 1653.5,
+    "dictBytes": 65536
+   },
+   "96": {
+    "payload": 1664.5,
+    "dictBytes": 98304
+   },
+   "128": {
+    "payload": 1647.5,
+    "dictBytes": 131072
+   },
+   "192": {
+    "payload": 1651.0,
+    "dictBytes": 196608
+   },
+   "256": {
+    "payload": 1656.5,
+    "dictBytes": 262144
+   },
+   "384": {
+    "payload": 1650.0,
+    "dictBytes": 393216
+   },
+   "512": {
+    "payload": 1656.0,
+    "dictBytes": 524288
+   },
+   "768": {
+    "payload": 1655.0,
+    "dictBytes": 786432
+   },
+   "1024": {
+    "payload": 1659.5,
+    "dictBytes": 1048576
+   },
+   "2048": {
+    "payload": 1649.0,
+    "dictBytes": 2097152
+   }
+  }
+ },
+ "web-markdown-doc": {
+  "availableBytes": 2123348,
+  "heldOut": 16,
+  "medianSource": 7199.5,
+  "points": {
+   "32": {
+    "payload": 2031.5,
+    "dictBytes": 32768
+   },
+   "48": {
+    "payload": 2039.5,
+    "dictBytes": 49152
+   },
+   "64": {
+    "payload": 1999.0,
+    "dictBytes": 65536
+   },
+   "96": {
+    "payload": 1961.5,
+    "dictBytes": 98304
+   },
+   "128": {
+    "payload": 1955.0,
+    "dictBytes": 131072
+   },
+   "192": {
+    "payload": 1939.0,
+    "dictBytes": 196608
+   },
+   "256": {
+    "payload": 1924.5,
+    "dictBytes": 262144
+   },
+   "384": {
+    "payload": 1901.5,
+    "dictBytes": 393216
+   },
+   "512": {
+    "payload": 1871.5,
+    "dictBytes": 524288
+   },
+   "768": {
+    "payload": 1850.0,
+    "dictBytes": 786432
+   },
+   "1024": {
+    "payload": 1840.5,
+    "dictBytes": 1048576
+   },
+   "2048": {
+    "payload": 1831.5,
+    "dictBytes": 2097152
+   }
+  }
+ },
+ "web-markdown-web": {
+  "availableBytes": 1556560,
+  "heldOut": 13,
+  "medianSource": 2845,
+  "points": {
+   "32": {
+    "payload": 715,
+    "dictBytes": 32768
+   },
+   "48": {
+    "payload": 711,
+    "dictBytes": 49152
+   },
+   "64": {
+    "payload": 690,
+    "dictBytes": 65536
+   },
+   "96": {
+    "payload": 700,
+    "dictBytes": 98304
+   },
+   "128": {
+    "payload": 686,
+    "dictBytes": 131072
+   },
+   "192": {
+    "payload": 689,
+    "dictBytes": 196608
+   },
+   "256": {
+    "payload": 683,
+    "dictBytes": 262144
+   },
+   "384": {
+    "payload": 546,
+    "dictBytes": 393216
+   },
+   "512": {
+    "payload": 378,
+    "dictBytes": 524288
+   },
+   "768": {
+    "payload": 342,
+    "dictBytes": 786432
+   },
+   "1024": {
+    "payload": 354,
+    "dictBytes": 1048576
+   },
+   "2048": {
+    "payload": 370,
+    "dictBytes": 2097152
+   }
+  }
+ },
+ "web-openapi": {
+  "availableBytes": 5715665,
+  "heldOut": 16,
+  "medianSource": 45803.0,
+  "points": {
+   "32": {
+    "payload": 3434.5,
+    "dictBytes": 32768
+   },
+   "48": {
+    "payload": 3324.0,
+    "dictBytes": 49152
+   },
+   "64": {
+    "payload": 3316.0,
+    "dictBytes": 65536
+   },
+   "96": {
+    "payload": 3321.5,
+    "dictBytes": 98304
+   },
+   "128": {
+    "payload": 3334.0,
+    "dictBytes": 131072
+   },
+   "192": {
+    "payload": 3314.5,
+    "dictBytes": 196608
+   },
+   "256": {
+    "payload": 3231.5,
+    "dictBytes": 262144
+   },
+   "384": {
+    "payload": 3197.0,
+    "dictBytes": 393216
+   },
+   "512": {
+    "payload": 3191.5,
+    "dictBytes": 524288
+   },
+   "768": {
+    "payload": 3174.5,
+    "dictBytes": 786432
+   },
+   "1024": {
+    "payload": 3087.5,
+    "dictBytes": 1048576
+   },
+   "2048": {
+    "payload": 3106.5,
+    "dictBytes": 2097152
+   }
+  }
+ },
+ "web-placeholder-comment": {
+  "availableBytes": 38128,
+  "heldOut": 16,
+  "medianSource": 327.0,
+  "points": {
+   "32": {
+    "payload": 125.0,
+    "dictBytes": 32768
+   },
+   "48": {
+    "payload": 122.5,
+    "dictBytes": 49152
+   },
+   "64": {
+    "payload": 124.5,
+    "dictBytes": 65536
+   },
+   "96": {
+    "payload": 123.0,
+    "dictBytes": 98304
+   },
+   "128": {
+    "payload": 122.0,
+    "dictBytes": 131072
+   },
+   "192": {
+    "payload": 123.0,
+    "dictBytes": 153284
+   }
+  }
+ },
+ "web-plain-text": {
+  "availableBytes": 673364,
+  "heldOut": 16,
+  "medianSource": 29116.0,
+  "points": {
+   "32": {
+    "payload": 6098.0,
+    "dictBytes": 32768
+   },
+   "48": {
+    "payload": 6068.5,
+    "dictBytes": 49152
+   },
+   "64": {
+    "payload": 6072.0,
+    "dictBytes": 65536
+   },
+   "96": {
+    "payload": 5721.0,
+    "dictBytes": 98304
+   },
+   "128": {
+    "payload": 5741.5,
+    "dictBytes": 131072
+   },
+   "192": {
+    "payload": 5688.0,
+    "dictBytes": 196608
+   },
+   "256": {
+    "payload": 4669.5,
+    "dictBytes": 262144
+   },
+   "384": {
+    "payload": 4662.5,
+    "dictBytes": 393216
+   },
+   "512": {
+    "payload": 4691.5,
+    "dictBytes": 524288
+   },
+   "768": {
+    "payload": 4709.0,
+    "dictBytes": 786432
+   },
+   "1024": {
+    "payload": 4701.0,
+    "dictBytes": 1048576
+   },
+   "2048": {
+    "payload": 4746.5,
+    "dictBytes": 2097152
+   }
+  }
+ },
+ "web-rss-atom": {
+  "availableBytes": 972715,
+  "heldOut": 14,
+  "medianSource": 38944.0,
+  "points": {
+   "32": {
+    "payload": 5788.5,
+    "dictBytes": 32768
+   },
+   "48": {
+    "payload": 5783.0,
+    "dictBytes": 49152
+   },
+   "64": {
+    "payload": 5794.0,
+    "dictBytes": 65536
+   },
+   "96": {
+    "payload": 5802.0,
+    "dictBytes": 98304
+   },
+   "128": {
+    "payload": 5786.5,
+    "dictBytes": 131072
+   },
+   "192": {
+    "payload": 5792.0,
+    "dictBytes": 196608
+   },
+   "256": {
+    "payload": 5814.0,
+    "dictBytes": 262144
+   },
+   "384": {
+    "payload": 5241.0,
+    "dictBytes": 393216
+   },
+   "512": {
+    "payload": 5295.5,
+    "dictBytes": 524288
+   },
+   "768": {
+    "payload": 5048.0,
+    "dictBytes": 786432
+   },
+   "1024": {
+    "payload": 5028.0,
+    "dictBytes": 1048576
+   },
+   "2048": {
+    "payload": 5047.5,
+    "dictBytes": 2097152
+   }
+  }
+ },
+ "web-svg": {
+  "availableBytes": 359001,
+  "heldOut": 16,
+  "medianSource": 763.0,
+  "points": {
+   "32": {
+    "payload": 351.0,
+    "dictBytes": 32768
+   },
+   "48": {
+    "payload": 349.5,
+    "dictBytes": 49152
+   },
+   "64": {
+    "payload": 350.0,
+    "dictBytes": 65536
+   },
+   "96": {
+    "payload": 348.5,
+    "dictBytes": 98304
+   },
+   "128": {
+    "payload": 349.5,
+    "dictBytes": 131072
+   },
+   "192": {
+    "payload": 342.5,
+    "dictBytes": 196608
+   },
+   "256": {
+    "payload": 348.5,
+    "dictBytes": 262144
+   },
+   "384": {
+    "payload": 344.5,
+    "dictBytes": 393216
+   },
+   "512": {
+    "payload": 344.0,
+    "dictBytes": 524288
+   },
+   "768": {
+    "payload": 347.5,
+    "dictBytes": 786432
+   },
+   "1024": {
+    "payload": 343.5,
+    "dictBytes": 1048576
+   },
+   "2048": {
+    "payload": 343.5,
+    "dictBytes": 1437160
+   }
+  }
+ },
+ "web-toml-yaml": {
+  "availableBytes": 725912,
+  "heldOut": 16,
+  "medianSource": 4348.0,
+  "points": {
+   "32": {
+    "payload": 387.0,
+    "dictBytes": 32768
+   },
+   "48": {
+    "payload": 382.0,
+    "dictBytes": 49152
+   },
+   "64": {
+    "payload": 380.5,
+    "dictBytes": 65536
+   },
+   "96": {
+    "payload": 368.5,
+    "dictBytes": 98304
+   },
+   "128": {
+    "payload": 371.5,
+    "dictBytes": 131072
+   },
+   "192": {
+    "payload": 368.5,
+    "dictBytes": 196608
+   },
+   "256": {
+    "payload": 365.5,
+    "dictBytes": 262144
+   },
+   "384": {
+    "payload": 377.5,
+    "dictBytes": 393216
+   },
+   "512": {
+    "payload": 364.5,
+    "dictBytes": 524288
+   },
+   "768": {
+    "payload": 364.0,
+    "dictBytes": 786432
+   },
+   "1024": {
+    "payload": 374.5,
+    "dictBytes": 1048576
+   },
+   "2048": {
+    "payload": 361.0,
+    "dictBytes": 2097152
+   }
+  }
+ }
+}

@@ -1,0 +1,62 @@
+{
+  "format": "hzqr-profile-2",
+  "id": 330,
+  "idText": "00000330",
+  "family": "repo-markdown",
+  "range": "permanent",
+  "codec": "B",
+  "transform": "none",
+  "dict": "1169f0fb8bc2a0af64fc168e2e001a8cdda1e45698789e29489f0d975b3e6e37",
+  "schema": null,
+  "jsCodec": null,
+  "bundleBytes": 32768,
+  "measured": {
+    "dictBytes": 32768,
+    "servesKinds": [
+      "repo-markdown",
+      "repo-text"
+    ],
+    "trainingKinds": {
+      "repo-markdown": 2
+    }
+  },
+  "provenance": {
+    "mintedFrom": "PFIF4F",
+    "slot": 74,
+    "v1Type": "d074-repo-markdown",
+    "generated": "2026-11-27",
+    "note": "re-wrapped from the v1 catalogue; dictionary bytes unchanged"
+  },
+  "supersedes": null,
+  "supersededBy": null,
+  "sig": {
+    "keys": [],
+    "words": [
+      "all",
+      "and",
+      "because",
+      "catalogue",
+      "data",
+      "document",
+      "documents",
+      "fifteen",
+      "for",
+      "from",
+      "holdout",
+      "json",
+      "not",
+      "own",
+      "profile",
+      "real",
+      "reference",
+      "schema",
+      "set",
+      "that",
+      "the",
+      "training",
+      "was",
+      "yes"
+    ]
+  },
+  "created": "2026-11-27"
+}

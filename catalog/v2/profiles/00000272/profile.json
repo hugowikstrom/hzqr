@@ -1,0 +1,59 @@
+{
+  "format": "hzqr-profile-2",
+  "id": 272,
+  "idText": "00000272",
+  "family": "system-xml",
+  "range": "permanent",
+  "codec": "B",
+  "transform": "none",
+  "dict": "3e9b16ab689d157655cc421e899db340b7c406fa720ae6a4d6fa1babb9fb6051",
+  "schema": null,
+  "jsCodec": null,
+  "bundleBytes": 32768,
+  "measured": {
+    "dictBytes": 32768,
+    "servesKinds": [],
+    "trainingKinds": {
+      "system-xml": 1
+    }
+  },
+  "provenance": {
+    "mintedFrom": "WLF2JU",
+    "slot": 16,
+    "v1Type": "d016-system-xml",
+    "generated": "2026-11-27",
+    "note": "re-wrapped from the v1 catalogue; dictionary bytes unchanged"
+  },
+  "supersedes": null,
+  "supersededBy": null,
+  "sig": {
+    "keys": [],
+    "words": [
+      "and",
+      "caption",
+      "configurar",
+      "cyrl",
+      "dan",
+      "data",
+      "discos",
+      "discs",
+      "diska",
+      "diskar",
+      "disks",
+      "disky",
+      "dispositivos",
+      "disques",
+      "formatar",
+      "gnome",
+      "lang",
+      "name",
+      "raid",
+      "smart",
+      "summary",
+      "usb",
+      "xml",
+      "đĩa"
+    ]
+  },
+  "created": "2026-11-27"
+}

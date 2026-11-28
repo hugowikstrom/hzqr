@@ -28,11 +28,15 @@ on the types the names were chosen for. Crossing the design dimensions rather
 than measuring them one at a time shows they are not additive: the better a
 structure layer performs alone, the more of its work the dictionary has already
 done, so an elaborate typed encoding loses to simply omitting field names. And
-three of our own published figures were wrong in the same direction — a
-structure layer measured at 35 % without a dictionary is worth 8.3 % with one
-and a working decoder; an overall saving of 31 % was 24.8 % after
-deduplication. We report the corrections and their sizes, because the size of
-the correction is the finding. All figures are measured on held-out data with
+four of our own published figures were wrong — a structure layer measured at
+35 % without a dictionary is worth 8.3 % with one and a working decoder; an
+overall saving of 31 % was 24.8 % after deduplication; and a summary table
+mislabelled which of its own measurements was which. We report the corrections
+and their sizes, because the size of the correction is the finding. We further
+show that the dictionary size cap the library was built under was folklore and
+costs a median 9.8 %, that a shortlist must score containment rather than
+similarity, and that confidentiality is achievable at exactly zero expansion
+while issuer authentication is not. All figures are measured on held-out data with
 the selection and evaluation sets disjoint.
 
 **Keywords** — QR codes, dictionary compression, Brotli, HL7 FHIR, constrained
@@ -201,6 +205,45 @@ bytes each for the first eight, 0.00 for the hundredth through the
 hundred-and-twenty-eighth. An earlier run with 150 candidates appeared to
 saturate at 52; that was a property of the candidate generator, not of the
 corpus, and is reported here because it changed the recommended library size.
+
+### 4.1 How large should a dictionary be
+
+The library was built under a 32 kB cap per dictionary, a figure inherited from
+a source comment attributing it to Brotli's LZ window. Brotli's window at
+quality 11 is 4 MB, so the cap was a third of a number that was itself
+mistaken. Because raising it costs storage and nothing else, this is the
+cheapest unexamined parameter in the design, and it is the largest unclaimed
+gain we have measured.
+
+Building each payload family's dictionary at twelve caps from 32 kB to 2,048 kB
+and measuring held-out documents against each gives a median improvement of
+**9.8 %** and a mean of **18.5 %** across 17 families. The spread matters more
+than the average: FHIR JSON improves 56.2 % and GeoJSON 2.6 %, and the knee —
+the smallest cap within one per cent of that family's best — ranges from 48 kB
+to 2,048 kB, a factor of 43. **A single global cap is therefore the wrong
+instrument at any value.**
+
+Two of our predictions were refuted. We expected the assembly order to matter
+and tried descending size, typical-document-last and typical-document-first
+against the shipped ascending round-robin; all three were worse. And we
+expected structured data to keep benefiting from a larger dictionary while
+prose flattened early. The opposite holds: plain text is the best earner per
+kilobyte, and the driver is **document size**, not structure — a family of 4 kB
+documents has more to gain than a family of 400 B documents whatever is inside
+them.
+
+A sizing *policy* outperforms a cap. Allocating `clamp(5 % of available
+training material, 32 kB, 256 kB)` buys a median 1.9 % for 1.99 MB of
+dictionaries, where reaching every family's measured best costs 18.86 MB. It
+also **beats greedy marginal allocation at equal storage**, which is not the
+expected result: greedy allocation is optimal when the marginal-return curves
+are convex, and these are not. Several families are flat for three successive
+caps and then drop, so greedy spends its budget on the families that improve
+soonest rather than on those that improve most.
+
+None of this is shipped. It is reported because the parameter was folklore, and
+because a reader deciding how to size their own library should have the curve
+rather than our cap.
 
 ---
 
@@ -538,10 +581,179 @@ with `DICTID` giving it the in-stream dictionary identity check brotli lacks,
 zlib is a live option for an embedded reader rather than a concession.
 
 All four dimensions, each measured with the others at their best: the
-dictionary 67.5 %, the structure layer 18.3 % alone and 6.7 % on top of a
-dictionary, the codec 1.0 %, the alphabet 3.0 %. They are not additive.
+dictionary 67.5 %, the structure layer 35.9 % alone and 18.3 % on top of a
+dictionary — 8.3 % once a codec that actually decodes pays for the shape
+stream — the codec 1.0 %, the alphabet 3.0 %. They are not additive.
 
-## 8. Threats to validity
+An earlier version of this table read "18.3 % alone and 6.7 % on top of a
+dictionary". Both labels were wrong. 18.3 % is E10's figure for the structure
+layer **on top of** a dictionary, which E12's crossed design independently
+measured at 18.1 %; the figure without a dictionary is 35.9 %. The 6.7 % has no
+measured source anywhere in the experiments and should never have been
+published. It is recorded here rather than quietly removed, because a
+mislabelled summary row that contradicted its own experiment's cells is the
+same failure mode as §7.5 and reached further.
+
+### 7.7 A shortlist asks containment, not similarity
+
+Automatic profile selection requires a cheap pre-filter: scoring 81 — or 1,000
+— dictionaries by running the codec with each is not available at packing time,
+so each profile carries a signature of key names and frequent words, and only a
+shortlist is measured for real.
+
+The mechanism was inert, and repairing the obvious fault did not revive it. The
+shipped index carried no signatures at all, so the shortlist was always empty.
+Rebuilding them exposed a second fault in the *scorer*. Signatures are now read
+off the dictionaries themselves — a Brotli raw dictionary is the concatenated
+training bytes — which changes the size of the sets being compared from one
+document's key names to roughly fifty documents'. Jaccard similarity is defined
+on that ratio,
+
+    J(a, b) = |a ∩ b| / (|a| + |b| − |a ∩ b|),
+
+so with |b| ≫ |a| the denominator is dominated by the dictionary's breadth and
+**set size decides the ranking rather than the match**. A dictionary is
+penalised for knowing more than the single document in hand. Containment asks
+the question a shortlist actually asks:
+
+    C(doc, profile) = |doc ∩ profile| / |doc|.
+
+Ground truth here is measured rather than judged: for each document, Brotli is
+run with all 81 catalogue dictionaries and the smallest output defines the right
+answer. Over 22 documents, recall at a shortlist of 16 is **86 % for
+containment against 45 % for Jaccard**, and containment produces no empty
+shortlist where Jaccard produces seven.
+
+The lesson generalises past this system. A similarity measure between a query
+and a *corpus summary* is not the same object as a similarity measure between
+two documents, and substituting one for the other fails quietly — the shortlist
+is merely empty, which reads as "the feature does not work" rather than as a
+wrong formula.
+
+---
+
+## 8. Confidentiality under a zero-growth constraint
+
+A QR code is readable by anyone holding a phone, so every self-contained
+payload type described above is plaintext to a bystander. Carrying prescription
+or credential data therefore requires encryption, under a constraint the
+channel imposes rather than invites: **the payload must not grow**, because a
+symbol that no longer fits one QR code has lost the property the entire design
+exists to provide.
+
+### 8.1 What the constraint excludes
+
+Zero expansion admits only a cipher that is a permutation of the message space.
+Over a variable-length message that means a wide-block tweakable
+pseudorandom permutation; an authentication tag, a transmitted nonce and a
+wrapped key each cost bytes, and there is no fourth option.
+
+This excludes RSA, and not marginally. An RSA ciphertext is the size of the
+modulus whatever the input; OAEP padding costs 2·hashlen + 2 = 66 bytes before
+anything else; and RSA-4096, the only modulus large enough to hold a median
+payload directly, caps the message at 446 bytes, below our median of 504. For
+real payloads RSA means hybrid encryption and a 256-byte wrapped key, 56 % of
+the median. X25519 with ChaCha20-Poly1305 costs 60 bytes, password-derived
+AES-GCM 44 bytes, and a length-preserving symmetric construction zero.
+
+### 8.2 The construction
+
+We specify `hZqr-E1` as two layers, each with one responsibility:
+
+    write:  M = Feistel(K_code, P)    then   C = M ⊕ pad
+    read:   P = Feistel⁻¹(K_code, C ⊕ pad)
+
+The outer layer is a one-time pad as long as the payload, distributed with the
+profile's key. A pad used once is information-theoretically secure and
+length-preserving. The inner layer is a four-round unbalanced Feistel network
+keyed by a user-supplied code, with HMAC-SHA256 as the round function.
+
+The choice of primitive is dictated by portability rather than preference.
+HMAC-SHA256 is the only keyed primitive present in Python's standard library,
+Node's `node:crypto`, Android's `javax.crypto.Mac` and a short portable C++
+file. Python has no AES, which excludes HCTR2 and EME2 — both of which
+additionally require GF(2¹²⁸) arithmetic — and the NIST FF1/FF3 constructions.
+Selecting the primitive on the weakest implementation is what keeps four
+implementations in byte-for-byte agreement, and a disagreement in this layer
+does not raise an exception: it decrypts to garbage and presents as a wrong
+password. Four rounds rather than three because Luby–Rackoff yields a *strong*
+pseudorandom permutation, secure under chosen ciphertext, only at four, and a
+printed symbol can be photographed and modified at leisure.
+
+### 8.3 Why the inner layer is not redundant
+
+A one-time pad is optimally secure and perfectly **malleable**: flipping a
+ciphertext bit flips exactly the corresponding plaintext bit. An adversary who
+cannot read a prescription can still alter a dose. Measured over 293 catalogue
+documents compressed with a matching dictionary:
+
+| adversary action | pad alone | permutation | both |
+|---|--:|--:|--:|
+| flip one chosen bit | **90/293 accepted** | 0/293 | **0/293** |
+| flip eight chosen bits | 0/293 | 0/293 | 0/293 |
+| reuse one key across two codes | reveals P₁ ⊕ P₂ | no | no |
+
+"Accepted" means the modified payload still decompressed and was therefore
+taken by a reader. The permutation eliminates the single-bit case because any
+change randomises the entire plaintext, which the plaintext's own redundancy
+then rejects: 0 of 40,000 random byte strings survived decompression, bounding
+that redundancy at ≥ 16.9 bits. The composition also degrades gracefully under
+the operator's worst plausible error, pad reuse, where a bare pad surrenders
+P₁ ⊕ P₂ and the composition does not.
+
+### 8.4 Security, stated as three cases
+
+| the adversary holds | work to recover the plaintext |
+|---|---|
+| neither the code nor the pad | **information-theoretically impossible** |
+| the 50-bit code, not the pad | **information-theoretically impossible** |
+| the pad, not the code | 2⁵⁰ scrypt evaluations |
+
+The first two are not computational claims. For a 504-byte payload there are
+2⁴⁰³² candidate pads, of which approximately 2⁴⁰¹⁵ decrypt the observed
+ciphertext to a byte string that decompresses; unbounded computation yields
+astronomically many equally consistent plaintexts and no means of
+discrimination. Holding the code without the pad gains nothing at all, which is
+worth stating as a design property: the pad carries the entire secrecy, and the
+code exists solely to resist the party that *has* the pad.
+
+The third case is the only computation, and its cost is dominated by the key
+derivation — measured at 120 ms per scrypt evaluation at N = 2¹⁵, r = 8, which
+is 681 times the cost of the Feistel inversion. Assuming memory-bandwidth-bound
+scrypt at 8,736 evaluations per second on a 3.35 TB/s part, a 50-bit code
+requires 2,042 GPU-years, two years on a thousand GPUs and 7.5 days on a
+hundred thousand. Raising the code to 64 bits multiplies that by 16,384 at no
+cost in bytes or latency, whereas raising scrypt to N = 2¹⁷ multiplies it by
+four and quadruples a mobile client's memory requirement. **Entropy is the
+cheap parameter; key-derivation cost is not.**
+
+### 8.5 What zero growth cannot provide
+
+The construction supplies confidentiality and tamper diffusion. It supplies
+**no issuer authentication whatever**: any party holding the key can produce a
+symbol that decodes correctly, and a verifier cannot distinguish it from a
+genuine one. This is a consequence of the constraint, not an oversight — a
+signature is incompressible evidence and must be transmitted.
+
+A clinical suite therefore pays for what it needs: RSA-2048-OAEP wrapping an
+AES-256-GCM key together with an **RSA-PSS-2048 signature**, 544 bytes, which
+reduces the largest document a single QR code can carry from 2,929 to 2,385
+bytes. RSA is a requirement in that suite rather than a preference, because
+SITHS cards and eIDAS qualified certificates are what a deployed chain can
+verify; Ed25519 would save 192 bytes and verify against neither. A
+signature-only variant costs 260 bytes and merits separate consideration,
+since a prescription that must be *provably issued* but whose contents are not
+secret from the holder of the paper does not require the remaining 284.
+
+Distributing a key also has a privacy cost that caching reduces but does not
+remove: a decoder fetches a key once and reads offline thereafter, so the
+issuing server observes the first use of a profile and not every scan — still
+more than the other self-contained types disclose, and a property that belongs
+in the user-facing comparison rather than in a footnote.
+
+---
+
+## 9. Threats to validity
 
 The corpus is not a sample of what is placed behind QR codes; it is a sample of
 what is freely available, and it is dominated by FHIR and XML because those are
@@ -568,7 +780,7 @@ this scale, and was not at the 1,000-profile scale it replaced.
 
 ---
 
-## 9. Governance
+## 10. Governance
 
 A printed symbol must remain decodable for as long as the artefact it is
 printed on survives. Three properties follow and are not negotiable.
@@ -588,15 +800,19 @@ forever by everyone.
 
 ---
 
-## 10. Conclusion
+## 11. Conclusion
 
 Compression for constrained symbolic channels is dominated by the dictionary,
-and the dictionary is dominated by how it is chosen. That is the engineering
-result. The methodological one is that we were wrong three times in the same
-direction, and each time the error was a measurement that flattered the layer
-under test: a structure layer measured without the dictionary it would compete
-with, a corpus measured without deduplication, a transform measured with a
-proxy that never paid for what a decoder must send. Selecting by measured
+and the dictionary is dominated by how it is chosen — and, we now find, by how
+large it is allowed to be. That is the engineering result. The methodological
+one is that we were wrong four times, three of them in the same direction, and
+each time the error was a measurement that flattered the layer under test: a
+structure layer measured without the dictionary it would compete with, a corpus
+measured without deduplication, a transform measured with a proxy that never
+paid for what a decoder must send. The fourth was different in kind and
+travelled further: a summary table that mislabelled which of its own
+measurements was which, and a figure in it with no measured source at all,
+reproduced from the paper onto the project's public pages. Selecting by measured
 saving on held-out data outperforms selecting by document type even on the
 types the names were chosen for, and the deployed health-QR designs — which
 select no dictionary at all — leave a factor of three to four unclaimed.
@@ -616,12 +832,23 @@ error that only appears when the dimensions are crossed rather than measured
 one at a time, and it is why this paper reports a factorial rather than a list
 of improvements.
 
+Two results arrived after the factorial and point in opposite directions about
+how much is left. The dictionary size cap was never measured, only inherited
+from a mistaken comment, and measuring it returns a median 9.8 % for storage
+alone — so the dominant layer was not even being operated at its own optimum.
+Against that, confidentiality turns out to be available at exactly zero
+expansion, while issuer authentication is provably not: a signature is
+incompressible evidence, and a channel this narrow cannot carry one for free.
+For a printed clinical artefact that is the binding limitation, and it is
+arithmetic rather than engineering.
+
 ---
 
 ## Availability
 
 Implementation, corpora manifests, every measurement script and the per-document
-results for each experiment are in the project repository under [`research/`](https://github.com/hugowikstrom/hzqr/tree/master/research).
+results for each experiment are in the project repository under [`research/`](https://github.com/hugowikstrom/hzqr/tree/master/research),
+E01 through E17.
 Each experiment directory states the claim tested, the method, the provenance of
 its corpus, the results, **what the experiment does not show**, and the commands
 that reproduce it.

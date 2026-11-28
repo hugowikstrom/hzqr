@@ -1,0 +1,62 @@
+{
+  "format": "hzqr-profile-2",
+  "id": 311,
+  "idText": "00000311",
+  "family": "web-markdown-doc",
+  "range": "permanent",
+  "codec": "B",
+  "transform": "none",
+  "dict": "3a1cc150292587ee3d737503300c228172f05fef6ecf52610a67fd615ebd8d2b",
+  "schema": null,
+  "jsCodec": null,
+  "bundleBytes": 32768,
+  "measured": {
+    "dictBytes": 32768,
+    "servesKinds": [
+      "web-markdown-doc",
+      "web-openapi-yaml"
+    ],
+    "trainingKinds": {
+      "web-markdown-doc": 8
+    }
+  },
+  "provenance": {
+    "mintedFrom": "O7BLSU",
+    "slot": 55,
+    "v1Type": "d055-web-markdown-doc",
+    "generated": "2026-11-27",
+    "note": "re-wrapped from the v1 catalogue; dictionary bytes unchanged"
+  },
+  "supersedes": null,
+  "supersededBy": null,
+  "sig": {
+    "keys": [],
+    "words": [
+      "and",
+      "are",
+      "can",
+      "container",
+      "containers",
+      "docs",
+      "for",
+      "from",
+      "grace",
+      "hook",
+      "init",
+      "kubelet",
+      "lifecycle",
+      "period",
+      "pod",
+      "pods",
+      "sidecar",
+      "stop",
+      "termination",
+      "that",
+      "the",
+      "this",
+      "with",
+      "you"
+    ]
+  },
+  "created": "2026-11-27"
+}

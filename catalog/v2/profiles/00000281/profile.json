@@ -1,0 +1,61 @@
+{
+  "format": "hzqr-profile-2",
+  "id": 281,
+  "idText": "00000281",
+  "family": "web-plain-text",
+  "range": "permanent",
+  "codec": "B",
+  "transform": "none",
+  "dict": "1418762b5b1e4d2b8d8f3074d5bfe811b24e6870cbe61097d82b2c4a091a6daa",
+  "schema": null,
+  "jsCodec": null,
+  "bundleBytes": 32768,
+  "measured": {
+    "dictBytes": 32768,
+    "servesKinds": [
+      "web-plain-text"
+    ],
+    "trainingKinds": {
+      "web-plain-text": 3
+    }
+  },
+  "provenance": {
+    "mintedFrom": "LJT4RN",
+    "slot": 25,
+    "v1Type": "d025-web-plain-text",
+    "generated": "2026-11-27",
+    "note": "re-wrapped from the v1 catalogue; dictionary bytes unchanged"
+  },
+  "supersedes": null,
+  "supersededBy": null,
+  "sig": {
+    "keys": [],
+    "words": [
+      "ack",
+      "acknowledgement",
+      "and",
+      "code",
+      "document",
+      "for",
+      "gcks",
+      "group",
+      "groupkey",
+      "http",
+      "ietf",
+      "kek",
+      "key",
+      "message",
+      "not",
+      "policy",
+      "push",
+      "rekey",
+      "rfc",
+      "section",
+      "status",
+      "that",
+      "the",
+      "this"
+    ]
+  },
+  "created": "2026-11-27"
+}

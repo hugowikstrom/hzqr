@@ -133,17 +133,31 @@ packades med, och en kod som trycks i dag går fortfarande att avkoda om tio år
 
 ## De fyra payloadtyperna
 
-| Typ | Koden bär | Kräver | Vem ser ditt innehåll |
+| Typ | Koden bär | Kräver | Vem kan läsa den ur koden | Vem får veta att du skannat |
 |---|---|---|---|
-| **Standard** | texten rakt av | vilken skanner som helst | ingen |
-| **Packad** | komprimerat data, självbärande | en hzQR-avkodare | ingen |
-| **Profil** | profil-id + komprimerat data | avkodaren plus den profilen | ingen |
-| **Länk** | en kort adress | uppkoppling + servern | **servern har det och ser varje skanning** |
+| **Standard** | texten rakt av | vilken skanner som helst | **vem som helst** | ingen |
+| **Packad** | komprimerat data, självbärande | en hzQR-avkodare | **vem som helst med en avkodare** | ingen |
+| **Profil** | profil-id + komprimerat data | avkodaren plus den profilen | **vem som helst med avkodaren och profilen** | ingen |
+| **Länk** | en kort adress | uppkoppling + servern | servern, och den den berättar för | **servern, varje skanning** |
 
-Sista kolumnen är den folk hoppar över. Tre av de fyra typerna är
-självbärande: innehållet lämnar aldrig koden. Länktypen är en pekare, och den
-som driver servern har ditt innehåll i klartext. Den köper obegränsad storlek
-och en liten kod; den kostar integritet och varaktighet.
+De två sista kolumnerna är de folk hoppar över, och de svarar på olika frågor.
+Tre av de fyra typerna är självbärande, så innehållet lämnar aldrig koden och
+ingen får veta att du skannat den — **men självbärande betyder inte privat.**
+Komprimering är inte kryptering. Den som skannar en packad kod och kör en
+avkodare läser allt, och en profilkod kräver bara profilen, som är publicerad.
+Ska innehållet inte kunna läsas av den som fotograferar symbolen, så ger ingen
+av dessa fyra typer det.
+
+Länktypen är en pekare, och den som driver servern har ditt innehåll i
+klartext. Den köper obegränsad storlek och en liten kod; den kostar integritet
+och varaktighet.
+
+**Kryptering är designad men inte levererad.** Chiffret är byggt och testat i
+två implementationer — det krypterar utan att göra payloaden en enda byte
+längre, vilket är hela svårigheten — men ingenting bär det än. När det gör det
+skyddar det innehållet och bevisar fortfarande inte *vem som skrivit* en kod;
+det kräver en signatur, och en signatur kan inte vara gratis. Resonemanget och
+mätningarna finns under [vad vi mätte](/results).
 
 **Bara profiltypen kräver JSON**, för bara den har ett schema att uppfylla.
 Standard, Packad och Länk tar vad du än ger dem — en iCalendar-fil, en CSV, ett

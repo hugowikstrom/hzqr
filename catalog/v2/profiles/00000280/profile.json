@@ -1,0 +1,64 @@
+{
+  "format": "hzqr-profile-2",
+  "id": 280,
+  "idText": "00000280",
+  "family": "web-ical",
+  "range": "permanent",
+  "codec": "B",
+  "transform": "none",
+  "dict": "8cebd53629d69bc4b5db9cc9915370c71e094e1b855331eb046e68d72c19870b",
+  "schema": null,
+  "jsCodec": null,
+  "bundleBytes": 32768,
+  "measured": {
+    "dictBytes": 32768,
+    "servesKinds": [
+      "web-ical"
+    ],
+    "trainingKinds": {
+      "web-ical": 103
+    }
+  },
+  "provenance": {
+    "mintedFrom": "E6GN5U",
+    "slot": 24,
+    "v1Type": "d024-web-ical",
+    "generated": "2026-11-27",
+    "note": "re-wrapped from the v1 catalogue; dictionary bytes unchanged"
+  },
+  "supersedes": null,
+  "supersededBy": null,
+  "sig": {
+    "keys": [
+      "(UTC-03:00) Brasília",
+      "Pacific Standard Time"
+    ],
+    "words": [
+      "0100",
+      "0200",
+      "1su",
+      "begin",
+      "byday",
+      "bymonth",
+      "daylight",
+      "dtstart",
+      "end",
+      "europe",
+      "freq",
+      "rrule",
+      "standard",
+      "summary",
+      "tzid",
+      "tzname",
+      "tzoffsetfrom",
+      "tzoffsetto",
+      "uid",
+      "value",
+      "vcalendar",
+      "vevent",
+      "vtimezone",
+      "yearly"
+    ]
+  },
+  "created": "2026-11-27"
+}

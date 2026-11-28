@@ -1,0 +1,61 @@
+{
+  "format": "hzqr-profile-2",
+  "id": 283,
+  "idText": "00000283",
+  "family": "web-svg",
+  "range": "permanent",
+  "codec": "B",
+  "transform": "none",
+  "dict": "5eb3ae1080202e95dcc6f5d62494d08b1ee499cead9077f342f69e67307e60d4",
+  "schema": null,
+  "jsCodec": null,
+  "bundleBytes": 32768,
+  "measured": {
+    "dictBytes": 32768,
+    "servesKinds": [
+      "web-svg"
+    ],
+    "trainingKinds": {
+      "web-svg": 214
+    }
+  },
+  "provenance": {
+    "mintedFrom": "VULACA",
+    "slot": 27,
+    "v1Type": "d027-web-svg",
+    "generated": "2026-11-27",
+    "note": "re-wrapped from the v1 catalogue; dictionary bytes unchanged"
+  },
+  "supersedes": null,
+  "supersededBy": null,
+  "sig": {
+    "keys": [],
+    "words": [
+      "004",
+      "006",
+      "067",
+      "083",
+      "111",
+      "117",
+      "138",
+      "2000",
+      "315",
+      "316",
+      "398",
+      "636",
+      "751",
+      "938",
+      "http",
+      "img",
+      "org",
+      "path",
+      "role",
+      "svg",
+      "title",
+      "viewbox",
+      "www",
+      "xmlns"
+    ]
+  },
+  "created": "2026-11-27"
+}

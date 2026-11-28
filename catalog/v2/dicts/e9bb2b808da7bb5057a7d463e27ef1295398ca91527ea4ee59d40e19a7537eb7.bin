@@ -1,0 +1,696 @@
+---
+title: Containers
+weight: 40
+description: Technology for packaging an application along with its runtime dependencies.
+reviewers:
+- erictune
+- thockin
+content_type: concept
+card:
+  name: concepts
+  weight: 50
+---
+
+<!-- overview -->
+
+This page will discuss containers and container images, as well as their use in operations and solution development.
+
+The word _container_ is an overloaded term. Whenever you use the word, check whether your audience uses the same definition.
+
+Each container that you run is repeatable; the standardization from having
+dependencies included means that you get the same behavior wherever you
+run it.
+
+Containers decouple applications from the underlying host infrastructure.
+This makes deployment easier in different cloud or OS environments.
+
+Each {{< glossary_tooltip text="node" term_id="node" >}} in a Kubernetes
+cluster runs the containers that form the
+[Pods](/docs/concepts/workloads/pods/) assigned to that node.
+Containers in a Pod are co-located and co-scheduled to run on the same node.
+
+
+<!-- body -->
+
+## Container images
+A [container image](/docs/concepts/containers/images/) is a ready-to-run
+software package containing everything needed to run an application:
+the code and any runtime it requires, application and system libraries,
+and default values for any essential settings.
+
+Containers are intended to be stateless and
+[immutable](https://glossary.cncf.io/immutable-infrastructure/):
+you should not change
+the code of a container that is already running. If you have a containerized
+application and want to make changes, the correct process is to build a new
+image that includes the change, then recreate the container to start from the
+updated image.
+
+## Container runtimes
+
+{{< glossary_definition term_id="container-runtime" length="all" >}}
+
+Usually, you can allow your cluster to pick the default container runtime
+for a Pod. If you need to use more than one container runtime in your cluster,
+you can specify the [RuntimeClass](/docs/concepts/containers/runtime-class/)
+for a Pod to make sure that Kubernetes runs those containers using a
+particular container runtime.
+
+You can also use RuntimeClass to run different Pods with the same container
+runtime but with different settings.
+
+---
+title: "Scheduling, Preemption and Eviction"
+weight: 95
+content_type: concept
+no_list: true
+---
+
+In Kubernetes, scheduling refers to making sure that {{<glossary_tooltip text="Pods" term_id="pod">}}
+are matched to {{<glossary_tooltip text="Nodes" term_id="node">}} so that the
+{{<glossary_tooltip text="kubelet" term_id="kubelet">}} can run them. Preemption
+is the process of terminating Pods with lower {{<glossary_tooltip text="Priority" term_id="pod-priority">}}
+so that Pods with higher Priority can schedule on Nodes. Eviction is the process
+of terminating one or more Pods on Nodes.
+
+## Scheduling
+
+* [Kubernetes Scheduler](/docs/concepts/scheduling-eviction/kube-scheduler/)
+* [Running Multiple Schedulers](/docs/concepts/scheduling-eviction/running-multiple-schedulers/)
+* [Assigning Pods to Nodes](/docs/concepts/scheduling-eviction/assign-pod-node/)
+* [Pod Overhead](/docs/concepts/scheduling-eviction/pod-overhead/)
+* [Pod Topology Spread Constraints](/docs/concepts/scheduling-eviction/topology-spread-constraints/)
+* [Taints and Tolerations](/docs/concepts/scheduling-eviction/taint-and-toleration/)
+* [Scheduling Framework](/docs/concepts/scheduling-eviction/scheduling-framework)
+* [Scheduler Performance Tuning](/docs/concepts/scheduling-eviction/scheduler-perf-tuning/)
+* [Resource Bin Packing for Extended Resources](/docs/concepts/scheduling-eviction/resource-bin-packing/)
+* [Pod Scheduling Readiness](/docs/concepts/scheduling-eviction/pod-scheduling-readiness/)
+* [PodGroup Scheduling](/docs/concepts/scheduling-eviction/podgroup-scheduling/)
+* [Gang Scheduling](/docs/concepts/scheduling-eviction/gang-scheduling/)
+* [Topology-aware Scheduling](/docs/concepts/scheduling-eviction/topology-aware-scheduling/)
+* [Workload-aware preemption](/docs/concepts/scheduling-eviction/workload-aware-preemption/)
+* [Descheduler](https://github.com/kubernetes-sigs/descheduler#descheduler-for-kubernetes)
+* [Node Declared Features](/docs/concepts/scheduling-eviction/node-declared-features/)
+
+## Pod Disruption
+
+{{<glossary_definition term_id="pod-disruption" length="all">}}
+
+* [Pod Priority and Preemption](/docs/concepts/scheduling-eviction/pod-priority-preemption/)
+* [Node-pressure Eviction](/docs/concepts/scheduling-eviction/node-pressure-eviction/)
+* [API-initiated Eviction](/docs/concepts/scheduling-eviction/api-eviction/)
+
+---
+title: Kubernetes API Aggregation Layer
+reviewers:
+- lavalamp
+- cheftako
+- chenopis
+content_type: concept
+weight: 20
+---
+
+<!-- overview -->
+
+The aggregation layer allows Kubernetes to be extended with additional APIs, beyond what is
+offered by the core Kubernetes APIs.
+The additional APIs can either be ready-made solutions such as a
+[metrics server](https://github.com/kubernetes-sigs/metrics-server), or APIs that you develop yourself.
+
+The aggregation layer is different from
+[Custom Resource Definitions](/docs/concepts/extend-kubernetes/api-extension/custom-resources/),
+which are a way to make the {{< glossary_tooltip term_id="kube-apiserver" text="kube-apiserver" >}}
+recognise new kinds of object.
+
+<!-- body -->
+
+## Aggregation layer
+
+The aggregation layer runs in-process with the kube-apiserver. Until an extension resource is
+registered, the aggregation layer will do nothing. To register an API, you add an _APIService_
+object, which "claims" the URL path in the Kubernetes API. At that point, the aggregation layer
+will proxy anything sent to that API path (e.g. `/apis/myextension.mycompany.io/v1/…`) to the
+registered APIService.
+
+The most common way to implement the APIService is to run an *extension API server* in Pod(s) that
+run in your cluster. If you're using the extension API server to manage resources in your cluster,
+the extension API server (also written as "extension-apiserver") is typically paired with one or
+more {{< glossary_tooltip text="controllers" term_id="controller" >}}. The apiserver-builder
+library provides a skeleton for both extension API servers and the associated controller(s).
+
+### Response latency
+
+Extension API servers should have low latency networking to and from the kube-apiserver.
+Discovery requests are required to round-trip from the kube-apiserver in five seconds or less.
+
+If your extension API server cannot achieve that latency requirement, consider making changes that
+let you meet it.
+
+## {{% heading "whatsnext" %}}
+
+* To get the aggregator working in your environment, [configure the aggregation layer](/docs/tasks/extend-kubernetes/configure-aggregation-layer/).
+* Then, [setup an extension api-server](/docs/tasks/extend-kubernetes/setup-extension-api-server/) to work with the aggregation layer.
+* Read about [APIService](/docs/reference/kubernetes-api/cluster-resources/api-service-v1/) in the API reference
+* Learn about [Declarative Validation Concepts](/docs/reference/using-api/declarative-validation/),
+  an internal mechanism for defining validation rules that in the future will help support validation for extension API server development.
+
+Alternatively: learn how to extend the Kubernetes API using
+[Custom Resource Definitions](/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/).
+
+---
+title: Kubernetes Self-Healing  
+content_type: concept  
+weight: 50  
+feature:
+  title: Self-healing
+  anchor: Automated recovery from damage
+  description: >
+    Kubernetes restarts containers that crash, replaces entire Pods where needed,
+    reattaches storage in response to wider failures, and can integrate with
+    node autoscalers to self-heal even at the node level.
+---
+<!-- overview -->
+
+Kubernetes is designed with self-healing capabilities that help maintain the health and availability of workloads. 
+It automatically replaces failed containers, reschedules workloads when nodes become unavailable, and ensures that the desired state of the system is maintained.
+
+<!-- body -->
+
+## Self-Healing capabilities {#self-healing-capabilities} 
+
+- **Container-level restarts:** If a container inside a Pod fails, Kubernetes restarts it based on the [`restartPolicy`](/docs/concepts/workloads/pods/pod-lifecycle/#restart-policy).
+
+- **Replica replacement:** If a Pod in a [Deployment](/docs/concepts/workloads/controllers/deployment/) or [StatefulSet](/docs/concepts/workloads/controllers/statefulset/) fails, Kubernetes creates a replacement Pod to maintain the specified number of replicas.
+  If a Pod that is part of a [DaemonSet](/docs/concepts/workloads/controllers/daemonset/) fails, the control plane
+  creates a replacement Pod to run on the same node.
+  
+- **Persistent storage recovery:** If a node is running a Pod with a PersistentVolume (PV) attached, and the node fails, Kubernetes can reattach the volume to a new Pod on a different node.
+
+- **Load balancing for Services:** If a Pod behind a [Service](/docs/concepts/services-networking/service/) fails, Kubernetes automatically removes it from the Service's endpoints to route traffic only to healthy Pods.
+
+Here are some of the key components that provide Kubernetes self-healing:
+
+- **[kubelet](/docs/concepts/architecture/#kubelet):** Ensures that containers are running, and restarts those that fail.
+
+- **Deployment (via ReplicaSet), ReplicaSet, StatefulSet and DaemonSet controllers:** Maintain the desired number of Pod replicas.
+
+- **PersistentVolume controller:** Manages volume attachment and detachment for stateful workloads.
+
+## Considerations {#considerations} 
+
+- **Storage Failures:** If a persistent volume becomes unavailable, recovery steps may be required.
+
+- **Application Errors:** Kubernetes can restart containers, but underlying application issues must be addressed separately.
+
+## {{% heading "whatsnext" %}} 
+
+- Read more about [Pods](/docs/concepts/workloads/pods/)
+- Learn about [Kubernetes Controllers](/docs/concepts/architecture/controller/)
+- Explore [PersistentVolumes](/docs/concepts/storage/persistent-volumes/)
+- Read about [node autoscaling](/docs/concepts/cluster-administration/node-autoscaling/). Node autoscaling
+  also provides automatic healing if or when nodes fail in your cluster.
+
+---
+title: Container Runtime Interface (CRI)
+content_type: concept
+weight: 60
+---
+
+<!-- overview -->
+
+The CRI is a plugin interface which enables the kubelet to use a wide variety of
+container runtimes, without having a need to recompile the cluster components.
+
+You need a working
+{{<glossary_tooltip text="container runtime" term_id="container-runtime">}} on
+each Node in your cluster, so that the
+{{< glossary_tooltip text="kubelet" term_id="kubelet" >}} can launch
+{{< glossary_tooltip text="Pods" term_id="pod" >}} and their containers.
+
+{{< glossary_definition prepend="The Container Runtime Interface (CRI) is" term_id="cri" length="all" >}}
+
+<!-- body -->
+
+## The API {#api}
+
+{{< feature-state for_k8s_version="v1.23" state="stable" >}}
+
+The kubelet acts as a client when connecting to the container runtime via gRPC.
+The runtime and image service endpoints have to be available in the container
+runtime, which can be configured separately within the kubelet by using the
+`--container-runtime-endpoint`
+[command line flag](/docs/reference/command-line-tools-reference/kubelet/).
+
+For Kubernetes v1.26 and later, the kubelet requires that the container runtime
+supports the `v1` CRI API. If a container runtime does not support the `v1` API,
+the kubelet will not register the node.
+
+## Upgrading
+
+When upgrading the Kubernetes version on a node, the kubelet restarts. If the
+container runtime does not support the `v1` CRI API, the kubelet will fail to
+register and report an error. If a gRPC re-dial is required because the container
+runtime has been upgraded, the runtime must support the `v1` CRI API for the
+connection to succeed. This might require a restart of the kubelet after the
+container runtime is correctly configured.
+
+## List streaming {#list-streaming}
+
+{{< feature-state feature_gate_name="CRIListStreaming" >}}
+
+The standard CRI list RPCs (`ListContainers`, `ListPodSandbox`, `ListImages`) return
+all results in a single unary response. On nodes with a large number of containers
+(for example, more than roughly 10,000 including both running and stopped), these
+responses can exceed gRPC's default 16 MiB message size limit, causing the kubelet
+to fail when reconciling state with the container runtime.
+
+With the `CRIListStreaming` feature gate enabled, the kubelet uses server-side
+streaming RPCs (such as `StreamContainers`, `StreamPodSandboxes`,
+`StreamImages`) that allow the container runtime to divide results across
+multiple response messages, bypassing the per-message size limit. This is
+particularly useful for:
+
+- High container churn environments (CI/CD systems)
+- Large-scale batch processing workloads
+
+If the container runtime does not support streaming RPCs, the kubelet
+automatically falls back to the standard unary RPCs for backward
+compatibility.
+
+## {{% heading "whatsnext" %}}
+
+- Learn more about the CRI [protocol definition](https://github.com/kubernetes/cri-api/blob/v0.33.1/pkg/apis/runtime/v1/api.proto)
+
+---
+reviewers:
+- lavalamp
+title: Kubernetes Components
+content_type: concept
+description: >
+  An overview of the key components that make up a Kubernetes cluster.
+weight: 10
+theme_lock: light
+card:
+  title: Components of a cluster
+  name: concepts
+  weight: 20
+---
+
+<!-- overview -->
+
+This page provides a high-level overview of the essential components that make up a Kubernetes cluster.
+
+{{< figure src="/images/docs/components-of-kubernetes.svg" alt="Components of Kubernetes" caption="The components of a Kubernetes cluster" class="diagram-large" clicktozoom="true" >}}
+
+<!-- body -->
+
+## Core Components
+
+A Kubernetes cluster consists of a control plane and one or more worker nodes.
+Here's a brief overview of the main components:
+
+### Control Plane Components
+
+Manage the overall state of the cluster:
+
+[kube-apiserver](/docs/concepts/architecture/#kube-apiserver)
+: The core component server that exposes the Kubernetes HTTP API.
+
+[etcd](/docs/concepts/architecture/#etcd)
+: Consistent and highly-available key value store for all API server data.
+
+[kube-scheduler](/docs/concepts/architecture/#kube-scheduler)
+: Looks for Pods not yet bound to a node, and assigns each Pod to a suitable node.
+
+[kube-controller-manager](/docs/concepts/architecture/#kube-controller-manager)
+: Runs {{< glossary_tooltip text="controllers" term_id="controller" >}} to implement Kubernetes API behavior.
+
+[cloud-controller-manager](/docs/concepts/architecture/#cloud-controller-manager) (optional)
+: Integrates with underlying cloud provider(s).
+
+### Node Components
+
+Run on every node, maintaining running pods and providing the Kubernetes runtime environment:
+
+[kubelet](/docs/concepts/architecture/#kubelet)
+: Ensures that Pods are running, including their containers.
+
+[kube-proxy](/docs/concepts/architecture/#kube-proxy) (optional)
+: Maintains network rules on nodes to implement {{< glossary_tooltip text="Services" term_id="service" >}}.
+
+[Container runtime](/docs/concepts/architecture/#container-runtime)
+: Software responsible for running containers. Read
+  [Container Runtimes](/docs/setup/production-environment/container-runtimes/) to learn more.
+
+{{% thirdparty-content single="true" %}}
+
+Your cluster may require additional software on each node; for example, you might also
+run [systemd](https://systemd.io/) on a Linux node to supervise local components.
+
+## Addons
+
+Addons extend the functionality of Kubernetes. A few important examples include:
+
+[DNS](/docs/concepts/architecture/#dns)
+: For cluster-wide DNS resolution.
+
+[Web UI](/docs/concepts/architecture/#web-ui-dashboard) (Dashboard)
+: For cluster management via a web interface.
+
+[Container Resource Monitoring](/docs/concepts/architecture/#container-resource-monitoring)
+: For collecting and storing container metrics.
+
+[Cluster-level Logging](/docs/concepts/architecture/#cluster-level-logging)
+: For saving container logs to a central log store.
+
+## Flexibility in Architecture
+
+Kubernetes allows for flexibility in how these components are deployed and managed.
+The architecture can be adapted to various needs, from small development environments
+to large-scale production deployments.
+
+For more detailed information about each component and various ways to configure your
+cluster architecture, see the [Cluster Architecture](/docs/concepts/architecture/) page.
+
+---
+title: "Static Pods"
+content_type: concept
+weight: 150
+---
+
+_Static Pods_ are managed directly by the kubelet daemon on a specific node,
+without the {{< glossary_tooltip text="API server" term_id="kube-apiserver" >}}
+observing them.
+Unlike Pods that are managed by the control plane (for example, a
+{{< glossary_tooltip text="Deployment" term_id="deployment" >}}),
+the kubelet watches each static Pod and restarts it if it fails.
+
+Static Pods are always bound to one {{< glossary_tooltip text="kubelet" term_id="kubelet" >}} on a specific node.
+
+The main use for static Pods is to run a self-hosted control plane: in other words,
+using the kubelet to supervise the individual
+[control plane components](/docs/concepts/overview/components/#control-plane-components).
+For example, [kubeadm](/docs/reference/setup-tools/kubeadm/) uses static Pods to run
+`kube-apiserver`, `kube-controller-manager`, `kube-scheduler`, and `etcd` on control plane nodes.
+
+{{< note >}}
+If your cluster runs control plane components as Pods, they are likely
+static Pods. You can recognize their mirror Pods in the `kube-system` namespace
+by the `kubernetes.io/config.mirror` annotation.
+{{< /note >}}
+
+## Mirror Pods {#mirror-pods}
+
+The kubelet automatically tries to create a
+{{< glossary_tooltip text="mirror Pod" term_id="mirror-pod" >}}
+on the Kubernetes API server for each static Pod.
+This means that the Pods running on a node are visible on the API server,
+but cannot be controlled from there.
+The Pod names will be suffixed with the node hostname with a leading hyphen.
+
+The kubelet propagates {{< glossary_tooltip text="labels" term_id="label" >}}
+from the static Pod to the mirror Pod. You can use those labels as normal via
+{{< glossary_tooltip text="selectors" term_id="selector" >}}.
+
+If you try to use `kubectl` to delete the mirror Pod from the API server,
+the kubelet _does not_ remove the static Pod. The kubelet will recreate
+the mirror Pod.
+
+## Limitations {#limitations}
+
+The spec of a static Pod cannot refer to other API objects,
+such as {{< glossary_tooltip text="ServiceAccount" term_id="service-account" >}},
+{{< glossary_tooltip text="ConfigMap" term_id="configmap" >}}, or
+{{< glossary_tooltip text="Secret" term_id="secret" >}}.
+
+Static Pods do not support [ephemeral containers](/docs/concepts/workloads/pods/ephemeral-containers/).
+
+## Static Pods vs DaemonSets {#static-pods-vs-daemonsets}
+
+<!-- Source: tasks/configure-pod-container/static-pod/ -->
+If you are running clustered Kubernetes and are using static Pods to run a Pod
+on every node, you should probably be using a
+{{< glossary_tooltip text="DaemonSet" term_id="daemonset" >}} instead.
+
+Static Pods are not managed by the control plane, so they cannot be rolled out,
+rolled back, or scaled using standard Kubernetes mechanisms. DaemonSets provide
+these capabilities and are the recommended approach for running node-level workloads.
+
+Static Pods are started by the kubelet before the API server is available, which
+makes them suitable for bootstrapping control plane components. DaemonSets require
+a running control plane.
+
+## {{% heading "whatsnext" %}}
+
+- Learn how to [create static Pods](/docs/tasks/configure-pod-container/static-pod/).
+- Learn about [Kubernetes components](/docs/concepts/overview/components/) and how the control plane uses static Pods.
+- Learn about [DaemonSets](/docs/concepts/workloads/controllers/daemonset/) as an alternative to static Pods.
+
+---
+title: "Workload Management"
+weight: 20
+simple_list: true
+---
+
+Kubernetes provides several built-in APIs for declarative management of your
+{{< glossary_tooltip text="workloads" term_id="workload" >}}
+and the components of those workloads.
+
+Ultimately, your applications run as containers inside
+{{< glossary_tooltip term_id="Pod" text="Pods" >}}; however, managing individual
+Pods would be a lot of effort. For example, if a Pod fails, you probably want to
+run a new Pod to replace it. Kubernetes can do that for you.
+
+You use the Kubernetes API to create a workload
+{{< glossary_tooltip text="object" term_id="object" >}} that represents a higher abstraction level
+than a Pod, and then the Kubernetes
+{{< glossary_tooltip text="control plane" term_id="control-plane" >}} automatically manages
+Pod objects on your behalf, based on the specification for the workload object you defined.
+
+The built-in APIs for managing workloads are:
+
+[Deployment](/docs/concepts/workloads/controllers/deployment/) (and, indirectly, [ReplicaSet](/docs/concepts/workloads/controllers/replicaset/)),
+the most common way to run an application on your cluster.
+Deployment is a good fit for managing a stateless application workload on your cluster, where
+any Pod in the Deployment is interchangeable and can be replaced if needed.
+(Deployments are a replacement for the legacy
+{{< glossary_tooltip text="ReplicationController" term_id="replication-controller" >}} API).
+
+A [StatefulSet](/docs/concepts/workloads/controllers/statefulset/) lets you
+manage one or more Pods – all running the same application code – where the Pods rely
+on having a distinct identity. This is different from a Deployment where the Pods are
+expected to be interchangeable.
+The most common use for a StatefulSet is to be able to make a link between its Pods and
+their persistent storage. For example, you can run a StatefulSet that associates each Pod
+with a [PersistentVolume](/docs/concepts/storage/persistent-volumes/). If one of the Pods
+in the StatefulSet fails, Kubernetes makes a replacement Pod that is connected to the
+same PersistentVolume.
+
+A [DaemonSet](/docs/concepts/workloads/controllers/daemonset/) defines Pods that provide
+facilities that are local to a specific {{< glossary_tooltip text="node" term_id="node" >}};
+for example, a driver that lets containers on that node access a storage system. You use a DaemonSet
+when the driver, or other node-level service, has to run on the node where it's useful.
+Each Pod in a DaemonSet performs a role similar to a system daemon on a classic Unix / POSIX
+server.
+A DaemonSet might be fundamental to the operation of your cluster,
+such as a plugin to let that node access
+[cluster networking](/docs/concepts/cluster-administration/networking/#how-to-implement-the-kubernetes-network-model),
+it might help you to manage the node,
+or it could provide less essential facilities that enhance the container platform you are running.
+You can run DaemonSets (and their pods) across every node in your cluster, or across just a subset (for example,
+only install the GPU accelerator driver on nodes that have a GPU installed).
+
+You can use a [Job](/docs/concepts/workloads/controllers/job/) and / or
+a [CronJob](/docs/concepts/workloads/controllers/cron-jobs/) to
+define tasks that run to completion and then stop. A Job represents a one-off task,
+whereas each CronJob repeats according to a schedule.
+
+Other topics in this section:
+<!-- relies on simple_list: true in the front matter -->
+
+---
+title: Cluster Administration
+reviewers:
+- davidopp
+- lavalamp
+weight: 100
+content_type: concept
+description: >
+  Lower-level detail relevant to creating or administering a Kubernetes cluster.
+no_list: true
+card:
+  name: setup
+  weight: 60
+  anchors:
+  - anchor: "#securing-a-cluster"
+    title: Securing a cluster
+---
+
+<!-- overview -->
+
+The cluster administration overview is for anyone creating or administering a Kubernetes cluster.
+It assumes some familiarity with core Kubernetes [concepts](/docs/concepts/).
+
+<!-- body -->
+
+## Planning a cluster
+
+See the guides in [Setup](/docs/setup/) for examples of how to plan, set up, and configure
+Kubernetes clusters. The solutions listed in this article are called *distros*.
+
+{{< note  >}}
+Not all distros are actively maintained. Choose distros which have been tested with a recent
+version of Kubernetes.
+{{< /note >}}
+
+Before choosing a guide, here are some considerations:
+
+- Do you want to try out Kubernetes on your computer, or do you want to build a high-availability,
+  multi-node cluster? Choose distros best suited for your needs.
+- Will you be using **a hosted Kubernetes cluster**, such as
+  [Google Kubernetes Engine](https://cloud.google.com/kubernetes-engine/), or **hosting your own cluster**?
+- Will your cluster be **on-premises**, or **in the cloud (IaaS)**? Kubernetes does not directly
+  support hybrid clusters. Instead, you can set up multiple clusters.
+- **If you are configuring Kubernetes on-premises**, consider which
+  [networking model](/docs/concepts/cluster-administration/networking/) fits best.
+- Will you be running Kubernetes on **"bare metal" hardware** or on **virtual machines (VMs)**?
+- Do you **want to run a cluster**, or do you expect to do **active development of Kubernetes project code**?
+  If the latter, choose an actively-developed distro. Some distros only use binary releases, but
+  offer a greater variety of choices.
+- Familiarize yourself with the [components](/docs/concepts/overview/components/) needed to run a cluster.
+
+## Managing a cluster
+
+* Learn how to [manage nodes](/docs/concepts/architecture/nodes/).
+  * Read about [Node autoscaling](/docs/concepts/cluster-administration/node-autoscaling/).
+
+* Learn how to set up and manage the [resource quota](/docs/concepts/policy/resource-quotas/) for shared clusters.
+
+## Securing a cluster
+
+* [Generate Certificates](/docs/tasks/administer-cluster/certificates/) describes the steps to
+  generate certificates using different tool chains.
+
+* [Kubernetes Container Environment](/docs/concepts/containers/container-environment/) describes
+  the environment for Kubelet managed containers on a Kubernetes node.
+
+* [Controlling Access to the Kubernetes API](/docs/concepts/security/controlling-access) describes
+  how Kubernetes implements access control for its own API.
+
+* [Authenticating](/docs/reference/access-authn-authz/authentication/) explains authentication in
+  Kubernetes, including the various authentication options.
+
+* [Authorization](/docs/reference/access-authn-authz/authorization/) is separate from
+  authentication, and controls how HTTP calls are handled.
+
+* [Using Admission Controllers](/docs/reference/access-authn-authz/admission-controllers/)
+  explains plug-ins which intercepts requests to the Kubernetes API server after authentication
+  and authorization.
+
+* [Admission Webhook Good Practices](/docs/concepts/cluster-administration/admission-webhooks-good-practices/)
+  provides good practices and considerations when designing mutating admission
+  webhooks and validating admission webhooks.
+
+* [Using Sysctls in a Kubernetes Cluster](/docs/tasks/administer-cluster/sysctl-cluster/)
+  describes to an administrator how to use the `sysctl` command-line tool to set kernel parameters
+.
+
+* [Auditing](/docs/tasks/debug/debug-cluster/audit/) describes how to interact with Kubernetes'
+  audit logs.
+
+### Securing the kubelet
+
+* [Control Plane-Node communication](/docs/concepts/architecture/control-plane-node-communication/)
+* [TLS bootstrapping](/docs/reference/access-authn-authz/kubelet-tls-bootstrapping/)
+* [Kubelet authentication/authorization](/docs/reference/access-authn-authz/kubelet-authn-authz/)
+
+## Optional Cluster Services
+
+* [DNS Integration](/docs/concepts/services-networking/dns-pod-service/) describes how to resolve
+  a DNS name directly to a Kubernetes service.
+
+* [Logging and Monitoring Cluster Activity](/docs/concepts/cluster-administration/logging/)
+  explains how logging in Kubernetes works and how to implement it.
+
+
+---
+reviewers:
+- jpbetz
+title: Coordinated Leader Election
+content_type: concept
+weight: 200
+---
+
+<!-- overview -->
+
+{{< feature-state feature_gate_name="CoordinatedLeaderElection" >}}
+
+Kubernetes {{< skew currentVersion >}} includes a beta feature that allows {{<
+glossary_tooltip text="control plane" term_id="control-plane" >}} components to
+deterministically select a leader via _coordinated leader election_.
+This is useful to satisfy Kubernetes version skew constraints during cluster upgrades.
+Currently, the only builtin selection strategy is `OldestEmulationVersion`,
+preferring the leader with the lowest emulation version, followed by binary
+version, followed by creation timestamp.
+
+## Enabling coordinated leader election
+
+Ensure that `CoordinatedLeaderElection` [feature
+gate](/docs/reference/command-line-tools-reference/feature-gates/) is enabled
+when you start the {{< glossary_tooltip text="API Server"
+term_id="kube-apiserver" >}}: and that the `coordination.k8s.io/v1beta1` API group is
+enabled.
+
+This can be done by setting flags `--feature-gates="CoordinatedLeaderElection=true"` and
+`--runtime-config="coordination.k8s.io/v1beta1=true"`.
+
+## Component configuration
+
+Provided that you have enabled the `CoordinatedLeaderElection` feature gate _and_  
+have the `coordination.k8s.io/v1beta1` API group enabled, compatible control plane  
+components automatically use the LeaseCandidate and Lease APIs to elect a leader  
+as needed.  
+
+For Kubernetes {{< skew currentVersion >}}, two control plane components  
+(kube-controller-manager and kube-scheduler) automatically use coordinated  
+leader election when the feature gate and API group are enabled.
+
+## Leader selection for Kubernetes components
+
+Kubernetes uses the [Lease API](/docs/concepts/architecture/leases/) to perform leader election among multiple instances of the same control-plane component in a high-availability cluster, such as `kube-controller-manager` or `kube-scheduler`.
+
+A [Lease](/docs/concepts/architecture/leases/) acts as a lightweight distributed lock, stored by the [Kubernetes API server](/docs/reference/command-line-tools-reference/kube-apiserver/).
+All running instances of a component watch or periodically read the relevant Lease object
+to determine which instance is currently acting as the leader.
+
+The [Lease API](/docs/reference/kubernetes-api/cluster-resources/lease-v1/) defines fields
+such as:
+
+`holderIdentity`
+: the identity (for example: pod name or hostname-based string) of the current leader.
+
+`acquireTime`
+: timestamp when leadership was acquired.
+
+`renewTime`
+: timestamp of the most recent renewal by the leader.
+
+`leaseDurationSeconds`
+: the validity period of the lease (candidates should wait this long plus a small grace period before attempting to acquire an expired lease).
+
+`leaseTransitions`
+: counter of how many times leadership has changed hands.
+
+These fields indicate which instance holds leadership and how long that leadership remains valid.
+
+When the [Lease](/docs/concepts/architecture/leases/) does not exist or has expired (current time > `renewTime` + `leaseDurationSeconds`), candidate instances attempt to update the Lease with their identity. Kubernetes relies on _optimistic concurrency control_ via the object's `resourceVersion`: only one update succeeds due to version mismatch on concurrent attempts. The instance whose update is accepted becomes the _leader_.
+
+Kubernetes uses the [LeaseCandidate](/docs/reference/kubernetes-api/cluster-resources/lease-candidate-v1beta1/) 
+API to manage leader elections. Control plane components such as `kube-controller-manager` and `kube-scheduler` register their role as a candidate by creating LeaseCandidate objects, which track all instances competing for leadership and carry metadata including the candidate's identity, binary version, and emulation version.
+
+During an election, candidates coordinate through a shared [Lease](/docs/concepts/architecture/leases/). 
+The Kubernetes control plane guarantees that only one candidate successfully acquires the [Lease](/docs/concepts/architecture/leases/) and assumes the role of _leader_, while all others remain as followers. If the current _leader_ fails to renew the [Lease](/docs/concepts/architecture/leases/) within the selected timeout period, the remaining candidates compete to acquire leadership and elect a new _leader_.
+
+Once elected, the leader periodically renews its Lease by updating the `renewTime` field
+(for example, performing renewal every `leaseDurationSeconds` ÷ 2, in order to avoid conflicts when the [Lease](/docs/concepts/architecture/leases/) is about to expire).
+As long as renewals occur before the lease expires, the

@@ -1,0 +1,68 @@
+{
+  "format": "hzqr-profile-2",
+  "id": 336,
+  "idText": "00000336",
+  "family": "web-placeholder-comment",
+  "range": "permanent",
+  "codec": "B",
+  "transform": "none",
+  "dict": "561833dcc0d2cfd88f6afde1575ad1ce2ebb0b349b952300d26df48c14f60d43",
+  "schema": null,
+  "jsCodec": null,
+  "bundleBytes": 32768,
+  "measured": {
+    "dictBytes": 32768,
+    "servesKinds": [
+      "web-placeholder-comment",
+      "web-placeholder-post"
+    ],
+    "trainingKinds": {
+      "web-placeholder-comment": 118
+    }
+  },
+  "provenance": {
+    "mintedFrom": "Y6TFNA",
+    "slot": 80,
+    "v1Type": "d080-web-placeholder-comment",
+    "generated": "2026-11-27",
+    "note": "re-wrapped from the v1 catalogue; dictionary bytes unchanged"
+  },
+  "supersedes": null,
+  "supersededBy": null,
+  "sig": {
+    "keys": [
+      "body",
+      "email",
+      "id",
+      "name",
+      "postId"
+    ],
+    "words": [
+      "aut",
+      "autem",
+      "consequatur",
+      "deleniti",
+      "dolor",
+      "dolorem",
+      "dolores",
+      "enim",
+      "est",
+      "molestiae",
+      "nihil",
+      "non",
+      "omnis",
+      "qui",
+      "quia",
+      "quis",
+      "quo",
+      "rerum",
+      "sed",
+      "sint",
+      "sit",
+      "sunt",
+      "voluptas",
+      "voluptatem"
+    ]
+  },
+  "created": "2026-11-27"
+}

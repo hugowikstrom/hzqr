@@ -1,0 +1,59 @@
+{
+  "format": "hzqr-profile-2",
+  "id": 316,
+  "idText": "00000316",
+  "family": "web-markdown-web",
+  "range": "permanent",
+  "codec": "B",
+  "transform": "none",
+  "dict": "7e87d2af0a78897a9c611040f0febca7ea1e7d83050a5326108670388c678d78",
+  "schema": null,
+  "jsCodec": null,
+  "bundleBytes": 32768,
+  "measured": {
+    "dictBytes": 32768,
+    "servesKinds": [],
+    "trainingKinds": {
+      "web-markdown-web": 75
+    }
+  },
+  "provenance": {
+    "mintedFrom": "2LCRHF",
+    "slot": 60,
+    "v1Type": "d060-web-markdown-web",
+    "generated": "2026-11-27",
+    "note": "re-wrapped from the v1 catalogue; dictionary bytes unchanged"
+  },
+  "supersedes": null,
+  "supersededBy": null,
+  "sig": {
+    "keys": [],
+    "words": [
+      "allowlist",
+      "api",
+      "browser",
+      "compat",
+      "default",
+      "directive",
+      "docs",
+      "domxref",
+      "feature",
+      "for",
+      "header",
+      "headers",
+      "http",
+      "httpheader",
+      "permissions",
+      "policy",
+      "reference",
+      "see",
+      "specifications",
+      "syntax",
+      "the",
+      "title",
+      "use",
+      "web"
+    ]
+  },
+  "created": "2026-11-27"
+}

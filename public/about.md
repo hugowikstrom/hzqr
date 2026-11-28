@@ -136,17 +136,31 @@ was packed with, and a code printed today will still decode in ten years.
 
 ## The four payload types
 
-| Type | The code carries | Needs | Who sees your data |
-|---|---|---|---|
-| **Standard** | the text as-is | any scanner | nobody |
-| **Packed** | compressed data, self-contained | an hzQR decoder | nobody |
-| **Profile** | profile id + compressed data | the decoder plus that profile | nobody |
-| **Link** | a short address | connectivity + the server | **the server holds it and sees every scan** |
+| Type | The code carries | Needs | Who can read it from the code | Who learns you scanned it |
+|---|---|---|---|---|
+| **Standard** | the text as-is | any scanner | **anyone** | nobody |
+| **Packed** | compressed data, self-contained | an hzQR decoder | **anyone with a decoder** | nobody |
+| **Profile** | profile id + compressed data | the decoder plus that profile | **anyone with the decoder and that profile** | nobody |
+| **Link** | a short address | connectivity + the server | the server, and anyone it tells | **the server, every scan** |
 
-The last column is the one people skip. Three of the four types are
-self-contained: the content never leaves the code. The Link type is a pointer,
-and whoever runs the server has your content in plain sight. It buys unlimited
-size and a tiny code; it costs privacy and permanence.
+The last two columns are the ones people skip, and they answer different
+questions. Three of the four types are self-contained, so the content never
+leaves the code and nobody learns that you scanned it — **but self-contained
+does not mean private.** Compression is not encryption. Anyone who scans a
+Packed code and runs a decoder reads it in full, and a Profile code needs only
+the profile, which is published. If the content should not be readable by
+whoever photographs the symbol, none of these four types provides that.
+
+The Link type is a pointer, and whoever runs the server has your content in
+plain sight. It buys unlimited size and a tiny code; it costs privacy and
+permanence.
+
+**Encryption is designed but not yet shipped.** The cipher is built and tested
+in two implementations — it encrypts without making the payload one byte
+longer, which is the whole difficulty — but nothing carries it yet. When it
+does, it will protect the content and still will not prove *who wrote* a code;
+that needs a signature, and a signature cannot be free. The reasoning and the
+measurements are in [what we measured](/results).
 
 **Only the Profile type needs JSON**, because only it has a schema to satisfy.
 Standard, Packed and Link take whatever you give them — an iCalendar file, a

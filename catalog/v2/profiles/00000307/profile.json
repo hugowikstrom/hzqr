@@ -1,0 +1,64 @@
+{
+  "format": "hzqr-profile-2",
+  "id": 307,
+  "idText": "00000307",
+  "family": "web-plain-text",
+  "range": "permanent",
+  "codec": "B",
+  "transform": "none",
+  "dict": "876ec905355e1cc9daccead176e15f1120c5137a229be8514ae54a23e057215a",
+  "schema": null,
+  "jsCodec": null,
+  "bundleBytes": 32768,
+  "measured": {
+    "dictBytes": 32768,
+    "servesKinds": [
+      "web-plain-text"
+    ],
+    "trainingKinds": {
+      "web-plain-text": 2
+    }
+  },
+  "provenance": {
+    "mintedFrom": "JGH4V2",
+    "slot": 51,
+    "v1Type": "d051-web-plain-text",
+    "generated": "2026-11-27",
+    "note": "re-wrapped from the v1 catalogue; dictionary bytes unchanged"
+  },
+  "supersedes": null,
+  "supersededBy": null,
+  "sig": {
+    "keys": [
+      "Initial version as published in RFC 2620",
+      "The OID assigned to RADIUS MIB work by the IANA."
+    ],
+    "words": [
+      "1999",
+      "access",
+      "accounting",
+      "addresses",
+      "and",
+      "client",
+      "current",
+      "description",
+      "for",
+      "informational",
+      "internet",
+      "management",
+      "mib",
+      "not",
+      "object",
+      "only",
+      "radius",
+      "rfc",
+      "routing",
+      "server",
+      "status",
+      "that",
+      "the",
+      "this"
+    ]
+  },
+  "created": "2026-11-27"
+}

@@ -1,0 +1,90 @@
+{
+  "format": "hzqr-profile-2",
+  "id": 275,
+  "idText": "00000275",
+  "family": "web-toml-yaml",
+  "range": "permanent",
+  "codec": "B",
+  "transform": "none",
+  "dict": "e60c183c45c3a1ff8fb0d47dff0bc7d352a06bebf8b6abdd925b9fa320b37df8",
+  "schema": null,
+  "jsCodec": null,
+  "bundleBytes": 32768,
+  "measured": {
+    "dictBytes": 32768,
+    "servesKinds": [
+      "web-toml-yaml"
+    ],
+    "trainingKinds": {
+      "web-toml-yaml": 12
+    }
+  },
+  "provenance": {
+    "mintedFrom": "7PIH4C",
+    "slot": 19,
+    "v1Type": "d019-web-toml-yaml",
+    "generated": "2026-11-27",
+    "note": "re-wrapped from the v1 catalogue; dictionary bytes unchanged"
+  },
+  "supersedes": null,
+  "supersededBy": null,
+  "sig": {
+    "keys": [
+      "cksum",
+      "cluster",
+      "cpu",
+      "default",
+      "default_features",
+      "deps",
+      "features",
+      "features2",
+      "full",
+      "json",
+      "kind",
+      "name",
+      "ndarray",
+      "optional",
+      "pubtime",
+      "req",
+      "rust_version",
+      "sentinel",
+      "server-hyper",
+      "server-tiny-http",
+      "target",
+      "tls",
+      "tools",
+      "v",
+      "vers",
+      "web-validation",
+      "wgpu",
+      "yanked"
+    ],
+    "words": [
+      "2026",
+      "arch",
+      "async",
+      "bb8",
+      "bindgen",
+      "burn",
+      "cfg",
+      "cloudillo",
+      "dep",
+      "derive",
+      "dev",
+      "false",
+      "futures",
+      "normal",
+      "null",
+      "redis",
+      "serde",
+      "sync",
+      "time",
+      "tokio",
+      "true",
+      "util",
+      "wasm",
+      "wasm32"
+    ]
+  },
+  "created": "2026-11-27"
+}

@@ -1,0 +1,79 @@
+{
+  "format": "hzqr-profile-2",
+  "id": 264,
+  "idText": "00000264",
+  "family": "web-markdown-doc",
+  "range": "permanent",
+  "codec": "B",
+  "transform": "none",
+  "dict": "2bdfbbe248458dfbe852a157f6c05f5b9e01eb10301f8ba7c0ddc87a08e489eb",
+  "schema": null,
+  "jsCodec": null,
+  "bundleBytes": 32768,
+  "measured": {
+    "dictBytes": 32768,
+    "servesKinds": [
+      "repo-text",
+      "web-markdown-doc"
+    ],
+    "trainingKinds": {
+      "web-markdown-doc": 10
+    }
+  },
+  "provenance": {
+    "mintedFrom": "3PDLEE",
+    "slot": 8,
+    "v1Type": "d008-web-markdown-doc",
+    "generated": "2026-11-27",
+    "note": "re-wrapped from the v1 catalogue; dictionary bytes unchanged"
+  },
+  "supersedes": null,
+  "supersededBy": null,
+  "sig": {
+    "keys": [
+      "bandwidth",
+      "capabilities",
+      "cniVersion",
+      "datastore_type",
+      "externalSetMarkChain",
+      "ipam",
+      "kubeconfig",
+      "kubernetes",
+      "log_level",
+      "name",
+      "nodename",
+      "plugins",
+      "policy",
+      "portMappings",
+      "subnet",
+      "type"
+    ],
+    "words": [
+      "and",
+      "can",
+      "cluster",
+      "cni",
+      "com",
+      "csi",
+      "docs",
+      "driver",
+      "feature",
+      "for",
+      "health",
+      "https",
+      "node",
+      "plugin",
+      "pod",
+      "status",
+      "storage",
+      "that",
+      "the",
+      "this",
+      "volume",
+      "volumes",
+      "you",
+      "your"
+    ]
+  },
+  "created": "2026-11-27"
+}

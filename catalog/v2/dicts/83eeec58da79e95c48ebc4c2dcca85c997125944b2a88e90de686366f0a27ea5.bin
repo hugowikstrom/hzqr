@@ -1,0 +1,1012 @@
+{
+  "resourceType": "ValueSet",
+  "id": "iso3166-1-N",
+  "meta": {
+    "lastUpdated": "2019-11-01T09:29:23.356+11:00",
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/shareablevalueset"
+    ]
+  },
+  "text": {
+    "status": "generated",
+    "div": "\u003cdiv xmlns\u003d\"http://www.w3.org/1999/xhtml\"\u003e\u003ch2\u003eIso 3166 Part 1: Numeric Codes\u003c/h2\u003e\u003cdiv\u003e\u003cp\u003eThis value set defines the ISO 3166 Part 1 Numeric codes\u003c/p\u003e\n\u003c/div\u003e\u003cp\u003eThis value set includes codes from the following code systems:\u003c/p\u003e\u003cul\u003e\u003cli\u003eInclude codes from \u003ccode\u003eurn:iso:std:iso:3166\u003c/code\u003e where code  matches (by regex)  [0-9]{3}\u003c/li\u003e\u003c/ul\u003e\u003c/div\u003e"
+  },
+  "url": "http://hl7.org/fhir/ValueSet/iso3166-1-N",
+  "version": "4.0.1",
+  "name": "Iso3166-1-N",
+  "title": "Iso 3166 Part 1: Numeric Codes",
+  "status": "active",
+  "experimental": false,
+  "publisher": "FHIR Project team",
+  "contact": [
+    {
+      "telecom": [
+        {
+          "system": "url",
+          "value": "http://hl7.org/fhir"
+        }
+      ]
+    }
+  ],
+  "description": "This value set defines the ISO 3166 Part 1 Numeric codes",
+  "compose": {
+    "include": [
+      {
+        "system": "urn:iso:std:iso:3166",
+        "filter": [
+          {
+            "property": "code",
+            "op": "regex",
+            "value": "[0-9]{3}"
+          }
+        ]
+      }
+    ]
+  }
+}
+{
+  "resourceType": "ValueSet",
+  "id": "iso3166-1-3",
+  "meta": {
+    "lastUpdated": "2019-11-01T09:29:23.356+11:00",
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/shareablevalueset"
+    ]
+  },
+  "text": {
+    "status": "generated",
+    "div": "\u003cdiv xmlns\u003d\"http://www.w3.org/1999/xhtml\"\u003e\u003ch2\u003eIso 3166 Part 1: 3 Letter Codes\u003c/h2\u003e\u003cdiv\u003e\u003cp\u003eThis value set defines the ISO 3166 Part 1 3-letter codes\u003c/p\u003e\n\u003c/div\u003e\u003cp\u003eThis value set includes codes from the following code systems:\u003c/p\u003e\u003cul\u003e\u003cli\u003eInclude codes from \u003ccode\u003eurn:iso:std:iso:3166\u003c/code\u003e where code  matches (by regex)  [A-Z]{3}\u003c/li\u003e\u003c/ul\u003e\u003c/div\u003e"
+  },
+  "url": "http://hl7.org/fhir/ValueSet/iso3166-1-3",
+  "version": "4.0.1",
+  "name": "Iso3166-1-3",
+  "title": "Iso 3166 Part 1: 3 Letter Codes",
+  "status": "active",
+  "experimental": false,
+  "publisher": "FHIR Project team",
+  "contact": [
+    {
+      "telecom": [
+        {
+          "system": "url",
+          "value": "http://hl7.org/fhir"
+        }
+      ]
+    }
+  ],
+  "description": "This value set defines the ISO 3166 Part 1 3-letter codes",
+  "compose": {
+    "include": [
+      {
+        "system": "urn:iso:std:iso:3166",
+        "filter": [
+          {
+            "property": "code",
+            "op": "regex",
+            "value": "[A-Z]{3}"
+          }
+        ]
+      }
+    ]
+  }
+}
+{
+  "resourceType": "ValueSet",
+  "id": "variants",
+  "meta": {
+    "lastUpdated": "2019-11-01T09:29:23.356+11:00",
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/shareablevalueset"
+    ]
+  },
+  "text": {
+    "status": "generated",
+    "div": "\u003cdiv xmlns\u003d\"http://www.w3.org/1999/xhtml\"\u003e\u003ch2\u003eH g v s\u003c/h2\u003e\u003cdiv\u003e\u003cp\u003eHGVS : Human Genome Variation Society\u003c/p\u003e\n\u003c/div\u003e\u003cp\u003eThis value set includes codes from the following code systems:\u003c/p\u003e\u003cul\u003e\u003cli\u003eInclude all codes defined in \u003ccode\u003ehttp://varnomen.hgvs.org/\u003c/code\u003e\u003c/li\u003e\u003c/ul\u003e\u003c/div\u003e"
+  },
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-wg",
+      "valueCode": "oo"
+    }
+  ],
+  "url": "http://hl7.org/fhir/ValueSet/variants",
+  "identifier": [
+    {
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:oid:2.16.840.1.113883.6.282"
+    }
+  ],
+  "version": "4.0.1",
+  "name": "HGVS",
+  "title": "H g v s",
+  "status": "draft",
+  "experimental": false,
+  "date": "2019-11-01T09:29:23+11:00",
+  "publisher": "HL7 International - FHIR-Infrastructure",
+  "contact": [
+    {
+      "telecom": [
+        {
+          "system": "url",
+          "value": "http://hl7.org/fhir"
+        }
+      ]
+    }
+  ],
+  "description": "HGVS : Human Genome Variation Society",
+  "compose": {
+    "include": [
+      {
+        "system": "http://varnomen.hgvs.org/"
+      }
+    ]
+  }
+}
+{
+  "resourceType": "ValueSet",
+  "id": "allelename",
+  "meta": {
+    "lastUpdated": "2019-11-01T09:29:23.356+11:00",
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/shareablevalueset"
+    ]
+  },
+  "text": {
+    "status": "generated",
+    "div": "\u003cdiv xmlns\u003d\"http://www.w3.org/1999/xhtml\"\u003e\u003ch2\u003eH l a\u003c/h2\u003e\u003cdiv\u003e\u003cp\u003eEuropean Bioinformatics Institute\u003c/p\u003e\n\u003c/div\u003e\u003cp\u003eThis value set includes codes from the following code systems:\u003c/p\u003e\u003cul\u003e\u003cli\u003eInclude all codes defined in \u003ccode\u003ehttp://www.ebi.ac.uk/ipd/imgt/hla\u003c/code\u003e\u003c/li\u003e\u003c/ul\u003e\u003c/div\u003e"
+  },
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-wg",
+      "valueCode": "oo"
+    }
+  ],
+  "url": "http://hl7.org/fhir/ValueSet/allelename",
+  "identifier": [
+    {
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:oid:2.16.840.1.113883.4.642.3.1045"
+    }
+  ],
+  "version": "4.0.1",
+  "name": "HLA",
+  "title": "H l a",
+  "status": "draft",
+  "experimental": false,
+  "date": "2019-11-01T09:29:23+11:00",
+  "publisher": "HL7 International - FHIR-Infrastructure",
+  "contact": [
+    {
+      "telecom": [
+        {
+          "system": "url",
+          "value": "http://hl7.org/fhir"
+        }
+      ]
+    }
+  ],
+  "description": "European Bioinformatics Institute",
+  "compose": {
+    "include": [
+      {
+        "system": "http://www.ebi.ac.uk/ipd/imgt/hla"
+      }
+    ]
+  }
+}
+{
+  "resourceType": "ValueSet",
+  "id": "timezones",
+  "meta": {
+    "lastUpdated": "2019-11-01T09:29:23.356+11:00",
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/shareablevalueset"
+    ]
+  },
+  "text": {
+    "status": "generated",
+    "div": "\u003cdiv xmlns\u003d\"http://www.w3.org/1999/xhtml\"\u003e\u003ch2\u003eI a n a timezones\u003c/h2\u003e\u003cdiv\u003e\u003cp\u003eIANA Timezone Codes\u003c/p\u003e\n\u003c/div\u003e\u003cp\u003eThis value set includes codes from the following code systems:\u003c/p\u003e\u003cul\u003e\u003cli\u003eInclude all codes defined in \u003ccode\u003ehttps://www.iana.org/time-zones\u003c/code\u003e\u003c/li\u003e\u003c/ul\u003e\u003c/div\u003e"
+  },
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-wg",
+      "valueCode": "fhir"
+    }
+  ],
+  "url": "http://hl7.org/fhir/ValueSet/timezones",
+  "identifier": [
+    {
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:oid:2.16.840.1.113883.4.642.3.1036"
+    }
+  ],
+  "version": "4.0.1",
+  "name": "IANATimezones",
+  "title": "I a n a timezones",
+  "status": "draft",
+  "experimental": false,
+  "date": "2019-11-01T09:29:23+11:00",
+  "publisher": "HL7 International - FHIR-Infrastructure",
+  "contact": [
+    {
+      "telecom": [
+        {
+          "system": "url",
+          "value": "http://hl7.org/fhir"
+        }
+      ]
+    }
+  ],
+  "description": "IANA Timezone Codes",
+  "compose": {
+    "include": [
+      {
+        "system": "https://www.iana.org/time-zones"
+      }
+    ]
+  }
+}
+{
+  "resourceType": "ValueSet",
+  "id": "sequenceontology",
+  "meta": {
+    "lastUpdated": "2019-11-01T09:29:23.356+11:00",
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/shareablevalueset"
+    ]
+  },
+  "text": {
+    "status": "generated",
+    "div": "\u003cdiv xmlns\u003d\"http://www.w3.org/1999/xhtml\"\u003e\u003ch2\u003eSequence ontology\u003c/h2\u003e\u003cdiv\u003e\u003cp\u003eSequence Ontology\u003c/p\u003e\n\u003c/div\u003e\u003cp\u003eThis value set includes codes from the following code systems:\u003c/p\u003e\u003cul\u003e\u003cli\u003eInclude all codes defined in \u003ccode\u003ehttp://www.sequenceontology.org\u003c/code\u003e\u003c/li\u003e\u003c/ul\u003e\u003c/div\u003e"
+  },
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-wg",
+      "valueCode": "oo"
+    }
+  ],
+  "url": "http://hl7.org/fhir/ValueSet/sequenceontology",
+  "identifier": [
+    {
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:oid:2.16.840.1.113883.4.642.3.1044"
+    }
+  ],
+  "version": "4.0.1",
+  "name": "SequenceOntology",
+  "title": "Sequence ontology",
+  "status": "draft",
+  "experimental": false,
+  "date": "2019-11-01T09:29:23+11:00",
+  "publisher": "HL7 International - FHIR-Infrastructure",
+  "contact": [
+    {
+      "telecom": [
+        {
+          "system": "url",
+          "value": "http://hl7.org/fhir"
+        }
+      ]
+    }
+  ],
+  "description": "Sequence Ontology",
+  "compose": {
+    "include": [
+      {
+        "system": "http://www.sequenceontology.org"
+      }
+    ]
+  }
+}
+{
+  "resourceType": "ValueSet",
+  "id": "genenames",
+  "meta": {
+    "lastUpdated": "2019-11-01T09:29:23.356+11:00",
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/shareablevalueset"
+    ]
+  },
+  "text": {
+    "status": "generated",
+    "div": "\u003cdiv xmlns\u003d\"http://www.w3.org/1999/xhtml\"\u003e\u003ch2\u003eH g n c\u003c/h2\u003e\u003cdiv\u003e\u003cp\u003eHGNC: Human Gene Nomenclature Committee\u003c/p\u003e\n\u003c/div\u003e\u003cp\u003eThis value set includes codes from the following code systems:\u003c/p\u003e\u003cul\u003e\u003cli\u003eInclude all codes defined in \u003ca href\u003d\"http://www.genenames.org\"\u003e\u003ccode\u003ehttp://www.genenames.org\u003c/code\u003e\u003c/a\u003e\u003c/li\u003e\u003c/ul\u003e\u003c/div\u003e"
+  },
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-wg",
+      "valueCode": "oo"
+    }
+  ],
+  "url": "http://hl7.org/fhir/ValueSet/genenames",
+  "identifier": [
+    {
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:oid:2.16.840.1.113883.6.281"
+    }
+  ],
+  "version": "4.0.1",
+  "name": "HGNC",
+  "title": "H g n c",
+  "status": "draft",
+  "experimental": false,
+  "date": "2019-11-01T09:29:23+11:00",
+  "publisher": "HL7 International - FHIR-Infrastructure",
+  "contact": [
+    {
+      "telecom": [
+        {
+          "system": "url",
+          "value": "http://hl7.org/fhir"
+        }
+      ]
+    }
+  ],
+  "description": "HGNC: Human Gene Nomenclature Committee",
+  "compose": {
+    "include": [
+      {
+        "system": "http://www.genenames.org"
+      }
+    ]
+  }
+}
+{
+  "resourceType": "ValueSet",
+  "id": "ensembl",
+  "meta": {
+    "lastUpdated": "2019-11-01T09:29:23.356+11:00",
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/shareablevalueset"
+    ]
+  },
+  "text": {
+    "status": "generated",
+    "div": "\u003cdiv xmlns\u003d\"http://www.w3.org/1999/xhtml\"\u003e\u003ch2\u003eE n s e m b l\u003c/h2\u003e\u003cdiv\u003e\u003cp\u003eENSEMBL reference sequence identifiers\u003c/p\u003e\n\u003c/div\u003e\u003cp\u003eThis value set includes codes from the following code systems:\u003c/p\u003e\u003cul\u003e\u003cli\u003eInclude all codes defined in \u003ca href\u003d\"http://www.ensembl.org\"\u003e\u003ccode\u003ehttp://www.ensembl.org\u003c/code\u003e\u003c/a\u003e\u003c/li\u003e\u003c/ul\u003e\u003c/div\u003e"
+  },
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-wg",
+      "valueCode": "oo"
+    }
+  ],
+  "url": "http://hl7.org/fhir/ValueSet/ensembl",
+  "identifier": [
+    {
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:oid:2.16.840.1.113883.4.642.3.1040"
+    }
+  ],
+  "version": "4.0.1",
+  "name": "ENSEMBL",
+  "title": "E n s e m b l",
+  "status": "draft",
+  "experimental": false,
+  "date": "2019-11-01T09:29:23+11:00",
+  "publisher": "HL7 International - FHIR-Infrastructure",
+  "contact": [
+    {
+      "telecom": [
+        {
+          "system": "url",
+          "value": "http://hl7.org/fhir"
+        }
+      ]
+    }
+  ],
+  "description": "ENSEMBL reference sequence identifiers",
+  "compose": {
+    "include": [
+      {
+        "system": "http://www.ensembl.org"
+      }
+    ]
+  }
+}
+{
+  "resourceType": "CodeSystem",
+  "id": "summary",
+  "text": {
+    "status": "generated",
+    "div": "\u003cdiv xmlns\u003d\"http://www.w3.org/1999/xhtml\"\u003e\n      \u003ch2\u003eCode system summary example for ACME body sites\u003c/h2\u003e\n      \u003cdiv\u003e\n        \u003cp\u003eThis is an example code system summary for the ACME codes for body site.\u003c/p\u003e\n\n      \u003c/div\u003e\n      \u003cp\u003eThis code system http://hl7.org/fhir/CodeSystem/summary defines many codes, but they are not represented here\u003c/p\u003e\n    \u003c/div\u003e"
+  },
+  "url": "http://hl7.org/fhir/CodeSystem/summary",
+  "version": "4.0.1",
+  "name": "Code system summary example for ACME body sites",
+  "status": "draft",
+  "experimental": true,
+  "publisher": "HL7 International",
+  "contact": [
+    {
+      "name": "FHIR project team",
+      "telecom": [
+        {
+          "system": "url",
+          "value": "http://hl7.org/fhir"
+        }
+      ]
+    }
+  ],
+  "description": "This is an example code system summary for the ACME codes for body site.",
+  "useContext": [
+    {
+      "code": {
+        "system": "http://example.org/CodeSystem/contexttype",
+        "code": "species"
+      },
+      "valueCodeableConcept": {
+        "coding": [
+          {
+            "system": "http://snomed.info/sct",
+            "code": "337915000",
+            "display": "Homo sapiens (organism)"
+          }
+        ]
+      }
+    }
+  ],
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "CA"
+        }
+      ]
+    }
+  ],
+  "caseSensitive": true,
+  "content": "not-present",
+  "count": 92
+}
+{
+  "resourceType": "ValueSet",
+  "id": "dbsnp",
+  "meta": {
+    "lastUpdated": "2019-11-01T09:29:23.356+11:00",
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/shareablevalueset"
+    ]
+  },
+  "text": {
+    "status": "generated",
+    "div": "\u003cdiv xmlns\u003d\"http://www.w3.org/1999/xhtml\"\u003e\u003ch2\u003eD b s n p\u003c/h2\u003e\u003cdiv\u003e\u003cp\u003eDBSNP : Single Nucleotide Polymorphism database\u003c/p\u003e\n\u003c/div\u003e\u003cp\u003eThis value set includes codes from the following code systems:\u003c/p\u003e\u003cul\u003e\u003cli\u003eInclude all codes defined in \u003ca href\u003d\"http://www.ncbi.nlm.nih.gov/projects/SNP\"\u003e\u003ccode\u003ehttp://www.ncbi.nlm.nih.gov/projects/SNP\u003c/code\u003e\u003c/a\u003e\u003c/li\u003e\u003c/ul\u003e\u003c/div\u003e"
+  },
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-wg",
+      "valueCode": "oo"
+    }
+  ],
+  "url": "http://hl7.org/fhir/ValueSet/dbsnp",
+  "identifier": [
+    {
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:oid:2.16.840.1.113883.6.284"
+    }
+  ],
+  "version": "4.0.1",
+  "name": "DBSNP",
+  "title": "D b s n p",
+  "status": "draft",
+  "experimental": false,
+  "date": "2019-11-01T09:29:23+11:00",
+  "publisher": "HL7 International - FHIR-Infrastructure",
+  "contact": [
+    {
+      "telecom": [
+        {
+          "system": "url",
+          "value": "http://hl7.org/fhir"
+        }
+      ]
+    }
+  ],
+  "description": "DBSNP : Single Nucleotide Polymorphism database",
+  "compose": {
+    "include": [
+      {
+        "system": "http://www.ncbi.nlm.nih.gov/projects/SNP"
+      }
+    ]
+  }
+}
+{
+  "resourceType": "ValueSet",
+  "id": "example-filter",
+  "text": {
+    "status": "generated",
+    "div": "\u003cdiv xmlns\u003d\"http://www.w3.org/1999/xhtml\"\u003e\n      \u003ch2\u003eACME Codes for Cholesterol: Plasma only\u003c/h2\u003e\n      \u003cdiv\u003e\n        \u003cp\u003eACME Codes for Cholesterol: Plasma only - demonstrating the use of a filter defined in a CodeSystem\u003c/p\u003e\n\n      \u003c/div\u003e\n      \u003cp\u003eThis value set includes codes from the following code systems:\u003c/p\u003e\n      \u003cul\u003e\n        \u003cli\u003eInclude codes from \n          \u003ca href\u003d\"codesystem-example.html\"\u003e\n            \u003ccode\u003ehttp://hl7.org/fhir/CodeSystem/example\u003c/code\u003e\n          \u003c/a\u003e where acme-plasma  \u003d  true\n        \u003c/li\u003e\n      \u003c/ul\u003e\n    \u003c/div\u003e"
+  },
+  "url": "http://hl7.org/fhir/ValueSet/example-filter",
+  "version": "4.0.1",
+  "name": "ACMECholCodesPlasma",
+  "title": "ACME Codes for Cholesterol: Plasma only",
+  "status": "draft",
+  "experimental": true,
+  "date": "2018-11-01",
+  "publisher": "HL7 International",
+  "contact": [
+    {
+      "name": "FHIR project team",
+      "telecom": [
+        {
+          "system": "url",
+          "value": "http://hl7.org/fhir"
+        }
+      ]
+    }
+  ],
+  "description": "ACME Codes for Cholesterol: Plasma only - demonstrating the use of a filter defined in a CodeSystem",
+  "compose": {
+    "include": [
+      {
+        "system": "http://hl7.org/fhir/CodeSystem/example",
+        "filter": [
+          {
+            "property": "acme-plasma",
+            "op": "\u003d",
+            "value": "true"
+          }
+        ]
+      }
+    ]
+  }
+}
+{
+  "resourceType": "ValueSet",
+  "id": "cosmic",
+  "meta": {
+    "lastUpdated": "2019-11-01T09:29:23.356+11:00",
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/shareablevalueset"
+    ]
+  },
+  "text": {
+    "status": "generated",
+    "div": "\u003cdiv xmlns\u003d\"http://www.w3.org/1999/xhtml\"\u003e\u003ch2\u003eC o s m i c\u003c/h2\u003e\u003cdiv\u003e\u003cp\u003eCOSMIC : Catalogue Of Somatic Mutations In Cancer\u003c/p\u003e\n\u003c/div\u003e\u003cp\u003eThis value set includes codes from the following code systems:\u003c/p\u003e\u003cul\u003e\u003cli\u003eInclude all codes defined in \u003ca href\u003d\"http://cancer.sanger.ac.uk/cancergenome/projects/cosmic\"\u003e\u003ccode\u003ehttp://cancer.sanger.ac.uk/cancergenome/projects/cosmic\u003c/code\u003e\u003c/a\u003e\u003c/li\u003e\u003c/ul\u003e\u003c/div\u003e"
+  },
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-wg",
+      "valueCode": "oo"
+    }
+  ],
+  "url": "http://hl7.org/fhir/ValueSet/cosmic",
+  "identifier": [
+    {
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:oid:2.16.840.1.113883.3.912"
+    }
+  ],
+  "version": "4.0.1",
+  "name": "COSMIC",
+  "title": "C o s m i c",
+  "status": "draft",
+  "experimental": false,
+  "date": "2019-11-01T09:29:23+11:00",
+  "publisher": "HL7 International - FHIR-Infrastructure",
+  "contact": [
+    {
+      "telecom": [
+        {
+          "system": "url",
+          "value": "http://hl7.org/fhir"
+        }
+      ]
+    }
+  ],
+  "description": "COSMIC : Catalogue Of Somatic Mutations In Cancer",
+  "compose": {
+    "include": [
+      {
+        "system": "http://cancer.sanger.ac.uk/cancergenome/projects/cosmic"
+      }
+    ]
+  }
+}
+{
+  "resourceType": "ValueSet",
+  "id": "list-order",
+  "meta": {
+    "lastUpdated": "2019-11-01T09:29:23.356+11:00",
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/shareablevalueset"
+    ]
+  },
+  "text": {
+    "status": "generated",
+    "div": "\u003cdiv xmlns\u003d\"http://www.w3.org/1999/xhtml\"\u003e\u003ch2\u003eList Order Codes\u003c/h2\u003e\u003cdiv\u003e\u003cp\u003eBase values for the order of the items in a list resource.\u003c/p\u003e\n\u003c/div\u003e\u003cp\u003eThis value set includes codes from the following code systems:\u003c/p\u003e\u003cul\u003e\u003cli\u003eInclude all codes defined in \u003ca href\u003d\"codesystem-list-order.html\"\u003e\u003ccode\u003ehttp://terminology.hl7.org/CodeSystem/list-order\u003c/code\u003e\u003c/a\u003e\u003c/li\u003e\u003c/ul\u003e\u003c/div\u003e"
+  },
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-wg",
+      "valueCode": "fhir"
+    }
+  ],
+  "url": "http://hl7.org/fhir/ValueSet/list-order",
+  "identifier": [
+    {
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:oid:2.16.840.1.113883.4.642.3.324"
+    }
+  ],
+  "version": "4.0.1",
+  "name": "ListOrderCodes",
+  "title": "List Order Codes",
+  "status": "draft",
+  "experimental": false,
+  "date": "2019-11-01T09:29:23+11:00",
+  "publisher": "FHIR Project",
+  "contact": [
+    {
+      "telecom": [
+        {
+          "system": "url",
+          "value": "http://hl7.org/fhir"
+        }
+      ]
+    }
+  ],
+  "description": "Base values for the order of the items in a list resource.",
+  "immutable": true,
+  "compose": {
+    "include": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/list-order"
+      }
+    ]
+  }
+}
+{
+  "resourceType": "ValueSet",
+  "id": "catalogType",
+  "meta": {
+    "lastUpdated": "2019-11-01T09:29:23.356+11:00",
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/shareablevalueset"
+    ]
+  },
+  "text": {
+    "status": "generated",
+    "div": "\u003cdiv xmlns\u003d\"http://www.w3.org/1999/xhtml\"\u003e\u003ch2\u003eCatalogType\u003c/h2\u003e\u003cdiv\u003e\u003cp\u003eThe type of catalog.\u003c/p\u003e\n\u003c/div\u003e\u003cp\u003eThis value set includes codes from the following code systems:\u003c/p\u003e\u003cul\u003e\u003cli\u003eInclude all codes defined in \u003ca href\u003d\"codesystem-catalogType.html\"\u003e\u003ccode\u003ehttp://terminology.hl7.org/CodeSystem/catalogType\u003c/code\u003e\u003c/a\u003e\u003c/li\u003e\u003c/ul\u003e\u003c/div\u003e"
+  },
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-wg",
+      "valueCode": "sd"
+    }
+  ],
+  "url": "http://hl7.org/fhir/ValueSet/catalogType",
+  "identifier": [
+    {
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:oid:2.16.840.1.113883.4.642.3.968"
+    }
+  ],
+  "version": "4.0.1",
+  "name": "CatalogType",
+  "title": "CatalogType",
+  "status": "draft",
+  "experimental": false,
+  "date": "2019-11-01T09:29:23+11:00",
+  "publisher": "HL7 (FHIR Project)",
+  "contact": [
+    {
+      "telecom": [
+        {
+          "system": "url",
+          "value": "http://hl7.org/fhir"
+        },
+        {
+          "system": "email",
+          "value": "fhir@lists.hl7.org"
+        }
+      ]
+    }
+  ],
+  "description": "The type of catalog.",
+  "immutable": true,
+  "compose": {
+    "include": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/catalogType"
+      }
+    ]
+  }
+}
+{
+  "resourceType": "ValueSet",
+  "id": "ref-sequences",
+  "meta": {
+    "lastUpdated": "2019-11-01T09:29:23.356+11:00",
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/shareablevalueset"
+    ]
+  },
+  "text": {
+    "status": "generated",
+    "div": "\u003cdiv xmlns\u003d\"http://www.w3.org/1999/xhtml\"\u003e\u003ch2\u003eR e f s e q\u003c/h2\u003e\u003cdiv\u003e\u003cp\u003eREFSEQ : National Center for Biotechnology Information (NCBI) Reference Sequences\u003c/p\u003e\n\u003c/div\u003e\u003cp\u003eThis value set includes codes from the following code systems:\u003c/p\u003e\u003cul\u003e\u003cli\u003eInclude all codes defined in \u003ca href\u003d\"http://www.ncbi.nlm.nih.gov/nuccore\"\u003e\u003ccode\u003ehttp://www.ncbi.nlm.nih.gov/nuccore\u003c/code\u003e\u003c/a\u003e\u003c/li\u003e\u003c/ul\u003e\u003c/div\u003e"
+  },
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-wg",
+      "valueCode": "oo"
+    }
+  ],
+  "url": "http://hl7.org/fhir/ValueSet/ref-sequences",
+  "identifier": [
+    {
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:oid:2.16.840.1.113883.6.280"
+    }
+  ],
+  "version": "4.0.1",
+  "name": "REFSEQ",
+  "title": "R e f s e q",
+  "status": "draft",
+  "experimental": false,
+  "date": "2019-11-01T09:29:23+11:00",
+  "publisher": "HL7 International - FHIR-Infrastructure",
+  "contact": [
+    {
+      "telecom": [
+        {
+          "system": "url",
+          "value": "http://hl7.org/fhir"
+        }
+      ]
+    }
+  ],
+  "description": "REFSEQ : National Center for Biotechnology Information (NCBI) Reference Sequences",
+  "compose": {
+    "include": [
+      {
+        "system": "http://www.ncbi.nlm.nih.gov/nuccore"
+      }
+    ]
+  }
+}
+{
+  "resourceType": "ValueSet",
+  "id": "all-time-units",
+  "meta": {
+    "lastUpdated": "2019-11-01T09:29:23.356+11:00"
+  },
+  "text": {
+    "status": "generated",
+    "div": "\u003cdiv xmlns\u003d\"http://www.w3.org/1999/xhtml\"\u003e\n      \u003cp\u003e\n        This value set includes all possible UCUM codes used for time measures (Age, Duration etc.) - that it is, all units which have the same canonical unit as \u0026quot;a\u0026quot; (year)\n      \u003c/p\u003e\n      \u003cp\u003e \n        The UCUM codes, UCUM table (regardless of format), and UCUM Specification are copyright © 1999-2009, Regenstrief Institute, Inc. and the Unified Codes for Units of Measures (UCUM) Organization. All rights reserved.\n     \u003c/p\u003e\n    \n    \u003c/div\u003e"
+  },
+  "url": "http://hl7.org/fhir/ValueSet/all-time-units",
+  "version": "4.0.1",
+  "name": "AllUCUMExpressionForTime",
+  "title": "All UCUM Expression for Time",
+  "status": "draft",
+  "publisher": "FHIR Project team",
+  "contact": [
+    {
+      "telecom": [
+        {
+          "system": "url",
+          "value": "http://hl7.org/fhir"
+        }
+      ]
+    }
+  ],
+  "description": "Unified Code for Units of Measure (UCUM). This value set includes all UCUM codes for units of time",
+  "copyright": "The UCUM codes, UCUM table (regardless of format), and UCUM Specification are copyright © 1999-2009, Regenstrief Institute, Inc. and the Unified Codes for Units of Measures (UCUM) Organization. All rights reserved.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://unitsofmeasure.org",
+        "filter": [
+          {
+            "property": "canonical",
+            "op": "\u003d",
+            "value": "a"
+          }
+        ]
+      }
+    ]
+  }
+}
+{
+  "resourceType": "ValueSet",
+  "id": "provider-taxonomy",
+  "meta": {
+    "lastUpdated": "2019-11-01T09:29:23.356+11:00",
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/shareablevalueset"
+    ]
+  },
+  "text": {
+    "status": "generated",
+    "div": "\u003cdiv xmlns\u003d\"http://www.w3.org/1999/xhtml\"\u003e\n      \u003cp\u003e\n        This value set includes all possible NUCC Health Care Provider Taxonomy codes.\n      \u003c/p\u003e\n      \u003cp\u003e \n        The NUCC Health Care Provider Taxonomy codes are copyright © 2017, American Medical Association.\n     \u003c/p\u003e\n    \n    \u003c/div\u003e"
+  },
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-wg",
+      "valueCode": "vocab"
+    }
+  ],
+  "url": "http://hl7.org/fhir/ValueSet/provider-taxonomy",
+  "identifier": [
+    {
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:oid:2.16.840.1.113883.4.642.3.51"
+    }
+  ],
+  "version": "4.0.1",
+  "name": "Provider Taxonomy Codes",
+  "title": "ProviderTaxonomy",
+  "status": "draft",
+  "experimental": false,
+  "date": "2019-11-01T09:29:23+11:00",
+  "publisher": "FHIR Project team",
+  "contact": [
+    {
+      "telecom": [
+        {
+          "system": "url",
+          "value": "http://hl7.org/fhir"
+        }
+      ]
+    }
+  ],
+  "description": "NUCC Healthcare Provider Taxonomy codes",
+  "copyright": "This value set includes content from NUCC Health Care Provider Taxonomy Code Set for providers which is copyright © 2016+ American Medical Association. For commercial use, including sales or licensing, a license must be obtained",
+  "compose": {
+    "include": [
+      {
+        "system": "http://nucc.org/provider-taxonomy"
+      }
+    ]
+  }
+}
+{
+  "resourceType": "ValueSet",
+  "id": "clinvar",
+  "meta": {
+    "lastUpdated": "2019-11-01T09:29:23.356+11:00",
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/shareablevalueset"
+    ]
+  },
+  "text": {
+    "status": "generated",
+    "div": "\u003cdiv xmlns\u003d\"http://www.w3.org/1999/xhtml\"\u003e\u003ch2\u003eClin var\u003c/h2\u003e\u003cdiv\u003e\u003cp\u003eNCBI central repository for curating pathogenicity of potentially clinically relevant variants\u003c/p\u003e\n\u003c/div\u003e\u003cp\u003eThis value set includes codes from the following code systems:\u003c/p\u003e\u003cul\u003e\u003cli\u003eInclude all codes defined in \u003ca href\u003d\"http://www.ncbi.nlm.nih.gov/clinvar\"\u003e\u003ccode\u003ehttp://www.ncbi.nlm.nih.gov/clinvar\u003c/code\u003e\u003c/a\u003e\u003c/li\u003e\u003c/ul\u003e\u003c/div\u003e"
+  },
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-wg",
+      "valueCode": "oo"
+    }
+  ],
+  "url": "http://hl7.org/fhir/ValueSet/clinvar",
+  "identifier": [
+    {
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:oid:2.16.840.1.113883.4.642.3.1041"
+    }
+  ],
+  "version": "4.0.1",
+  "name": "ClinVar",
+  "title": "Clin var",
+  "status": "draft",
+  "experimental": false,
+  "date": "2019-11-01T09:29:23+11:00",
+  "publisher": "HL7 International - FHIR-Infrastructure",
+  "contact": [
+    {
+      "telecom": [
+        {
+          "system": "url",
+          "value": "http://hl7.org/fhir"
+        }
+      ]
+    }
+  ],
+  "description": "NCBI central repository for curating pathogenicity of potentially clinically relevant variants",
+  "compose": {
+    "include": [
+      {
+        "system": "http://www.ncbi.nlm.nih.gov/clinvar"
+      }
+    ]
+  }
+}
+{
+  "resourceType": "ValueSet",
+  "id": "narrative-status",
+  "meta": {
+    "lastUpdated": "2019-11-01T09:29:23.356+11:00",
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/shareablevalueset"
+    ]
+  },
+  "text": {
+    "status": "generated",
+    "div": "\u003cdiv xmlns\u003d\"http://www.w3.org/1999/xhtml\"\u003e\u003ch2\u003eNarrativeStatus\u003c/h2\u003e\u003cdiv\u003e\u003cp\u003eThe status of a resource narrative.\u003c/p\u003e\n\u003c/div\u003e\u003cp\u003eThis value set includes codes from the following code systems:\u003c/p\u003e\u003cul\u003e\u003cli\u003eInclude all codes defined in \u003ca href\u003d\"codesystem-narrative-status.html\"\u003e\u003ccode\u003ehttp://hl7.org/fhir/narrative-status\u003c/code\u003e\u003c/a\u003e\u003c/li\u003e\u003c/ul\u003e\u003c/div\u003e"
+  },
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-wg",
+      "valueCode": "fhir"
+    }
+  ],
+  "url": "http://hl7.org/fhir/ValueSet/narrative-status",
+  "identifier": [
+    {
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:oid:2.16.840.1.113883.4.642.3.55"
+    }
+  ],
+  "version": "4.0.1",
+  "name": "NarrativeStatus",
+  "title": "NarrativeStatus",
+  "status": "draft",
+  "experimental": false,
+  "date": "2019-11-01T09:29:23+11:00",
+  "publisher": "HL7 (FHIR Project)",
+  "contact": [
+    {
+      "telecom": [
+        {
+          "system": "url",
+          "value": "http://hl7.org/fhir"
+        },
+        {
+          "system": "email",
+          "value": "fhir@lists.hl7.org"
+        }
+      ]
+    }
+  ],
+  "description": "The status of a resource narrative.",
+  "immutable": true,
+  "compose": {
+    "include": [
+      {
+        "system": "http://hl7.org/fhir/narrative-status"
+      }
+    ]
+  }
+}
+{
+  "resourceType": "ValueSet",
+  "id": "copy-number-event",
+  "meta": {
+    "lastUpdated": "2019-11-01T09:29:23.356+11:00",
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/shareablevalueset"
+    ]
+  },
+  "text": {
+    "status": "generated",
+    "div": "\u003cdiv xmlns\u003d\"http://www.w3.org/1999/xhtml\"\u003e\u003ch2\u003eCopyNumberEvent\u003c/h2\u003e\u003cdiv\u003e\u003cp\u003eCopy Number Event.\u003c/p\u003e\n\u003c/div\u003e\u003cp\u003eThis value set includes codes from the following code systems:\u003c/p\u003e\u003cul\u003e\u003cli\u003eInclude all codes defined in \u003ca href\u003d\"codesystem-copy-number-event.html\"\u003e\u003ccode\u003ehttp://terminology.hl7.org/CodeSystem/copy-number-event\u003c/code\u003e\u003c/a\u003e\u003c/li\u003e\u003c/ul\u003e\u003c/div\u003e"
+  },
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-wg",
+      "valueCode": "cg"
+    }
+  ],
+  "url": "http://hl7.org/fhir/ValueSet/copy-number-event",
+  "identifier": [
+    {
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:oid:2.16.840.1.113883.4.642.3.226"
+    }
+  ],
+  "version": "4.0.1",
+  "name": "CopyNumberEvent",
+  "title": "CopyNumberEvent",
+  "status": "draft",
+  "experimental": false,
+  "date": "2019-11-01T09:29:23+11:00",
+  "publisher": "HL7 (FHIR Project)",
+  "contact": [
+    {
+      "telecom": [
+        {
+          "system": "url",
+     

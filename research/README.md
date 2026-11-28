@@ -23,6 +23,10 @@ is not "I remember measuring that".
 | [E11](E11-typed-schema/) | Encoding values by an inferred schema's logic — 73.3 % alone, but only 14 % on top of a dictionary |
 | [E12](E12-dimensions/) | Structure x dictionary x alphabet, crossed — the better a structure layer is alone, the more the dictionary already did its work |
 | [E13](E13-structure-codec/) | A real reversible structure codec and a transform registry — the honest gain is 8.3 %, not the proxies' 18 % |
+| [E14](E14-flat-id/) | A flat 24-bit profile identifier as a pure bitstream — 2.9 characters for the removal of a silent-misdecode class |
+| [E15](E15-transform-worth/) | What the structure transform is worth once each arrangement gets its own dictionary — 8.3 %, and negative on value-heavy documents |
+| [E16](E16-dictionary-layout/) | The 32 kB dictionary cap was folklore from a mistaken comment — a median 9.8 % left unclaimed, and no single right size |
+| [E17](E17-signature-scoring/) | A shortlist must score containment, not similarity — recall@16 from 45 % to 86 % |
 | E03 | Per-field-class binary encoding of FHIR (base64, UUID, system URI, timestamp) — not started; hypothesis stated in E02 |
 | E07 | Does clustering beat type-naming, or is it just bigger dictionaries? — the confound E05 could not separate |
 | E04 | Schema generated from StructureDefinition instead of inferred from samples — not started; E02 showed inference succeeds for 0/32 resource types |

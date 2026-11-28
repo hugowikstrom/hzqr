@@ -1,0 +1,76 @@
+{
+  "format": "hzqr-profile-2",
+  "id": 262,
+  "idText": "00000262",
+  "family": "repo-source",
+  "range": "permanent",
+  "codec": "B",
+  "transform": "none",
+  "dict": "26c3588db11e4d738af419c059e66e3990145402b9413d73dd8a07a89dad6e2f",
+  "schema": null,
+  "jsCodec": null,
+  "bundleBytes": 32768,
+  "measured": {
+    "dictBytes": 32768,
+    "servesKinds": [
+      "repo-markdown",
+      "repo-source"
+    ],
+    "trainingKinds": {
+      "repo-source": 3,
+      "web-json-schema": 1
+    }
+  },
+  "provenance": {
+    "mintedFrom": "TLT4RY",
+    "slot": 6,
+    "v1Type": "d006-repo-source",
+    "generated": "2026-11-27",
+    "note": "re-wrapped from the v1 catalogue; dictionary bytes unchanged"
+  },
+  "supersedes": null,
+  "supersededBy": null,
+  "sig": {
+    "keys": [
+      "array",
+      "bool",
+      "const",
+      "datetimeMin",
+      "decimal2",
+      "enum",
+      "int",
+      "number",
+      "object",
+      "pattern",
+      "string",
+      "text"
+    ],
+    "words": [
+      "codec",
+      "dir",
+      "error",
+      "export",
+      "from",
+      "function",
+      "httperror",
+      "join",
+      "json",
+      "length",
+      "meta",
+      "name",
+      "new",
+      "null",
+      "path",
+      "profile",
+      "return",
+      "samples",
+      "schema",
+      "set",
+      "stringify",
+      "the",
+      "throw",
+      "type"
+    ]
+  },
+  "created": "2026-11-27"
+}

@@ -119,7 +119,7 @@ All four dimensions, in order:
 | dimension | effect | note |
 |---|--:|---|
 | dictionary | **67.5 %** | larger than the other three combined |
-| structure | 18.3 % alone, **6.7 %** on top of a dictionary | negative on value-heavy documents |
+| structure | **35.9 %** alone, **18.1 %** on top of a dictionary (E10: 18.3 %), **8.3 %** with a codec that decodes (E13) | negative on value-heavy documents |
 | codec | **1.0 %** brotli over zlib | 6.9 % over zstd |
 | alphabet | 3.0 % | Base45 to packed base-44 |
 

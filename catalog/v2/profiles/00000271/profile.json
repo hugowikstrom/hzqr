@@ -1,0 +1,68 @@
+{
+  "format": "hzqr-profile-2",
+  "id": 271,
+  "idText": "00000271",
+  "family": "web-markdown-web",
+  "range": "permanent",
+  "codec": "B",
+  "transform": "none",
+  "dict": "dadbd6fe03865be0b28a3dbb00d1d2932d57bbc0722863b429ddc16a3d75ed5b",
+  "schema": null,
+  "jsCodec": null,
+  "bundleBytes": 32768,
+  "measured": {
+    "dictBytes": 32768,
+    "servesKinds": [
+      "web-markdown-web",
+      "web-openapi-yaml"
+    ],
+    "trainingKinds": {
+      "web-markdown-web": 53
+    }
+  },
+  "provenance": {
+    "mintedFrom": "A7WMYB",
+    "slot": 15,
+    "v1Type": "d015-web-markdown-web",
+    "generated": "2026-11-27",
+    "note": "re-wrapped from the v1 catalogue; dictionary bytes unchanged"
+  },
+  "supersedes": null,
+  "supersededBy": null,
+  "sig": {
+    "keys": [
+      "failure_fraction",
+      "include_subdomains",
+      "max_age",
+      "report_to",
+      "success_fraction"
+    ],
+    "words": [
+      "access",
+      "allow",
+      "browser",
+      "compat",
+      "content",
+      "control",
+      "for",
+      "glossary",
+      "header",
+      "headers",
+      "http",
+      "httpheader",
+      "reference",
+      "request",
+      "response",
+      "row",
+      "scope",
+      "specifications",
+      "table",
+      "tbody",
+      "the",
+      "title",
+      "type",
+      "web"
+    ]
+  },
+  "created": "2026-11-27"
+}

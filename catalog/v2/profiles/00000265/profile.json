@@ -1,0 +1,62 @@
+{
+  "format": "hzqr-profile-2",
+  "id": 265,
+  "idText": "00000265",
+  "family": "web-plain-text",
+  "range": "permanent",
+  "codec": "B",
+  "transform": "none",
+  "dict": "1e315e8ed55bf76fd04bc56808e30cdca36d86232e5b4690832460b8f03cf4ea",
+  "schema": null,
+  "jsCodec": null,
+  "bundleBytes": 32768,
+  "measured": {
+    "dictBytes": 32768,
+    "servesKinds": [
+      "web-plain-text"
+    ],
+    "trainingKinds": {
+      "web-plain-text": 4,
+      "web-markdown-web": 1
+    }
+  },
+  "provenance": {
+    "mintedFrom": "P35XVK",
+    "slot": 9,
+    "v1Type": "d009-web-plain-text",
+    "generated": "2026-11-27",
+    "note": "re-wrapped from the v1 catalogue; dictionary bytes unchanged"
+  },
+  "supersedes": null,
+  "supersededBy": null,
+  "sig": {
+    "keys": [],
+    "words": [
+      "17487",
+      "and",
+      "content",
+      "disposition",
+      "document",
+      "dtls",
+      "editor",
+      "filename",
+      "for",
+      "header",
+      "https",
+      "info",
+      "layer",
+      "not",
+      "org",
+      "protocol",
+      "rfc",
+      "sctp",
+      "the",
+      "this",
+      "tuexen",
+      "used",
+      "with",
+      "www"
+    ]
+  },
+  "created": "2026-11-27"
+}

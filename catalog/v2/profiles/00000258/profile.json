@@ -1,0 +1,62 @@
+{
+  "format": "hzqr-profile-2",
+  "id": 258,
+  "idText": "00000258",
+  "family": "web-plain-text",
+  "range": "permanent",
+  "codec": "B",
+  "transform": "none",
+  "dict": "34936842dbc42eb893072b2d501cd4f8e8df4d88ae321c6c3910c375ae043192",
+  "schema": null,
+  "jsCodec": null,
+  "bundleBytes": 32768,
+  "measured": {
+    "dictBytes": 32768,
+    "servesKinds": [],
+    "trainingKinds": {
+      "web-plain-text": 2
+    }
+  },
+  "provenance": {
+    "mintedFrom": "YVLI4N",
+    "slot": 2,
+    "v1Type": "d002-web-plain-text",
+    "generated": "2026-11-27",
+    "note": "re-wrapped from the v1 catalogue; dictionary bytes unchanged"
+  },
+  "supersedes": null,
+  "supersededBy": null,
+  "sig": {
+    "keys": [
+      "Initial version as published in RFC 2618",
+      "The OID assigned to RADIUS MIB work by the IANA."
+    ],
+    "words": [
+      "1999",
+      "access",
+      "and",
+      "authentication",
+      "client",
+      "counter32",
+      "current",
+      "description",
+      "for",
+      "ldap",
+      "management",
+      "mib",
+      "object",
+      "protocol",
+      "radius",
+      "rfc",
+      "server",
+      "standards",
+      "status",
+      "the",
+      "this",
+      "track",
+      "type",
+      "url"
+    ]
+  },
+  "created": "2026-11-27"
+}

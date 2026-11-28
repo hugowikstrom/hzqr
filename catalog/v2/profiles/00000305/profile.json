@@ -1,0 +1,76 @@
+{
+  "format": "hzqr-profile-2",
+  "id": 305,
+  "idText": "00000305",
+  "family": "web-gbfs",
+  "range": "permanent",
+  "codec": "B",
+  "transform": "none",
+  "dict": "0c9ae4be5a9059f091d23ecfe8147d3420b154854c27994679c984ff0ee8dc9c",
+  "schema": null,
+  "jsCodec": null,
+  "bundleBytes": 32768,
+  "measured": {
+    "dictBytes": 32768,
+    "servesKinds": [
+      "web-csv",
+      "web-gbfs"
+    ],
+    "trainingKinds": {
+      "web-gbfs": 23
+    }
+  },
+  "provenance": {
+    "mintedFrom": "QPWAJN",
+    "slot": 49,
+    "v1Type": "d049-web-gbfs",
+    "generated": "2026-11-27",
+    "note": "re-wrapped from the v1 catalogue; dictionary bytes unchanged"
+  },
+  "supersedes": null,
+  "supersededBy": null,
+  "sig": {
+    "keys": [
+      "data",
+      "form_factor",
+      "last_updated",
+      "max_range_meters",
+      "name",
+      "pricing_plan_ids",
+      "propulsion_type",
+      "return_constraint",
+      "rider_capacity",
+      "ttl",
+      "vehicle_type_id",
+      "vehicle_types",
+      "version"
+    ],
+    "words": [
+      "24000",
+      "2ea3c8b2",
+      "42ba",
+      "4c53",
+      "56ba",
+      "assist",
+      "bicycle",
+      "dott",
+      "electric",
+      "factor",
+      "form",
+      "ids",
+      "last",
+      "max",
+      "meters",
+      "plan",
+      "pricing",
+      "propulsion",
+      "range",
+      "scooter",
+      "type",
+      "types",
+      "updated",
+      "vehicle"
+    ]
+  },
+  "created": "2026-11-27"
+}

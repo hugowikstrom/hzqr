@@ -1,0 +1,1059 @@
+<?xml version="1.0" encoding="UTF-8"?><ValueSet xmlns="http://hl7.org/fhir">
+  <id value="example-filter"/>
+  <meta>
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+  <text>
+    <status value="generated"/>
+    <div xmlns="http://www.w3.org/1999/xhtml">
+      <h2>ACME Codes for Cholesterol: Plasma only</h2>
+      <div>
+        <p>ACME Codes for Cholesterol: Plasma only - demonstrating the use of a filter defined in a CodeSystem</p>
+
+      </div>
+      <p>This value set includes codes from the following code systems:</p>
+      <ul>
+        <li>Include codes from 
+          <a href="codesystem-example.html">
+            <code>http://hl7.org/fhir/CodeSystem/example</code>
+          </a> where acme-plasma  =  true
+        </li>
+      </ul>
+    </div>
+  </text>
+  <url value="http://hl7.org/fhir/ValueSet/example-filter"/>
+  <version value="4.0.1"/>
+  <name value="ACMECholCodesPlasma"/>
+  <title value="ACME Codes for Cholesterol: Plasma only"/>
+  <status value="draft"/>
+  <experimental value="true"/>
+  <date value="2018-11-01"/>
+  <publisher value="HL7 International"/>
+  <contact>
+    <name value="FHIR project team"/>
+    <telecom>
+      <system value="url"/>
+      <value value="http://hl7.org/fhir"/>
+    </telecom>
+  </contact>
+  <description value="ACME Codes for Cholesterol: Plasma only - demonstrating the use of a filter defined in a CodeSystem"/>
+  <compose>
+    <include>
+      <system value="http://hl7.org/fhir/CodeSystem/example"/>
+      <filter>
+        <property value="acme-plasma"/>
+        <op value="="/>
+        <value value="true"/>
+      </filter>
+    </include>
+  </compose>
+</ValueSet>
+<?xml version="1.0" encoding="UTF-8"?><ConceptMap xmlns="http://hl7.org/fhir">
+  <id value="cdshooks-indicator"/>
+  <meta>
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+  <text>
+    <status value="generated"/>
+    <div xmlns="http://www.w3.org/1999/xhtml">
+      <h2>IndicatorToRequestPriority (http://cds-hooks.hl7.org/ConceptMap/indicator-to-request-priority)</h2>
+      <p>Mapping from http://cds-hooks.hl7.org/ValueSet/indicator to 
+        <a href="valueset-request-priority.html">http://hl7.org/fhir/ValueSet/request-priority</a>
+      </p>
+      <p>DRAFT. Published on ?? by null. </p>
+      <div>
+        <p>This concept map defines a mapping from CDS Hooks indicator to request priority.</p>
+
+      </div>
+      <br/>
+      <table class="grid">
+        <tr>
+          <td>
+            <b>Source Code</b>
+          </td>
+          <td>
+            <b>Equivalence</b>
+          </td>
+          <td>
+            <b>Destination Code</b>
+          </td>
+        </tr>
+        <tr>
+          <td>info</td>
+          <td>equal</td>
+          <td>routine</td>
+        </tr>
+        <tr>
+          <td>warning</td>
+          <td>equal</td>
+          <td>urgent</td>
+        </tr>
+        <tr>
+          <td>critical</td>
+          <td>equal</td>
+          <td>stat</td>
+        </tr>
+      </table>
+    </div>
+  </text>
+  <url value="http://cds-hooks.hl7.org/ConceptMap/indicator-to-request-priority"/>
+  <name value="IndicatorToRequestPriority"/>
+  <status value="draft"/>
+  <experimental value="false"/>
+  <description value="This concept map defines a mapping from CDS Hooks indicator to request priority."/>
+  <sourceCanonical value="http://cds-hooks.hl7.org/ValueSet/indicator"/>
+  <targetCanonical value="http://hl7.org/fhir/ValueSet/request-priority"/>
+  <group>
+    <element>
+      <code value="info"/>
+      <target>
+        <code value="routine"/>
+        <equivalence value="equal"/>
+      </target>
+    </element>
+    <element>
+      <code value="warning"/>
+      <target>
+        <code value="urgent"/>
+        <equivalence value="equal"/>
+      </target>
+    </element>
+    <element>
+      <code value="critical"/>
+      <target>
+        <code value="stat"/>
+        <equivalence value="equal"/>
+      </target>
+    </element>
+  </group>
+</ConceptMap>
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ConceptMap xmlns="http://hl7.org/fhir">
+  <id value="sc-product-status"/>
+  <text>
+    <status value="generated"/>
+    <div xmlns="http://www.w3.org/1999/xhtml">
+      <h2>BiologicallyDerivedProductStatusCanonicalMap (http://hl7.org/fhir/ConceptMap/sc-product-status)</h2>
+      <p>Mapping from 
+        <a href="valueset-product-status.html">http://hl7.org/fhir/ValueSet/product-status</a> to 
+        <a href="valueset-resource-status.html">http://hl7.org/fhir/ValueSet/resource-status</a>
+      </p>
+      <p>DRAFT. Published on 01/11/2019 9:29:23 AM by HL7 (FHIR Project) (
+        <a href="http://hl7.org/fhir">http://hl7.org/fhir</a>, 
+        <a href="mailto:fhir@lists.hl7.org">fhir@lists.hl7.org</a>). 
+      </p>
+      <div>
+        <p>Canonical Mapping for &quot;Biologically Derived Product Status.&quot;</p>
+
+      </div>
+      <br/>
+      <table class="grid">
+        <tr>
+          <td>
+            <b>Source Code</b>
+          </td>
+          <td>
+            <b>Equivalence</b>
+          </td>
+          <td>
+            <b>Destination Code</b>
+          </td>
+        </tr>
+        <tr>
+          <td>available</td>
+          <td>equivalent</td>
+          <td>active</td>
+        </tr>
+        <tr>
+          <td>unavailable</td>
+          <td>equivalent</td>
+          <td>busy-unavailable</td>
+        </tr>
+      </table>
+    </div>
+  </text>
+  <url value="http://hl7.org/fhir/ConceptMap/sc-product-status"/>
+  <version value="4.0.1"/>
+  <name value="BiologicallyDerivedProductStatusCanonicalMap"/>
+  <title value="Canonical Mapping for &quot;BiologicallyDerivedProductStatus&quot;"/>
+  <status value="draft"/>
+  <date value="2019-11-01T09:29:23+11:00"/>
+  <publisher value="HL7 (FHIR Project)"/>
+  <contact>
+    <telecom>
+      <system value="url"/>
+      <value value="http://hl7.org/fhir"/>
+    </telecom>
+    <telecom>
+      <system value="email"/>
+      <value value="fhir@lists.hl7.org"/>
+    </telecom>
+  </contact>
+  <description value="Canonical Mapping for &quot;Biologically Derived Product Status.&quot;"/>
+  <sourceCanonical value="http://hl7.org/fhir/ValueSet/product-status"/>
+  <targetCanonical value="http://hl7.org/fhir/ValueSet/resource-status"/>
+  <group>
+    <source value="http://hl7.org/fhir/product-status"/>
+    <target value="http://hl7.org/fhir/resource-status"/>
+    <element>
+      <code value="available"/>
+      <target>
+        <code value="active"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="unavailable"/>
+      <target>
+        <code value="busy-unavailable"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+  </group>
+</ConceptMap>
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ConceptMap xmlns="http://hl7.org/fhir">
+  <id value="sc-medication-status"/>
+  <text>
+    <status value="generated"/>
+    <div xmlns="http://www.w3.org/1999/xhtml">
+      <h2>Medication Status CodesCanonicalMap (http://hl7.org/fhir/ConceptMap/sc-medication-status)</h2>
+      <p>Mapping from 
+        <a href="valueset-medication-status.html">http://hl7.org/fhir/ValueSet/medication-status</a> to 
+        <a href="valueset-resource-status.html">http://hl7.org/fhir/ValueSet/resource-status</a>
+      </p>
+      <p>DRAFT. Published on 01/11/2019 9:29:23 AM by FHIR Project team (
+        <a href="http://hl7.org/fhir">http://hl7.org/fhir</a>). 
+      </p>
+      <div>
+        <p>Canonical Mapping for &quot;Medication Status Codes&quot;</p>
+
+      </div>
+      <br/>
+      <table class="grid">
+        <tr>
+          <td>
+            <b>Source Code</b>
+          </td>
+          <td>
+            <b>Equivalence</b>
+          </td>
+          <td>
+            <b>Destination Code</b>
+          </td>
+        </tr>
+        <tr>
+          <td>entered-in-error</td>
+          <td>equivalent</td>
+          <td>error</td>
+        </tr>
+        <tr>
+          <td>active</td>
+          <td>equivalent</td>
+          <td>active</td>
+        </tr>
+        <tr>
+          <td>inactive</td>
+          <td>equivalent</td>
+          <td>inactive</td>
+        </tr>
+      </table>
+    </div>
+  </text>
+  <url value="http://hl7.org/fhir/ConceptMap/sc-medication-status"/>
+  <version value="4.0.1"/>
+  <name value="Medication Status CodesCanonicalMap"/>
+  <title value="Canonical Mapping for &quot;Medication  status  codes&quot;"/>
+  <status value="draft"/>
+  <date value="2019-11-01T09:29:23+11:00"/>
+  <publisher value="FHIR Project team"/>
+  <contact>
+    <telecom>
+      <system value="url"/>
+      <value value="http://hl7.org/fhir"/>
+    </telecom>
+  </contact>
+  <description value="Canonical Mapping for &quot;Medication Status Codes&quot;"/>
+  <sourceCanonical value="http://hl7.org/fhir/ValueSet/medication-status"/>
+  <targetCanonical value="http://hl7.org/fhir/ValueSet/resource-status"/>
+  <group>
+    <source value="http://hl7.org/fhir/CodeSystem/medication-status"/>
+    <target value="http://hl7.org/fhir/resource-status"/>
+    <element>
+      <code value="entered-in-error"/>
+      <target>
+        <code value="error"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="active"/>
+      <target>
+        <code value="active"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="inactive"/>
+      <target>
+        <code value="inactive"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+  </group>
+</ConceptMap>
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ConceptMap xmlns="http://hl7.org/fhir">
+  <id value="sc-list-status"/>
+  <text>
+    <status value="generated"/>
+    <div xmlns="http://www.w3.org/1999/xhtml">
+      <h2>ListStatusCanonicalMap (http://hl7.org/fhir/ConceptMap/sc-list-status)</h2>
+      <p>Mapping from 
+        <a href="valueset-list-status.html">http://hl7.org/fhir/ValueSet/list-status</a> to 
+        <a href="valueset-resource-status.html">http://hl7.org/fhir/ValueSet/resource-status</a>
+      </p>
+      <p>DRAFT. Published on 01/11/2019 9:29:23 AM by HL7 (FHIR Project) (
+        <a href="http://hl7.org/fhir">http://hl7.org/fhir</a>, 
+        <a href="mailto:fhir@lists.hl7.org">fhir@lists.hl7.org</a>). 
+      </p>
+      <div>
+        <p>Canonical Mapping for &quot;The current state of the list.&quot;</p>
+
+      </div>
+      <br/>
+      <table class="grid">
+        <tr>
+          <td>
+            <b>Source Code</b>
+          </td>
+          <td>
+            <b>Equivalence</b>
+          </td>
+          <td>
+            <b>Destination Code</b>
+          </td>
+        </tr>
+        <tr>
+          <td>entered-in-error</td>
+          <td>equivalent</td>
+          <td>error</td>
+        </tr>
+        <tr>
+          <td>current</td>
+          <td>equivalent</td>
+          <td>active</td>
+        </tr>
+        <tr>
+          <td>retired</td>
+          <td>equivalent</td>
+          <td>inactive</td>
+        </tr>
+      </table>
+    </div>
+  </text>
+  <url value="http://hl7.org/fhir/ConceptMap/sc-list-status"/>
+  <version value="4.0.1"/>
+  <name value="ListStatusCanonicalMap"/>
+  <title value="Canonical Mapping for &quot;ListStatus&quot;"/>
+  <status value="draft"/>
+  <date value="2019-11-01T09:29:23+11:00"/>
+  <publisher value="HL7 (FHIR Project)"/>
+  <contact>
+    <telecom>
+      <system value="url"/>
+      <value value="http://hl7.org/fhir"/>
+    </telecom>
+    <telecom>
+      <system value="email"/>
+      <value value="fhir@lists.hl7.org"/>
+    </telecom>
+  </contact>
+  <description value="Canonical Mapping for &quot;The current state of the list.&quot;"/>
+  <sourceCanonical value="http://hl7.org/fhir/ValueSet/list-status"/>
+  <targetCanonical value="http://hl7.org/fhir/ValueSet/resource-status"/>
+  <group>
+    <source value="http://hl7.org/fhir/list-status"/>
+    <target value="http://hl7.org/fhir/resource-status"/>
+    <element>
+      <code value="entered-in-error"/>
+      <target>
+        <code value="error"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="current"/>
+      <target>
+        <code value="active"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="retired"/>
+      <target>
+        <code value="inactive"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+  </group>
+</ConceptMap>
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ConceptMap xmlns="http://hl7.org/fhir">
+  <id value="sc-medicationknowledge-status"/>
+  <text>
+    <status value="generated"/>
+    <div xmlns="http://www.w3.org/1999/xhtml">
+      <h2>MedicationKnowledge Status CodesCanonicalMap (http://hl7.org/fhir/ConceptMap/sc-medicationknowledge-status)</h2>
+      <p>Mapping from 
+        <a href="valueset-medicationknowledge-status.html">http://hl7.org/fhir/ValueSet/medicationknowledge-status</a> to 
+        <a href="valueset-resource-status.html">http://hl7.org/fhir/ValueSet/resource-status</a>
+      </p>
+      <p>DRAFT. Published on 01/11/2019 9:29:23 AM by FHIR Project team (
+        <a href="http://hl7.org/fhir">http://hl7.org/fhir</a>). 
+      </p>
+      <div>
+        <p>Canonical Mapping for &quot;MedicationKnowledge Status Codes&quot;</p>
+
+      </div>
+      <br/>
+      <table class="grid">
+        <tr>
+          <td>
+            <b>Source Code</b>
+          </td>
+          <td>
+            <b>Equivalence</b>
+          </td>
+          <td>
+            <b>Destination Code</b>
+          </td>
+        </tr>
+        <tr>
+          <td>entered-in-error</td>
+          <td>equivalent</td>
+          <td>error</td>
+        </tr>
+        <tr>
+          <td>active</td>
+          <td>equivalent</td>
+          <td>active</td>
+        </tr>
+        <tr>
+          <td>inactive</td>
+          <td>equivalent</td>
+          <td>inactive</td>
+        </tr>
+      </table>
+    </div>
+  </text>
+  <url value="http://hl7.org/fhir/ConceptMap/sc-medicationknowledge-status"/>
+  <version value="4.0.1"/>
+  <name value="MedicationKnowledge Status CodesCanonicalMap"/>
+  <title value="Canonical Mapping for &quot;Medication knowledge  status  codes&quot;"/>
+  <status value="draft"/>
+  <date value="2019-11-01T09:29:23+11:00"/>
+  <publisher value="FHIR Project team"/>
+  <contact>
+    <telecom>
+      <system value="url"/>
+      <value value="http://hl7.org/fhir"/>
+    </telecom>
+  </contact>
+  <description value="Canonical Mapping for &quot;MedicationKnowledge Status Codes&quot;"/>
+  <sourceCanonical value="http://hl7.org/fhir/ValueSet/medicationknowledge-status"/>
+  <targetCanonical value="http://hl7.org/fhir/ValueSet/resource-status"/>
+  <group>
+    <source value="http://terminology.hl7.org/CodeSystem/medicationknowledge-status"/>
+    <target value="http://hl7.org/fhir/resource-status"/>
+    <element>
+      <code value="entered-in-error"/>
+      <target>
+        <code value="error"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="active"/>
+      <target>
+        <code value="active"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="inactive"/>
+      <target>
+        <code value="inactive"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+  </group>
+</ConceptMap>
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ConceptMap xmlns="http://hl7.org/fhir">
+  <id value="sc-location-status"/>
+  <text>
+    <status value="generated"/>
+    <div xmlns="http://www.w3.org/1999/xhtml">
+      <h2>LocationStatusCanonicalMap (http://hl7.org/fhir/ConceptMap/sc-location-status)</h2>
+      <p>Mapping from 
+        <a href="valueset-location-status.html">http://hl7.org/fhir/ValueSet/location-status</a> to 
+        <a href="valueset-resource-status.html">http://hl7.org/fhir/ValueSet/resource-status</a>
+      </p>
+      <p>DRAFT. Published on 01/11/2019 9:29:23 AM by HL7 (FHIR Project) (
+        <a href="http://hl7.org/fhir">http://hl7.org/fhir</a>, 
+        <a href="mailto:fhir@lists.hl7.org">fhir@lists.hl7.org</a>). 
+      </p>
+      <div>
+        <p>Canonical Mapping for &quot;Indicates whether the location is still in use.&quot;</p>
+
+      </div>
+      <br/>
+      <table class="grid">
+        <tr>
+          <td>
+            <b>Source Code</b>
+          </td>
+          <td>
+            <b>Equivalence</b>
+          </td>
+          <td>
+            <b>Destination Code</b>
+          </td>
+        </tr>
+        <tr>
+          <td>active</td>
+          <td>equivalent</td>
+          <td>active</td>
+        </tr>
+        <tr>
+          <td>suspended</td>
+          <td>equivalent</td>
+          <td>suspended</td>
+        </tr>
+        <tr>
+          <td>inactive</td>
+          <td>equivalent</td>
+          <td>inactive</td>
+        </tr>
+      </table>
+    </div>
+  </text>
+  <url value="http://hl7.org/fhir/ConceptMap/sc-location-status"/>
+  <version value="4.0.1"/>
+  <name value="LocationStatusCanonicalMap"/>
+  <title value="Canonical Mapping for &quot;LocationStatus&quot;"/>
+  <status value="draft"/>
+  <date value="2019-11-01T09:29:23+11:00"/>
+  <publisher value="HL7 (FHIR Project)"/>
+  <contact>
+    <telecom>
+      <system value="url"/>
+      <value value="http://hl7.org/fhir"/>
+    </telecom>
+    <telecom>
+      <system value="email"/>
+      <value value="fhir@lists.hl7.org"/>
+    </telecom>
+  </contact>
+  <description value="Canonical Mapping for &quot;Indicates whether the location is still in use.&quot;"/>
+  <sourceCanonical value="http://hl7.org/fhir/ValueSet/location-status"/>
+  <targetCanonical value="http://hl7.org/fhir/ValueSet/resource-status"/>
+  <group>
+    <source value="http://hl7.org/fhir/location-status"/>
+    <target value="http://hl7.org/fhir/resource-status"/>
+    <element>
+      <code value="active"/>
+      <target>
+        <code value="active"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="suspended"/>
+      <target>
+        <code value="suspended"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="inactive"/>
+      <target>
+        <code value="inactive"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+  </group>
+</ConceptMap>
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ConceptMap xmlns="http://hl7.org/fhir">
+  <id value="sc-measure-report-status"/>
+  <text>
+    <status value="generated"/>
+    <div xmlns="http://www.w3.org/1999/xhtml">
+      <h2>MeasureReportStatusCanonicalMap (http://hl7.org/fhir/ConceptMap/sc-measure-report-status)</h2>
+      <p>Mapping from 
+        <a href="valueset-measure-report-status.html">http://hl7.org/fhir/ValueSet/measure-report-status</a> to 
+        <a href="valueset-resource-status.html">http://hl7.org/fhir/ValueSet/resource-status</a>
+      </p>
+      <p>DRAFT. Published on 01/11/2019 9:29:23 AM by HL7 (FHIR Project) (
+        <a href="http://hl7.org/fhir">http://hl7.org/fhir</a>, 
+        <a href="mailto:fhir@lists.hl7.org">fhir@lists.hl7.org</a>). 
+      </p>
+      <div>
+        <p>Canonical Mapping for &quot;The status of the measure report.&quot;</p>
+
+      </div>
+      <br/>
+      <table class="grid">
+        <tr>
+          <td>
+            <b>Source Code</b>
+          </td>
+          <td>
+            <b>Equivalence</b>
+          </td>
+          <td>
+            <b>Destination Code</b>
+          </td>
+        </tr>
+        <tr>
+          <td>pending</td>
+          <td>equivalent</td>
+          <td>active</td>
+        </tr>
+        <tr>
+          <td>error</td>
+          <td>equivalent</td>
+          <td>failed</td>
+        </tr>
+        <tr>
+          <td>complete</td>
+          <td>equivalent</td>
+          <td>complete</td>
+        </tr>
+      </table>
+    </div>
+  </text>
+  <url value="http://hl7.org/fhir/ConceptMap/sc-measure-report-status"/>
+  <version value="4.0.1"/>
+  <name value="MeasureReportStatusCanonicalMap"/>
+  <title value="Canonical Mapping for &quot;MeasureReportStatus&quot;"/>
+  <status value="draft"/>
+  <date value="2019-11-01T09:29:23+11:00"/>
+  <publisher value="HL7 (FHIR Project)"/>
+  <contact>
+    <telecom>
+      <system value="url"/>
+      <value value="http://hl7.org/fhir"/>
+    </telecom>
+    <telecom>
+      <system value="email"/>
+      <value value="fhir@lists.hl7.org"/>
+    </telecom>
+  </contact>
+  <description value="Canonical Mapping for &quot;The status of the measure report.&quot;"/>
+  <sourceCanonical value="http://hl7.org/fhir/ValueSet/measure-report-status"/>
+  <targetCanonical value="http://hl7.org/fhir/ValueSet/resource-status"/>
+  <group>
+    <source value="http://hl7.org/fhir/measure-report-status"/>
+    <target value="http://hl7.org/fhir/resource-status"/>
+    <element>
+      <code value="pending"/>
+      <target>
+        <code value="active"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="error"/>
+      <target>
+        <code value="failed"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="complete"/>
+      <target>
+        <code value="complete"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+  </group>
+</ConceptMap>
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ConceptMap xmlns="http://hl7.org/fhir">
+  <id value="sc-allergyintolerance-clinical"/>
+  <text>
+    <status value="generated"/>
+    <div xmlns="http://www.w3.org/1999/xhtml">
+      <h2>AllergyIntoleranceClinicalStatusCodesCanonicalMap (http://hl7.org/fhir/ConceptMap/sc-allergyintolerance-clinical)</h2>
+      <p>Mapping from 
+        <a href="valueset-allergyintolerance-clinical.html">http://hl7.org/fhir/ValueSet/allergyintolerance-clinical</a> to 
+        <a href="valueset-resource-status.html">http://hl7.org/fhir/ValueSet/resource-status</a>
+      </p>
+      <p>DRAFT. Published on 01/11/2019 9:29:23 AM by FHIR Project team (
+        <a href="http://hl7.org/fhir">http://hl7.org/fhir</a>). 
+      </p>
+      <div>
+        <p>Canonical Mapping for &quot;Preferred value set for AllergyIntolerance Clinical Status.&quot;</p>
+
+      </div>
+      <br/>
+      <table class="grid">
+        <tr>
+          <td>
+            <b>Source Code</b>
+          </td>
+          <td>
+            <b>Equivalence</b>
+          </td>
+          <td>
+            <b>Destination Code</b>
+          </td>
+        </tr>
+        <tr>
+          <td>active</td>
+          <td>equivalent</td>
+          <td>active</td>
+        </tr>
+        <tr>
+          <td>inactive</td>
+          <td>equivalent</td>
+          <td>inactive</td>
+        </tr>
+        <tr>
+          <td>resolved</td>
+          <td>equivalent</td>
+          <td>resolved</td>
+        </tr>
+      </table>
+    </div>
+  </text>
+  <url value="http://hl7.org/fhir/ConceptMap/sc-allergyintolerance-clinical"/>
+  <version value="4.0.1"/>
+  <name value="AllergyIntoleranceClinicalStatusCodesCanonicalMap"/>
+  <title value="Canonical Mapping for &quot;AllergyIntolerance Clinical Status Codes&quot;"/>
+  <status value="draft"/>
+  <date value="2019-11-01T09:29:23+11:00"/>
+  <publisher value="FHIR Project team"/>
+  <contact>
+    <telecom>
+      <system value="url"/>
+      <value value="http://hl7.org/fhir"/>
+    </telecom>
+  </contact>
+  <description value="Canonical Mapping for &quot;Preferred value set for AllergyIntolerance Clinical Status.&quot;"/>
+  <sourceCanonical value="http://hl7.org/fhir/ValueSet/allergyintolerance-clinical"/>
+  <targetCanonical value="http://hl7.org/fhir/ValueSet/resource-status"/>
+  <group>
+    <source value="http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical"/>
+    <target value="http://hl7.org/fhir/resource-status"/>
+    <element>
+      <code value="active"/>
+      <target>
+        <code value="active"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="inactive"/>
+      <target>
+        <code value="inactive"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="resolved"/>
+      <target>
+        <code value="resolved"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+  </group>
+</ConceptMap>
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ConceptMap xmlns="http://hl7.org/fhir">
+  <id value="sc-substance-status"/>
+  <text>
+    <status value="generated"/>
+    <div xmlns="http://www.w3.org/1999/xhtml">
+      <h2>FHIRSubstanceStatusCanonicalMap (http://hl7.org/fhir/ConceptMap/sc-substance-status)</h2>
+      <p>Mapping from 
+        <a href="valueset-substance-status.html">http://hl7.org/fhir/ValueSet/substance-status</a> to 
+        <a href="valueset-resource-status.html">http://hl7.org/fhir/ValueSet/resource-status</a>
+      </p>
+      <p>DRAFT. Published on 01/11/2019 9:29:23 AM by HL7 (FHIR Project) (
+        <a href="http://hl7.org/fhir">http://hl7.org/fhir</a>, 
+        <a href="mailto:fhir@lists.hl7.org">fhir@lists.hl7.org</a>). 
+      </p>
+      <div>
+        <p>Canonical Mapping for &quot;A code to indicate if the substance is actively used.&quot;</p>
+
+      </div>
+      <br/>
+      <table class="grid">
+        <tr>
+          <td>
+            <b>Source Code</b>
+          </td>
+          <td>
+            <b>Equivalence</b>
+          </td>
+          <td>
+            <b>Destination Code</b>
+          </td>
+        </tr>
+        <tr>
+          <td>entered-in-error</td>
+          <td>equivalent</td>
+          <td>error</td>
+        </tr>
+        <tr>
+          <td>active</td>
+          <td>equivalent</td>
+          <td>active</td>
+        </tr>
+        <tr>
+          <td>inactive</td>
+          <td>equivalent</td>
+          <td>inactive</td>
+        </tr>
+      </table>
+    </div>
+  </text>
+  <url value="http://hl7.org/fhir/ConceptMap/sc-substance-status"/>
+  <version value="4.0.1"/>
+  <name value="FHIRSubstanceStatusCanonicalMap"/>
+  <title value="Canonical Mapping for &quot;FHIRSubstanceStatus&quot;"/>
+  <status value="draft"/>
+  <date value="2019-11-01T09:29:23+11:00"/>
+  <publisher value="HL7 (FHIR Project)"/>
+  <contact>
+    <telecom>
+      <system value="url"/>
+      <value value="http://hl7.org/fhir"/>
+    </telecom>
+    <telecom>
+      <system value="email"/>
+      <value value="fhir@lists.hl7.org"/>
+    </telecom>
+  </contact>
+  <description value="Canonical Mapping for &quot;A code to indicate if the substance is actively used.&quot;"/>
+  <sourceCanonical value="http://hl7.org/fhir/ValueSet/substance-status"/>
+  <targetCanonical value="http://hl7.org/fhir/ValueSet/resource-status"/>
+  <group>
+    <source value="http://hl7.org/fhir/substance-status"/>
+    <target value="http://hl7.org/fhir/resource-status"/>
+    <element>
+      <code value="entered-in-error"/>
+      <target>
+        <code value="error"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="active"/>
+      <target>
+        <code value="active"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="inactive"/>
+      <target>
+        <code value="inactive"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+  </group>
+</ConceptMap>
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ConceptMap xmlns="http://hl7.org/fhir">
+  <id value="sc-document-reference-status"/>
+  <text>
+    <status value="generated"/>
+    <div xmlns="http://www.w3.org/1999/xhtml">
+      <h2>DocumentReferenceStatusCanonicalMap (http://hl7.org/fhir/ConceptMap/sc-document-reference-status)</h2>
+      <p>Mapping from 
+        <a href="valueset-document-reference-status.html">http://hl7.org/fhir/ValueSet/document-reference-status</a> to 
+        <a href="valueset-resource-status.html">http://hl7.org/fhir/ValueSet/resource-status</a>
+      </p>
+      <p>DRAFT. Published on 01/11/2019 9:29:23 AM by HL7 (FHIR Project) (
+        <a href="http://hl7.org/fhir">http://hl7.org/fhir</a>, 
+        <a href="mailto:fhir@lists.hl7.org">fhir@lists.hl7.org</a>). 
+      </p>
+      <div>
+        <p>Canonical Mapping for &quot;The status of the document reference.&quot;</p>
+
+      </div>
+      <br/>
+      <table class="grid">
+        <tr>
+          <td>
+            <b>Source Code</b>
+          </td>
+          <td>
+            <b>Equivalence</b>
+          </td>
+          <td>
+            <b>Destination Code</b>
+          </td>
+        </tr>
+        <tr>
+          <td>entered-in-error</td>
+          <td>equivalent</td>
+          <td>error</td>
+        </tr>
+        <tr>
+          <td>current</td>
+          <td>equivalent</td>
+          <td>active</td>
+        </tr>
+        <tr>
+          <td>superseded</td>
+          <td>equivalent</td>
+          <td>inactive</td>
+        </tr>
+      </table>
+    </div>
+  </text>
+  <url value="http://hl7.org/fhir/ConceptMap/sc-document-reference-status"/>
+  <version value="4.0.1"/>
+  <name value="DocumentReferenceStatusCanonicalMap"/>
+  <title value="Canonical Mapping for &quot;DocumentReferenceStatus&quot;"/>
+  <status value="draft"/>
+  <date value="2019-11-01T09:29:23+11:00"/>
+  <publisher value="HL7 (FHIR Project)"/>
+  <contact>
+    <telecom>
+      <system value="url"/>
+      <value value="http://hl7.org/fhir"/>
+    </telecom>
+    <telecom>
+      <system value="email"/>
+      <value value="fhir@lists.hl7.org"/>
+    </telecom>
+  </contact>
+  <description value="Canonical Mapping for &quot;The status of the document reference.&quot;"/>
+  <sourceCanonical value="http://hl7.org/fhir/ValueSet/document-reference-status"/>
+  <targetCanonical value="http://hl7.org/fhir/ValueSet/resource-status"/>
+  <group>
+    <source value="http://hl7.org/fhir/document-reference-status"/>
+    <target value="http://hl7.org/fhir/resource-status"/>
+    <element>
+      <code value="entered-in-error"/>
+      <target>
+        <code value="error"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="current"/>
+      <target>
+        <code value="active"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="superseded"/>
+      <target>
+        <code value="inactive"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+  </group>
+</ConceptMap>
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ConceptMap xmlns="http://hl7.org/fhir">
+  <id value="sc-fm-status"/>
+  <text>
+    <status value="generated"/>
+    <div xmlns="http://www.w3.org/1999/xhtml">
+      <h2>FinancialResourceStatusCodesCanonicalMap (http://hl7.org/fhir/ConceptMap/sc-fm-status)</h2>
+      <p>Mapping from 
+        <a href="valueset-fm-status.html">http://hl7.org/fhir/ValueSet/fm-status</a> to 
+        <a href="valueset-resource-status.html">http://hl7.org/fhir/ValueSet/resource-status</a>
+      </p>
+      <p>DRAFT. Published on 01/11/2019 9:29:23 AM by Financial Management (
+        <a href="http://hl7.org/fhir">http://hl7.org/fhir</a>). 
+      </p>
+      <div>
+        <p>Canonical Mapping for &quot;This value set includes Status codes.&quot;</p>
+
+      </div>
+      <br/>
+      <table class="grid">
+        <tr>
+          <td>
+            <b>Source Code</b>
+          </td>
+          <td>
+            <b>Equivalence</b>
+          </td>
+          <td>
+            <b>Destination Code</b>
+          </td>
+        </tr>
+        <tr>
+          <td>entered-in-error</td>
+          <td>equivalent</td>
+          <td>error</td>
+        </tr>
+        <tr>
+          <td>draft</td>
+          <td>equivalent</td>
+          <td>draft</td>
+        </tr>
+        <tr>
+          <td>active</td>
+          <td>equivalent</td>
+          <td>active</td>
+        </tr>
+        <tr>
+          <td>cancelled</td>
+          <td>equivalent</td>
+          <td>abandoned</td>
+        </tr>
+      </table>
+    </div>
+  </text>
+  <url value="http://hl7.org/fhir/ConceptMap/sc-fm-status"/>
+  <version value="4.0.1"/>
+  <name value="FinancialResourceStatusCodesCanonicalMap"/>
+  <title value="Canonical Mapping for &quot;Financial Resource Status Codes&quot;"/>
+  <status value="draft"/>
+  <date value="2019-11-01T09:29:23+11:00"/>
+  <publisher value="Financial Management"/>
+  <contact>
+    <telecom>
+      <system value="url"/>
+      <value value="http://hl7.org/fhir"/>
+    </telecom>
+  </contact>
+  <description value="Canonical Mapping for &quot;This value set includes Status codes.&quot;"/>
+  <sourceCanonical value="http://hl7.org/fhir/ValueSet/fm-status"/>
+  <targetCanonical value="http://hl7.org/fhir/ValueSet/resource-status"/>
+  <group>
+    <source value="http://hl7.org/fhir/fm-status"/>
+    <target value="http://hl7.org/fhir/resource-status"/>
+    <element>
+      <code valu

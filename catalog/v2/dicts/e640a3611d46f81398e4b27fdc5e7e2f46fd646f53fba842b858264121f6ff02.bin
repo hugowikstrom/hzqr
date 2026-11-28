@@ -1,0 +1,1064 @@
+<?xml version="1.0" encoding="UTF-8"?><DetectedIssue xmlns="http://hl7.org/fhir">
+  <id value="lab"/>
+  <meta>
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+  <text>
+    <status value="generated"/>
+    <div xmlns="http://www.w3.org/1999/xhtml">[Put rendering here]</div>
+  </text>
+
+  <!--  insert contents here  -->
+  <status value="final"/>
+</DetectedIssue>
+<?xml version="1.0" encoding="UTF-8"?><Organization xmlns="http://hl7.org/fhir">
+  <id value="hl7pay"/>
+  <meta>
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+  <text>
+    <status value="generated"/>
+    <div xmlns="http://www.w3.org/1999/xhtml">
+      
+      <p>HL7 Payer Network</p>
+    
+    </div>
+  </text>
+  <name value="HL7 Payer network"/>
+</Organization>
+<?xml version="1.0" encoding="UTF-8"?><DetectedIssue xmlns="http://hl7.org/fhir">
+  <id value="allergy"/>
+  <meta>
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+  <text>
+    <status value="generated"/>
+    <div xmlns="http://www.w3.org/1999/xhtml">[Put rendering here]</div>
+  </text>
+
+  <!--  insert contents here  -->
+  <status value="final"/>  
+</DetectedIssue>
+<?xml version="1.0" encoding="UTF-8"?><InsurancePlan xmlns="http://hl7.org/fhir">
+<id value="example"/>
+<meta>
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+  <text><status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p><b>Generated Narrative with Details</b></p><p><b>id</b>: example</p><p><b>name</b>: foo</p></div></text><name value="foo"/>
+
+  
+</InsurancePlan>
+<?xml version="1.0" encoding="UTF-8"?><Evidence xmlns="http://hl7.org/fhir">
+  <id value="example"/>
+  <meta>
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+  <text>
+    <status value="generated"/>
+    <div xmlns="http://www.w3.org/1999/xhtml">[Put rendering here]</div>
+  </text>
+  <status value="draft"/>
+  <exposureBackground>
+	  <reference value="EvidenceVariable/example"/>
+  </exposureBackground>
+</Evidence>
+<?xml version="1.0" encoding="UTF-8"?><DeviceDefinition xmlns="http://hl7.org/fhir">
+	<id value="example"/>
+	<meta>
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+  <text><status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p><b>Generated Narrative with Details</b></p><p><b>id</b>: example</p><p><b>identifier</b>: 0</p></div></text><identifier>
+		<value value="0"/>
+	</identifier>
+</DeviceDefinition>
+<?xml version="1.0" encoding="UTF-8"?><Practitioner xmlns="http://hl7.org/fhir">
+  <id value="xcda-author"/>
+  <meta>
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+  <text>
+    <status value="generated"/>
+    <div xmlns="http://www.w3.org/1999/xhtml">
+      <p>Harold Hippocrates, MD</p>
+    </div>
+  </text>
+  <name>
+    <family value="Hippocrates"/>
+    <given value="Harold"/>
+    <suffix value="MD"/>
+  </name>
+</Practitioner>
+<?xml version="1.0" encoding="UTF-8"?><ResearchDefinition xmlns="http://hl7.org/fhir">
+  <id value="example"/>
+  <meta>
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+  <text>
+    <status value="generated"/>
+    <div xmlns="http://www.w3.org/1999/xhtml">[Put rendering here]</div>
+  </text>
+  <status value="draft"/>
+  <population>
+    <reference value="ResearchElementDefinition/example"/>
+  </population>
+  
+</ResearchDefinition>
+<?xml version="1.0" encoding="UTF-8"?><OperationOutcome xmlns="http://hl7.org/fhir">
+  <id value="allok"/>
+  <meta>
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+  <text>
+    <status value="generated"/>
+    <div xmlns="http://www.w3.org/1999/xhtml">
+      <p>All OK</p>
+    </div>
+  </text>
+  <issue> 
+    <severity value="information"/>
+    <code value="informational"/>
+    <details>
+      <text value="All OK"/>
+    </details>
+ </issue>
+</OperationOutcome>
+<?xml version="1.0" encoding="UTF-8"?><Medication xmlns="http://hl7.org/fhir">
+  <id value="medicationexample1"/>
+
+  <!--  this example includes the code text element only  -->
+  
+  <meta>
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+  <text>
+    <status value="generated"/>
+    <div xmlns="http://www.w3.org/1999/xhtml">Amoxicillin 250mg/5ml Suspension</div>
+  </text>
+   
+  <code>
+    <text value="Amoxicillin 250mg/5ml Suspension"/>
+  </code>
+</Medication>
+<?xml version="1.0" encoding="UTF-8"?><Organization xmlns="http://hl7.org/fhir"> 
+ <id value="mmanu"/>
+ <meta>
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+  <text>
+   <status value="generated"/>
+    <div xmlns="http://www.w3.org/1999/xhtml">
+      <p>Acme Corporation, Proud member of the pharma industry</p>
+    </div>
+ </text>
+ <active value="true"/>
+ <name value="Acme Corporation"/>
+ <address>
+   <country value="Swizterland"/>
+ </address>
+</Organization>
+<?xml version="1.0" encoding="UTF-8"?><EvidenceVariable xmlns="http://hl7.org/fhir">
+  <id value="example"/>
+  <meta>
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+  <text>
+    <status value="generated"/>
+    <div xmlns="http://www.w3.org/1999/xhtml">[Put rendering here]</div>
+  </text>
+  <status value="draft"/>
+  <characteristic>
+    <definitionCodeableConcept>
+      <text value="Diabetic patients over 65"/>
+    </definitionCodeableConcept>
+  </characteristic>
+</EvidenceVariable>
+<?xml version="1.0" encoding="UTF-8"?><Organization xmlns="http://hl7.org/fhir">
+  <id value="2.16.840.1.113883.19.5"/>
+  <meta>
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+  <text>
+    <status value="generated"/>
+    <div xmlns="http://www.w3.org/1999/xhtml">
+      
+      <p>Good Health Clinic</p>
+    
+    </div>
+  </text>
+  <identifier>
+    <system value="urn:ietf:rfc:3986"/>
+    <value value="2.16.840.1.113883.19.5"/>
+  </identifier>
+  <name value="Good Health Clinic"/>
+</Organization>
+<?xml version="1.0" encoding="UTF-8"?><Organization xmlns="http://hl7.org/fhir">
+  <id value="2"/>
+  <meta>
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+  <text>
+    <status value="generated"/>
+    <div xmlns="http://www.w3.org/1999/xhtml">
+      
+      <p>XYZ Insurance</p>
+    
+    </div>
+  </text>
+  <identifier>
+    <system value="urn:oid:2.16.840.1.113883.3.19.2.3"/>
+    <value value="666666"/>
+  </identifier>
+  <name value="XYZ Insurance"/>
+  <alias value="ABC Insurance"/>
+</Organization>
+<?xml version="1.0" encoding="UTF-8"?><RiskEvidenceSynthesis xmlns="http://hl7.org/fhir">
+  <id value="example"/>
+  <meta>
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+  <text>
+    <status value="generated"/>
+    <div xmlns="http://www.w3.org/1999/xhtml">[Put rendering here]</div>
+  </text>
+  <status value="draft"/>
+  <population>
+    <reference value="EvidenceVariable/example"/>
+  </population>
+  <outcome>
+    <reference value="EvidenceVariable/example"/>
+  </outcome>
+</RiskEvidenceSynthesis>
+<?xml version="1.0" encoding="UTF-8"?><Organization xmlns="http://hl7.org/fhir">
+  <id value="3"/>
+  <meta>
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+  <text>
+    <status value="generated"/>
+    <div xmlns="http://www.w3.org/1999/xhtml">
+      
+      <p>Michigan Helth</p>
+    
+    </div>
+  </text>
+  <identifier>
+    <system value="http://michigan.gov/state-dept-ids"/>
+    <value value="25"/>
+  </identifier>
+  <name value="Michigan Health"/>
+  <alias value="Michigan State Department of Health"/>
+</Organization>
+<?xml version="1.0" encoding="UTF-8"?><OperationOutcome xmlns="http://hl7.org/fhir">
+  <id value="exception"/>
+  <meta>
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+  <text>
+    <status value="generated"/>
+    <div xmlns="http://www.w3.org/1999/xhtml">
+      <p>SQL Link Communication Error (dbx = 34234)</p>
+    </div>
+  </text>
+  <issue>
+    <severity value="error"/>
+    <code value="exception"/>
+    <details>
+      <text value="SQL Link Communication Error (dbx = 34234)"/>
+    </details>
+  </issue>
+</OperationOutcome>
+<?xml version="1.0" encoding="UTF-8"?><ResearchElementDefinition xmlns="http://hl7.org/fhir">
+  <id value="example"/>
+  <meta>
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+  <text>
+    <status value="generated"/>
+    <div xmlns="http://www.w3.org/1999/xhtml">[Put rendering here]</div>
+  </text>
+  <status value="draft"/>
+  <type value="population"/>
+  <characteristic>
+    <definitionCodeableConcept>
+      <text value="Diabetic patients over 65"/>
+    </definitionCodeableConcept>
+  </characteristic>
+</ResearchElementDefinition>
+<?xml version="1.0" encoding="UTF-8"?><Device xmlns="http://hl7.org/fhir"><!--  text>
+    <status value="generated"/>
+    <div xmlns="http://www.w3.org/1999/xhtml">
+      <p>example</p>
+    </div>
+  </text  --><id value="example"/>
+	<meta>
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+  <text><status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p><b>Generated Narrative with Details</b></p><p><b>id</b>: example</p><p><b>identifier</b>: 345675</p></div></text><identifier>
+    <system value="http://goodcare.org/devices/id"/>
+    <value value="345675"/>
+  </identifier>
+</Device>
+<?xml version="1.0" encoding="UTF-8"?><CatalogEntry xmlns="http://hl7.org/fhir">
+	<id value="example"/>
+  <meta>
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+  <text>
+    <status value="generated"/>
+    <div xmlns="http://www.w3.org/1999/xhtml">[Put rendering here]</div>
+  </text>
+
+  <!--  insert contents here  -->
+  <identifier>
+    <system value="http://example.com/identifier"/>
+    <value value="123"/>
+  </identifier>
+  
+  <type>
+    <text value="Medication"/>
+  </type>
+  
+  <orderable value="true"/>
+  
+  <referencedItem>
+    <reference value="Medication/123"/>
+  </referencedItem>
+  
+</CatalogEntry>
+<?xml version="1.0" encoding="UTF-8"?><Patient xmlns="http://hl7.org/fhir">
+  <id value="ihe-pcd"/>
+  <meta>
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+  <text>
+    <status value="generated"/>
+    <div xmlns="http://www.w3.org/1999/xhtml">Albert Brooks, Id: AB60001</div>
+  </text>
+<!--   MRN assigned by ACME healthcare on 6-May 2001   -->
+  <identifier>
+    <type>
+      <text value="Internal Identifier"/>
+    </type>
+    <value value="AB60001"/>
+  </identifier>
+  <active value="true"/>
+<!--   Peter James Chalmers, but called "Jim"   -->
+  <name>
+    <family value="BROOKS"/>
+    <given value="ALBERT"/>
+  </name>
+</Patient>
+<?xml version="1.0" encoding="UTF-8"?><Substance xmlns="http://hl7.org/fhir">
+ <id value="f201"/>
+  <meta>
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+  <text><status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p><b>Generated Narrative with Details</b></p><p><b>id</b>: f201</p><p><b>code</b>: House dust allergen <span>(Details : {SNOMED CT code '406466009' = 'House dust allergen', given as 'House dust allergen'})</span></p></div></text><code>     
+    <coding>
+      <system value="http://snomed.info/sct"/>
+      <code value="406466009"/>
+      <display value="House dust allergen"/>
+    </coding>
+  </code>
+</Substance>
+<?xml version="1.0" encoding="UTF-8"?><Substance xmlns="http://hl7.org/fhir">
+ <id value="f202"/>
+  <meta>
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+  <text><status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p><b>Generated Narrative with Details</b></p><p><b>id</b>: f202</p><p><b>code</b>: Staphylococcus Aureus <span>(Details : {SNOMED CT code '3092008' = 'Staphylococcus aureus', given as 'Staphylococcus Aureus'})</span></p></div></text><code>     
+    <coding>
+      <system value="http://snomed.info/sct"/>
+      <code value="3092008"/>
+      <display value="Staphylococcus Aureus"/>
+    </coding>
+  </code>
+</Substance>
+<?xml version="1.0" encoding="UTF-8"?><RiskAssessment xmlns="http://hl7.org/fhir">
+ <id value="population"/>
+  <meta>
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+  <text>
+    <status value="generated"/>
+    <div xmlns="http://www.w3.org/1999/xhtml">
+      <p>Todo - e.g. probable number of infections in a given region over a time period for a given disease based on vaccination rates and other factors</p>
+    </div>
+  </text>
+  <contained>
+    <Group>
+      <id value="group1"/>
+      <type value="person"/>
+      <actual value="false"/>
+	</Group>
+  </contained>
+  <status value="final"/>
+  <subject>
+	  <reference value="#group1"/>
+  </subject>
+</RiskAssessment>
+<?xml version="1.0" encoding="UTF-8"?><Slot xmlns="http://hl7.org/fhir">
+ <id value="2"/>
+	<meta>
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+  <text>
+		<status value="generated"/>
+		<div xmlns="http://www.w3.org/1999/xhtml">
+			25 Dec 2013 9:45am - 10:00am: <b>Tentative</b> Physiotherapy
+		</div>
+	</text>
+	<serviceCategory>
+		<coding>
+			<code value="17"/>
+			<display value="General Practice"/>
+		</coding>
+	</serviceCategory>
+	<schedule>
+    <reference value="Schedule/example"/>
+  </schedule>
+  <status value="busy-tentative"/>
+	<start value="2013-12-25T09:45:00Z"/>
+	<end value="2013-12-25T10:00:00Z"/>
+	<comment value="Dr Careful is out of the office"/>
+</Slot>
+<?xml version="1.0" encoding="UTF-8"?><OperationOutcome xmlns="http://hl7.org/fhir">
+  <id value="searchfail"/>
+  <meta>
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+  <text>
+    <status value="generated"/>
+    <div xmlns="http://www.w3.org/1999/xhtml">
+      <p>The "name" parameter has the modifier "exact" which is not supported by this server</p>
+    </div>
+  </text>
+  <issue>
+    <severity value="fatal"/>
+    <code value="code-invalid"/>
+    <details>
+      <text value="The &#34;name&#34; parameter has the modifier &#34;exact&#34; which is not supported by this server"/>    
+    </details> 
+    <location value="http.name:exact"/>    
+  </issue>
+</OperationOutcome>
+<?xml version="1.0" encoding="UTF-8"?><EffectEvidenceSynthesis xmlns="http://hl7.org/fhir">
+  <id value="example"/>
+  <meta>
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+  <text>
+    <status value="generated"/>
+    <div xmlns="http://www.w3.org/1999/xhtml">[Put rendering here]</div>
+  </text>
+  <status value="draft"/>
+  <population>
+    <reference value="EvidenceVariable/example"/>
+  </population>
+  <exposure>
+    <reference value="EvidenceVariable/example"/>
+  </exposure>
+  <exposureAlternative>
+    <reference value="EvidenceVariable/example"/>
+  </exposureAlternative>
+  <outcome>
+    <reference value="EvidenceVariable/example"/>
+  </outcome>
+</EffectEvidenceSynthesis>
+<?xml version="1.0" encoding="UTF-8"?><Endpoint xmlns="http://hl7.org/fhir">
+	<id value="example-iid"/>
+	<meta>
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+  <text>
+		<status value="generated"/>
+		<div xmlns="http://www.w3.org/1999/xhtml">
+			Example of an Imaging IID type endpoint
+		</div>
+	</text>
+		
+	<status value="active"/>
+	<connectionType>
+		<system value="http://terminology.hl7.org/CodeSystem/endpoint-connection-type"/>
+		<code value="ihe-iid"/>
+	</connectionType>
+	<name value="PACS Hospital Invoke Image Display endpoint"/>
+	<payloadType>
+		<text value="DICOM IID"/>
+	</payloadType>
+
+	<address value="https://pacs.hospital.org/IHEInvokeImageDisplay"/> 
+</Endpoint>
+<?xml version="1.0" encoding="UTF-8"?><VerificationResult xmlns="http://hl7.org/fhir">
+	<id value="example"/>
+	<!--  
+	<target>
+		<display value="Dr Feelbetter" />
+	</target>
+	<need value="initial" />   -->
+	<meta>
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+  <text><status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p><b>Generated Narrative with Details</b></p><p><b>id</b>: example</p><p><b>status</b>: attested</p></div></text><status value="attested"/>
+	<!--  
+	<statusDate value="2017-12-18" />
+	<validationType value="primary" />
+	<validationProcess>
+		<text value="primary" />
+	</validationProcess>
+	<failureAction value="none" />
+  -->
+</VerificationResult>
+<?xml version="1.0" encoding="UTF-8"?><OperationOutcome xmlns="http://hl7.org/fhir">
+  <id value="validationfail"/>
+  <meta>
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+  <text>
+    <status value="generated"/>
+    <div xmlns="http://www.w3.org/1999/xhtml">
+      <p>Error parsing resource XML (Unknown Content "label" @ /Patient/identifier/label) at Patient.identifier</p>
+    </div>
+  </text>
+  <issue>
+    <severity value="error"/>
+    <code value="structure"/>
+    <details>
+      <text value="Error parsing resource XML (Unknown Content &#34;label&#34;"/>
+    </details> 
+    <location value="/f:Patient/f:identifier"/>
+    <expression value="Patient.identifier"/>
+  </issue>
+</OperationOutcome>
+<?xml version="1.0" encoding="UTF-8"?><List xmlns="http://hl7.org/fhir">
+  <id value="example-simple-empty"/>
+  <meta>
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+  <text>
+    <status value="generated"/>
+    <div xmlns="http://www.w3.org/1999/xhtml">
+      <p>Patient Admission Waitoing list</p>
+    </div>
+  </text>
+  <status value="current"/>
+  <mode value="snapshot"/>
+  <code>
+    <coding>
+      <system value="http://acme.com/list-codes"/>
+      <code value="346638"/>
+      <display value="Patient Admission List"/>
+    </coding>
+  </code>
+  <date value="2016-07-14T11:54:05+10:00"/>
+
+  <!--  no items on the list, it's just empty 
+    e.g. you don't need to have any empty reason -->  
+</List>
+<?xml version="1.0" encoding="UTF-8"?><ObservationDefinition xmlns="http://hl7.org/fhir">
+  <id value="example"/>
+  <meta>
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+  <text><status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p><b>Generated Narrative with Details</b></p><p><b>id</b>: example</p><p><b>code</b>: Glucose [Moles/volume] in Blood <span>(Details : {LOINC code '15074-8' = 'Glucose [Moles/volume] in Blood', given as 'Glucose [Moles/volume] in Blood'})</span></p></div></text><code> 
+    <coding>
+      <system value="http://loinc.org"/> 
+      <code value="15074-8"/> 
+      <display value="Glucose [Moles/volume] in Blood"/> 
+    </coding>
+  </code> 
+</ObservationDefinition>
+<?xml version="1.0" encoding="UTF-8"?><Slot xmlns="http://hl7.org/fhir">
+ <id value="3"/>
+	<meta>
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+  <text>
+		<status value="generated"/>
+		<div xmlns="http://www.w3.org/1999/xhtml">
+			25 Dec 2013 9:30am - 9:45am: <b>Unavailable</b> Physiotherapy<br/>
+			Dr Careful is out of the office
+		</div>
+	</text>
+	<serviceCategory>
+		<coding>
+			<code value="17"/>
+			<display value="General Practice"/>
+		</coding>
+	</serviceCategory>
+	<schedule>
+		<reference value="Schedule/example"/>
+	</schedule>
+	<status value="busy-unavailable"/>
+	<start value="2013-12-25T09:30:00Z"/>
+	<end value="2013-12-25T09:45:00Z"/>
+	<comment value="Dr Careful is out of the office"/>
+</Slot>
+<?xml version="1.0" encoding="UTF-8"?><Observation xmlns="http://hl7.org/fhir">
+	<id value="eye-color"/>
+	<meta>
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+  <text><status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p><b>Generated Narrative with Details</b></p><p><b>id</b>: eye-color</p><p><b>status</b>: final</p><p><b>code</b>: eye color <span>(Details )</span></p><p><b>subject</b>: <a>Patient/example</a></p><p><b>effective</b>: 18/05/2016</p><p><b>value</b>: blue</p></div></text><status value="final"/>
+	<code>
+		<text value="eye color"/>
+	</code>
+	<subject>
+		<reference value="Patient/example"/>
+	</subject>
+	<effectiveDateTime value="2016-05-18"/>
+	<valueString value="blue"/>
+</Observation>
+<?xml version="1.0" encoding="UTF-8"?><Endpoint xmlns="http://hl7.org/fhir">
+	<id value="example-wadors"/>
+	<meta>
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+  <text>
+		<status value="generated"/>
+		<div xmlns="http://www.w3.org/1999/xhtml">
+			Example of an Imaging DICOM WADO-RS type endpoint
+		</div>
+	</text>
+		
+	<status value="active"/>
+	<connectionType>
+		<system value="http://terminology.hl7.org/CodeSystem/endpoint-connection-type"/>
+		<code value="dicom-wado-rs"/>
+	</connectionType>
+	<name value="PACS Hospital DICOM WADO-RS endpoint"/>
+	<payloadType>
+		<text value="DICOM WADO-RS"/>
+	</payloadType>
+
+	<payloadMimeType value="application/dicom"/>
+	<address value="https://pacs.hospital.org/wado-rs"/>
+</Endpoint>
+<?xml version="1.0" encoding="UTF-8"?><OperationOutcome xmlns="http://hl7.org/fhir">
+  <id value="101"/>
+  <meta>
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+  <text>
+    <status value="generated"/>
+    <div xmlns="http://www.w3.org/1999/xhtml">
+      <p>The code "W" is not known and not legal Patient.gender.</p>
+    </div>
+  </text>
+  <issue>
+    <severity value="error"/>
+    <code value="code-invalid"/>
+    <details> 
+      <text value="The code &#34;W&#34; is not known and not legal in this context"/>    
+    </details>
+    <diagnostics value="Acme.Interop.FHIRProcessors.Patient.processGender line 2453"/>
+    <location value="/f:Patient/f:gender"/>
+    <expression value="Patient.gender"/>
+  </issue>
+</OperationOutcome>
+<?xml version="1.0" encoding="UTF-8"?><Media xmlns="http://hl7.org/fhir">
+  <id value="sound"/>
+
+  <meta>
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+  <text>
+    <status value="generated"/>
+    <div xmlns="http://www.w3.org/1999/xhtml">Sound recording of speech example for Patient Henry Levin (MRN 12345):<br/><img alt="diagram" src="#11"/></div>
+  </text>
+
+<status value="completed"/>
+
+
+
+  <subject>
+    <reference value="Patient/xcda"/>
+  </subject>
+  <operator>
+    <reference value="Practitioner/xcda-author"/>
+  </operator>
+
+  <duration value="65"/>
+
+  <content id="a1">
+    <contentType value="audio/mpeg"/>
+    <!--  too big too include the whole  -->
+    <data value="dG9vIGJpZyB0b28gaW5jbHVkZSB0aGUgd2hvbGU="/>
+  </content>
+</Media>
+<?xml version="1.0" encoding="UTF-8"?><Group xmlns="http://hl7.org/fhir">
+  <id value="example-patientlist"/>
+  <meta>
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+  <text>
+    <status value="additional"/>
+    <div xmlns="http://www.w3.org/1999/xhtml">
+      <p>All patients primarily attributed to Practitioner 123</p>
+    </div>
+  </text>
+  <type value="person"/>
+  <actual value="true"/>
+  <characteristic>
+    <code>
+      <coding>
+        <system value="http://example.org"/>
+        <code value="attributed-to"/>
+      </coding>
+      <text value="Patients primarily attributed to"/>
+    </code>
+    <valueReference>
+      <reference value="Practitioner/123"/>
+    </valueReference>
+    <exclude value="false"/>
+  </characteristic>
+</Group>
+<?xml version="1.0" encoding="UTF-8"?><EnrollmentRequest xmlns="http://hl7.org/fhir">
+ <id value="22345"/>
+
+ <meta>
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+  <text>
+    <status value="generated"/>
+    <div xmlns="http://www.w3.org/1999/xhtml">A human-readable rendering of the EnrollmentRequest.</div>
+  </text>
+
+  <identifier>
+    <system value="http://happyvalley.com/enrollmentrequest"/>
+    <value value="EN22345"/>
+  </identifier>
+ 
+  <status value="active"/>
+ 
+  <created value="2014-08-16"/>
+
+  <insurer>
+    <reference value="Organization/2"/>
+  </insurer>
+  
+  <provider>
+    <reference value="Organization/1"/>
+  </provider>
+
+  <candidate>
+    <reference value="Patient/1"/>
+  </candidate>
+  
+  <coverage>
+     <reference value="Coverage/9876B1"/>
+  </coverage>
+ </EnrollmentRequest>
+<?xml version="1.0" encoding="UTF-8"?><Subscription xmlns="http://hl7.org/fhir">
+ <id value="example"/>
+  <meta>
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+  <text>
+    <status value="generated"/>
+    <div xmlns="http://www.w3.org/1999/xhtml">[Put rendering here]</div>
+  </text>
+
+  <status value="requested"/>
+  <contact>
+    <system value="phone"/>
+    <value value="ext 4123"/>
+  </contact>
+  <end value="2021-01-01T00:00:00Z"/>
+  <reason value="Monitor new neonatal function"/>
+  <criteria value="Observation?code=http://loinc.org|1975-2"/>
+  <channel>
+    <type value="rest-hook"/>
+    <endpoint value="https://biliwatch.com/customers/mount-auburn-miu/on-result"/>
+    <payload value="application/fhir+json"/>
+    <header value="Authorization: Bearer secret-token-abc-123"/>
+  </channel>  
+</Subscription>
+<?xml version="1.0" encoding="UTF-8"?><Practitioner xmlns="http://hl7.org/fhir">
+  <id value="xcda1"/>   
+  <meta>
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+  <text><status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p><b>Generated Narrative with Details</b></p><p><b>id</b>: xcda1</p><p><b>identifier</b>: D234123 (OFFICIAL)</p><p><b>name</b>: Sherry Dopplemeyer </p><p><b>telecom</b>: john.doe@healthcare.example.org</p></div></text><identifier>
+    <use value="official"/>
+    <system value="http://healthcare.example.org/identifiers/staff"/>
+    <value value="D234123"/>
+  </identifier>
+  <name>
+    <family value="Dopplemeyer"/>
+    <given value="Sherry"/>
+  </name>
+  <telecom>
+    <system value="email"/>
+    <value value="john.doe@healthcare.example.org"/>
+  </telecom>
+</Practitioner>
+<?xml version="1.0" encoding="UTF-8"?><SupplyDelivery xmlns="http://hl7.org/fhir">
+<id value="pumpdelivery"/>
+  <meta>
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+  <text>
+    <status value="generated"/>
+    <div xmlns="http://www.w3.org/1999/xhtml">[Put rendering here]</div>
+  </text>
+
+  <!--  insert contents here  -->
+	<identifier>
+		<!--  from Element: extension  -->
+		<value value="98398459409"/>
+		<!--  0..1 The value that is unique  -->
+		<assigner>
+			<display value="SupplierDeliveryNr"/>
+		</assigner>
+	</identifier>
+
+	<status value="in-progress"/>
+
+	<patient>
+		<display value="Mr. Belpit"/>
+	</patient>
+
+	<supplier>
+		<display value="ACME distribution"/>
+	</supplier>
+
+  <destination>
+		<display value="Home care dept"/>
+	</destination>
+
+  <receiver>
+		<display value="Nurse Smith"/>
+	</receiver>
+
+
+</SupplyDelivery>
+<?xml version="1.0" encoding="UTF-8"?><Slot xmlns="http://hl7.org/fhir">
+ <id value="1"/>
+	<meta>
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+  <text>
+		<status value="generated"/>
+		<div xmlns="http://www.w3.org/1999/xhtml">
+			25 Dec 2013 9:00am - 9:15am: <b>Busy</b> Physiotherapy
+		</div>
+	</text>
+	<identifier>
+    <system value="http://example.org/identifiers/slots"/>
+    <value value="123132"/>
+  </identifier>
+	<serviceCategory>
+		<coding>
+			<code value="17"/>
+			<display value="General Practice"/>
+		</coding>
+	</serviceCategory>
+  <schedule>
+    <reference value="Schedule/example"/>
+  </schedule>
+  <status value="busy"/>
+	<start value="2013-12-25T09:00:00Z"/>
+	<end value="2013-12-25T09:15:00Z"/>
+	<overbooked value="true"/>
+	<comment value="Assessments should be performed before requesting appointments in this slot."/>
+</Slot>
+<?xml version="1.0" encoding="UTF-8"?><Location xmlns="http://hl7.org/fhir">
+  <id value="ukp"/>
+  <meta>
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </security>
+  </meta>
+  <text>
+    <status value="generated"/>
+    <div xmlns="http://www.w3.org/1999/xhtml">UK Pharmacies</div>
+  </text>  
+  <status value="active"/>
+  <name value="UK Pharmacies"/>
+  <description value="All Pharmacies in the United Kingdom covered by the National Pharmacy Association"/>
+	<mode value="kind"/>
+	<type>
+    <coding>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-RoleCode"/>
+      <code value="PHARM"/>
+      <display value="Pharmacy"/>
+    </coding>
+  </type>
+  <physicalType>
+    <coding>
+      <syst

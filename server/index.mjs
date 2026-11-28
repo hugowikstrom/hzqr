@@ -28,14 +28,14 @@ import { fileURLToPath } from "node:url";
 import { base45Encode, base45Decode, looksLikeBase45 } from "./base45.mjs";
 import { compress, decompress, CODECS } from "./codec.mjs";
 import { measureData, measureText, measureOptions } from "./analysis.mjs";
-import { shortlist, catalogProfileCount } from "./catalog.mjs";
+import { shortlist, catalogProfileCount, v2DictPath, v2Bundle, v2Shortlist,
+         readV2Profile, v2ProfileCount, listV2Profiles } from "./catalog.mjs";
 import {
   HttpError, mayWrite, LINK_BASE,
   listProfiles, readProfile, createProfile, deleteProfile,
   extendProfile, exportProfile, dictionaryPathForVersion,
   createLink, readLink, listLinks, deleteLink,
-  transform, untransform,
-} from "./profiles.mjs";
+  transform, untransform, SERVER_BASE } from "./profiles.mjs";
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const PUBLIC_DIR = path.join(ROOT, "public");
@@ -464,6 +464,38 @@ const server = http.createServer(async (req, res) => {
           "Cache-Control": "public, max-age=31536000, immutable",
         });
         return res.end(data);
+      }
+      // --------------------------------------------------------- the v2 tree
+      // A dictionary addressed by the sha256 of its content. Content
+      // addressing means it can never change under a client: a different
+      // dictionary is a different URL, so this is immutable in the strong
+      // sense and not merely by convention.
+      m = vag.match(/^\/api\/dicts\/([0-9a-f]{64})$/);
+      if (m) {
+        const vag2 = v2DictPath(m[1]);
+        if (!vag2) throw new HttpError(404, `No dictionary ${m[1]}`);
+        const data = readFileSync(vag2);
+        res.writeHead(200, {
+          "Content-Type": "application/octet-stream",
+          "Content-Disposition": `attachment; filename="${m[1].slice(0, 16)}.bin"`,
+          "Cache-Control": "public, max-age=31536000, immutable",
+          "ETag": `"${m[1]}"`,
+        });
+        return res.end(req.method === "HEAD" ? undefined : data);
+      }
+      if (vag === "/api/v2/profiles") {
+        return sendJson(res, 200, {
+          count: v2ProfileCount(),
+          profiles: listV2Profiles(),
+        });
+      }
+      // The bundle: hashes, byte counts and fetch URLs, so a client can verify
+      // what it downloaded and skip what it already holds.
+      m = vag.match(/^\/api\/v2\/profiles\/([0-9]{8})$/);
+      if (m) {
+        const bundle = v2Bundle(m[1], SERVER_BASE);
+        if (!bundle) throw new HttpError(404, `No v2 profile ${m[1]}`);
+        return sendJson(res, 200, bundle);
       }
       if (vag === "/api/links") return sendJson(res, 200, listLinks());
       // The link type: return the content directly, in its own form. A text

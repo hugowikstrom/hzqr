@@ -1,6 +1,6 @@
 # hZqr — working report
 
-**27 November 2026.** What was measured, what it changed, what is broken, and
+**28 November 2026.** What was measured, what it changed, what is broken, and
 what comes next. The argued version is in [`paper/`](paper/hzqr-paper.md); the
 per-experiment detail, including what each experiment does *not* show, is in
 [`research/`](research/).
@@ -33,7 +33,7 @@ others at their best:
 | dimension | worth | note |
 |---|--:|---|
 | **dictionary** | **67.5 %** | more than the other three combined |
-| structure layer | 18.3 % alone, **6.7 %** on top of a dictionary | negative on value-heavy documents |
+| structure layer | 35.9 % alone, **18.3 %** on top of a dictionary, **8.3 %** once the codec pays for the shape stream | negative on value-heavy documents |
 | codec | **1.0 %** brotli over zlib | 6.9 % over zstd |
 | alphabet | 3.0 % | Base45 → packed base-44 |
 
@@ -53,6 +53,18 @@ And the dictionary must be chosen by what it saves, not by what the document is
 called. 71 content-clustered dictionaries beat a pre-existing library of 1,000
 type-named ones — 330 B against 662 B at a quarter of the storage — and still
 won on the type-named library's own home ground, 486 B against 590 B.
+
+**And the cap on those dictionaries turned out to be folklore.** The catalogue
+ships a 32 kB limit whose comment attributes it to brotli's LZ window. Brotli's
+window at `-q 11` is 4 MB. Raising the cap costs nothing but storage, and
+across 17 payload families it is worth a median **9.8 %** and a mean 18.5 % —
+the largest unclaimed gain left in the format. Family knees range from 48 kB to
+2,048 kB, a factor of 43, so a single global cap is the wrong instrument at any
+value. A sizing *policy* instead — `clamp(5 % of available, 32 kB, 256 kB)` —
+buys a median 1.9 % for 1.99 MB of dictionaries and **beats greedy marginal
+allocation at equal storage**, which is not what one expects: greedy is optimal
+only when the curves are convex, and several families are flat for three steps
+and then drop. Measured in E16, not yet shipped.
 
 ---
 
@@ -124,9 +136,19 @@ measured before deduplication.
 on transformed bytes, but no decoder here produces those bytes. The transform
 registry exists and is verified; it is not yet wired into the server.
 
-**Automatic profile selection is dead.** The catalogue index carries no
-signatures, so the shortlist is always empty and `profile: "auto"` can never
-reach the catalogue.
+~~**Automatic profile selection is dead.**~~ **Fixed, and the second half of
+the fix was the surprise.** The catalogue index carried no signatures, so the
+shortlist was always empty. Rebuilding them was not enough: the *scorer* was
+also wrong. Signatures are now read off the dictionaries themselves — a brotli
+raw dictionary **is** the concatenated training bytes — and that changes the
+size of the sets being compared, from one document's keys to roughly fifty
+documents' keys. Jaccard is defined on that ratio, so it punished a dictionary
+for knowing more than the one document in hand, and set size decided the
+ranking rather than the match. Containment asks the question a shortlist
+actually asks: how much of *this document's* vocabulary does the dictionary
+cover. Measured against ground truth established by running brotli with all 81
+dictionaries, recall@16 went from **45 % to 86 %**, and seven empty shortlists
+in 22 documents became none. E17.
 
 **The web scanner uploaded every payload while saying it did not.** It POSTs
 the decoded payload to `/api/decode` for decompression and then labelled the
@@ -159,8 +181,23 @@ nothing made worse, and the single-symbol ceiling still rising from 2,855 to
 2,926 bytes.
 
 **Implemented and verified so far:** the bitstream codec in Python and
-JavaScript, the transform registry in both, and 121 conformance vectors
-asserting that the two agree byte for byte. 28 tests, `./scripts/test.sh`.
+JavaScript, the transform registry in both, the length-preserving cipher in
+both, and the v2 catalogue minted read-only — 51 of the 81 profiles, with
+content-addressed dictionaries, each verified to resolve to the same bytes as
+its v1 twin. **137 conformance vectors** assert that the two implementations
+agree byte for byte. 56 tests, `./scripts/test.sh`.
+
+The 30 remaining profiles are not minted on purpose: they were trained on
+`json-shape-v1` output, and that transform cannot be reproduced in JavaScript
+at all — Python's `json.loads("1.0")` is a float where `JSON.parse("1.0")` is
+`1`, with no float-ness left to detect. They await a retrain against
+`json-shape-v2`, which carries number source text instead.
+
+One live bug came out of this with no symptom of its own: `exportProfile`
+looked in the user tree unconditionally, so **every catalogue profile exported
+with an empty dictionary list** and a client following that export received a
+profile it could not decode with. Nothing failed loudly. It now carries the
+dictionary, its sha256 and a fetch URL.
 
 That cross-implementation test is new, and it earned itself immediately by
 finding three divergences that would not have raised an exception — a number
@@ -169,6 +206,93 @@ that differs above the Basic Multilingual Plane, and a segment-boundary
 difference between a regex split and a scanning loop. A dictionary trained
 against one implementation and matched against the other does not fail; it
 quietly stops compressing.
+
+---
+
+## Confidentiality, with no room to put it
+
+A QR code is readable by anyone holding a phone. Every self-contained hZqr type
+is therefore plaintext to a bystander, and the catalogue ships `prescriptions`
+and `credentials` profiles. The requirement that came with the request was the
+hard part: **the payload must not grow when it is encrypted.**
+
+**That rules out RSA, and the arithmetic is not close.** An RSA ciphertext is
+the size of the modulus whatever goes in, OAEP padding costs 66 bytes before
+anything else, and RSA-4096 — the only size whose modulus could hold a median
+payload at all — caps the message at 446 bytes, below our median of 504. For
+real payloads it means hybrid encryption and a 256-byte wrapped key, +56 % on
+the median. The *goal* behind naming RSA survives: the sender encrypts, only
+the key holder reads, and the keys travel separately from the code. Only the
+mechanism changes.
+
+Zero expansion forces a cipher that is a permutation of the message space,
+which over a variable-length message means a wide-block tweakable PRP. There is
+no third option: a tag, a nonce and a wrapped key all cost bytes.
+
+**`hZqr-E1` is two layers, each doing one job, together costing nothing:**
+
+    write:  M = Feistel(K_code, P)    then   C = M xor pad
+    read:   P = Feistel_inverse(K_code, C xor pad)
+
+The outer layer is a one-time pad as long as the payload, fetched with the
+profile's key. A pad used once is information-theoretically unbreakable and
+length-preserving — nothing beats it on secrecy. The inner layer is a 4-round
+unbalanced Feistel network keyed by a user-supplied code, over HMAC-SHA256.
+
+**The inner layer is not decoration, and the measurement is why.** A one-time
+pad is perfectly *malleable*: flipping a ciphertext bit flips exactly that
+plaintext bit, so an attacker who cannot read a prescription can still turn a
+dose of 10 into 11. Over 293 real catalogue documents:
+
+| what an attacker does to the printed code | pad alone | permutation | both |
+|---|--:|--:|--:|
+| flips one chosen bit | **90/293 accepted** | 0/293 | **0/293** |
+| flips eight chosen bits | 0/293 | 0/293 | 0/293 |
+| reuses one key on two codes | reveals `P₁⊕P₂` | no | no |
+
+"Accepted" means the altered code still decompressed, so a reader took it. The
+permutation removes that because any change randomises the whole document and
+the plaintext's own redundancy rejects it — measured at **≥ 16.9 bits**, with
+0 of 40,000 random strings surviving decompression.
+
+**How hard is it to break?** Three cases, and they differ more than one would
+guess:
+
+| the attacker holds | work |
+|---|---|
+| neither the code nor the pad | **impossible**, not merely hard |
+| the 50-bit code but not the pad | **impossible** — the code gains nothing |
+| the pad but not the code | 2⁵⁰ scrypt evaluations |
+
+The first two are information-theoretic. For a 504-byte payload there are 2⁴⁰³²
+possible pads and roughly 2⁴⁰¹⁵ of them decrypt the code to something that
+decompresses, so there are astronomically many equally plausible plaintexts and
+nothing to choose between them. Unlimited computing power changes nothing. The
+third is the only computation: at a measured 120 ms per scrypt it is 2,042 GPU
+years, 2 years on a thousand GPUs, 7.5 days on a hundred thousand. Raising the
+code from 50 to 64 bits buys a further 16,384× and costs nothing, so **entropy
+is the cheap lever and KDF cost is not**.
+
+**The gap, stated plainly: there is no issuer signature.** Anyone holding the
+key can mint a code that decodes perfectly, and a pharmacy cannot distinguish
+it from a genuine one. That is inherent to zero growth — not an oversight — and
+it is why a third suite exists that pays for what it needs: RSA-2048 wrapping
+an AES key plus an **RSA-PSS-2048 signature**, +544 bytes, which reduces the
+largest document a QR code can carry from 2,929 to 2,385 bytes. RSA is a
+requirement there rather than a preference, because SITHS cards and eIDAS
+qualified certificates are what an existing chain can verify. A signature-only
+variant costs +260 bytes and is worth weighing: a prescription that must be
+*provably issued*, but whose content is not secret from whoever already holds
+the paper, does not need the other 284 bytes.
+
+**And one honest consequence of fetching keys.** A decoder caches a key once,
+so the server does not see every scan — but it does see the first, which is
+more than the other self-contained types disclose. That belongs in the
+four-type table on the site, not in a footnote.
+
+Built and verified: the cipher in both languages, 16 conformance vectors, and
+zero growth, avalanche and tamper-rejection asserted as tests rather than
+argued. Not yet wired to the wire format.
 
 ---
 
@@ -238,22 +362,31 @@ everything" would pass — a genuinely broad candidate is **accepted**.
 
 ## What comes next, in order
 
-1. Grammar tests locking the current payload format **before** it is touched.
-2. The v2 data model, read-only: content-addressed dictionaries and schemas,
-   a resolver, and signatures rebuilt so automatic selection works again.
+1. ~~Grammar tests locking the current payload format **before** it is
+   touched.~~ **Done** — 137 vectors across three modules.
+2. ~~The v2 data model, read-only: content-addressed dictionaries and schemas,
+   a resolver, and signatures rebuilt so automatic selection works again.~~
+   **Done** — 51 profiles minted, resolver and content-addressed dictionary
+   route live, selection working again at 86 % recall@16.
 3. Wiring the transform layer into the server, which is what makes the 30
-   stranded profiles decodable.
-4. Usage accounting, so "fetch the most common profiles" has an input. Nothing
+   stranded profiles decodable — and which must be preceded by retraining them
+   against `json-shape-v2`, since v1's bytes cannot be reproduced in
+   JavaScript.
+4. Encryption on the wire: key records, the two key modes, and the clinical
+   suite. The cipher is built; nothing carries it yet.
+5. Raising the dictionary cap, which E16 prices at a median 9.8 % and which
+   needs no format change at all.
+6. Usage accounting, so "fetch the most common profiles" has an input. Nothing
    records which profile is used today.
-5. Contribution mode — with the k-contributor filter in the same commit as the
+7. Contribution mode — with the k-contributor filter in the same commit as the
    upload endpoint, never after it. A byte sequence may enter a published
    dictionary only if at least five independent contributors sent it, because
    the published artefact *is* the training bytes.
-6. ~~The learning loop and its generality gate.~~ **Built and running**; see
+8. ~~The learning loop and its generality gate.~~ **Built and running**; see
    above. It needs contributed traffic before it can find anything, which
-   makes item 5 its precondition rather than its successor.
+   makes item 7 its precondition rather than its successor.
 
-Items 5 and 6 are where the real risk lies, and both are governed by the same
+Items 7 and 8 are where the real risk lies, and both are governed by the same
 principle the measurements kept teaching: an artefact that looks spectacular on
 the data it was fitted to is not a result.
 
@@ -264,7 +397,9 @@ the data it was fitted to is not a result.
 | | |
 |---|---|
 | [`paper/hzqr-paper.md`](paper/hzqr-paper.md) | the argued version, with threats to validity |
-| [`research/`](research/) | E01–E14, each stating what it does *not* show |
+| [`research/`](research/) | E01–E17, each stating what it does *not* show |
 | [`catalog/`](catalog/) | 81 dictionaries, 2.53 MB, and how they were chosen |
+| [`catalog/v2/`](catalog/v2/) | the same dictionaries, content-addressed, 51 profiles |
 | [`python/structure.py`](python/structure.py) | the transform registry and its conformance oracle |
+| [`python/encrypt.py`](python/encrypt.py) | `hZqr-E1`, and the reasoning in its header comment |
 | [`scripts/test.sh`](scripts/test.sh) | everything, both languages |

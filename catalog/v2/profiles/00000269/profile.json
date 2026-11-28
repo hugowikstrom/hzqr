@@ -1,0 +1,61 @@
+{
+  "format": "hzqr-profile-2",
+  "id": 269,
+  "idText": "00000269",
+  "family": "web-csv-core",
+  "range": "permanent",
+  "codec": "B",
+  "transform": "none",
+  "dict": "8e85726be20783eda5356bf81ade5d2be71429bbe37e67745905913e2dc5c847",
+  "schema": null,
+  "jsCodec": null,
+  "bundleBytes": 32768,
+  "measured": {
+    "dictBytes": 32768,
+    "servesKinds": [
+      "web-csv-core"
+    ],
+    "trainingKinds": {
+      "web-csv-core": 3
+    }
+  },
+  "provenance": {
+    "mintedFrom": "N7APAR",
+    "slot": 13,
+    "v1Type": "d013-web-csv-core",
+    "generated": "2026-11-27",
+    "note": "re-wrapped from the v1 catalogue; dictionary bytes unchanged"
+  },
+  "supersedes": null,
+  "supersededBy": null,
+  "sig": {
+    "keys": [],
+    "words": [
+      "001",
+      "002",
+      "005",
+      "009",
+      "011",
+      "014",
+      "019",
+      "029",
+      "039",
+      "142",
+      "145",
+      "150",
+      "202",
+      "419",
+      "أفريقيا",
+      "الصحراء",
+      "العالم",
+      "الكبرى",
+      "جنوب",
+      "شرق",
+      "加勒比",
+      "大洋洲",
+      "拉丁美洲和加勒比",
+      "撒哈拉以南非洲"
+    ]
+  },
+  "created": "2026-11-27"
+}

@@ -1,0 +1,66 @@
+{
+  "format": "hzqr-profile-2",
+  "id": 293,
+  "idText": "00000293",
+  "family": "web-markdown-web",
+  "range": "permanent",
+  "codec": "B",
+  "transform": "none",
+  "dict": "0245c663e606ba82b9c0825c08579875596f2219f7a77cc7af28980e8dafa89b",
+  "schema": null,
+  "jsCodec": null,
+  "bundleBytes": 32768,
+  "measured": {
+    "dictBytes": 32768,
+    "servesKinds": [
+      "web-markdown-web"
+    ],
+    "trainingKinds": {
+      "web-markdown-web": 12
+    }
+  },
+  "provenance": {
+    "mintedFrom": "CUONAT",
+    "slot": 37,
+    "v1Type": "d037-web-markdown-web",
+    "generated": "2026-11-27",
+    "note": "re-wrapped from the v1 catalogue; dictionary bytes unchanged"
+  },
+  "supersedes": null,
+  "supersededBy": null,
+  "sig": {
+    "keys": [
+      "kind",
+      "module",
+      "name",
+      "parameters"
+    ],
+    "words": [
+      "and",
+      "api",
+      "console",
+      "docs",
+      "error",
+      "examples",
+      "exception",
+      "from",
+      "global",
+      "inherited",
+      "instance",
+      "interface",
+      "javascript",
+      "jsxref",
+      "log",
+      "new",
+      "object",
+      "prototype",
+      "reference",
+      "tag",
+      "the",
+      "using",
+      "value",
+      "webassembly"
+    ]
+  },
+  "created": "2026-11-27"
+}

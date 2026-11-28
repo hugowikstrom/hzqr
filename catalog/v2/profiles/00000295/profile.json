@@ -1,0 +1,61 @@
+{
+  "format": "hzqr-profile-2",
+  "id": 295,
+  "idText": "00000295",
+  "family": "system-xml",
+  "range": "permanent",
+  "codec": "B",
+  "transform": "none",
+  "dict": "14e5ca69d531db75ed0b76af74112608161d1354827838946441de17e21a17d6",
+  "schema": null,
+  "jsCodec": null,
+  "bundleBytes": 32768,
+  "measured": {
+    "dictBytes": 32768,
+    "servesKinds": [
+      "system-xml"
+    ],
+    "trainingKinds": {
+      "system-xml": 2
+    }
+  },
+  "provenance": {
+    "mintedFrom": "V3WDTK",
+    "slot": 39,
+    "v1Type": "d039-system-xml",
+    "generated": "2026-11-27",
+    "note": "re-wrapped from the v1 catalogue; dictionary bytes unchanged"
+  },
+  "supersedes": null,
+  "supersededBy": null,
+  "sig": {
+    "keys": [],
+    "words": [
+      "and",
+      "atslēgas",
+      "chaves",
+      "chei",
+      "chiavi",
+      "claus",
+      "claves",
+      "clâfs",
+      "clés",
+      "comment",
+      "cyrl",
+      "dan",
+      "eta",
+      "gnome",
+      "keys",
+      "khóa",
+      "kunci",
+      "lang",
+      "name",
+      "passe",
+      "pgp",
+      "ssh",
+      "summary",
+      "xml"
+    ]
+  },
+  "created": "2026-11-27"
+}

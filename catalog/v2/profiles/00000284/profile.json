@@ -1,0 +1,62 @@
+{
+  "format": "hzqr-profile-2",
+  "id": 284,
+  "idText": "00000284",
+  "family": "web-rss-atom",
+  "range": "permanent",
+  "codec": "B",
+  "transform": "none",
+  "dict": "2f7f886ff5f4e8fccba31e47195b7d77c884581b81a776eb0e90c60cf9c9a347",
+  "schema": null,
+  "jsCodec": null,
+  "bundleBytes": 32768,
+  "measured": {
+    "dictBytes": 32768,
+    "servesKinds": [
+      "web-csv",
+      "web-rss-atom"
+    ],
+    "trainingKinds": {
+      "web-rss-atom": 7
+    }
+  },
+  "provenance": {
+    "mintedFrom": "4H2J72",
+    "slot": 28,
+    "v1Type": "d028-web-rss-atom",
+    "generated": "2026-11-27",
+    "note": "re-wrapped from the v1 catalogue; dictionary bytes unchanged"
+  },
+  "supersedes": null,
+  "supersededBy": null,
+  "sig": {
+    "keys": [],
+    "words": [
+      "2026",
+      "and",
+      "atom",
+      "category",
+      "com",
+      "content",
+      "des",
+      "description",
+      "domain",
+      "health",
+      "html",
+      "http",
+      "https",
+      "item",
+      "keywords",
+      "link",
+      "media",
+      "namespaces",
+      "nyt",
+      "nytimes",
+      "pubdate",
+      "the",
+      "title",
+      "www"
+    ]
+  },
+  "created": "2026-11-27"
+}
