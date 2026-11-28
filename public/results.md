@@ -309,15 +309,30 @@ key record the decoder fetches.
 
 | the same FHIR bundle | characters |
 |---|--:|
-| profile code, readable | 309 |
-| **the same, encrypted** | **308** |
+| profile code, readable | 318 |
+| **the same, encrypted with a key record** | **317** |
+| the same, encrypted fetch-free, needing no server at all | 325 |
 
-The Base45 body is character for character identical — that is what
-length-preserving means — and the header is one shorter. Against a packed
-code, whose header carries no id at all, the envelope costs five characters
-instead. Moving the profile id off the wire has a second effect: a bystander
-can no longer tell a prescription from a train ticket by looking at the
-symbol.
+The Base45 body is character for character identical in all three — that is
+what length-preserving means. Only the header differs, and the two encrypted
+forms differ in opposite directions.
+
+The **key-record** form moves the codec, profile and dictionary off the wire
+into a record the decoder fetches, so its header is one character shorter
+than the readable profile code, and a bystander can no longer tell a
+prescription from a train ticket by looking at the symbol. It costs a fetch
+on every read, and the code dies if the key server does.
+
+The **fetch-free** form does the opposite: the envelope stays on the paper
+with a per-code salt, so the reader needs the paper and the password and
+nothing else — offline, with the server gone, for as long as the paper
+lasts. Seven characters, and the document kind is visible again. Proven by
+stopping the server and reading the code anyway.
+
+**The password belongs to the profile, not the code.** A reader is given it
+once; the memory-hard half of the derivation is salted by the profile and
+cached, so the second code of a profile costs one HMAC instead of another
+150–400 ms on a phone.
 
 **Encryption is not part of the profile**, and that is deliberate. A profile
 is public, shared and immutable; a key is per code, secret and revocable. A

@@ -137,6 +137,38 @@ def derive_key(key_material, key_id, code=None):
     return hmac.new(key_material, LABEL + b"/key" + k_code, hashlib.sha256).digest()
 
 
+def derive_profile_key(code, profile_id="", dict_version=0):
+    """The fetch-free suite's expensive step, run once per profile.
+
+    The password is entered into the reader ONCE PER PROFILE, so scrypt's
+    salt is the profile and the per-code salt from the wire keys the
+    individual code with a cheap HMAC (derive_code_key). A reader runs this
+    once, caches the 32 bytes, and every later scan is one HMAC.
+
+    A shared scrypt salt per profile is not a weakening: every code of a
+    profile shares one password anyway, so breaking one already breaks all of
+    them. The password's entropy and scrypt's cost remain the whole defence.
+
+    Nothing here comes from a server -- paper plus password, offline.
+
+    MUST match server/encrypt.mjs deriveProfileKey byte for byte.
+    """
+    if not code:
+        raise ValueError("the fetch-free suite has no secret but the password")
+    salt = hmac.new(LABEL + b"/salt-free",
+                    profile_id.encode("ascii") + _u16be(dict_version),
+                    hashlib.sha256).digest()[:16]
+    normalised = unicodedata.normalize("NFKC", code).strip(WHITESPACE).encode("utf8")
+    return hashlib.scrypt(normalised, salt=salt, n=SCRYPT_N, r=SCRYPT_R,
+                          p=SCRYPT_P, dklen=32, maxmem=SCRYPT_MAXMEM)
+
+
+def derive_code_key(profile_key, salt):
+    """Per code, from the cached per-profile key. One HMAC."""
+    return hmac.new(profile_key, LABEL + b"/key-free" + salt.encode("ascii"),
+                    hashlib.sha256).digest()
+
+
 def _prf(k_msg, i, x, out_len):
     """Round function. Deliberately UNCHAINED.
 

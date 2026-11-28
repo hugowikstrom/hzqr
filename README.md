@@ -39,16 +39,25 @@ QR version 32/L, bit-for-bit identical round-trip.
 | **Standard** | the text as-is | any scanner | 4,296 alnum chars / 2,953 bytes |
 | **Packed** | `HZ1:P<K>:<Base45>` — self-contained compressed data | the hZqr decoder (web or CLI) | ~2,860 bytes compressed |
 | **Profile** | `HZ1:R<K><ID>[.<V>]:<Base45>` — profile id + packed data | the decoder plus the profile (server or downloaded copy) | best by far for known formats |
-| **Encrypted** | `HZ1:E<KEYID>:<Base45>` — a key id and nothing else | the decoder, the key record, and **the password** | identical to the type it wraps |
+| **Encrypted, fetch-free** | `HZ1:F<K>[<ID>[.<V>].]<SALT>:<Base45>` — the envelope and a per-code salt | the decoder, the profile, and **the password** — never the server | identical body, +6 or +7 header |
+| **Encrypted, key record** | `HZ1:E<KEYID>:<Base45>` — a key id and nothing else | the decoder, the key record, and **the password** | identical body, −1 header |
 | **Link** | a short URL; the server returns the data directly | connectivity + the server | unlimited |
 
-The encrypted type costs nothing, which is the whole difficulty: the cipher is
-length-preserving, so the Base45 body is character for character what it would
-have been in the clear. The key id replaces the codec letter *and* the profile
-id, because the codec, profile and dictionary move into the key record — so an
-encrypted profile code is one character **shorter** than the readable one
-(measured: 308 against 309 on a FHIR bundle), and five longer than a packed
-one, whose header carries no id at all.
+Encryption costs nothing in the body, which is the whole difficulty: the
+cipher is length-preserving, so the Base45 body is character for character
+what it would have been in the clear. Only the header differs, and the two
+forms differ in opposite directions. `HZ1:F` puts the envelope back on the
+wire and needs no server at all, at +6 or +7 characters. `HZ1:E` moves the
+codec, profile and dictionary into a key record, so its header is one
+character **shorter** than the readable profile code and the document kind is
+no longer legible from the symbol — at the cost of a fetch on every read.
+One FHIR bundle, all three forms: **318 readable, 317 with a key record, 325
+fetch-free.**
+
+**The password belongs to the profile, not to the code.** A reader is given
+it once, and the expensive half of the key derivation is keyed on the profile
+so scrypt runs once and is cached; each code then costs one HMAC rather than
+another 150–400 ms on a phone.
 
 Encryption is deliberately **not part of a profile**: a profile is public,
 shared and immutable, a key is per code, secret and revocable. A profile may
@@ -189,16 +198,19 @@ dictionaries and schemas are published on their own at
 code has to stay decodable without an account and without this particular
 server surviving.
 
-**That promise holds for Standard, Packed and Profile codes and not for
-Encrypted ones**, and the exception is worth stating loudly rather than
-leaving to be discovered. An encrypted code's key record lives on the issuing
-server, and no decoder caches it yet, so an encrypted code is the one type
-that dies with the server. Caching would reduce this to "one fetch, ever" but
-not remove it: a decoder that never fetched before the key server went away
-is locked out permanently, and the key cannot be rotated because for a
-printed code the key *is* its readability. The key server is precisely the
-single point of failure the rest of this architecture exists to avoid, and
-choosing encryption is choosing to accept it.
+**The promise holds for encrypted codes too, as long as they are the
+fetch-free kind** — `HZ1:F`, where the codec, the profile and a salt travel
+in the header and the password is the reader's own. Nothing is stored
+anywhere, so there is no server to outlive. That form exists precisely
+because the first encrypted form did not have this property.
+
+**It does not hold for `HZ1:E`**, whose key record lives on the issuing
+server, and the exception is worth stating loudly rather than leaving to be
+discovered. No decoder caches the record yet, so such a code dies with the
+server; caching would reduce that to "one fetch, ever" but not remove it, and
+the key cannot be rotated because for a printed code the key *is* its
+readability. What `HZ1:E` buys for that dependency is revocation and a
+hidden document kind. Choosing it is choosing the trade.
 
 There are **two** catalogues and the difference matters, because the figures
 below are not the same for both. `catalog/profiles/` in this repository is the

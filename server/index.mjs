@@ -41,9 +41,10 @@ import { createInvite, redeemInvite, readInvite, hasAccess, grantCookie, inviteO
          alwaysOpen, listInvites } from "./invite.mjs";
 import { shortlist, catalogProfileCount, v2DictPath, v2Bundle, v2Shortlist,
          readV2Profile, v2ProfileCount, listV2Profiles } from "./catalog.mjs";
-import { seal, open as unseal, deriveKey, buildTweak, MIN_BYTES } from "./encrypt.mjs";
+import { seal, open as unseal, deriveKey, deriveProfileKey, deriveCodeKey,
+         buildTweak, MIN_BYTES } from "./encrypt.mjs";
 import { createKeyRecord, readKeyRecord, recordDelivery, publicKeyView,
-         revokeKey, SUITES, KEY_ID, newCode } from "./keys.mjs";
+         revokeKey, SUITES, KEY_ID, newCode, newSalt } from "./keys.mjs";
 import {
   HttpError, mayWrite, LINK_BASE,
   listProfiles, readProfile, createProfile, deleteProfile,
@@ -204,7 +205,7 @@ function requireWriteBudget(req) {
 // there are few of them.
 //
 // Returns {id, compressedBytes} or null when no profile beats plain packing.
-async function pickBestProfile(obj) {
+async function pickBestProfile(obj, tillaterKryptering = false) {
   const kandidater = [
     ...listProfiles().map((p) => p.id),
     ...shortlist(obj).map((k) => k.id),
@@ -219,6 +220,10 @@ async function pickBestProfile(obj) {
   for (const id of kandidater) {
     try {
       const { meta, dictPath, jsCode } = readProfile(id);
+      // A profile that demands encryption cannot serve an unencrypted
+      // request, and picking one here produced a 400 naming a profile the
+      // caller never chose.
+      if (meta.encryption?.required && !tillaterKryptering) continue;
       const buf = await transform(obj, meta, jsCode);
       const n = (await compress(buf, meta.codec, dictPath)).length;
       if (!best || n < best.compressedBytes) best = { id, compressedBytes: n, name: meta.name };
@@ -255,7 +260,7 @@ function tweakFor(suite, keyId, env) {
  * cipher is length-preserving and Base45 is a fixed ratio. That equality is
  * asserted in the tests rather than claimed here.
  */
-async function sealPayload(compressed, envelope, encrypt) {
+function refuseShortPayload(compressed, envelope) {
   if (compressed.length < MIN_BYTES)
     throw new HttpError(400,
       `hZqr-E1 refuses payloads under ${MIN_BYTES} bytes, and this one is ` +
@@ -271,21 +276,79 @@ async function sealPayload(compressed, envelope, encrypt) {
           "too little left to encrypt. Pack it without the profile to encrypt it."
         : "A payload that short is a near-empty document."),
       { tooShort: true, bytes: compressed.length, floor: MIN_BYTES });
+}
+
+async function sealPayload(compressed, envelope, encrypt) {
+  if (encrypt.suite === "F")
+    return await sealFree(compressed, envelope, encrypt.code);
+  refuseShortPayload(compressed, envelope);
   const record = createKeyRecord({
     suite: encrypt.suite, code: encrypt.code, codeRequired: encrypt.codeRequired,
     oneTime: encrypt.oneTime, envelope, payloadBytes: compressed.length,
     note: encrypt.note ?? "",
   });
-  const key = deriveKey(Buffer.from(record.material, "hex"), record.id,
-                        encrypt.code || null);
-  const pad = record.pad ? Buffer.from(record.pad, "hex") : null;
-  const cipher = seal(key, tweakFor(record.suite, record.id, envelope),
-                      compressed, pad);
+  let cipher;
+  try {
+    const key = deriveKey(Buffer.from(record.material, "hex"), record.id,
+                          encrypt.code || null);
+    const pad = record.pad ? Buffer.from(record.pad, "hex") : null;
+    cipher = seal(key, tweakFor(record.suite, record.id, envelope),
+                  compressed, pad);
+  } catch (e) {
+    // The record has to exist before sealing, because for suite P the pad is
+    // part of it. So if sealing then throws, unwind it -- otherwise every
+    // failed encode leaves a key in the store that names a code which was
+    // never produced.
+    revokeKey(record.id);
+    throw e;
+  }
   return {
     payload: `HZ1:E${record.id}:${base45Encode(cipher)}`,
     compressedBytes: compressed.length,
     keyId: record.id, suite: record.suite, codeRequired: record.codeRequired,
     oneTime: record.oneTime, profile: envelope.profile ?? null,
+  };
+}
+
+/** The fetch-free suite: everything the reader needs is on the paper.
+ *
+ * `HZ1:F<K><SALT>:`            no profile
+ * `HZ1:F<K><ID>[.<V>].<SALT>:` a profile
+ *
+ * The envelope is back on the wire, which is the whole trade: six or seven
+ * characters of header against never needing the server again. The BODY is
+ * unchanged in length -- the cipher is still length-preserving -- and the
+ * profile id being visible means a bystander can once more tell a
+ * prescription from a train ticket. That is the price, and it is stated in
+ * the documents rather than left to be discovered.
+ */
+function freeHeader(codec, env, salt) {
+  if (!env.profile) return `F${codec}${salt}`;
+  const v = env.dictVersion > 1 ? `.${env.dictVersion}` : "";
+  return `F${codec}${env.profile}${v}.${salt}`;
+}
+
+const freeTweak = (salt, env) =>
+  buildTweak("F", salt, env.codec, env.profile ?? "",
+             env.dictVersion ? `dict-v${env.dictVersion}` : "", null);
+
+async function sealFree(compressed, envelope, code) {
+  refuseShortPayload(compressed, envelope);
+  if (!code) throw new HttpError(400,
+    "The fetch-free suite has no secret but the password, so it cannot be " +
+    "used without one.", { needsCode: true });
+  const salt = newSalt();
+  // Expensive once per profile, cheap per code -- see deriveProfileKey.
+  const profileKey = deriveProfileKey(code, envelope.profile ?? "",
+                                      envelope.dictVersion ?? 0);
+  const key = deriveCodeKey(profileKey, salt);
+  const cipher = seal(key, freeTweak(salt, envelope), compressed, null);
+  return {
+    payload: `HZ1:${freeHeader(envelope.codec, envelope, salt)}:` +
+             base45Encode(cipher),
+    compressedBytes: compressed.length,
+    keyId: null, suite: "F", codeRequired: true, oneTime: false,
+    salt, profile: envelope.profile ?? null,
   };
 }
 
@@ -323,15 +386,25 @@ async function buildPayload({ type, obj, text, codec, profilId, mode, encrypt = 
       // plain content every byte is content — whitespace included.
       const source = obj !== null ? JSON.stringify(obj) : text;
       const compressed = await compress(Buffer.from(source, "utf8"), codec);
-      if (encrypt)
+      if (encrypt) {
+        // There is no encrypted fragment wire form -- parsePayload's fragment
+        // branch understands only zstd magic or a leading codec letter -- so
+        // the combination is refused rather than silently answered with a
+        // payload of the other kind, which is what used to happen because
+        // this branch returned before the mode check below.
+        if (mode === "link") throw new HttpError(400,
+          "A link fragment carries the payload in a URL, and there is no " +
+          "encrypted fragment form. Use the plain payload with encryption, " +
+          "or the fragment without it.");
         return await sealPayload(compressed, { profile: null, codec }, encrypt);
+      }
       if (mode === "link")
         return { payload: FRAGMENT_BASE + codec + compressed.toString("base64url"), packedBytes: compressed.length };
       return { payload: `HZ1:P${codec}:${base45Encode(compressed)}`, compressedBytes: compressed.length };
     }
     case "profile": {
       if (profilId === "auto") {
-        const b = await pickBestProfile(obj);
+        const b = await pickBestProfile(obj, !!encrypt);
         if (!b) throw new HttpError(400,
           "No profile beats plain compression for this data — use typ \"packad\"");
         profilId = b.id;
@@ -386,7 +459,7 @@ function asContent(buf) {
  * the envelope rather than against a payload string so that the encrypted
  * path has no second copy of the profile-decoding rules.
  */
-async function decodeInner(compressed, env) {
+async function decodeInner(compressed, env, { strict = false } = {}) {
   if (env.profile) {
     const { meta, jsCode } = readProfile(env.profile);
     const dictPath = dictionaryPathForVersion(env.profile, env.dictVersion || 1);
@@ -395,7 +468,67 @@ async function decodeInner(compressed, env) {
              dictVersion: env.dictVersion || 1,
              json: await untransform(buf, meta, jsCode) };
   }
-  return asContent(await decompress(compressed, env.codec));
+  const buf = await decompress(compressed, env.codec);
+  if (strict) requirePlausible(buf);
+  return asContent(buf);
+}
+
+/** The last line of defence for a decryption that has no tag.
+ *
+ * Measured, and the reason this exists: 2 of 25 wrong passwords came back
+ * HTTP 200 with an EMPTY document. Brotli read the garbage as a valid
+ * zero-length stream, and asContent happily reported `{text: ""}` as a
+ * successful decode -- so a pharmacy would have seen an empty prescription
+ * instead of "wrong password". The >=16.9 bits of redundancy that reject a
+ * wrong key are about garbage that fails to decompress; decompressing to
+ * NOTHING is the degenerate case that slipped through.
+ *
+ * Both checks are free and neither can reject a real document: encode
+ * refuses empty input (apiEncode), and everything hZqr packs is text.
+ */
+function requirePlausible(buf) {
+  if (!buf.length)
+    throw new Error("decrypted to an empty document, which never encodes");
+  // Valid UTF-8 survives a round trip; arbitrary bytes acquire replacement
+  // characters and do not.
+  if (Buffer.compare(Buffer.from(buf.toString("utf8"), "utf8"), buf) !== 0)
+    throw new Error("decrypted to bytes that are not text");
+}
+
+/** HZ1:F — decrypt with nothing but the password. No server, ever.
+ *
+ * The envelope comes off the wire instead of out of a key record, so this
+ * path makes no network call and needs no store. A decoder that has the
+ * profile locally can read the code with the key server gone, the catalogue
+ * gone and this repository gone.
+ */
+async function decryptFree(codec, profileId, dictVersion, salt, body, code) {
+  const env = { profile: profileId || null, codec,
+                dictVersion: profileId ? (dictVersion || 1) : 0 };
+  if (!code)
+    throw new HttpError(401,
+      "This code is encrypted and needs its password. Nothing can supply " +
+      "one -- there is no key record and no server involved.",
+      { needsCode: true, keyId: null, suite: "F",
+        profile: env.profile, salt });
+
+  const profileKey = deriveProfileKey(code, env.profile ?? "",
+                                      env.profile ? env.dictVersion : 0);
+  const key = deriveCodeKey(profileKey, salt);
+  const plain = unseal(key, freeTweak(salt, env), base45Decode(body), null);
+
+  let out;
+  try { out = await decodeInner(plain, env, { strict: true }); }
+  catch (e) {
+    if (e instanceof HttpError) throw e;
+    throw new HttpError(400,
+      "Wrong password, or the code was damaged. These are indistinguishable: " +
+      "nothing in the payload says which, because an authentication tag would " +
+      "have made the code longer.",
+      { wrongCodeOrCorrupt: true, suite: "F", profile: env.profile });
+  }
+  return { type: "encrypted", suite: "F", keyId: null, salt,
+           codeUsed: true, codec, ...out };
 }
 
 /** HZ1:E<KEYID>: — fetch the key record, derive, decrypt, then decode.
@@ -409,7 +542,10 @@ async function decryptPayload(keyId, body, code) {
   if (record.codeRequired && !code)
     throw new HttpError(401,
       `This code is encrypted under key ${keyId} and needs its password.`,
-      { needsCode: true, keyId, suite: record.suite });
+      // The profile travels with the refusal so a reader can look up the
+      // password it already holds for that profile instead of asking again.
+      { needsCode: true, keyId, suite: record.suite,
+        profile: record.envelope?.profile ?? null });
   if (record.suite === "P" && !record.pad)
     throw new HttpError(410,
       `Key ${keyId} was a one-time pad and has already been read. The pad is ` +
@@ -422,8 +558,14 @@ async function decryptPayload(keyId, body, code) {
                        base45Decode(body), pad);
 
   let out;
-  try { out = await decodeInner(plain, record.envelope); }
-  catch {
+  try { out = await decodeInner(plain, record.envelope, { strict: true }); }
+  catch (e) {
+    // A missing profile, a missing dictionary version or a JS codec that
+    // crashed are real, nameable failures and used to be reported as "wrong
+    // password", which sent people looking for a typo that was not there.
+    // Only an unnameable failure -- decompression or parsing refusing the
+    // bytes -- is the signature of a wrong password.
+    if (e instanceof HttpError) throw e;
     // A wrong password and a damaged code fail identically here, and that is
     // a consequence of zero growth rather than an oversight: telling them
     // apart needs an authentication tag, and a tag costs bytes. What rejects
@@ -447,6 +589,16 @@ async function parsePayload(ratt, { code = null } = {}) {
   const s = String(ratt).replace(/[\r\n\t]+/g, "");
   if (!s) throw new HttpError(400, "Empty payload");
 
+  // A lowercase "hz1:e..." used to miss startsWith("HZ1:"), survive the
+  // lenient base64url decode in the fragment branch, and come back as
+  // {type: "standard"} with HTTP 200 -- an encrypted code reported as plain
+  // text. The grammar is uppercase; say so instead of guessing.
+  if (!s.startsWith("HZ1:") && /^hz1:/i.test(s))
+    throw new HttpError(400,
+      "This looks like an hZqr payload with its case changed. The grammar is " +
+      "uppercase (HZ1:), and Base45 is case-sensitive, so the body cannot be " +
+      "recovered by upper-casing it. Scan or copy the code again.");
+
   // The HZ1 header: P<K>: or R<K><ID>:
   if (s.startsWith("HZ1:")) {
     const rest = s.slice(4);
@@ -457,6 +609,13 @@ async function parsePayload(ratt, { code = null } = {}) {
     }
     if ((m = rest.match(/^E([A-Z2-9]{6}):(.+)$/s)))
       return await decryptPayload(m[1], m[2], code);
+    // Two disjoint fetch-free forms: with a profile there is always a dot
+    // before the salt, without one there is none, so neither can match the
+    // other. Try the longer first.
+    if ((m = rest.match(/^F([BZ])([A-Z2-9]{6})\.(?:([0-9]+)\.)?([A-Z2-9]{6}):(.+)$/s)))
+      return await decryptFree(m[1], m[2], m[3] ? Number(m[3]) : 1, m[4], m[5], code);
+    if ((m = rest.match(/^F([BZ])([A-Z2-9]{6}):(.+)$/s)))
+      return await decryptFree(m[1], null, 0, m[2], m[3], code);
     if ((m = rest.match(/^R([BZ])([A-Z2-9]{6})(?:\.(\d+))?:(.+)$/s))) {
       const { meta, jsCode } = readProfile(m[2]);
       // Without .{V} the payload is from version 1 — dictionaries are
@@ -547,13 +706,21 @@ function parseEncryptOption(raw) {
     throw new HttpError(400, 'encrypt must be an object: {suite, code, oneTime}');
   const suite = raw.suite ?? "L";
   if (suite === "off" || suite === null) return null;
-  if (!SUITES.includes(suite))
+  if (suite !== "F" && !SUITES.includes(suite))
     throw new HttpError(400,
-      `Unknown suite ${suite}. L = password only, nothing secret on the ` +
-      "server; K = password plus a revocable server key; P = password plus a " +
-      "one-time pad.");
+      `Unknown suite ${suite}. F = password only, fetch-free, nothing on the ` +
+      "server at all; L = password only with a key record; K = password plus " +
+      "a revocable server key; P = password plus a one-time pad.");
   const code = typeof raw.code === "string" && raw.code.trim() ? raw.code : null;
   const codeRequired = raw.codeRequired !== false;
+  // Refused HERE rather than two layers down in createKeyRecord, where it
+  // was reached only after the 16-byte floor check -- so which error a
+  // caller saw depended on how large their document was.
+  if (!codeRequired && (suite === "L" || suite === "F"))
+    throw new HttpError(400,
+      "Suite L holds no secret but the password, so codeRequired: false " +
+      "would leave the content readable by anyone who fetches the key " +
+      "record. Use suite K or P if you want a code without a password.");
   if (codeRequired && !code)
     throw new HttpError(400,
       "Encryption was asked for without a password. The password is the only " +
@@ -577,6 +744,11 @@ async function apiEncode(req, res) {
     throw new HttpError(400, "kodek must be B (brotli) or Z (zstd)");
   if (profile !== null && profile !== "auto" && !/^[A-Z2-9]{6}$/.test(profile))
     throw new HttpError(400, 'profil must be a 6-character id or "auto"');
+  // Silence here is what hid the client/server drift for months: an
+  // unrecognised mode simply meant "not link", so a fragment request looked
+  // like it worked and returned the other kind of payload.
+  if (!["plain", "link"].includes(mode))
+    throw new HttpError(400, `mode must be "plain" or "link", not "${mode}"`);
 
   // Only the profile type genuinely needs JSON — it has a schema to satisfy.
   // Packed and link take whatever they are given.
@@ -714,6 +886,13 @@ const server = http.createServer(async (req, res) => {
       if (vag === "/api/analyze") return await apiAnalyze(req, res);
       if (vag === "/api/encode") return await apiEncode(req, res);
       if (vag === "/api/decode") return await apiDecode(req, res);
+      // Collect a one-time pad. POST because it spends the single delivery.
+      const nyckel = vag.match(/^\/api\/keys\/([A-Z2-9]{6})$/);
+      if (nyckel) {
+        const record = recordDelivery(nyckel[1], { spend: true });
+        res.setHeader("Cache-Control", "no-store");
+        return sendJson(res, 200, publicKeyView(record, { withPad: true }));
+      }
       if (vag === "/api/profiles") {
         requireWriteBudget(req);
         return sendJson(res, 201, await createProfile(await readJsonBody(req)));
@@ -791,14 +970,20 @@ const server = http.createServer(async (req, res) => {
       }
       // The key record for an encrypted code. PUBLIC, and it has to be:
       // every decoder must resolve it or no encrypted code can ever be read.
-      // So the material and the pad go out to whoever asks, and the PASSWORD
-      // is the secret -- the server never sees it and cannot supply it. No
-      // caching: for a one-time pad the first delivery is the only one.
+      // So the material goes out to whoever asks, and the PASSWORD is the
+      // secret -- the server never sees it and cannot supply it.
+      //
+      // A ONE-TIME PAD IS NOT HANDED OUT HERE. A GET spends nothing: it
+      // returns the envelope with padWithheld set, and collecting the pad is
+      // a POST to the same URL. Mail clients, chat apps and crawlers fetch
+      // URLs by themselves, and a GET that spent the single delivery would
+      // empty the code before its reader ever arrived -- exactly the bug the
+      // invite links had.
       m = vag.match(/^\/api\/keys\/([A-Z2-9]{6})$/);
       if (m) {
-        const record = recordDelivery(m[1]);
+        const record = recordDelivery(m[1], { spend: false });
         res.setHeader("Cache-Control", "no-store");
-        return sendJson(res, 200, publicKeyView(record));
+        return sendJson(res, 200, publicKeyView(record, { withPad: false }));
       }
       if (vag === "/api/v2/profiles") {
         return sendJson(res, 200, {

@@ -114,3 +114,46 @@ test("the two id shapes cannot be confused", () => {
   for (const r of v2Shortlist(obj, 4)) assert.match(r.id, /^[0-9]{8}$/);
   for (const r of shortlist(obj, 4)) assert.match(r.id, /^[A-Z2-9]{6}$/);
 });
+
+// --------------------------------------- the transform that is NOT applied
+//
+// Recorded as an assertion rather than a comment, because it is a live
+// defect that must not be "fixed" by accident.
+//
+// 31 of the 81 catalogue profiles declare a structure transform, and their
+// dictionaries were trained on TRANSFORMED bytes. server/structure.mjs
+// implements the registry — and is imported by nothing but its own test. So
+// those dictionaries are matched against untransformed bytes and quietly
+// compress worse than they measured.
+//
+// Switching the transform on would be the obvious fix and would be WRONG.
+// Every code already printed against one of these profiles was packed
+// untransformed, and untransform() applied to bytes that were never
+// transformed corrupts them. The dictionary immutability rule is the same
+// rule here: add, never substitute. The repair is to mint corrected ids
+// alongside, and until that happens this test states the position so that
+// nobody turns it on thinking they are tidying up.
+test("the catalogue's declared transforms are known to be unapplied", () => {
+  const dir = path.join(ROOT, "catalog", "profiles");
+  const kinds = {};
+  for (const id of fs.readdirSync(dir)) {
+    if (id === "index.json") continue;
+    const m = JSON.parse(
+      fs.readFileSync(path.join(dir, id, "profile.json"), "utf8"));
+    const k = m.structure?.kind ?? "none";
+    kinds[k] = (kinds[k] ?? 0) + 1;
+  }
+  assert.deepEqual(kinds, { none: 50, "json-shape-v1": 30, "markup-split-v1": 1 },
+    "the catalogue's transform mix changed — if profiles were reminted, the " +
+    "numbers here and the position above both need revisiting");
+
+  // And the registry really is wired to nothing but its own test, which is
+  // what makes the above true rather than merely likely.
+  const profiles = fs.readFileSync(
+    path.join(ROOT, "server", "profiles.mjs"), "utf8");
+  assert.ok(!profiles.includes("structure.mjs"),
+    "profiles.mjs now imports the transform registry: if transforms are " +
+    "applied, every code printed against those 31 profiles has stopped " +
+    "decoding. That is a deliberate, breaking change and this test should " +
+    "be replaced by one asserting the new behaviour.");
+});

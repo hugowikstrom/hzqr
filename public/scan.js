@@ -214,7 +214,24 @@ $("fil-in").addEventListener("change", async () => {
 });
 
 // ------------------------------------------------------------------ result
-async function traff(text, code = null) {
+// One password per profile, held by the reader. A phone at a pharmacy
+// counter is given the password for `prescriptions` once; after that every
+// scan opens without typing. Same store and same key as the decode tab.
+const KODLAGER = "hzqr-koder";
+function sparadeKoder() {
+  try { return JSON.parse(localStorage.getItem(KODLAGER) || "{}"); }
+  catch { return {}; }
+}
+const kodFor = (profil) => sparadeKoder()[profil || "-"] || null;
+function sparaKod(profil, kod) {
+  try {
+    const alla = sparadeKoder();
+    alla[profil || "-"] = kod;
+    localStorage.setItem(KODLAGER, JSON.stringify(alla));
+  } catch { /* a private window simply does not remember */ }
+}
+
+async function traff(text, code = null, sparad = false) {
   stoppaKamera();
   $("start-ruta").hidden = false;
   $("skan-error").hidden = true;
@@ -234,6 +251,12 @@ async function traff(text, code = null) {
       // and throwing away a scan that took effort to get.
       if (r.needsCode || r.wrongCodeOrCorrupt) {
         status("");
+        // Try what this reader already holds for that profile before asking
+        // anyone to type on a phone.
+        if (r.needsCode && !sparad) {
+          const k = kodFor(r.profile);
+          if (k) return traff(text, k, true);
+        }
         fragaKod(text, r);
         return;
       }
@@ -256,7 +279,8 @@ async function traff(text, code = null) {
     (r.dictVersion ? `, ${t("dec.dictionary")} v${r.dictVersion}` : "") +
     (r.legacyFormat ? ` — ${t("dec.legacy")}` : "") +
     ` — ${t(r.type === "link" ? "dec.fromServer"
-            : r.type === "encrypted" ? "crypt.decNote" : "dec.selfContained")}`;
+            : r.type !== "encrypted" ? "dec.selfContained"
+            : r.suite === "F" ? "crypt.decNoteFree" : "crypt.decNote")}`;
   $("traff-json").textContent = r.json ?? r.text;
   $("traff").hidden = false;
   $("traff").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -268,15 +292,18 @@ async function traff(text, code = null) {
  * is no tag to tell them apart, because a tag would have made the code
  * longer -- so the message says both. */
 function fragaKod(text, svar) {
-  $("kod-text").textContent = svar.needsCode
-    ? t("crypt.askCode", svar.keyId ?? "?")
-    : t("scan.wrongCode");
+  $("kod-text").textContent = !svar.needsCode ? t("scan.wrongCode")
+    : svar.keyId ? t("crypt.askCode", svar.keyId)
+    : t("crypt.askCodeFree");
   $("kod-ruta").hidden = false;
   $("kod-in").value = "";
   $("kod-in").focus();
   $("kod-knapp").onclick = () => {
     const kod = $("kod-in").value.trim();
-    if (kod) traff(text, kod);
+    if (!kod) return;
+    // Remembered against the profile, so this is the last time it is asked.
+    sparaKod(svar.profile, kod);
+    traff(text, kod, true);
   };
 }
 

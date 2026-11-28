@@ -112,6 +112,45 @@ export function deriveKey(keyMaterial, keyId, code = null) {
     Buffer.concat([LABEL, Buffer.from("/key", "utf8"), kCode]));
 }
 
+/** The fetch-free suite's two-step key derivation.
+ *
+ * The password is entered into the reader ONCE PER PROFILE, so the expensive
+ * step must happen once per profile and not once per scan: scrypt is ~100 ms
+ * here and 150-400 ms on a phone, which is fine once and unusable per code.
+ *
+ * So scrypt's salt is the PROFILE, and the per-code salt from the wire keys
+ * the individual code with a cheap HMAC. A reader runs deriveProfileKey once,
+ * caches the 32 bytes, and every later scan is one HMAC.
+ *
+ * A shared scrypt salt per profile is not a weakening here: every code of a
+ * profile shares one password anyway, so breaking one already breaks all of
+ * them, and a per-code scrypt salt would have bought nothing against that
+ * attacker while costing the cached derivation. The password's entropy and
+ * scrypt's cost remain the whole defence.
+ *
+ * Nothing in here comes from a server. That is the point: paper plus
+ * password, offline, for as long as the paper lasts.
+ */
+export function deriveProfileKey(code, profileId = "", dictVersion = 0) {
+  if (!code) throw new Error("the fetch-free suite has no secret but the password");
+  const salt = mac(
+    Buffer.concat([LABEL, Buffer.from("/salt-free", "utf8")]),
+    Buffer.concat([Buffer.from(profileId, "ascii"), u16be(dictVersion)])
+  ).subarray(0, 16);
+  const normalised = Buffer.from(stripWhitespace(code.normalize("NFKC")), "utf8");
+  return crypto.scryptSync(normalised, salt, 32, {
+    N: SCRYPT_N, r: SCRYPT_R, p: SCRYPT_P, maxmem: SCRYPT_MAXMEM,
+  });
+}
+
+/** Per code, from the cached per-profile key. One HMAC, so a second scan of
+ * the same profile costs nothing measurable. */
+export function deriveCodeKey(profileKey, salt) {
+  return mac(profileKey,
+    Buffer.concat([LABEL, Buffer.from("/key-free", "utf8"),
+                   Buffer.from(salt, "ascii")]));
+}
+
 /** Round function. Deliberately UNCHAINED -- each block keyed on [i, j] || X
  * rather than on the previous block, because chaining is equally sound and
  * harder to reimplement identically in four languages. The single-byte

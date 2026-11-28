@@ -41,7 +41,31 @@ const JSON_IN = JSON.stringify(DOC, null, 2);
 const CODE = "PASSORD123ABC";
 
 const minted = new Set();
+// Keys a failing test minted. They are NOT revoked, because a deleted key
+// makes its payload unopenable by anyone forever -- and the moment you want
+// to open it is exactly the moment a test failed. The after() hook runs
+// whatever the outcome, so the old unconditional revoke destroyed the
+// evidence precisely when it mattered.
+const behallna = [];
+const minnen = new Map();   // keyId -> {payload, password}
 let child;
+
+/** test(), except that a failure keeps what it minted. */
+function provi(namn, fn) {
+  test(namn, async (...a) => {
+    const innan = new Set(minted);
+    try {
+      await fn(...a);
+    } catch (e) {
+      for (const id of minted) {
+        if (innan.has(id)) continue;
+        minted.delete(id);
+        behallna.push({ test: namn, keyId: id, ...(minnen.get(id) ?? {}) });
+      }
+      throw e;
+    }
+  });
+}
 
 async function api(vag, metod = "GET", kropp = null) {
   const svar = await fetch(BASE + vag, {
@@ -56,7 +80,10 @@ async function api(vag, metod = "GET", kropp = null) {
 async function encode(extra = {}) {
   const r = await api("/api/encode", "POST",
     { json: JSON_IN, type: "packed", codec: "B", ...extra });
-  if (r.data.keyId) minted.add(r.data.keyId);
+  if (r.data.keyId) {
+    minted.add(r.data.keyId);
+    minnen.set(r.data.keyId, { payload: r.data.payload, password: CODE });
+  }
   return r;
 }
 
@@ -81,12 +108,18 @@ before(async () => {
 
 after(async () => {
   for (const id of minted) revokeKey(id);
+  if (behallna.length) {
+    process.stderr.write(
+      `\n${behallna.length} key(s) kept, because the test that made them ` +
+      `failed and without the key the payload can never be opened again:\n`);
+    for (const k of behallna) process.stderr.write(`  ${JSON.stringify(k)}\n`);
+  }
   child?.kill("SIGTERM");
 });
 
 // --------------------------------------------------------------- the baseline
 
-test("packing and unpacking still works, unencrypted", async () => {
+provi("packing and unpacking still works, unencrypted", async () => {
   const enc = await encode();
   assert.equal(enc.status, 200);
   assert.match(enc.data.payload, /^HZ1:PB:/);
@@ -100,7 +133,7 @@ test("packing and unpacking still works, unencrypted", async () => {
 
 // ------------------------------------------------------- the constraint itself
 
-test("encrypting does not lengthen the payload body, at all", async () => {
+provi("encrypting does not lengthen the payload body, at all", async () => {
   const plain = await encode();
   const sealt = await encode({ encrypt: { suite: "L", code: CODE } });
   assert.equal(sealt.status, 200, JSON.stringify(sealt.data));
@@ -119,7 +152,7 @@ test("encrypting does not lengthen the payload body, at all", async () => {
 
 // ------------------------------------------------------- the password actually
 
-test("a password is required, asked for by name, and must be right", async () => {
+provi("a password is required, asked for by name, and must be right", async () => {
   const enc = await encode({ encrypt: { suite: "L", code: CODE } });
   assert.match(enc.data.payload, /^HZ1:E[A-Z2-9]{6}:/);
   assert.equal(enc.data.suite, "L");
@@ -146,7 +179,7 @@ test("a password is required, asked for by name, and must be right", async () =>
   assert.deepEqual(JSON.parse(ratt.data.json), DOC);
 });
 
-test("a single altered character in the body is rejected", async () => {
+provi("a single altered character in the body is rejected", async () => {
   const enc = await encode({ encrypt: { suite: "L", code: CODE } });
   const p = enc.data.payload;
   const i = p.length - 5;
@@ -161,7 +194,7 @@ test("a single altered character in the body is rejected", async () => {
   assert.equal(dec.data.wrongCodeOrCorrupt, true);
 });
 
-test("encryption without a password is refused rather than quietly weakened",
+provi("encryption without a password is refused rather than quietly weakened",
   async () => {
     const r = await encode({ encrypt: { suite: "L" } });
     assert.equal(r.status, 400);
@@ -170,7 +203,7 @@ test("encryption without a password is refused rather than quietly weakened",
 
 // ------------------------------------------------------------------- the suites
 
-test("suite K can be revoked, which is the whole point of it", async () => {
+provi("suite K can be revoked, which is the whole point of it", async () => {
   const enc = await encode({ encrypt: { suite: "K", code: CODE } });
   assert.equal(enc.data.suite, "K");
 
@@ -194,7 +227,7 @@ test("suite K can be revoked, which is the whole point of it", async () => {
   assert.equal(efter.status, 404, "a revoked key must make the paper unreadable");
 });
 
-test("suite L keeps nothing secret on the server", async () => {
+provi("suite L keeps nothing secret on the server", async () => {
   const enc = await encode({ encrypt: { suite: "L", code: CODE } });
   const nyckel = await api(`/api/keys/${enc.data.keyId}`);
   assert.equal(nyckel.data.materialPublic, true);
@@ -205,7 +238,7 @@ test("suite L keeps nothing secret on the server", async () => {
   assert.equal(utan.status, 401);
 });
 
-test("a one-time pad is spent once, and only by a successful read", async () => {
+provi("a one-time pad is spent once, and only by a successful read", async () => {
   const enc = await encode({ encrypt: { suite: "P", code: CODE, oneTime: true } });
   assert.equal(enc.data.suite, "P");
   assert.equal(enc.data.oneTime, true);
@@ -228,7 +261,7 @@ test("a one-time pad is spent once, and only by a successful read", async () => 
 
 // -------------------------------------------------- the profile may ask for it
 
-test("a profile can demand encryption, and then refuses to print in the clear",
+provi("a profile can demand encryption, and then refuses to print in the clear",
   async () => {
     // The samples must not be near-copies of what is then encoded. A
     // dictionary trained on this document compresses it to 14 bytes -- below
@@ -287,7 +320,7 @@ test("a profile can demand encryption, and then refuses to print in the clear",
 
 // ----------------------------------------------------------------- the refusals
 
-test("the 16-byte floor is refused rather than padded", async () => {
+provi("the 16-byte floor is refused rather than padded", async () => {
   const r = await api("/api/encode", "POST", {
     json: '{"a":1}', type: "packed", codec: "B",
     encrypt: { suite: "L", code: CODE },
@@ -296,7 +329,7 @@ test("the 16-byte floor is refused rather than padded", async () => {
   assert.match(r.data.error, /under 16 bytes/);
 });
 
-test("encrypting a link or plain text is refused, since it protects nothing",
+provi("encrypting a link or plain text is refused, since it protects nothing",
   async () => {
     const lank = await api("/api/encode", "POST", {
       json: JSON_IN, type: "link", encrypt: { suite: "L", code: CODE },
@@ -310,7 +343,7 @@ test("encrypting a link or plain text is refused, since it protects nothing",
     assert.equal(ren.status, 400);
   });
 
-test("an unknown suite names the three that exist", async () => {
+provi("an unknown suite names the three that exist", async () => {
   const r = await encode({ encrypt: { suite: "X", code: CODE } });
   assert.equal(r.status, 400);
   assert.match(r.data.error, /one-time pad/);

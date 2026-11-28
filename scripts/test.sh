@@ -34,6 +34,15 @@ node --test server/encrypt.test.mjs
 echo "== node: encryption wired into the payload layer, over real HTTP"
 node --test server/encrypted-payload.test.mjs
 
+echo "== node: every combination of type, codec, suite, password, mode"
+node --test server/combination-matrix.test.mjs
+
+echo "== node: the stored encrypted payloads open offline, with no server"
+node --test server/payload-vectors.test.mjs
+
+echo "== python: the same stored payloads, same answer, no server"
+python3 python/test_payload_vectors.py -q
+
 echo "== both: pack, encrypt, unpack — server encodes, Python decodes"
 sh scripts/test-crypto-e2e.sh
 

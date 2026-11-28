@@ -141,7 +141,8 @@ was packed with, and a code printed today will still decode in ten years.
 | **Standard** | the text as-is | any scanner | **anyone** | nobody |
 | **Packed** | compressed data, self-contained | an hzQR decoder | **anyone with a decoder** | nobody |
 | **Profile** | profile id + compressed data | the decoder plus that profile | **anyone with the decoder and that profile** | nobody |
-| **Encrypted** | a key id + encrypted data | the decoder, the key record and **the password** | **nobody without the password** | **the server, every read** |
+| **Encrypted, fetch-free** | codec, profile, a salt and encrypted data | the decoder, the profile and **the password** | **nobody without the password** | **nobody** |
+| **Encrypted, with a key record** | a key id + encrypted data | the decoder, the key record and **the password** | **nobody without the password** | **the server, every read** |
 | **Link** | a short address | connectivity + the server | the server, and anyone it tells | **the server, every scan** |
 
 The last two columns are the ones people skip, and they answer different
@@ -157,22 +158,64 @@ permanence.
 
 ### The Encrypted type, and exactly what it does and does not give you
 
-Encryption is now wired, not merely designed, and **it costs nothing**: the
-cipher is length-preserving, so the Base45 body is character for character as
-long as it would have been in the clear. The header is twelve characters where
-a Profile header is thirteen, because the key id replaces the codec letter and
-the profile id together — so an encrypted profile code is **one character
-shorter** than the readable one it replaces. Measured, on this site: 309
-characters in the clear, 308 encrypted, same document, same profile.
+Encryption is now wired, not merely designed, and **the body costs nothing**:
+the cipher is length-preserving, so the Base45 body is character for character
+as long as it would have been in the clear. Only the header changes, and there
+are two forms with opposite trades.
 
-That has a second effect worth naming. The profile id leaves the code, so a
-bystander with a phone can no longer tell that a symbol is a prescription
-rather than a train ticket. What remains visible is the literal `HZ1:E`
-prefix, the key id, and **the length** — and the length leaks how large the
-document is and how well it matched its dictionary. The printed symbol's QR
-version leaks that much with no scanner at all. The body is indistinguishable
-from random; the envelope and the length are not, and cannot be made so at
-zero cost.
+**The fetch-free form, `HZ1:F`, needs no server, ever.** The codec, the profile
+and a per-code salt travel in the header, so a reader with the profile and the
+password opens the code offline — with this server gone, for as long as the
+paper lasts. It costs six characters against a packed code and seven against a
+profile code; the body is unchanged.
+
+**The fetched form, `HZ1:E`, hides more and depends on the server.** The key id
+replaces the codec letter and the profile id together, so the header is twelve
+characters where a profile header is thirteen — an encrypted profile code
+**one character shorter** than the readable one. Nothing on the paper says
+what kind of document it is.
+
+One FHIR bundle, measured here, all three forms of the same document:
+
+| | characters |
+|---|--:|
+| profile code, readable | 318 |
+| the same, encrypted with a key record | **317** |
+| the same, encrypted fetch-free | 325 |
+
+So the two forms answer different questions, and the choice is real:
+
+| | `HZ1:F` fetch-free | `HZ1:E` with a key record |
+|---|---|---|
+| needs the server | **never** | every read |
+| survives the server disappearing | **yes** | no |
+| document kind visible | yes | **no** |
+| can be revoked | no | **yes** |
+| header cost | +6 or +7 characters | −1 character |
+
+In the fetched form the profile id leaves the code, so a bystander with a
+phone cannot tell a prescription from a train ticket; in the fetch-free form
+it is back, and they can. What remains visible in both is the prefix and
+**the length** — and the length leaks how large the document is and how well
+it matched its dictionary. The printed symbol's QR version leaks that much
+with no scanner at all. The body is indistinguishable from random; the
+envelope and the length are not, and cannot be made so at zero cost.
+
+### The password belongs to the profile, not to the code
+
+A pharmacy is given the password for `prescriptions` once, enters it into its
+reader, and then scans all day without typing anything. That is why the
+expensive half of the key derivation is keyed on the *profile*: scrypt runs
+once per profile and is cached, and each individual code costs one HMAC
+instead of another 150–400 milliseconds on a phone. The site's decoder and
+scanner both remember a password per profile in the browser and ask only the
+first time they meet that profile.
+
+A shared derivation per profile is not a weakening. Every code of a profile
+has the same password anyway, so breaking one already breaks all of them —
+a per-code derivation would have bought nothing against that attacker and
+cost the caching. The password's own entropy and scrypt's cost remain the
+entire defence.
 
 **Encryption is not part of the profile.** A profile is public, shared and
 immutable; a key is per code, secret and revocable. Putting a key in a profile
@@ -184,7 +227,8 @@ Three suites, differing in what can be taken back:
 
 | Suite | What protects it | What it buys |
 |---|---|---|
-| **Password only** | the password alone | nothing secret is stored on the server, so a stolen server database reveals nothing. Works offline once the key record is cached. |
+| **Password only, fetch-free** | the password alone | nothing is stored anywhere at all. No key record, no fetch, no server — the reader needs the paper and the password. |
+| **Password only, with a record** | the password alone | nothing *secret* is stored, so a stolen server database reveals nothing; the record still has to be fetched. |
 | **Password + server key** | the password plus 32 bytes held here | **revocation** — deleting the key record puts every code under it permanently out of service |
 | **Password + one-time matrix** | the password plus a matrix as long as that one payload | unconditional secrecy against anyone who never gets the matrix, and the matrix can be destroyed on the first read |
 
@@ -230,6 +274,8 @@ HZ1:P<K>:<Base45>            packed      K: B = brotli, Z = zstd
 HZ1:R<K><ID>[.<V>]:<Base45>  profile     ID = 6 chars, V = dictionary version
 HZ1:E<KEYID>:<Base45>        encrypted   KEYID = 6 chars; codec, profile and
                                          dictionary live in the key record
+HZ1:F<K><SALT>:<Base45>      encrypted, fetch-free — no profile
+HZ1:F<K><ID>[.<V>].<SALT>:   encrypted, fetch-free — SALT = 6 chars, per code
 https://host/r/<id>          link
 ```
 

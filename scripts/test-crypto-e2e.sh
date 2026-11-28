@@ -16,7 +16,26 @@ PORT=${HZQR_TEST_PORT:-8457}
 BASE="http://127.0.0.1:$PORT"
 CODE="PROVKODABCDEF"
 TMP=$(mktemp -d)
-trap 'rm -rf "$TMP"; [ -n "$SRV" ] && kill "$SRV" 2>/dev/null || true' EXIT
+# The trap used to remove only the temp dir and the server, so any early
+# `set -e` exit left live key records behind in data/nycklar -- a leak that
+# grew with every failed run, and did: a killed run left 684 of them. MINTED
+# collects what this script made and the trap revokes it. On a FAILED run
+# the keys are KEPT and printed instead, because without them the payload
+# can never be opened again, and a failure is exactly when someone wants to
+# open it.
+MINTED=""
+sluta() {
+  kod=$?
+  if [ "$kod" -eq 0 ]; then
+    for id in $MINTED; do rm -f "data/nycklar/$id.json"; done
+  elif [ -n "$MINTED" ]; then
+    echo "keys kept for investigation (password: $CODE):$MINTED" >&2
+  fi
+  rm -rf "$TMP"
+  [ -n "$SRV" ] && kill "$SRV" 2>/dev/null
+  exit $kod
+}
+trap sluta EXIT
 
 # A document big enough to clear the 16-byte floor once compressed, and
 # recognisable enough that a half-correct decode could not pass for it.
@@ -71,6 +90,7 @@ curl -fsS "$BASE/api/encode" -H 'Content-Type: application/json' \
   --data-binary @"$TMP/req-enc.json" > "$TMP/enc.json"
 SEALED=$(python3 -c 'import json;print(json.load(open("'"$TMP"'/enc.json"))["payload"])')
 KEYID=$(python3 -c 'import json;print(json.load(open("'"$TMP"'/enc.json"))["keyId"])')
+MINTED="$MINTED $KEYID"
 
 # Zero growth, checked on the two strings themselves rather than on a report.
 python3 - "$PLAIN" "$SEALED" <<'PY'
@@ -125,6 +145,7 @@ curl -fsS "$BASE/api/encode" -H 'Content-Type: application/json' \
   --data-binary @"$TMP/req-p.json" > "$TMP/p.json"
 PPAY=$(python3 -c 'import json;print(json.load(open("'"$TMP"'/p.json"))["payload"])')
 PKEY=$(python3 -c 'import json;print(json.load(open("'"$TMP"'/p.json"))["keyId"])')
+MINTED="$MINTED $PKEY"
 python3 python/hzqr.py decode --payload "$PPAY" --code "$CODE" --base "$BASE" \
   > "$TMP/back-p.json"
 python3 - "$TMP/doc.json" "$TMP/back-p.json" <<'PY'

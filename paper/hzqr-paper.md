@@ -787,7 +787,7 @@ yet**, so at present the server observes every read.
 letter and the profile identifier; the codec, profile, transform and
 dictionary move into the key record the decoder fetches. The consequence is
 that the encrypted form of a profile payload is **one character shorter** than
-the readable one — measured at 308 against 309 characters on a FHIR bundle —
+the readable one — measured at 317 against 318 characters on a FHIR bundle —
 because the Base45 body is length-identical and the header loses a character.
 Against a self-contained packed payload, whose header carries no identifier at
 all, the same envelope costs five characters. A side effect of moving the
@@ -844,16 +844,33 @@ versioned, and every version is retained. Dictionaries are published
 independently of any implementation, so that a symbol printed today decodes
 without an account and without this particular server existing.
 
-Encryption is the one feature in this work that violates the third property,
-and we state the violation rather than qualifying the property out of
-recognition. An encrypted symbol resolves a key record held by the issuing
-server; caching would reduce the dependency to a single fetch but cannot
+Encryption initially violated the third property, and the violation was the
+reason to change the construction rather than to qualify the property. We
+therefore specify two encrypted forms. In the fetch-free form the codec, the
+profile identifier, the dictionary version and a per-code salt are carried in
+the header, and the key is derived from a password the reader already holds;
+no record is stored and no request is made, so the third property holds
+unconditionally. The cost is six or seven characters of header and the
+return of the document-kind leak that moving the profile identifier off the
+wire had removed.
+
+In the key-record form the symbol resolves a record held by the issuing
+server. Caching would reduce that dependency to a single fetch but cannot
 remove it, and a decoder that has not fetched before the key server ceases to
-exist is permanently unable to read the symbol. Nor can the key be rotated:
-for a printed artefact the key is its readability, so loss is final. The
-property therefore holds unconditionally for the three unencrypted types and
-conditionally — on one prior fetch — for the encrypted one. Deployments that
-require the unconditional guarantee should not encrypt.
+exist is permanently unable to read the symbol; nor can the key be rotated,
+since for a printed artefact the key is its readability. What the dependency
+buys is revocation and an opaque envelope. Deployments that require the
+unconditional guarantee should use the fetch-free form, and deployments that
+require withdrawal should not.
+
+The password is a property of the profile rather than of the code: a reader
+is provisioned once and thereafter decodes without interaction. The
+derivation is split accordingly, with the memory-hard step salted by the
+profile and cached, and a per-code salt mixed in by a single HMAC. A shared
+memory-hard derivation across a profile's codes is not a weakening, since
+those codes share a password and compromising one compromises all; the
+per-code salt exists to keep identical documents from producing identical
+symbols, which the key-record form, having no nonce, cannot avoid.
 
 Admission to the fixed library should require evidence rather than assertion: a
 candidate dictionary demonstrating, on documents it was not trained on, an

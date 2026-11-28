@@ -76,12 +76,16 @@ Unpack a payload given by
 .B \-\-payload
 or, if that is absent, read from standard input. A payload naming a profile
 needs that profile present, or network access to fetch it. An encrypted
-payload \(em one beginning
+payload needs its password through
+.BR \-\-code .
+A payload beginning
+.I HZ1:F
+needs nothing else at all \(em no network, no key record, no server \(em
+because its envelope is in its own header. One beginning
 .I HZ1:E
-\(em needs its password through
-.B \-\-code
-and one fetch of its key record from
-.BR \-\-base .
+additionally fetches its key record from
+.BR \-\-base ,
+which defaults to the hzqr server and not to the catalogue.
 .TP
 .B bundle
 Install the whole catalogue locally, about 2.8 MB, so that
@@ -114,12 +118,18 @@ the catalogue's corpus \(em far less than folklore suggests, so zstd is a
 reasonable choice where its decoder is already present.
 .TP
 .BI \-\-code " PASSWORD"
-The scramble password for an
-.I HZ1:E
-payload. The server never holds it and cannot supply it, which is the point:
-it is the one secret a public key record does not disclose. A wrong password
-and a damaged code fail identically, because telling them apart would need an
-authentication tag and a tag costs bytes.
+The scramble password for an encrypted payload. The server never holds it and
+cannot supply it, which is the point: it is the one secret a public key record
+does not disclose. A wrong password and a damaged code fail identically,
+because telling them apart would need an authentication tag and a tag costs
+bytes.
+.IP
+A password belongs to a
+.I profile
+rather than to a code: one password opens every code packed against that
+profile, which is why a reader is given it once. The memory\-hard half of the
+derivation is salted by the profile and can therefore be cached, so the second
+and later codes of a profile cost one HMAC instead of a further 150\-400 ms.
 .TP
 .B \-\-offline
 Never touch the network. A profile that is not installed is an error rather
@@ -190,10 +200,15 @@ the content never leaves the code; it does not mean the content is private.
 Encryption is a separate choice, made per code.
 .PP
 .B An encrypted code is only as private as its password.
-The key record is public, because every decoder has to resolve it. So the
+For an
+.I HZ1:E
+code the key record is public, because every decoder has to resolve it, so the
 server key and the one-time pad do not keep the content from someone who
-scanned the code and has a network \(em the password does, and it is the one
-thing the server never sees. There is also no recovery: a printed code whose
+scanned the code and has a network. The password does, and it is the one thing
+the server never sees. An
+.I HZ1:F
+code stores nothing anywhere, so the password is not merely the main secret
+but the only one. There is no recovery either way: a printed code whose
 password is lost is a piece of paper.
 .PP
 .B A very small payload cannot be encrypted at all.

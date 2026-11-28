@@ -63,9 +63,14 @@
         <select id="profil-val"></select>
       </label>
       <label id="lage-ruta" hidden><span data-i18n="enc.payload"></span>
+        <!-- These values go straight to /api/encode as `mode`. They were
+             "ren"/"lank" until the server was renamed to English in 46e5b16
+             and this file was not, so every fragment request since then has
+             quietly produced a plain packed code. The server now rejects an
+             unknown mode, so the two cannot drift apart again. -->
         <select id="lage">
-          <option value="ren" selected data-i18n="enc.plain"></option>
-          <option value="lank" data-i18n="enc.fragment"></option>
+          <option value="plain" selected data-i18n="enc.plain"></option>
+          <option value="link" data-i18n="enc.fragment"></option>
         </select>
       </label>
       <button id="koda-knapp" class="primar" data-i18n="enc.createBtn"></button>
@@ -83,6 +88,7 @@
         <label><span data-i18n="crypt.suite"></span>
           <select id="krypto-suite">
             <option value="off" selected data-i18n="crypt.off"></option>
+            <option value="F" data-i18n="crypt.suiteF"></option>
             <option value="L" data-i18n="crypt.suiteL"></option>
             <option value="K" data-i18n="crypt.suiteK"></option>
             <option value="P" data-i18n="crypt.suiteP"></option>
@@ -163,6 +169,7 @@
       <button id="avkoda-kod-knapp" class="primar" data-i18n="crypt.unlock"></button>
     </div>
   </div>
+  <p id="avkoda-sparad" class="not" hidden></p>
   <p id="avkoda-typ" class="not" hidden></p>
   <pre id="json-ut" hidden></pre>
 </section>

@@ -222,6 +222,29 @@ function nyKod() {
   return ut.length === 13 ? ut : nyKod();
 }
 
+// The password belongs to the PROFILE, not to the code. A pharmacy is given
+// the password for `prescriptions` once and then scans all day without
+// typing anything, so the reader holds one password per profile. Kept in
+// localStorage, next to hzqr-lang, and never sent anywhere except as the
+// `code` field of a decode the user asked for.
+//
+// This is also why the expensive half of the derivation is keyed on the
+// profile: scrypt runs once per profile, not once per scan.
+const KODLAGER = "hzqr-koder";
+
+function sparadeKoder() {
+  try { return JSON.parse(localStorage.getItem(KODLAGER) || "{}"); }
+  catch { return {}; }
+}
+const kodFor = (profil) => sparadeKoder()[profil || "-"] || null;
+function sparaKod(profil, kod) {
+  try {
+    const alla = sparadeKoder();
+    alla[profil || "-"] = kod;
+    localStorage.setItem(KODLAGER, JSON.stringify(alla));
+  } catch { /* a private window simply does not remember */ }
+}
+
 let profilKrav = {};   // profile id -> meta.encryption, for the lock below
 
 async function laddaProfilKrav() {
@@ -288,6 +311,9 @@ function tillampaProfilKrav(profilId) {
 /** What /api/encode wants, or null. */
 function kryptoVal() {
   if (kryptoAv()) return null;
+  // Remember it for the reader, so decoding this profile later does not ask.
+  const k = $("krypto-kod").value.trim();
+  if (k) sparaKod(valt?.type === "profile" ? valt.profile : null, k);
   return {
     suite: $("krypto-suite").value,
     code: $("krypto-kod").value.trim() || null,
@@ -380,22 +406,31 @@ $("koda-knapp").addEventListener("click", async () => {
 });
 
 // ------------------------------------------------------------------ decode
-async function avkoda(payload, code = null) {
+async function avkoda(payload, code = null, sparad = false) {
   $("avkoda-error").hidden = true;
   $("json-ut").hidden = true;
   $("avkoda-typ").hidden = true;
   let r;
   try { r = await api("/api/decode", "POST", { payload, code }); }
   catch (e) {
-    // needsCode is the server saying "this is encrypted and I cannot help":
-    // show the field rather than an error. wrongCodeOrCorrupt keeps the field
-    // open so the password can be retyped, and says honestly that a wrong
-    // password and a damaged code are indistinguishable.
+    // needsCode is the server saying "this is encrypted and I cannot help".
+    // Before asking, try the password this reader already holds for that
+    // profile -- which is the normal case, because a password is issued per
+    // profile and entered once.
+    if (e.data?.needsCode && !sparad) {
+      const sparadKod = kodFor(e.data.profile);
+      if (sparadKod) return avkoda(payload, sparadKod, true);
+    }
     if (e.data?.needsCode) {
-      $("avkoda-kod-text").textContent = t("crypt.askCode", e.data.keyId);
+      $("avkoda-kod-text").textContent = e.data.keyId
+        ? t("crypt.askCode", e.data.keyId)
+        : t("crypt.askCodeFree");
       $("avkoda-kod-ruta").hidden = false;
-      $("avkoda-kod-knapp").onclick = () =>
-        avkoda(payload, $("avkoda-kod").value.trim() || null);
+      $("avkoda-kod-knapp").onclick = () => {
+        const kod = $("avkoda-kod").value.trim() || null;
+        if (kod) sparaKod(e.data.profile, kod);
+        avkoda(payload, kod, true);
+      };
       $("avkoda-kod").focus();
       return;
     }
@@ -407,6 +442,12 @@ async function avkoda(payload, code = null) {
     return visaFel("avkoda-error", e);
   }
   $("avkoda-kod-ruta").hidden = true;
+  if (sparad && code) {
+    $("avkoda-sparad").textContent = t("crypt.remembered");
+    $("avkoda-sparad").hidden = false;
+  } else {
+    $("avkoda-sparad").hidden = true;
+  }
   $("avkoda-typ").textContent =
     `${t("dec.type")}: ${t("type." + r.type) !== "type." + r.type ? t("type." + r.type) : r.type}` +
     (r.codec ? ` (${t("dec.codec")} ${r.codec === "B" ? "brotli" : "zstd"})` : "") +
@@ -416,7 +457,8 @@ async function avkoda(payload, code = null) {
     (r.keyId ? ` — ${t("crypt.decKey")} ${r.keyId} (${r.suite})` : "") +
     (r.legacyFormat ? ` — ${t("dec.legacy")}` : "") +
     ` — ${t(r.type === "link" ? "dec.fromServer"
-            : r.type === "encrypted" ? "crypt.decNote" : "dec.selfContained")}`;
+            : r.type !== "encrypted" ? "dec.selfContained"
+            : r.suite === "F" ? "crypt.decNoteFree" : "crypt.decNote")}`;
   $("avkoda-typ").hidden = false;
   $("json-ut").textContent = r.json ?? r.text;
   $("json-ut").hidden = false;

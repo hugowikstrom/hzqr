@@ -319,8 +319,8 @@ HZ1:E<KEYID>:<Base45>
 
 The key id replaces the codec letter and the profile id together, because
 the codec, profile, transform and dictionary all move into the key record.
-**Measured on a real FHIR bundle through the live site: 309 characters in the
-clear against 308 encrypted** — the Base45 body is character for character
+**Measured on a real FHIR bundle through the live site: 318 characters in the
+clear against 317 encrypted** — the Base45 body is character for character
 identical, and the header is one shorter than the profile header it stands in
 for. Against a self-contained packed code the header is five characters
 longer, because a packed header carries no id at all. Those two numbers are
@@ -371,11 +371,96 @@ fetches the pad over HTTP and the server cannot know whether the read then
 succeeded, so the fetch *is* the delivery. Neither side can do better without
 telling the server the plaintext.
 
-Built and verified: the cipher in both languages, 16 conformance vectors, zero
-growth, avalanche and tamper-rejection as tests, 12 end-to-end tests over real
-HTTP, and a cross-implementation script in which the server encrypts and
-Python decrypts. Not yet built: the clinical suite with a signature, and key
-caching in the decoders.
+### A fetch-free form, and twelve defects a matrix found
+
+Two mapping passes over the code and the tests turned up **twelve defects**,
+four of which predate encryption. Fixing them cost less than finding them,
+and finding them needed a different kind of test.
+
+**The fetch-free suite, `HZ1:F`.** The point was made simply: a crypto matrix
+should not need a key fetch — RSA does, a matrix does not. It was right. Even
+the password-only suite needed one round trip, not for secrecy (its material
+is public by construction) but because the envelope had moved into the key
+record. So the envelope goes back on the wire:
+
+```
+HZ1:F<K><SALT>:                 no profile          header 13 (packed: 7)
+HZ1:F<K><ID>[.<V>].<SALT>:      a profile           header 20 (profile: 13)
+```
+
+Six or seven characters, **body unchanged** — measured and asserted, not
+claimed. In exchange the durability promise comes back: `README.md` and §9 of
+the paper say a printed code decodes without this server existing, and for
+`HZ1:F` that is true again. Verified the hard way: the server was stopped and
+Python read both a packed and a profile code from the password alone.
+
+The price is the document-kind leak returning, since the profile id is
+visible again. `HZ1:E` keeps it hidden and keeps revocation; the two forms
+are now a real choice rather than one design with a caveat.
+
+**The password belongs to the profile.** A reader is given it once, so the
+memory-hard step is salted by the profile and cached, and each code costs one
+HMAC rather than a further 150–400 ms on a phone. A shared derivation per
+profile is not a weakening: those codes share a password anyway, so breaking
+one already breaks all, and the per-code salt is there to stop identical
+documents producing identical symbols.
+
+**The defects.** Four predate encryption:
+
+1. **The fragment mode had been dead on the site since `46e5b16`** — the page
+   sent `lank`, the server tested `link`, and every "Link fragment" a visitor
+   chose for months produced an ordinary packed code. An unknown mode is now
+   an error, which is what would have caught it.
+2. **31 catalogue profiles declare a transform that is never applied**, so
+   their dictionaries are matched against untransformed bytes and compress
+   worse than measured. Deliberately **not** switched on: every code already
+   printed against them was packed untransformed. Recorded as a test instead,
+   with the repair being new ids alongside.
+3. `pickBestProfile` could pick a profile that demands encryption.
+4. **Codec `Z` was untested in the entire repository**, encrypted or not.
+
+And eight in the encryption, of which two deserve naming:
+
+- **A wrong password returned HTTP 200 with an empty document, 2 times in
+  25.** Brotli read the garbage as a valid zero-length stream and the result
+  was reported as a successful decode — a pharmacy would have seen an empty
+  prescription rather than "wrong password". The ≥16.9 bits of redundancy
+  that reject a wrong key are about garbage that fails to decompress;
+  decompressing to *nothing* was the degenerate case underneath. Rejecting an
+  empty or non-text plaintext costs nothing and cannot refuse a real
+  document: **0 of 200 after the fix.**
+- **A `GET` of a key record spent a one-time pad.** The same shape as the
+  invite prefetch bug: crawlers and link previews fetch URLs unasked. A GET
+  now withholds the pad and collecting it is a POST.
+
+The rest: every post-decrypt failure was relabelled "wrong password",
+including a deleted profile or a crashed codec; a failed `seal` left an
+orphan key record; a failed bookkeeping write turned a successful decode into
+a 500; `codeRequired:false` was refused two layers down, so which error you
+got depended on your document's size; a lowercase payload came back as plain
+text with 200; and `hzqr.py decode --base` defaulted to the catalogue rather
+than the server, so an encrypted code could not be decoded without the flag.
+
+**The matrix.** 82 generated cells — type × codec × suite × password × mode ×
+content — each declaring its expected outcome before it runs, so "this
+combination is impossible" is an assertion rather than an omission. That is
+what found codec `Z`, and the gaps were not exotic: suite K with a wrong
+password, suite P without `oneTime`, every profile/suite pair but one.
+
+**Keys that survive the test.** A test used to revoke its key even when it
+failed, so the evidence was destroyed exactly when it was wanted, and no
+stored artefact anywhere could decrypt an `HZ1:E` string.
+`testdata/encrypted-payload-vectors.json` now carries seven real payloads
+with their passwords, materials and envelopes, and both languages open them
+**with no server and no key store** — committed, and never regenerated by the
+test run, so a future version has to prove it still reads codes this one
+produced. A failing test now keeps its key and prints it.
+
+Built and verified: the cipher in both languages, 16 cipher vectors and 7
+payload vectors, zero growth, avalanche and tamper-rejection as tests, 82
+matrix cells, 12 end-to-end tests over HTTP, and a cross-implementation
+script. Not yet built: the clinical suite with a signature, key caching for
+`HZ1:E`, and `HZ1:F` in C++ and Android, which need a vendored scrypt.
 
 ---
 

@@ -104,6 +104,13 @@ function randomFrom(alphabet, n) {
 
 export const newCode = () => randomFrom(CODE_ALPHABET, CODE_CHARS);
 
+/** The per-code salt the fetch-free suite carries on the wire. Six symbols,
+ * ~29.7 bits, generated fresh per code so that two identical documents under
+ * one password still produce unrelated codes -- the determinism that mode K,
+ * having no nonce, cannot avoid. It is not secret and is not meant to be. */
+export const SALT_CHARS = 6;
+export const newSalt = () => randomFrom(ID_ALPHABET, SALT_CHARS);
+
 function ensureDir() {
   fs.mkdirSync(KEY_DIR, { recursive: true });
 }
@@ -189,22 +196,34 @@ export function readKeyRecord(id) {
  * emptied record means the very first read fails. It did, and a test caught
  * it.
  */
-export function recordDelivery(id) {
+export function recordDelivery(id, { spend = true } = {}) {
   const record = readKeyRecord(id);
-  if (record.suite === "P" && record.oneTime && record.padSpent)
+  const engangs = record.suite === "P" && record.oneTime;
+  if (engangs && record.padSpent)
     throw new HttpError(410,
       `Key ${id} was a one-time pad and has already been delivered. ` +
       "The code cannot be read again -- that is what one-time means.");
   const levererad = { ...record };
   record.reads += 1;
   record.lastRead = new Date().toISOString();
-  if (record.suite === "P" && record.oneTime) {
+  const persist = () =>
+    fs.writeFileSync(recordPath(id), JSON.stringify(record, null, 2));
+
+  if (engangs && spend) {
     record.padSpent = true;
     // Destroyed, not merely flagged. A flag is a promise; deleting the bytes
-    // is the property.
+    // is the property. This write MUST succeed: delivering a pad we failed to
+    // record as spent would let it be delivered twice, which is the one
+    // failure that destroys suite P outright.
     record.pad = null;
+    persist();
+  } else {
+    // A read counter is not worth failing a decode for. This used to be
+    // unguarded, so a bookkeeping write error turned a successful decode into
+    // a 500 -- and for a one-time pad, lost the plaintext the caller never
+    // received. readLink has wrapped its hit counter this way all along.
+    try { persist(); } catch { /* counted or not, the read happened */ }
   }
-  fs.writeFileSync(recordPath(id), JSON.stringify(record, null, 2));
   return levererad;
 }
 
@@ -215,13 +234,20 @@ export function recordDelivery(id) {
  * is the secret the server never holds. `materialPublic` says plainly which
  * of the two cases a caller is in.
  */
-export function publicKeyView(record) {
+export function publicKeyView(record, { withPad = true } = {}) {
+  // A one-time pad is withheld from a plain GET. Fetching a URL is something
+  // crawlers, link previews and retries do by themselves, and the invite
+  // links already taught this lesson: a GET that consumes a single-use thing
+  // empties it before the person it was meant for arrives. Collecting the
+  // pad is a POST, which nothing does unasked.
+  const haller = record.pad && (withPad || !record.oneTime);
   return {
     id: record.id,
     suite: record.suite,
     material: record.material,
     materialPublic: record.materialPublic,
-    pad: record.pad,
+    pad: haller ? record.pad : null,
+    padWithheld: !!(record.pad && !haller),
     oneTime: record.oneTime,
     padSpent: record.padSpent,
     codeRequired: record.codeRequired,

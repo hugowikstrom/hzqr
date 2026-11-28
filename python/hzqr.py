@@ -60,6 +60,11 @@ BUNDLE_URL = ("https://raw.githubusercontent.com/hugowikstrom/"
               "hzqr-catalog/main/catalog.tar.gz")
 SERVER_BASE = "https://hzqr.nattviken.com"
 DEFAULT_BASE = CATALOGUE_BASE
+# Where an encrypted code's key record lives. NOT the catalogue: `--base`
+# means two different things in `fetch` and `decode`, and defaulting the key
+# fetch to the catalogue built ".../profiles/api/keys/<ID>" and 404ed. The
+# e2e script always passed --base explicitly, so nothing caught it.
+KEY_BASE = SERVER_BASE
 
 
 def catalogue_dirs() -> list[Path]:
@@ -428,6 +433,11 @@ def fetch(profile_id: str, base: str, out_dir: str | Path) -> Path:
 
 # ------------------------------------------------------------ payload layer
 _HZ1_E = re.compile(r"^HZ1:E([A-Z2-9]{6}):(.+)$", re.S)
+# Two disjoint fetch-free forms: with a profile there is always a dot before
+# the salt, without one there is none, so neither can match the other.
+_HZ1_F_PROF = re.compile(
+    r"^HZ1:F([BZ])([A-Z2-9]{6})\.(?:([0-9]+)\.)?([A-Z2-9]{6}):(.+)$", re.S)
+_HZ1_F = re.compile(r"^HZ1:F([BZ])([A-Z2-9]{6}):(.+)$", re.S)
 _HZ1_P = re.compile(r"^HZ1:P([BZ]):(.+)$", re.S)
 _HZ1_R = re.compile(r"^HZ1:R([BZ])([A-Z2-9]{6})(?:\.(\d+))?:(.+)$", re.S)
 _ZSTD_MAGIC = b"\x28\xb5\x2f\xfd"
@@ -447,30 +457,107 @@ def _content(raw: bytes):
     return v if isinstance(v, (dict, list)) else text
 
 
-def fetch_key(key_id: str, base: str = DEFAULT_BASE) -> dict:
+def _enc():
+    """encrypt.py sits beside this file. Imported lazily so an unencrypted
+    payload never pays for it, and by path so this works when hzqr.py is
+    imported as a module rather than run as a script."""
+    try:
+        import encrypt as _e
+    except ImportError:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import encrypt as _e
+    return _e
+
+
+def _decrypt_free(codec, profile_id, version, salt, body, code, profile):
+    """HZ1:F -- decrypt with nothing but the password.
+
+    NO NETWORK. No key record, no server, no catalogue request. Everything
+    the reader needs is either on the paper or already in its hands: the
+    envelope is in the header and the password is the reader's own. This is
+    the path that makes the durability promise true -- a printed code decodes
+    for as long as the paper lasts, with this server gone.
+
+    The password belongs to the PROFILE, not to the code, so a reader holds
+    one password per profile and derive_profile_key's scrypt runs once; every
+    later scan is the cheap HMAC in derive_code_key.
+    """
+    enc = _enc()
+    if not code:
+        raise ValueError(
+            "payload is encrypted and needs its password (--code). There is "
+            "no key record and no server to ask -- the password is the only "
+            "thing that opens it.")
+    version = version if profile_id else 0
+    tweak = enc.build_tweak(
+        "F", salt, codec, profile_id or "",
+        f"dict-v{version}" if profile_id else "", None)
+    key = enc.derive_code_key(
+        enc.derive_profile_key(code, profile_id or "", version), salt)
+    plain = enc.open_(key, tweak, base45_decode(body), None)
+
+    try:
+        if not profile_id:
+            if not plain:
+                raise ValueError("empty")
+            return _content(decompress(plain, codec))
+        if profile is None:
+            local = local_profile(profile_id)
+            if not local:
+                raise ValueError(
+                    f"profile {profile_id} is not installed — run "
+                    f"`hzqr.py bundle` or `hzqr.py fetch --id {profile_id}`")
+            profile = Profile(local)
+        raw = decompress(plain, codec, profile.dictionary(version or 1))
+        packed = json.loads(raw)
+        return schema_decode(packed, profile.schema) if profile.schema else packed
+    except ValueError as e:
+        if "is not installed" in str(e):
+            raise
+        raise ValueError(
+            "wrong password, or the code was damaged. These are "
+            "indistinguishable: an authentication tag would have told them "
+            "apart, and a tag would have made the code longer.") from None
+    except Exception:
+        raise ValueError(
+            "wrong password, or the code was damaged. These are "
+            "indistinguishable: an authentication tag would have told them "
+            "apart, and a tag would have made the code longer.") from None
+
+
+def fetch_key(key_id: str, base: str = KEY_BASE) -> dict:
     """Fetch the key record for an encrypted code.
 
     The endpoint is public, and it has to be: a decoder that cannot resolve
-    the record cannot decode at all. So the key material and, for suite P,
-    the pad come down over the wire -- and the PASSWORD does not. It is the
-    one secret the server never holds, which is why an encrypted code with no
-    password set is obfuscation rather than encryption.
+    the record cannot decode at all. So the key material comes down over the
+    wire -- and the PASSWORD does not. It is the one secret the server never
+    holds, which is why an encrypted code with no password set is obfuscation
+    rather than encryption.
 
-    For a one-time pad this request is the delivery. Fetch it once, decode,
-    and expect the second attempt to fail.
+    A one-time pad is NOT in the GET response; it answers `padWithheld` and
+    the pad is collected with a POST, because fetching a URL is something
+    crawlers and retries do by themselves and that would spend the single
+    delivery. The POST below IS the delivery: after it the pad is destroyed,
+    so a password mistyped afterwards loses the document. The server's own
+    decoder can do better -- it decrypts first and spends the pad only on
+    success -- but it knows whether the read worked, and from out here nobody
+    does.
     """
-    return json.loads(_get(f"{base.rstrip('/')}/api/keys/{key_id}"))
+    url = f"{base.rstrip('/')}/api/keys/{key_id}"
+    record = json.loads(_get(url))
+    if record.get("padWithheld"):
+        record = json.loads(_post(url))
+    return record
+
+
+def _post(url: str) -> bytes:
+    req = urllib.request.Request(url, data=b"", method="POST")
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return r.read()
 
 
 def _decrypt(key_id: str, body: str, code: str | None, profile, base, offline):
-    # encrypt.py sits beside this file. Imported lazily and by path so that an
-    # unencrypted payload never pays for it, and so this works when hzqr.py is
-    # imported as a module from somewhere else rather than run as a script.
-    try:
-        import encrypt as _enc
-    except ImportError:
-        sys.path.insert(0, str(Path(__file__).resolve().parent))
-        import encrypt as _enc
+    enc = _enc()
 
     if offline:
         raise ValueError(
@@ -494,12 +581,12 @@ def _decrypt(key_id: str, body: str, code: str | None, profile, base, offline):
     # the transform slot because generation 1 dictionaries are versioned
     # rather than content-addressed.
     version = env.get("dictVersion") or 0
-    tweak = _enc.build_tweak(
+    tweak = enc.build_tweak(
         record["suite"], key_id, env["codec"], env.get("profile") or "",
         f"dict-v{version}" if version else "", None)
-    key = _enc.derive_key(bytes.fromhex(record["material"]), key_id, code or None)
+    key = enc.derive_key(bytes.fromhex(record["material"]), key_id, code or None)
     pad = bytes.fromhex(record["pad"]) if record.get("pad") else None
-    plain = _enc.open_(key, tweak, base45_decode(body), pad)
+    plain = enc.open_(key, tweak, base45_decode(body), pad)
 
     # From here it is an ordinary packed or profile payload. A wrong password
     # fails HERE, in decompression, because there is no tag to fail on -- that
@@ -529,7 +616,7 @@ def _decrypt(key_id: str, body: str, code: str | None, profile, base, offline):
 
 
 def decode(payload: str, profile: Profile | None = None, code: str | None = None,
-           base: str = DEFAULT_BASE, offline: bool = False):
+           base: str = KEY_BASE, offline: bool = False):
     """Decode any hzQR payload. Returns the parsed document."""
     # Strip line breaks but NEVER spaces — space is a valid Base45 character.
     s = re.sub(r"[\r\n\t]+", "", payload)
@@ -539,6 +626,15 @@ def decode(payload: str, profile: Profile | None = None, code: str | None = None
     m = _HZ1_E.match(s)
     if m:
         return _decrypt(m[1], m[2], code, profile, base, offline)
+
+    # Fetch-free: no network call, so --offline is irrelevant here.
+    m = _HZ1_F_PROF.match(s)
+    if m:
+        return _decrypt_free(m[1], m[2], int(m[3]) if m[3] else 1, m[4], m[5],
+                             code, profile)
+    m = _HZ1_F.match(s)
+    if m:
+        return _decrypt_free(m[1], None, 0, m[2], m[3], code, profile)
 
     m = _HZ1_P.match(s)
     if m:
@@ -635,8 +731,9 @@ def main(argv=None):
     d.add_argument("--payload")
     d.add_argument("--offline", action="store_true")
     d.add_argument("--code", help="the scramble password, for an HZ1:E payload")
-    d.add_argument("--base", default=DEFAULT_BASE,
-                   help="where to fetch an encrypted code's key record")
+    d.add_argument("--base", default=KEY_BASE,
+                   help="where to fetch an encrypted code's key record "
+                        "(the hzqr server, not the catalogue)")
 
     e = sub.add_parser("encode", help="encode JSON from stdin to a payload")
     e.add_argument("--config")
@@ -664,7 +761,7 @@ def main(argv=None):
         if a.cmd == "decode":
             payload = a.payload if a.payload else sys.stdin.read()
             out = decode(payload, prof, code=getattr(a, "code", None),
-                         base=getattr(a, "base", DEFAULT_BASE),
+                         base=getattr(a, "base", KEY_BASE),
                          offline=a.offline)
             # A text payload is printed as the text it is, not as a quoted
             # JSON string — the point is to get back what was packed.

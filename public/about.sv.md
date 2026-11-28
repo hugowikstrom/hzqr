@@ -138,7 +138,8 @@ packades med, och en kod som trycks i dag går fortfarande att avkoda om tio år
 | **Standard** | texten rakt av | vilken skanner som helst | **vem som helst** | ingen |
 | **Packad** | komprimerat data, självbärande | en hzQR-avkodare | **vem som helst med en avkodare** | ingen |
 | **Profil** | profil-id + komprimerat data | avkodaren plus den profilen | **vem som helst med avkodaren och profilen** | ingen |
-| **Krypterad** | ett nyckel-id + krypterat data | avkodaren, nyckelposten och **lösenordet** | **ingen utan lösenordet** | **servern, varje läsning** |
+| **Krypterad, fetch-fri** | kodek, profil, ett salt och krypterat data | avkodaren, profilen och **lösenordet** | **ingen utan lösenordet** | **ingen** |
+| **Krypterad, med nyckelpost** | ett nyckel-id + krypterat data | avkodaren, nyckelposten och **lösenordet** | **ingen utan lösenordet** | **servern, varje läsning** |
 | **Länk** | en kort adress | uppkoppling + servern | servern, och den den berättar för | **servern, varje skanning** |
 
 De två sista kolumnerna är de folk hoppar över, och de svarar på olika frågor.
@@ -153,21 +154,62 @@ och varaktighet.
 
 ### Den krypterade typen, och exakt vad den ger och inte ger
 
-Kryptering är numera inkopplad, inte bara designad, och **den kostar
+Kryptering är numera inkopplad, inte bara designad, och **kroppen kostar
 ingenting**: chiffret är längdbevarande, så Base45-kroppen är tecken för
-tecken lika lång som den varit i klartext. Huvudet är tolv tecken där ett
-profilhuvud är tretton, för nyckel-id:t ersätter både kodekbokstaven och
-profil-id:t — så en krypterad profilkod är **ett tecken kortare** än den
-läsbara den ersätter. Mätt på den här sajten: 309 tecken i klartext, 308
-krypterat, samma dokument och samma profil.
+tecken lika lång som i klartext. Bara huvudet ändras, och det finns två
+former med motsatta avvägningar.
 
-Det har en andra effekt värd att nämna. Profil-id:t lämnar koden, så den som
-står bredvid med en telefon kan inte längre se att en symbol är en
-förskrivning snarare än en tågbiljett. Kvar syns själva prefixet `HZ1:E`,
-nyckel-id:t och **längden** — och längden avslöjar hur stort dokumentet är och
-hur väl det passade sin ordbok. Den utskrivna symbolens QR-version avslöjar
-lika mycket helt utan skanner. Kroppen går inte att skilja från slumptal;
-kuvertet och längden gör det, och kan inte göras om till det utan att växa.
+**Den fetch-fria formen, `HZ1:F`, behöver ingen server, någonsin.** Kodek,
+profil och ett salt per kod ligger i huvudet, så en läsare med profilen och
+lösenordet öppnar koden offline — med den här servern borta, så länge
+papperet finns. Den kostar sex tecken mot en packad kod och sju mot en
+profilkod; kroppen är oförändrad.
+
+**Den hämtande formen, `HZ1:E`, döljer mer och beror på servern.** Nyckel-id:t
+ersätter både kodekbokstaven och profil-id:t, så huvudet är tolv tecken där
+ett profilhuvud är tretton — en krypterad profilkod **ett tecken kortare** än
+den läsbara. Ingenting på papperet säger vad för slags dokument det är.
+
+En FHIR-bunt, mätt här, samma dokument i alla tre former:
+
+| | tecken |
+|---|--:|
+| profilkod, läsbar | 318 |
+| samma, krypterad med nyckelpost | **317** |
+| samma, krypterad fetch-fri | 325 |
+
+De två formerna svarar alltså på olika frågor, och valet är verkligt:
+
+| | `HZ1:F` fetch-fri | `HZ1:E` med nyckelpost |
+|---|---|---|
+| behöver servern | **aldrig** | varje läsning |
+| överlever att servern försvinner | **ja** | nej |
+| dokumenttypen syns | ja | **nej** |
+| går att återkalla | nej | **ja** |
+| huvudets kostnad | +6 eller +7 tecken | −1 tecken |
+
+I den hämtande formen lämnar profil-id:t koden, så den som står bredvid med en
+telefon inte kan skilja en förskrivning från en tågbiljett; i den fetch-fria
+är det tillbaka, och då kan de. Kvar i båda syns prefixet och **längden** —
+och längden avslöjar hur stort dokumentet är och hur väl det passade sin
+ordbok. Den utskrivna symbolens QR-version avslöjar lika mycket helt utan
+skanner. Kroppen går inte att skilja från slumptal; kuvertet och längden gör
+det, och kan inte göras om till det utan att växa.
+
+### Lösenordet hör till profilen, inte till koden
+
+Ett apotek får lösenordet för `prescriptions` en gång, lägger in det i sin
+läsare och skannar sedan hela dagen utan att skriva något. Det är därför den
+dyra halvan av nyckelhärledningen är kopplad till *profilen*: scrypt körs en
+gång per profil och cachas, och varje enskild kod kostar en HMAC i stället för
+ytterligare 150–400 millisekunder på en telefon. Sajtens avkodare och skanner
+minns båda ett lösenord per profil i webbläsaren och frågar bara första gången
+de möter den profilen.
+
+En delad härledning per profil är ingen försvagning. Varje kod i en profil har
+ändå samma lösenord, så att knäcka en knäcker redan alla — en härledning per
+kod hade inte köpt något mot den angriparen och kostat cachningen. Lösenordets
+egen entropi och scrypts kostnad är fortfarande hela försvaret.
 
 **Kryptering ligger inte i profilen.** En profil är publik, delad och
 oföränderlig; en nyckel hör till en enda kod, är hemlig och går att återkalla.
@@ -180,7 +222,8 @@ Tre sviter, som skiljer sig i vad som går att ta tillbaka:
 
 | Svit | Vad som skyddar | Vad den köper |
 |---|---|---|
-| **Bara lösenord** | lösenordet ensamt | ingenting hemligt lagras på servern, så en stulen serverdatabas avslöjar inget. Fungerar offline när nyckelposten väl är cachad. |
+| **Bara lösenord, fetch-fri** | lösenordet ensamt | ingenting lagras någonstans alls. Ingen nyckelpost, ingen hämtning, ingen server — läsaren behöver papperet och lösenordet. |
+| **Bara lösenord, med post** | lösenordet ensamt | ingenting *hemligt* lagras, så en stulen serverdatabas avslöjar inget; posten måste ändå hämtas. |
 | **Lösenord + servernyckel** | lösenordet plus 32 byte som ligger här | **återkallelse** — att radera nyckelposten tar varje kod under den ur bruk för gott |
 | **Lösenord + engångsmatris** | lösenordet plus en matris lika lång som just den payloaden | ovillkorlig sekretess mot den som aldrig får matrisen, och matrisen kan förstöras vid första läsningen |
 
@@ -226,6 +269,8 @@ HZ1:P<K>:<Base45>            packad      K: B = brotli, Z = zstd
 HZ1:R<K><ID>[.<V>]:<Base45>  profil      ID = 6 tecken, V = ordboksversion
 HZ1:E<NYCKELID>:<Base45>     krypterad   NYCKELID = 6 tecken; kodek, profil
                                          och ordbok ligger i nyckelposten
+HZ1:F<K><SALT>:<Base45>      krypterad, fetch-fri — ingen profil
+HZ1:F<K><ID>[.<V>].<SALT>:   krypterad, fetch-fri — SALT = 6 tecken, per kod
 https://värd/r/<id>          länk
 ```
 
