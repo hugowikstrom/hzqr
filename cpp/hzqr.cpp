@@ -299,6 +299,13 @@ static int cmd_decode(Profile* profile, std::string payload) {
       std::cout << result.dump(2) << "\n";
       return 0;
     }
+    // An encrypted code is not an unknown format -- it is a known one this
+    // build cannot read. Saying so saves whoever holds the paper from
+    // concluding their code is corrupt.
+    if (s.rfind("HZ1:E", 0) == 0 || s.rfind("HZ1:F", 0) == 0)
+      die("this is an encrypted payload (hZqr-E1) and this build cannot "
+          "decrypt it: the C++ core has no scrypt yet. Use the Python "
+          "decoder (`hzqr.py decode --code <password>`) or the web decoder.");
     die("HZ1 payload with unknown type marker");
   }
 
