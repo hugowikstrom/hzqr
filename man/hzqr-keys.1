@@ -1,0 +1,143 @@
+.\" Manual page for hzqr-keys. Render with: man -l man/hzqr-keys.1
+.TH HZQR-KEYS 1 "November 2026" "hZqr" "User Commands"
+.SH NAME
+hzqr\-keys \- inspect and revoke the key records behind encrypted codes
+.SH SYNOPSIS
+.B hzqr\-keys list
+.RB [ \-\-json ]
+.br
+.B hzqr\-keys show
+.I KEYID
+.RB [ \-\-json ]
+.br
+.B hzqr\-keys revoke
+.I KEYID
+.SH DESCRIPTION
+An encrypted payload,
+.IR HZ1:E<KEYID>: ,
+carries one six\-character key id and nothing else. Everything the decoder
+needs besides the password \(em the codec, the profile, the dictionary
+version, the suite, and the key material itself \(em lives in a record under
+.IR data/nycklar .
+This tool reads those records and deletes them.
+.SS Encryption is not part of a profile
+A profile is public, shared and immutable; a key belongs to one code, is
+secret, and can be withdrawn. Fusing them would mean either a secret
+published to everyone or a profile nobody else could use. The coupling runs
+one way only: a profile may carry
+.I meta.encryption.required
+and the encoder then refuses to produce a readable code for it.
+.SS The password is the secret, not the record
+A single key record is served publicly at
+.IR /api/keys/<KEYID> ,
+and it has to be \(em a decoder that cannot resolve it cannot decode at all.
+So the key material and, for suite P, the pad go out to whoever asks. What
+does not is the password, which the server never holds and cannot supply.
+Encryption without a password is obfuscation plus revocability, which is why
+the encoder refuses it.
+.PP
+There is deliberately no listing over HTTP. One record must be public; a list
+of them would disclose how many encrypted codes a deployment has issued and
+against which profiles, which is an operator's business. Hence this tool.
+.SS The three suites differ in what can be taken back
+.TP
+.B L
+Password only. The record holds no secret at all \(em its
+.I material
+is public and exists to salt scrypt per code \(em so a stolen store reveals
+nothing, and nothing can be revoked either.
+.TP
+.B K
+Password plus 32 secret bytes.
+.B revoke
+ends every code under the key, permanently. That is what K buys over L.
+.TP
+.B P
+Password plus a one\-time pad as long as that one payload. Unconditional
+secrecy against anyone who never obtains the pad, and with
+.I oneTime
+the pad is destroyed on first delivery.
+.SH COMMANDS
+.TP
+.B list
+One key per line, tab\-separated: id, suite, whether a password is required,
+reads, profile, creation time, note. Suitable for
+.BR cut (1)
+and
+.BR awk (1).
+.TP
+.B show \fIKEYID\fR
+The record, without the key material and without the pad. Revoking does not
+need them, and a secret printed to a terminal ends up in a scrollback buffer.
+Exits 4 if there is no such key.
+.TP
+.B revoke \fIKEYID\fR
+Delete the record. The printed code becomes unreadable to everyone, including
+whoever knows the password.
+.SH EXIT STATUS
+.TP
+.B 0
+Done.
+.TP
+.B 1
+Failed.
+.TP
+.B 2
+Wrong usage.
+.TP
+.B 4
+No such key.
+.SH FILES
+.TP
+.I data/nycklar/\fIKEYID\fP.json
+One file per key: suite, material, pad, envelope and a read counter. Nothing
+about the content is stored \(em no plaintext, no hash of it, and no length
+beyond what a suite P pad's own length unavoidably reveals.
+.SH EXAMPLES
+Revoke every one\-time key whose pad has already been spent, since it can
+never be read again anyway:
+.PP
+.RS
+.nf
+hzqr\-keys list \-\-json \\
+  | jq \-r '.[] | select(.padSpent) | .id' \\
+  | while read \-r id; do hzqr\-keys revoke "$id"; done
+.fi
+.RE
+.PP
+Report keys that have never been read, a week after they were made:
+.PP
+.RS
+.nf
+hzqr\-keys list \-\-json \\
+  | jq \-r \-\-arg d "$(date \-d '7 days ago' \-Is)" \\
+      '.[] | select(.reads == 0 and .created < $d) | "unread: \\(.id) \\(.note)"'
+.fi
+.RE
+.SH CAVEATS
+.B Revocation cannot be undone and neither can a forgotten password.
+A printed code whose key is gone is a piece of paper, and so is one whose
+password is gone. Rotation does not exist for an already\-printed code,
+because the key
+.I is
+its readability.
+.PP
+.B Suite L cannot be revoked.
+There is nothing here to delete that would matter: the record holds no
+secret. Deleting it only makes the code undecodable for want of the envelope,
+which is recoverable if the envelope is known, unlike K and P.
+.PP
+.B A one-time pad is spent by the fetch, not by a successful read, for a
+.B remote decoder.
+The server cannot know whether a read that happened elsewhere worked. The
+site's own decoder decrypts first and spends the pad only once the content
+has come out, so a mistyped password costs nothing there.
+.SH SEE ALSO
+.BR hzqr (1),
+.BR hzqr\-invite (1)
+.PP
+The cipher, and the reasoning for every choice in it, is in the header
+comment of
+.IR server/encrypt.mjs ;
+the record format and the suites are in
+.IR server/keys.mjs .

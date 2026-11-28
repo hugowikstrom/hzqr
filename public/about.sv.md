@@ -131,36 +131,89 @@ packades med, och en kod som trycks i dag går fortfarande att avkoda om tio år
 
 ---
 
-## De fyra payloadtyperna
+## De fem payloadtyperna
 
-| Typ | Koden bär | Kräver | Vem kan läsa den ur koden | Vem får veta att du skannat |
-|---|---|---|---|
+| Typ | Koden bär | Kräver | Vem kan läsa den ur koden | Vem får veta att du läst den |
+|---|---|---|---|---|
 | **Standard** | texten rakt av | vilken skanner som helst | **vem som helst** | ingen |
 | **Packad** | komprimerat data, självbärande | en hzQR-avkodare | **vem som helst med en avkodare** | ingen |
 | **Profil** | profil-id + komprimerat data | avkodaren plus den profilen | **vem som helst med avkodaren och profilen** | ingen |
+| **Krypterad** | ett nyckel-id + krypterat data | avkodaren, nyckelposten och **lösenordet** | **ingen utan lösenordet** | **servern, varje läsning** |
 | **Länk** | en kort adress | uppkoppling + servern | servern, och den den berättar för | **servern, varje skanning** |
 
 De två sista kolumnerna är de folk hoppar över, och de svarar på olika frågor.
-Tre av de fyra typerna är självbärande, så innehållet lämnar aldrig koden och
-ingen får veta att du skannat den — **men självbärande betyder inte privat.**
+Tre av de fem typerna är självbärande, så innehållet lämnar aldrig koden och
+ingen får veta att du läst den — **men självbärande betyder inte privat.**
 Komprimering är inte kryptering. Den som skannar en packad kod och kör en
 avkodare läser allt, och en profilkod kräver bara profilen, som är publicerad.
-Ska innehållet inte kunna läsas av den som fotograferar symbolen, så ger ingen
-av dessa fyra typer det.
 
 Länktypen är en pekare, och den som driver servern har ditt innehåll i
 klartext. Den köper obegränsad storlek och en liten kod; den kostar integritet
 och varaktighet.
 
-**Kryptering är designad men inte levererad.** Chiffret är byggt och testat i
-två implementationer — det krypterar utan att göra payloaden en enda byte
-längre, vilket är hela svårigheten — men ingenting bär det än. När det gör det
-skyddar det innehållet och bevisar fortfarande inte *vem som skrivit* en kod;
-det kräver en signatur, och en signatur kan inte vara gratis. Resonemanget och
-mätningarna finns under [vad vi mätte](/results).
+### Den krypterade typen, och exakt vad den ger och inte ger
+
+Kryptering är numera inkopplad, inte bara designad, och **den kostar
+ingenting**: chiffret är längdbevarande, så Base45-kroppen är tecken för
+tecken lika lång som den varit i klartext. Huvudet är tolv tecken där ett
+profilhuvud är tretton, för nyckel-id:t ersätter både kodekbokstaven och
+profil-id:t — så en krypterad profilkod är **ett tecken kortare** än den
+läsbara den ersätter. Mätt på den här sajten: 309 tecken i klartext, 308
+krypterat, samma dokument och samma profil.
+
+Det har en andra effekt värd att nämna. Profil-id:t lämnar koden, så den som
+står bredvid med en telefon kan inte längre se att en symbol är en
+förskrivning snarare än en tågbiljett. Kvar syns själva prefixet `HZ1:E`,
+nyckel-id:t och **längden** — och längden avslöjar hur stort dokumentet är och
+hur väl det passade sin ordlista. Den utskrivna symbolens QR-version avslöjar
+lika mycket helt utan skanner. Kroppen går inte att skilja från slumptal;
+kuvertet och längden gör det, och kan inte göras om till det utan att växa.
+
+**Kryptering ligger inte i profilen.** En profil är publik, delad och
+oföränderlig; en nyckel hör till en enda kod, är hemlig och går att återkalla.
+Att lägga en nyckel i en profil skulle betyda antingen en hemlighet publicerad
+för alla eller en profil ingen annan kan använda. Den enda kopplingen går åt
+ett håll: en profil får *kräva* kryptering, och då vägrar kodaren göra en
+läsbar kod av den.
+
+Tre sviter, som skiljer sig i vad som går att ta tillbaka:
+
+| Svit | Vad som skyddar | Vad den köper |
+|---|---|---|
+| **Bara lösenord** | lösenordet ensamt | ingenting hemligt lagras på servern, så en stulen serverdatabas avslöjar inget. Fungerar offline när nyckelposten väl är cachad. |
+| **Lösenord + servernyckel** | lösenordet plus 32 byte som ligger här | **återkallelse** — att radera nyckelposten tar varje kod under den ur bruk för gott |
+| **Lösenord + engångsmatris** | lösenordet plus en matris lika lång som just den payloaden | ovillkorlig sekretess mot den som aldrig får matrisen, och matrisen kan förstöras vid första läsningen |
+
+**Lösenordet är det som skyddar innehållet, och den meningen är värd att läsa
+två gånger.** Nyckelposten är publik, för varje avkodare måste kunna slå upp
+den — annars går ingen krypterad kod någonsin att läsa. Så servernyckeln och
+matrisen håller inte innehållet borta från den som skannat koden och har
+nätverk. Utan lösenord är kryptering obfuskering plus återkallelse — och
+därför vägrar sajten kryptera utan ett. Lösenordet är den enda hemlighet
+servern aldrig ser.
+
+**Vad den fortfarande inte ger: bevis på vem som skrivit koden.** Den som har
+nyckeln kan också tillverka en kod som avkodas perfekt, så ett apotek kan inte
+skilja en förfalskning från en äkta förskrivning. Det kräver en signatur, och
+en signatur är icke-komprimerbart bevis som måste sändas — den kan inte vara
+gratis. Räkningen finns under [vad vi mätte](/results).
+
+Två följder till av att växa med noll byte, båda ärliga snarare än olyckliga:
+
+- **Fel lösenord och en skadad kod går inte att skilja åt.** Att skilja dem åt
+  kräver en autentiseringstagg, och en tagg kostar byte. Det som avvisar ett
+  felaktigt lösenord är dokumentets egen redundans — mätt till ≥16,9 bitar,
+  där 0 av 40 000 slumpsträngar överlevde dekomprimering.
+- **Ett förlorat lösenord är ett förlorat dokument.** Det finns ingen
+  återställning och ingen rotation: för en utskriven kod *är* nyckeln dess
+  läsbarhet.
+
+En gräns som överraskar: hZqr-E1 vägrar payloads under 16 byte, och en profil
+vars ordlista passar ett dokument ovanligt väl kan komprimera det under den
+gränsen. Ordlistan som gör sitt bästa lämnar för lite kvar att kryptera.
 
 **Bara profiltypen kräver JSON**, för bara den har ett schema att uppfylla.
-Standard, Packad och Länk tar vad du än ger dem — en iCalendar-fil, en CSV, ett
+Standard, Packad, Krypterad och Länk tar vad du än ger dem — en iCalendar-fil, en CSV, ett
 vCard, en logg, löptext. JSON minifieras före packning, vilket är gratis; allt
 annat packas precis som det skrevs, för i vanligt innehåll är varje byte
 innehåll. En 13 kB kalenderfil med 80 poster packas till en payload på 747
@@ -171,6 +224,8 @@ Payloadgrammatiken:
 ```
 HZ1:P<K>:<Base45>            packad      K: B = brotli, Z = zstd
 HZ1:R<K><ID>[.<V>]:<Base45>  profil      ID = 6 tecken, V = ordboksversion
+HZ1:E<NYCKELID>:<Base45>     krypterad   NYCKELID = 6 tecken; kodek, profil
+                                         och ordlista ligger i nyckelposten
 https://värd/r/<id>          länk
 ```
 

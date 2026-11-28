@@ -42,6 +42,15 @@
 <div id="skan-status" class="not" hidden></div>
 <div id="skan-error" class="fel" hidden></div>
 
+<!-- An encrypted code needs its password, and the place to ask is here: on
+     the phone, with the symbol still in front of you. -->
+<div id="kod-ruta" hidden>
+  <p id="kod-text" class="not"></p>
+  <input id="kod-in" type="text" autocomplete="off" spellcheck="false"
+    autocapitalize="characters" data-i18n-ph="crypt.codePlaceholder">
+  <button id="kod-knapp" class="primar stor helbred" data-i18n="crypt.unlock"></button>
+</div>
+
 <div id="traff" hidden>
   <p id="traff-typ" class="traff-typ"></p>
   <pre id="traff-json"></pre>

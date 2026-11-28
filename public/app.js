@@ -9,7 +9,16 @@ async function api(vag, metod = "GET", kropp = null) {
     body: kropp ? JSON.stringify(kropp) : null,
   });
   const data = await svar.json().catch(() => ({ error: t("err.unreadable") }));
-  if (!svar.ok) throw new Error(data.error || `HTTP ${svar.status}`);
+  if (!svar.ok) {
+    // Keep the whole body on the error. One case needs it: a decode that
+    // failed only for want of a password answers needsCode, and the page
+    // then asks for the password instead of showing a red box. Matching on
+    // the message text would break the moment it is translated.
+    const e = new Error(data.error || `HTTP ${svar.status}`);
+    e.status = svar.status;
+    e.data = data;
+    throw e;
+  }
   return data;
 }
 
@@ -141,6 +150,9 @@ function ritaAnalys() {
       $("lage-ruta").hidden = a.type !== "packed";
       $("profil-ruta").hidden = a.type !== "profile";
       if (a.type === "profile") fyllProfilval(a.profile);
+      // Only a profile can demand encryption, so leaving the profile type
+      // releases the lock as well as applying it.
+      tillampaProfilKrav(a.type === "profile" ? valt.profile : null);
       $("koda-val").hidden = false;
       $("koda-val").scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
@@ -177,8 +189,110 @@ function fyllProfilval(forvalt) {
     o.selected = a.profile === forvalt;
     v.appendChild(o);
   }
-  v.onchange = () => { valt.profile = v.value; };
+  v.onchange = () => { valt.profile = v.value; tillampaProfilKrav(v.value); };
   valt.profile = v.value;
+}
+
+// -------------------------------------------------------------- encryption
+//
+// A reglage, a password field and nothing else on the wire. The panel is
+// deliberately separate from the profile controls above it, because the two
+// are separate things: a profile is published and shared, a password is yours
+// and belongs to this one code. The only coupling is one-directional -- a
+// profile may DEMAND encryption, and then the reglage is set and locked.
+
+// 13 characters from a 31-symbol alphabet = 64 bits, generated in the browser
+// so the password never passes through the server before it is used. The
+// attack analysis put the floor at 50 bits and the recommendation at 64: at 50
+// a thousand GPUs need two years, at 64 a hundred thousand need three
+// centuries. The alphabet drops I, L, O, 0 and 1, so a password read off
+// paper cannot be mistyped into a different valid one.
+const KOD_ALFABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+function nyKod() {
+  const b = new Uint8Array(13 * 2);
+  crypto.getRandomValues(b);
+  let ut = "";
+  // Rejection sampling, not modulo: 256 % 31 != 0, so modulo would make the
+  // first eight symbols likelier and quietly cost entropy.
+  for (const x of b) {
+    if (x >= 248) continue;
+    ut += KOD_ALFABET[x % 31];
+    if (ut.length === 13) break;
+  }
+  return ut.length === 13 ? ut : nyKod();
+}
+
+let profilKrav = {};   // profile id -> meta.encryption, for the lock below
+
+async function laddaProfilKrav() {
+  try {
+    for (const p of await api("/api/profiles"))
+      if (p.encryption) profilKrav[p.id] = p.encryption;
+  } catch { /* the panel still works; nothing is forced */ }
+}
+laddaProfilKrav();
+
+function kryptoAv() { return $("krypto-suite").value === "off"; }
+
+function ritaKrypto() {
+  const suite = $("krypto-suite").value;
+  const av = suite === "off";
+  $("krypto-kod-ruta").hidden = av;
+  $("krypto-generera").hidden = av;
+  $("krypto-engangs-ruta").hidden = suite !== "P";
+  const f = $("krypto-varning");
+  if (av) {
+    f.hidden = true;
+  } else {
+    const forklaring = t("crypt.explain" + suite);
+    const kod = $("krypto-kod").value.trim();
+    f.textContent = kod
+      ? `${forklaring} ${t("crypt.noteCode")}`
+      : `${forklaring} ${t("crypt.needCode")}`;
+    f.className = kod ? "not" : "fel";
+    f.hidden = false;
+  }
+}
+
+$("krypto-suite").addEventListener("change", ritaKrypto);
+$("krypto-kod").addEventListener("input", ritaKrypto);
+$("krypto-generera").addEventListener("click", () => {
+  $("krypto-kod").value = nyKod();
+  ritaKrypto();
+});
+
+/** A profile that requires encryption sets the reglage and takes it away.
+ *
+ * Otherwise the profile's whole reason for existing could be defeated by
+ * leaving a checkbox unticked, which is the kind of default that produces a
+ * prescription printed in the clear. The server refuses it too; this is so
+ * the refusal is never reached by accident.
+ */
+function tillampaProfilKrav(profilId) {
+  const krav = profilKrav[profilId];
+  const sel = $("krypto-suite");
+  const ruta = $("krypto-tvang");
+  if (!krav) {
+    sel.disabled = false;
+    ruta.hidden = true;
+    return;
+  }
+  sel.value = krav.suite ?? "L";
+  sel.disabled = true;
+  ruta.textContent = t("crypt.forced");
+  ruta.hidden = false;
+  $("krypto-ruta").open = true;
+  ritaKrypto();
+}
+
+/** What /api/encode wants, or null. */
+function kryptoVal() {
+  if (kryptoAv()) return null;
+  return {
+    suite: $("krypto-suite").value,
+    code: $("krypto-kod").value.trim() || null,
+    oneTime: $("krypto-engangs").checked,
+  };
 }
 
 // ----------------------------------------------------------- encode: build QR
@@ -194,8 +308,23 @@ $("koda-knapp").addEventListener("click", async () => {
       json: $("json-in").value, type: valt.type, ecc: $("ecc").value,
       codec: valt.codec, profile: valt.profile,
       mode: valt.type === "packed" ? $("lage").value : "plain",
+      encrypt: kryptoVal(),
     });
-  } catch (e) { return visaFel("koda-error", e); }
+  } catch (e) {
+    // Two refusals are not errors but missing input: open the panel on the
+    // field that is missing rather than showing a red box the user has to
+    // interpret.
+    if (e.data?.needsEncryption || e.data?.needsCode) {
+      $("krypto-ruta").open = true;
+      if (e.data.needsEncryption) {
+        $("krypto-suite").value = e.data.suite ?? "L";
+        tillampaProfilKrav(valt.profile);
+      }
+      ritaKrypto();
+      $("krypto-kod").focus();
+    }
+    return visaFel("koda-error", e);
+  }
 
   const s = r.sizes;
   $("st-orig").textContent = fmtB(s.original);
@@ -226,26 +355,68 @@ $("koda-knapp").addEventListener("click", async () => {
     $("qr-saknas").textContent = t("enc.tooLarge");
     $("qr-saknas").hidden = false;
   }
+  // The key receipt. The password is never shown back -- the browser has what
+  // was typed, and repeating it adds a copy on screen for no gain.
+  if (r.keyId) {
+    $("krypto-kvitto").textContent = t("crypt.receipt", r.keyId, r.suite);
+    $("krypto-kvitto-varning").textContent =
+      t("crypt.noteCode") + (r.oneTime ? " " + t("crypt.receiptOneTime") : "");
+    $("krypto-aterkallat").hidden = true;
+    $("krypto-aterkalla").disabled = false;
+    $("krypto-aterkalla").onclick = async () => {
+      try {
+        await api(`/api/keys/${r.keyId}`, "DELETE");
+        $("krypto-aterkallat").textContent = t("crypt.revoked");
+        $("krypto-aterkallat").hidden = false;
+        $("krypto-aterkalla").disabled = true;
+      } catch (e) { visaFel("koda-error", e); }
+    };
+    $("krypto-resultat").hidden = false;
+  } else {
+    $("krypto-resultat").hidden = true;
+  }
   $("kopiera-payload").onclick = () => navigator.clipboard.writeText(r.payload);
   $("resultat").hidden = false;
 });
 
 // ------------------------------------------------------------------ decode
-async function avkoda(payload) {
+async function avkoda(payload, code = null) {
   $("avkoda-error").hidden = true;
   $("json-ut").hidden = true;
   $("avkoda-typ").hidden = true;
   let r;
-  try { r = await api("/api/decode", "POST", { payload }); }
-  catch (e) { return visaFel("avkoda-error", e); }
+  try { r = await api("/api/decode", "POST", { payload, code }); }
+  catch (e) {
+    // needsCode is the server saying "this is encrypted and I cannot help":
+    // show the field rather than an error. wrongCodeOrCorrupt keeps the field
+    // open so the password can be retyped, and says honestly that a wrong
+    // password and a damaged code are indistinguishable.
+    if (e.data?.needsCode) {
+      $("avkoda-kod-text").textContent = t("crypt.askCode", e.data.keyId);
+      $("avkoda-kod-ruta").hidden = false;
+      $("avkoda-kod-knapp").onclick = () =>
+        avkoda(payload, $("avkoda-kod").value.trim() || null);
+      $("avkoda-kod").focus();
+      return;
+    }
+    if (e.data?.wrongCodeOrCorrupt) {
+      $("avkoda-kod-ruta").hidden = false;
+      $("avkoda-kod-knapp").onclick = () =>
+        avkoda(payload, $("avkoda-kod").value.trim() || null);
+    }
+    return visaFel("avkoda-error", e);
+  }
+  $("avkoda-kod-ruta").hidden = true;
   $("avkoda-typ").textContent =
-    `${t("dec.typee")}: ${t("type." + r.type) !== "type." + r.type ? t("type." + r.type) : r.type}` +
+    `${t("dec.type")}: ${t("type." + r.type) !== "type." + r.type ? t("type." + r.type) : r.type}` +
     (r.codec ? ` (${t("dec.codec")} ${r.codec === "B" ? "brotli" : "zstd"})` : "") +
     (r.profileName ? ` — ${t("dec.profileWord")} ${r.profileName} (${r.profile})` : "") +
     (r.dictVersion ? `, ${t("dec.dictionary")} v${r.dictVersion}` : "") +
     (r.linkId ? ` — ${t("dec.record")} ${r.linkId}` : "") +
+    (r.keyId ? ` — ${t("crypt.decKey")} ${r.keyId} (${r.suite})` : "") +
     (r.legacyFormat ? ` — ${t("dec.legacy")}` : "") +
-    ` — ${t(r.type === "link" ? "dec.fromServer" : "dec.selfContained")}`;
+    ` — ${t(r.type === "link" ? "dec.fromServer"
+            : r.type === "encrypted" ? "crypt.decNote" : "dec.selfContained")}`;
   $("avkoda-typ").hidden = false;
   $("json-ut").textContent = r.json ?? r.text;
   $("json-ut").hidden = false;

@@ -31,5 +31,11 @@ python3 python/test_encrypt.py -q
 echo "== node: hZqr-E1, and agreement with Python"
 node --test server/encrypt.test.mjs
 
+echo "== node: encryption wired into the payload layer, over real HTTP"
+node --test server/encrypted-payload.test.mjs
+
+echo "== both: pack, encrypt, unpack — server encodes, Python decodes"
+sh scripts/test-crypto-e2e.sh
+
 echo
 echo "all green"

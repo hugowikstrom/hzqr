@@ -204,3 +204,30 @@ body.dokument { max-width: 44rem; padding: 1.6rem 1.2rem 3rem; }
 @media (max-width: 52rem) {
   .sprakknapp { position: static; display: block; margin: 0 0 1rem auto; }
 }
+
+/* ------------------------------------------------------- krypteringspanelen */
+/* Kryptering ligger medvetet i en egen ruta under typvalet, för den hör inte
+   till profilen: profilen är publik och delad, lösenordet är ditt och hör
+   till just den koden. Rutan är stängd som standard — de flesta koder ska
+   inte krypteras, och ett förvalt kryss som låser ett dokument bakom ett
+   lösenord ingen skrivit ner är värre än inget kryss. */
+#krypto-ruta { border: 1px solid var(--ram); border-radius: 10px;
+               padding: .7rem .9rem; margin-top: 1.2rem; }
+#krypto-ruta summary { color: var(--hz); }
+#krypto-ruta input[type="text"] { display: block; margin-top: .3rem; }
+#krypto-tvang { color: var(--hz); font-weight: 600; }
+.rad label.kryss { display: flex; align-items: center; gap: .4rem;
+                   font-weight: 400; }
+.rad label.kryss input { margin: 0; }
+
+/* Kvittot: nyckel-id:t är det enda som står på papperet, och lösenordet visas
+   aldrig tillbaka. Ramen är varnande snarare än dekorativ — texten säger att
+   ett glömt lösenord är ett förlorat dokument, och det är sant. */
+.krypto-kvitto { border: 1px solid var(--hz); border-radius: 10px;
+                 padding: .2rem .9rem .9rem; margin-top: 1.4rem; }
+.krypto-kvitto h2 { margin-top: .9rem; }
+#avkoda-kod-ruta { border: 1px solid var(--hz); border-radius: 10px;
+                   padding: .2rem .9rem .9rem; margin-top: 1rem; }
+#kod-ruta { border: 1px solid var(--hz); border-radius: 10px;
+            padding: .8rem .9rem; margin-top: 1rem; }
+#kod-ruta input { width: 100%; }

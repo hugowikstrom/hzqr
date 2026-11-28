@@ -214,7 +214,7 @@ $("fil-in").addEventListener("change", async () => {
 });
 
 // ------------------------------------------------------------------ result
-async function traff(text) {
+async function traff(text, code = null) {
   stoppaKamera();
   $("start-ruta").hidden = false;
   $("skan-error").hidden = true;
@@ -225,10 +225,20 @@ async function traff(text) {
     const svar = await fetch("/api/decode", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ payload: text }),
+      body: JSON.stringify({ payload: text, code }),
     });
     r = await svar.json();
-    if (!svar.ok) throw new Error(r.error || `HTTP ${svar.status}`);
+    if (!svar.ok) {
+      // An encrypted code is not a failed scan. Ask for the password here --
+      // on a phone, in front of the symbol -- rather than reporting an error
+      // and throwing away a scan that took effort to get.
+      if (r.needsCode || r.wrongCodeOrCorrupt) {
+        status("");
+        fragaKod(text, r);
+        return;
+      }
+      throw new Error(r.error || `HTTP ${svar.status}`);
+    }
   } catch (e) {
     status("");
     error(new Error(t("scan.decodeFailed", e.message)));
@@ -238,16 +248,36 @@ async function traff(text) {
     return;
   }
   status("");
+  $("kod-ruta").hidden = true;
   $("traff-typ").textContent =
     `✓ ${t("type." + r.type) !== "type." + r.type ? t("type." + r.type) : r.type}` +
     (r.codec ? ` (${r.codec === "B" ? "brotli" : "zstd"})` : "") +
     (r.profileName ? ` — ${t("dec.profileWord")} ${r.profileName} (${r.profile})` : "") +
     (r.dictVersion ? `, ${t("dec.dictionary")} v${r.dictVersion}` : "") +
     (r.legacyFormat ? ` — ${t("dec.legacy")}` : "") +
-    ` — ${t(r.type === "link" ? "dec.fromServer" : "dec.selfContained")}`;
+    ` — ${t(r.type === "link" ? "dec.fromServer"
+            : r.type === "encrypted" ? "crypt.decNote" : "dec.selfContained")}`;
   $("traff-json").textContent = r.json ?? r.text;
   $("traff").hidden = false;
   $("traff").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+/** The password prompt, kept deliberately plain: a scanned code that needs a
+ * password is common enough to deserve a field and rare enough not to deserve
+ * a flow. A wrong password and a damaged symbol are indistinguishable -- there
+ * is no tag to tell them apart, because a tag would have made the code
+ * longer -- so the message says both. */
+function fragaKod(text, svar) {
+  $("kod-text").textContent = svar.needsCode
+    ? t("crypt.askCode", svar.keyId ?? "?")
+    : t("scan.wrongCode");
+  $("kod-ruta").hidden = false;
+  $("kod-in").value = "";
+  $("kod-in").focus();
+  $("kod-knapp").onclick = () => {
+    const kod = $("kod-in").value.trim();
+    if (kod) traff(text, kod);
+  };
 }
 
 $("kopiera-knapp").addEventListener("click", () =>

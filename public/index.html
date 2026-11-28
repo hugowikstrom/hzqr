@@ -70,6 +70,37 @@
       </label>
       <button id="koda-knapp" class="primar" data-i18n="enc.createBtn"></button>
     </div>
+
+    <!-- Encryption is NOT a profile setting. A profile may ask for it (and
+         then krypto-tvang below says so and the reglage is locked), but the
+         matrix and the password belong to the single code, never to the
+         shared, published profile. -->
+    <details id="krypto-ruta">
+      <summary data-i18n="crypt.summary"></summary>
+      <p class="not" data-i18n="crypt.help"></p>
+      <p id="krypto-tvang" class="not" hidden></p>
+      <div class="rad">
+        <label><span data-i18n="crypt.suite"></span>
+          <select id="krypto-suite">
+            <option value="off" selected data-i18n="crypt.off"></option>
+            <option value="L" data-i18n="crypt.suiteL"></option>
+            <option value="K" data-i18n="crypt.suiteK"></option>
+            <option value="P" data-i18n="crypt.suiteP"></option>
+          </select>
+        </label>
+        <label id="krypto-kod-ruta" hidden><span data-i18n="crypt.code"></span>
+          <input id="krypto-kod" type="text" autocomplete="off" spellcheck="false"
+            inputmode="text" data-i18n-ph="crypt.codePlaceholder">
+        </label>
+        <button id="krypto-generera" class="knappa" hidden
+          data-i18n="crypt.generate"></button>
+        <label id="krypto-engangs-ruta" hidden class="kryss">
+          <input id="krypto-engangs" type="checkbox">
+          <span data-i18n="crypt.oneTime"></span>
+        </label>
+      </div>
+      <p id="krypto-varning" class="not" hidden></p>
+    </details>
   </div>
 
   <div id="resultat" hidden>
@@ -88,6 +119,16 @@
       <tbody></tbody>
     </table>
     <p class="not" data-i18n="enc.printNote"></p>
+    <div id="krypto-resultat" class="krypto-kvitto" hidden>
+      <h2 data-i18n="crypt.resultHead"></h2>
+      <p id="krypto-kvitto"></p>
+      <p class="not" id="krypto-kvitto-varning"></p>
+      <div class="rad">
+        <button id="krypto-aterkalla" class="knappa farlig"
+          data-i18n="crypt.revoke"></button>
+      </div>
+      <p id="krypto-aterkallat" class="not" hidden></p>
+    </div>
     <div id="qr-ruta" hidden>
       <h2 data-i18n="enc.theCode"></h2>
       <img id="qr-bild" alt="Generated QR code">
@@ -109,6 +150,19 @@
     <button id="avkoda-knapp" class="primar" data-i18n="dec.unpack"></button>
   </div>
   <div id="avkoda-error" class="fel" hidden></div>
+  <!-- Shown only when the payload turns out to be encrypted and the server
+       answered needsCode. Asking up front would be asking everyone for a
+       password almost no code has. -->
+  <div id="avkoda-kod-ruta" hidden>
+    <p class="not" id="avkoda-kod-text"></p>
+    <div class="rad">
+      <label><span data-i18n="crypt.code"></span>
+        <input id="avkoda-kod" type="text" autocomplete="off" spellcheck="false"
+          data-i18n-ph="crypt.codePlaceholder">
+      </label>
+      <button id="avkoda-kod-knapp" class="primar" data-i18n="crypt.unlock"></button>
+    </div>
+  </div>
   <p id="avkoda-typ" class="not" hidden></p>
   <pre id="json-ut" hidden></pre>
 </section>

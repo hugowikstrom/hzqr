@@ -300,6 +300,40 @@ ECDSA on P-256, whose signature is about 72 bytes instead of 256. We could not
 establish what eIDAS qualified certificates require, so the RSA figure is the
 conservative one and a cheaper path may well be available.
 
+### What this costs on the wire, now that it is wired
+
+Encryption is no longer only designed. An encrypted code is a fifth payload
+type, `HZ1:E<KEYID>:`, and the key id replaces the codec letter and the
+profile id together, because the codec, profile and dictionary move into the
+key record the decoder fetches.
+
+| the same FHIR bundle | characters |
+|---|--:|
+| profile code, readable | 309 |
+| **the same, encrypted** | **308** |
+
+The Base45 body is character for character identical — that is what
+length-preserving means — and the header is one shorter. Against a packed
+code, whose header carries no id at all, the envelope costs five characters
+instead. Moving the profile id off the wire has a second effect: a bystander
+can no longer tell a prescription from a train ticket by looking at the
+symbol.
+
+**Encryption is not part of the profile**, and that is deliberate. A profile
+is public, shared and immutable; a key is per code, secret and revocable. A
+profile may *demand* encryption, and then the encoder refuses to produce a
+readable code for it — but the key and the password never live in it.
+
+Three suites, differing in what can be taken back: the password alone, with
+no secret stored on the server at all; the password plus a server-held key
+that can be deleted, which revokes every code under it permanently; and the
+password plus a one-time matrix that can be destroyed on first read. **The
+password is what protects the content.** The key record has to be public, or
+no decoder could resolve it, so the server key and the matrix do not keep the
+content from someone who scanned the code and has a network. Encryption
+without a password is obfuscation plus revocation, and the encoder refuses
+it.
+
 ---
 
 ## Read further

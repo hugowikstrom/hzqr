@@ -20,6 +20,10 @@ hzqr \- pack a document into a single QR code payload, and unpack it again
 .IR ID \ |
 .B \-\-config
 .IR FILE ]
+.RB [ \-\-code
+.IR PASSWORD ]
+.RB [ \-\-base
+.IR URL ]
 .RB [ \-\-offline ]
 .br
 .B hzqr bundle
@@ -71,7 +75,13 @@ or
 Unpack a payload given by
 .B \-\-payload
 or, if that is absent, read from standard input. A payload naming a profile
-needs that profile present, or network access to fetch it.
+needs that profile present, or network access to fetch it. An encrypted
+payload \(em one beginning
+.I HZ1:E
+\(em needs its password through
+.B \-\-code
+and one fetch of its key record from
+.BR \-\-base .
 .TP
 .B bundle
 Install the whole catalogue locally, about 2.8 MB, so that
@@ -103,9 +113,18 @@ for zstd. Brotli measures 1.0 % better than zlib and 6.9 % better than zstd on
 the catalogue's corpus \(em far less than folklore suggests, so zstd is a
 reasonable choice where its decoder is already present.
 .TP
+.BI \-\-code " PASSWORD"
+The scramble password for an
+.I HZ1:E
+payload. The server never holds it and cannot supply it, which is the point:
+it is the one secret a public key record does not disclose. A wrong password
+and a damaged code fail identically, because telling them apart would need an
+authentication tag and a tag costs bytes.
+.TP
 .B \-\-offline
 Never touch the network. A profile that is not installed is an error rather
-than a download.
+than a download, and an encrypted payload is an error outright \(em its key
+record has to be fetched at least once.
 .TP
 .BI \-\-dir " DIR"
 Where to write. Defaults to the XDG data directory for
@@ -168,6 +187,19 @@ hzqr encode \-\-packed < invitation.ics
 Anyone who scans a packed code and runs a decoder reads it in full, and a
 profile code needs only the profile, which is published. Self-contained means
 the content never leaves the code; it does not mean the content is private.
+Encryption is a separate choice, made per code.
+.PP
+.B An encrypted code is only as private as its password.
+The key record is public, because every decoder has to resolve it. So the
+server key and the one-time pad do not keep the content from someone who
+scanned the code and has a network \(em the password does, and it is the one
+thing the server never sees. There is also no recovery: a printed code whose
+password is lost is a piece of paper.
+.PP
+.B A very small payload cannot be encrypted at all.
+hZqr\-E1 refuses anything under 16 bytes, and a profile whose dictionary fits
+a document exceptionally well can compress it below that. Padding up to the
+floor would need a length field, and a length field is growth.
 .PP
 .B High-entropy data cannot be helped.
 Random identifiers, hashes and UUIDs have no redundancy to find. A 26 kB file
@@ -179,6 +211,7 @@ Markdown gains about 12 %, plain text essentially nothing. Structure is what
 pays, and a document of mostly unique sentences has none to share.
 .SH SEE ALSO
 .BR hzqr-invite (1),
+.BR hzqr-keys (1),
 .BR qrencode (1),
 .BR zbarimg (1),
 .BR brotli (1)

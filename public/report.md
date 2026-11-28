@@ -302,14 +302,80 @@ The signature-only row is the one worth weighing: a prescription that must be
 *provably issued*, but whose content is not secret from whoever already holds
 the paper, does not need the encryption at all.
 
-**And one honest consequence of fetching keys.** A decoder caches a key once,
-so the server does not see every scan — but it does see the first, which is
-more than the other self-contained types disclose. That belongs in the
-four-type table on the site, not in a footnote.
+**And one honest consequence of fetching keys.** Caching would mean the
+server sees only the first read of a profile's key — but nothing caches yet,
+so today it sees every read, which is more than the other self-contained
+types disclose. That belongs in the type table on the site, not in a
+footnote, and it is there.
 
-Built and verified: the cipher in both languages, 16 conformance vectors, and
-zero growth, avalanche and tamper-rejection asserted as tests rather than
-argued. Not yet wired to the wire format.
+### Wired, and what the wiring cost
+
+The cipher is now carried by the payload layer rather than sitting beside it.
+A fifth payload type:
+
+```
+HZ1:E<KEYID>:<Base45>
+```
+
+The key id replaces the codec letter and the profile id together, because
+the codec, profile, transform and dictionary all move into the key record.
+**Measured on a real FHIR bundle through the live site: 309 characters in the
+clear against 308 encrypted** — the Base45 body is character for character
+identical, and the header is one shorter than the profile header it stands in
+for. Against a self-contained packed code the header is five characters
+longer, because a packed header carries no id at all. Those two numbers are
+asserted by tests, not claimed in prose.
+
+A second effect was not the goal but is worth having: the profile id leaves
+the wire, so a bystander with a phone can no longer read `prescriptions` off
+the symbol.
+
+**Encryption is deliberately not part of a profile.** A profile is public,
+shared and immutable; a key is per code, secret and revocable. Fusing them
+would mean either a secret published to everyone or a profile nobody else can
+use. The coupling runs one way only: a profile may carry
+`meta.encryption.required`, and the encoder then refuses to produce a
+readable code for it — enforced in code, because the failure mode being
+guarded against is a prescription printed in the clear by default.
+
+Three suites, which differ in what can be taken back rather than in strength
+of cipher:
+
+| suite | the record holds | what it buys over the one above |
+|---|---|---|
+| `L` password only | no secret at all — the material is public and salts scrypt | a stolen server database reveals nothing |
+| `K` password + server key | 32 secret bytes | **revocation**: deleting the record ends every code under it |
+| `P` password + one-time pad | a pad as long as that one payload | unconditional secrecy, and the pad can be destroyed on first read |
+
+**The password is what protects the content, and the key endpoint is public
+because it has to be** — a decoder that cannot resolve the record cannot
+decode at all. So `K`'s key and `P`'s pad do not keep the content from
+someone who scanned the code and has a network. Encryption without a password
+is obfuscation plus revocability, which is why the encoder refuses it.
+
+Two findings from building it, both from tests rather than review:
+
+- **The key endpoint destroyed a one-time pad before handing it over**, so the
+  very first read of a suite `P` code failed. `recordDelivery` now returns the
+  record as it was at delivery and persists the emptied one.
+- **A profile can compress a document below the 16-byte floor**, and then it
+  cannot be encrypted at all. The floor bites hardest when the dictionary fits
+  *best* — a document close to the profile's own training samples compresses to
+  almost nothing, and almost nothing has nothing to encrypt. The error now says
+  so instead of reading as a bug.
+
+One asymmetry that decides whether a document can be lost: for suite `P`, the
+site's own decoder decrypts first and spends the pad only once the content has
+come out, so a mistyped password costs nothing — while a remote decoder
+fetches the pad over HTTP and the server cannot know whether the read then
+succeeded, so the fetch *is* the delivery. Neither side can do better without
+telling the server the plaintext.
+
+Built and verified: the cipher in both languages, 16 conformance vectors, zero
+growth, avalanche and tamper-rejection as tests, 12 end-to-end tests over real
+HTTP, and a cross-implementation script in which the server encrypts and
+Python decrypts. Not yet built: the clinical suite with a signature, and key
+caching in the decoders.
 
 ---
 
@@ -422,8 +488,11 @@ everything" would pass — a genuinely broad candidate is **accepted**.
    stranded profiles decodable — and which must be preceded by retraining them
    against `json-shape-v2`, since v1's bytes cannot be reproduced in
    JavaScript.
-4. Encryption on the wire: key records, the two key modes, and the clinical
-   suite. The cipher is built; nothing carries it yet.
+4. ~~Encryption on the wire: key records, the two key modes, and the clinical
+   suite.~~ **Done for the zero-growth suites** — `HZ1:E` carries them, three
+   suites ship, and the site can turn encryption and a password on. The
+   clinical suite with an RSA signature remains, as does key caching in the
+   decoders, without which the server sees every read.
 5. Raising the dictionary cap, which E16 prices at a median 9.8 % and which
    needs no format change at all.
 6. Usage accounting, so "fetch the most common profiles" has an input. Nothing

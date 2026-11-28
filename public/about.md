@@ -136,34 +136,88 @@ was packed with, and a code printed today will still decode in ten years.
 
 ## The four payload types
 
-| Type | The code carries | Needs | Who can read it from the code | Who learns you scanned it |
+| Type | The code carries | Needs | Who can read it from the code | Who learns you read it |
 |---|---|---|---|---|
 | **Standard** | the text as-is | any scanner | **anyone** | nobody |
 | **Packed** | compressed data, self-contained | an hzQR decoder | **anyone with a decoder** | nobody |
 | **Profile** | profile id + compressed data | the decoder plus that profile | **anyone with the decoder and that profile** | nobody |
+| **Encrypted** | a key id + encrypted data | the decoder, the key record and **the password** | **nobody without the password** | **the server, every read** |
 | **Link** | a short address | connectivity + the server | the server, and anyone it tells | **the server, every scan** |
 
 The last two columns are the ones people skip, and they answer different
-questions. Three of the four types are self-contained, so the content never
-leaves the code and nobody learns that you scanned it — **but self-contained
+questions. Three of the five types are self-contained, so the content never
+leaves the code and nobody learns that you read it — **but self-contained
 does not mean private.** Compression is not encryption. Anyone who scans a
 Packed code and runs a decoder reads it in full, and a Profile code needs only
-the profile, which is published. If the content should not be readable by
-whoever photographs the symbol, none of these four types provides that.
+the profile, which is published.
 
 The Link type is a pointer, and whoever runs the server has your content in
 plain sight. It buys unlimited size and a tiny code; it costs privacy and
 permanence.
 
-**Encryption is designed but not yet shipped.** The cipher is built and tested
-in two implementations — it encrypts without making the payload one byte
-longer, which is the whole difficulty — but nothing carries it yet. When it
-does, it will protect the content and still will not prove *who wrote* a code;
-that needs a signature, and a signature cannot be free. The reasoning and the
-measurements are in [what we measured](/results).
+### The Encrypted type, and exactly what it does and does not give you
+
+Encryption is now wired, not merely designed, and **it costs nothing**: the
+cipher is length-preserving, so the Base45 body is character for character as
+long as it would have been in the clear. The header is twelve characters where
+a Profile header is thirteen, because the key id replaces the codec letter and
+the profile id together — so an encrypted profile code is **one character
+shorter** than the readable one it replaces. Measured, on this site: 309
+characters in the clear, 308 encrypted, same document, same profile.
+
+That has a second effect worth naming. The profile id leaves the code, so a
+bystander with a phone can no longer tell that a symbol is a prescription
+rather than a train ticket. What remains visible is the literal `HZ1:E`
+prefix, the key id, and **the length** — and the length leaks how large the
+document is and how well it matched its dictionary. The printed symbol's QR
+version leaks that much with no scanner at all. The body is indistinguishable
+from random; the envelope and the length are not, and cannot be made so at
+zero cost.
+
+**Encryption is not part of the profile.** A profile is public, shared and
+immutable; a key is per code, secret and revocable. Putting a key in a profile
+would mean either a secret published to everyone or a profile nobody else can
+use. The only coupling runs one way: a profile may *demand* encryption, and
+then the encoder refuses to produce a readable code for it.
+
+Three suites, differing in what can be taken back:
+
+| Suite | What protects it | What it buys |
+|---|---|---|
+| **Password only** | the password alone | nothing secret is stored on the server, so a stolen server database reveals nothing. Works offline once the key record is cached. |
+| **Password + server key** | the password plus 32 bytes held here | **revocation** — deleting the key record puts every code under it permanently out of service |
+| **Password + one-time matrix** | the password plus a matrix as long as that one payload | unconditional secrecy against anyone who never gets the matrix, and the matrix can be destroyed on the first read |
+
+**The password is the part that protects the content, and this is the
+sentence to read twice.** The key record is public, because every decoder has
+to resolve it or no encrypted code could ever be read. So the server key and
+the matrix do not keep the content from someone who scanned the code and has a
+network. Without a password, encryption is obfuscation plus revocability — and
+that is why the site refuses to encrypt without one. The password is the only
+secret the server never sees.
+
+**What it still does not give you: proof of who wrote the code.** Anyone
+holding the key can mint a code that decodes perfectly, so a pharmacy cannot
+distinguish a forgery from a genuine prescription. That needs a signature,
+and a signature is incompressible evidence that has to be transmitted — it
+cannot be free. The arithmetic is in [what we measured](/results).
+
+Two more consequences of growing by zero bytes, both honest rather than
+unfortunate:
+
+- **A wrong password and a damaged code are indistinguishable.** Telling them
+  apart needs an authentication tag, and a tag costs bytes. What rejects a
+  wrong password is the document's own redundancy — measured at ≥16.9 bits,
+  with 0 of 40,000 random strings surviving decompression.
+- **A lost password is a lost document.** There is no recovery and no
+  rotation: a printed code's key *is* its readability.
+
+One limit that surprises people: hZqr-E1 refuses payloads under 16 bytes, and
+a profile whose dictionary fits a document exceptionally well can compress it
+below that. The dictionary working at its best leaves too little to encrypt.
 
 **Only the Profile type needs JSON**, because only it has a schema to satisfy.
-Standard, Packed and Link take whatever you give them — an iCalendar file, a
+Standard, Packed, Encrypted and Link take whatever you give them — an iCalendar file, a
 CSV, a vCard, a log, prose. JSON is minified before packing, which is free;
 everything else is packed exactly as written, because for plain content every
 byte is content. A 13 kB calendar file with 80 events packs to a 747-character
@@ -174,6 +228,8 @@ The payload grammar:
 ```
 HZ1:P<K>:<Base45>            packed      K: B = brotli, Z = zstd
 HZ1:R<K><ID>[.<V>]:<Base45>  profile     ID = 6 chars, V = dictionary version
+HZ1:E<KEYID>:<Base45>        encrypted   KEYID = 6 chars; codec, profile and
+                                         dictionary live in the key record
 https://host/r/<id>          link
 ```
 

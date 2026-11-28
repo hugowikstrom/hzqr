@@ -62,7 +62,16 @@ function requireQuota(tillkommande) {
 }
 
 export class HttpError extends Error {
-  constructor(status, medd) { super(medd); this.status = status; }
+  // `extra` is merged into the JSON error body. One case needs it: a decode
+  // that failed only for want of a password must be distinguishable from a
+  // decode that failed, so the client can ask for the password instead of
+  // showing an error. Matching on the message text would break on
+  // translation.
+  constructor(status, medd, extra = null) {
+    super(medd);
+    this.status = status;
+    if (extra) this.extra = extra;
+  }
 }
 
 const newId = (langd, alfabet) =>
@@ -192,7 +201,11 @@ export function listProfiles() {
       return { id, name: m.name, description: m.description, codec: m.codec,
                created: m.created, sampleCount: m.sampleCount, hasSchema: !!m.schema,
                hasJsCodec: m.hasJsCodec, estimatedPayload: m.estimatedPayload,
-               dictVersion: m.dictVersion || 1 };
+               dictVersion: m.dictVersion || 1,
+               // So the UI can turn the encryption reglage on and lock it
+               // rather than letting someone print a profile's documents in
+               // the clear by leaving a checkbox unticked.
+               encryption: m.encryption ?? null };
     } catch { return null; }
   }).filter(Boolean);
 }
@@ -204,7 +217,29 @@ export function deleteProfile(id) {
   fs.rmSync(dir, { recursive: true });
 }
 
-export async function createProfile({ name, description = "", codec = "B", samples, schema = "auto", jsCodec = null }) {
+/** A profile may ask for encryption without holding any key material.
+ *
+ * This is the whole of the profile/key coupling, and it is one-directional:
+ * the profile says "documents of this kind are not to be printed in the
+ * clear", and the encoder then refuses to produce a readable code for it.
+ * The matrix and the password are per code and live in data/nycklar --
+ * putting them here would mean either a secret in a public, shared,
+ * immutable artefact, or a profile nobody else could use.
+ */
+function parseEncryptionDemand(raw) {
+  if (raw === null || raw === undefined || raw === false) return null;
+  if (typeof raw !== "object")
+    throw new HttpError(400, "encryption must be an object or omitted");
+  if (!raw.required) return null;
+  const suite = raw.suite ?? "L";
+  if (!["L", "K", "P"].includes(suite))
+    throw new HttpError(400, `Unknown suite ${suite} (L, K or P)`);
+  const code = raw.code === "optional" ? "optional" : "required";
+  return { required: true, suite, code };
+}
+
+export async function createProfile({ name, description = "", codec = "B", samples, schema = "auto", jsCodec = null, encryption = null }) {
+  const krav = parseEncryptionDemand(encryption);
   if (!name || typeof name !== "string" || name.length > 80)
     throw new HttpError(400, "name is required, max 80 characters");
   if (!CODECS.includes(codec)) throw new HttpError(400, "codec must be B (brotli) or Z (zstd)");
@@ -247,6 +282,9 @@ export async function createProfile({ name, description = "", codec = "B", sampl
       hasJsCodec: !!jsCodec, created: new Date().toISOString(),
       sampleCount: tolkade.length, dictVersion: 1,
       estimatedPayload: await estimateHeldOutPayload(dir, transformerade, codec),
+      // Omitted entirely when nothing is demanded, so an ordinary profile's
+      // meta.json looks exactly as it did before encryption existed.
+      ...(krav ? { encryption: krav } : {}),
     };
     fs.writeFileSync(path.join(dir, "meta.json"), JSON.stringify(meta, null, 2));
     return { id, ...meta };

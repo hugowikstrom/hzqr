@@ -1,0 +1,112 @@
+#!/usr/bin/env node
+// Key records for encrypted codes, from a terminal and from a script.
+//
+//     hzqr-keys list [--json]
+//     hzqr-keys show KEYID [--json]
+//     hzqr-keys revoke KEYID
+//
+// There is deliberately NO HTTP listing. A single key record has to be public
+// -- every decoder resolves it or no encrypted code can be read -- but a list
+// of them is a different thing: it would say how many encrypted codes a
+// deployment has issued, against which profiles, with what notes. That is an
+// operator's business, so it lives here, behind the filesystem.
+//
+// `show` prints no key material either. Revoking does not need it, and a
+// secret printed to a terminal ends up in a scrollback buffer.
+//
+// Exit codes, because a script needs to tell cases apart:
+//     0  done
+//     1  failed
+//     2  wrong usage
+//     4  no such key
+//
+// The store lives under data/ in the repository, so run this from the
+// repository or by its full path.
+
+import process from "node:process";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const { listKeyRecords, readKeyRecord, revokeKey } =
+  await import(path.join(HERE, "..", "server", "keys.mjs"));
+
+const USAGE = `hzqr-keys — key records for encrypted codes
+
+  hzqr-keys list [--json]
+  hzqr-keys show KEYID [--json]
+  hzqr-keys revoke KEYID
+
+Revoking is permanent and it is meant to be: the printed code becomes
+unreadable to everyone, including whoever knows the password. That is the
+whole thing suites K and P offer over L, which keeps no secret here at all
+and therefore cannot be revoked.
+
+Exit: 0 done · 1 failed · 2 usage · 4 no such key`;
+
+const argv = process.argv.slice(2);
+const cmd = argv.shift();
+const json = argv.includes("--json");
+const arg = argv.find((a) => !a.startsWith("--"));
+
+try {
+  switch (cmd) {
+    case "list": {
+      const rows = listKeyRecords();
+      if (json) { process.stdout.write(JSON.stringify(rows, null, 2) + "\n"); break; }
+      if (!rows.length) { process.stderr.write("no keys\n"); break; }
+      process.stdout.write(
+        ["key", "suite", "code", "reads", "profile", "created", "note"].join("\t") + "\n");
+      for (const r of rows) {
+        process.stdout.write([
+          r.id, r.suite, r.codeRequired ? "required" : "none", r.reads,
+          r.profile ?? "—", r.created.slice(0, 19), r.note,
+        ].join("\t") + "\n");
+      }
+      break;
+    }
+
+    case "show": {
+      if (!arg) { process.stderr.write("hzqr-keys: show needs a key id\n"); process.exit(2); }
+      let r;
+      try { r = readKeyRecord(arg); }
+      catch { process.stderr.write(`hzqr-keys: no key ${arg}\n`); process.exit(4); }
+      // Everything except the material and the pad. Those are what the
+      // decoder fetches; a person looking at a terminal has no use for them.
+      const view = {
+        id: r.id, suite: r.suite, materialPublic: r.materialPublic,
+        codeRequired: r.codeRequired, oneTime: r.oneTime, padSpent: r.padSpent,
+        padBytes: r.pad ? r.pad.length / 2 : 0,
+        envelope: r.envelope, reads: r.reads, created: r.created,
+        lastRead: r.lastRead ?? null, note: r.note,
+      };
+      if (json) { process.stdout.write(JSON.stringify(view, null, 2) + "\n"); break; }
+      for (const [k, v] of Object.entries(view))
+        process.stdout.write(`${k.padEnd(15)}${typeof v === "object" && v
+          ? JSON.stringify(v) : v}\n`);
+      break;
+    }
+
+    case "revoke": {
+      if (!arg) { process.stderr.write("hzqr-keys: revoke needs a key id\n"); process.exit(2); }
+      if (!revokeKey(arg)) {
+        process.stderr.write(`hzqr-keys: no key ${arg}\n`);
+        process.exit(4);
+      }
+      process.stderr.write(
+        `revoked ${arg} — every code under it is now unreadable, permanently\n`);
+      break;
+    }
+
+    case "-h": case "--help": case "help":
+      process.stdout.write(USAGE + "\n");
+      break;
+
+    default:
+      process.stderr.write(USAGE + "\n");
+      process.exit(2);
+  }
+} catch (e) {
+  process.stderr.write(`hzqr-keys: ${e.message}\n`);
+  process.exit(1);
+}

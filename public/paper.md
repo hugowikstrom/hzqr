@@ -775,11 +775,35 @@ ECDSA, and merits separate consideration: a prescription that must be *provably
 issued* but whose contents are not secret from the holder of the paper does not
 require encryption at all.
 
-Distributing a key also has a privacy cost that caching reduces but does not
-remove: a decoder fetches a key once and reads offline thereafter, so the
-issuing server observes the first use of a profile and not every scan — still
-more than the other self-contained types disclose, and a property that belongs
-in the user-facing comparison rather than in a footnote.
+Distributing a key also has a privacy cost that caching would reduce but not
+remove: a decoder that cached a key would read offline thereafter, so the
+issuing server would observe the first use and not every scan — still more
+than the other self-contained types disclose, and a property that belongs in
+the user-facing comparison rather than in a footnote. **No decoder caches
+yet**, so at present the server observes every read.
+
+`hZqr-E1` is implemented and carried on the wire as a fifth payload type,
+`HZ1:E<KEYID>:`, in which the six-character key id replaces both the codec
+letter and the profile identifier; the codec, profile, transform and
+dictionary move into the key record the decoder fetches. The consequence is
+that the encrypted form of a profile payload is **one character shorter** than
+the readable one — measured at 308 against 309 characters on a FHIR bundle —
+because the Base45 body is length-identical and the header loses a character.
+Against a self-contained packed payload, whose header carries no identifier at
+all, the same envelope costs five characters. A side effect of moving the
+profile identifier off the wire is that the kind of document is no longer
+legible from the symbol, which removes a leak the earlier design accepted.
+
+Three key-distribution suites are implemented, distinguished by what can be
+withdrawn rather than by cipher strength: one in which the record holds no
+secret and the password is the entire key, one in which the record holds
+thirty-two secret bytes and deletion revokes every code under it, and one in
+which the record holds a one-time pad bound to a single payload. The key
+record is served publicly, necessarily — a decoder unable to resolve it cannot
+decode — so the password, which the issuing server never holds, is the only
+component that withholds the content from a reader who has both the symbol and
+a network. We therefore treat encryption without a password as obfuscation
+with revocation, and the implementation refuses it.
 
 ---
 
