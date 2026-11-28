@@ -10,6 +10,76 @@ correction.
 
 ---
 
+## The short version
+
+Every compressing-QR design is three separate decisions: how the payload is
+**packed**, how the packed bytes are **written into the symbol**, and whether
+the two ends share a **dictionary**. Here is what each combination costs, on
+136 documents none of the dictionaries had seen.
+
+| Approach | How it packs | Payload | QR characters | QR version | Fits one symbol |
+|---|---|---:|---:|---:|---:|
+| Uncompressed | the text, byte mode | 3,121 B | 3,060 | 32 | 57 / 136 |
+| Hex + dictionary | hex → zlib + dict → hex | 1,100 B | 2,200 | 27 | 121 / 136 |
+| SMART Health Cards | deflate → base64url → digits | 946 B | 2,527 | 23 | 126 / 136 |
+| EU covid certificate | CBOR → zlib → Base45 | 962 B | 1,447 | 22 | 128 / 136 |
+| Plain deflate | zlib → Base45 | 946 B | 1,418 | 22 | 128 / 136 |
+| hZqr, no dictionary | brotli → Base45 | 800 B | 1,208 | 20 | 130 / 136 |
+| hZqr | brotli + dict → Base45 | 504 B | 770 | 16 | 130 / 136 |
+| **hZqr, full** | **brotli + dict + transform → packed base-44** | **504 B** | **741** | **15** | **132 / 136** |
+
+### Payload size is the wrong thing to compare
+
+Read those two middle columns against each other. **SMART Health Cards and
+plain deflate produce identical payloads — 946 bytes — and SMART Health Cards
+needs 78 % more of the symbol**, because mapping base64url to pairs of decimal
+digits throws away most of what the alphanumeric mode would have given it. The
+hexadecimal scheme is the mirror image: a *larger* payload than either, 1,100
+bytes, yet fewer characters than SMART Health Cards.
+
+So a comparison in bytes ranks these designs differently from a comparison in
+symbol capacity, and only the second one decides whether a code can be
+printed. That is why every figure on this page is in QR characters and
+measured QR versions, with the version read back from the rendered symbol
+rather than computed from a table.
+
+### What each layer is actually worth
+
+| Layer | Worth | Measured against |
+|---|---:|---|
+| **A shared dictionary** | **67.5 %** | the same codec with none |
+| Structure transform | 6.7 % | on top of a dictionary (18.3 % without one) |
+| Alphabet | 3.0 % | packed base-44 against Base45 |
+| Codec | 1.0 % | brotli against zlib, both with a dictionary |
+
+The dictionary is worth more than the other three together, and the ordering
+is stable across every family measured. Choosing a compressor is close to the
+least important decision in the system.
+
+### The packing algorithms, head to head
+
+Same documents, same 32 kB dictionaries, so only the algorithm differs:
+
+| | no dictionary | with a dictionary |
+|---|---:|---:|
+| **brotli -q11** | 739 B | **240 B** |
+| zlib -9 | 867 B | 242 B |
+| zstd -19 | 884 B | 256 B |
+
+brotli wins, but by one per cent over zlib — not the ten per cent we quoted
+before measuring it properly. zlib's decoder is a third the size and its
+format carries a dictionary-identity check that brotli's does not, which makes
+it the better choice for an embedded reader and the worse one for nothing in
+particular.
+
+Zstandard trails both by about seven per cent. We expected the gap to be
+brotli's built-in 120 kB dictionary of ordinary web vocabulary, and tested it
+by compressing structure-stripped streams that contain far less of that. The
+gap narrowed by 1.5 points. The hypothesis was wrong, and whatever gives
+brotli its lead is something else.
+
+---
+
 ## Against what is already deployed
 
 Two designs carry structured health data through a QR code today. The EU

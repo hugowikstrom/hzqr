@@ -32,7 +32,7 @@ this library needs the byte-for-byte acceptance test described in the plan
 rebuild; until then this library is the authority for new work and that
 duplication is a known debt.
 """
-import collections, glob, hashlib, json, os, re, subprocess, sys
+import collections, glob, hashlib, json, os, re, statistics, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -201,3 +201,73 @@ def greedy_select(rows, n_cands, limit=None, min_share=0.0):
         avail.discard(j); order.append(j)
         cur = [min(cur[i], rows[i]["with"][j]) for i in range(len(rows))]
     return order, cur
+
+# ----------------------------------------------------------------- the gate
+def p95(xs):
+    s = sorted(xs)
+    return s[min(len(s) - 1, int(round(0.95 * (len(s) - 1))))]
+
+def served_by(rows, j):
+    """Documents for which candidate j is the best candidate AND beats every
+    already-published profile. Beating "no dictionary" is not serving: if a
+    shipped profile already does better, the candidate adds nothing there.
+    The first version of this rule only compared against no-dictionary, and
+    the memoriser test walked straight through it."""
+    out = []
+    for i, r in enumerate(rows):
+        v = r["cand"][j]
+        if v is None: continue
+        bar = min([x for x in r["inc"] if x] + [r["none"]])
+        if v >= bar: continue
+        others = [x for x in r["cand"] if x is not None]
+        if others and v <= min(others): out.append(i)
+    return out
+
+def best_incumbent(rows, ix):
+    """For each document, the best any already-published profile achieves,
+    falling back to no dictionary. This is what a new candidate must beat —
+    not merely 'better than nothing', which is a much lower bar."""
+    return [min([v for v in rows[i]["inc"] if v] + [rows[i]["none"]]) for i in ix]
+
+def gate(rows, j, train_n, thresholds):
+    """-> (list of failure strings, documents served). Empty list means admit.
+
+    The rules, and the reasoning, are documented in scripts/learn.py. The two
+    that matter most are breadth and leave-one-out, because they are what
+    separates a dictionary that learnt something from one that memorised a
+    document. Best-of-N at ENCODE time is legitimate; best-of-N at MINT time
+    is selection on the test set.
+    """
+    T, fail = thresholds, []
+    if train_n < T["min_train"]:
+        fail.append(f"only {train_n} training documents (needs {T['min_train']})")
+    if len(rows) < T["min_heldout"]:
+        fail.append(f"only {len(rows)} documents to judge on (needs {T['min_heldout']})")
+    serves = served_by(rows, j)
+    if len(serves) < T["min_best_for"]:
+        fail.append(f"best choice for only {len(serves)} documents (needs {T['min_best_for']})")
+    fams = {rows[i]["kind"] for i in serves}
+    if len(fams) < T["min_families"]:
+        fail.append(f"serves only {len(fams)} family/families (needs {T['min_families']})")
+    if serves:
+        # Measure over EVERY held-out document of the families this candidate
+        # serves, not only the ones it wins. Scored on its wins alone it beats
+        # the incumbents by construction, and could make its own families
+        # worse everywhere else at no cost.
+        fam_ix = [i for i, r in enumerate(rows)
+                  if r["kind"] in fams and r["cand"][j] is not None]
+        mine = [rows[i]["cand"][j] for i in fam_ix]
+        inc = best_incumbent(rows, fam_ix)
+        if not (statistics.median(mine) < statistics.median(inc) * (1 - T["beat_by"])):
+            fail.append(f"median {statistics.median(mine):.0f} B does not beat the best "
+                        f"incumbent's {statistics.median(inc):.0f} B by {T['beat_by']:.0%}")
+        elif p95(mine) > p95(inc):
+            fail.append(f"wins the median but loses the tail (p95 {p95(mine)} vs {p95(inc)})")
+        if len(serves) > 1:
+            drop = max((rows[i]["none"] - rows[i]["cand"][j], i) for i in serves)[1]
+            rest = [i for i in serves if i != drop]
+            m2 = [rows[i]["cand"][j] for i in rest]
+            i2 = best_incumbent(rows, rest)
+            if not (statistics.median(m2) < statistics.median(i2) * (1 - T["loo_floor"])):
+                fail.append("leave-one-out: the gain was one document")
+    return fail, serves

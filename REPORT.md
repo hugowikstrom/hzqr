@@ -172,6 +172,70 @@ quietly stops compressing.
 
 ---
 
+## The learning loop runs, and refuses everything
+
+The loop is built: it takes the shipped catalogue as the incumbents, searches
+for better combinations of transform, dictionary and codec, and mints whatever
+survives a generality gate into an experimental id range that is never
+printable. It has been run twice. **It has minted nothing**, and the reasons
+are worth more than profiles would have been.
+
+**The first run searched the wrong space.** Candidates came from
+farthest-point clustering — the same method that built the catalogue — and
+that method maximises coverage, so it produced a handful of enormous clusters
+and a long tail of singletons. The median candidate had eight training
+documents and 174 of 240 had fewer than forty. A dictionary built from eight
+documents has memorised eight documents, and the gate said so 174 times.
+
+**The second run searched a real space and still found nothing.** Candidates
+were rebuilt per payload family, which have genuine training mass, across
+every transform that verifies and both codecs — deliberately including the
+combinations the catalogue never tried, since all 81 shipped profiles use
+brotli and none uses `json-shape-v2` or `csv-transpose-v1`. Of 48 candidates,
+34 were the best choice for **zero** documents. The closest, a GBFS dictionary
+with the new JSON transform, came in at 263 bytes against the incumbents'
+261 — it missed by two.
+
+That is the honest result: **there is nothing to learn from the corpus the
+catalogue was already built from.** The incumbents were selected by greedy
+facility location over 400 candidates drawn from this same data; a fresh
+search over the same documents cannot beat them, and should not. A learning
+loop needs new information, which is what contribution mode is for and why it
+is the next thing to build.
+
+We could produce new profile ids by lowering the thresholds. They would be
+worse than what already ships, and the gate exists to refuse exactly that.
+
+### The gate was wrong twice, and the adversarial tests caught both
+
+The tests were written before the gate was trusted, which turned out to be the
+right order.
+
+**"Serves" compared against the wrong baseline.** A candidate counted as
+serving a document whenever it beat sending *no* dictionary — even when an
+already-published profile did better. A dictionary that had memorised one
+document and marginally beat no-dictionary on twenty-nine others therefore
+looked broad. It must beat every published profile, which is the only
+comparison that means anything when the question is whether to publish
+something new.
+
+**The tail rule did nothing.** Median and 95th percentile were taken over the
+documents the candidate won, where it beats the incumbents by construction, so
+it could make its own families worse everywhere else for free. Both are now
+measured over every held-out document of the families the candidate claims.
+
+A third bug was in the test data rather than the gate: the duplicate-farm
+fixture varied a station id as `"A10"`, which the token pattern reads as a
+word, so the documents stopped being near-copies and the test passed for the
+wrong reason. Real feeds of one kind differ in their numbers, not their field
+names.
+
+Seven adversarial tests now pass: the memoriser is rejected on breadth *and*
+on leave-one-out, the duplicate farm is reported unevaluable rather than
+scored against its own twins, a narrow winner is rejected by the family-wide
+comparison, the tail rule fires, and — the case without which "reject
+everything" would pass — a genuinely broad candidate is **accepted**.
+
 ## What comes next, in order
 
 1. Grammar tests locking the current payload format **before** it is touched.
@@ -185,9 +249,9 @@ quietly stops compressing.
    upload endpoint, never after it. A byte sequence may enter a published
    dictionary only if at least five independent contributors sent it, because
    the published artefact *is* the training bytes.
-6. The learning loop and its generality gate: a candidate dictionary must serve
-   at least 20 held-out documents from at least three contributors, and must
-   survive having its single best-served document removed.
+6. ~~The learning loop and its generality gate.~~ **Built and running**; see
+   above. It needs contributed traffic before it can find anything, which
+   makes item 5 its precondition rather than its successor.
 
 Items 5 and 6 are where the real risk lies, and both are governed by the same
 principle the measurements kept teaching: an artefact that looks spectacular on
