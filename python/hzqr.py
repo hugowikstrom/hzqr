@@ -362,6 +362,13 @@ def schema_decode(tup, spec):
 
 
 # ----------------------------------------------------------------- profiles
+class _Nameable(ValueError):
+    """A failure with a cause worth printing, as opposed to the ambiguous
+    one that zero growth leaves us with. Raised where we know what went
+    wrong, so the wrong-password handler can let it through instead of
+    reporting a missing profile as a mistyped password."""
+
+
 class Profile:
     """A profile configuration plus its dictionaries, loaded from disk."""
 
@@ -369,10 +376,13 @@ class Profile:
         self.path = Path(config_path)
         self.config = json.loads(self.path.read_text(encoding="utf8"))
         if self.config.get("format") != "hzqr-profile-1":
-            raise ValueError('not an hzQR profile config (expected "hzqr-profile-1")')
+            raise _Nameable('not an hzQR profile config (expected "hzqr-profile-1")')
         if self.config.get("hasJsCodec"):
-            raise ValueError(f'profile {self.config["id"]} uses a custom JS codec — '
-                             "web only, not supported here")
+            # Nameable, so the wrong-password handler lets it through: a
+            # profile this implementation cannot run is not a typo.
+            raise _Nameable(f'profile {self.config["id"]} uses a custom JS codec — '
+                            "it runs only on the server, so no other decoder "
+                            "can read a code packed against it")
         self.dir = self.path.parent
         self.id = self.config["id"]
         self.codec = self.config["codec"]
@@ -404,6 +414,51 @@ class Profile:
         if "/catalog/profiles" in base or base.endswith("/profiles"):
             return f"{base}/{self.id}/dict-v{version}.bin"
         return f"{base}/api/profiles/{self.id}/dict/{version}"
+
+
+CACHE_DIR = Path(
+    os.environ.get("XDG_CACHE_HOME") or (Path.home() / ".cache")) / "hzqr" / "profiles"
+
+
+def resolve_profile(pid: str, base: str = SERVER_BASE, offline: bool = False):
+    """Find profile `pid`, fetching it from the server if it is not local.
+
+    Needed because `profile: "auto"` on a server considers that server's OWN
+    profiles as well as the catalogue, and picks whichever compresses best.
+    When it picks a local one the resulting code names a profile that exists
+    nowhere else -- so a decoder that only looks in the catalogue reports
+    "not installed" and the printed code is unreadable away from that server.
+    Measured in E18: 3 of 81 example documents chose a server-local profile.
+
+    So an unknown id is fetched from the server's export endpoint and cached,
+    which makes such a code readable by anyone who can reach the server --
+    the same contract a catalogue profile already has. With --offline it
+    stays an error, because that is what --offline asks for.
+    """
+    local = local_profile(pid)
+    if local:
+        return Profile(local, offline)
+
+    cached = CACHE_DIR / pid / "profile.json"
+    if cached.exists():
+        return Profile(cached, offline)
+
+    if offline:
+        raise _Nameable(
+            f"profile {pid} is not installed and --offline is set — run "
+            f"`hzqr bundle` for the catalogue, or `hzqr fetch --id {pid}`")
+
+    print(f"hzqr: fetching profile {pid} from {base}...", file=sys.stderr)
+    try:
+        cfg = json.loads(_get(f"{base.rstrip('/')}/api/profiles/{pid}/export"))
+    except Exception as exc:
+        raise _Nameable(
+            f"profile {pid} is not installed and could not be fetched from "
+            f"{base}: {exc}. Run `hzqr bundle` for the catalogue, or "
+            f"`hzqr fetch --id {pid}`.") from None
+    cached.parent.mkdir(parents=True, exist_ok=True)
+    cached.write_text(json.dumps(cfg, indent=2, ensure_ascii=False), encoding="utf8")
+    return Profile(cached, offline)
 
 
 def _get(url: str) -> bytes:
@@ -502,22 +557,20 @@ def _decrypt_free(codec, profile_id, version, salt, body, code, profile):
                 raise ValueError("empty")
             return _content(decompress(plain, codec))
         if profile is None:
-            local = local_profile(profile_id)
-            if not local:
-                raise ValueError(
-                    f"profile {profile_id} is not installed — run "
-                    f"`hzqr.py bundle` or `hzqr.py fetch --id {profile_id}`")
-            profile = Profile(local)
+            # A fetch-free code needs no server for its KEY, but it still
+            # needs the profile's dictionary. That is not a contradiction:
+            # the dictionary is public, cacheable and immutable, exactly like
+            # the catalogue, while the key never existed anywhere.
+            profile = resolve_profile(profile_id, SERVER_BASE, False)
         raw = decompress(plain, codec, profile.dictionary(version or 1))
         packed = json.loads(raw)
         return schema_decode(packed, profile.schema) if profile.schema else packed
-    except ValueError as e:
-        if "is not installed" in str(e):
-            raise
-        raise ValueError(
-            "wrong password, or the code was damaged. These are "
-            "indistinguishable: an authentication tag would have told them "
-            "apart, and a tag would have made the code longer.") from None
+    except (_Nameable, FileNotFoundError):
+        # A missing profile, a missing dictionary or a failed fetch are
+        # nameable failures. Reporting them as "wrong password" sends people
+        # hunting for a typo that is not there -- the same defect the server
+        # had, fixed there and once left here.
+        raise
     except Exception:
         raise ValueError(
             "wrong password, or the code was damaged. These are "
@@ -597,16 +650,11 @@ def _decrypt(key_id: str, body: str, code: str | None, profile, base, offline):
         if not pid:
             return _content(decompress(plain, env["codec"]))
         if profile is None:
-            local = local_profile(pid)
-            if not local:
-                raise ValueError(
-                    f"profile {pid} is not installed — run `hzqr.py bundle` "
-                    f"or `hzqr.py fetch --id {pid}`")
-            profile = Profile(local)
+            profile = resolve_profile(pid, base, offline)
         raw = decompress(plain, env["codec"], profile.dictionary(version or 1))
         packed = json.loads(raw)
         return schema_decode(packed, profile.schema) if profile.schema else packed
-    except ValueError:
+    except (_Nameable, FileNotFoundError):
         raise
     except Exception:
         raise ValueError(
@@ -643,15 +691,9 @@ def decode(payload: str, profile: Profile | None = None, code: str | None = None
     m = _HZ1_R.match(s)
     if m:
         if profile is None:
-            # No --config: look in the local catalogue before giving up. That
+            # No --config: the local catalogue first, then the server. That
             # is the normal case once the bundle is installed.
-            local = local_profile(m[2])
-            if local:
-                profile = Profile(local)
-            else:
-                raise ValueError(
-                    f"profile {m[2]} is not installed — run `hzqr.py bundle` "
-                    f"for the catalogue, or `hzqr.py fetch --id {m[2]}`")
+            profile = resolve_profile(m[2], base, offline)
         if m[2] != profile.id:
             raise ValueError(f"payload is for profile {m[2]}, config is {profile.id}")
         version = int(m[3]) if m[3] else 1

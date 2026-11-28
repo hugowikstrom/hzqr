@@ -1,0 +1,5447 @@
+{
+ "generated": "2026-11-28",
+ "code": "SVEPKOD123456",
+ "crossCheckMaxBytes": 65536,
+ "rows": [
+  {
+   "name": "checklist-safety-de",
+   "group": "testdata",
+   "bytes": 1450,
+   "json": true,
+   "minified": 1113,
+   "packedB": {
+    "chars": 807,
+    "compressed": 533,
+    "fits": 16,
+    "fitsM": 18,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 882,
+    "compressed": 583,
+    "fits": 17,
+    "fitsM": 19,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 723,
+    "compressed": 473,
+    "fits": 15,
+    "fitsM": 17,
+    "profile": "75QUBW",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 730,
+    "fits": 15,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 722,
+    "fits": 15,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 1100,
+     "sigOnlyFits": 19,
+     "fullChars": 1526,
+     "fullFits": 23
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 812,
+     "sigOnlyFits": 16,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "contract-nda-en",
+   "group": "testdata",
+   "bytes": 3242,
+   "json": true,
+   "minified": 2835,
+   "packedB": {
+    "chars": 1317,
+    "compressed": 873,
+    "fits": 21,
+    "fitsM": 24,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 1809,
+    "compressed": 1201,
+    "fits": 25,
+    "fitsM": 29,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "error": "No profile beats plain compression for this data — use typ \"packad\""
+   },
+   "free": {
+    "chars": 1323,
+    "fits": 21,
+    "over": 6,
+    "basedOn": "packedB",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 1322,
+    "fits": 21,
+    "over": 5,
+    "basedOn": "packedB",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 1700,
+     "sigOnlyFits": 24,
+     "fullChars": 2126,
+     "fullFits": 27
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 1412,
+     "sigOnlyFits": 22,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "menu-lunch-sv",
+   "group": "testdata",
+   "bytes": 1961,
+   "json": true,
+   "minified": 1399,
+   "packedB": {
+    "chars": 922,
+    "compressed": 610,
+    "fits": 17,
+    "fitsM": 20,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 1008,
+    "compressed": 667,
+    "fits": 18,
+    "fitsM": 21,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 898,
+    "compressed": 590,
+    "fits": 17,
+    "fitsM": 19,
+    "profile": "ORT5ID",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 905,
+    "fits": 17,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 897,
+    "fits": 17,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 1275,
+     "sigOnlyFits": 21,
+     "fullChars": 1701,
+     "fullFits": 24
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 987,
+     "sigOnlyFits": 18,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "menu-winelist-fr",
+   "group": "testdata",
+   "bytes": 1796,
+   "json": true,
+   "minified": 1338,
+   "packedB": {
+    "chars": 943,
+    "compressed": 624,
+    "fits": 18,
+    "fitsM": 20,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 1041,
+    "compressed": 689,
+    "fits": 18,
+    "fitsM": 22,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 891,
+    "compressed": 585,
+    "fits": 17,
+    "fitsM": 19,
+    "profile": "ORT5ID",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 898,
+    "fits": 17,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 890,
+    "fits": 17,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 1268,
+     "sigOnlyFits": 21,
+     "fullChars": 1694,
+     "fullFits": 24
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 980,
+     "sigOnlyFits": 18,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "payment-iban-de",
+   "group": "testdata",
+   "bytes": 1336,
+   "json": true,
+   "minified": 1064,
+   "packedB": {
+    "chars": 804,
+    "compressed": 531,
+    "fits": 16,
+    "fitsM": 18,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 874,
+    "compressed": 578,
+    "fits": 17,
+    "fitsM": 19,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 739,
+    "compressed": 484,
+    "fits": 15,
+    "fitsM": 18,
+    "profile": "ORT5ID",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 746,
+    "fits": 15,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 738,
+    "fits": 15,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 1116,
+     "sigOnlyFits": 19,
+     "fullChars": 1542,
+     "fullFits": 23
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 828,
+     "sigOnlyFits": 16,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "prescription-medicine-en",
+   "group": "testdata",
+   "bytes": 1002,
+   "json": true,
+   "minified": 752,
+   "packedB": {
+    "chars": 514,
+    "compressed": 338,
+    "fits": 12,
+    "fitsM": 14,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 639,
+    "compressed": 421,
+    "fits": 14,
+    "fitsM": 16,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 466,
+    "compressed": 302,
+    "fits": 11,
+    "fitsM": 13,
+    "profile": "75QUBW",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 473,
+    "fits": 12,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 465,
+    "fits": 11,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 843,
+     "sigOnlyFits": 16,
+     "fullChars": 1269,
+     "fullFits": 21
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 555,
+     "sigOnlyFits": 13,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "receipt-retail-sv",
+   "group": "testdata",
+   "bytes": 1617,
+   "json": true,
+   "minified": 1074,
+   "packedB": {
+    "chars": 646,
+    "compressed": 426,
+    "fits": 14,
+    "fitsM": 16,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 723,
+    "compressed": 477,
+    "fits": 15,
+    "fitsM": 17,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 610,
+    "compressed": 398,
+    "fits": 13,
+    "fitsM": 16,
+    "profile": "IQRTFV",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 617,
+    "fits": 13,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 609,
+    "fits": 13,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 987,
+     "sigOnlyFits": 18,
+     "fullChars": 1413,
+     "fullFits": 22
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 699,
+     "sigOnlyFits": 15,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "recipe-baking-fr",
+   "group": "testdata",
+   "bytes": 1951,
+   "json": true,
+   "minified": 1451,
+   "packedB": {
+    "chars": 979,
+    "compressed": 648,
+    "fits": 18,
+    "fitsM": 21,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 1050,
+    "compressed": 695,
+    "fits": 19,
+    "fitsM": 22,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 949,
+    "compressed": 624,
+    "fits": 18,
+    "fitsM": 20,
+    "profile": "ORT5ID",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 956,
+    "fits": 18,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 948,
+    "fits": 18,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 1326,
+     "sigOnlyFits": 21,
+     "fullChars": 1752,
+     "fullFits": 25
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 1038,
+     "sigOnlyFits": 18,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "schedule-timetable-es",
+   "group": "testdata",
+   "bytes": 1221,
+   "json": true,
+   "minified": 840,
+   "packedB": {
+    "chars": 483,
+    "compressed": 317,
+    "fits": 12,
+    "fitsM": 13,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 556,
+    "compressed": 366,
+    "fits": 13,
+    "fitsM": 15,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 466,
+    "compressed": 302,
+    "fits": 11,
+    "fitsM": 13,
+    "profile": "CIIFJ5",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 473,
+    "fits": 12,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 465,
+    "fits": 11,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 843,
+     "sigOnlyFits": 16,
+     "fullChars": 1269,
+     "fullFits": 21
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 555,
+     "sigOnlyFits": 13,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "telemetry-weather-sv",
+   "group": "testdata",
+   "bytes": 17617,
+   "json": true,
+   "minified": 8619,
+   "packedB": {
+    "chars": 1773,
+    "compressed": 1177,
+    "fits": 25,
+    "fitsM": 29,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 1986,
+    "compressed": 1319,
+    "fits": 26,
+    "fitsM": 30,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 1770,
+    "compressed": 1171,
+    "fits": 25,
+    "fitsM": 29,
+    "profile": "42PPK3",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 1777,
+    "fits": 25,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 1769,
+    "fits": 25,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 2147,
+     "sigOnlyFits": 28,
+     "fullChars": 2573,
+     "fullFits": 31
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 1859,
+     "sigOnlyFits": 26,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "ticket-train-en",
+   "group": "testdata",
+   "bytes": 844,
+   "json": true,
+   "minified": 634,
+   "packedB": {
+    "chars": 457,
+    "compressed": 300,
+    "fits": 11,
+    "fitsM": 13,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 541,
+    "compressed": 356,
+    "fits": 13,
+    "fitsM": 15,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 439,
+    "compressed": 284,
+    "fits": 11,
+    "fitsM": 13,
+    "profile": "LK27TH",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 446,
+    "fits": 11,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 438,
+    "fits": 11,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 816,
+     "sigOnlyFits": 16,
+     "fullChars": 1242,
+     "fullFits": 20
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 528,
+     "sigOnlyFits": 12,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "catalog-spareparts-de",
+   "group": "holdout",
+   "bytes": 1520,
+   "json": true,
+   "minified": 1189,
+   "packedB": {
+    "chars": 880,
+    "compressed": 582,
+    "fits": 17,
+    "fitsM": 19,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 979,
+    "compressed": 648,
+    "fits": 18,
+    "fitsM": 21,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 810,
+    "compressed": 531,
+    "fits": 16,
+    "fitsM": 18,
+    "profile": "75QUBW",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 817,
+    "fits": 16,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 809,
+    "fits": 16,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 1187,
+     "sigOnlyFits": 20,
+     "fullChars": 1613,
+     "fullFits": 24
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 899,
+     "sigOnlyFits": 17,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "certificate-training-sv",
+   "group": "holdout",
+   "bytes": 1527,
+   "json": true,
+   "minified": 1252,
+   "packedB": {
+    "chars": 924,
+    "compressed": 611,
+    "fits": 17,
+    "fitsM": 20,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 1026,
+    "compressed": 679,
+    "fits": 18,
+    "fitsM": 21,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 814,
+    "compressed": 534,
+    "fits": 16,
+    "fitsM": 18,
+    "profile": "JHOA3S",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 821,
+    "fits": 16,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 813,
+    "fits": 16,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 1191,
+     "sigOnlyFits": 20,
+     "fullChars": 1617,
+     "fullFits": 24
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 903,
+     "sigOnlyFits": 17,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "contact-emergency-es",
+   "group": "holdout",
+   "bytes": 1001,
+   "json": true,
+   "minified": 708,
+   "packedB": {
+    "chars": 453,
+    "compressed": 297,
+    "fits": 11,
+    "fitsM": 13,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 535,
+    "compressed": 352,
+    "fits": 12,
+    "fitsM": 15,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 456,
+    "compressed": 295,
+    "fits": 11,
+    "fitsM": 13,
+    "profile": "ORT5ID",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 463,
+    "fits": 11,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 455,
+    "fits": 11,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 833,
+     "sigOnlyFits": 16,
+     "fullChars": 1259,
+     "fullFits": 21
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 545,
+     "sigOnlyFits": 13,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "credential-badge-en",
+   "group": "holdout",
+   "bytes": 1038,
+   "json": true,
+   "minified": 782,
+   "packedB": {
+    "chars": 516,
+    "compressed": 339,
+    "fits": 12,
+    "fitsM": 14,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 609,
+    "compressed": 401,
+    "fits": 13,
+    "fitsM": 16,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 441,
+    "compressed": 285,
+    "fits": 11,
+    "fitsM": 13,
+    "profile": "75QUBW",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 448,
+    "fits": 11,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 440,
+    "fits": 11,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 818,
+     "sigOnlyFits": 16,
+     "fullChars": 1244,
+     "fullFits": 20
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 530,
+     "sigOnlyFits": 12,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "form-consent-de",
+   "group": "holdout",
+   "bytes": 1345,
+   "json": true,
+   "minified": 943,
+   "packedB": {
+    "chars": 604,
+    "compressed": 398,
+    "fits": 13,
+    "fitsM": 16,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 676,
+    "compressed": 446,
+    "fits": 15,
+    "fitsM": 17,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 567,
+    "compressed": 369,
+    "fits": 13,
+    "fitsM": 15,
+    "profile": "ORT5ID",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 574,
+    "fits": 13,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 566,
+    "fits": 13,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 944,
+     "sigOnlyFits": 18,
+     "fullChars": 1370,
+     "fullFits": 22
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 656,
+     "sigOnlyFits": 14,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "inventory-stock-fr",
+   "group": "holdout",
+   "bytes": 1281,
+   "json": true,
+   "minified": 896,
+   "packedB": {
+    "chars": 613,
+    "compressed": 404,
+    "fits": 13,
+    "fitsM": 16,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 685,
+    "compressed": 452,
+    "fits": 15,
+    "fitsM": 17,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 604,
+    "compressed": 394,
+    "fits": 13,
+    "fitsM": 16,
+    "profile": "75QUBW",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 611,
+    "fits": 13,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 603,
+    "fits": 13,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 981,
+     "sigOnlyFits": 18,
+     "fullChars": 1407,
+     "fullFits": 22
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 693,
+     "sigOnlyFits": 15,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "invoice-reminder-es",
+   "group": "holdout",
+   "bytes": 1086,
+   "json": true,
+   "minified": 783,
+   "packedB": {
+    "chars": 585,
+    "compressed": 385,
+    "fits": 13,
+    "fitsM": 15,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 676,
+    "compressed": 446,
+    "fits": 15,
+    "fitsM": 17,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 561,
+    "compressed": 365,
+    "fits": 13,
+    "fitsM": 15,
+    "profile": "ORT5ID",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 568,
+    "fits": 13,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 560,
+    "fits": 13,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 938,
+     "sigOnlyFits": 17,
+     "fullChars": 1364,
+     "fullFits": 22
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 650,
+     "sigOnlyFits": 14,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "log-security-en",
+   "group": "holdout",
+   "bytes": 1601,
+   "json": true,
+   "minified": 1238,
+   "packedB": {
+    "chars": 751,
+    "compressed": 496,
+    "fits": 15,
+    "fitsM": 18,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 915,
+    "compressed": 605,
+    "fits": 17,
+    "fitsM": 20,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 748,
+    "compressed": 490,
+    "fits": 15,
+    "fitsM": 18,
+    "profile": "75QUBW",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 755,
+    "fits": 15,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 747,
+    "fits": 15,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 1125,
+     "sigOnlyFits": 19,
+     "fullChars": 1551,
+     "fullFits": 23
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 837,
+     "sigOnlyFits": 16,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "manual-troubleshooting-sv",
+   "group": "holdout",
+   "bytes": 2060,
+   "json": true,
+   "minified": 1773,
+   "packedB": {
+    "chars": 1269,
+    "compressed": 841,
+    "fits": 21,
+    "fitsM": 24,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 1372,
+    "compressed": 910,
+    "fits": 22,
+    "fitsM": 25,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 1252,
+    "compressed": 826,
+    "fits": 21,
+    "fitsM": 24,
+    "profile": "75QUBW",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 1259,
+    "fits": 21,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 1251,
+    "fits": 21,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 1629,
+     "sigOnlyFits": 24,
+     "fullChars": 2055,
+     "fullFits": 27
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 1341,
+     "sigOnlyFits": 21,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "product-specs-de",
+   "group": "holdout",
+   "bytes": 1189,
+   "json": true,
+   "minified": 806,
+   "packedB": {
+    "chars": 531,
+    "compressed": 349,
+    "fits": 12,
+    "fitsM": 15,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 586,
+    "compressed": 386,
+    "fits": 13,
+    "fitsM": 15,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 477,
+    "compressed": 309,
+    "fits": 12,
+    "fitsM": 13,
+    "profile": "75QUBW",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 484,
+    "fits": 12,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 476,
+    "fits": 12,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 854,
+     "sigOnlyFits": 16,
+     "fullChars": 1280,
+     "fullFits": 21
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 566,
+     "sigOnlyFits": 13,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "program-conference-fr",
+   "group": "holdout",
+   "bytes": 1569,
+   "json": true,
+   "minified": 1202,
+   "packedB": {
+    "chars": 790,
+    "compressed": 522,
+    "fits": 16,
+    "fitsM": 18,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 897,
+    "compressed": 593,
+    "fits": 17,
+    "fitsM": 19,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 742,
+    "compressed": 486,
+    "fits": 15,
+    "fitsM": 18,
+    "profile": "JHOA3S",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 749,
+    "fits": 15,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 741,
+    "fits": 15,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 1119,
+     "sigOnlyFits": 19,
+     "fullChars": 1545,
+     "fullFits": 23
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 831,
+     "sigOnlyFits": 16,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "report-audit-es",
+   "group": "holdout",
+   "bytes": 1744,
+   "json": true,
+   "minified": 1452,
+   "packedB": {
+    "chars": 1039,
+    "compressed": 688,
+    "fits": 18,
+    "fitsM": 22,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 1174,
+    "compressed": 778,
+    "fits": 20,
+    "fitsM": 23,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 1017,
+    "compressed": 669,
+    "fits": 18,
+    "fitsM": 21,
+    "profile": "ORT5ID",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 1024,
+    "fits": 18,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 1016,
+    "fits": 18,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 1394,
+     "sigOnlyFits": 22,
+     "fullChars": 1820,
+     "fullFits": 25
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 1106,
+     "sigOnlyFits": 19,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "route-hiking-sv",
+   "group": "holdout",
+   "bytes": 1319,
+   "json": true,
+   "minified": 938,
+   "packedB": {
+    "chars": 694,
+    "compressed": 458,
+    "fits": 15,
+    "fitsM": 17,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 781,
+    "compressed": 516,
+    "fits": 16,
+    "fitsM": 18,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "error": "No profile beats plain compression for this data — use typ \"packad\""
+   },
+   "free": {
+    "chars": 700,
+    "fits": 15,
+    "over": 6,
+    "basedOn": "packedB",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 699,
+    "fits": 15,
+    "over": 5,
+    "basedOn": "packedB",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 1077,
+     "sigOnlyFits": 19,
+     "fullChars": 1503,
+     "fullFits": 23
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 789,
+     "sigOnlyFits": 16,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "shipping-customs-en",
+   "group": "holdout",
+   "bytes": 1346,
+   "json": true,
+   "minified": 916,
+   "packedB": {
+    "chars": 610,
+    "compressed": 402,
+    "fits": 13,
+    "fitsM": 16,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 750,
+    "compressed": 495,
+    "fits": 15,
+    "fitsM": 18,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 387,
+    "compressed": 249,
+    "fits": 10,
+    "fitsM": 12,
+    "profile": "XH344E",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 394,
+    "fits": 10,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 386,
+    "fits": 10,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 764,
+     "sigOnlyFits": 16,
+     "fullChars": 1190,
+     "fullFits": 20
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 476,
+     "sigOnlyFits": 12,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "warranty-claim-fr",
+   "group": "holdout",
+   "bytes": 1332,
+   "json": true,
+   "minified": 1155,
+   "packedB": {
+    "chars": 921,
+    "compressed": 609,
+    "fits": 17,
+    "fitsM": 20,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 1015,
+    "compressed": 672,
+    "fits": 18,
+    "fitsM": 21,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 870,
+    "compressed": 571,
+    "fits": 17,
+    "fitsM": 19,
+    "profile": "JHOA3S",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 877,
+    "fits": 17,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 869,
+    "fits": 17,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 1247,
+     "sigOnlyFits": 20,
+     "fullChars": 1673,
+     "fullFits": 24
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 959,
+     "sigOnlyFits": 18,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "gbfs-oslo-stations",
+   "group": "real",
+   "bytes": 309528,
+   "json": true,
+   "minified": 143500,
+   "packedB": {
+    "chars": 41566,
+    "compressed": 27706,
+    "fits": null,
+    "fitsM": null,
+    "profile": null,
+    "roundTrip": true
+   },
+   "packedZ": {
+    "chars": 44164,
+    "compressed": 29438,
+    "fits": null,
+    "fitsM": null,
+    "profile": null,
+    "roundTrip": true
+   },
+   "profile": {
+    "chars": 41467,
+    "compressed": 27636,
+    "fits": null,
+    "fitsM": null,
+    "profile": "H5D36D",
+    "roundTrip": true
+   },
+   "free": {
+    "chars": 41474,
+    "fits": null,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 41466,
+    "fits": null,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 41844,
+     "sigOnlyFits": null,
+     "fullChars": 42270,
+     "fullFits": null
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 41556,
+     "sigOnlyFits": null,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "openfoodfacts-product",
+   "group": "real",
+   "bytes": 4034,
+   "json": true,
+   "minified": 3070,
+   "packedB": {
+    "chars": 1381,
+    "compressed": 916,
+    "fits": 22,
+    "fitsM": 25,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 1540,
+    "compressed": 1022,
+    "fits": 23,
+    "fitsM": 26,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "error": "No profile beats plain compression for this data — use typ \"packad\""
+   },
+   "free": {
+    "chars": 1387,
+    "fits": 22,
+    "over": 6,
+    "basedOn": "packedB",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 1386,
+    "fits": 22,
+    "over": 5,
+    "basedOn": "packedB",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 1764,
+     "sigOnlyFits": 25,
+     "fullChars": 2190,
+     "fullFits": 28
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 1476,
+     "sigOnlyFits": 23,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "smhi-harnosand-temperature",
+   "group": "real",
+   "bytes": 24341,
+   "json": true,
+   "minified": 15021,
+   "packedB": {
+    "chars": 2602,
+    "compressed": 1730,
+    "fits": 31,
+    "fitsM": 35,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 2946,
+    "compressed": 1959,
+    "fits": 33,
+    "fitsM": 38,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 2601,
+    "compressed": 1725,
+    "fits": 31,
+    "fitsM": 35,
+    "profile": "7EDND4",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 2608,
+    "fits": 31,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 2600,
+    "fits": 31,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 2978,
+     "sigOnlyFits": 33,
+     "fullChars": 3404,
+     "fullFits": 36
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 2690,
+     "sigOnlyFits": 32,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "access-log",
+   "group": "examples",
+   "bytes": 20626,
+   "json": true,
+   "minified": 14393,
+   "packedB": {
+    "chars": 3132,
+    "compressed": 2083,
+    "fits": 34,
+    "fitsM": 39,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 3454,
+    "compressed": 2298,
+    "fits": 36,
+    "fitsM": null,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 3130,
+    "compressed": 2078,
+    "fits": 34,
+    "fitsM": 39,
+    "profile": "ZAH7SL",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 3137,
+    "fits": 34,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 3129,
+    "fits": 34,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 3507,
+     "sigOnlyFits": 36,
+     "fullChars": 3933,
+     "fullFits": 39
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 3219,
+     "sigOnlyFits": 35,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "air-quality-series",
+   "group": "examples",
+   "bytes": 70517,
+   "json": true,
+   "minified": 42271,
+   "packedB": {
+    "chars": 7957,
+    "compressed": 5300,
+    "fits": null,
+    "fitsM": null,
+    "profile": null,
+    "roundTrip": true
+   },
+   "packedZ": {
+    "chars": 8578,
+    "compressed": 5714,
+    "fits": null,
+    "fitsM": null,
+    "profile": null,
+    "roundTrip": true
+   },
+   "profile": {
+    "chars": 7948,
+    "compressed": 5290,
+    "fits": null,
+    "fitsM": null,
+    "profile": "ORT5ID",
+    "roundTrip": true
+   },
+   "free": {
+    "chars": 7955,
+    "fits": null,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 7947,
+    "fits": null,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 8325,
+     "sigOnlyFits": null,
+     "fullChars": 8751,
+     "fullFits": null
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 8037,
+     "sigOnlyFits": null,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "api-error",
+   "group": "examples",
+   "bytes": 375,
+   "json": true,
+   "minified": 257,
+   "packedB": {
+    "chars": 256,
+    "compressed": 166,
+    "fits": 8,
+    "fitsM": 9,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 316,
+    "compressed": 206,
+    "fits": 9,
+    "fitsM": 11,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "error": "No profile beats plain compression for this data — use typ \"packad\""
+   },
+   "free": {
+    "chars": 262,
+    "fits": 8,
+    "over": 6,
+    "basedOn": "packedB",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 261,
+    "fits": 8,
+    "over": 5,
+    "basedOn": "packedB",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 639,
+     "sigOnlyFits": 14,
+     "fullChars": 1065,
+     "fullFits": 19
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 351,
+     "sigOnlyFits": 10,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "app-config",
+   "group": "examples",
+   "bytes": 319,
+   "json": true,
+   "minified": 247,
+   "packedB": {
+    "chars": 244,
+    "compressed": 158,
+    "fits": 8,
+    "fitsM": 9,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 294,
+    "compressed": 191,
+    "fits": 9,
+    "fitsM": 10,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "error": "No profile beats plain compression for this data — use typ \"packad\""
+   },
+   "free": {
+    "chars": 250,
+    "fits": 8,
+    "over": 6,
+    "basedOn": "packedB",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 249,
+    "fits": 8,
+    "over": 5,
+    "basedOn": "packedB",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 627,
+     "sigOnlyFits": 14,
+     "fullChars": 1053,
+     "fullFits": 19
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 339,
+     "sigOnlyFits": 10,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "bank-transactions",
+   "group": "examples",
+   "bytes": 5408,
+   "json": true,
+   "minified": 3721,
+   "packedB": {
+    "chars": 970,
+    "compressed": 642,
+    "fits": 18,
+    "fitsM": 20,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 1125,
+    "compressed": 745,
+    "fits": 19,
+    "fitsM": 22,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 952,
+    "compressed": 626,
+    "fits": 18,
+    "fitsM": 20,
+    "profile": "ORT5ID",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 959,
+    "fits": 18,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 951,
+    "fits": 18,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 1329,
+     "sigOnlyFits": 21,
+     "fullChars": 1755,
+     "fullFits": 25
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 1041,
+     "sigOnlyFits": 18,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "building-permits",
+   "group": "examples",
+   "bytes": 42242,
+   "json": true,
+   "minified": 30461,
+   "packedB": {
+    "chars": 5338,
+    "compressed": 3554,
+    "fits": null,
+    "fitsM": null,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 5814,
+    "compressed": 3871,
+    "fits": null,
+    "fitsM": null,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 5268,
+    "compressed": 3503,
+    "fits": null,
+    "fitsM": null,
+    "profile": "FJGCSG",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 5275,
+    "fits": null,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 5267,
+    "fits": null,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 5645,
+     "sigOnlyFits": null,
+     "fullChars": 6071,
+     "fullFits": null
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 5357,
+     "sigOnlyFits": null,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "calendar-events",
+   "group": "examples",
+   "bytes": 10326,
+   "json": true,
+   "minified": 7384,
+   "packedB": {
+    "chars": 1702,
+    "compressed": 1130,
+    "fits": 24,
+    "fitsM": 28,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 1932,
+    "compressed": 1283,
+    "fits": 26,
+    "fitsM": 30,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 1675,
+    "compressed": 1108,
+    "fits": 24,
+    "fitsM": 28,
+    "profile": "FJGCSG",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 1682,
+    "fits": 24,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 1674,
+    "fits": 24,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 2052,
+     "sigOnlyFits": 27,
+     "fullChars": 2478,
+     "fullFits": 30
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 1764,
+     "sigOnlyFits": 25,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "chat-messages",
+   "group": "examples",
+   "bytes": 11344,
+   "json": true,
+   "minified": 8533,
+   "packedB": {
+    "chars": 2226,
+    "compressed": 1479,
+    "fits": 29,
+    "fitsM": 32,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 2418,
+    "compressed": 1607,
+    "fits": 30,
+    "fitsM": 34,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 1999,
+    "compressed": 1324,
+    "fits": 27,
+    "fitsM": 31,
+    "profile": "ID3CTX",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 2006,
+    "fits": 27,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 1998,
+    "fits": 27,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 2376,
+     "sigOnlyFits": 30,
+     "fullChars": 2802,
+     "fullFits": 32
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 2088,
+     "sigOnlyFits": 27,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "color-palette",
+   "group": "examples",
+   "bytes": 754,
+   "json": true,
+   "minified": 465,
+   "packedB": {
+    "chars": 264,
+    "compressed": 171,
+    "fits": 8,
+    "fitsM": 10,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 292,
+    "compressed": 190,
+    "fits": 9,
+    "fitsM": 10,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "error": "No profile beats plain compression for this data — use typ \"packad\""
+   },
+   "free": {
+    "chars": 270,
+    "fits": 8,
+    "over": 6,
+    "basedOn": "packedB",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 269,
+    "fits": 8,
+    "over": 5,
+    "basedOn": "packedB",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 647,
+     "sigOnlyFits": 14,
+     "fullChars": 1073,
+     "fullFits": 19
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 359,
+     "sigOnlyFits": 10,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "contact-list",
+   "group": "examples",
+   "bytes": 5395,
+   "json": true,
+   "minified": 3554,
+   "packedB": {
+    "chars": 1215,
+    "compressed": 805,
+    "fits": 20,
+    "fitsM": 23,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 1402,
+    "compressed": 930,
+    "fits": 22,
+    "fitsM": 25,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 1086,
+    "compressed": 715,
+    "fits": 19,
+    "fitsM": 22,
+    "profile": "FJGCSG",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 1093,
+    "fits": 19,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 1085,
+    "fits": 19,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 1463,
+     "sigOnlyFits": 23,
+     "fullChars": 1889,
+     "fullFits": 26
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 1175,
+     "sigOnlyFits": 20,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "customer-database",
+   "group": "examples",
+   "bytes": 45865,
+   "json": true,
+   "minified": 31674,
+   "packedB": {
+    "chars": 6186,
+    "compressed": 4119,
+    "fits": null,
+    "fitsM": null,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 6961,
+    "compressed": 4636,
+    "fits": null,
+    "fitsM": null,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 6114,
+    "compressed": 4067,
+    "fits": null,
+    "fitsM": null,
+    "profile": "FJGCSG",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 6121,
+    "fits": null,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 6113,
+    "fits": null,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 6491,
+     "sigOnlyFits": null,
+     "fullChars": 6917,
+     "fullFits": null
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 6203,
+     "sigOnlyFits": null,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "employee-directory",
+   "group": "examples",
+   "bytes": 13211,
+   "json": true,
+   "minified": 9594,
+   "packedB": {
+    "chars": 2215,
+    "compressed": 1472,
+    "fits": 28,
+    "fitsM": 32,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 2542,
+    "compressed": 1690,
+    "fits": 31,
+    "fitsM": 35,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 1582,
+    "compressed": 1046,
+    "fits": 23,
+    "fitsM": 27,
+    "profile": "FJGCSG",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 1589,
+    "fits": 24,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 1581,
+    "fits": 23,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 1959,
+     "sigOnlyFits": 26,
+     "fullChars": 2385,
+     "fullFits": 30
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 1671,
+     "sigOnlyFits": 24,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "feature-flags",
+   "group": "examples",
+   "bytes": 600,
+   "json": true,
+   "minified": 394,
+   "packedB": {
+    "chars": 249,
+    "compressed": 161,
+    "fits": 8,
+    "fitsM": 9,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 295,
+    "compressed": 192,
+    "fits": 9,
+    "fitsM": 10,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "error": "No profile beats plain compression for this data — use typ \"packad\""
+   },
+   "free": {
+    "chars": 255,
+    "fits": 8,
+    "over": 6,
+    "basedOn": "packedB",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 254,
+    "fits": 8,
+    "over": 5,
+    "basedOn": "packedB",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 632,
+     "sigOnlyFits": 14,
+     "fullChars": 1058,
+     "fullFits": 19
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 344,
+     "sigOnlyFits": 10,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "fishing-log",
+   "group": "examples",
+   "bytes": 30405,
+   "json": true,
+   "minified": 19071,
+   "packedB": {
+    "chars": 4207,
+    "compressed": 2800,
+    "fits": 40,
+    "fitsM": null,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 4662,
+    "compressed": 3103,
+    "fits": null,
+    "fitsM": null,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 4029,
+    "compressed": 2677,
+    "fits": 39,
+    "fitsM": null,
+    "profile": "ID3CTX",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 4036,
+    "fits": 39,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 4028,
+    "fits": 39,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 4406,
+     "sigOnlyFits": null,
+     "fullChars": 4832,
+     "fullFits": null
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 4118,
+     "sigOnlyFits": 40,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "flight-booking",
+   "group": "examples",
+   "bytes": 1682,
+   "json": true,
+   "minified": 1084,
+   "packedB": {
+    "chars": 657,
+    "compressed": 433,
+    "fits": 14,
+    "fitsM": 17,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 768,
+    "compressed": 507,
+    "fits": 16,
+    "fitsM": 18,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 654,
+    "compressed": 427,
+    "fits": 14,
+    "fitsM": 16,
+    "profile": "75QUBW",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 661,
+    "fits": 14,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 653,
+    "fits": 14,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 1031,
+     "sigOnlyFits": 18,
+     "fullChars": 1457,
+     "fullFits": 22
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 743,
+     "sigOnlyFits": 15,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "forest-inventory",
+   "group": "examples",
+   "bytes": 55602,
+   "json": true,
+   "minified": 37631,
+   "packedB": {
+    "chars": 6637,
+    "compressed": 4420,
+    "fits": null,
+    "fitsM": null,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 7257,
+    "compressed": 4833,
+    "fits": null,
+    "fitsM": null,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 6343,
+    "compressed": 4220,
+    "fits": null,
+    "fitsM": null,
+    "profile": "ID3CTX",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 6350,
+    "fits": null,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 6342,
+    "fits": null,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 6720,
+     "sigOnlyFits": null,
+     "fullChars": 7146,
+     "fullFits": null
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 6432,
+     "sigOnlyFits": null,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "geo-point",
+   "group": "examples",
+   "bytes": 249,
+   "json": true,
+   "minified": 174,
+   "packedB": {
+    "chars": 204,
+    "compressed": 131,
+    "fits": 7,
+    "fitsM": 8,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 229,
+    "compressed": 148,
+    "fits": 8,
+    "fitsM": 9,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 196,
+    "compressed": 122,
+    "fits": 7,
+    "fitsM": 8,
+    "profile": "ORT5ID",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 203,
+    "fits": 7,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 195,
+    "fits": 6,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 573,
+     "sigOnlyFits": 13,
+     "fullChars": 999,
+     "fullFits": 18
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 285,
+     "sigOnlyFits": 9,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "geojson-route",
+   "group": "examples",
+   "bytes": 16623,
+   "json": true,
+   "minified": 4979,
+   "packedB": {
+    "chars": 1704,
+    "compressed": 1131,
+    "fits": 24,
+    "fitsM": 28,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 1857,
+    "compressed": 1233,
+    "fits": 26,
+    "fitsM": 30,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 1684,
+    "compressed": 1114,
+    "fits": 24,
+    "fitsM": 28,
+    "profile": "XVQVNN",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 1691,
+    "fits": 24,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 1683,
+    "fits": 24,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 2061,
+     "sigOnlyFits": 27,
+     "fullChars": 2487,
+     "fullFits": 30
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 1773,
+     "sigOnlyFits": 25,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "git-commits",
+   "group": "examples",
+   "bytes": 5144,
+   "json": true,
+   "minified": 3639,
+   "packedB": {
+    "chars": 1497,
+    "compressed": 993,
+    "fits": 23,
+    "fitsM": 26,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 1662,
+    "compressed": 1103,
+    "fits": 24,
+    "fitsM": 28,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 1467,
+    "compressed": 969,
+    "fits": 23,
+    "fitsM": 26,
+    "profile": "FJGCSG",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 1474,
+    "fits": 23,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 1466,
+    "fits": 23,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 1844,
+     "sigOnlyFits": 25,
+     "fullChars": 2270,
+     "fullFits": 29
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 1556,
+     "sigOnlyFits": 23,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "high-entropy-ids",
+   "group": "examples",
+   "bytes": 26231,
+   "json": true,
+   "minified": 21746,
+   "packedB": {
+    "chars": 14022,
+    "compressed": 9343,
+    "fits": null,
+    "fitsM": null,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 14100,
+    "compressed": 9395,
+    "fits": null,
+    "fitsM": null,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 13902,
+    "compressed": 9259,
+    "fits": null,
+    "fitsM": null,
+    "profile": "INHTVN",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 13909,
+    "fits": null,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 13901,
+    "fits": null,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 14279,
+     "sigOnlyFits": null,
+     "fullChars": 14705,
+     "fullFits": null
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 13991,
+     "sigOnlyFits": null,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "inventory",
+   "group": "examples",
+   "bytes": 14542,
+   "json": true,
+   "minified": 9927,
+   "packedB": {
+    "chars": 2185,
+    "compressed": 1452,
+    "fits": 28,
+    "fitsM": 32,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 2457,
+    "compressed": 1633,
+    "fits": 30,
+    "fitsM": 34,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 2184,
+    "compressed": 1447,
+    "fits": 28,
+    "fitsM": 32,
+    "profile": "VLX2BA",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 2191,
+    "fits": 28,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 2183,
+    "fits": 28,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 2561,
+     "sigOnlyFits": 31,
+     "fullChars": 2987,
+     "fullFits": 33
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 2273,
+     "sigOnlyFits": 29,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "invoice",
+   "group": "examples",
+   "bytes": 1925,
+   "json": true,
+   "minified": 1331,
+   "packedB": {
+    "chars": 688,
+    "compressed": 454,
+    "fits": 15,
+    "fitsM": 17,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 802,
+    "compressed": 530,
+    "fits": 16,
+    "fitsM": 18,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 654,
+    "compressed": 427,
+    "fits": 14,
+    "fitsM": 16,
+    "profile": "ORT5ID",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 661,
+    "fits": 14,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 653,
+    "fits": 14,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 1031,
+     "sigOnlyFits": 18,
+     "fullChars": 1457,
+     "fullFits": 22
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 743,
+     "sigOnlyFits": 15,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "iot-telemetry",
+   "group": "examples",
+   "bytes": 17232,
+   "json": true,
+   "minified": 11003,
+   "packedB": {
+    "chars": 2086,
+    "compressed": 1386,
+    "fits": 27,
+    "fitsM": 31,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 2382,
+    "compressed": 1583,
+    "fits": 30,
+    "fitsM": 34,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 2089,
+    "compressed": 1384,
+    "fits": 27,
+    "fitsM": 31,
+    "profile": "5NM4CE",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 2096,
+    "fits": 27,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 2088,
+    "fits": 27,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 2466,
+     "sigOnlyFits": 30,
+     "fullChars": 2892,
+     "fullFits": 33
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 2178,
+     "sigOnlyFits": 28,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "library-catalog",
+   "group": "examples",
+   "bytes": 50194,
+   "json": true,
+   "minified": 34889,
+   "packedB": {
+    "chars": 6408,
+    "compressed": 4267,
+    "fits": null,
+    "fitsM": null,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 6846,
+    "compressed": 4559,
+    "fits": null,
+    "fitsM": null,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 6252,
+    "compressed": 4159,
+    "fits": null,
+    "fitsM": null,
+    "profile": "FJGCSG",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 6259,
+    "fits": null,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 6251,
+    "fits": null,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 6629,
+     "sigOnlyFits": null,
+     "fullChars": 7055,
+     "fullFits": null
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 6341,
+     "sigOnlyFits": null,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "log-entries",
+   "group": "examples",
+   "bytes": 18534,
+   "json": true,
+   "minified": 13181,
+   "packedB": {
+    "chars": 3288,
+    "compressed": 2187,
+    "fits": 35,
+    "fitsM": 40,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 3597,
+    "compressed": 2393,
+    "fits": 37,
+    "fitsM": null,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 3289,
+    "compressed": 2184,
+    "fits": 35,
+    "fitsM": 40,
+    "profile": "INHTVN",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 3296,
+    "fits": 35,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 3288,
+    "fits": 35,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 3666,
+     "sigOnlyFits": 37,
+     "fullChars": 4092,
+     "fullFits": 40
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 3378,
+     "sigOnlyFits": 36,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "long-form-text",
+   "group": "examples",
+   "bytes": 42001,
+   "json": true,
+   "minified": 40558,
+   "packedB": {
+    "chars": 8194,
+    "compressed": 5458,
+    "fits": null,
+    "fitsM": null,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 8086,
+    "compressed": 5386,
+    "fits": null,
+    "fitsM": null,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 7930,
+    "compressed": 5278,
+    "fits": null,
+    "fitsM": null,
+    "profile": "ID3CTX",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 7937,
+    "fits": null,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 7929,
+    "fits": null,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 8307,
+     "sigOnlyFits": null,
+     "fullChars": 8733,
+     "fullFits": null
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 8019,
+     "sigOnlyFits": null,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "medical-record",
+   "group": "examples",
+   "bytes": 8683,
+   "json": true,
+   "minified": 6355,
+   "packedB": {
+    "chars": 1885,
+    "compressed": 1252,
+    "fits": 26,
+    "fitsM": 30,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 2079,
+    "compressed": 1381,
+    "fits": 27,
+    "fitsM": 31,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 1278,
+    "compressed": 843,
+    "fits": 21,
+    "fitsM": 24,
+    "profile": "ID3CTX",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 1285,
+    "fits": 21,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 1277,
+    "fits": 21,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 1655,
+     "sigOnlyFits": 24,
+     "fullChars": 2081,
+     "fullFits": 27
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 1367,
+     "sigOnlyFits": 22,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "municipal-budget",
+   "group": "examples",
+   "bytes": 40166,
+   "json": true,
+   "minified": 29317,
+   "packedB": {
+    "chars": 5362,
+    "compressed": 3570,
+    "fits": null,
+    "fitsM": null,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 5913,
+    "compressed": 3937,
+    "fits": null,
+    "fitsM": null,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 5151,
+    "compressed": 3425,
+    "fits": null,
+    "fitsM": null,
+    "profile": "ID3CTX",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 5158,
+    "fits": null,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 5150,
+    "fits": null,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 5528,
+     "sigOnlyFits": null,
+     "fullChars": 5954,
+     "fullFits": null
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 5240,
+     "sigOnlyFits": null,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "nested-org-chart",
+   "group": "examples",
+   "bytes": 25205,
+   "json": true,
+   "minified": 10084,
+   "packedB": {
+    "chars": 1987,
+    "compressed": 1320,
+    "fits": 26,
+    "fitsM": 30,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 2226,
+    "compressed": 1479,
+    "fits": 29,
+    "fitsM": 32,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 1879,
+    "compressed": 1244,
+    "fits": 26,
+    "fitsM": 30,
+    "profile": "FJGCSG",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 1886,
+    "fits": 26,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 1878,
+    "fits": 26,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 2256,
+     "sigOnlyFits": 29,
+     "fullChars": 2682,
+     "fullFits": 32
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 1968,
+     "sigOnlyFits": 26,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "order-list-35kb",
+   "group": "examples",
+   "bytes": 35126,
+   "json": true,
+   "minified": 21074,
+   "packedB": {
+    "chars": 4251,
+    "compressed": 2829,
+    "fits": 40,
+    "fitsM": null,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 4705,
+    "compressed": 3132,
+    "fits": null,
+    "fitsM": null,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 2719,
+    "compressed": 1804,
+    "fits": 32,
+    "fitsM": 36,
+    "profile": "ND4WJW",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 2726,
+    "fits": 32,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 2718,
+    "fits": 32,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 3096,
+     "sigOnlyFits": 34,
+     "fullChars": 3522,
+     "fullFits": 36
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 2808,
+     "sigOnlyFits": 32,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "order-list-53kb",
+   "group": "examples",
+   "bytes": 53354,
+   "json": true,
+   "minified": 32168,
+   "packedB": {
+    "chars": 6093,
+    "compressed": 4057,
+    "fits": null,
+    "fitsM": null,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 6643,
+    "compressed": 4424,
+    "fits": null,
+    "fitsM": null,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 4119,
+    "compressed": 2737,
+    "fits": 40,
+    "fitsM": null,
+    "profile": "ND4WJW",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 4126,
+    "fits": 40,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 4118,
+    "fits": 40,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 4496,
+     "sigOnlyFits": null,
+     "fullChars": 4922,
+     "fullFits": null
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 4208,
+     "sigOnlyFits": 40,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "order-list",
+   "group": "examples",
+   "bytes": 16067,
+   "json": true,
+   "minified": 9710,
+   "packedB": {
+    "chars": 2371,
+    "compressed": 1576,
+    "fits": 30,
+    "fitsM": 34,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 2721,
+    "compressed": 1809,
+    "fits": 32,
+    "fitsM": 36,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 2247,
+    "compressed": 1489,
+    "fits": 29,
+    "fitsM": 33,
+    "profile": "VLX2BA",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 2254,
+    "fits": 29,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 2246,
+    "fits": 29,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 2624,
+     "sigOnlyFits": 31,
+     "fullChars": 3050,
+     "fullFits": 34
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 2336,
+     "sigOnlyFits": 29,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "playlist",
+   "group": "examples",
+   "bytes": 3886,
+   "json": true,
+   "minified": 2677,
+   "packedB": {
+    "chars": 862,
+    "compressed": 570,
+    "fits": 17,
+    "fitsM": 19,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 1015,
+    "compressed": 672,
+    "fits": 18,
+    "fitsM": 21,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 856,
+    "compressed": 562,
+    "fits": 17,
+    "fitsM": 19,
+    "profile": "FJGCSG",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 863,
+    "fits": 17,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 855,
+    "fits": 17,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 1233,
+     "sigOnlyFits": 20,
+     "fullChars": 1659,
+     "fullFits": 24
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 945,
+     "sigOnlyFits": 18,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "power-meter-series",
+   "group": "examples",
+   "bytes": 75533,
+   "json": true,
+   "minified": 53832,
+   "packedB": {
+    "chars": 7165,
+    "compressed": 4772,
+    "fits": null,
+    "fitsM": null,
+    "profile": null,
+    "roundTrip": true
+   },
+   "packedZ": {
+    "chars": 7072,
+    "compressed": 4710,
+    "fits": null,
+    "fitsM": null,
+    "profile": null,
+    "roundTrip": true
+   },
+   "profile": {
+    "chars": 7126,
+    "compressed": 4742,
+    "fits": null,
+    "fitsM": null,
+    "profile": "IQRTFV",
+    "roundTrip": true
+   },
+   "free": {
+    "chars": 7133,
+    "fits": null,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 7125,
+    "fits": null,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 7503,
+     "sigOnlyFits": null,
+     "fullChars": 7929,
+     "fullFits": null
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 7215,
+     "sigOnlyFits": null,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "product-catalog",
+   "group": "examples",
+   "bytes": 19501,
+   "json": true,
+   "minified": 14400,
+   "packedB": {
+    "chars": 3423,
+    "compressed": 2277,
+    "fits": 36,
+    "fitsM": null,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 3786,
+    "compressed": 2519,
+    "fits": 38,
+    "fitsM": null,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 3172,
+    "compressed": 2106,
+    "fits": 34,
+    "fitsM": 39,
+    "profile": "ID3CTX",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 3179,
+    "fits": 34,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 3171,
+    "fits": 34,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 3549,
+     "sigOnlyFits": 37,
+     "fullChars": 3975,
+     "fullFits": 39
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 3261,
+     "sigOnlyFits": 35,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "race-results",
+   "group": "examples",
+   "bytes": 35462,
+   "json": true,
+   "minified": 21850,
+   "packedB": {
+    "chars": 5206,
+    "compressed": 3466,
+    "fits": null,
+    "fitsM": null,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 5947,
+    "compressed": 3960,
+    "fits": null,
+    "fitsM": null,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 3747,
+    "compressed": 2489,
+    "fits": 38,
+    "fitsM": null,
+    "profile": "FJGCSG",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 3754,
+    "fits": 38,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 3746,
+    "fits": 38,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 4124,
+     "sigOnlyFits": 40,
+     "fullChars": 4550,
+     "fullFits": null
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 3836,
+     "sigOnlyFits": 38,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "recipe",
+   "group": "examples",
+   "bytes": 1776,
+   "json": true,
+   "minified": 1419,
+   "packedB": {
+    "chars": 796,
+    "compressed": 526,
+    "fits": 16,
+    "fitsM": 18,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 855,
+    "compressed": 565,
+    "fits": 17,
+    "fitsM": 19,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 363,
+    "compressed": 233,
+    "fits": 10,
+    "fitsM": 11,
+    "profile": "ID3CTX",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 370,
+    "fits": 10,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 362,
+    "fits": 10,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 740,
+     "sigOnlyFits": 15,
+     "fullChars": 1166,
+     "fullFits": 20
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 452,
+     "sigOnlyFits": 11,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "school-grades",
+   "group": "examples",
+   "bytes": 33710,
+   "json": true,
+   "minified": 18441,
+   "packedB": {
+    "chars": 3258,
+    "compressed": 2167,
+    "fits": 35,
+    "fitsM": 40,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 3390,
+    "compressed": 2255,
+    "fits": 36,
+    "fitsM": 40,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 3153,
+    "compressed": 2093,
+    "fits": 34,
+    "fitsM": 39,
+    "profile": "FJGCSG",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 3160,
+    "fits": 34,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 3152,
+    "fits": 34,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 3530,
+     "sigOnlyFits": 36,
+     "fullChars": 3956,
+     "fullFits": 39
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 3242,
+     "sigOnlyFits": 35,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "sensor-archive",
+   "group": "examples",
+   "bytes": 90445,
+   "json": true,
+   "minified": 50715,
+   "packedB": {
+    "chars": 12718,
+    "compressed": 8474,
+    "fits": null,
+    "fitsM": null,
+    "profile": null,
+    "roundTrip": true
+   },
+   "packedZ": {
+    "chars": 14004,
+    "compressed": 9331,
+    "fits": null,
+    "fitsM": null,
+    "profile": null,
+    "roundTrip": true
+   },
+   "profile": {
+    "chars": 12714,
+    "compressed": 8467,
+    "fits": null,
+    "fitsM": null,
+    "profile": "75QUBW",
+    "roundTrip": true
+   },
+   "free": {
+    "chars": 12721,
+    "fits": null,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 12713,
+    "fits": null,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 13091,
+     "sigOnlyFits": null,
+     "fullChars": 13517,
+     "fullFits": null
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 12803,
+     "sigOnlyFits": null,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "sensor-readings",
+   "group": "examples",
+   "bytes": 12252,
+   "json": true,
+   "minified": 8220,
+   "packedB": {
+    "chars": 1737,
+    "compressed": 1153,
+    "fits": 25,
+    "fitsM": 29,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 1966,
+    "compressed": 1306,
+    "fits": 26,
+    "fitsM": 30,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 1738,
+    "compressed": 1150,
+    "fits": 25,
+    "fitsM": 29,
+    "profile": "H5D36D",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 1745,
+    "fits": 25,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 1737,
+    "fits": 25,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 2115,
+     "sigOnlyFits": 27,
+     "fullChars": 2541,
+     "fullFits": 31
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 1827,
+     "sigOnlyFits": 25,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "shipping-manifest",
+   "group": "examples",
+   "bytes": 12961,
+   "json": true,
+   "minified": 8383,
+   "packedB": {
+    "chars": 2110,
+    "compressed": 1402,
+    "fits": 27,
+    "fitsM": 31,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 2431,
+    "compressed": 1616,
+    "fits": 30,
+    "fitsM": 34,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 2041,
+    "compressed": 1352,
+    "fits": 27,
+    "fitsM": 31,
+    "profile": "FJGCSG",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 2048,
+    "fits": 27,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 2040,
+    "fits": 27,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 2418,
+     "sigOnlyFits": 30,
+     "fullChars": 2844,
+     "fullFits": 33
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 2130,
+     "sigOnlyFits": 27,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "sparse-matrix",
+   "group": "examples",
+   "bytes": 28128,
+   "json": true,
+   "minified": 15047,
+   "packedB": {
+    "chars": 4371,
+    "compressed": 2909,
+    "fits": null,
+    "fitsM": null,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 4705,
+    "compressed": 3132,
+    "fits": null,
+    "fitsM": null,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 4374,
+    "compressed": 2907,
+    "fits": null,
+    "fitsM": null,
+    "profile": "T5W4LP",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 4381,
+    "fits": null,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 4373,
+    "fits": null,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 4751,
+     "sigOnlyFits": null,
+     "fullChars": 5177,
+     "fullFits": null
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 4463,
+     "sigOnlyFits": null,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "survey-response",
+   "group": "examples",
+   "bytes": 1619,
+   "json": true,
+   "minified": 1265,
+   "packedB": {
+    "chars": 768,
+    "compressed": 507,
+    "fits": 16,
+    "fitsM": 18,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 861,
+    "compressed": 569,
+    "fits": 17,
+    "fitsM": 19,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 345,
+    "compressed": 221,
+    "fits": 10,
+    "fitsM": 11,
+    "profile": "ID3CTX",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 352,
+    "fits": 10,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 344,
+    "fits": 10,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 722,
+     "sigOnlyFits": 15,
+     "fullChars": 1148,
+     "fullFits": 19
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 434,
+     "sigOnlyFits": 11,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "ticket-system",
+   "group": "examples",
+   "bytes": 53514,
+   "json": true,
+   "minified": 39277,
+   "packedB": {
+    "chars": 9054,
+    "compressed": 6031,
+    "fits": null,
+    "fitsM": null,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 9594,
+    "compressed": 6391,
+    "fits": null,
+    "fitsM": null,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 8745,
+    "compressed": 5821,
+    "fits": null,
+    "fitsM": null,
+    "profile": "ID3CTX",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 8752,
+    "fits": null,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 8744,
+    "fits": null,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 9122,
+     "sigOnlyFits": null,
+     "fullChars": 9548,
+     "fullFits": null
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 8834,
+     "sigOnlyFits": null,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "time-series-flat",
+   "group": "examples",
+   "bytes": 32134,
+   "json": true,
+   "minified": 13297,
+   "packedB": {
+    "chars": 4135,
+    "compressed": 2752,
+    "fits": 40,
+    "fitsM": null,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 4392,
+    "compressed": 2923,
+    "fits": null,
+    "fitsM": null,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 4137,
+    "compressed": 2749,
+    "fits": 40,
+    "fitsM": null,
+    "profile": "75QUBW",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 4144,
+    "fits": 40,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 4136,
+    "fits": 40,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 4514,
+     "sigOnlyFits": null,
+     "fullChars": 4940,
+     "fullFits": null
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 4226,
+     "sigOnlyFits": 40,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "transaction-ledger",
+   "group": "examples",
+   "bytes": 60154,
+   "json": true,
+   "minified": 36467,
+   "packedB": {
+    "chars": 6294,
+    "compressed": 4191,
+    "fits": null,
+    "fitsM": null,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 6732,
+    "compressed": 4483,
+    "fits": null,
+    "fitsM": null,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 5992,
+    "compressed": 3986,
+    "fits": null,
+    "fitsM": null,
+    "profile": "ID3CTX",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 5999,
+    "fits": null,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 5991,
+    "fits": null,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 6369,
+     "sigOnlyFits": null,
+     "fullChars": 6795,
+     "fullFits": null
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 6081,
+     "sigOnlyFits": null,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "translation-strings",
+   "group": "examples",
+   "bytes": 11066,
+   "json": true,
+   "minified": 8760,
+   "packedB": {
+    "chars": 2476,
+    "compressed": 1646,
+    "fits": 30,
+    "fitsM": 34,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 2592,
+    "compressed": 1723,
+    "fits": 31,
+    "fitsM": 35,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 2283,
+    "compressed": 1513,
+    "fits": 29,
+    "fitsM": 33,
+    "profile": "ID3CTX",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 2290,
+    "fits": 29,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 2282,
+    "fits": 29,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 2660,
+     "sigOnlyFits": 31,
+     "fullChars": 3086,
+     "fullFits": 34
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 2372,
+     "sigOnlyFits": 30,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "unit-conversions",
+   "group": "examples",
+   "bytes": 540,
+   "json": true,
+   "minified": 311,
+   "packedB": {
+    "chars": 235,
+    "compressed": 152,
+    "fits": 8,
+    "fitsM": 9,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 264,
+    "compressed": 171,
+    "fits": 8,
+    "fitsM": 10,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "error": "No profile beats plain compression for this data — use typ \"packad\""
+   },
+   "free": {
+    "chars": 241,
+    "fits": 8,
+    "over": 6,
+    "basedOn": "packedB",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 240,
+    "fits": 8,
+    "over": 5,
+    "basedOn": "packedB",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 618,
+     "sigOnlyFits": 13,
+     "fullChars": 1044,
+     "fullFits": 18
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 330,
+     "sigOnlyFits": 9,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "user-profile",
+   "group": "examples",
+   "bytes": 282,
+   "json": true,
+   "minified": 227,
+   "packedB": {
+    "chars": 234,
+    "compressed": 151,
+    "fits": 8,
+    "fitsM": 9,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 271,
+    "compressed": 176,
+    "fits": 8,
+    "fitsM": 10,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 235,
+    "compressed": 148,
+    "fits": 8,
+    "fitsM": 9,
+    "profile": "INHTVN",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 242,
+    "fits": 8,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 234,
+    "fits": 8,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 612,
+     "sigOnlyFits": 13,
+     "fullChars": 1038,
+     "fullFits": 18
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 324,
+     "sigOnlyFits": 9,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "vehicle-fleet",
+   "group": "examples",
+   "bytes": 39390,
+   "json": true,
+   "minified": 26371,
+   "packedB": {
+    "chars": 5572,
+    "compressed": 3710,
+    "fits": null,
+    "fitsM": null,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 6151,
+    "compressed": 4096,
+    "fits": null,
+    "fitsM": null,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 5466,
+    "compressed": 3635,
+    "fits": null,
+    "fitsM": null,
+    "profile": "FJGCSG",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 5473,
+    "fits": null,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 5465,
+    "fits": null,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 5843,
+     "sigOnlyFits": null,
+     "fullChars": 6269,
+     "fullFits": null
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 5555,
+     "sigOnlyFits": null,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "weather-forecast",
+   "group": "examples",
+   "bytes": 4556,
+   "json": true,
+   "minified": 3104,
+   "packedB": {
+    "chars": 727,
+    "compressed": 480,
+    "fits": 15,
+    "fitsM": 17,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 825,
+    "compressed": 545,
+    "fits": 16,
+    "fitsM": 19,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 712,
+    "compressed": 466,
+    "fits": 15,
+    "fitsM": 17,
+    "profile": "ORT5ID",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 719,
+    "fits": 15,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 711,
+    "fits": 15,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 1089,
+     "sigOnlyFits": 19,
+     "fullChars": 1515,
+     "fullFits": 23
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 801,
+     "sigOnlyFits": 16,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  },
+  {
+   "name": "webhook-event",
+   "group": "examples",
+   "bytes": 268,
+   "json": true,
+   "minified": 207,
+   "packedB": {
+    "chars": 240,
+    "compressed": 155,
+    "fits": 8,
+    "fitsM": 9,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "packedZ": {
+    "chars": 259,
+    "compressed": 168,
+    "fits": 8,
+    "fitsM": 9,
+    "profile": null,
+    "roundTrip": true,
+    "python": true
+   },
+   "profile": {
+    "chars": 226,
+    "compressed": 142,
+    "fits": 8,
+    "fitsM": 9,
+    "profile": "INHTVN",
+    "roundTrip": true,
+    "python": true
+   },
+   "free": {
+    "chars": 233,
+    "fits": 8,
+    "over": 7,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "keyed": {
+    "chars": 225,
+    "fits": 8,
+    "over": -1,
+    "basedOn": "profile",
+    "roundTrip": true,
+    "python": true,
+    "wrongRejected": true
+   },
+   "signed": {
+    "rsa": {
+     "signatureBytes": 256,
+     "sigOnlyChars": 603,
+     "sigOnlyFits": 13,
+     "fullChars": 1029,
+     "fullFits": 18
+    },
+    "ecdsa": {
+     "signatureBytes": 64,
+     "sigOnlyChars": 315,
+     "sigOnlyFits": 9,
+     "fullChars": null,
+     "fullFits": null
+    }
+   }
+  }
+ ]
+}

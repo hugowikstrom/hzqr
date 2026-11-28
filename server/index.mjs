@@ -224,6 +224,12 @@ async function pickBestProfile(obj, tillaterKryptering = false) {
       // request, and picking one here produced a 400 naming a profile the
       // caller never chose.
       if (meta.encryption?.required && !tillaterKryptering) continue;
+      // A JS codec runs in a sandbox on THIS server and nowhere else, so a
+      // code packed against one can never be read by the CLI, the phone or
+      // anybody else's decoder. Choosing it automatically turns a printed
+      // code into a code only this machine can read, which is not a trade
+      // anyone asked for. Naming such a profile explicitly still works.
+      if (meta.hasJsCodec) continue;
       const buf = await transform(obj, meta, jsCode);
       const n = (await compress(buf, meta.codec, dictPath)).length;
       if (!best || n < best.compressedBytes) best = { id, compressedBytes: n, name: meta.name };
