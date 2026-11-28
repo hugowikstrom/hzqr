@@ -1,0 +1,32 @@
+{
+ "documents": 81,
+ "splits": 12,
+ "trainFraction": 0.75,
+ "states": {
+  "A_plain_on_v1_dict": "untransformed bytes against a dictionary trained on v1 output -- what the 30 affected catalogue profiles do today",
+  "B_v1_on_v1_dict": "v1 bytes against a v1-trained dictionary -- what those profiles were built for",
+  "C_plain_on_plain_dict": "untransformed bytes against an untransformed dictionary -- an ordinary profile with no transform"
+ },
+ "medianBytesOverSplits": {
+  "A_plain_on_v1_dict": 1007.5,
+  "B_v1_on_v1_dict": 953.0,
+  "C_plain_on_plain_dict": 965.5
+ },
+ "pairedPerDocumentMedianOverSplits": {
+  "B_over_A": {
+   "median": 7.22,
+   "lowSplit": 5.95,
+   "highSplit": 8.75
+  },
+  "C_over_A": {
+   "median": 4.2,
+   "lowSplit": 1.67,
+   "highSplit": 5.49
+  }
+ },
+ "transformOwnMarginalPoints": 3.02,
+ "percentBetterThanA_unpairedMedianBytes": {
+  "B_v1_on_v1_dict": 5.41,
+  "C_plain_on_plain_dict": 4.17
+ }
+}

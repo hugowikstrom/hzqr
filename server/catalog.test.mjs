@@ -127,6 +127,14 @@ test("the two id shapes cannot be confused", () => {
 // compress worse than they measured. E19 prices it: a median 4.5 % per
 // document, +1.1 % on the median-sized one, spread from -11 % to +99 %.
 //
+// E20 then split that figure, and the split matters for the repair. Most of
+// it is the MISMATCH, not the transform: retraining these dictionaries on the
+// bytes the encoder actually sends, with no transform declared at all, gets
+// 58 % of the gain (+4.2 % of +7.2 %, paired per document). The transform's
+// own contribution is the remaining ~3 points. So the cheap repair needs no
+// transform code in any language, and json-shape-v2 -- which E20 measured as
+// indistinguishable from v1 -- is an optional second step.
+//
 // Switching the transform on would be the obvious fix and would be WRONG.
 // Every code already printed against one of these profiles was packed
 // untransformed, and untransform() applied to bytes that were never

@@ -10,6 +10,7 @@ against each profile's own dictionary:
 | | |
 |---|--:|
 | profiles affected | 30 (`json-shape-v1`) + 1 (`markup-split-v1`) |
+| profiles **measured** | 30 — `markup-split-v1` produced no data |
 | median saving per document | **+4.5 %** |
 | on the median-sized document | **+1.1 %** |
 | best document seen | +14.9 % within a profile, +99.4 % across all |
@@ -26,6 +27,16 @@ So the honest headline is: **a few percent, usually, with a wide spread and
 a real chance of being worse off.** That is small enough to matter less
 than it sounds, and the cost of claiming it is high.
 
+> **Superseded in one respect — read E20 before acting on this.** The
+> comparison above has only two states: untransformed bytes against these
+> dictionaries, and transformed bytes against these dictionaries. E20 adds the
+> third, which is an ordinary profile whose dictionary was trained on the bytes
+> the encoder really sends, and finds it captures **58 %** of the repair with
+> no transform at all. So most of the figure above is the cost of a
+> *mismatched dictionary*, not the value of the transform; the transform's own
+> marginal contribution measures about **+3 points**. The retraining decision
+> below should be read against that number, not against +4.5 %.
+
 ## Why it is not simply switched on
 
 Because it would break every code already printed against those 31
@@ -40,10 +51,16 @@ There is a second obstacle, and it is the reason this has not already been
 done. `json-shape-v1` tags integers and floats from Python's parsed values:
 `json.loads("1.0")` is a float and emits `f1.0`, while JavaScript's
 `JSON.parse("1.0")` is `1` and would emit `i1`. No JavaScript implementation
-can agree with it, so the 30 profiles cannot be re-minted until the
-transform is respecified — `json-shape-v2` exists for this — and the
-dictionaries retrained. At +4.5 % median that is a real but modest prize for
-a retraining cycle.
+can agree with it, so the 30 profiles cannot be re-minted *with a transform*
+until it is respecified — `json-shape-v2` exists for this — and the
+dictionaries retrained.
+
+E20 measured `json-shape-v2` and found it indistinguishable from v1, so the
+respecification costs nothing in compression. But it also found that retraining
+the dictionaries **without any transform** captures most of the gain, which
+makes that the cheaper first move: it needs no respecification, no JavaScript
+port and no new conformance vectors. The transform is then an optional second
+step worth about +3 points.
 
 ## A measurement trap worth recording
 
@@ -89,6 +106,11 @@ python3 research/E19-unapplied-transform/measure.py
   That is what `build-catalog-v2.py` does and what the profiles declare, but
   the training corpus is not in this repository, so it could not be
   confirmed directly. If it is wrong, the sign of this result is wrong.
-- **`markup-split-v1` has one profile and is not separately reported.**
+- **`markup-split-v1` was not measured at all**, which is what "not separately
+  reported" meant in an earlier draft of this line and is a softer way of
+  saying it. It has one catalogue profile, and no document in the corpus is
+  applicable to it, so it produced no rows — `data.json` holds 30, all
+  `json-shape-v1`. The repository has no XML or HTML corpus; measuring it needs
+  one first.
 - **Nothing here says the retraining is worth doing.** It says what it would
   be worth, which is the number that was missing.

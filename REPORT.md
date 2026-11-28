@@ -131,9 +131,10 @@ measured before deduplication.
 
 ## What is broken right now
 
-**37 % of the shipped catalogue cannot be decoded by this repository.** 30 of
-81 profiles declare a structure transform and their dictionaries were trained
-on transformed bytes, but no decoder here produces those bytes. The transform
+**38 % of the shipped catalogue cannot be decoded by this repository.** 31 of
+81 profiles declare a structure transform — 30 `json-shape-v1`, 1
+`markup-split-v1` — and their dictionaries were trained on transformed bytes,
+but no decoder here produces those bytes. The transform
 registry exists and is verified; it is not yet wired into the server.
 
 ~~**Automatic profile selection is dead.**~~ **Fixed, and the second half of
@@ -190,8 +191,14 @@ agree byte for byte. 56 tests, `./scripts/test.sh`.
 The 30 remaining profiles are not minted on purpose: they were trained on
 `json-shape-v1` output, and that transform cannot be reproduced in JavaScript
 at all — Python's `json.loads("1.0")` is a float where `JSON.parse("1.0")` is
-`1`, with no float-ness left to detect. They await a retrain against
-`json-shape-v2`, which carries number source text instead.
+`1`, with no float-ness left to detect. They await a retrain.
+
+**E20 has since priced what that retrain should be.** Retraining them with no
+transform declared captures 58 % of the available gain and needs no new
+transform code in any language; `json-shape-v2`, which carries number source
+text instead of a type tag, measures indistinguishable from v1 and adds the
+remaining +3 points. Two decisions rather than one, and the cheap half can ship
+without the expensive half.
 
 One live bug came out of this with no symptom of its own: `exportProfile`
 looked in the user tree unconditionally, so **every catalogue profile exported
@@ -414,11 +421,20 @@ documents producing identical symbols.
 2. **31 catalogue profiles declare a transform that is never applied**, so
    their dictionaries are matched against untransformed bytes and compress
    worse than measured. **E19 prices it at a median 4.5 % per document** —
-   +1.1 % on the median-sized one, spread from −11 % to +99 % — which is
-   real and modest. Deliberately **not** switched on: every code already
-   printed against them was packed untransformed, and `json-shape-v1`
-   cannot be reproduced in JavaScript anyway, so the repair is
-   `json-shape-v2`, a retraining cycle, and new ids alongside.
+   +1.1 % on the median-sized one, spread from −11 % to +99 %. Deliberately
+   **not** switched on: every code already printed against them was packed
+   untransformed, so the repair is new ids alongside, never an edit.
+
+   **E20 then found that most of that 4.5 % is not the transform at all.**
+   E19 compared two states; there are three. Retraining those dictionaries on
+   the bytes the encoder really sends, with **no transform declared**, captures
+   **58 %** of the available repair (+4.2 % of +7.2 %, paired per document over
+   12 splits) — no respecification, no JavaScript port, no new conformance
+   vectors. The transform's own marginal contribution is the remaining **+3
+   points**. E20 also measured `json-shape-v2` against the v1 it must replace
+   and found them indistinguishable, which answers E15's open item: the
+   respecification costs nothing in compression. So the cheap repair and the
+   expensive one are now priced separately, and the cheap one is most of it.
 3. `pickBestProfile` could pick a profile that demands encryption.
 4. **Codec `Z` was untested in the entire repository**, encrypted or not.
 

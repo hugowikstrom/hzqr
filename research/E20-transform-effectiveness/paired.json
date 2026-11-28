@@ -1,0 +1,23 @@
+{
+ "documents": 81,
+ "splits": 12,
+ "trainFraction": 0.75,
+ "method": "one dictionary per variant from the same training documents; held-out documents scored against the matching dictionary; gain is against the untransformed variant on its own dictionary",
+ "results": {
+  "none": {
+   "medianOverSplits": 0.0,
+   "lowSplit": 0.0,
+   "highSplit": 0.0
+  },
+  "json-shape-v1": {
+   "medianOverSplits": 2.07,
+   "lowSplit": 0.53,
+   "highSplit": 3.05
+  },
+  "json-shape-v2": {
+   "medianOverSplits": 2.23,
+   "lowSplit": 0.53,
+   "highSplit": 3.29
+  }
+ }
+}

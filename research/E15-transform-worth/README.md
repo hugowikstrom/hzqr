@@ -77,7 +77,10 @@ measures 69 % alone and far less in combination, for the same reason.
   is `1`, with no float-ness left to detect. Those profiles await a retrain
   against `json-shape-v2`, which carries number *source text* instead. **The
   8.3 % was measured with v1's behaviour and needs re-measuring after that
-  retrain.**
+  retrain.** E20 has since measured v1 against v2 under one method and found
+  them indistinguishable, so the respecification is not expected to move this
+  figure — but E20 ran on this repository's 81 documents, not on the harvested
+  per-family corpus 8.3 % came from, so the re-measurement here is still open.
 - **Not a statement about the catalogue's selection.** This measures a
   transform against its absence within one family. Choosing per document among
   published profiles is a different question, measured in E12.
