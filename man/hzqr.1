@@ -1,67 +1,171 @@
 .\" Manual page for hzqr. Render with: man -l man/hzqr.1
 .TH HZQR 1 "November 2026" "hZqr" "User Commands"
 .SH NAME
-hzqr \- pack a document into a single QR code payload, and unpack it again
+hzqr \- pack a document into a single QR code, encrypt it, and unpack it again
 .SH SYNOPSIS
-.B hzqr
-.BR encode \ [ \-\-id
+.B hzqr encode
+.RB [ \-\-id
 .IR ID \ |
 .B \-\-config
 .IR FILE \ |
 .BR \-\-packed ]
 .RB [ \-\-codec
 .IR B | Z ]
-.RB [ \-\-offline ]
+.RB [ \-\-suite
+.IR F | L | K | P ]
+.RB [ \-\-code
+.IR PASSWORD ]
+.RB [ \-\-qr
+.IR FILE ]
 .br
-.B hzqr
-.BR decode \ [ \-\-payload
-.IR TEXT ]
-.RB [ \-\-id
-.IR ID \ |
-.B \-\-config
+.B hzqr decode
+.RB [ \-\-payload
+.IR TEXT \ |
+.B \-\-image
 .IR FILE ]
 .RB [ \-\-code
 .IR PASSWORD ]
-.RB [ \-\-base
-.IR URL ]
 .RB [ \-\-offline ]
+.br
+.B hzqr inspect
+.RB [ \-\-payload
+.IR TEXT \ |
+.B \-\-image
+.IR FILE ]
+.br
+.B hzqr
+.IR compress | decompress
+.RB [ \-\-id
+.IR ID ]
+.RB [ \-\-codec
+.IR B | Z ]
+.br
+.B hzqr
+.IR encrypt | decrypt
+.RB [ \-\-id
+.IR ID ]
+.B \-\-code
+.I PASSWORD
+.RB [ \-\-salt
+.IR SALT ]
+.br
+.B hzqr base45
+.RB [ \-\-decode ]
+.br
+.B hzqr qr \-\-out
+.I FILE
+.RB [ \-\-payload
+.IR TEXT ]
+.RB [ \-\-ecc
+.IR L | M | Q | H ]
+.RB [ \-\-size
+.IR N ]
+.RB [ \-\-margin
+.IR N ]
+.br
+.B hzqr read \-\-image
+.I FILE
+.br
+.B hzqr codes
+.IR list | set | forget
+.RB [ \-\-id
+.IR ID ]
 .br
 .B hzqr bundle
 .RB [ \-\-dir
 .IR DIR ]
-.br
-.B hzqr fetch \-\-id
+.RB | " hzqr fetch \-\-id"
 .IR ID
-.RB [ \-\-base
-.IR URL ]
-.RB [ \-\-dir
-.IR DIR ]
+.RB | " hzqr profiles"
 .SH DESCRIPTION
 A QR code holds at most 2953 bytes in binary mode and 4296 characters in
 alphanumeric mode. Ordinary compression gets a structured document part of the
 way; this tool gets further because both ends share a
 .I dictionary
-trained on documents of that kind, so the parts every document of that kind has
-in common never travel.
+trained on documents of that kind, so the parts every document of that kind
+has in common never travel. It can also encrypt the result without making it
+one byte longer.
 .PP
 .B encode
 reads a document on standard input and writes one payload string on standard
-output.
+output;
 .B decode
 does the reverse. Both are filters and hold no state, so they compose:
 .PP
 .RS
 .nf
 hzqr encode \-\-id 42PPK3 < patient.json | qrencode \-o code.png
-hzqr decode \-\-payload "$(zbarimg \-q \-\-raw code.png)" > patient.json
+hzqr decode \-\-image code.png > patient.json
 .fi
 .RE
 .PP
 Input that parses as a JSON object or array is minified before packing, which
 costs nothing. Anything else \(em an iCalendar file, a CSV, a vCard, a log,
 running prose \(em is packed exactly as written, because in such content every
-byte is content. A text payload decodes back to the text it was, not to a
-quoted JSON string.
+byte is content. A text payload decodes back to the text it was.
+.SS Every stage is also its own command
+The pipeline is worth seeing, so each step can be run alone. These read and
+write raw bytes, so they compose with the rest of the shell:
+.PP
+.RS
+.nf
+hzqr compress \-\-id R5ZTD5 < doc.json \\
+  | hzqr encrypt \-\-id R5ZTD5 \-\-code HEMLIGT \-\-salt ABC234 \\
+  | hzqr base45
+.fi
+.RE
+.PP
+That produces exactly the body
+.B encode
+would, and each pipe shows what the step cost. Measured on a small FHIR
+bundle: 170 bytes compressed, 170 bytes encrypted \(em the cipher is
+length\-preserving \(em and 255 characters once in the QR alphabet.
+.PP
+.B encrypt
+prints the salt it generated to standard error, not to standard output, so a
+pipe carries only ciphertext. Keep it: without the salt those bytes can never
+be decrypted.
+.SH ENCRYPTION
+Two forms, with opposite trades. Both leave the body exactly as long as it
+was in the clear; only the header differs.
+.TP
+.B \-\-suite F
+.B Fetch\-free.
+The codec, the profile and a per\-code salt travel in the header, so the
+reader needs the paper and the password and nothing else \(em no server, no
+key record, offline, for as long as the paper lasts. Six characters of header
+against a packed code and seven against a profile code. Produced entirely
+locally: this is the only encrypted form
+.B hzqr
+can make without a network.
+.TP
+.BR \-\-suite " " L | K | P
+.B Key record on the server.
+The codec and the profile move into a record the decoder fetches, so the
+header is one character
+.I shorter
+than a readable profile code and nothing on the paper says what kind of
+document it is. In exchange every read needs the server.
+.B K
+can be revoked by deleting the record;
+.B P
+adds a one\-time matrix that is destroyed on first delivery. Minting the
+record is a server action, so these go to
+.BR \-\-base .
+.SS The password belongs to the profile
+One password opens every code packed against a profile, which is why a reader
+is given it once rather than per code. The memory\-hard half of the key
+derivation is salted by the profile and can therefore be cached, so the second
+and later codes of a profile cost one HMAC instead of a further 150\-400 ms.
+.PP
+.B hzqr codes set \-\-id
+.I ID
+stores one in
+.IR $XDG_CONFIG_HOME/hzqr/codes.json ,
+mode 0600, and every command then finds it without
+.BR \-\-code .
+.B codes list
+prints which profiles have a password and how long it is, never the password.
 .SH COMMANDS
 .TP
 .B encode
@@ -70,44 +174,73 @@ Pack standard input. Requires one of
 .B \-\-config
 or
 .BR \-\-packed .
+With
+.B \-\-suite
+it encrypts as well.
 .TP
 .B decode
-Unpack a payload given by
-.B \-\-payload
-or, if that is absent, read from standard input. A payload naming a profile
-needs that profile present, or network access to fetch it. An encrypted
-payload needs its password through
-.BR \-\-code .
-A payload beginning
-.I HZ1:F
-needs nothing else at all \(em no network, no key record, no server \(em
-because its envelope is in its own header. One beginning
-.I HZ1:E
-additionally fetches its key record from
-.BR \-\-base ,
-which defaults to the hzqr server and not to the catalogue.
+Unpack a payload from
+.BR \-\-payload ,
+from
+.B \-\-image
+(a QR picture), or from standard input.
+.TP
+.B inspect
+Everything the payload says about itself without decoding it: kind, codec,
+profile, dictionary version, header and body lengths, whether it needs the
+server, whether it needs a password \(em and, for an encrypted code,
+.I what an onlooker can see anyway.
+That last line is the point: the length always shows, and a fetch\-free code
+shows its profile too.
+.TP
+.BR compress / decompress
+One stage. With
+.B \-\-id
+the profile's dictionary is used, which is where nearly all of the saving
+comes from.
+.TP
+.BR encrypt / decrypt
+One stage, hZqr\-E1.
+.B decrypt
+needs the
+.B \-\-salt
+from the payload's header.
+.TP
+.B base45
+Bytes to the QR alphabet, or back with
+.BR \-\-decode .
+.TP
+.B qr
+Write the payload as a QR image \(em .png, .svg or .eps by the file
+extension.
+.TP
+.B read
+Read a payload back out of a QR image.
+.TP
+.B codes
+The per\-profile password store.
 .TP
 .B bundle
-Install the whole catalogue locally, about 2.8 MB, so that
-.B \-\-offline
-works for every profile. Prints the directory it unpacked into.
+Install the whole catalogue locally, about 0.6 MB compressed, so every
+catalogue payload decodes offline.
 .TP
 .B fetch
-Download one profile and its dictionaries. Prints the path written.
+Download one profile and its dictionaries.
+.TP
+.B profiles
+List what is installed: id, codec, dictionary version, name.
 .SH OPTIONS
 .TP
 .BI \-\-id " ID"
-Lock to this profile from the locally installed catalogue. Convenient once
-.B bundle
-has been run.
+Lock to this profile from the locally installed catalogue.
 .TP
 .BI \-\-config " FILE"
 Use a profile configuration file, as written by
 .BR fetch .
 .TP
 .B \-\-packed
-Self-contained: compress with no dictionary and no profile. The payload is
-larger but decodes anywhere, with no catalogue and no network.
+Self\-contained: compress with no dictionary and no profile. The payload is
+larger but decodes anywhere.
 .TP
 .BI \-\-codec " B|Z"
 .B B
@@ -118,32 +251,39 @@ the catalogue's corpus \(em far less than folklore suggests, so zstd is a
 reasonable choice where its decoder is already present.
 .TP
 .BI \-\-code " PASSWORD"
-The scramble password for an encrypted payload. The server never holds it and
-cannot supply it, which is the point: it is the one secret a public key record
-does not disclose. A wrong password and a damaged code fail identically,
-because telling them apart would need an authentication tag and a tag costs
-bytes.
-.IP
-A password belongs to a
-.I profile
-rather than to a code: one password opens every code packed against that
-profile, which is why a reader is given it once. The memory\-hard half of the
-derivation is salted by the profile and can therefore be cached, so the second
-and later codes of a profile cost one HMAC instead of a further 150\-400 ms.
+The password.
+.B \-
+reads it from standard input, which keeps it out of
+.BR ps (1)
+and the shell history. Omitted, the store is consulted.
+.TP
+.B \-\-save\-code
+Remember the password for this profile after it works.
+.TP
+.BI \-\-ecc " L|M|Q|H"
+Error correction: 7, 15, 25 or 30 % recoverable. Higher means a denser code
+for the same content.
+.TP
+.BI \-\-size " N"
+Pixels per module, default 4. A version 40 code is 177 modules across, so at
+the default it is 708 px \(em too coarse to scan reliably off paper. Raise it
+for print.
+.TP
+.BI \-\-margin " N"
+Quiet zone in modules, default 4. The standard requires 4; less and some
+scanners refuse the code.
+.TP
+.BI \-\-base " URL"
+The hzqr server, for key records and for suites
+.BR L / K / P .
+Not the catalogue \(em
+.B fetch \-\-base
+means that one.
 .TP
 .B \-\-offline
 Never touch the network. A profile that is not installed is an error rather
-than a download, and an encrypted payload is an error outright \(em its key
-record has to be fetched at least once.
-.TP
-.BI \-\-dir " DIR"
-Where to write. Defaults to the XDG data directory for
-.BR bundle ,
-and to the current directory for
-.BR fetch .
-.TP
-.BI \-\-base " URL"
-Where to fetch from.
+than a download. A fetch\-free encrypted code is unaffected, because it never
+needed the network.
 .SH EXIT STATUS
 .TP
 .B 0
@@ -152,26 +292,36 @@ Done.
 .B 1
 Failed. The reason is on standard error, prefixed
 .BR hzqr: .
+.TP
+.B 4
+Nothing to show \(em no profiles installed, no stored passwords, nothing to
+forget.
 .SH FILES
 .TP
-.I ./catalog/profiles/
-The catalogue shipped with the repository, if run from it.
+.I $XDG_CONFIG_HOME/hzqr/codes.json
+One password per profile, mode 0600. Falls back to
+.IR ~/.config .
 .TP
 .I $XDG_DATA_HOME/hzqr/catalog/profiles/
 Where
 .B bundle
 installs, falling back to
-.I ~/.local/share
-when
-.B XDG_DATA_HOME
-is unset.
+.IR ~/.local/share .
+.TP
+.I ./catalog/profiles/
+The catalogue shipped with the repository, if run from it.
 .SH ENVIRONMENT
+.TP
+.B HZQR_CATALOG
+A catalogue directory to search before the others.
 .TP
 .B XDG_DATA_HOME
 Base directory for the installed catalogue.
+.TP
+.B XDG_CONFIG_HOME
+Base directory for the password store.
 .SH EXAMPLES
-Pack a FHIR resource with the best profile the local catalogue holds, and check
-that it round-trips before printing anything:
+Pack a FHIR resource and check that it round\-trips before printing anything:
 .PP
 .RS
 .nf
@@ -184,32 +334,56 @@ echo "${#p} characters"
 .fi
 .RE
 .PP
-Pack something that is not JSON, self-contained, so the reader needs nothing
-but a decoder:
+An encrypted prescription that needs no server, printed at a size that
+actually scans off paper:
 .PP
 .RS
 .nf
-hzqr encode \-\-packed < invitation.ics
+hzqr codes set \-\-id R5ZTD5 \-\-code \-   # typed, not in the history
+hzqr encode \-\-id R5ZTD5 \-\-suite F \-\-qr rx.png \-\-size 8 \-\-ecc M < rx.json
+.fi
+.RE
+.PP
+Read one back from a photograph, and see what it was before trusting it:
+.PP
+.RS
+.nf
+hzqr inspect \-\-image scan.png
+hzqr decode  \-\-image scan.png > rx.json
+.fi
+.RE
+.PP
+What each stage costs, for a report:
+.PP
+.RS
+.nf
+wc \-c < doc.json
+hzqr compress \-\-id R5ZTD5 < doc.json | wc \-c
+hzqr encode   \-\-id R5ZTD5 < doc.json | wc \-c
 .fi
 .RE
 .SH CAVEATS
 .B A dictionary is not a secret and packing is not encryption.
 Anyone who scans a packed code and runs a decoder reads it in full, and a
-profile code needs only the profile, which is published. Self-contained means
+profile code needs only the profile, which is published. Self\-contained means
 the content never leaves the code; it does not mean the content is private.
 Encryption is a separate choice, made per code.
 .PP
 .B An encrypted code is only as private as its password.
 For an
 .I HZ1:E
-code the key record is public, because every decoder has to resolve it, so the
-server key and the one-time pad do not keep the content from someone who
-scanned the code and has a network. The password does, and it is the one thing
-the server never sees. An
+code the key record is public, because every decoder has to resolve it, so
+the server key and the one\-time matrix do not keep the content from someone
+who scanned the code and has a network. The password does, and the server
+never sees it. An
 .I HZ1:F
 code stores nothing anywhere, so the password is not merely the main secret
 but the only one. There is no recovery either way: a printed code whose
 password is lost is a piece of paper.
+.PP
+.B A wrong password and a damaged code fail identically.
+Telling them apart needs an authentication tag, and a tag costs bytes. What
+rejects a wrong password is the document's own redundancy.
 .PP
 .B A very small payload cannot be encrypted at all.
 hZqr\-E1 refuses anything under 16 bytes, and a profile whose dictionary fits
@@ -218,18 +392,29 @@ floor would need a length field, and a length field is growth.
 .PP
 .B High-entropy data cannot be helped.
 Random identifiers, hashes and UUIDs have no redundancy to find. A 26 kB file
-of random identifiers still needs a 14000-character payload, 3.3 times what the
-largest QR code holds.
+of random identifiers still needs a 14000\-character payload, 3.3 times what
+the largest QR code holds.
 .PP
 .B Prose gains little.
 Markdown gains about 12 %, plain text essentially nothing. Structure is what
 pays, and a document of mostly unique sentences has none to share.
+.PP
+.B Without a dictionary, this tool and the server produce different bytes.
+Both are valid and each reads the other's codes; Node's built\-in brotli and
+Python's simply encode the same input differently. With a dictionary both
+call the same
+.BR brotli (1)
+binary and the payloads are identical.
 .SH SEE ALSO
-.BR hzqr-invite (1),
-.BR hzqr-keys (1),
+.BR hzqr\-invite (1),
+.BR hzqr\-keys (1),
 .BR qrencode (1),
 .BR zbarimg (1),
 .BR brotli (1)
+.PP
+.B cpp/hzqr\-cli
+is a faster build with no Python dependency, but it cannot read encrypted
+codes: its core has no scrypt.
 .PP
 The measurements behind every figure quoted here, each with a section stating
 what it does

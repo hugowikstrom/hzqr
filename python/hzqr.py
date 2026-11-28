@@ -688,6 +688,22 @@ def _b64url(s: str) -> bytes:
     return base64.urlsafe_b64decode(s + "=" * (-len(s) % 4))
 
 
+def minify(doc) -> str:
+    """Serialise exactly as JavaScript's JSON.stringify does.
+
+    Python's json.dumps defaults to ", " and ": " separators where
+    JSON.stringify writes neither. That is 22 bytes on a small FHIR bundle,
+    and it does not merely make the payload longer: the catalogue's
+    dictionaries were trained on COMPACT JSON, so spaced JSON matches them
+    worse and the two implementations produce different payloads for the
+    same document. Measured before this existed: 273 characters from the
+    server against 268 from Python, differing at the first body character.
+
+    Every serialisation on the payload path goes through here.
+    """
+    return json.dumps(doc, ensure_ascii=False, separators=(",", ":"))
+
+
 def encode(doc, profile: Profile | None = None, codec: str = "B") -> str:
     """
     Encode a document to a payload string.
@@ -699,89 +715,657 @@ def encode(doc, profile: Profile | None = None, codec: str = "B") -> str:
     content.
     """
     if profile is None:
-        body = doc if isinstance(doc, str) else json.dumps(doc, ensure_ascii=False)
+        body = doc if isinstance(doc, str) else minify(doc)
         return f"HZ1:P{codec}:{base45_encode(compress(body.encode(), codec))}"
     if isinstance(doc, str):
         raise ValueError("a profile encodes a JSON document against its schema — "
                          "this input is not JSON; use --packed instead")
     tup = schema_encode(doc, profile.schema) if profile.schema else doc
     version = profile.config.get("dictVersion", 1)
-    packed = compress(json.dumps(tup, ensure_ascii=False).encode(),
+    packed = compress(minify(tup).encode(),
                       profile.codec, profile.dictionary(version))
     suffix = f".{version}" if version > 1 else ""
     return f"HZ1:R{profile.codec}{profile.id}{suffix}:{base45_encode(packed)}"
 
 
+# ------------------------------------------------------- the password store
+#
+# A password belongs to a PROFILE, not to a code: one password opens every
+# code packed against that profile, which is why a reader is given it once.
+# The site keeps one per profile in the browser; this is the same thing for
+# a terminal, so a script can decode without putting a password on the
+# command line where `ps` and the shell history can see it.
+
+CODE_STORE = Path(
+    os.environ.get("XDG_CONFIG_HOME") or (Path.home() / ".config")) / "hzqr" / "codes.json"
+
+
+def read_codes() -> dict:
+    try:
+        return json.loads(CODE_STORE.read_text())
+    except Exception:
+        return {}
+
+
+def code_for(profile_id: str | None) -> str | None:
+    return read_codes().get(profile_id or "-")
+
+
+def save_code(profile_id: str | None, code: str) -> Path:
+    CODE_STORE.parent.mkdir(parents=True, exist_ok=True)
+    codes = read_codes()
+    codes[profile_id or "-"] = code
+    # 0600 before anything is written: a password file the rest of the
+    # machine can read is not a store, it is a disclosure.
+    fd = os.open(CODE_STORE, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, "w") as f:
+        json.dump(codes, f, indent=1)
+    os.chmod(CODE_STORE, 0o600)
+    return CODE_STORE
+
+
+def resolve_code(given: str | None, profile_id: str | None) -> str | None:
+    """A password from the command line, else from the store, else none."""
+    if given == "-":
+        return sys.stdin.readline().strip()
+    return given or code_for(profile_id)
+
+
+# ------------------------------------------------------- fetch-free encoding
+
+_SALT_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"
+
+
+def new_salt(n: int = 6) -> str:
+    """Rejection sampling, not modulo: 256 % 31 != 0, so modulo would make
+    the first eight symbols likelier and quietly cost entropy."""
+    import secrets
+    out = ""
+    while len(out) < n:
+        b = secrets.randbits(8)
+        if b >= 248:
+            continue
+        out += _SALT_ALPHABET[b % 31]
+    return out
+
+
+def encode_free(doc, code: str, profile: "Profile | None" = None,
+                codec: str = "B") -> str:
+    """Build an HZ1:F payload. NO SERVER, no key record, nothing stored.
+
+    The envelope travels in the header and the password is the reader's own,
+    so a code made here can be read by anyone who has the profile and the
+    password -- offline, with every server in the world gone. That is the
+    whole point of the form, and it is why this function makes no network
+    call of any kind.
+    """
+    enc = _enc()
+    if not code:
+        raise ValueError("the fetch-free form has no secret but the password")
+
+    if profile is None:
+        body = doc if isinstance(doc, str) else minify(doc)
+        plain = compress(body.encode(), codec)
+        pid, version, head_codec = "", 0, codec
+    else:
+        if isinstance(doc, str):
+            raise ValueError("a profile encodes a JSON document against its "
+                             "schema — this input is not JSON; use --packed")
+        tup = schema_encode(doc, profile.schema) if profile.schema else doc
+        version = profile.config.get("dictVersion", 1)
+        plain = compress(minify(tup).encode(),
+                         profile.codec, profile.dictionary(version))
+        pid, head_codec = profile.id, profile.codec
+
+    if len(plain) < enc.MIN_BYTES:
+        raise ValueError(
+            f"hZqr-E1 refuses payloads under {enc.MIN_BYTES} bytes and this "
+            f"one is {len(plain)}. Padding up to the floor would need a "
+            "length field, and a length field is growth."
+            + (f" Profile {pid} compressed this document to almost nothing, "
+               "which is the dictionary working as intended — pack it "
+               "without the profile to encrypt it." if pid else ""))
+
+    salt = new_salt()
+    tweak = enc.build_tweak("F", salt, head_codec, pid,
+                            f"dict-v{version}" if pid else "", None)
+    key = enc.derive_code_key(
+        enc.derive_profile_key(code, pid, version if pid else 0), salt)
+    cipher = enc.seal(key, tweak, plain, None)
+
+    if not pid:
+        return f"HZ1:F{head_codec}{salt}:{base45_encode(cipher)}"
+    suffix = f".{version}" if version > 1 else ""
+    return f"HZ1:F{head_codec}{pid}{suffix}.{salt}:{base45_encode(cipher)}"
+
+
+def encode_via_server(text: str, suite: str, code: str, base: str,
+                      profile_id: str | None = None, codec: str = "B",
+                      one_time: bool = False) -> dict:
+    """Suites K, P and L need a key record, which only the server can mint.
+
+    This is the one place the CLI goes to the web to CREATE something, and
+    it is unavoidable: revocation and one-time delivery are properties of a
+    record held somewhere, and a record held here would be a record nobody
+    else could reach.
+    """
+    body = {
+        "json": text,
+        "type": "profile" if profile_id else "packed",
+        "codec": codec,
+        "encrypt": {"suite": suite, "code": code, "oneTime": one_time},
+    }
+    if profile_id:
+        body["profile"] = profile_id
+    req = urllib.request.Request(
+        f"{base.rstrip('/')}/api/encode",
+        data=json.dumps(body).encode(),
+        headers={"Content-Type": "application/json"}, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        detail = e.read().decode("utf8", "replace")
+        try:
+            detail = json.loads(detail).get("error", detail)
+        except Exception:
+            pass
+        raise ValueError(f"the server refused: {detail}") from None
+
+
+# ----------------------------------------------------------------- QR image
+
+def write_qr(payload: str, out: str, ecc: str = "L", size: int = 4,
+             margin: int = 4) -> str:
+    """Render the payload with qrencode, which is in Ubuntu's archive.
+
+    Shelling out rather than vendoring a QR encoder: the server does the
+    same, and qrencode is the reference for whether a payload actually fits.
+    An estimate is not an answer; the encoder saying yes is.
+
+    `size` is pixels per module and `margin` the quiet zone in modules. Both
+    matter for print: a version 40 code is 177 modules across, so at the
+    default 4 pixels it is 708 px, which is too coarse to scan reliably off
+    paper. Raise `size` for print, lower it for a screen.
+    """
+    if not shutil.which("qrencode"):
+        raise ValueError(
+            "qrencode is not installed — `sudo apt install qrencode`. It is "
+            "what decides whether a payload really fits, so nothing here "
+            "guesses in its place.")
+    fmt = {"png": "PNG", "svg": "SVG", "eps": "EPS"}.get(
+        out.rsplit(".", 1)[-1].lower(), "PNG")
+    cmd = ["qrencode", "-t", fmt, "-l", ecc, "-s", str(size), "-m",
+           str(margin), "-o", out]
+    r = subprocess.run(cmd, input=payload.encode(), capture_output=True)
+    if r.returncode != 0:
+        raise ValueError(
+            f"qrencode refused this payload, which means it does not fit in "
+            f"one QR code at error correction {ecc}: "
+            + r.stderr.decode("utf8", "replace").strip())
+    return out
+
+
+def read_qr(image: str) -> str:
+    """Read a payload back out of a QR image, closing the loop.
+
+    zbarimg rather than a vendored decoder, for the same reason as above,
+    and --raw because the payload is the payload: zbar's default prefixes
+    the symbology name, which would corrupt it.
+    """
+    if not shutil.which("zbarimg"):
+        raise ValueError(
+            "zbarimg is not installed — `sudo apt install zbar-tools`.")
+    r = subprocess.run(["zbarimg", "-q", "--raw", image], capture_output=True)
+    if r.returncode != 0 or not r.stdout.strip():
+        raise ValueError(
+            f"no QR code found in {image}: "
+            + (r.stderr.decode("utf8", "replace").strip() or "nothing decoded"))
+    # zbarimg appends a newline of its own; a payload never ends in one.
+    return r.stdout.decode("utf8").rstrip("\n")
+
+
+def describe_payload(payload: str) -> dict:
+    """Everything the payload says about itself, without decoding it.
+
+    Deliberately reads only the header: this is what a reader can know
+    before it has a password, a profile or a network, which is also exactly
+    what an onlooker can know. Seeing that listed is the honest way to show
+    what an encrypted code does and does not hide.
+    """
+    s = re.sub(r"[\r\n\t]+", "", payload)
+    out = {"chars": len(s), "payload": s}
+
+    m = _HZ1_F_PROF.match(s)
+    if m:
+        out.update(kind="encrypted, fetch-free", codec=m[1], profile=m[2],
+                   dictVersion=int(m[3]) if m[3] else 1, salt=m[4],
+                   body=len(m[5]), needsServer=False, needsPassword=True)
+        return out
+    m = _HZ1_F.match(s)
+    if m:
+        out.update(kind="encrypted, fetch-free", codec=m[1], profile=None,
+                   dictVersion=None, salt=m[2], body=len(m[3]),
+                   needsServer=False, needsPassword=True)
+        return out
+    m = _HZ1_E.match(s)
+    if m:
+        out.update(kind="encrypted, key record", codec=None, profile=None,
+                   keyId=m[1], body=len(m[2]), needsServer=True,
+                   needsPassword=None)
+        return out
+    m = _HZ1_R.match(s)
+    if m:
+        out.update(kind="profile", codec=m[1], profile=m[2],
+                   dictVersion=int(m[3]) if m[3] else 1, body=len(m[4]),
+                   needsServer=False, needsPassword=False)
+        return out
+    m = _HZ1_P.match(s)
+    if m:
+        out.update(kind="packed", codec=m[1], profile=None, body=len(m[2]),
+                   needsServer=False, needsPassword=False)
+        return out
+    if re.match(r"^HTTPS?://[^/]+/R/[A-Z2-9]{8}/?$", s, re.I):
+        out.update(kind="link", needsServer=True, needsPassword=False)
+        return out
+    out.update(kind="plain text or legacy", needsServer=False,
+               needsPassword=False)
+    return out
+
+
+_CODEC_NAMES = {"B": "brotli", "Z": "zstd"}
+
+
+def inspect_payload(payload: str) -> list[str]:
+    """`describe_payload` as lines a person reads."""
+    d = describe_payload(payload)
+    rows = [("kind", d["kind"]), ("characters", d["chars"])]
+    if d.get("body") is not None:
+        rows.append(("header / body", f"{d['chars'] - d['body']} / {d['body']}"))
+    if d.get("codec"):
+        rows.append(("codec", _CODEC_NAMES.get(d["codec"], d["codec"])))
+    if d.get("profile"):
+        rows.append(("profile", d["profile"]))
+        rows.append(("dictionary", f"v{d.get('dictVersion', 1)}"))
+    if d.get("keyId"):
+        rows.append(("key record", d["keyId"]))
+    if d.get("salt"):
+        rows.append(("salt", d["salt"]))
+    rows.append(("needs the server", "yes" if d["needsServer"] else "no"))
+    if d["needsPassword"] is not None:
+        rows.append(("needs a password", "yes" if d["needsPassword"] else "no"))
+    elif d["kind"].startswith("encrypted"):
+        rows.append(("needs a password", "the key record says"))
+
+    # What an onlooker learns from the symbol alone, which is the part worth
+    # being explicit about.
+    if d["kind"].startswith("encrypted"):
+        visible = ["the length"]
+        if d.get("profile"):
+            visible.append(f"the document kind ({d['profile']})")
+        if d.get("keyId"):
+            visible.append("an opaque key id")
+        rows.append(("visible without the password", ", ".join(visible)))
+
+    w = max(len(k) for k, _ in rows)
+    return [f"{k.ljust(w)}  {v}" for k, v in rows]
+
+
 # ------------------------------------------------------------------- CLI
+# ------------------------------------------------------------------- CLI
+#
+# Every stage of the pipeline is its own subcommand as well as being part of
+# `encode`/`decode`, because the pipeline is the thing worth seeing:
+#
+#   hzqr compress --id R5ZTD5 < doc.json \
+#     | hzqr encrypt --code HEMLIGT --id R5ZTD5 --salt ABC123 \
+#     | hzqr base45
+#
+# produces exactly the body `hzqr encode` would, and each pipe shows what
+# that step cost. The stages read and write RAW BYTES on stdin and stdout so
+# they compose with the rest of the shell; only `base45` turns bytes into
+# the text a QR code carries.
+
+def _stdin_bytes() -> bytes:
+    return sys.stdin.buffer.read()
+
+
+def _out_bytes(b: bytes) -> None:
+    sys.stdout.buffer.write(b)
+
+
+def _profile_from(a, need_json=False):
+    """--id looks in the local catalogue, --config points at a file."""
+    config = getattr(a, "config", None)
+    if not config and getattr(a, "id", None):
+        config = local_profile(a.id)
+        if not config:
+            raise ValueError(
+                f"profile {a.id} is not installed — run `hzqr bundle` for the "
+                f"whole catalogue, or `hzqr fetch --id {a.id}`")
+    return Profile(config, getattr(a, "offline", False)) if config else None
+
+
+def _read_document():
+    raw = sys.stdin.read()
+    try:
+        doc = json.loads(raw)
+        return raw if not isinstance(doc, (dict, list)) else doc
+    except ValueError:
+        return raw
+
+
+def _tweak_for(a, salt, profile):
+    """The same tweak the payload layer builds, so the raw stages compose
+    into a payload a real decoder accepts rather than into something that
+    only round-trips against itself."""
+    enc = _enc()
+    if profile is None:
+        return enc.build_tweak("F", salt, a.codec, "", "", None)
+    version = profile.config.get("dictVersion", 1)
+    return enc.build_tweak("F", salt, profile.codec, profile.id,
+                           f"dict-v{version}", None)
+
+
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="hzqr.py", description=__doc__,
-                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = argparse.ArgumentParser(
+        prog="hzqr", description=__doc__,
+        formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
 
-    b = sub.add_parser("bundle", help="install the whole catalogue locally (2.8 MB)")
+    def profile_flags(x, offline=True):
+        x.add_argument("--id", help="profile id from the local catalogue")
+        x.add_argument("--config", help="a profile configuration file")
+        if offline:
+            x.add_argument("--offline", action="store_true",
+                           help="never touch the network")
+
+    def crypto_flags(x):
+        x.add_argument("--code", help="the password; '-' reads it from stdin. "
+                                      "Omitted, the store is consulted.")
+        x.add_argument("--base", default=KEY_BASE,
+                       help="the hzqr server, for key records and suites K/P")
+
+    def qr_flags(x):
+        x.add_argument("--qr", metavar="FILE",
+                       help="also write the QR code (.png, .svg or .eps)")
+        x.add_argument("--ecc", default="L", choices=["L", "M", "Q", "H"],
+                       help="error correction: L 7%%, M 15%%, Q 25%%, H 30%%")
+        x.add_argument("--size", type=int, default=4,
+                       help="pixels per module (default 4)")
+        x.add_argument("--margin", type=int, default=4,
+                       help="quiet zone in modules (default 4)")
+
+    # ---------------------------------------------------------- catalogue
+    b = sub.add_parser("bundle", help="install the whole catalogue locally")
     b.add_argument("--dir", help="where to unpack (default: XDG data dir)")
 
-    f = sub.add_parser("fetch", help="download a profile and its dictionaries")
+    f = sub.add_parser("fetch", help="download one profile and its dictionaries")
     f.add_argument("--id", required=True)
-    f.add_argument("--base", default=DEFAULT_BASE)
+    f.add_argument("--base", default=DEFAULT_BASE, help="the catalogue, not the server")
     f.add_argument("--dir", default=".")
 
-    d = sub.add_parser("decode", help="decode a payload to JSON")
-    d.add_argument("--config")
-    d.add_argument("--payload")
-    d.add_argument("--offline", action="store_true")
-    d.add_argument("--code", help="the scramble password, for an HZ1:E payload")
-    d.add_argument("--base", default=KEY_BASE,
-                   help="where to fetch an encrypted code's key record "
-                        "(the hzqr server, not the catalogue)")
+    sub.add_parser("profiles", help="list the locally installed profiles")
 
-    e = sub.add_parser("encode", help="encode JSON from stdin to a payload")
-    e.add_argument("--config")
-    e.add_argument("--id", help="lock to this profile id from the local catalogue")
-    e.add_argument("--packed", action="store_true")
-    e.add_argument("--codec", default="B", choices=["B", "Z"])
-    e.add_argument("--offline", action="store_true")
+    # ------------------------------------------------------- the whole way
+    e = sub.add_parser("encode", help="a document on stdin to a payload")
+    profile_flags(e)
+    e.add_argument("--packed", action="store_true",
+                   help="self-contained: no profile, no dictionary")
+    e.add_argument("--codec", default="B", choices=["B", "Z"],
+                   help="B = brotli (default), Z = zstd")
+    e.add_argument("--suite", choices=["F", "L", "K", "P"],
+                   help="encrypt: F fetch-free (local, no server), "
+                        "L/K/P need the server to mint a key record")
+    e.add_argument("--one-time", action="store_true",
+                   help="suite P: destroy the matrix on first delivery")
+    e.add_argument("--save-code", action="store_true",
+                   help="remember the password for this profile")
+    crypto_flags(e)
+    qr_flags(e)
+
+    d = sub.add_parser("decode", help="a payload to the document it carried")
+    d.add_argument("--payload", help="the payload; omitted, read from stdin")
+    d.add_argument("--image", metavar="FILE",
+                   help="read the payload out of a QR image instead")
+    profile_flags(d)
+    crypto_flags(d)
+    d.add_argument("--save-code", action="store_true",
+                   help="remember the password that worked, for this profile")
+
+    i = sub.add_parser("inspect", help="everything a payload says about itself")
+    i.add_argument("--payload")
+    i.add_argument("--image", metavar="FILE")
+
+    # ------------------------------------------------------- single stages
+    c = sub.add_parser("compress", help="stage: document on stdin to compressed bytes")
+    profile_flags(c)
+    c.add_argument("--codec", default="B", choices=["B", "Z"])
+
+    x = sub.add_parser("decompress", help="stage: compressed bytes to the document")
+    profile_flags(x)
+    x.add_argument("--codec", default="B", choices=["B", "Z"])
+
+    en = sub.add_parser("encrypt", help="stage: bytes on stdin to ciphertext")
+    profile_flags(en, offline=False)
+    en.add_argument("--codec", default="B", choices=["B", "Z"])
+    en.add_argument("--salt", help="6 characters; generated and reported if omitted")
+    en.add_argument("--code", help="the password; '-' reads it from stdin")
+
+    de = sub.add_parser("decrypt", help="stage: ciphertext on stdin to bytes")
+    profile_flags(de, offline=False)
+    de.add_argument("--codec", default="B", choices=["B", "Z"])
+    de.add_argument("--salt", required=True, help="the 6 characters from the header")
+    de.add_argument("--code", help="the password; '-' reads it from stdin")
+
+    b45 = sub.add_parser("base45", help="stage: bytes to the QR alphabet")
+    b45.add_argument("--decode", action="store_true", help="the other direction")
+
+    q = sub.add_parser("qr", help="a payload to a QR image")
+    q.add_argument("--payload", help="omitted, read from stdin")
+    q.add_argument("--out", required=True, metavar="FILE")
+    qr_flags(q)
+
+    r = sub.add_parser("read", help="a QR image to the payload it carries")
+    r.add_argument("--image", required=True, metavar="FILE")
+
+    # ------------------------------------------------------ password store
+    k = sub.add_parser("codes", help="the per-profile password store")
+    k.add_argument("action", choices=["list", "set", "forget"])
+    k.add_argument("--id", help="the profile, or omitted for packed codes")
+    k.add_argument("--code", help="the password; '-' reads it from stdin")
 
     a = ap.parse_args(argv)
     try:
-        if a.cmd == "bundle":
-            print(install_bundle(a.dir))
-            return 0
-        if a.cmd == "fetch":
-            print(fetch(a.id, a.base, a.dir))
-            return 0
-        # --id locks to a profile from the local catalogue; --config points at
-        # a file. The id is the convenient one once the bundle is installed.
-        config = a.config
-        if not config and getattr(a, "id", None):
-            config = local_profile(a.id)
-            if not config:
-                raise ValueError(f"profile {a.id} is not installed — run `hzqr.py bundle`")
-        prof = Profile(config, getattr(a, "offline", False)) if config else None
-        if a.cmd == "decode":
-            payload = a.payload if a.payload else sys.stdin.read()
-            out = decode(payload, prof, code=getattr(a, "code", None),
-                         base=getattr(a, "base", KEY_BASE),
-                         offline=a.offline)
-            # A text payload is printed as the text it is, not as a quoted
-            # JSON string — the point is to get back what was packed.
-            print(out if isinstance(out, str)
-                  else json.dumps(out, indent=2, ensure_ascii=False))
-        else:
-            if not prof and not a.packed:
-                raise ValueError("encode needs --config, --id or --packed")
-            raw = sys.stdin.read()
-            try:
-                doc = json.loads(raw)
-                if not isinstance(doc, (dict, list)):
-                    doc = raw
-            except ValueError:
-                doc = raw
-            print(encode(doc, None if a.packed else prof, a.codec))
-        return 0
+        return _run(a, ap)
     except Exception as exc:
         print(f"hzqr: {exc}", file=sys.stderr)
         return 1
+
+
+def _run(a, ap):
+    if a.cmd == "bundle":
+        print(install_bundle(a.dir))
+        return 0
+    if a.cmd == "fetch":
+        print(fetch(a.id, a.base, a.dir))
+        return 0
+
+    if a.cmd == "profiles":
+        seen = {}
+        for d in catalogue_dirs():
+            if not d.is_dir():
+                continue
+            for pdir in sorted(d.iterdir()):
+                cfg = pdir / "profile.json"
+                if pdir.is_dir() and cfg.is_file() and pdir.name not in seen:
+                    seen[pdir.name] = json.loads(cfg.read_text())
+        if not seen:
+            print("no profiles installed — run `hzqr bundle`", file=sys.stderr)
+            return 4
+        for pid, m in sorted(seen.items()):
+            print(f"{pid}\t{m.get('codec', 'B')}\tv{m.get('dictVersion', 1)}\t"
+                  f"{m.get('name', '')}")
+        return 0
+
+    if a.cmd == "codes":
+        if a.action == "list":
+            codes = read_codes()
+            if not codes:
+                print("no stored passwords", file=sys.stderr)
+                return 4
+            # The passwords themselves are NOT printed: a store exists so a
+            # password stops appearing on screens and in shell history.
+            for pid in sorted(codes):
+                print(f"{'(packed)' if pid == '-' else pid}\t{len(codes[pid])} chars")
+            print(f"\n{CODE_STORE}", file=sys.stderr)
+            return 0
+        if a.action == "set":
+            code = resolve_code(a.code, None)
+            if not code:
+                raise ValueError("codes set needs --code (or --code - for stdin)")
+            path = save_code(a.id, code)
+            print(f"stored for {a.id or '(packed)'} in {path}", file=sys.stderr)
+            return 0
+        codes = read_codes()
+        if codes.pop(a.id or "-", None) is None:
+            print(f"nothing stored for {a.id or '(packed)'}", file=sys.stderr)
+            return 4
+        CODE_STORE.parent.mkdir(parents=True, exist_ok=True)
+        fd = os.open(CODE_STORE, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+        with os.fdopen(fd, "w") as fh:
+            json.dump(codes, fh, indent=1)
+        print(f"forgotten: {a.id or '(packed)'}", file=sys.stderr)
+        return 0
+
+    # --------------------------------------------------------- the stages
+    if a.cmd == "base45":
+        if a.decode:
+            _out_bytes(base45_decode(sys.stdin.read().strip()))
+        else:
+            print(base45_encode(_stdin_bytes()))
+        return 0
+
+    if a.cmd == "compress":
+        prof = _profile_from(a)
+        doc = _read_document()
+        if prof is None:
+            body = doc if isinstance(doc, str) else minify(doc)
+            _out_bytes(compress(body.encode(), a.codec))
+            return 0
+        if isinstance(doc, str):
+            raise ValueError("a profile encodes JSON; this input is not JSON")
+        tup = schema_encode(doc, prof.schema) if prof.schema else doc
+        version = prof.config.get("dictVersion", 1)
+        _out_bytes(compress(minify(tup).encode(),
+                            prof.codec, prof.dictionary(version)))
+        return 0
+
+    if a.cmd == "decompress":
+        prof = _profile_from(a)
+        raw = _stdin_bytes()
+        if prof is None:
+            _out_bytes(decompress(raw, a.codec))
+            return 0
+        version = prof.config.get("dictVersion", 1)
+        out = decompress(raw, prof.codec, prof.dictionary(version))
+        packed = json.loads(out)
+        doc = schema_decode(packed, prof.schema) if prof.schema else packed
+        print(json.dumps(doc, indent=2, ensure_ascii=False))
+        return 0
+
+    if a.cmd in ("encrypt", "decrypt"):
+        enc = _enc()
+        prof = _profile_from(a)
+        code = resolve_code(a.code, prof.id if prof else None)
+        if not code:
+            raise ValueError("no password: pass --code, or store one with "
+                             "`hzqr codes set`")
+        salt = a.salt or (new_salt() if a.cmd == "encrypt" else None)
+        if len(salt) != 6:
+            raise ValueError("--salt must be exactly 6 characters")
+        key = enc.derive_code_key(
+            enc.derive_profile_key(code, prof.id if prof else "",
+                                   prof.config.get("dictVersion", 1) if prof else 0),
+            salt)
+        tweak = _tweak_for(a, salt, prof)
+        data = _stdin_bytes()
+        if a.cmd == "encrypt":
+            _out_bytes(enc.seal(key, tweak, data, None))
+            # To stderr, so a pipe carries only the ciphertext: without the
+            # salt the bytes just written can never be decrypted.
+            print(f"salt: {salt}", file=sys.stderr)
+        else:
+            _out_bytes(enc.open_(key, tweak, data, None))
+        return 0
+
+    # ------------------------------------------------------------- QR
+    if a.cmd == "qr":
+        payload = a.payload if a.payload else sys.stdin.read().strip()
+        print(write_qr(payload, a.out, a.ecc, a.size, a.margin), file=sys.stderr)
+        return 0
+
+    if a.cmd == "read":
+        print(read_qr(a.image))
+        return 0
+
+    if a.cmd == "inspect":
+        payload = a.payload or (read_qr(a.image) if a.image else sys.stdin.read().strip())
+        for rad in inspect_payload(payload):
+            print(rad)
+        return 0
+
+    # --------------------------------------------------- encode and decode
+    if a.cmd == "decode":
+        payload = (a.payload if a.payload else
+                   read_qr(a.image) if a.image else sys.stdin.read())
+        prof = _profile_from(a)
+        hint = describe_payload(payload).get("profile")
+        code = resolve_code(a.code, hint or (prof.id if prof else None))
+        out = decode(payload, prof, code=code, base=a.base,
+                     offline=getattr(a, "offline", False))
+        if a.save_code and code:
+            save_code(hint or (prof.id if prof else None), code)
+        print(out if isinstance(out, str)
+              else json.dumps(out, indent=2, ensure_ascii=False))
+        return 0
+
+    # encode
+    prof = _profile_from(a)
+    if not prof and not a.packed:
+        raise ValueError("encode needs --id, --config or --packed")
+    doc = _read_document()
+
+    if a.suite is None:
+        payload = encode(doc, prof, a.codec)
+    elif a.suite == "F":
+        code = resolve_code(a.code, prof.id if prof else None)
+        if not code:
+            raise ValueError(
+                "the fetch-free form has no secret but the password: pass "
+                "--code, or store one with `hzqr codes set`")
+        payload = encode_free(doc, code, prof, a.codec)
+        if a.save_code:
+            save_code(prof.id if prof else None, code)
+    else:
+        code = resolve_code(a.code, prof.id if prof else None)
+        if not code:
+            raise ValueError(f"suite {a.suite} needs a password")
+        text = doc if isinstance(doc, str) else minify(doc)
+        svar = encode_via_server(text, a.suite, code, a.base,
+                                 prof.id if prof else None,
+                                 prof.codec if prof else a.codec, a.one_time)
+        payload = svar["payload"]
+        print(f"key {svar['keyId']} (suite {svar['suite']}) — minted on "
+              f"{a.base}; deleting it makes this code unreadable forever",
+              file=sys.stderr)
+        if a.save_code:
+            save_code(prof.id if prof else None, code)
+
+    print(payload)
+    if a.qr:
+        print(write_qr(payload, a.qr, a.ecc, a.size, a.margin), file=sys.stderr)
+    return 0
 
 
 if __name__ == "__main__":

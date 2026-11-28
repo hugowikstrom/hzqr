@@ -40,8 +40,11 @@ node --test server/combination-matrix.test.mjs
 echo "== node: the stored encrypted payloads open offline, with no server"
 node --test server/payload-vectors.test.mjs
 
-echo "== python: the same stored payloads, same answer, no server"
+echo "== python: the same stored payloads, and that the two encoders agree"
 python3 python/test_payload_vectors.py -q
+
+echo "== the CLI: every stage, and the whole way round through a QR image"
+sh scripts/test-cli.sh
 
 echo "== both: pack, encrypt, unpack — server encodes, Python decodes"
 sh scripts/test-crypto-e2e.sh

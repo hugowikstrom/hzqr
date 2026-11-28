@@ -113,5 +113,64 @@ class PayloadVectors(unittest.TestCase):
                 self.assertTrue(v["payload"].startswith("HZ1:F"))
 
 
+
+
+class EncoderAgreement(unittest.TestCase):
+    """Python must serialise exactly as JavaScript does.
+
+    Found by comparing the two encoders on one document: 273 characters from
+    the server against 268 from Python, differing at the first body
+    character. The cause was json.dumps defaulting to ", " and ": " where
+    JSON.stringify writes neither — 22 bytes on a small FHIR bundle, and
+    worse than the length suggests, because the catalogue's dictionaries
+    were trained on compact JSON and matched the spaced form badly.
+
+    No server is needed to assert the rule itself, so this does not need one.
+    """
+
+    DOC = {"resourceType": "Bundle", "type": "collection",
+           "entry": [{"resource": {"id": "rx-1", "status": "active",
+                                   "values": [1, 2.5, True, None]}}]}
+
+    def test_minify_matches_json_stringify(self):
+        # Exactly what JSON.stringify produces for the same document. Written
+        # out rather than computed, so the test fails if either side drifts.
+        expected = ('{"resourceType":"Bundle","type":"collection","entry":'
+                    '[{"resource":{"id":"rx-1","status":"active",'
+                    '"values":[1,2.5,true,null]}}]}')
+        self.assertEqual(hzqr.minify(self.DOC), expected)
+
+    def test_nothing_on_the_payload_path_serialises_directly(self):
+        # The rule holds only if every serialisation of the DOCUMENT goes
+        # through minify(). json.dumps elsewhere is fine — error messages
+        # quote values with it and the server request body is ordinary JSON
+        # — so this looks for the two shapes that were the bug: feeding
+        # json.dumps straight into the compressor, and binding it as the
+        # body or the transformed tuple.
+        src = (Path(__file__).resolve().parent / "hzqr.py").read_text()
+        bad = []
+        for ln in src.splitlines():
+            t = ln.strip()
+            # indent= means it is being printed for a person to read, which
+            # is the opposite of the payload path.
+            if "indent=" in t:
+                continue
+            if "compress(json.dumps(" in t:
+                bad.append(t)
+            if any(t.startswith(p) for p in ("body =", "text =", "plain =",
+                                             "packed =", "tup =")) \
+                    and "json.dumps(" in t and "minify(" not in t:
+                bad.append(t)
+            if "else json.dumps(" in t:
+                bad.append(t)
+        self.assertEqual(bad, [],
+                         "these serialise the document without minify(): " + str(bad))
+
+    def test_non_ascii_is_not_escaped(self):
+        # ensure_ascii would turn "kväll" into "kv\\u00e4ll", which is longer
+        # and is not what JSON.stringify does.
+        self.assertEqual(hzqr.minify({"t": "kväll"}), '{"t":"kväll"}')
+
+
 if __name__ == "__main__":
     unittest.main()

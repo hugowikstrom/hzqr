@@ -1,0 +1,20 @@
+#!/bin/sh
+# hzqr — the native command line tool.
+#
+# A thin wrapper so `hzqr` works from anywhere, with python/hzqr.py found
+# relative to this script rather than to the caller's working directory.
+# Symlink it onto PATH:
+#
+#     sudo ln -s "$PWD/bin/hzqr" /usr/local/bin/hzqr
+#
+# Nothing to install beyond python3 and, for the brotli codec, the `brotli`
+# command that ships with Ubuntu. `qrencode` is needed only to write a QR
+# image and `zbar-tools` only to read one back; both say so if they are
+# missing rather than failing obscurely.
+#
+# The C++ tool, cpp/hzqr-cli, is faster and has no Python dependency, but
+# it cannot read encrypted codes: its core has no scrypt. Use this one for
+# anything encrypted.
+set -e
+here=$(cd "$(dirname "$(readlink -f "$0")")" && pwd)
+exec python3 "$here/../python/hzqr.py" "$@"
