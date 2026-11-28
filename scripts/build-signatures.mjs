@@ -1,6 +1,6 @@
 // Build matching signatures for the catalogue.
 //
-// Automatic profile selection cannot try all 1000 profiles — that would be
+// Automatic profile selection cannot try every profile — that would be
 // 1000 brotli runs per request. Instead each profile gets a small signature,
 // and at packing time every signature is scored (microseconds) to produce a
 // shortlist that is then measured for real.

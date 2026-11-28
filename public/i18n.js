@@ -10,7 +10,7 @@ const STRINGS = {
     "nav.encode": "Encode", "nav.decode": "Decode", "nav.manage": "Manage",
     "tag.scanner": "scanner", "tag.demo": "demo",
 
-    "head.tagline": "Get far more into a QR code than it should hold. Dictionaries trained per kind of content do the work — a thousand of them ship ready to use.",
+    "head.tagline": "Get far more into a QR code than it should hold. Dictionaries trained per kind of content do the work — 81 measured ones ship ready to use — and encrypting a code with a password costs not one byte.",
     "head.new": "New here?", "head.demo": "Watch the demo",
     "head.phone": "On your phone?", "head.scanner": "Open the scanner",
     "head.how": "How it works:", "head.about": "Read the write-up",
@@ -165,7 +165,7 @@ const STRINGS = {
   sv: {
     "nav.encode": "Koda", "nav.decode": "Avkoda", "nav.manage": "Hantera",
 
-    "head.tagline": "Få in långt mer i en QR-kod än den borde rymma. Ordböcker tränade per innehållstyp gör jobbet — tusen av dem följer med färdiga.",
+    "head.tagline": "Få in långt mer i en QR-kod än den borde rymma. Ordböcker tränade per innehållstyp gör jobbet — 81 uppmätta följer med färdiga — och att kryptera en kod med lösenord kostar inte en byte.",
     "head.new": "Ny här?", "head.demo": "Se demon",
     "head.phone": "På mobilen?", "head.scanner": "Öppna skannern",
     "head.how": "Hur det funkar:", "head.about": "Läs genomgången",

@@ -165,7 +165,7 @@ Det har en andra effekt värd att nämna. Profil-id:t lämnar koden, så den som
 står bredvid med en telefon kan inte längre se att en symbol är en
 förskrivning snarare än en tågbiljett. Kvar syns själva prefixet `HZ1:E`,
 nyckel-id:t och **längden** — och längden avslöjar hur stort dokumentet är och
-hur väl det passade sin ordlista. Den utskrivna symbolens QR-version avslöjar
+hur väl det passade sin ordbok. Den utskrivna symbolens QR-version avslöjar
 lika mycket helt utan skanner. Kroppen går inte att skilja från slumptal;
 kuvertet och längden gör det, och kan inte göras om till det utan att växa.
 
@@ -209,8 +209,8 @@ Två följder till av att växa med noll byte, båda ärliga snarare än olyckli
   läsbarhet.
 
 En gräns som överraskar: hZqr-E1 vägrar payloads under 16 byte, och en profil
-vars ordlista passar ett dokument ovanligt väl kan komprimera det under den
-gränsen. Ordlistan som gör sitt bästa lämnar för lite kvar att kryptera.
+vars ordbok passar ett dokument ovanligt väl kan komprimera det under den
+gränsen. Ordboken som gör sitt bästa lämnar för lite kvar att kryptera.
 
 **Bara profiltypen kräver JSON**, för bara den har ett schema att uppfylla.
 Standard, Packad, Krypterad och Länk tar vad du än ger dem — en iCalendar-fil, en CSV, ett
@@ -225,7 +225,7 @@ Payloadgrammatiken:
 HZ1:P<K>:<Base45>            packad      K: B = brotli, Z = zstd
 HZ1:R<K><ID>[.<V>]:<Base45>  profil      ID = 6 tecken, V = ordboksversion
 HZ1:E<NYCKELID>:<Base45>     krypterad   NYCKELID = 6 tecken; kodek, profil
-                                         och ordlista ligger i nyckelposten
+                                         och ordbok ligger i nyckelposten
 https://värd/r/<id>          länk
 ```
 

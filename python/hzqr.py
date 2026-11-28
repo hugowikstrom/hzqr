@@ -27,7 +27,9 @@ anywhere `brotli` is on PATH. The catalogue uses brotli.
     hzqr.py encode --config profile-<ID>.json < data.json
     hzqr.py encode --packed [--codec B|Z] < data.json
 
-Install the catalogue once with `bundle` (2.8 MB, 1000 profiles) and every
+Install the catalogue once with `bundle` (2.8 MB, 1000 profiles — the
+published bundle is still the older synthetic library, not the 81 measured
+profiles in the hzqr repository) and every
 catalogue payload decodes offline from then on, with no --config needed.
 Anything the bundle does not hold — someone's own profile, or one added after
 the bundle was built — is fetched on demand with `fetch`, or automatically

@@ -170,7 +170,7 @@ function ritaAnalys() {
 }
 
 // Profile choice: automatic, or locked to an id. Automatic lets the server
-// measure a shortlist from the catalogue's thousand profiles and take the
+// measure a shortlist from the catalogue's 81 profiles and take the
 // smallest; locked is for when you know what type the data is and want
 // predictable codes — the same profile id in every printed code, however the
 // content varies.

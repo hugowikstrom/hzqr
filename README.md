@@ -173,11 +173,20 @@ dictionaries and schemas are published on their own at
 code has to stay decodable without an account and without this particular
 server surviving.
 
-| | |
+There are **two** catalogues and the difference matters, because the figures
+below are not the same for both. `catalog/profiles/` in this repository is the
+measured one: 81 profiles, chosen by measurement rather than by naming. The
+published bundle at `hugowikstrom/hzqr-catalog`, which `bundle` downloads, is
+still the **earlier** 1,000-profile synthetic library — 25 families × 8
+subtypes × 5 languages — and has not been replaced yet. Until it is, `bundle`
+installs the old one.
+
+| this repository's catalogue | |
 |---|---|
-| Dictionaries | 8.9 MB total — median 8.3 kB per profile, max 19.5 kB |
-| Whole catalogue | ~12 MB (2.8 MB compressed) |
-| What a decoder actually downloads | one profile, typically **under 20 kB** |
+| Profiles | 81, each measured against held-out documents |
+| Dictionaries | 2.5 MB total — every one at the 32 kB cap |
+| Whole catalogue | 2.9 MB over 163 files |
+| What a decoder actually downloads | one profile, typically **under 35 kB** |
 
 ### Carry the catalogue, download the rest
 
@@ -190,7 +199,8 @@ every catalogue payload decodes offline, with no config file and no network:
 ./cpp/hzqr-cli encode -i E89FHE < data.json   # lock to a profile by id
 ```
 
-That is one 2.8 MB request for 1000 profiles, unpacked to
+That is one 2.8 MB request for the published bundle's 1,000 profiles — the
+older library, not this repository's 81 — unpacked to
 `$XDG_DATA_HOME/hzqr/catalog` (override with `-d`, or point `HZQR_CATALOG` at
 an existing copy). Search order: `$HZQR_CATALOG`, `catalog/profiles` beside the
 binary, `../catalog/profiles`, then the XDG data directory.
