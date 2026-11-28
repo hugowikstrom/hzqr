@@ -28,6 +28,8 @@ import { fileURLToPath } from "node:url";
 import { base45Encode, base45Decode, looksLikeBase45 } from "./base45.mjs";
 import { compress, decompress, CODECS } from "./codec.mjs";
 import { measureData, measureText, measureOptions } from "./analysis.mjs";
+import { createInvite, redeemInvite, readInvite, hasAccess, grantCookie, inviteOnly,
+         alwaysOpen, listInvites } from "./invite.mjs";
 import { shortlist, catalogProfileCount, v2DictPath, v2Bundle, v2Shortlist,
          readV2Profile, v2ProfileCount, listV2Profiles } from "./catalog.mjs";
 import {
@@ -39,6 +41,48 @@ import {
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const PUBLIC_DIR = path.join(ROOT, "public");
+// Two small self-contained pages. No stylesheet dependency: the gate must
+// render even when /style.css is the thing being gated.
+const gatePage = (title, body) => `<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${title} — hZqr</title>
+<style>
+ :root { color-scheme: light dark }
+ body { margin:0; min-height:100vh; display:grid; place-items:center;
+        font:16px/1.6 system-ui,sans-serif; padding:24px }
+ main { max-width:34rem }
+ h1 { font-size:1.4rem; margin:0 0 .6em }
+ .hz { color:#1668c1; font-weight:700 }
+ p { margin:0 0 1em; color:#444 }
+ @media (prefers-color-scheme: dark) { p { color:#bbb } body { background:#111; color:#eee } }
+ code { background:#8882; padding:.1em .35em; border-radius:3px }
+</style></head><body><main>
+<h1><span class="hz">hZ</span>qr — ${title}</h1>
+${body}
+</main></body></html>
+`;
+
+const invitePage = (token, left) => gatePage("you have been invited", `
+<p>This link grants <strong>this browser</strong> access to hZqr and keeps it
+for a year. It does not ask for an account and collects no details about you.</p>
+<p>${left} of the link's uses ${left === 1 ? "remains" : "remain"}. Opening this
+page spends none of them — only the button does.</p>
+<form method="POST" action="/i/${token}">
+<button type="submit" style="font:inherit;padding:.6em 1.2em;border:0;border-radius:6px;background:#1668c1;color:#fff;cursor:pointer">Accept the invitation</button>
+</form>`);
+
+const inviteNeededPage = () => gatePage("invitation needed", `
+<p>This instance is open by invitation. An invite link grants access to the
+browser it is opened in, and keeps it for a year.</p>
+<p>If someone sent you a link of the form <code>/i/…</code>, open that link
+rather than this page.</p>`);
+
+const inviteSpentPage = () => gatePage("that link is used up", `
+<p>That invite link has been used as many times as it was issued for, or it
+never existed. Nothing is wrong with your browser.</p>
+<p>Ask whoever sent it for a fresh one.</p>`);
+
 const PORT = Number(process.env.HZQR_PORT || 8221);
 const HOST = process.env.HZQR_VARD || "0.0.0.0";
 const FRAGMENT_BASE = "HTTPS://HZQR.NATTVIKEN.COM/D#";
@@ -404,6 +448,53 @@ const server = http.createServer(async (req, res) => {
     const url = new URL(req.url, "http://x");
     const vag = url.pathname;
 
+    // The invite link. It must come before the gate below, or the gate would
+    // block the only way through it.
+    //
+    // A USE IS SPENT ONLY ON POST, never on GET or HEAD. Mail clients and chat
+    // apps fetch links to build previews -- Outlook, Slack and WhatsApp all do
+    // -- so redeeming on GET means a five-use invite can be empty before the
+    // person it was sent to ever clicks. Found by spending one with a single
+    // HEAD request while testing. So GET shows a page with a button, and only
+    // the button redeems.
+    let inb;
+    if ((inb = vag.match(/^\/i\/([A-Za-z0-9_-]{16,64})$/))) {
+      const token = inb[1];
+      if (req.method === "GET" || req.method === "HEAD") {
+        const inv = readInvite(token);
+        const left = inv ? inv.uses - inv.redeemed.length : 0;
+        res.writeHead(left > 0 ? 200 : 410, {
+          "Content-Type": "text/html; charset=utf-8",
+          "Cache-Control": "no-store",
+          // A preview fetch must not look like an acceptance to a crawler either.
+          "X-Robots-Tag": "noindex, nofollow",
+        });
+        return res.end(left > 0 ? invitePage(token, left) : inviteSpentPage());
+      }
+      if (req.method === "POST") {
+        const cookie = redeemInvite(token);
+        if (!cookie) {
+          res.writeHead(410, { "Content-Type": "text/html; charset=utf-8" });
+          return res.end(inviteSpentPage());
+        }
+        res.writeHead(303, {
+          "Set-Cookie": grantCookie(cookie, url.protocol === "https:" ||
+            req.headers["x-forwarded-proto"] === "https"),
+          "Location": "/",
+          "Cache-Control": "no-store",
+        });
+        return res.end();
+      }
+    }
+
+    // The gate. Off unless HZQR_INVITE_ONLY is set, because turning a running
+    // public site invite-only locks out everyone already using it.
+    if (inviteOnly() && !alwaysOpen(vag) && !hasAccess(req)) {
+      res.writeHead(403, { "Content-Type": "text/html; charset=utf-8",
+                           "Cache-Control": "no-store" });
+      return res.end(inviteNeededPage());
+    }
+
     if (req.method === "POST") {
       if (vag === "/api/analyze") return await apiAnalyze(req, res);
       if (vag === "/api/encode") return await apiEncode(req, res);
@@ -526,6 +617,7 @@ const server = http.createServer(async (req, res) => {
       if (fil.toLowerCase() === "/results") fil = "/results.html";
       if (fil.toLowerCase() === "/report") fil = "/report.html";
       if (fil.toLowerCase() === "/paper") fil = "/paper.html";
+      if (fil.toLowerCase() === "/invitation") fil = "/invitation.html";
       if (!/^\/[a-z0-9._-]+$/i.test(fil)) { res.writeHead(404); return res.end("not found"); }
       try {
         const data = readFileSync(path.join(PUBLIC_DIR, fil));

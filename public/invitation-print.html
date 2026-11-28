@@ -1,0 +1,87 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><title>hZqr — dictionary-selected compression for single-symbol QR codes</title><style>
+@page { size: A4; margin: 20mm 18mm 18mm; }
+:root{ --blue:#1557d0; --ink:#111318; --body:#23262d; --muted:#5d6472; --line:#d8dce3; --panel:#f6f7f9; }
+*{box-sizing:border-box}
+body{ background:#fff; color:var(--body); margin:0 auto; max-width:17cm;
+  font:10.5pt/1.55 "Charter","Georgia","Times New Roman",serif; }
+h1{ font-size:19pt; line-height:1.2; color:var(--ink); margin:0 0 .3em; letter-spacing:-.01em;
+  font-family:ui-sans-serif,system-ui,"Segoe UI",Helvetica,sans-serif; font-weight:700 }
+h2{ font-size:13pt; color:var(--ink); margin:1.9em 0 .5em; padding-bottom:.25em;
+  border-bottom:1px solid var(--line); font-family:ui-sans-serif,system-ui,sans-serif;
+  break-after:avoid }
+h3{ font-size:11pt; color:var(--ink); margin:1.4em 0 .35em;
+  font-family:ui-sans-serif,system-ui,sans-serif; break-after:avoid }
+p{ margin:.55em 0; text-align:justify; hyphens:auto }
+strong{ color:var(--ink) }
+a{ color:var(--blue); text-decoration:none }
+hr{ border:0; border-top:1px solid var(--line); margin:1.6em 0 }
+ul,ol{ padding-left:1.3em; margin:.5em 0 }
+li{ margin:.22em 0 }
+code{ font:9pt ui-monospace,SFMono-Regular,Menlo,monospace; background:var(--panel);
+  border:1px solid var(--line); border-radius:3px; padding:.04em .3em }
+pre{ background:var(--panel); border:1px solid var(--line); border-radius:5px;
+  padding:.7em .9em; overflow-x:auto; break-inside:avoid }
+pre code{ background:none; border:0; padding:0; font-size:8.6pt }
+.scroll{ overflow-x:auto; break-inside:avoid; margin:1em 0 }
+table{ border-collapse:collapse; width:100%; font-size:9.3pt;
+  font-family:ui-sans-serif,system-ui,sans-serif }
+th,td{ padding:.33em .55em; border-bottom:1px solid var(--line) }
+thead th{ color:var(--muted); font-size:8.2pt; font-weight:600; text-transform:uppercase;
+  letter-spacing:.04em; border-bottom:1.3px solid #a9b0bd }
+sup{ font-size:.75em }
+</style></head><body>
+<h1>What hZqr does, and what it cannot do</h1>
+<p><em>A brief for anyone considering whether this is useful to them — written for people working with FHIR and printed clinical artefacts, but the arithmetic is the same for tickets, configurations and telemetry.</em></p>
+<hr>
+<h2>The result, first</h2>
+<p>A QR code holds at most 2,953 bytes. Two designs are in production for putting structured health data through one — the EU Digital COVID Certificate (HC1) and SMART Health Cards — and <strong>both compress without a dictionary</strong>, which leaves a factor of two to three on the table.</p>
+<p>Measured on 136 documents none of the dictionaries had seen, across seven payload families:</p>
+<div class="scroll"><table><thead><tr><th style="text-align:left">design</th><th style="text-align:right">median QR characters</th><th style="text-align:right">fits in one code</th></tr></thead><tbody>
+<tr><td style="text-align:left">SMART Health Cards</td><td style="text-align:right">2,541</td><td style="text-align:right">126 of 136</td></tr>
+<tr><td style="text-align:left">EU covid certificate (HC1)</td><td style="text-align:right">1,450</td><td style="text-align:right">128 of 136</td></tr>
+<tr><td style="text-align:left"><strong>hZqr</strong></td><td style="text-align:right"><strong>746</strong></td><td style="text-align:right"><strong>132 of 136</strong></td></tr>
+</tbody></table></div>
+<p>On FHIR JSON that is <strong>QR version 9 where both deployed designs reach version 22</strong> — 36 modules a side against 105. That is the difference between a code that scans off a sheet of paper at arm&#x27;s length and one that does not. Uncompressed, 58 % of those documents do not fit in a QR code at all.</p>
+<h2>Why it works, in one paragraph</h2>
+<p>Not a better compressor. The two ends <strong>share a dictionary</strong> trained on documents of that kind, so the parts every document of that kind has in common never travel. Four layers were measured by crossing them rather than one at a time, and the ranking is lopsided: the dictionary is worth 67.5 %, the structure transform 18.3 % on top of it, the alphabet 3.0 %, the codec itself 1.0 %. The dictionary is worth more than the other three together, and everything else is rounding.</p>
+<p>They also do not add up. The better a structure layer performs on its own, the more of its work the dictionary has already done — an elaborate typed encoding beat simply omitting the field names by ten points without a dictionary and <em>lost</em> to it by four points with one. With a dictionary present, the simplest structure layer wins. That finding removed a whole subsystem from the design.</p>
+<h2>What it cannot do, which matters more for clinical use</h2>
+<p>Encryption is free here. <strong>Proof of authorship is not.</strong></p>
+<p>A payload can be encrypted without growing by a single byte — that took a length-preserving construction rather than anything conventional, since RSA&#x27;s ciphertext is the size of the key whatever goes in. So the content can be made unreadable to whoever photographs the symbol.</p>
+<p>But <strong>anyone holding the key can also produce a code that decodes perfectly</strong>, so a pharmacy cannot distinguish a forgery from a genuine prescription. Encryption answers <em>who may read this</em>. A signature answers <em>who wrote this</em>, and a signature is incompressible evidence that has to be transmitted:</p>
+<div class="scroll"><table><thead><tr><th style="text-align:left"></th><th style="text-align:right">cost</th><th style="text-align:right">largest document a QR code still holds</th></tr></thead><tbody>
+<tr><td style="text-align:left">no signature</td><td style="text-align:right">0 B</td><td style="text-align:right">2,929 B</td></tr>
+<tr><td style="text-align:left">signature only, no encryption</td><td style="text-align:right">+260 B</td><td style="text-align:right">2,669 B</td></tr>
+<tr><td style="text-align:left">encryption and signature, RSA-2048</td><td style="text-align:right">+544 B</td><td style="text-align:right">2,385 B</td></tr>
+</tbody></table></div>
+<p>RSA is a requirement in that last row rather than a preference, because RSA is what SITHS cards and eIDAS qualified certificates can verify against. Ed25519 would save 192 bytes and verify against nothing already deployed.</p>
+<p><strong>If printed clinical artefacts are the goal, this is the decision to make first, and it is a policy question rather than a technical one.</strong> Size and authenticity pull in opposite directions, and no amount of engineering removes the conflict.</p>
+<h2>On the hexadecimal-first proposal</h2>
+<p>It was tested on 2,560 documents. <strong>All 2,560 grew.</strong> The reason is structural rather than marginal: hex doubles the character count, and a QR code&#x27;s alphanumeric mode charges 5.5 bits per character regardless of how few distinct characters are used. The hoped-for gain — landing in a narrower alphabet — does not exist in this channel, because the encoding does not charge for the alphabet&#x27;s width.</p>
+<p>The idea <em>behind</em> the proposal was right, and it turned out to be the most important part of the whole system. Replacing recurring content with short references to a table is exactly what a compression dictionary does — at the byte level rather than the character level. So the proposal identified the right mechanism and the wrong layer to put it in, and the right layer is worth 67.5 %.</p>
+<h2>Why these numbers should be believed, and where to check</h2>
+<p>Four of our own published figures were wrong, and each is recorded with the size of its correction:</p>
+<div class="scroll"><table><thead><tr><th style="text-align:left">claim</th><th style="text-align:right">was</th><th style="text-align:right">is</th><th style="text-align:left">what was wrong</th></tr></thead><tbody>
+<tr><td style="text-align:left">the structure layer</td><td style="text-align:right">35 %</td><td style="text-align:right"><strong>8.3 %</strong></td><td style="text-align:left">measured against no dictionary, then with a proxy that never sent the shape a real decoder must</td></tr>
+<tr><td style="text-align:left">overall saving</td><td style="text-align:right">31.0 %</td><td style="text-align:right"><strong>24.8 %</strong></td><td style="text-align:left">the corpus was never deduplicated — 92 byte-identical documents</td></tr>
+<tr><td style="text-align:left">bicycle-share feeds</td><td style="text-align:right">90.7 %</td><td style="text-align:right"><strong>8.3 %</strong></td><td style="text-align:left">the same leakage; weather data became unmeasurable at all</td></tr>
+<tr><td style="text-align:left">a summary row</td><td style="text-align:right">6.7 %</td><td style="text-align:right"><strong>no source</strong></td><td style="text-align:left">a figure that appeared only in summary tables and in no experiment</td></tr>
+</tbody></table></div>
+<p>Everything is measured on held-out documents, with the set that chose what to ship kept apart from the set that scores it. Every experiment is written up with a section headed <em>what this does not show</em>, because that section is usually where the useful part is.</p>
+<p>The honest limit on all of it: seven payload families are seven payload families. The figures are as sound as we know how to make them and they are not a promise about your data.</p>
+<h2>What would actually settle it</h2>
+<p>Run it against your own payloads. The dictionaries that exist now are trained on FHIR R4 but not on your document types, and the dictionary is the factor that dominates everything else — so the measurement that matters is the one nobody has done yet, and it is not a long job.</p>
+<p>Two concrete offers:</p>
+<ol>
+<li><strong>A measurement on your documents</strong>, reported the same way as everything above, including whatever it fails to improve.</li>
+<li><strong>A dictionary trained for your document types</strong>, which is where the 67.5 % comes from and the one thing a generic compressor cannot borrow.</li>
+</ol>
+<h2>Read further</h2>
+<ul>
+<li><a href="/report">The working report</a> — what was measured, what is broken, what comes next</li>
+<li><a href="/paper">The paper</a> — the argued version, with threats to validity</li>
+<li><a href="/results">What we measured</a> — the head-to-head comparison</li>
+<li><a href="/about">What it is</a> — the plain description, in English and Swedish</li>
+</ul>
+<p>The hexadecimal test is experiment E01 if you want it in detail.</p>
+</body></html>
