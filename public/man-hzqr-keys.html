@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hzqr-keys(1) — hZqr manual</title>
+<style>
+:root { color-scheme: light dark }
+body { margin: 0 auto; max-width: 84ch; padding: 20px; font: 15px/1.45 ui-monospace, Menlo, Consolas, monospace }
+nav { font-family: system-ui, sans-serif; margin-bottom: 1em }
+nav a { margin-right: 1em }
+pre { white-space: pre-wrap; word-break: break-word; margin: 0 }
+u { text-decoration: none; font-style: italic }
+</style></head><body>
+<nav><a href="/about">hZqr</a><a href="/man-hzqr.html">hzqr(1)</a><a href="/man-hzqr-cli.html">hzqr-cli(1)</a><a href="/man-hzqr-keys.html">hzqr-keys(1)</a><a href="/man-hzqr-invite.html">hzqr-invite(1)</a></nav>
+<pre><u>HZQR-KEYS</u>(1)                     User Commands                     <u>HZQR-KEYS</u>(1)
+
+<b>NAME</b>
+       hzqr-keys - inspect and revoke the key records behind encrypted codes
+
+<b>SYNOPSIS</b>
+       <b>hzqr-keys</b> <b>list</b> [<b>--json</b>]
+       <b>hzqr-keys</b> <b>show</b> <u>KEYID</u> [<b>--json</b>]
+       <b>hzqr-keys</b> <b>revoke</b> <u>KEYID</u>
+
+<b>DESCRIPTION</b>
+       An  encrypted  payload,  <u>HZ1:E&lt;KEYID&gt;:</u>, carries one six-character key id
+       and nothing else. Everything the decoder needs besides  the  password  —
+       the  codec,  the profile, the dictionary version, the suite, and the key
+       material itself — lives in a record under <u>data/nycklar</u>.  This tool reads
+       those records and deletes them.
+
+   <b>Encryption</b> <b>is</b> <b>not</b> <b>part</b> <b>of</b> <b>a</b> <b>profile</b>
+       A profile is public, shared and immutable; a key belongs to one code, is
+       secret, and can be withdrawn. Fusing them would  mean  either  a  secret
+       published  to  everyone or a profile nobody else could use. The coupling
+       runs one way only: a profile may carry <u>meta.encryption.required</u> and  the
+       encoder then refuses to produce a readable code for it.
+
+   <b>The</b> <b>password</b> <b>is</b> <b>the</b> <b>secret,</b> <b>not</b> <b>the</b> <b>record</b>
+       A  single key record is served publicly at <u>/api/keys/&lt;KEYID&gt;</u>, and it has
+       to be — a decoder that cannot resolve it cannot decode at all.   So  the
+       key material and, for suite P, the pad go out to whoever asks. What does
+       not  is  the  password,  which the server never holds and cannot supply.
+       Encryption without a password is obfuscation plus revocability, which is
+       why the encoder refuses it.
+
+       There is deliberately no listing over HTTP. One record must be public; a
+       list of them would disclose how many encrypted codes  a  deployment  has
+       issued  and  against  which  profiles,  which is an operator&#x27;s business.
+       Hence this tool.
+
+   <b>The</b> <b>three</b> <b>suites</b> <b>differ</b> <b>in</b> <b>what</b> <b>can</b> <b>be</b> <b>taken</b> <b>back</b>
+       <b>L</b>      Password only. The record holds no secret at all —  its  <u>material</u>
+              is  public and exists to salt scrypt per code — so a stolen store
+              reveals nothing, and nothing can be revoked either.
+
+       <b>K</b>      Password plus 32 secret bytes.  <b>revoke</b> ends every code under  the
+              key, permanently. That is what K buys over L.
+
+       <b>P</b>      Password  plus a one-time pad as long as that one payload. Uncon‐
+              ditional secrecy against anyone who never obtains  the  pad,  and
+              with <u>oneTime</u> the pad is destroyed on first delivery.
+
+<b>COMMANDS</b>
+       <b>list</b>   One key per line, tab-separated: id, suite, whether a password is
+              required,  reads,  profile,  creation  time,  note.  Suitable for
+              <b>cut</b>(1) and <b>awk</b>(1).
+
+       <b>show</b> <u>KEYID</u>
+              The record, without the key material and without the pad.  Revok‐
+              ing  does  not need them, and a secret printed to a terminal ends
+              up in a scrollback buffer.  Exits 4 if there is no such key.
+
+       <b>revoke</b> <u>KEYID</u>
+              Delete the record. The printed code becomes unreadable to  every‐
+              one, including whoever knows the password.
+
+<b>EXIT</b> <b>STATUS</b>
+       <b>0</b>      Done.
+
+       <b>1</b>      Failed.
+
+       <b>2</b>      Wrong usage.
+
+       <b>4</b>      No such key.
+
+<b>FILES</b>
+       <u>data/nycklar/KEYID.json</u>
+              One  file  per  key:  suite,  material,  pad, envelope and a read
+              counter. Nothing about the content is stored — no  plaintext,  no
+              hash  of it, and no length beyond what a suite P pad&#x27;s own length
+              unavoidably reveals.
+
+<b>EXAMPLES</b>
+       Revoke every one-time key whose pad has already been spent, since it can
+       never be read again anyway:
+
+              hzqr-keys list --json \
+                | jq -r &#x27;.[] | select(.padSpent) | .id&#x27; \
+                | while read -r id; do hzqr-keys revoke &quot;$id&quot;; done
+
+       Report keys that have never been read, a week after they were made:
+
+              hzqr-keys list --json \
+                | jq -r --arg d &quot;$(date -d &#x27;7 days ago&#x27; -Is)&quot; \
+                    &#x27;.[] | select(.reads == 0 and .created &lt; $d) | &quot;unread: \(.id) \(.note)&quot;&#x27;
+
+<b>CAVEATS</b>
+       <b>Revocation</b> <b>cannot</b> <b>be</b> <b>undone</b> <b>and</b> <b>neither</b> <b>can</b>  <b>a</b>  <b>forgotten</b>  <b>password.</b>   A
+       printed  code whose key is gone is a piece of paper, and so is one whose
+       password is gone. Rotation does not exist for an  already-printed  code,
+       because the key <u>is</u> its readability.
+
+       <b>Suite</b>  <b>L</b>  <b>cannot</b> <b>be</b> <b>revoked.</b>  There is nothing here to delete that would
+       matter: the record holds no secret. Deleting it only makes the code  un‐
+       decodable for want of the envelope, which is recoverable if the envelope
+       is known, unlike K and P.
+
+       <b>A</b>  <b>one-time</b>  <b>pad</b>  <b>is</b> <b>spent</b> <b>by</b> <b>the</b> <b>fetch,</b> <b>not</b> <b>by</b> <b>a</b> <b>successful</b> <b>read,</b> <b>for</b> <b>a</b>
+       <b>remote</b> <b>decoder.</b>  The server cannot know whether  a  read  that  happened
+       elsewhere  worked.  The site&#x27;s own decoder decrypts first and spends the
+       pad only once the content has come out, so  a  mistyped  password  costs
+       nothing there.
+
+<b>SEE</b> <b>ALSO</b>
+       <a href="/man-hzqr.html"><b>hzqr</b>(1)</a>, <a href="/man-hzqr-invite.html"><b>hzqr-invite</b>(1)</a>
+
+       The  cipher,  and the reasoning for every choice in it, is in the header
+       comment of <u>server/encrypt.mjs</u>; the record format and the suites  are  in
+       <u>server/keys.mjs</u>.
+
+hZqr                             November 2026                     <u>HZQR-KEYS</u>(1)
+</pre></body></html>

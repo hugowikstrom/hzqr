@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hzqr(1) — hZqr manual</title>
+<style>
+:root { color-scheme: light dark }
+body { margin: 0 auto; max-width: 84ch; padding: 20px; font: 15px/1.45 ui-monospace, Menlo, Consolas, monospace }
+nav { font-family: system-ui, sans-serif; margin-bottom: 1em }
+nav a { margin-right: 1em }
+pre { white-space: pre-wrap; word-break: break-word; margin: 0 }
+u { text-decoration: none; font-style: italic }
+</style></head><body>
+<nav><a href="/about">hZqr</a><a href="/man-hzqr.html">hzqr(1)</a><a href="/man-hzqr-cli.html">hzqr-cli(1)</a><a href="/man-hzqr-keys.html">hzqr-keys(1)</a><a href="/man-hzqr-invite.html">hzqr-invite(1)</a></nav>
+<pre><u>HZQR</u>(1)                          User Commands                          <u>HZQR</u>(1)
+
+<b>NAME</b>
+       hzqr  - pack a document into a single QR code, encrypt it, and unpack it
+       again
+
+<b>SYNOPSIS</b>
+       <b>hzqr</b> <b>encode</b> [<b>--id</b> <u>ID</u> | <b>--config</b> <u>FILE</u> | <b>--packed</b>] [<b>--codec</b> <u>B</u>|<u>Z</u>]  [<b>--suite</b>
+       <u>F</u>|<u>L</u>|<u>K</u>|<u>P</u>] [<b>--code</b> <u>PASSWORD</u>] [<b>--qr</b> <u>FILE</u>]
+       <b>hzqr</b>  <b>decode</b>  [<b>--payload</b>  <u>TEXT</u> |  <b>--image</b> <u>FILE</u>] [<b>--code</b> <u>PASSWORD</u>] [<b>--of‐</b>
+       <b>fline</b>]
+       <b>hzqr</b> <b>inspect</b> [<b>--payload</b> <u>TEXT</u> | <b>--image</b> <u>FILE</u>]
+       <b>hzqr</b> <u>compress</u>|<u>decompress</u> [<b>--id</b> <u>ID</u>] [<b>--codec</b> <u>B</u>|<u>Z</u>]
+       <b>hzqr</b> <u>encrypt</u>|<u>decrypt</u> [<b>--id</b> <u>ID</u>] <b>--code</b> <u>PASSWORD</u> [<b>--salt</b> <u>SALT</u>]
+       <b>hzqr</b> <b>base45</b> [<b>--decode</b>]
+       <b>hzqr</b> <b>qr</b> <b>--out</b> <u>FILE</u> [<b>--payload</b> <u>TEXT</u>] [<b>--ecc</b> <u>L</u>|<u>M</u>|<u>Q</u>|<u>H</u>] [<b>--size</b> <u>N</u>] [<b>--margin</b>
+       <u>N</u>]
+       <b>hzqr</b> <b>read</b> <b>--image</b> <u>FILE</u>
+       <b>hzqr</b> <b>codes</b> <u>list</u>|<u>set</u>|<u>forget</u> [<b>--id</b> <u>ID</u>]
+       <b>hzqr</b> <b>bundle</b> [<b>--dir</b> <u>DIR</u>] | <b>hzqr</b> <b>fetch</b> <b>--id</b> <u>ID</u> | <b>hzqr</b> <b>profiles</b>
+
+<b>DESCRIPTION</b>
+       A QR code holds at most 2953 bytes in binary mode and 4296 characters in
+       alphanumeric mode. Ordinary compression gets a structured document  part
+       of  the way; this tool gets further because both ends share a <u>dictionary</u>
+       trained on documents of that kind, so the parts every document  of  that
+       kind  has in common never travel. It can also encrypt the result without
+       making it one byte longer.
+
+       <b>encode</b> reads a document on standard input and writes one payload  string
+       on  standard  output; <b>decode</b> does the reverse. Both are filters and hold
+       no state, so they compose:
+
+              hzqr encode --id 42PPK3 &lt; patient.json | qrencode -o code.png
+              hzqr decode --image code.png &gt; patient.json
+
+       Input that parses as a JSON object or array is minified before  packing,
+       which  costs nothing. Anything else — an iCalendar file, a CSV, a vCard,
+       a log, running prose — is packed exactly as  written,  because  in  such
+       content  every  byte is content. A text payload decodes back to the text
+       it was.
+
+   <b>Every</b> <b>stage</b> <b>is</b> <b>also</b> <b>its</b> <b>own</b> <b>command</b>
+       The pipeline is worth seeing, so each step can be run alone. These  read
+       and write raw bytes, so they compose with the rest of the shell:
+
+              hzqr compress --id R5ZTD5 &lt; doc.json \
+                | hzqr encrypt --id R5ZTD5 --code HEMLIGT --salt ABC234 \
+                | hzqr base45
+
+       That  produces  exactly  the body <b>encode</b> would, and each pipe shows what
+       the step cost. Measured on a small FHIR bundle:  170  bytes  compressed,
+       170  bytes encrypted — the cipher is length-preserving — and 255 charac‐
+       ters once in the QR alphabet.
+
+       <b>encrypt</b> prints the salt it generated to standard error, not to  standard
+       output,  so  a  pipe  carries only ciphertext. Keep it: without the salt
+       those bytes can never be decrypted.
+
+<b>ENCRYPTION</b>
+       Two forms, with opposite trades. Both leave the body exactly as long  as
+       it was in the clear; only the header differs.
+
+       <b>--suite</b> <b>F</b>
+              <b>Fetch-free.</b>  The codec, the profile and a per-code salt travel in
+              the  header,  so  the reader needs the paper and the password and
+              nothing else — no server, no key record, offline, for as long  as
+              the  paper  lasts. Six characters of header against a packed code
+              and seven against a profile code. Produced entirely locally: this
+              is the only encrypted form <b>hzqr</b> can make without a network.
+
+       <b>--suite</b> <b>L</b>|<b>K</b>|<b>P</b>
+              <b>Key</b> <b>record</b> <b>on</b> <b>the</b> <b>server.</b>  The codec and the profile move into  a
+              record  the  decoder  fetches,  so  the  header  is one character
+              <u>shorter</u> than a readable profile code and  nothing  on  the  paper
+              says  what  kind  of document it is. In exchange every read needs
+              the server.  <b>K</b> can be revoked by deleting the record;  <b>P</b>  adds  a
+              one-time  matrix that is destroyed on first delivery. Minting the
+              record is a server action, so these go to <b>--base</b>.
+
+   <b>The</b> <b>password</b> <b>belongs</b> <b>to</b> <b>the</b> <b>profile</b>
+       One password opens every code packed against a profile, which is  why  a
+       reader  is  given  it once rather than per code. The memory-hard half of
+       the key derivation is salted by the profile and can therefore be cached,
+       so the second and later codes of a profile cost one HMAC  instead  of  a
+       further 150-400 ms.
+
+       <b>hzqr</b>  <b>codes</b>  <b>set</b> <b>--id</b> <u>ID</u> stores one in <u>$XDG</u><b>_</b><u>CONFIG</u><b>_</b><u>HOME/hzqr/codes.json</u>,
+       mode 0600, and every command then finds it without <b>--code</b>.   <b>codes</b>  <b>list</b>
+       prints  which  profiles  have  a  password and how long it is, never the
+       password.
+
+<b>COMMANDS</b>
+       <b>encode</b> Pack standard input. Requires one of <b>--id</b>, <b>--config</b> or  <b>--packed</b>.
+              With <b>--suite</b> it encrypts as well.
+
+       <b>decode</b> Unpack  a payload from <b>--payload</b>, from <b>--image</b> (a QR picture), or
+              from standard input.
+
+       <b>inspect</b>
+              Everything the payload says about  itself  without  decoding  it:
+              kind,   codec,  profile,  dictionary  version,  header  and  body
+              lengths, whether it needs the server, whether it needs a password
+              — and, for an encrypted code, <u>what</u> <u>an</u> <u>onlooker</u>  <u>can</u>  <u>see</u>  <u>anyway.</u>
+              That  last  line  is  the  point:  the length always shows, and a
+              fetch-free code shows its profile too.
+
+       <b>compress</b>/<b>decompress</b>
+              One stage. With <b>--id</b> the profile&#x27;s dictionary is used,  which  is
+              where nearly all of the saving comes from.
+
+       <b>encrypt</b>/<b>decrypt</b>
+              One  stage, hZqr-E1.  <b>decrypt</b> needs the <b>--salt</b> from the payload&#x27;s
+              header.
+
+       <b>base45</b> Bytes to the QR alphabet, or back with <b>--decode</b>.
+
+       <b>qr</b>     Write the payload as a QR image — .png, .svg or .eps by the  file
+              extension.
+
+       <b>read</b>   Read a payload back out of a QR image.
+
+       <b>codes</b>  The per-profile password store.
+
+       <b>bundle</b> Install  the whole catalogue locally, about 0.6 MB compressed, so
+              every catalogue payload decodes offline.
+
+       <b>fetch</b>  Download one profile and its dictionaries.
+
+       <b>profiles</b>
+              List what is installed: id, codec, dictionary version, name.
+
+<b>OPTIONS</b>
+       <b>--id</b> <u>ID</u>
+              Lock to this profile from the locally installed catalogue.
+
+       <b>--config</b> <u>FILE</u>
+              Use a profile configuration file, as written by <b>fetch</b>.
+
+       <b>--packed</b>
+              Self-contained: compress with no dictionary and no  profile.  The
+              payload is larger but decodes anywhere.
+
+       <b>--codec</b> <u>B|Z</u>
+              <b>B</b>  for  brotli, the default, or <b>Z</b> for zstd. Brotli measures 1.0 %
+              better than zlib and 6.9 % better than zstd  on  the  catalogue&#x27;s
+              corpus — far less than folklore suggests, so zstd is a reasonable
+              choice where its decoder is already present.
+
+       <b>--code</b> <u>PASSWORD</u>
+              The password.  <b>-</b> reads it from standard input, which keeps it out
+              of <b>ps</b>(1) and the shell history. Omitted, the store is consulted.
+
+       <b>--save-code</b>
+              Remember the password for this profile after it works.
+
+       <b>--ecc</b> <u>L|M|Q|H</u>
+              Error  correction:  7, 15, 25 or 30 % recoverable. Higher means a
+              denser code for the same content.
+
+       <b>--size</b> <u>N</u>
+              Pixels per module, default 4. A version 40 code  is  177  modules
+              across, so at the default it is 708 px — too coarse to scan reli‐
+              ably off paper. Raise it for print.
+
+       <b>--margin</b> <u>N</u>
+              Quiet  zone  in modules, default 4. The standard requires 4; less
+              and some scanners refuse the code.
+
+       <b>--base</b> <u>URL</u>
+              The hzqr server, for key records and for suites <b>L</b>/<b>K</b>/<b>P</b>.   Not  the
+              catalogue — <b>fetch</b> <b>--base</b> means that one.
+
+       <b>--offline</b>
+              Never  touch  the  network. A profile that is not installed is an
+              error rather than a download. A fetch-free encrypted code is  un‐
+              affected, because it never needed the network.
+
+<b>EXIT</b> <b>STATUS</b>
+       <b>0</b>      Done.
+
+       <b>1</b>      Failed. The reason is on standard error, prefixed <b>hzqr:</b>.
+
+       <b>4</b>      Nothing  to  show  —  no profiles installed, no stored passwords,
+              nothing to forget.
+
+<b>FILES</b>
+       <u>$XDG</u><b>_</b><u>CONFIG</u><b>_</b><u>HOME/hzqr/codes.json</u>
+              One password per profile, mode 0600. Falls back to <u>~/.config</u>.
+
+       <u>$XDG</u><b>_</b><u>DATA</u><b>_</b><u>HOME/hzqr/catalog/profiles/</u>
+              Where <b>bundle</b> installs, falling back to <u>~/.local/share</u>.
+
+       <u>./catalog/profiles/</u>
+              The catalogue shipped with the repository, if run from it.
+
+<b>ENVIRONMENT</b>
+       <b>HZQR_CATALOG</b>
+              A catalogue directory to search before the others.
+
+       <b>XDG_DATA_HOME</b>
+              Base directory for the installed catalogue.
+
+       <b>XDG_CONFIG_HOME</b>
+              Base directory for the password store.
+
+<b>EXAMPLES</b>
+       Pack a FHIR resource and check that it round-trips before printing  any‐
+       thing:
+
+              p=$(hzqr encode --id 42PPK3 &lt; bundle.json) || exit 1
+              hzqr decode --payload &quot;$p&quot; --id 42PPK3 --offline &gt; back.json
+              cmp -s &lt;(jq -S . bundle.json) &lt;(jq -S . back.json) || {
+                  echo &quot;does not round-trip&quot; &gt;&amp;2; exit 1
+              }
+              echo &quot;${#p} characters&quot;
+
+       An  encrypted  prescription that needs no server, printed at a size that
+       actually scans off paper:
+
+              hzqr codes set --id R5ZTD5 --code -   # typed, not in the history
+              hzqr encode --id R5ZTD5 --suite F --qr rx.png --size 8 --ecc M &lt; rx.json
+
+       Read one back from a photograph, and see what it was before trusting it:
+
+              hzqr inspect --image scan.png
+              hzqr decode  --image scan.png &gt; rx.json
+
+       What each stage costs, for a report:
+
+              wc -c &lt; doc.json
+              hzqr compress --id R5ZTD5 &lt; doc.json | wc -c
+              hzqr encode   --id R5ZTD5 &lt; doc.json | wc -c
+
+<b>CAVEATS</b>
+       <b>A</b> <b>dictionary</b> <b>is</b> <b>not</b> <b>a</b> <b>secret</b> <b>and</b> <b>packing</b> <b>is</b> <b>not</b> <b>encryption.</b>  Anyone  who
+       scans  a  packed code and runs a decoder reads it in full, and a profile
+       code needs only the profile, which is  published.  Self-contained  means
+       the  content never leaves the code; it does not mean the content is pri‐
+       vate.  Encryption is a separate choice, made per code.
+
+       <b>An</b> <b>encrypted</b> <b>code</b> <b>may</b> <b>arrive</b> <b>without</b> <b>its</b> <b>label.</b>  The server keeps  <u>HZ1:E</u>
+       in front of a key-record code unless those six characters push it into a
+       larger  QR version; then it prints the bare key id followed by the body.
+       <b>decode</b> reads both. Because nothing in a bare code says what it is, it is
+       tried last, after every interpretation that needs no network, and  <b>--of‐</b>
+       <b>fline</b> refuses it by saying what the string might be.
+
+       <b>An</b> <b>encrypted</b> <b>code</b> <b>is</b> <b>only</b> <b>as</b> <b>private</b> <b>as</b> <b>its</b> <b>password.</b>  For an <u>HZ1:E</u> code
+       the  key  record  is public, because every decoder has to resolve it, so
+       the server key and the one-time matrix do  not  keep  the  content  from
+       someone  who  scanned the code and has a network. The password does, and
+       the server never sees it. An <u>HZ1:F</u> code stores nothing anywhere, so  the
+       password is not merely the main secret but the only one. There is no re‐
+       covery  either  way: a printed code whose password is lost is a piece of
+       paper.
+
+       <b>A</b> <b>wrong</b> <b>password</b> <b>and</b> <b>a</b> <b>damaged</b>  <b>code</b>  <b>fail</b>  <b>identically.</b>   Telling  them
+       apart needs an authentication tag, and a tag costs bytes. What rejects a
+       wrong password is the document&#x27;s own redundancy.
+
+       <b>A</b>  <b>very</b>  <b>small</b> <b>payload</b> <b>cannot</b> <b>be</b> <b>encrypted</b> <b>at</b> <b>all.</b>  hZqr-E1 refuses any‐
+       thing under 16 bytes, and a profile whose dictionary fits a document ex‐
+       ceptionally well can compress it below that. Padding  up  to  the  floor
+       would need a length field, and a length field is growth.
+
+       <b>High-entropy</b>  <b>data</b>  <b>cannot</b>  <b>be</b>  <b>helped.</b>   Random identifiers, hashes and
+       UUIDs have no redundancy to find. A 26 kB  file  of  random  identifiers
+       still  needs  a  14000-character  payload, 3.3 times what the largest QR
+       code holds.
+
+       <b>Prose</b> <b>gains</b> <b>little.</b>  Markdown gains about 12 %, plain  text  essentially
+       nothing.  Structure  is  what pays, and a document of mostly unique sen‐
+       tences has none to share.
+
+       <b>Without</b> <b>a</b> <b>dictionary,</b> <b>this</b> <b>tool</b> <b>and</b> <b>the</b> <b>server</b> <b>produce</b> <b>different</b>  <b>bytes.</b>
+       Both  are valid and each reads the other&#x27;s codes; Node&#x27;s built-in brotli
+       and Python&#x27;s simply encode the same input differently. With a dictionary
+       both call the same <b>brotli</b>(1) binary and the payloads are identical.
+
+<b>SEE</b> <b>ALSO</b>
+       <a href="/man-hzqr-invite.html"><b>hzqr-invite</b>(1)</a>, <a href="/man-hzqr-keys.html"><b>hzqr-keys</b>(1)</a>, <b>qrencode</b>(1), <b>zbarimg</b>(1), <b>brotli</b>(1)
+
+       <a href="/man-hzqr-cli.html"><b>hzqr-cli</b>(1)</a> is a faster build with no Python dependency. It reads  every
+       encrypted  form  and writes the fetch-free one, taking the password from
+       <b>--code</b>, from <b>HZQR_CODE</b> or from the  same  per-profile  store  this  tool
+       keeps.
+
+       The  measurements  behind  every figure quoted here, each with a section
+       stating what it does <u>not</u> show, are under <u>research/</u> in the project repos‐
+       itory.
+
+hZqr                             November 2026                          <u>HZQR</u>(1)
+</pre></body></html>

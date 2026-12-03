@@ -819,6 +819,6 @@ the data it was fitted to is not a result.
 | [`python/structure.py`](python/structure.py) | the transform registry and its conformance oracle |
 | [`python/encrypt.py`](python/encrypt.py) | `hZqr-E1`, and the reasoning in its header comment |
 | [`server/invite.mjs`](server/invite.mjs) | the access model, including what it deliberately does not do |
-| [`man/`](man/) | `hzqr(1)` and `hzqr-invite(1)`, each with a CAVEATS section |
+| [`man/`](man/) | `hzqr(1)`, `hzqr-cli(1)`, `hzqr-keys(1)` and `hzqr-invite(1)`, each with a CAVEATS section; rendered on the site as `/man-<name>.html` |
 | [`public/invitation.md`](public/invitation.md) | what this does and does not do, for someone deciding whether to use it |
 | [`scripts/test.sh`](scripts/test.sh) | everything, both languages |

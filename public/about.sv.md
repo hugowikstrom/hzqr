@@ -525,6 +525,49 @@ orörda bilden inte att läsa med någonting.
 
 ---
 
+## Att bjuda in någon
+
+En instans kan öppnas genom inbjudan. **En länk släpper in fem olika
+klienter, och inte en sjätte.**
+
+```sh
+hzqr-invite create --note "vem den är till"   # skriver ut länken och inget annat
+hzqr-invite create --uses 12                  # valfritt antal från 1 till 100
+hzqr-invite list                              # vad som finns kvar på varje länk
+```
+
+| | |
+|---|---|
+| vad en klient är | en webbläsare. Var och en som tackar ja får en egen signerad kaka, giltig i ett år |
+| vad som förbrukar en plats | att trycka på knappen på inbjudningssidan — aldrig att öppna länken, så en förhandsvisning i mejl eller chatt kan inte tömma den |
+| vad som sparas | ett slumpat id och en tidpunkt per klient. Inget namn, ingen adress, inget konto |
+| att ta tillbaka | `hzqr-invite revoke <grant-id>`, en klient i taget |
+| vad den sjätte klienten ser | en sida som säger att länken är förbrukad |
+
+Allt detta är ett test som körs vid varje bygge: fem separata klienter släpps
+in genom en länk, en sjätte nekas, åtta förhandsvisningar förbrukar ingenting,
+och en förfalskad kaka avvisas.
+
+**Två saker att veta innan man litar på den.** En inbjudningslänk är en
+bärarnyckel: den som har adressen kan förbruka en plats, och fem platser är
+fem webbläsare, inte fem personer — samma person på telefon och dator är två.
+Och länken *betyder* bara något när instansen är stängd för alla andra. Det
+är ett separat reglage, `HZQR_INVITE_ONLY`, och det är av som standard,
+eftersom en stängd publik instans också stängs för den som håller en tryckt
+kod och vill läsa den. `hzqr-invite gate` visar vilket läge en instans är i.
+
+## Manualsidorna
+
+Varje kommando har en, med ett avsnitt CAVEATS som säger vad det inte gör.
+Sidorna är på engelska.
+
+| | |
+|---|---|
+| [hzqr(1)](/man-hzqr.html) | Python-verktyget: varje steg i kedjan som ett eget kommando |
+| [hzqr-cli(1)](/man-hzqr-cli.html) | C++-verktyget: samma koder, kompilerat, även de krypterade formerna |
+| [hzqr-keys(1)](/man-hzqr-keys.html) | nyckelposter för krypterade koder: lista, granska, återkalla |
+| [hzqr-invite(1)](/man-hzqr-invite.html) | inbjudningslänkar: skapa, lista, återkalla |
+
 ## Ärliga begränsningar
 
 - **En profil hjälper bara om den passar.** En ordbok tränad på svenska menyer

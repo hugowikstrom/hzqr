@@ -532,6 +532,49 @@ could not be read by anything.
 
 ---
 
+## Inviting someone
+
+An instance can be opened by invitation. **One link lets in five different
+clients, and not a sixth.**
+
+```sh
+hzqr-invite create --note "who it is for"     # prints the link and nothing else
+hzqr-invite create --uses 12                  # any number from 1 to 100
+hzqr-invite list                              # what is left on each link
+```
+
+| | |
+|---|---|
+| what a client is | a browser. Each one that accepts gets its own signed cookie, valid for a year |
+| what spends a use | pressing the button on the invite page — never opening the link, so a mail or chat preview cannot empty it |
+| what it records | a random id and a time per client. No name, no address, no account |
+| taking it back | `hzqr-invite revoke <grant-id>`, one client at a time |
+| what the sixth client sees | a page saying the link is used up |
+
+All of that is a test that runs with every build: five separate clients are
+let in through one link, a sixth is refused, eight previews spend nothing,
+and a forged cookie is turned away.
+
+**Two things to know before relying on it.** An invite link is a bearer
+token: whoever holds the URL can spend a use, and five uses are five browsers,
+not five people — the same person on a phone and a laptop is two. And the
+link only *means* something when the instance is closed to everyone else.
+That is a separate switch, `HZQR_INVITE_ONLY`, and it is off by default,
+because closing a public instance also closes it to whoever is holding a
+printed code and wants to read it. `hzqr-invite gate` says which state an
+instance is in.
+
+## The manual pages
+
+Each command has one, with a CAVEATS section that says what it does not do.
+
+| | |
+|---|---|
+| [hzqr(1)](/man-hzqr.html) | the Python tool: every step of the pipeline as its own command |
+| [hzqr-cli(1)](/man-hzqr-cli.html) | the C++ tool: the same payloads, compiled, encrypted forms included |
+| [hzqr-keys(1)](/man-hzqr-keys.html) | key records for encrypted codes: list, inspect, revoke |
+| [hzqr-invite(1)](/man-hzqr-invite.html) | invite links: create, list, revoke |
+
 ## Honest limitations
 
 - **A profile only helps if it matches.** A dictionary trained on Swedish

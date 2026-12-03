@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hzqr-cli(1) — hZqr manual</title>
+<style>
+:root { color-scheme: light dark }
+body { margin: 0 auto; max-width: 84ch; padding: 20px; font: 15px/1.45 ui-monospace, Menlo, Consolas, monospace }
+nav { font-family: system-ui, sans-serif; margin-bottom: 1em }
+nav a { margin-right: 1em }
+pre { white-space: pre-wrap; word-break: break-word; margin: 0 }
+u { text-decoration: none; font-style: italic }
+</style></head><body>
+<nav><a href="/about">hZqr</a><a href="/man-hzqr.html">hzqr(1)</a><a href="/man-hzqr-cli.html">hzqr-cli(1)</a><a href="/man-hzqr-keys.html">hzqr-keys(1)</a><a href="/man-hzqr-invite.html">hzqr-invite(1)</a></nav>
+<pre><u>HZQR-CLI</u>(1)                      User Commands                      <u>HZQR-CLI</u>(1)
+
+<b>NAME</b>
+       hzqr-cli  - the C++ hZqr tool: pack, unpack, encrypt and decrypt QR pay‐
+       loads
+
+<b>SYNOPSIS</b>
+       <b>hzqr-cli</b> <b>bundle</b> [<b>-d</b> <u>DIR</u>]
+       <b>hzqr-cli</b> <b>fetch</b> <b>-i</b> <u>PROFILE-ID</u> [<b>-b</b> <u>BASE-URL</u>] [<b>-d</b> <u>DIR</u>]
+       <b>hzqr-cli</b> <b>decode</b> [<b>-c</b> <u>PROFILE.json</u>] [<b>-p</b> <u>PAYLOAD</u>] [<b>--offline</b>] [<b>--code</b> <u>PASS‐</u>
+       <u>WORD</u>] [<b>--server</b> <u>URL</u>] [<b>--key-record</b> <u>FILE</u>]
+       <b>hzqr-cli</b> <b>encode</b> <b>-i</b> <u>PROFILE-ID</u> &lt; <u>data.json</u>
+       <b>hzqr-cli</b> <b>encode</b> <b>-c</b> <u>PROFILE.json</u> [<b>--offline</b>] &lt; <u>data.json</u>
+       <b>hzqr-cli</b> <b>encode</b> <b>--packed</b> [<b>-k</b> <b>B</b>|<b>Z</b>] &lt; <u>data.json</u>
+       ... <u>encode</u> ...  <b>--suite</b> <b>F</b> <b>--code</b> <u>PASSWORD</u>
+
+<b>DESCRIPTION</b>
+       <b>hzqr-cli</b> is the compiled implementation of hZqr. It reads and writes the
+       same payloads as the server and as <a href="/man-hzqr.html"><b>hzqr</b>(1)</a>, starts in  about  nine  mil‐
+       liseconds, and needs no Python. It is built from <u>cpp/</u> with <b>make</b>.
+
+       A  payload  is read from <b>-p</b> or, without it, from standard input; a docu‐
+       ment to encode is always read from standard input. The  result  goes  to
+       standard  output  and nothing else does, so the tool composes with <b>qren‐</b>
+       <b>code</b>(1) and <b>zbarimg</b>(1).
+
+   <b>Encrypted</b> <b>codes</b>
+       <b>decode</b> reads every encrypted form: the  fetch-free  <u>HZ1:F</u>,  which  needs
+       only the password, and the key-record form <u>HZ1:E</u>, which needs the record
+       from the issuing server as well.  <b>encode</b> writes the fetch-free form with
+       <b>--suite</b> <b>F</b>.  Key-record codes are issued by the server and cannot be made
+       here.
+
+       A  key-record code may arrive without its <u>HZ1:E</u> label: the server leaves
+       the label out when those six characters  would  push  the  code  into  a
+       larger  QR  version. Such a code is six characters of key id followed by
+       the body, and nothing in it says what it is. It is therefore tried last,
+       after every interpretation that needs no network, and recognised by ask‐
+       ing the key server whether that key exists.
+
+   <b>Where</b> <b>the</b> <b>password</b> <b>comes</b> <b>from</b>
+       In this order: <b>--code</b>, where <b>-</b> reads one line from standard  input;  the
+       environment   variable  <b>HZQR_CODE</b>;  the  per-profile  store  in  <u>~/.con‐</u>
+       <u>fig/hzqr/codes.json</u>, which is the same file <a href="/man-hzqr.html"><b>hzqr</b>(1)</a> keeps. The  password
+       is normalised (Unicode NFKC, surrounding whitespace removed) before use,
+       exactly as the server does it, so a password typed with a different key‐
+       board layout or a trailing newline still opens the code.
+
+<b>OPTIONS</b>
+       <b>-i</b> <u>PROFILE-ID</u>
+              Use an installed profile, six characters. See <b>bundle</b>.
+
+       <b>-c</b> <u>PROFILE.json</u>
+              Use a profile configuration file fetched earlier.
+
+       <b>-p</b> <u>PAYLOAD</u>
+              The payload to decode, instead of standard input.
+
+       <b>-k</b> <b>B</b>|<b>Z</b> Codec for <b>--packed</b>: brotli (default) or zstd.
+
+       <b>-d</b> <u>DIR</u> Where profiles are installed or fetched to.
+
+       <b>-b</b> <u>BASE-URL</u>
+              Where to fetch a profile from.
+
+       <b>--offline</b>
+              Make  no network request. A code that needs the key server is re‐
+              fused with a message saying so.
+
+       <b>--code</b> <u>PASSWORD</u>
+              The password for an encrypted code.
+
+       <b>--server</b> <u>URL</u>
+              The     key     server     for     <u>HZ1:E</u>     codes.      Default:
+              https://hzqr.nattviken.com
+
+       <b>--key-record</b> <u>FILE</u>
+              Read  the  key  record  from a file instead of fetching it, which
+              lets a key-record code be opened with <b>--offline</b>.
+
+       <b>--suite</b> <b>F</b>
+              Encrypt what is being encoded, fetch-free.
+
+<b>EXIT</b> <b>STATUS</b>
+       <b>0</b> on success. Non-zero on any refusal, with one line on  standard  error
+       naming the reason.
+
+<b>FILES</b>
+       <u>~/.config/hzqr/codes.json</u>
+              Passwords  per  profile,  shared  with <a href="/man-hzqr.html"><b>hzqr</b>(1)</a>.  Honours <b>XDG_CON‐</b>
+              <b>FIG_HOME</b>.
+
+<b>ENVIRONMENT</b>
+       <b>HZQR_CODE</b>
+              The password, when <b>--code</b> is not given.
+
+<b>EXAMPLES</b>
+       Pack a document and make a QR image of it:
+
+              hzqr-cli encode --packed &lt; data.json | qrencode -o code.png
+
+       Encrypt with a password that never appears in the process list:
+
+              HZQR_CODE=$(pass show hzqr) hzqr-cli encode --packed --suite F &lt; data.json
+
+       Read a code from a photograph:
+
+              zbarimg -q --raw photo.jpg | hzqr-cli decode --code -
+
+<b>CAVEATS</b>
+       <b>The</b> <b>cipher</b> <b>has</b> <b>a</b> <b>floor</b> <b>and</b> <b>a</b> <b>ceiling.</b>  A  document  that  compresses  to
+       fewer than 16 bytes, or to more than 16,320, is refused by name. Neither
+       limit can be reached by a code that fits in a QR symbol and is worth en‐
+       crypting.
+
+       <b>A</b>  <b>wrong</b>  <b>password</b> <b>and</b> <b>a</b> <b>damaged</b> <b>code</b> <b>look</b> <b>the</b> <b>same.</b>  The cipher adds no
+       authentication tag, because a tag is growth. A  wrong  password  is  de‐
+       tected  by the result not being a valid document, and reported as &quot;wrong
+       password, or the code was damaged&quot;.
+
+       <b>Collecting</b> <b>a</b> <b>one-time</b> <b>pad</b> <b>spends</b> <b>it.</b>  For a suite  P  code  the  pad  is
+       fetched before the password can be checked, so a mistyped password after
+       that  loses  the  document.  The server&#x27;s own decoder does not have this
+       weakness; use it for one-time codes when it matters.
+
+       <b>A</b> <b>bare</b> <b>code</b> <b>sends</b> <b>six</b> <b>characters</b> <b>to</b> <b>the</b> <b>key</b> <b>server.</b>  That is how  it  is
+       recognised.  For a real code they are the key id; for a string that only
+       resembles one they are the first six characters of someone&#x27;s  text.  Use
+       <b>--offline</b> when that is not acceptable.
+
+<b>SEE</b> <b>ALSO</b>
+       <a href="/man-hzqr.html"><b>hzqr</b>(1)</a>, <a href="/man-hzqr-keys.html"><b>hzqr-keys</b>(1)</a>, <a href="/man-hzqr-invite.html"><b>hzqr-invite</b>(1)</a>, <b>qrencode</b>(1), <b>zbarimg</b>(1)
+
+hZqr                             December 2026                      <u>HZQR-CLI</u>(1)
+</pre></body></html>

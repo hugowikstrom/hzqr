@@ -1,0 +1,211 @@
+.\" Manual page for hzqr-cli. Render with: man -l man/hzqr-cli.1
+.TH HZQR-CLI 1 "December 2026" "hZqr" "User Commands"
+.SH NAME
+hzqr-cli \- the C++ hZqr tool: pack, unpack, encrypt and decrypt QR payloads
+.SH SYNOPSIS
+.B hzqr-cli bundle
+.RB [ \-d
+.IR DIR ]
+.br
+.B hzqr-cli fetch \-i
+.I PROFILE-ID
+.RB [ \-b
+.IR BASE-URL ]
+.RB [ \-d
+.IR DIR ]
+.br
+.B hzqr-cli decode
+.RB [ \-c
+.IR PROFILE.json ]
+.RB [ \-p
+.IR PAYLOAD ]
+.RB [ \-\-offline ]
+.RB [ \-\-code
+.IR PASSWORD ]
+.RB [ \-\-server
+.IR URL ]
+.RB [ \-\-key\-record
+.IR FILE ]
+.br
+.B hzqr-cli encode \-i
+.I PROFILE-ID
+<
+.I data.json
+.br
+.B hzqr-cli encode \-c
+.I PROFILE.json
+.RB [ \-\-offline ]
+<
+.I data.json
+.br
+.B hzqr-cli encode \-\-packed
+.RB [ \-k
+.BR B | Z ]
+<
+.I data.json
+.br
+.RI ... " encode " ...
+.B \-\-suite F \-\-code
+.I PASSWORD
+.SH DESCRIPTION
+.B hzqr-cli
+is the compiled implementation of hZqr. It reads and writes the same payloads
+as the server and as
+.BR hzqr (1),
+starts in about nine milliseconds, and needs no Python. It is built from
+.I cpp/
+with
+.BR make .
+.PP
+A payload is read from
+.B \-p
+or, without it, from standard input; a document to encode is always read from
+standard input. The result goes to standard output and nothing else does, so
+the tool composes with
+.BR qrencode (1)
+and
+.BR zbarimg (1).
+.SS Encrypted codes
+.B decode
+reads every encrypted form: the fetch\-free
+.IR HZ1:F ,
+which needs only the password, and the key\-record form
+.IR HZ1:E ,
+which needs the record from the issuing server as well.
+.B encode
+writes the fetch\-free form with
+.BR "\-\-suite F" .
+Key\-record codes are issued by the server and cannot be made here.
+.PP
+A key\-record code may arrive without its
+.I HZ1:E
+label: the server leaves the label out when those six characters would push
+the code into a larger QR version. Such a code is six characters of key id
+followed by the body, and nothing in it says what it is. It is therefore tried
+last, after every interpretation that needs no network, and recognised by
+asking the key server whether that key exists.
+.SS Where the password comes from
+In this order:
+.BR \-\-code ,
+where
+.B \-
+reads one line from standard input; the environment variable
+.BR HZQR_CODE ;
+the per\-profile store in
+.IR ~/.config/hzqr/codes.json ,
+which is the same file
+.BR hzqr (1)
+keeps. The password is normalised (Unicode NFKC, surrounding whitespace
+removed) before use, exactly as the server does it, so a password typed with a
+different keyboard layout or a trailing newline still opens the code.
+.SH OPTIONS
+.TP
+.BI \-i " PROFILE-ID"
+Use an installed profile, six characters. See
+.BR bundle .
+.TP
+.BI \-c " PROFILE.json"
+Use a profile configuration file fetched earlier.
+.TP
+.BI \-p " PAYLOAD"
+The payload to decode, instead of standard input.
+.TP
+.BR \-k " " B | Z
+Codec for
+.BR \-\-packed :
+brotli (default) or zstd.
+.TP
+.BI \-d " DIR"
+Where profiles are installed or fetched to.
+.TP
+.BI \-b " BASE-URL"
+Where to fetch a profile from.
+.TP
+.B \-\-offline
+Make no network request. A code that needs the key server is refused with a
+message saying so.
+.TP
+.BI \-\-code " PASSWORD"
+The password for an encrypted code.
+.TP
+.BI \-\-server " URL"
+The key server for
+.I HZ1:E
+codes. Default: https://hzqr.nattviken.com
+.TP
+.BI \-\-key\-record " FILE"
+Read the key record from a file instead of fetching it, which lets a
+key\-record code be opened with
+.BR \-\-offline .
+.TP
+.B \-\-suite F
+Encrypt what is being encoded, fetch\-free.
+.SH EXIT STATUS
+.B 0
+on success. Non\-zero on any refusal, with one line on standard error naming
+the reason.
+.SH FILES
+.TP
+.I ~/.config/hzqr/codes.json
+Passwords per profile, shared with
+.BR hzqr (1).
+Honours
+.BR XDG_CONFIG_HOME .
+.SH ENVIRONMENT
+.TP
+.B HZQR_CODE
+The password, when
+.B \-\-code
+is not given.
+.SH EXAMPLES
+Pack a document and make a QR image of it:
+.PP
+.RS
+.nf
+hzqr-cli encode --packed < data.json | qrencode -o code.png
+.fi
+.RE
+.PP
+Encrypt with a password that never appears in the process list:
+.PP
+.RS
+.nf
+HZQR_CODE=$(pass show hzqr) hzqr-cli encode --packed --suite F < data.json
+.fi
+.RE
+.PP
+Read a code from a photograph:
+.PP
+.RS
+.nf
+zbarimg -q --raw photo.jpg | hzqr-cli decode --code -
+.fi
+.RE
+.SH CAVEATS
+.B The cipher has a floor and a ceiling.
+A document that compresses to fewer than 16 bytes, or to more than 16,320, is
+refused by name. Neither limit can be reached by a code that fits in a QR
+symbol and is worth encrypting.
+.PP
+.B A wrong password and a damaged code look the same.
+The cipher adds no authentication tag, because a tag is growth. A wrong
+password is detected by the result not being a valid document, and reported as
+"wrong password, or the code was damaged".
+.PP
+.B Collecting a one\-time pad spends it.
+For a suite P code the pad is fetched before the password can be checked, so a
+mistyped password after that loses the document. The server's own decoder does
+not have this weakness; use it for one\-time codes when it matters.
+.PP
+.B A bare code sends six characters to the key server.
+That is how it is recognised. For a real code they are the key id; for a
+string that only resembles one they are the first six characters of someone's
+text. Use
+.B \-\-offline
+when that is not acceptable.
+.SH SEE ALSO
+.BR hzqr (1),
+.BR hzqr\-keys (1),
+.BR hzqr\-invite (1),
+.BR qrencode (1),
+.BR zbarimg (1)

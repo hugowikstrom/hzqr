@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hzqr-invite(1) — hZqr manual</title>
+<style>
+:root { color-scheme: light dark }
+body { margin: 0 auto; max-width: 84ch; padding: 20px; font: 15px/1.45 ui-monospace, Menlo, Consolas, monospace }
+nav { font-family: system-ui, sans-serif; margin-bottom: 1em }
+nav a { margin-right: 1em }
+pre { white-space: pre-wrap; word-break: break-word; margin: 0 }
+u { text-decoration: none; font-style: italic }
+</style></head><body>
+<nav><a href="/about">hZqr</a><a href="/man-hzqr.html">hzqr(1)</a><a href="/man-hzqr-cli.html">hzqr-cli(1)</a><a href="/man-hzqr-keys.html">hzqr-keys(1)</a><a href="/man-hzqr-invite.html">hzqr-invite(1)</a></nav>
+<pre><u>HZQR-INVITE</u>(1)                   User Commands                   <u>HZQR-INVITE</u>(1)
+
+<b>NAME</b>
+       hzqr-invite - issue and administer invite links for an hzqr instance
+
+<b>SYNOPSIS</b>
+       <b>hzqr-invite</b> <b>create</b> [<b>--uses</b> <u>N</u>] [<b>--note</b> <u>TEXT</u>] [<b>--base</b> <u>URL</u>] [<b>--json</b>]
+       <b>hzqr-invite</b> <b>list</b> [<b>--json</b>]
+       <b>hzqr-invite</b> <b>show</b> <u>TOKEN</u> [<b>--json</b>]
+       <b>hzqr-invite</b> <b>revoke</b> <u>GRANT-ID</u>
+       <b>hzqr-invite</b> <b>gate</b>
+
+<b>DESCRIPTION</b>
+       An  invite  link grants access to the browser it is opened in, a limited
+       number of times. It asks for no account and records  nothing  about  who
+       was invited.
+
+       <b>create</b>  prints  the  URL  and  nothing  else,  so  the  whole  idiom  is
+       <u>URL=$(hzqr-invite</u> <u>create)</u>.  Everything a person needs to  read  goes  to
+       standard error, so a pipeline is never polluted by advice.  <b>--json</b> gives
+       the full record wherever something has to parse it.
+
+   <b>What</b> <b>a</b> <b>grant</b> <b>is</b> <b>bound</b> <b>to</b>
+       A  cookie,  not an IP address. An address is shared by everyone behind a
+       router and changes when a phone moves between networks,  so  binding  to
+       one  would  both  over-grant and lock people out. The cookie is a random
+       identifier plus an HMAC over it under a server-side secret, verified  in
+       constant time. It can be withdrawn one grant at a time with <b>revoke</b>.
+
+   <b>Opening</b> <b>a</b> <b>link</b> <b>spends</b> <b>nothing</b>
+       A use is spent only when the button on the invite page is pressed, never
+       by  fetching  the URL. Mail clients and chat applications fetch links to
+       build previews, so a link that redeemed on <b>GET</b> could be empty before the
+       person it was sent to ever clicked. Opening the link shows a page;  only
+       the form on it redeems.
+
+   <b>The</b> <b>gate</b> <b>is</b> <b>off</b> <b>by</b> <b>default</b>
+       Invites are only meaningful if there is something to be let into, and an
+       hzqr  instance  is  open  by  default  —  see  the header of <u>server/pro‐</u>
+       <u>files.mjs</u>: &quot;deliberately wide open — the brakes are  brakes,  not  secu‐
+       rity.&quot;  Requiring  an  invite  means  setting  <b>HZQR_INVITE_ONLY</b>  in  the
+       server&#x27;s environment, which is  deliberately  a  separate  act,  because
+       turning a running public instance invite-only locks out everyone already
+       using it. Run <b>hzqr-invite</b> <b>gate</b> to see which state an instance is in.
+
+       Even  with  the gate on, <u>/i/</u>*, <u>/api/health</u>, the stylesheet and the icons
+       stay reachable without a grant, or the gate could not be passed at all.
+
+<b>COMMANDS</b>
+       <b>create</b> Mint an invite. Prints its URL.
+
+       <b>list</b>   One invite per line, tab-separated: token, uses  left,  uses  is‐
+              sued, creation time, note. Suitable for <b>cut</b>(1) and <b>awk</b>(1).
+
+       <b>show</b> <u>TOKEN</u>
+              The  invite&#x27;s record, including one line per grant already issued
+              from it.  Exits 4 if the invite is used up, so a script can  test
+              exhaustion without parsing.
+
+       <b>revoke</b> <u>GRANT-ID</u>
+              Withdraw  one grant. The browser holding it loses access at once;
+              other grants from the same invite are  untouched.  Grant  identi‐
+              fiers come from <b>show</b>.
+
+       <b>gate</b>   Print <b>on</b> or <b>off</b>.
+
+<b>OPTIONS</b>
+       <b>--uses</b> <u>N</u>
+              How many times the link may be redeemed. Default 5, maximum 100.
+
+       <b>--note</b> <u>TEXT</u>
+              A reminder of who it was for, stored with the invite and shown by
+              <b>list</b>  and <b>show</b>.  Keep it free of anything you would not want in a
+              file on disk.
+
+       <b>--base</b> <u>URL</u>
+              The  origin  the  printed   link   should   point   at.   Default
+              <u>https://hzqr.nattviken.com</u>.
+
+       <b>--json</b> Machine-readable output.
+
+<b>EXIT</b> <b>STATUS</b>
+       <b>0</b>      Done.
+
+       <b>1</b>      Failed.
+
+       <b>2</b>      Wrong usage.
+
+       <b>4</b>      No such invite or grant, or the invite is used up.
+
+<b>FILES</b>
+       <u>data/inbjudan/TOKEN.json</u>
+              One  file  per  invite:  how many uses it was issued for, and one
+              record per redemption.
+
+       <u>data/atkomst/GRANT-ID.json</u>
+              One file per grant. Deleting it revokes that grant, which is what
+              <b>revoke</b> does.
+
+       <u>data/invite-secret</u>
+              The HMAC key for grant cookies, 32 random bytes, mode 0600,  cre‐
+              ated on first use. Deleting it invalidates every grant at once.
+
+<b>ENVIRONMENT</b>
+       <b>HZQR_INVITE_ONLY</b>
+              Set  to  anything but <b>0</b> in the <u>server&#x27;s</u> environment to require an
+              invite. Unset, the instance is open and an invite grants  nothing
+              a visitor does not already have.
+
+<b>EXAMPLES</b>
+       Issue  a  link  for  one person and report how many uses remain, failing
+       loudly if the mint failed:
+
+              url=$(hzqr-invite create --uses 5 --note &quot;pilot&quot;) || exit 1
+              token=${url##*/}
+              hzqr-invite show &quot;$token&quot; --json | jq -r &#x27;&quot;\(.left) of \(.uses) left&quot;&#x27;
+
+       Withdraw every grant issued from one invite:
+
+              hzqr-invite show &quot;$token&quot; --json \
+                | jq -r &#x27;.redeemed[].id&#x27; \
+                | while read -r id; do hzqr-invite revoke &quot;$id&quot;; done
+
+       Warn when any invite is nearly spent, from <b>cron</b>(8):
+
+              hzqr-invite list --json \
+                | jq -r &#x27;.[] | select(.left == 0) | &quot;spent: \(.token) \(.note)&quot;&#x27;
+
+<b>CAVEATS</b>
+       <b>An</b> <b>invite</b> <b>link</b> <b>is</b> <b>a</b> <b>bearer</b> <b>token.</b>  Anyone who has the URL  can  spend  a
+       use,  so  it  belongs in a private message and never on a page. The five
+       uses of a five-use link are five browsers, not five people, and  nothing
+       distinguishes them: one person on a phone and a laptop spends two.
+
+       <b>A</b> <b>grant</b> <b>lasts</b> <b>a</b> <b>year</b> <b>and</b> <b>survives</b> <b>a</b> <b>restart.</b>  It does not survive delet‐
+       ing  <u>data/invite-secret</u>,  which  is  the  blunt  instrument for revoking
+       everything.
+
+       <b>The</b> <b>store</b> <b>lives</b> <b>under</b> data/ <b>in</b> <b>the</b> <b>repository.</b>  Run this from the repos‐
+       itory, or by its full path, or the invites it reads will not be the ones
+       the server is serving.
+
+<b>SEE</b> <b>ALSO</b>
+       <a href="/man-hzqr.html"><b>hzqr</b>(1)</a>, <a href="/man-hzqr-cli.html"><b>hzqr-cli</b>(1)</a>, <a href="/man-hzqr-keys.html"><b>hzqr-keys</b>(1)</a>
+
+       The access model, including what it deliberately does not do, is in  the
+       header comment of <u>server/invite.mjs</u>.
+
+hZqr                             November 2026                   <u>HZQR-INVITE</u>(1)
+</pre></body></html>

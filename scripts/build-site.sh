@@ -36,6 +36,9 @@ node scripts/render-md.mjs public/invitation.md public/invitation.html "hZqr —
 # Rendering it without the Swedish source silently deletes half the page.
 node scripts/render-md.mjs public/about.md   public/about.html   "hZqr — what it is and what it saves" public/about.sv.md
 
+echo "== the manual pages"
+python3 scripts/man-to-html.py
+
 echo "== the invitation as a print page, for the PDF"
 python3 scripts/paper-to-html.py public/invitation.md public/invitation-print.html
 
