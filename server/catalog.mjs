@@ -1,11 +1,11 @@
-// The catalogue: 1000 pre-trained type profiles that live in the repository
+// The catalogue: the pre-trained, measured profiles that live in the repository
 // under catalog/profiles/, read-only and independent of data/profiler/ (which
 // holds the user's own). This module does two things:
 //
 //   1. Lets the rest of the server look up a catalogue profile by id, so that
 //      a payload naming a catalogue type can actually be decoded.
-//   2. Picks the best profile for a document at packing time. Trying all 1000
-//      would mean 1000 brotli runs per request; instead precomputed signatures
+//   2. Picks the best profile for a document at packing time. Trying them all
+//      would mean one brotli run per profile per request; instead precomputed signatures
 //      are scored (see scripts/build-signatures.mjs) and only a shortlist is
 //      measured for real.
 
@@ -25,7 +25,7 @@ function las() {
     const rå = JSON.parse(fs.readFileSync(path.join(CATALOG_DIR, "index.json"), "utf8"));
     INDEX = new Map(rå.profiles.map((p) => [p.id, p]));
   } catch {
-    INDEX = new Map();   // katalogen är valfri — servern ska starta utan den
+    INDEX = new Map();   // the catalogue is optional — the server must start without it
   }
   return INDEX;
 }

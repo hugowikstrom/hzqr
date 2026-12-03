@@ -168,7 +168,7 @@ cpp/       standalone C++ CLI (hzqr-cli)
 python/    single-file Python implementation
 examples/  50 curated example documents, measured
 testdata/  independent test set: hand-written + real open data
-catalog/   1000 trained document types in five languages
+catalog/   81 measured profiles, each with a trained dictionary
 scripts/   catalogue training
 ```
 
@@ -182,13 +182,12 @@ content a catalogue profile saves about **25 %**, not the 44 % the catalogue's
 own synthetic figures suggest. The gap is documented rather than hidden, and
 two real overfitting bugs were caught this way.
 
-[`catalog/`](catalog/) is a standard library of **1000 document types in five
-languages** — menus, payment instructions, tickets, prescriptions, contracts
-and more — each with a trained dictionary. Picking the matching catalogue
-profile roughly halves the payload compared with plain compression, and the
-matching language always wins over the others. See
-[`catalog/README.md`](catalog/README.md) for the measurements and for how
-overfitted dictionaries are guarded against.
+[`catalog/`](catalog/) is a standard library of **81 profiles chosen by
+measurement** — clustered from real documents rather than named by type — each
+with a trained dictionary at the 32 kB cap. It replaced an earlier library of
+1,000 type-named synthetic profiles. See
+[`research/E05-dictionary-set/`](research/E05-dictionary-set/) for the
+measurements and for how overfitted dictionaries are guarded against.
 
 ## Where the catalogue lives
 
@@ -212,13 +211,12 @@ the key cannot be rotated because for a printed code the key *is* its
 readability. What `HZ1:E` buys for that dependency is revocation and a
 hidden document kind. Choosing it is choosing the trade.
 
-There are **two** catalogues and the difference matters, because the figures
-below are not the same for both. `catalog/profiles/` in this repository is the
-measured one: 81 profiles, chosen by measurement rather than by naming. The
-published bundle at `hugowikstrom/hzqr-catalog`, which `bundle` downloads, is
-still the **earlier** 1,000-profile synthetic library — 25 families × 8
-subtypes × 5 languages — and has not been replaced yet. Until it is, `bundle`
-installs the old one.
+`catalog/profiles/` in this repository holds 81 profiles, chosen by
+measurement rather than by naming, and the published bundle at
+`hugowikstrom/hzqr-catalog`, which `bundle` downloads, holds the same 81. An
+**earlier** 1,000-profile synthetic library — 25 families × 8 subtypes × 5
+languages — was published there before; it remains in that repository's
+history at `420727e` for any code printed against it.
 
 | this repository's catalogue | |
 |---|---|
@@ -238,8 +236,7 @@ every catalogue payload decodes offline, with no config file and no network:
 ./cpp/hzqr-cli encode -i E89FHE < data.json   # lock to a profile by id
 ```
 
-That is one 2.8 MB request for the published bundle's 1,000 profiles — the
-older library, not this repository's 81 — unpacked to
+That is one request of about 0.6 MB for all 81 profiles, unpacked to
 `$XDG_DATA_HOME/hzqr/catalog` (override with `-d`, or point `HZQR_CATALOG` at
 an existing copy). Search order: `$HZQR_CATALOG`, `catalog/profiles` beside the
 binary, `../catalog/profiles`, then the XDG data directory.

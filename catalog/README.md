@@ -1,5 +1,11 @@
 # The hzQR dictionary standard library
 
+> **This page describes an earlier state.** The catalogue now holds **81**
+> profiles (50 plain, 30 declaring `json-shape-v1`, 1 `markup-split-v1`), built
+> by `scripts/build-catalog-v2.py`. The figures below are for the 63-dictionary
+> set that preceded it and have not been re-measured for the 81; see
+> `REPORT.md` and `research/E19`–`E20` for the current measurements.
+
 **63 clustered dictionaries, 2.06 MB** — 50 for JSON, 13 for content that is not. This replaces the previous catalogue of
 1000 type-named profiles (9.3 MB). The reasoning and the measurements are in
 [`research/E05-dictionary-set/`](../research/E05-dictionary-set/); the header

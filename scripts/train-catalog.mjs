@@ -1,4 +1,5 @@
-// Train the catalogue's 1000 type profiles.
+// Train the earlier, type-named catalogue: the 1,000 synthetic profiles that
+// the 81 measured ones (scripts/build-catalog-v2.py) have since replaced.
 //
 // The catalogue is a separate, read-only profile library kept in the
 // repository — not in data/profiler/, which holds the user's own profiles and
@@ -27,7 +28,7 @@ const UT = path.join(ROOT, "catalog", "profiles");
 // The code lives in a private repository, but the catalogue's artifacts are
 // published separately as hzqr-catalog. That is the address the profiles must
 // name: a printed code has to be decodable without an account and without this
-// servern lever.
+// server surviving.
 const GITHUB_BAS = "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/profiles";
 const TAK = 32 * 1024;
 const ALFABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";

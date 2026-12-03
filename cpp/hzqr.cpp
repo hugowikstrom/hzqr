@@ -200,7 +200,7 @@ static void fetch_url(const std::string& url, const std::string& dest) {
 
 // Load dictionary version V, fetching it on demand if the profile has a base
 // URL and we are online. Version files sit next to the config as
-// ordbok-v<V>.bin (the server names them the same way in its export).
+// dict-v<V>.bin (the server names them the same way in its export).
 static bytes load_dictionary(Profile& p, int version) {
   std::string path = p.config_dir + "/dict-v" + std::to_string(version) + ".bin";
   auto d = read_file(path);
@@ -222,7 +222,7 @@ static bytes load_dictionary(Profile& p, int version) {
 static const char* BUNDLE_URL =
     "https://raw.githubusercontent.com/hugowikstrom/hzqr-catalog/main/catalog.tar.gz";
 
-// The whole catalogue in one request: 2.8 MB, 1000 profiles. tar and curl do
+// The whole catalogue in one request: 81 profiles, about 0.6 MB. tar and curl do
 // the work — linking an archive library for a one-off install would be
 // disproportionate.
 static int cmd_bundle(const std::string& dir) {
@@ -427,7 +427,7 @@ int main(int argc, char** argv) {
   if (args.empty()) {
     std::cerr <<
       "usage:\n"
-      "  hzqr-cli bundle [-d <dir>]                           install all 1000 profiles\n"
+      "  hzqr-cli bundle [-d <dir>]                           install the whole catalogue\n"
       "  hzqr-cli fetch  -i <PROFILE-ID> [-b <base-url>] [-d <dir>]\n"
       "  hzqr-cli decode [-c <profile.json>] [-p <payload>] [--offline]\n"
       "  hzqr-cli encode -i <PROFILE-ID>                      < data.json\n"

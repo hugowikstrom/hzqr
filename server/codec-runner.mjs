@@ -1,7 +1,7 @@
 // Sandbox runner for uploaded JS codecs. Always started as its own child:
 //
 //   node --permission --allow-fs-read=<this file> --max-old-space-size=128 \
-//        kodek-runner.mjs
+//        codec-runner.mjs
 //
 // Two layers keep foreign code in check:
 //   1. A vm context with hand-picked globals — no require, no import (dynamic

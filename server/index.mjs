@@ -1,18 +1,24 @@
-// hzQR — packa JSON i en enda QR-kod.
+// hzQR — pack a document into a single QR code.
 //
-// Four QR types (picked in the UI after analysis, see analysis.mjs):
+// Four QR types (picked in the UI after analysis, see analysis.mjs), and two
+// encrypted forms that wrap a packed or profile payload:
 //   standard — the text as-is, no compression, works in every scanner
 //   packed   — HZ1:P<K>:<Base45>, self-contained (minify -> codec -> Base45)
 //   profile  — HZ1:R<K><ID>:<Base45>, dictionary/schema/JS codec published on
-//              servern under profil-id:t (profiler.mjs)
-//   lank     — HTTPS://HZQR.NATTVIKEN.COM/R/<ID>, servern returnerar datat
+//              the server under the profile id (profiles.mjs)
+//   link     — HTTPS://HZQR.NATTVIKEN.COM/R/<ID>, the server returns the data
 //              directly from data/lankar/
-//   encrypted — HZ1:E<KEYID>:<Base45>, a packed or profile payload put through
-//              hZqr-E1 (encrypt.mjs) under a key record (keys.mjs). The key id
+//   encrypted, key record — HZ1:E<KEYID>:<Base45>, put through hZqr-E1
+//              (encrypt.mjs) under a key record (keys.mjs). The key id
 //              replaces the codec letter AND the profile id, so the body is
 //              the same length and the header is one character shorter than
 //              the profile header it stands in for (five longer than the
 //              packed header, which carries no id).
+//   encrypted, fetch-free — HZ1:F<K><SALT>: or HZ1:F<K><ID>[.<V>].<SALT>:,
+//              the same cipher keyed from the password alone. The envelope
+//              stays on the wire, so nothing is stored on any server and the
+//              code decodes offline; the header is 6 or 7 characters longer
+//              than the code it replaces and the body is unchanged.
 //              Encryption is NOT a profile setting: a profile may declare that
 //              it wants it (meta.encryption), but the key and the password are
 //              per code.
@@ -233,7 +239,7 @@ async function pickBestProfile(obj, tillaterKryptering = false) {
       const buf = await transform(obj, meta, jsCode);
       const n = (await compress(buf, meta.codec, dictPath)).length;
       if (!best || n < best.compressedBytes) best = { id, compressedBytes: n, name: meta.name };
-    } catch { /* profilen fits inte datat — nästa */ }
+    } catch { /* the profile does not fit this document — try the next */ }
   }
   return best && best.compressedBytes < withoutProfile ? best : null;
 }
@@ -661,7 +667,7 @@ async function parsePayload(ratt, { code = null } = {}) {
       throw new Error("okänt fragmentformat");
     } catch (e) {
       if (brunn !== -1) throw new HttpError(400, `Could not decode the fragment: ${e.message}`);
-      // ingen # → troligen vanlig text, fall igenom
+      // no # → probably ordinary text, fall through
     }
   }
 

@@ -24,13 +24,13 @@ const MAX_SAMPLES_CREATE = 32;
 const MAX_SAMPLES_TOTAL = 128;
 const MAX_SAMPLE_BYTES = 2 * 1024 * 1024;
 const MAX_LINK_BYTES = 64 * 1024;
-const MAX_DICT_BYTES = 110 * 1024;      // brotlis LZ-fönster
+const MAX_DICT_BYTES = 110 * 1024;      // brotli's LZ window
 const QUOTA_BYTES = 100 * 1024 * 1024;
 
 for (const d of [PROFILE_DIR, LINK_DIR]) fs.mkdirSync(d, { recursive: true });
 
-// ------------------------------------------------------------ missbruksbroms
-const buckets = new Map(); // ip → {kvar, start}
+// ------------------------------------------------------------- abuse brakes
+const buckets = new Map(); // ip → {kvar (tokens left), start}
 const WRITES_PER_HOUR = 30;
 
 export function mayWrite(ip) {
@@ -40,7 +40,7 @@ export function mayWrite(ip) {
   if (nu - h.start > 3600_000) { h.kvar = WRITES_PER_HOUR; h.start = nu; }
   if (h.kvar <= 0) return false;
   h.kvar--;
-  if (buckets.size > 10_000) buckets.clear(); // minnesvakt; nollställning är ofarlig
+  if (buckets.size > 10_000) buckets.clear(); // memory guard; resetting is harmless
   return true;
 }
 
@@ -76,7 +76,7 @@ export class HttpError extends Error {
 
 const newId = (langd, alfabet) =>
   Array.from(crypto.randomBytes(langd), (b) => alfabet[b % alfabet.length]).join("");
-const ID_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; // utan I/L/O/0/1
+const ID_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; // no I/L/O/0/1
 
 // ------------------------------------------------------------------ sandbox
 export function runJsCodec(kod, riktning, dataBuf, timeoutMs = 2000) {
@@ -102,7 +102,7 @@ export function runJsCodec(kod, riktning, dataBuf, timeoutMs = 2000) {
   });
 }
 
-// --------------------------------------------------- transformsteget (gemensamt)
+// ------------------------------------------------ the transform step (shared)
 // Before compression: a JS codec wins over a declarative schema, otherwise
 // plain minified JSON. Returns a Buffer.
 export async function transform(obj, meta, jsCode) {
@@ -193,7 +193,7 @@ async function estimateHeldOutPayload(dir, transformerade, kodek) {
   }
 }
 
-// ------------------------------------------------------------------- profiler
+// ------------------------------------------------------------------- profiles
 export function listProfiles() {
   return fs.readdirSync(PROFILE_DIR).sort().map((id) => {
     try {
@@ -202,7 +202,7 @@ export function listProfiles() {
                created: m.created, sampleCount: m.sampleCount, hasSchema: !!m.schema,
                hasJsCodec: m.hasJsCodec, estimatedPayload: m.estimatedPayload,
                dictVersion: m.dictVersion || 1,
-               // So the UI can turn the encryption reglage on and lock it
+               // So the UI can turn the encryption control on and lock it
                // rather than letting someone print a profile's documents in
                // the clear by leaving a checkbox unticked.
                encryption: m.encryption ?? null };
@@ -254,7 +254,7 @@ export async function createProfile({ name, description = "", codec = "B", sampl
     await requireJsRoundTrip(tolkade, jsCodec);
   } else if (schema === "auto") {
     try { spec = suggestSchema(tolkade); }
-    catch { spec = null; } // ingen deklarativ väg — kör ren JSON, ordboken gör jobbet
+    catch { spec = null; } // no declarative route — use plain JSON, the dictionary does the work
   } else if (schema && typeof schema === "object") {
     const error = validate(schema, tolkade);
     if (error) throw new HttpError(400, `Schema rejected: ${error}`);
@@ -341,7 +341,6 @@ export async function extendProfile(id, samples) {
   return { id, ...meta };
 }
 
-// Ordboksversion 1 heter ordbok.bin (ursprungsformatet, befintliga profiler
 // Dictionaries are named dict-v<N>.bin and are IMMUTABLE — brotli's back
 // references are measured from the start of the data, so a growing dictionary
 // would shift every distance and break every QR code already in print.
@@ -349,7 +348,7 @@ export function dictionaryPathForVersion(id, version) {
   const fil = `dict-v${version}.bin`;
   const vag = path.join(PROFILE_DIR, id, fil);
   if (fs.existsSync(vag)) return vag;
-  const kat = catalogDictionaryPath(id, version);   // katalogprofil?
+  const kat = catalogDictionaryPath(id, version);   // a catalogue profile?
   if (kat) return kat;
   throw new HttpError(404, `Profile ${id} has no dictionary version ${version}`);
 }

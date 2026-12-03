@@ -21,8 +21,8 @@
 }
 
 * { box-sizing: border-box; }
-/* Egna display-regler (.stor, input[type=file]) övertrumfar annars webbläsarens
-   [hidden] { display: none } och allt som skulle vara dolt syns. */
+/* Our own display rules (.stor, input[type=file]) would otherwise override the
+   browser's [hidden] { display: none }, and everything meant to be hidden shows. */
 [hidden] { display: none !important; }
 body {
   margin: 0 auto;
@@ -89,9 +89,9 @@ details summary { cursor: pointer; font-weight: 600; }
 h3 { font-size: 1rem; margin: 1.2rem 0 .4rem; }
 code { font-family: ui-monospace, monospace; }
 
-/* ------------------------------------------------------------ skannersidan */
-/* Mobilen först: hela sidan är smal, knapparna stora nog för tummen och
-   kameran får ta plats. Allt som rör avkodning ligger ovanför vecket. */
+/* ---------------------------------------------------------- the scanner page */
+/* Mobile first: the whole page is narrow, the buttons big enough for a thumb,
+   and the camera gets the room. Everything about decoding sits above the fold. */
 body.skanner { max-width: 32rem; padding: .8rem .8rem 2rem;
                padding-bottom: calc(2rem + env(safe-area-inset-bottom)); }
 body.skanner header { padding-right: 6.5rem; }
@@ -107,7 +107,7 @@ body.skanner h1 { font-size: 1.6rem; }
 #start-ruta { display: flex; flex-direction: column; gap: .7rem;
               padding: 1.6rem 1rem; align-items: stretch; text-align: center; }
 
-/* Fingervänliga mål: 48 px är den undre gränsen som faktiskt går att träffa. */
+/* Finger-sized targets: 48 px is the lower limit that can actually be hit. */
 .stor { min-height: 48px; display: inline-flex; align-items: center;
         justify-content: center; font-size: 1rem; }
 .helbred { width: 100%; margin-top: .7rem; }
@@ -125,7 +125,7 @@ body.skanner h1 { font-size: 1.6rem; }
               font-size: 13px; }
 #traff { margin-top: .5rem; }
 
-/* ------------------------------------------------------------- demosidan */
+/* ------------------------------------------------------------ the demo page */
 .demo-tag { font-size: 1rem; color: var(--dampad); font-weight: 400; }
 .steg { opacity: 0; transform: translateY(12px);
         transition: opacity .6s ease, transform .6s ease;
@@ -161,7 +161,7 @@ td:nth-child(2) { font-variant-numeric: tabular-nums; }
 footer { margin-top: 2.5rem; color: var(--dampad); font-size: .85rem;
          border-top: 1px solid var(--ram); padding-top: .8rem; }
 
-/* Språkväljaren sitter i headern, diskret till höger. */
+/* The language picker sits in the header, discreetly on the right. */
 .sprakval { position: absolute; top: 1.2rem; right: 1.2rem; font: inherit;
             font-size: .85rem; padding: .25rem .4rem; border: 1px solid var(--ram);
             border-radius: 6px; background: var(--bg); color: var(--dampad); }
@@ -170,9 +170,9 @@ header { position: relative; padding-right: 7rem; }
 .exempelrad { margin-top: 0; }
 .exempelrad select { max-width: 100%; }
 
-/* ---------------------------------------------- dokumentsidor (about.html) */
-/* Genererade ur Markdown av scripts/render-md.mjs. Lite bredare än formulär-
-   sidorna och med luft mellan rubrikerna, för det här är text att läsa. */
+/* --------------------------------------------- document pages (about.html) */
+/* Generated from Markdown by scripts/render-md.mjs. A little wider than the
+   form pages, with air between the headings, because this is text to read. */
 body.dokument { max-width: 44rem; padding: 1.6rem 1.2rem 3rem; }
 .dokument h1 { font-size: 2.4rem; margin: .4rem 0 .6rem; }
 .dokument h2 { font-size: 1.45rem; margin: 2.2rem 0 .7rem; }
@@ -184,7 +184,7 @@ body.dokument { max-width: 44rem; padding: 1.6rem 1.2rem 3rem; }
 .dokument code { background: color-mix(in srgb, var(--hz) 9%, transparent);
                  padding: .05em .3em; border-radius: 4px; font-size: .92em; }
 .dokument pre code { background: none; padding: 0; font-size: inherit; }
-/* Tabellerna är mest siffror, och breda nog att behöva rulla på en telefon. */
+/* The tables are mostly figures, and wide enough to need scrolling on a phone. */
 .tabellruta { overflow-x: auto; margin: 1rem 0; }
 .tabellruta table { min-width: 22rem; }
 .dokument td, .dokument th { padding: .4rem .9rem .4rem 0; }
@@ -205,12 +205,12 @@ body.dokument { max-width: 44rem; padding: 1.6rem 1.2rem 3rem; }
   .sprakknapp { position: static; display: block; margin: 0 0 1rem auto; }
 }
 
-/* ------------------------------------------------------- krypteringspanelen */
-/* Kryptering ligger medvetet i en egen ruta under typvalet, för den hör inte
-   till profilen: profilen är publik och delad, lösenordet är ditt och hör
-   till just den koden. Rutan är stängd som standard — de flesta koder ska
-   inte krypteras, och ett förvalt kryss som låser ett dokument bakom ett
-   lösenord ingen skrivit ner är värre än inget kryss. */
+/* ------------------------------------------------------ the encryption panel */
+/* Encryption deliberately lives in its own box below the type choice, because
+   it does not belong to the profile: the profile is public and shared, the
+   password is yours and belongs to that one code. The box is closed by
+   default — most codes should not be encrypted, and a pre-ticked box that
+   locks a document behind a password nobody wrote down is worse than no box. */
 #krypto-ruta { border: 1px solid var(--ram); border-radius: 10px;
                padding: .7rem .9rem; margin-top: 1.2rem; }
 #krypto-ruta summary { color: var(--hz); }
@@ -220,9 +220,9 @@ body.dokument { max-width: 44rem; padding: 1.6rem 1.2rem 3rem; }
                    font-weight: 400; }
 .rad label.kryss input { margin: 0; }
 
-/* Kvittot: nyckel-id:t är det enda som står på papperet, och lösenordet visas
-   aldrig tillbaka. Ramen är varnande snarare än dekorativ — texten säger att
-   ett glömt lösenord är ett förlorat dokument, och det är sant. */
+/* The receipt: the key id is the only thing printed on the paper, and the
+   password is never shown back. The border warns rather than decorates — the
+   text says a forgotten password is a lost document, and that is true. */
 .krypto-kvitto { border: 1px solid var(--hz); border-radius: 10px;
                  padding: .2rem .9rem .9rem; margin-top: 1.4rem; }
 .krypto-kvitto h2 { margin-top: .9rem; }

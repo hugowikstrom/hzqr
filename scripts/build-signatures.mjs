@@ -1,7 +1,7 @@
 // Build matching signatures for the catalogue.
 //
 // Automatic profile selection cannot try every profile — that would be
-// 1000 brotli runs per request. Instead each profile gets a small signature,
+// one brotli run per profile per request. Instead each profile gets a small signature,
 // and at packing time every signature is scored (microseconds) to produce a
 // shortlist that is then measured for real.
 //
@@ -11,8 +11,7 @@
 //           usable at all, and therefore weighs most.
 //   words — the most frequent string tokens. Captures language and subject
 //           vocabulary, and separates menu-lunch-sv from menu-lunch-de where
-//           the keys are
-//             identiska.
+//           the keys are identical.
 //
 //     node scripts/build-signatures.mjs
 

@@ -120,9 +120,9 @@ function ritaAnalys() {
         ? " " + t("metrics.enums", m.enumerable.length, m.enumerable[0].field,
                   m.enumerable[0].unique, m.enumerable[0].occurrences) : "");
 
-  // Bara det som faktiskt fungerar visas. Ett alternativ som inte ryms, eller
-  // en profil som inte passar datat, är inte ett val — det är brus mellan de
-  // val som finns. Räknas i stället upp i en rad under korten.
+  // Only what actually works is shown. An option that does not fit, or a
+  // profile that does not suit the data, is not a choice — it is noise among
+  // the choices that exist. Those are listed in one line below the cards.
   const lista = $("kort-lista");
   lista.innerHTML = "";
   const fungerar = r.options.filter((a) => a.fits && !a.error);

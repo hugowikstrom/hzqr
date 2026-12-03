@@ -27,9 +27,8 @@ anywhere `brotli` is on PATH. The catalogue uses brotli.
     hzqr.py encode --config profile-<ID>.json < data.json
     hzqr.py encode --packed [--codec B|Z] < data.json
 
-Install the catalogue once with `bundle` (2.8 MB, 1000 profiles — the
-published bundle is still the older synthetic library, not the 81 measured
-profiles in the hzqr repository) and every
+Install the catalogue once with `bundle` (the 81 measured profiles, about
+0.6 MB in one request) and every
 catalogue payload decodes offline from then on, with no --config needed.
 Anything the bundle does not hold — someone's own profile, or one added after
 the bundle was built — is fetched on demand with `fetch`, or automatically
@@ -96,7 +95,7 @@ def local_profile(profile_id: str) -> Path | None:
 
 
 def install_bundle(dest: str | Path | None = None) -> Path:
-    """Download and unpack the catalogue bundle (2.8 MB)."""
+    """Download and unpack the catalogue bundle (81 profiles, about 0.6 MB)."""
     import io
     import tarfile
     xdg = os.environ.get("XDG_DATA_HOME") or (Path.home() / ".local" / "share")

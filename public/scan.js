@@ -99,7 +99,7 @@ async function loop() {
     try {
       const text = await lasEnRuta();
       if (text) { traff(text); return; }
-    } catch { /* en misslyckad ruta är ingen nyhet — fortsätt */ }
+    } catch { /* a frame that fails to read is not news — keep going */ }
     // Tell the user it is working rather than stuck. The count is the point:
     // scanning a difficult code is supposed to take several frames.
     if (forsok > 6 && forsok % 3 === 0)

@@ -9,8 +9,8 @@ import { shortlist } from "./catalog.mjs";
 
 // ------------------------------------------------------------- data metrics
 export function measureData(obj, originalText) {
-  const nycklar = new Map(); // namn → antal förekomster
-  const strangfalt = new Map(); // nyckel → Set av värden + antal
+  const nycklar = new Map(); // name → number of occurrences
+  const strangfalt = new Map(); // key → Set of values + count
   let antalStr = 0, antalTal = 0, antalBool = 0, antalNull = 0;
   let strangMassa = "";
 
@@ -49,7 +49,7 @@ export function measureData(obj, originalText) {
 
   const totalNyckelforekomster = [...nycklar.values()].reduce((a, b) => a + b, 0);
   const nyckelbyte = [...nycklar.entries()]
-    .reduce((a, [k, n]) => a + (k.length + 3) * n, 0); // "k": per förekomst
+    .reduce((a, [k, n]) => a + (k.length + 3) * n, 0); // "k": per occurrence
 
   return {
     originalBytes: Buffer.byteLength(originalText, "utf8"),
@@ -113,8 +113,8 @@ export async function measureOptions(obj, originalText, tryEcc) {
   }
 
   // Every one of the user's own profiles is tried (there are few). Of the
-  // catalogue's 1000, only those the signature points at — measuring all of
-  // them would be 1000 brotli runs per analysis.
+  // catalogue's profiles, only those the signature points at — measuring all
+  // of them would be one brotli run per profile, per analysis.
   const kandidater = [
     ...listProfiles().map((p) => ({ id: p.id, name: p.name, own: true })),
     ...shortlist(obj, 4).map((k) => ({ id: k.id, name: k.typ, own: false })),

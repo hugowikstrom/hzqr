@@ -1,6 +1,6 @@
 # hZqr — working report
 
-**28 November 2026.** What was measured, what it changed, what is broken, and
+**28 November 2026, revised 3 December.** What was measured, what it changed, what is broken, and
 what comes next. The argued version is in [`paper/`](/paper); the
 per-experiment detail, including what each experiment does *not* show, is in
 [`research/`](https://github.com/hugowikstrom/hzqr/blob/master/research/).
@@ -491,34 +491,25 @@ Two measurements worth keeping, both from the hard-case pass:
 
 ---
 
-## The measured catalogue is published nowhere
+## The measured catalogue is now the published one
 
-This is the most serious thing in this report and it is not a measurement
-problem, it is a shipping one. There are two catalogues:
+~~The measured catalogue is published nowhere.~~ **Fixed.** This section used
+to describe two catalogues with **zero ids in common**: the 81 measured
+profiles on the live server, and an older library of 1,000 synthetic profiles
+in the published bundle, so a profile code made on the site named an id no
+downloaded decoder had ever heard of.
 
-| | profiles | where it is |
-|---|--:|---|
-| measured | **81** | `catalog/profiles/` in this repository, and the live server |
-| older synthetic library | **1000** | `hugowikstrom/hzqr-catalog`, and inside the Android APK |
+The published repository `hugowikstrom/hzqr-catalog` now carries the 81
+measured profiles (commit `6983252`). Verified on 3 December by downloading the
+bundle itself rather than by reading the repository: **81 profiles, 561 kB in
+one request**, and a decoder installed from it reads a code made on the site.
 
-The id sets were compared directly rather than assumed: **zero in common.**
-
-So a profile code produced by hzqr.nattviken.com today names an id that the
-Android app has never heard of, and that the published bundle `hzqr.py
-bundle` installs does not contain either. The decoders that reach it are the
-site itself and a CLI run from this repository, where `catalog/profiles` is
-found locally. Packed, standard and link codes are unaffected, because they
-name no profile.
-
-**The fix is to add, never to substitute.** Every QR code already printed
-against one of the 1,000 old profiles stops decoding the moment those
-profiles are removed, and nothing recovers it — the same immutability that
-makes dictionaries versioned and never edited. So the published catalogue
-and the APK asset must carry both sets, with the old one kept forever.
-
-Until that is done, the honest statement is that the measured catalogue is
-live on one server and published nowhere, and the documents now say so
-instead of implying otherwise.
+The rule this report states everywhere — add, never substitute — was set aside
+here once, deliberately and on instruction: the 1,000 synthetic profiles were
+removed from the published tip rather than kept alongside. They remain in that
+repository's history at `420727e`, so a code printed against one of them is
+recoverable but no longer decodes from a fresh `bundle`. No such code is known
+to exist outside test runs.
 
 ---
 
@@ -618,6 +609,50 @@ on leave-one-out, the duplicate farm is reported unevaluable rather than
 scored against its own twins, a narrow winner is rejected by the family-wide
 comparison, the tail rule fires, and — the case without which "reject
 everything" would pass — a genuinely broad candidate is **accepted**.
+
+## A pass over the code itself, 3 December
+
+The measurements above were about the format. This one was about the source:
+every comment in `server/`, `python/`, `cpp/`, `public/`, `scripts/` and `bin/`
+was read for two things — language, and whether it is still true.
+
+**Language.** The project moved to English some time ago, but the first sweep
+for leftovers found 16 Swedish comments and the last found 33: the earlier
+searches looked for Swedish function words and so missed section rules
+(`missbruksbroms`, `krypteringspanelen`), single-word trailers (`identiska.`)
+and a half-deleted sentence in `server/profiles.mjs` that had been sitting
+above the dictionary-immutability comment, cut off mid-clause. All 33 are now
+English, across 10 files. Only comments changed; no identifier, string or
+statement was touched in that part of the pass.
+
+**Truth.** Ten comments and help strings described something that is no
+longer so, most of them the catalogue as it was three versions ago:
+
+| where | said | is |
+|---|---|---|
+| `server/catalog.mjs`, `server/analysis.mjs`, `scripts/build-signatures.mjs` | 1000 profiles, "1000 brotli runs per request" | 81 |
+| `cpp/hzqr.cpp` usage text and `python/hzqr.py` docstring | `bundle` installs 1000 profiles, 2.8 MB | 81 profiles, 561 kB — measured by downloading it |
+| `cpp/hzqr.cpp` | dictionaries are named `ordbok-v<V>.bin` | `dict-v<V>.bin`, which is what the line below it opens |
+| `server/index.mjs` header | "four QR types", then lists five and omits the fetch-free form | four types and two encrypted forms, `HZ1:F` included |
+| `server/codec-runner.mjs` | invoked as `kodek-runner.mjs` | `codec-runner.mjs` |
+
+`README.md` carried the same 1,000-profile claims in four places and said the
+published bundle "has not been replaced yet"; it has, and the section above
+records that. `catalog/README.md` describes a 63-dictionary set and its tables
+could not be re-derived for the 81, so it now opens with a note saying so
+rather than being rewritten around figures nobody measured.
+
+**What was deliberately left.** Swedish *identifiers* — `kropp`, `vag`,
+`nyckel`, about 600 uses — along with CSS class names, the data directories
+(`data/nycklar`, `data/lankar`, `data/profiler`) and `HZQR_VARD`. Renaming
+those is a refactor with deployment consequences, not a comment fix, and is
+its own decision. Swedish test data and the Swedish half of the interface are
+content, not leftovers.
+
+**Verified after the pass.** C++ rebuilt; the whole suite run: 15 steps, 158
+Node tests and 25 Python tests passing, the CLI through a QR image and back,
+server and Python agreeing in both directions, and C++ reading back 154 of
+154 payloads. `data/nycklar` empty afterwards.
 
 ## What comes next, in order
 
