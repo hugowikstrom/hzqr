@@ -48,7 +48,7 @@ import { createInvite, redeemInvite, readInvite, hasAccess, grantCookie, inviteO
 import { shortlist, catalogProfileCount, v2DictPath, v2Bundle, v2Shortlist,
          readV2Profile, v2ProfileCount, listV2Profiles } from "./catalog.mjs";
 import { seal, open as unseal, deriveKey, deriveProfileKey, deriveCodeKey,
-         buildTweak, MIN_BYTES } from "./encrypt.mjs";
+         buildTweak, MIN_BYTES, MAX_BYTES } from "./encrypt.mjs";
 import { createKeyRecord, readKeyRecord, recordDelivery, publicKeyView,
          revokeKey, SUITES, KEY_ID, newCode, newSalt } from "./keys.mjs";
 import {
@@ -273,6 +273,17 @@ function tweakFor(suite, keyId, env) {
  * asserted in the tests rather than claimed here.
  */
 function refuseShortPayload(compressed, envelope) {
+  // The other end of the same range. No QR code holds this much, so it is
+  // only ever reached by encrypting a document that could not be printed
+  // anyway -- but it used to be accepted, with the cipher's block counter
+  // wrapping silently, so it is refused here by name.
+  if (compressed.length > MAX_BYTES)
+    throw new HttpError(400,
+      `hZqr-E1 refuses payloads over ${MAX_BYTES} bytes, and this one is ` +
+      `${compressed.length}. That is several times what the largest QR code ` +
+      "can carry, so there is nothing to print; a link code is the type for " +
+      "a document this size.",
+      { tooLong: true, bytes: compressed.length, ceiling: MAX_BYTES });
   if (compressed.length < MIN_BYTES)
     throw new HttpError(400,
       `hZqr-E1 refuses payloads under ${MIN_BYTES} bytes, and this one is ` +

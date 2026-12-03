@@ -64,6 +64,11 @@ LABEL = b"hZqr/enc/1"
 # nothing real -- and padding up to a floor would need a length field, which is
 # growth, which is the one thing this module exists to avoid.
 MIN_BYTES = 16
+# The round function's block counter is one byte, so a half-block is at most
+# 255 * 32 = 8160 bytes; past that the counter cannot be written. Far above
+# anything a QR code holds (2,953 bytes), and refused by name rather than by
+# whatever error bytes([i, 256]) happens to raise.
+MAX_BYTES = 2 * 255 * 32
 
 # Frozen per suite, FOREVER. Bumping N would silently break every code already
 # printed, because the key would differ and the failure is "does not decode".
@@ -193,6 +198,8 @@ def _feistel(key, tweak, data, decrypt=False):
     n = len(data)
     if n < MIN_BYTES:
         raise ValueError(f"hZqr-E1 refuses payloads under {MIN_BYTES} bytes, got {n}")
+    if n > MAX_BYTES:
+        raise ValueError(f"hZqr-E1 refuses payloads over {MAX_BYTES} bytes, got {n}")
     k_msg = hmac.new(key, LABEL + _u16be(len(tweak)) + tweak + _u32be(n),
                      hashlib.sha256).digest()
     a = n >> 1

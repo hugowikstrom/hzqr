@@ -52,7 +52,7 @@ sh scripts/test-crypto-e2e.sh
 echo "== the awkward cases: malformed headers, Unicode passwords, odd documents"
 sh scripts/test-hard.sh
 
-echo "== c++: every example document, and a clear refusal for encrypted ones"
+echo "== c++: every example document, and every encrypted form in both directions"
 sh scripts/test-cpp.sh
 
 echo

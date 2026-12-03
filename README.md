@@ -259,7 +259,7 @@ Both clients work out which kind of source a `--base` points at on their own.
 | Language | Path | Notes |
 |---|---|---|
 | JavaScript | `server/` | the server and web UI |
-| C++ | `cpp/` | CLI, NDK-ready core; brotli + zstd via system libraries |
+| C++ | `cpp/` | CLI, NDK-ready core; brotli + zstd via system libraries. Reads and writes encrypted codes too, which adds libcrypto and ICU |
 | Python | `python/hzqr.py` | single file, no pip install for zstd (Python 3.14's `compression.zstd`); brotli via the `brotli` package or the `brotli` CLI |
 
 ```sh

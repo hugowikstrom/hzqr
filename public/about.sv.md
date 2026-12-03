@@ -461,17 +461,19 @@ varje avkodare läser varje kodare, och det gör den.
 | | Var | Noteringar |
 |---|---|---|
 | JavaScript | servern och webbgränssnittet | inga beroenden |
-| C++ | kommandoradsverktyget, och Android-kärnan | brotli + zstd via systembiblioteken |
-| Python | en enda fil | zstd kräver inga installationer på Python 3.14 |
+| C++ | kommandoradsverktyget, och Android-kärnan | brotli + zstd via systembiblioteken; för krypterade koder även libcrypto och ICU |
+| Python | en fil för läsbara koder, tre små moduler bredvid | zstd kräver inga installationer på Python 3.14 |
 
 | Del | Filer | Rader |
 |---|---:|---:|
-| Server | 8 | 1 500 |
-| C++-kärna och CLI | 3 | 787 |
-| Python | 1 | 553 |
-| Webbgränssnitt | 4 | 983 |
-| Android, Kotlin | 4 | 509 |
-| Android, JNI-skal | 1 | 187 |
+| Server | 13 | 3 387 |
+| C++-kärna, chiffer och CLI | 5 | 1 583 |
+| Python | 4 | 2 205 |
+| Webbgränssnitt, enbart skript | 5 | 1 645 |
+| Android, Kotlin | 5 | 767 |
+| Android, JNI-skal | 1 | 196 |
+
+Räknat den 3 december 2026, tester undantagna.
 
 Bara egen kod. Skannersidan bär dessutom en inlånad QR-*läsare*, som är någon
 annans 10 000 rader och inte räknas här.

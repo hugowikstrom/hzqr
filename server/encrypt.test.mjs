@@ -11,7 +11,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
-import { seal, open, deriveKey, buildTweak, MIN_BYTES, ROUNDS,
+import { seal, open, deriveKey, buildTweak, MIN_BYTES, MAX_BYTES, ROUNDS,
          SCRYPT_N, SCRYPT_R, SCRYPT_P, VERSION } from "./encrypt.mjs";
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
@@ -113,6 +113,20 @@ test("refuses a payload under the Luby-Rackoff floor", () => {
     assert.throws(() => seal(KEY, TWEAK, crypto.randomBytes(n)), /under 16 bytes/);
   }
   assert.doesNotThrow(() => seal(KEY, TWEAK, crypto.randomBytes(16)));
+});
+
+// The round function's block counter is one byte. Past 255 blocks per half it
+// wraps, the keystream repeats inside one message, and -- before this limit
+// existed -- nothing said so: this implementation sealed 300 kB happily while
+// Python raised an unrelated-looking error for the same input. Found by
+// running the C++ tool over every example document.
+test("refuses a payload past what the block counter can number", () => {
+  const edge = crypto.randomBytes(MAX_BYTES);
+  assert.deepEqual(open(KEY, TWEAK, seal(KEY, TWEAK, edge)), edge);
+  assert.throws(() => seal(KEY, TWEAK, crypto.randomBytes(MAX_BYTES + 1)),
+                /over 16320 bytes/);
+  assert.throws(() => open(KEY, TWEAK, crypto.randomBytes(MAX_BYTES + 1)),
+                /over 16320 bytes/);
 });
 
 test("refuses a pad shorter than the message", () => {

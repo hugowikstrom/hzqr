@@ -3,8 +3,8 @@
 #
 # The C++ tool is the implementation that gets exercised least, and it is
 # the one a deployment is most likely to actually run: no Python, no Node,
-# one binary. It cannot read encrypted codes -- its core has no scrypt --
-# so this covers packed and profile, which is everything it claims.
+# one binary. This covers packed and profile; scripts/test-cpp-crypt.py,
+# started at the end, covers every encrypted form.
 #
 # It found one defect on its first run: `auto` can name a profile that only
 # the server has, and this tool looked only in the catalogue. 2 of 154.
@@ -63,17 +63,6 @@ done
 echo "  c++: $pass payloads read back identically, $fail failures"
 [ "$fail" -eq 0 ] || exit 1
 
-# And it must refuse an encrypted code clearly rather than reporting it as
-# damaged: the format is known, this build simply has no scrypt.
-ENC=$(python3 -c "
-import json;print(json.dumps({'json':open('$T/d.json').read(),'type':'packed',
- 'codec':'B','encrypt':{'suite':'F','code':'CPPPROV123456'}}))" \
-  | curl -fsS "$BASE/api/encode" -H 'Content-Type: application/json' \
-         --data-binary @- | python3 -c "import json,sys;print(json.load(sys.stdin)['payload'])")
-if ./cpp/hzqr-cli decode -p "$ENC" >/dev/null 2>"$T/e.txt"; then
-  echo "  FAIL: the C++ tool claimed to decrypt" >&2; exit 1
-fi
-grep -q "scrypt" "$T/e.txt" || {
-  echo "  FAIL: unhelpful message for an encrypted code: $(cat "$T/e.txt")" >&2
-  exit 1; }
-echo "  c++: refuses an encrypted code and says why"
+# Encrypted codes, every form, in both directions -- see the script for why
+# agreement is the whole test.
+python3 scripts/test-cpp-crypt.py "$BASE"

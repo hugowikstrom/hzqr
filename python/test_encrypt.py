@@ -47,6 +47,15 @@ class Codec(unittest.TestCase):
                 E.seal(KEY, TWEAK, secrets.token_bytes(n))
         E.seal(KEY, TWEAK, secrets.token_bytes(16))
 
+    def test_refuses_what_the_block_counter_cannot_number(self):
+        # One byte of counter: 255 blocks per half, 16320 bytes in all. The
+        # edge must work and one byte past it must be refused BY NAME -- it
+        # used to surface as "bytes must be in range(0, 256)".
+        edge = os.urandom(E.MAX_BYTES)
+        self.assertEqual(E.open_(KEY, TWEAK, E.seal(KEY, TWEAK, edge)), edge)
+        with self.assertRaisesRegex(ValueError, "over 16320 bytes"):
+            E.seal(KEY, TWEAK, os.urandom(E.MAX_BYTES + 1))
+
     def test_refuses_short_pad(self):
         """A pad of one 5-bit symbol per payload byte covers 2520 of 4032 bits
         and leaves three bits of every byte in the clear."""

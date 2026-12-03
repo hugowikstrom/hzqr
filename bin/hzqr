@@ -12,9 +12,9 @@
 # image and `zbar-tools` only to read one back; both say so if they are
 # missing rather than failing obscurely.
 #
-# The C++ tool, cpp/hzqr-cli, is faster and has no Python dependency, but
-# it cannot read encrypted codes: its core has no scrypt. Use this one for
-# anything encrypted.
+# The C++ tool, cpp/hzqr-cli, is faster and has no Python dependency. It
+# reads every encrypted form and writes the fetch-free one; this tool is
+# still the only one with the single-stage commands and the QR image steps.
 set -e
 here=$(cd "$(dirname "$(readlink -f "$0")")" && pwd)
 exec python3 "$here/../python/hzqr.py" "$@"

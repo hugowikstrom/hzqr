@@ -468,17 +468,19 @@ does.
 | | Where | Notes |
 |---|---|---|
 | JavaScript | the server and web UI | zero dependencies |
-| C++ | command line tool, and the Android core | brotli + zstd via system libraries |
-| Python | one file | zstd needs nothing installed on Python 3.14 |
+| C++ | command line tool, and the Android core | brotli + zstd via system libraries; for encrypted codes also libcrypto and ICU |
+| Python | one file for readable codes, three small modules beside it | zstd needs nothing installed on Python 3.14 |
 
 | Component | Files | Lines |
 |---|---:|---:|
-| Server | 8 | 1,500 |
-| C++ core and CLI | 3 | 787 |
-| Python | 1 | 553 |
-| Web UI | 4 | 983 |
-| Android, Kotlin | 4 | 509 |
-| Android, JNI shim | 1 | 187 |
+| Server | 13 | 3,387 |
+| C++ core, cipher and CLI | 5 | 1,583 |
+| Python | 4 | 2,205 |
+| Web UI, scripts only | 5 | 1,645 |
+| Android, Kotlin | 5 | 767 |
+| Android, JNI shim | 1 | 196 |
+
+Counted on 3 December 2026, tests excluded.
 
 Own code only. The scanner page also carries a vendored QR *reader*, which is
 someone else's 10,000 lines and is not counted here.

@@ -478,8 +478,10 @@ produced. A failing test now keeps its key and prints it.
 Built and verified: the cipher in both languages, 16 cipher vectors and 7
 payload vectors, zero growth, avalanche and tamper-rejection as tests, 82
 matrix cells, 12 end-to-end tests over HTTP, and a cross-implementation
-script. Not yet built: the clinical suite with a signature, key caching for
-`HZ1:E`, and `HZ1:F` in C++ and Android, which need a vendored scrypt.
+script. Not yet built: the clinical suite with a signature, and key caching
+for `HZ1:E`. ~~`HZ1:F` in C++, which needs a vendored scrypt~~ — built on 3
+December without vendoring anything; see "Encryption reaches the C++ tool"
+below.
 
 Two measurements worth keeping, both from the hard-case pass:
 
@@ -653,6 +655,62 @@ content, not leftovers.
 Node tests and 25 Python tests passing, the CLI through a QR image and back,
 server and Python agreeing in both directions, and C++ reading back 154 of
 154 payloads. `data/nycklar` empty afterwards.
+
+## Encryption reaches the C++ tool
+
+`cpp/hzqr-cli` was the one implementation that could not read an encrypted
+code. It refused them politely — "the C++ core has no scrypt yet" — and the
+plan said the repair was 250 lines of vendored scrypt, because the Android
+NDK ships no OpenSSL. Android has since been dropped, and with it the reason:
+on the machine this tool is for, scrypt is a library call.
+
+So nothing was vendored. `cpp/hzqr_crypt.cpp` is a 300-line port of
+`server/encrypt.mjs` over libcrypto (HMAC-SHA256, scrypt) and ICU (NFKC), kept
+outside the dependency-free core. The tool now reads `HZ1:F` and `HZ1:E` in
+every suite, and writes `HZ1:F`.
+
+| | |
+|---|--:|
+| cipher vectors reproduced on the first build | 16 of 16 |
+| stored encrypted codes opened with `--offline`, no server | 7 of 7 |
+| server-made encrypted codes read, packed and profile | 152 |
+| C++-made packed codes read by the server **and** Python | 80 |
+| C++-made profile codes read by the server | 70 |
+| awkward passwords agreeing in both directions | 6 of 6 |
+| wrong passwords accepted | 0 of 200 |
+| one encrypted decode, whole process | about 140 ms, against 9 ms unencrypted and 250 ms in Python |
+
+Two traps, both recorded where the next port will meet them. **scrypt's
+memory ceiling must be set, and the obvious value fails:** these parameters
+need 128·r·(N+2) bytes, which is 32 MiB plus 3,072, so both OpenSSL's default
+and a hand-written `32 * 1024 * 1024` are refused, with an error that reads
+like a bug. **And scrypt was never the hard half.** The derivation is
+`scrypt(NFKC(strip(password)))`, C++ has no NFKC, and a password normalised
+differently throws nothing — it derives another key and reads as a typo.
+
+### The defect this found, in the two implementations that already worked
+
+Running the new tool over every example document made Python fail on one of
+them with `bytes must be in range(0, 256)`. The document was 309 kB; the
+server had sealed it without complaint.
+
+The cipher's round function numbers its output blocks with **one byte**. That
+caps a half-block at 255 × 32 = 8,160 bytes, which the comments have always
+said — "above the largest half-block a QR code can hold" — and which nothing
+enforced. Past it, Python could not write the counter and raised an unrelated
+error; **Node wrapped the counter silently, so the keystream repeated inside a
+single message**; and the new C++ port, being faithful, wrapped too.
+
+No printed code is affected: the limit is 16,320 bytes and the largest QR code
+holds 2,953. But a limit that exists has to be a refusal, and it was three
+different behaviours in three implementations, one of them wrong in the way
+ciphers must not be. All three now refuse above 16,320 bytes by name, the
+server as a 400 rather than as a sealed payload, with the edge itself tested
+to round-trip in each.
+
+Once again the defect was in a path nobody reaches on purpose, and was found
+by pointing a new implementation at inputs the old ones had only ever been
+shown one at a time.
 
 ## What comes next, in order
 

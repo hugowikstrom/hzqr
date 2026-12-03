@@ -38,6 +38,15 @@ const LABEL = Buffer.from("hZqr/enc/1", "utf8");
 // 64 bits. Padding up to a floor would need a length field, which is growth.
 export const MIN_BYTES = 16;
 
+// And a ceiling, which the round function sets: its block counter is ONE
+// byte, so a half-block is at most 255 * 32 = 8160 bytes. Past that the
+// counter wraps and the keystream repeats inside a single message. Nothing
+// printable comes near it -- the largest QR code holds 2,953 bytes -- but this
+// function was happy to be handed 300 kB and wrap silently, while Python
+// raised an unrelated-looking error for the same input. A limit that exists
+// has to be a refusal, in every implementation, saying what it is.
+export const MAX_BYTES = 2 * 255 * 32;
+
 // Frozen per suite, FOREVER -- bumping N would silently break every code
 // already printed. Never configurable, never on the wire.
 export const SCRYPT_N = 1 << 15;
@@ -177,6 +186,9 @@ function feistel(key, tweak, data, decrypt = false) {
   const n = data.length;
   if (n < MIN_BYTES) {
     throw new Error(`hZqr-E1 refuses payloads under ${MIN_BYTES} bytes, got ${n}`);
+  }
+  if (n > MAX_BYTES) {
+    throw new Error(`hZqr-E1 refuses payloads over ${MAX_BYTES} bytes, got ${n}`);
   }
   const kMsg = mac(key,
     Buffer.concat([LABEL, u16be(tweak.length), tweak, u32be(n)]));

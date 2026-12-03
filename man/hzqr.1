@@ -413,8 +413,12 @@ binary and the payloads are identical.
 .BR brotli (1)
 .PP
 .B cpp/hzqr\-cli
-is a faster build with no Python dependency, but it cannot read encrypted
-codes: its core has no scrypt.
+is a faster build with no Python dependency. It reads every encrypted form
+and writes the fetch\-free one, taking the password from
+.BR \-\-code ,
+from
+.B HZQR_CODE
+or from the same per\-profile store this tool keeps.
 .PP
 The measurements behind every figure quoted here, each with a section stating
 what it does

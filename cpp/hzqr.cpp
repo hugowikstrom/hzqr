@@ -10,6 +10,9 @@
 //   HZ1:P<K>:<Base45>            packed, self-contained (K: B=brotli, Z=zstd)
 //   HZ1:R<K><ID>[.<V>]:<Base45>  profile payload; <ID> is a 6-char profile id,
 //                                <V> is the dictionary version (absent = 1)
+//   HZ1:F<K><SALT>:<Base45>      encrypted, fetch-free: the password is the
+//   HZ1:F<K><ID>[.<V>].<SALT>:…  only secret and nothing is stored anywhere
+//   HZ1:E<KEYID>:<Base45>        encrypted under a key record on the server
 //   <bare Base45>                legacy format: packed zstd
 //   ...#<base64url>              legacy fragment: zstd (or <K><base64url>)
 //
@@ -31,8 +34,16 @@
 //       Encode JSON from stdin to an HZ1 profile payload on stdout.
 //   hzqr-cli encode --packed [-k B|Z] [< data.json]
 //       Encode without a profile (self-contained packed payload).
+//   ... encode ... --suite F --code <password>
+//       Encrypt with hZqr-E1, fetch-free. Decoding takes the same --code.
 //
-// Build: make   (needs libbrotli-dev, libzstd-dev; curl at runtime for fetch)
+// The password comes from --code (`-` reads a line from stdin), else from
+// $HZQR_CODE, else from the store the Python tool keeps per profile in
+// $XDG_CONFIG_HOME/hzqr/codes.json. A command line is visible to `ps` and to
+// the shell history, which is why the other two exist.
+//
+// Build: make   (needs libbrotli-dev, libzstd-dev, libssl-dev, libicu-dev;
+//                curl at runtime for fetch and for HZ1:E key records)
 
 #include <brotli/decode.h>
 #include <brotli/encode.h>
@@ -55,6 +66,7 @@
 #include <vector>
 
 #include "hzqr_core.h"
+#include "hzqr_crypt.h"
 
 // The format itself lives in hzqr_core, shared verbatim with the Android app.
 // What follows is the command line around it: files, network, arguments.
@@ -68,6 +80,17 @@ using hzqr::compress_with;
 using hzqr::zstd_decompress;
 using hzqr::decompress_with;
 using hzqr::encode_object;
+using hzqr::plausible;
+using hzqr::build_tweak;
+using hzqr::derive_key;
+using hzqr::derive_profile_key;
+using hzqr::derive_code_key;
+using hzqr::seal;
+using hzqr::new_salt;
+using hzqr::from_hex;
+using hzqr::to_hex;
+using hzqr::CRYPT_MIN_BYTES;
+using hzqr::CRYPT_MAX_BYTES;
 using hzqr::decode_object;
 
 // ----------------------------------------------------------------- utilities
@@ -309,7 +332,270 @@ static void print_content(const bytes& out) {
   else std::cout << text << "\n";
 }
 
-static int cmd_decode(Profile* profile, std::string payload) {
+// ------------------------------------------------------------- encryption
+struct CryptOptions {
+  std::string code;          // as given; "-" means a line from stdin
+  bool code_given = false;
+  std::string server = SERVER_BASE;   // where HZ1:E key records live
+  std::string key_record;    // a key record on disk, instead of fetching it
+  bool offline = false;
+};
+
+// A password belongs to a PROFILE, not to a code: one opens every code packed
+// against that profile. So the store is keyed by profile id, with "-" for
+// codes that name none -- the same file and the same keys the Python tool
+// writes. This tool only reads it.
+static std::string stored_code(const std::string& profile_id) {
+  const char* xdg = std::getenv("XDG_CONFIG_HOME");
+  const char* home = std::getenv("HOME");
+  std::string dir = (xdg && *xdg) ? xdg : std::string(home ? home : ".") + "/.config";
+  auto raw = read_file(dir + "/hzqr/codes.json");
+  if (!raw) return "";
+  const json j = json::parse(raw->begin(), raw->end(), nullptr, false);
+  if (!j.is_object()) return "";
+  const std::string key = profile_id.empty() ? "-" : profile_id;
+  return j.contains(key) && j[key].is_string() ? j[key].get<std::string>() : "";
+}
+
+static std::string resolve_code(const CryptOptions& o, const std::string& profile_id) {
+  if (o.code_given) {
+    if (o.code != "-") return o.code;
+    std::string line;
+    std::getline(std::cin, line);
+    return line;
+  }
+  if (const char* env = std::getenv("HZQR_CODE"); env && *env) return env;
+  return stored_code(profile_id);
+}
+
+// Run curl and return what it printed. HZ1:E needs one GET for the record and,
+// for a one-time pad, one POST: fetching a URL is something crawlers and
+// retries do by themselves, so the pad is only ever handed over to a POST.
+//
+// Deliberately NOT curl -f: the server explains a refusal in the body --
+// revoked, already delivered, unknown -- and those are three different things
+// to tell whoever is holding the paper. -f would throw the explanation away.
+struct HttpReply { int status = 0; std::string body; };
+
+static HttpReply http_text(const std::string& url, bool post) {
+  const std::string cmd = std::string("curl -sSL --max-time 30 -w '\\n%{http_code}' ") +
+                          (post ? "-X POST " : "") + shell_quote(url) + " 2>/dev/null";
+  HttpReply r;
+  FILE* f = popen(cmd.c_str(), "r");
+  if (!f) return r;
+  char buf[4096];
+  size_t n;
+  while ((n = fread(buf, 1, sizeof buf, f)) > 0) r.body.append(buf, n);
+  if (pclose(f) != 0) return HttpReply{};
+  const auto nl = r.body.find_last_of('\n');
+  if (nl == std::string::npos) return HttpReply{};
+  r.status = std::atoi(r.body.c_str() + nl + 1);
+  r.body.resize(nl);
+  return r;
+}
+
+// The server's own words for a refusal, when it gave any.
+static std::string refusal(const HttpReply& r, const std::string& fallback) {
+  const json j = json::parse(r.body, nullptr, false);
+  if (j.is_object() && j.contains("error") && j["error"].is_string())
+    return j["error"].get<std::string>();
+  return fallback;
+}
+
+static const char* const WRONG_CODE =
+    "wrong password, or the code was damaged. These are indistinguishable: "
+    "an authentication tag would have told them apart, and a tag would have "
+    "made the code longer.";
+
+// From here a decrypted payload is an ordinary packed or profile payload. A
+// wrong password fails HERE, in decompression, because there is no tag to
+// fail on -- the plaintext's own redundancy does the rejecting. A missing
+// profile or dictionary is a different failure and keeps its own message:
+// reporting it as a mistyped password sends people to the wrong fix.
+static int finish_decrypted(const bytes& plain, char codec, const std::string& pid,
+                            int version, Profile* profile, bool offline) {
+  std::optional<Profile> lokal;
+  bytes dict;
+  if (!pid.empty()) {
+    if (profile && profile->id != pid)
+      die("payload is for profile " + pid + " but the config is for " + profile->id);
+    if (!profile) {
+      lokal = resolve_profile(pid, offline);
+      if (!lokal) die("profile " + pid + " is not installed — run `hzqr-cli bundle` "
+                      "for the catalogue, or `hzqr-cli fetch -i " + pid + "`");
+      profile = &*lokal;
+    }
+    dict = load_dictionary(*profile, version);
+  }
+  std::string text;
+  try {
+    bytes out = decompress_with(codec, plain, pid.empty() ? nullptr : &dict);
+    // Brotli now and then reads garbage as a valid zero-length stream, which
+    // is how a wrong password once came back as an empty document.
+    if (!plausible(out)) throw std::runtime_error("implausible");
+    if (pid.empty()) {
+      const std::string raw(out.begin(), out.end());
+      const json v = json::parse(raw, nullptr, false);
+      text = (!v.is_discarded() && (v.is_object() || v.is_array())) ? v.dump(2) : raw;
+    } else {
+      json packed = json::parse(out.begin(), out.end());
+      const json& schema = profile->config.at("schema");
+      text = (schema.is_null() ? packed : decode_object(packed, schema.at("fields"))).dump(2);
+    }
+  } catch (const std::exception&) {
+    die(WRONG_CODE);
+  }
+  std::cout << text << "\n";
+  return 0;
+}
+
+// HZ1:F -- nothing but the password. No network call on this path at all,
+// which is the form's whole reason to exist.
+static int decode_free(char codec, const std::string& pid, int version,
+                       const std::string& salt, const std::string& body,
+                       Profile* profile, const CryptOptions& o) {
+  const std::string code = resolve_code(o, pid);
+  if (code.empty())
+    die("payload is encrypted and needs its password (--code). There is no "
+        "key record and no server to ask -- the password is the only secret.");
+  const std::string k(1, codec);
+  const bytes tweak = build_tweak("F", salt, k, pid,
+      pid.empty() ? "" : "dict-v" + std::to_string(version), "");
+  const bytes key = derive_code_key(
+      derive_profile_key(code, pid, pid.empty() ? 0 : (unsigned)version), salt);
+  bytes plain;
+  try { plain = hzqr::open(key, tweak, base45_decode(body), nullptr); }
+  catch (const std::exception&) { die(WRONG_CODE); }
+  return finish_decrypted(plain, codec, pid, version, profile, o.offline);
+}
+
+// HZ1:E -- the envelope and the key material live in a record on the server.
+static int decode_keyed(const std::string& key_id, const std::string& body,
+                        Profile* profile, const CryptOptions& o) {
+  std::string raw;
+  if (!o.key_record.empty()) {
+    auto f = read_file(o.key_record);
+    if (!f) die("cannot read key record: " + o.key_record);
+    raw.assign(f->begin(), f->end());
+  } else {
+    if (o.offline)
+      die("payload is encrypted under key " + key_id + " and --offline was "
+          "given. The key record lives on the server; pass --key-record "
+          "<file> to use a copy on disk.");
+    const std::string url = o.server + "/api/keys/" + key_id;
+    HttpReply got = http_text(url, false);
+    if (got.status == 0)
+      die("the key server at " + o.server + " could not be reached, and key " +
+          key_id + " lives there");
+    // The server cannot tell these two apart either: revoking deletes the
+    // record, so a revoked key and one that never existed are both a 404.
+    if (got.status == 404)
+      die("key " + key_id + " is not at " + o.server + ": it was never there, "
+          "or it has been revoked — and a revoked key ends the paper");
+    if (got.status != 200)
+      die(refusal(got, "the key server answered " + std::to_string(got.status) +
+                       " for key " + key_id));
+    raw = got.body;
+    const json peek = json::parse(raw, nullptr, false);
+    if (peek.is_object() && peek.value("padWithheld", false)) {
+      // This POST IS the delivery: afterwards the pad is destroyed.
+      got = http_text(url, true);
+      if (got.status != 200)
+        die(refusal(got, "the one-time pad for key " + key_id + " could not "
+                         "be collected"));
+      raw = got.body;
+    }
+  }
+  const json rec = json::parse(raw, nullptr, false);
+  if (!rec.is_object() || !rec.contains("envelope") || !rec.contains("material"))
+    die("the key record for " + key_id + " is not a key record");
+
+  const std::string suite = rec.value("suite", "");
+  const json& env = rec.at("envelope");
+  const std::string pid = env.contains("profile") && env["profile"].is_string()
+      ? env["profile"].get<std::string>() : "";
+  const std::string codec = env.at("codec").get<std::string>();
+  const int version = env.contains("dictVersion") && env["dictVersion"].is_number()
+      ? env["dictVersion"].get<int>() : 0;
+
+  const std::string code = resolve_code(o, pid);
+  if (rec.value("codeRequired", false) && code.empty())
+    die("payload is encrypted under key " + key_id + " and needs its password "
+        "(--code). The server cannot supply one.");
+  const bool has_pad = rec.contains("pad") && rec["pad"].is_string() &&
+                       !rec["pad"].get<std::string>().empty();
+  if (suite == "P" && !has_pad)
+    die("key " + key_id + " was a one-time pad and has already been delivered. "
+        "The pad is destroyed, so this code cannot be decoded again by anyone, "
+        "including the server.");
+
+  // Must match the server's tweakFor() exactly. The dictionary VERSION sits
+  // in the transform slot because generation 1 dictionaries are versioned
+  // rather than content-addressed.
+  const bytes tweak = build_tweak(suite, key_id, codec, pid,
+      version ? "dict-v" + std::to_string(version) : "", "");
+  bytes plain;
+  try {
+    const bytes key = derive_key(from_hex(rec.at("material").get<std::string>()),
+                                 key_id, code);
+    const bytes pad = has_pad ? from_hex(rec["pad"].get<std::string>()) : bytes();
+    plain = hzqr::open(key, tweak, base45_decode(body), has_pad ? &pad : nullptr);
+  } catch (const std::exception&) { die(WRONG_CODE); }
+  return finish_decrypted(plain, codec[0], pid, version ? version : 1, profile, o.offline);
+}
+
+// The conformance check: every vector Python emitted and Node asserts, run
+// through this implementation. A cipher that agrees on these agrees on the
+// format.
+static int cmd_crypt_vectors(const std::string& path) {
+  auto raw = read_file(path);
+  if (!raw) die("cannot read " + path);
+  const json v = json::parse(raw->begin(), raw->end());
+  const bytes key = from_hex(v.at("key")), tweak = from_hex(v.at("tweak")),
+              pad = from_hex(v.at("pad"));
+  int checked = 0, bad = 0;
+  auto check = [&](const json& list, const bytes* p, const char* what) {
+    for (const auto& e : list) {
+      const bytes plain = from_hex(e.at("plaintext"));
+      const bytes got = seal(key, tweak, plain, p);
+      checked++;
+      if (to_hex(got) != e.at("ciphertext").get<std::string>() ||
+          hzqr::open(key, tweak, got, p) != plain) {
+        bad++;
+        std::cerr << "  MISMATCH " << what << " n=" << plain.size() << "\n";
+      }
+    }
+  };
+  check(v.at("vectors"), nullptr, "cipher");
+  check(v.at("withPad"), &pad, "cipher+pad");
+  const std::string material = "fetched-key-material-32-bytes!!!";
+  for (const auto& d : v.at("derivations")) {
+    const std::string code = d.at("code").is_null() ? "" : d.at("code").get<std::string>();
+    checked++;
+    if (to_hex(derive_key(bytes(material.begin(), material.end()), "ABCDE", code)) !=
+        d.at("key").get<std::string>()) {
+      bad++;
+      std::cerr << "  MISMATCH derivation code=" << code << "\n";
+    }
+  }
+  // Both ends of the range, which no vector file can carry: the floor, and
+  // the ceiling the one-byte block counter sets.
+  auto refused = [&](size_t n) {
+    try { seal(key, tweak, bytes(n, 0x5a), nullptr); return false; }
+    catch (const std::exception&) { return true; }
+  };
+  const bytes edge(CRYPT_MAX_BYTES, 0x5a);
+  checked += 3;
+  if (!refused(CRYPT_MIN_BYTES - 1)) { bad++; std::cerr << "  the floor is not enforced\n"; }
+  if (!refused(CRYPT_MAX_BYTES + 1)) { bad++; std::cerr << "  the ceiling is not enforced\n"; }
+  if (hzqr::open(key, tweak, seal(key, tweak, edge, nullptr), nullptr) != edge) {
+    bad++; std::cerr << "  the largest allowed payload does not round-trip\n";
+  }
+  std::cout << "crypt-vectors: " << checked << " checked, " << bad << " mismatched\n";
+  return bad ? 1 : 0;
+}
+
+static int cmd_decode(Profile* profile, std::string payload, const CryptOptions& crypt) {
   // Strip line breaks but NEVER spaces — space is a valid Base45 character.
   std::string s;
   for (char c : payload) if (c != '\n' && c != '\r' && c != '\t') s += c;
@@ -346,13 +632,20 @@ static int cmd_decode(Profile* profile, std::string payload) {
       std::cout << result.dump(2) << "\n";
       return 0;
     }
-    // An encrypted code is not an unknown format -- it is a known one this
-    // build cannot read. Saying so saves whoever holds the paper from
-    // concluding their code is corrupt.
-    if (s.rfind("HZ1:E", 0) == 0 || s.rfind("HZ1:F", 0) == 0)
-      die("this is an encrypted payload (hZqr-E1) and this build cannot "
-          "decrypt it: the C++ core has no scrypt yet. Use the Python "
-          "decoder (`hzqr.py decode --code <password>`) or the web decoder.");
+    // The same three patterns, in the same order, as server/index.mjs. The
+    // profile form is tried first: its id and salt are both six characters
+    // from one alphabet, and only the dot tells them apart.
+    static const std::regex rx_e("^HZ1:E([A-Z2-9]{6}):(.+)$");
+    static const std::regex rx_fp(
+        "^HZ1:F([BZ])([A-Z2-9]{6})\\.(?:([0-9]+)\\.)?([A-Z2-9]{6}):(.+)$");
+    static const std::regex rx_f("^HZ1:F([BZ])([A-Z2-9]{6}):(.+)$");
+    if (std::regex_match(s, m, rx_e))
+      return decode_keyed(m[1], m[2], profile, crypt);
+    if (std::regex_match(s, m, rx_fp))
+      return decode_free(m[1].str()[0], m[2], m[3].matched ? std::stoi(m[3]) : 1,
+                         m[4], m[5], profile, crypt);
+    if (std::regex_match(s, m, rx_f))
+      return decode_free(m[1].str()[0], "", 0, m[2], m[3], profile, crypt);
     die("HZ1 payload with unknown type marker");
   }
 
@@ -391,7 +684,36 @@ static int cmd_decode(Profile* profile, std::string payload) {
   die("unrecognized payload format");
 }
 
-static int cmd_encode(Profile* profile, char packed_codec) {
+// Seal a compressed payload fetch-free and print it. The header gains the
+// salt -- six or seven characters -- and the body does not grow at all.
+static int emit_free(const bytes& packed, char codec, const std::string& pid,
+                     int version, const CryptOptions& o) {
+  const std::string code = resolve_code(o, pid);
+  if (code.empty())
+    die("the fetch-free suite has no secret but the password, so it cannot be "
+        "used without one (--code)");
+  if (packed.size() < CRYPT_MIN_BYTES)
+    die("this document compresses to " + std::to_string(packed.size()) +
+        " bytes and hZqr-E1 refuses anything under 16 bytes: below that the "
+        "cipher's security bound degrades, and padding would need a length "
+        "field, which is growth");
+  if (packed.size() > CRYPT_MAX_BYTES)
+    die("this document compresses to " + std::to_string(packed.size()) +
+        " bytes and hZqr-E1 refuses anything over 16320 bytes — several times "
+        "what the largest QR code can carry, so there is nothing to print");
+  const std::string salt = new_salt(), k(1, codec);
+  const bytes tweak = build_tweak("F", salt, k, pid,
+      pid.empty() ? "" : "dict-v" + std::to_string(version), "");
+  const bytes key = derive_code_key(
+      derive_profile_key(code, pid, pid.empty() ? 0 : (unsigned)version), salt);
+  std::cout << "HZ1:F" << codec;
+  if (!pid.empty())
+    std::cout << pid << (version > 1 ? "." + std::to_string(version) : "") << ".";
+  std::cout << salt << ":" << base45_encode(seal(key, tweak, packed, nullptr)) << "\n";
+  return 0;
+}
+
+static int cmd_encode(Profile* profile, char packed_codec, const CryptOptions* crypt) {
   const std::string input = read_stdin();
   // Only a profile needs JSON — it has a schema to satisfy. Packing takes
   // whatever it is given: JSON gets minified first, which is free and usually
@@ -403,6 +725,7 @@ static int cmd_encode(Profile* profile, char packed_codec) {
   if (!profile) {
     const std::string body = is_json ? data.dump() : input;
     bytes packed = compress_with(packed_codec, bytes(body.begin(), body.end()), nullptr);
+    if (crypt) return emit_free(packed, packed_codec, "", 0, *crypt);
     std::cout << "HZ1:P" << packed_codec << ":" << base45_encode(packed) << "\n";
     return 0;
   }
@@ -415,6 +738,7 @@ static int cmd_encode(Profile* profile, char packed_codec) {
   int version = profile->config.value("dictVersion", 1);
   bytes dict = load_dictionary(*profile, version);
   bytes packed = compress_with(profile->codec, bytes(ser.begin(), ser.end()), &dict);
+  if (crypt) return emit_free(packed, profile->codec, profile->id, version, *crypt);
   std::cout << "HZ1:R" << profile->codec << profile->id
             << (version > 1 ? "." + std::to_string(version) : "")
             << ":" << base45_encode(packed) << "\n";
@@ -430,13 +754,24 @@ int main(int argc, char** argv) {
       "  hzqr-cli bundle [-d <dir>]                           install the whole catalogue\n"
       "  hzqr-cli fetch  -i <PROFILE-ID> [-b <base-url>] [-d <dir>]\n"
       "  hzqr-cli decode [-c <profile.json>] [-p <payload>] [--offline]\n"
+      "                  [--code <password>] [--server <url>] [--key-record <file>]\n"
       "  hzqr-cli encode -i <PROFILE-ID>                      < data.json\n"
       "  hzqr-cli encode -c <profile.json> [--offline]        < data.json\n"
-      "  hzqr-cli encode --packed [-k B|Z]                    < data.json\n";
+      "  hzqr-cli encode --packed [-k B|Z]                    < data.json\n"
+      "  ... encode ... --suite F --code <password>           encrypt, fetch-free\n"
+      "\n"
+      "The password is taken from --code (`-` reads a line from stdin), else\n"
+      "$HZQR_CODE, else the per-profile store in ~/.config/hzqr/codes.json.\n";
     return 2;
   }
   std::string cmd = args[0];
-  std::string config_path, payload, id, dir = ".";
+  if (cmd == "crypt-vectors") {
+    if (args.size() != 2) die("crypt-vectors needs the vector file");
+    try { return cmd_crypt_vectors(args[1]); }
+    catch (const std::exception& e) { die(e.what()); }
+  }
+  std::string config_path, payload, id, dir = ".", suite;
+  CryptOptions crypt;
   // The catalogue is published separately and publicly; the server is the
   // fallback for profiles that are not in it (a user's own, for instance).
   std::string bas = "https://raw.githubusercontent.com/hugowikstrom/"
@@ -455,9 +790,19 @@ int main(int argc, char** argv) {
     else if (args[i] == "-d") dir = need("-d");
     else if (args[i] == "-k") codec = need("-k")[0];
     else if (args[i] == "--offline") offline = true;
+    else if (args[i] == "--code") { crypt.code = need("--code"); crypt.code_given = true; }
+    else if (args[i] == "--server") crypt.server = need("--server");
+    else if (args[i] == "--key-record") crypt.key_record = need("--key-record");
+    else if (args[i] == "--suite") suite = need("--suite");
     else if (args[i] == "--packed") packed = true;
     else die("unknown argument: " + args[i]);
   }
+  crypt.offline = offline;
+  while (!crypt.server.empty() && crypt.server.back() == '/') crypt.server.pop_back();
+  if (!suite.empty() && suite != "F")
+    die("this tool encrypts with --suite F only: the other suites mint a key "
+        "record, and that is the server's to create");
+  if (!suite.empty() && cmd != "encode") die("--suite belongs to encode");
   try {
     if (cmd == "bundle") return cmd_bundle(dir == "." ? "" : dir);
     if (cmd == "fetch") {
@@ -473,13 +818,22 @@ int main(int argc, char** argv) {
     }
     if (!config_path.empty()) profile = load_profile(config_path, offline);
     if (cmd == "decode") {
-      if (payload.empty()) payload = read_stdin();
-      return cmd_decode(profile ? &*profile : nullptr, payload);
+      if (payload.empty()) {
+        if (crypt.code_given && crypt.code == "-")
+          die("--code - reads the password from stdin, so the payload has to "
+              "come from -p");
+        payload = read_stdin();
+      }
+      return cmd_decode(profile ? &*profile : nullptr, payload, crypt);
     }
     if (cmd == "encode") {
-      if (packed) return cmd_encode(nullptr, codec);
+      if (crypt.code_given && crypt.code == "-")
+        die("--code - reads the password from stdin, which encode needs for "
+            "the document; use $HZQR_CODE instead");
+      const CryptOptions* seal_with = suite.empty() ? nullptr : &crypt;
+      if (packed) return cmd_encode(nullptr, codec, seal_with);
       if (!profile) die("encode needs -c <profile.json>, -i <ID> or --packed");
-      return cmd_encode(&*profile, codec);
+      return cmd_encode(&*profile, codec, seal_with);
     }
     die("unknown command: " + cmd);
   } catch (const std::exception& e) {
