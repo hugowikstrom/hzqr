@@ -30,6 +30,7 @@ is not "I remember measuring that".
 | [E18](E18-example-sweep/) | All 81 example documents through every path: encryption costs +6 or +7 header characters and nothing else, both implementations agree on every one, and an ECDSA signature costs no documents where RSA costs three |
 | [E19](E19-unapplied-transform/) | The transform 31 catalogue profiles declare and nothing applies is worth a median 4.5 % against those dictionaries — real, modest, and not switchable on without breaking every code already printed |
 | [E20](E20-transform-effectiveness/) | Most of that 4.5 % is a mismatched dictionary, not the transform: retraining with **no** transform captures 58 % of the repair, `json-shape-v2` is indistinguishable from the v1 it must replace, and two of the four transforms have never been measured at all |
+| [E21](E21-marker-worth/) | The `HZ1:E` label costs a QR version for 8.7 % of encrypted codes and nothing for the rest, and is never the difference between fitting and not — so it is kept by default and dropped per code, only when it buys a version |
 | E03 | Per-field-class binary encoding of FHIR (base64, UUID, system URI, timestamp) — not started; hypothesis stated in E02 |
 | E07 | Does clustering beat type-naming, or is it just bigger dictionaries? — the confound E05 could not separate |
 | E04 | Schema generated from StructureDefinition instead of inferred from samples — not started; E02 showed inference succeeds for 0/32 resource types |

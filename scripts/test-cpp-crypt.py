@@ -182,7 +182,44 @@ try:
         api(f"/api/keys/{d['keyId']}", None, "DELETE")
         rc, _, err = cli("decode", "-p", d["payload"], "--code", CODE, "--server", BASE)
         ok(rc != 0 and "revoked" in err, "a revoked key must end the paper, by name")
+    # The same codes with the "HZ1:E" label dropped, which the server does by
+    # itself only when the label costs a QR version. Asked for outright here,
+    # so the reading path is tested on every run and not only on a boundary.
+    bare_ok = 0
+    for suite, extra in (("L", {}), ("K", {}), ("P", {"oneTime": True})):
+        st, d = server_encode({"json": doc, "type": "packed", "codec": "B",
+                               "encrypt": {"suite": suite, "code": CODE,
+                                           "marker": False, **extra}})
+        if not ok(st == 200, f"bare {suite}: server encode failed: {d}"):
+            continue
+        p_bare = d["payload"]
+        ok(p_bare.startswith(d["keyId"]) and not p_bare.startswith("HZ1:"),
+           f"bare {suite}: the payload still carries a label: {p_bare[:16]}")
+        rc, _, err = cli("decode", "-p", p_bare, "--code", CODE, "--offline")
+        ok(rc != 0 and "without its HZ1:E label" in err,
+           f"bare {suite}: --offline must say what the string might be")
+        if suite != "P":
+            rc, _, err = cli("decode", "-p", p_bare, "--code", CODE + "x", "--server", BASE)
+            ok(rc != 0 and "wrong password" in err,
+               f"bare {suite}: a wrong password was not refused")
+            r = subprocess.run(PY + ["decode", "--payload", p_bare, "--code", CODE,
+                                     "--base", BASE], capture_output=True, text=True)
+            ok(r.returncode == 0 and same(r.stdout, doc),
+               f"bare {suite}: Python: {r.stderr.strip()[:120]}")
+        rc, out, err = cli("decode", "-p", p_bare, "--code", CODE, "--server", BASE)
+        if ok(rc == 0 and same(out, doc), f"bare {suite}: C++: {err.strip()[:120]}"):
+            bare_ok += 1
+        if suite == "K":
+            api(f"/api/keys/{d['keyId']}", None, "DELETE")
+            rc, _, err = cli("decode", "-p", p_bare, "--code", CODE, "--server", BASE)
+            ok(rc != 0 and "unrecognized" in err and "revoked" in err,
+               "bare K, revoked: must say it MIGHT be a revoked code, not claim it")
+    rc, _, err = cli("decode", "-p", "HELLO WORLD", "--server", BASE)
+    ok(rc != 0 and "unrecognized payload format" in err and "Base45" not in err,
+       f"uppercase text must be 'unrecognized', not a Base45 error: {err.strip()[:90]}")
     print("  c++ crypt: key records L, K and one-time P; revocation; --offline")
+    print(f"  c++ crypt: {bare_ok} of 3 suites read without the HZ1:E label, "
+          "and Python agrees")
 
     # ----------------------------- 5. passwords normalise the same way here
     for name, code in [

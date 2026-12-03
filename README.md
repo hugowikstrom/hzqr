@@ -40,7 +40,7 @@ QR version 32/L, bit-for-bit identical round-trip.
 | **Packed** | `HZ1:P<K>:<Base45>` — self-contained compressed data | the hZqr decoder (web or CLI) | ~2,860 bytes compressed |
 | **Profile** | `HZ1:R<K><ID>[.<V>]:<Base45>` — profile id + packed data | the decoder plus the profile (server or downloaded copy) | best by far for known formats |
 | **Encrypted, fetch-free** | `HZ1:F<K>[<ID>[.<V>].]<SALT>:<Base45>` — the envelope and a per-code salt | the decoder, the profile, and **the password** — never the server | identical body, +6 or +7 header |
-| **Encrypted, key record** | `HZ1:E<KEYID>:<Base45>` — a key id and nothing else | the decoder, the key record, and **the password** | identical body, −1 header |
+| **Encrypted, key record** | `HZ1:E<KEYID>:<Base45>` — a key id and nothing else. The `HZ1:E` label and colon are dropped, leaving `<KEYID><Base45>`, only for a code where they cost a QR version (about 1 in 12) | the decoder, the key record, and **the password** | identical body, −1 header |
 | **Link** | a short URL; the server returns the data directly | connectivity + the server | unlimited |
 
 Encryption costs nothing in the body, which is the whole difficulty: the

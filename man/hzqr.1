@@ -369,6 +369,17 @@ profile code needs only the profile, which is published. Self\-contained means
 the content never leaves the code; it does not mean the content is private.
 Encryption is a separate choice, made per code.
 .PP
+.B An encrypted code may arrive without its label.
+The server keeps
+.I HZ1:E
+in front of a key\-record code unless those six characters push it into a
+larger QR version; then it prints the bare key id followed by the body.
+.B decode
+reads both. Because nothing in a bare code says what it is, it is tried last,
+after every interpretation that needs no network, and
+.B \-\-offline
+refuses it by saying what the string might be.
+.PP
 .B An encrypted code is only as private as its password.
 For an
 .I HZ1:E

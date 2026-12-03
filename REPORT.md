@@ -712,6 +712,67 @@ Once again the defect was in a path nobody reaches on purpose, and was found
 by pointing a new implementation at inputs the old ones had only ever been
 shown one at a time.
 
+## The `HZ1:E` label: kept by default, dropped when it costs a version
+
+The request was that the five characters `HZ1:E` should not take room in the
+QR code — refined at once to the rule that matters: **the prefix stays, so the
+format can be implemented widely and a reader knows what to do with the code;
+it goes only when the room is needed.**
+
+"Needed" had to mean something measurable, so it does. For every key-record
+code the server now builds both spellings and hands both to qrencode at the
+requested error-correction level:
+
+```
+HZ1:E<KEYID>:<Base45>     the default
+<KEYID><Base45>           only if this one is a smaller QR version, or the only one that fits
+```
+
+The label with its colon is six characters. Across every example document
+(E21): **37 of 427 codes that fit, 8.7 %, are a version smaller without it**
+— 6.6 % at ECC L rising to 11.4 % at H. For the other eleven in twelve the
+label is free and stays. In no case was it the difference between fitting and
+not fitting; six characters do not rescue a document that is too big.
+
+A bare code is recognised by its key existing, which a reader has to fetch
+anyway. The server, Python and C++ all read both forms; the response says
+which was written and why, and the page shows it on the receipt. `encrypt.marker`
+set to `true` or `false` overrides the rule in either direction.
+
+**What it costs, since something this convenient always costs something.** A
+bare code says nothing to a reader that does not know the format. And once
+its key is revoked it cannot be told from ordinary text, because revoking
+deletes the record and the record was the only thing that identified it; the
+server answers *plain text — but if this is an encrypted code, its key is
+gone*, which is all it can truthfully say. `HZ1:F` therefore keeps its header
+always: it has no record to ask.
+
+### Two defects found on the way
+
+**Ordinary uppercase text could not be decoded at all.** `HELLO WORLD` is
+made entirely of Base45 characters and is not valid Base45. The decoder
+checked the alphabet, called the Base45 decoder, and let its exception escape
+as a 400 — so a QR code holding a shouted sentence was an error instead of
+text. It was live, and was found only because a new test asked what happens
+to text that *looks* like a bare code. The server now answers "plain text";
+the two command-line tools, which had the same escape, now say "unrecognized
+payload format" instead of reporting a Base45 error for something that was
+never Base45.
+
+**Key records can be minted without limit; only revoking them is throttled.**
+The E21 script revoked through the API, hit the 30-writes-an-hour limit after
+30 codes, and left 578 records in the store while minting carried on freely.
+They were identified by count, suite, read count and creation time, and
+removed. The script is fixed. The asymmetry is not: `POST /api/encode` with
+`encrypt` writes a file per call and has no budget. **Not fixed here** — it is
+a design decision about what the public site should allow, not a bug to patch
+in passing.
+
+Verified: 18 end-to-end tests over HTTP including a document grown until it
+sits exactly on a version boundary, truncation of a bare code at every fifth
+character with none read as success, and the bare form read by Python and C++
+for suites L, K and P.
+
 ## What comes next, in order
 
 1. ~~Grammar tests locking the current payload format **before** it is

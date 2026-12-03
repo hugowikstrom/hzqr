@@ -1,0 +1,5575 @@
+{
+ "documents": 80,
+ "all": {
+  "codes": 608,
+  "fit": 427,
+  "smaller": 37,
+  "onlyWay": 0,
+  "neitherFits": 181
+ },
+ "byEcc": {
+  "L": {
+   "codes": 152,
+   "fit": 122,
+   "smaller": 8,
+   "onlyWay": 0,
+   "neitherFits": 30
+  },
+  "M": {
+   "codes": 152,
+   "fit": 114,
+   "smaller": 10,
+   "onlyWay": 0,
+   "neitherFits": 38
+  },
+  "Q": {
+   "codes": 152,
+   "fit": 103,
+   "smaller": 9,
+   "onlyWay": 0,
+   "neitherFits": 49
+  },
+  "H": {
+   "codes": 152,
+   "fit": 88,
+   "smaller": 10,
+   "onlyWay": 0,
+   "neitherFits": 64
+  }
+ },
+ "byKind": {
+  "packed": {
+   "codes": 320,
+   "fit": 226,
+   "smaller": 17,
+   "onlyWay": 0,
+   "neitherFits": 94
+  },
+  "profile": {
+   "codes": 288,
+   "fit": 201,
+   "smaller": 20,
+   "onlyWay": 0,
+   "neitherFits": 87
+  }
+ },
+ "skipped": 40,
+ "skippedSample": [
+  {
+   "doc": "contract-nda-en",
+   "kind": "profile",
+   "ecc": "L",
+   "status": 400,
+   "why": "No profile beats plain compression for this data \u2014 use typ \"packad\""
+  },
+  {
+   "doc": "contract-nda-en",
+   "kind": "profile",
+   "ecc": "M",
+   "status": 400,
+   "why": "No profile beats plain compression for this data \u2014 use typ \"packad\""
+  },
+  {
+   "doc": "contract-nda-en",
+   "kind": "profile",
+   "ecc": "Q",
+   "status": 400,
+   "why": "No profile beats plain compression for this data \u2014 use typ \"packad\""
+  },
+  {
+   "doc": "contract-nda-en",
+   "kind": "profile",
+   "ecc": "H",
+   "status": 400,
+   "why": "No profile beats plain compression for this data \u2014 use typ \"packad\""
+  },
+  {
+   "doc": "route-hiking-sv",
+   "kind": "profile",
+   "ecc": "L",
+   "status": 400,
+   "why": "No profile beats plain compression for this data \u2014 use typ \"packad\""
+  },
+  {
+   "doc": "route-hiking-sv",
+   "kind": "profile",
+   "ecc": "M",
+   "status": 400,
+   "why": "No profile beats plain compression for this data \u2014 use typ \"packad\""
+  }
+ ],
+ "rows": [
+  {
+   "doc": "checklist-safety-de",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 812,
+   "marked": 16,
+   "bare": 16,
+   "dropped": null
+  },
+  {
+   "doc": "checklist-safety-de",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 812,
+   "marked": 18,
+   "bare": 18,
+   "dropped": null
+  },
+  {
+   "doc": "checklist-safety-de",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 812,
+   "marked": 22,
+   "bare": 22,
+   "dropped": null
+  },
+  {
+   "doc": "checklist-safety-de",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 812,
+   "marked": 26,
+   "bare": 26,
+   "dropped": null
+  },
+  {
+   "doc": "checklist-safety-de",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 722,
+   "marked": 15,
+   "bare": 15,
+   "dropped": null
+  },
+  {
+   "doc": "checklist-safety-de",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 722,
+   "marked": 17,
+   "bare": 17,
+   "dropped": null
+  },
+  {
+   "doc": "checklist-safety-de",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 722,
+   "marked": 21,
+   "bare": 21,
+   "dropped": null
+  },
+  {
+   "doc": "checklist-safety-de",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 722,
+   "marked": 24,
+   "bare": 24,
+   "dropped": null
+  },
+  {
+   "doc": "contract-nda-en",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 1322,
+   "marked": 21,
+   "bare": 21,
+   "dropped": null
+  },
+  {
+   "doc": "contract-nda-en",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 1322,
+   "marked": 24,
+   "bare": 24,
+   "dropped": null
+  },
+  {
+   "doc": "contract-nda-en",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 1322,
+   "marked": 29,
+   "bare": 29,
+   "dropped": null
+  },
+  {
+   "doc": "contract-nda-en",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 1322,
+   "marked": 34,
+   "bare": 34,
+   "dropped": null
+  },
+  {
+   "doc": "menu-lunch-sv",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 927,
+   "marked": 17,
+   "bare": 17,
+   "dropped": null
+  },
+  {
+   "doc": "menu-lunch-sv",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 927,
+   "marked": 20,
+   "bare": 20,
+   "dropped": null
+  },
+  {
+   "doc": "menu-lunch-sv",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 927,
+   "marked": 24,
+   "bare": 24,
+   "dropped": null
+  },
+  {
+   "doc": "menu-lunch-sv",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 927,
+   "marked": 28,
+   "bare": 28,
+   "dropped": null
+  },
+  {
+   "doc": "menu-lunch-sv",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 897,
+   "marked": 17,
+   "bare": 17,
+   "dropped": null
+  },
+  {
+   "doc": "menu-lunch-sv",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 897,
+   "marked": 19,
+   "bare": 19,
+   "dropped": null
+  },
+  {
+   "doc": "menu-lunch-sv",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 897,
+   "marked": 24,
+   "bare": 24,
+   "dropped": null
+  },
+  {
+   "doc": "menu-lunch-sv",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 897,
+   "marked": 27,
+   "bare": 27,
+   "dropped": null
+  },
+  {
+   "doc": "menu-winelist-fr",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 948,
+   "marked": 18,
+   "bare": 18,
+   "dropped": null
+  },
+  {
+   "doc": "menu-winelist-fr",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 948,
+   "marked": 20,
+   "bare": 20,
+   "dropped": null
+  },
+  {
+   "doc": "menu-winelist-fr",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 948,
+   "marked": 24,
+   "bare": 24,
+   "dropped": null
+  },
+  {
+   "doc": "menu-winelist-fr",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 948,
+   "marked": 28,
+   "bare": 28,
+   "dropped": null
+  },
+  {
+   "doc": "menu-winelist-fr",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 890,
+   "marked": 17,
+   "bare": 17,
+   "dropped": null
+  },
+  {
+   "doc": "menu-winelist-fr",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 890,
+   "marked": 19,
+   "bare": 19,
+   "dropped": null
+  },
+  {
+   "doc": "menu-winelist-fr",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 890,
+   "marked": 23,
+   "bare": 23,
+   "dropped": null
+  },
+  {
+   "doc": "menu-winelist-fr",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 890,
+   "marked": 27,
+   "bare": 27,
+   "dropped": null
+  },
+  {
+   "doc": "payment-iban-de",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 809,
+   "marked": 16,
+   "bare": 16,
+   "dropped": null
+  },
+  {
+   "doc": "payment-iban-de",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 809,
+   "marked": 18,
+   "bare": 18,
+   "dropped": null
+  },
+  {
+   "doc": "payment-iban-de",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 809,
+   "marked": 22,
+   "bare": 22,
+   "dropped": null
+  },
+  {
+   "doc": "payment-iban-de",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 809,
+   "marked": 26,
+   "bare": 26,
+   "dropped": null
+  },
+  {
+   "doc": "payment-iban-de",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 738,
+   "marked": 15,
+   "bare": 15,
+   "dropped": null
+  },
+  {
+   "doc": "payment-iban-de",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 732,
+   "marked": 18,
+   "bare": 17,
+   "dropped": "smaller-version"
+  },
+  {
+   "doc": "payment-iban-de",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 738,
+   "marked": 21,
+   "bare": 21,
+   "dropped": null
+  },
+  {
+   "doc": "payment-iban-de",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 738,
+   "marked": 24,
+   "bare": 24,
+   "dropped": null
+  },
+  {
+   "doc": "prescription-medicine-en",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 519,
+   "marked": 12,
+   "bare": 12,
+   "dropped": null
+  },
+  {
+   "doc": "prescription-medicine-en",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 519,
+   "marked": 14,
+   "bare": 14,
+   "dropped": null
+  },
+  {
+   "doc": "prescription-medicine-en",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 519,
+   "marked": 17,
+   "bare": 17,
+   "dropped": null
+  },
+  {
+   "doc": "prescription-medicine-en",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 519,
+   "marked": 20,
+   "bare": 20,
+   "dropped": null
+  },
+  {
+   "doc": "prescription-medicine-en",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 465,
+   "marked": 11,
+   "bare": 11,
+   "dropped": null
+  },
+  {
+   "doc": "prescription-medicine-en",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 465,
+   "marked": 13,
+   "bare": 13,
+   "dropped": null
+  },
+  {
+   "doc": "prescription-medicine-en",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 465,
+   "marked": 16,
+   "bare": 16,
+   "dropped": null
+  },
+  {
+   "doc": "prescription-medicine-en",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 465,
+   "marked": 19,
+   "bare": 19,
+   "dropped": null
+  },
+  {
+   "doc": "receipt-retail-sv",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 651,
+   "marked": 14,
+   "bare": 14,
+   "dropped": null
+  },
+  {
+   "doc": "receipt-retail-sv",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 651,
+   "marked": 16,
+   "bare": 16,
+   "dropped": null
+  },
+  {
+   "doc": "receipt-retail-sv",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 651,
+   "marked": 20,
+   "bare": 20,
+   "dropped": null
+  },
+  {
+   "doc": "receipt-retail-sv",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 651,
+   "marked": 23,
+   "bare": 23,
+   "dropped": null
+  },
+  {
+   "doc": "receipt-retail-sv",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 609,
+   "marked": 13,
+   "bare": 13,
+   "dropped": null
+  },
+  {
+   "doc": "receipt-retail-sv",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 609,
+   "marked": 16,
+   "bare": 16,
+   "dropped": null
+  },
+  {
+   "doc": "receipt-retail-sv",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 609,
+   "marked": 19,
+   "bare": 19,
+   "dropped": null
+  },
+  {
+   "doc": "receipt-retail-sv",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 609,
+   "marked": 22,
+   "bare": 22,
+   "dropped": null
+  },
+  {
+   "doc": "recipe-baking-fr",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 984,
+   "marked": 18,
+   "bare": 18,
+   "dropped": null
+  },
+  {
+   "doc": "recipe-baking-fr",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 984,
+   "marked": 21,
+   "bare": 21,
+   "dropped": null
+  },
+  {
+   "doc": "recipe-baking-fr",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 984,
+   "marked": 25,
+   "bare": 25,
+   "dropped": null
+  },
+  {
+   "doc": "recipe-baking-fr",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 984,
+   "marked": 29,
+   "bare": 29,
+   "dropped": null
+  },
+  {
+   "doc": "recipe-baking-fr",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 948,
+   "marked": 18,
+   "bare": 18,
+   "dropped": null
+  },
+  {
+   "doc": "recipe-baking-fr",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 948,
+   "marked": 20,
+   "bare": 20,
+   "dropped": null
+  },
+  {
+   "doc": "recipe-baking-fr",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 948,
+   "marked": 24,
+   "bare": 24,
+   "dropped": null
+  },
+  {
+   "doc": "recipe-baking-fr",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 948,
+   "marked": 28,
+   "bare": 28,
+   "dropped": null
+  },
+  {
+   "doc": "schedule-timetable-es",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 488,
+   "marked": 12,
+   "bare": 12,
+   "dropped": null
+  },
+  {
+   "doc": "schedule-timetable-es",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 482,
+   "marked": 14,
+   "bare": 13,
+   "dropped": "smaller-version"
+  },
+  {
+   "doc": "schedule-timetable-es",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 488,
+   "marked": 17,
+   "bare": 17,
+   "dropped": null
+  },
+  {
+   "doc": "schedule-timetable-es",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 488,
+   "marked": 19,
+   "bare": 19,
+   "dropped": null
+  },
+  {
+   "doc": "schedule-timetable-es",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 465,
+   "marked": 11,
+   "bare": 11,
+   "dropped": null
+  },
+  {
+   "doc": "schedule-timetable-es",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 465,
+   "marked": 13,
+   "bare": 13,
+   "dropped": null
+  },
+  {
+   "doc": "schedule-timetable-es",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 465,
+   "marked": 16,
+   "bare": 16,
+   "dropped": null
+  },
+  {
+   "doc": "schedule-timetable-es",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 465,
+   "marked": 19,
+   "bare": 19,
+   "dropped": null
+  },
+  {
+   "doc": "telemetry-weather-sv",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 1778,
+   "marked": 25,
+   "bare": 25,
+   "dropped": null
+  },
+  {
+   "doc": "telemetry-weather-sv",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 1778,
+   "marked": 29,
+   "bare": 29,
+   "dropped": null
+  },
+  {
+   "doc": "telemetry-weather-sv",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 1778,
+   "marked": 34,
+   "bare": 34,
+   "dropped": null
+  },
+  {
+   "doc": "telemetry-weather-sv",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 1772,
+   "marked": 40,
+   "bare": 39,
+   "dropped": "smaller-version"
+  },
+  {
+   "doc": "telemetry-weather-sv",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 1769,
+   "marked": 25,
+   "bare": 25,
+   "dropped": null
+  },
+  {
+   "doc": "telemetry-weather-sv",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 1769,
+   "marked": 29,
+   "bare": 29,
+   "dropped": null
+  },
+  {
+   "doc": "telemetry-weather-sv",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 1769,
+   "marked": 34,
+   "bare": 34,
+   "dropped": null
+  },
+  {
+   "doc": "telemetry-weather-sv",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 1769,
+   "marked": 39,
+   "bare": 39,
+   "dropped": null
+  },
+  {
+   "doc": "ticket-train-en",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 462,
+   "marked": 11,
+   "bare": 11,
+   "dropped": null
+  },
+  {
+   "doc": "ticket-train-en",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 462,
+   "marked": 13,
+   "bare": 13,
+   "dropped": null
+  },
+  {
+   "doc": "ticket-train-en",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 462,
+   "marked": 16,
+   "bare": 16,
+   "dropped": null
+  },
+  {
+   "doc": "ticket-train-en",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 462,
+   "marked": 19,
+   "bare": 19,
+   "dropped": null
+  },
+  {
+   "doc": "ticket-train-en",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 438,
+   "marked": 11,
+   "bare": 11,
+   "dropped": null
+  },
+  {
+   "doc": "ticket-train-en",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 438,
+   "marked": 13,
+   "bare": 13,
+   "dropped": null
+  },
+  {
+   "doc": "ticket-train-en",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 438,
+   "marked": 16,
+   "bare": 16,
+   "dropped": null
+  },
+  {
+   "doc": "ticket-train-en",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 438,
+   "marked": 18,
+   "bare": 18,
+   "dropped": null
+  },
+  {
+   "doc": "catalog-spareparts-de",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 885,
+   "marked": 17,
+   "bare": 17,
+   "dropped": null
+  },
+  {
+   "doc": "catalog-spareparts-de",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 885,
+   "marked": 19,
+   "bare": 19,
+   "dropped": null
+  },
+  {
+   "doc": "catalog-spareparts-de",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 885,
+   "marked": 23,
+   "bare": 23,
+   "dropped": null
+  },
+  {
+   "doc": "catalog-spareparts-de",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 885,
+   "marked": 27,
+   "bare": 27,
+   "dropped": null
+  },
+  {
+   "doc": "catalog-spareparts-de",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 809,
+   "marked": 16,
+   "bare": 16,
+   "dropped": null
+  },
+  {
+   "doc": "catalog-spareparts-de",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 809,
+   "marked": 18,
+   "bare": 18,
+   "dropped": null
+  },
+  {
+   "doc": "catalog-spareparts-de",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 809,
+   "marked": 22,
+   "bare": 22,
+   "dropped": null
+  },
+  {
+   "doc": "catalog-spareparts-de",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 809,
+   "marked": 26,
+   "bare": 26,
+   "dropped": null
+  },
+  {
+   "doc": "certificate-training-sv",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 929,
+   "marked": 17,
+   "bare": 17,
+   "dropped": null
+  },
+  {
+   "doc": "certificate-training-sv",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 929,
+   "marked": 20,
+   "bare": 20,
+   "dropped": null
+  },
+  {
+   "doc": "certificate-training-sv",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 929,
+   "marked": 24,
+   "bare": 24,
+   "dropped": null
+  },
+  {
+   "doc": "certificate-training-sv",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 929,
+   "marked": 28,
+   "bare": 28,
+   "dropped": null
+  },
+  {
+   "doc": "certificate-training-sv",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 813,
+   "marked": 16,
+   "bare": 16,
+   "dropped": null
+  },
+  {
+   "doc": "certificate-training-sv",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 813,
+   "marked": 18,
+   "bare": 18,
+   "dropped": null
+  },
+  {
+   "doc": "certificate-training-sv",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 813,
+   "marked": 22,
+   "bare": 22,
+   "dropped": null
+  },
+  {
+   "doc": "certificate-training-sv",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 813,
+   "marked": 26,
+   "bare": 26,
+   "dropped": null
+  },
+  {
+   "doc": "contact-emergency-es",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 458,
+   "marked": 11,
+   "bare": 11,
+   "dropped": null
+  },
+  {
+   "doc": "contact-emergency-es",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 458,
+   "marked": 13,
+   "bare": 13,
+   "dropped": null
+  },
+  {
+   "doc": "contact-emergency-es",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 458,
+   "marked": 16,
+   "bare": 16,
+   "dropped": null
+  },
+  {
+   "doc": "contact-emergency-es",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 452,
+   "marked": 19,
+   "bare": 18,
+   "dropped": "smaller-version"
+  },
+  {
+   "doc": "contact-emergency-es",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 455,
+   "marked": 11,
+   "bare": 11,
+   "dropped": null
+  },
+  {
+   "doc": "contact-emergency-es",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 455,
+   "marked": 13,
+   "bare": 13,
+   "dropped": null
+  },
+  {
+   "doc": "contact-emergency-es",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 455,
+   "marked": 16,
+   "bare": 16,
+   "dropped": null
+  },
+  {
+   "doc": "contact-emergency-es",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 449,
+   "marked": 19,
+   "bare": 18,
+   "dropped": "smaller-version"
+  },
+  {
+   "doc": "credential-badge-en",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 521,
+   "marked": 12,
+   "bare": 12,
+   "dropped": null
+  },
+  {
+   "doc": "credential-badge-en",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 521,
+   "marked": 14,
+   "bare": 14,
+   "dropped": null
+  },
+  {
+   "doc": "credential-badge-en",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 521,
+   "marked": 17,
+   "bare": 17,
+   "dropped": null
+  },
+  {
+   "doc": "credential-badge-en",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 521,
+   "marked": 20,
+   "bare": 20,
+   "dropped": null
+  },
+  {
+   "doc": "credential-badge-en",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 440,
+   "marked": 11,
+   "bare": 11,
+   "dropped": null
+  },
+  {
+   "doc": "credential-badge-en",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 440,
+   "marked": 13,
+   "bare": 13,
+   "dropped": null
+  },
+  {
+   "doc": "credential-badge-en",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 440,
+   "marked": 16,
+   "bare": 16,
+   "dropped": null
+  },
+  {
+   "doc": "credential-badge-en",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 440,
+   "marked": 18,
+   "bare": 18,
+   "dropped": null
+  },
+  {
+   "doc": "form-consent-de",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 609,
+   "marked": 13,
+   "bare": 13,
+   "dropped": null
+  },
+  {
+   "doc": "form-consent-de",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 609,
+   "marked": 16,
+   "bare": 16,
+   "dropped": null
+  },
+  {
+   "doc": "form-consent-de",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 609,
+   "marked": 19,
+   "bare": 19,
+   "dropped": null
+  },
+  {
+   "doc": "form-consent-de",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 609,
+   "marked": 22,
+   "bare": 22,
+   "dropped": null
+  },
+  {
+   "doc": "form-consent-de",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 566,
+   "marked": 13,
+   "bare": 13,
+   "dropped": null
+  },
+  {
+   "doc": "form-consent-de",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 566,
+   "marked": 15,
+   "bare": 15,
+   "dropped": null
+  },
+  {
+   "doc": "form-consent-de",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 566,
+   "marked": 18,
+   "bare": 18,
+   "dropped": null
+  },
+  {
+   "doc": "form-consent-de",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 566,
+   "marked": 21,
+   "bare": 21,
+   "dropped": null
+  },
+  {
+   "doc": "inventory-stock-fr",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 618,
+   "marked": 13,
+   "bare": 13,
+   "dropped": null
+  },
+  {
+   "doc": "inventory-stock-fr",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 618,
+   "marked": 16,
+   "bare": 16,
+   "dropped": null
+  },
+  {
+   "doc": "inventory-stock-fr",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 618,
+   "marked": 19,
+   "bare": 19,
+   "dropped": null
+  },
+  {
+   "doc": "inventory-stock-fr",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 618,
+   "marked": 22,
+   "bare": 22,
+   "dropped": null
+  },
+  {
+   "doc": "inventory-stock-fr",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 603,
+   "marked": 13,
+   "bare": 13,
+   "dropped": null
+  },
+  {
+   "doc": "inventory-stock-fr",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 597,
+   "marked": 16,
+   "bare": 15,
+   "dropped": "smaller-version"
+  },
+  {
+   "doc": "inventory-stock-fr",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 603,
+   "marked": 19,
+   "bare": 19,
+   "dropped": null
+  },
+  {
+   "doc": "inventory-stock-fr",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 603,
+   "marked": 22,
+   "bare": 22,
+   "dropped": null
+  },
+  {
+   "doc": "invoice-reminder-es",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 590,
+   "marked": 13,
+   "bare": 13,
+   "dropped": null
+  },
+  {
+   "doc": "invoice-reminder-es",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 590,
+   "marked": 15,
+   "bare": 15,
+   "dropped": null
+  },
+  {
+   "doc": "invoice-reminder-es",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 590,
+   "marked": 19,
+   "bare": 19,
+   "dropped": null
+  },
+  {
+   "doc": "invoice-reminder-es",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 584,
+   "marked": 22,
+   "bare": 21,
+   "dropped": "smaller-version"
+  },
+  {
+   "doc": "invoice-reminder-es",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 560,
+   "marked": 13,
+   "bare": 13,
+   "dropped": null
+  },
+  {
+   "doc": "invoice-reminder-es",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 560,
+   "marked": 15,
+   "bare": 15,
+   "dropped": null
+  },
+  {
+   "doc": "invoice-reminder-es",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 560,
+   "marked": 18,
+   "bare": 18,
+   "dropped": null
+  },
+  {
+   "doc": "invoice-reminder-es",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 554,
+   "marked": 21,
+   "bare": 20,
+   "dropped": "smaller-version"
+  },
+  {
+   "doc": "log-security-en",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 756,
+   "marked": 15,
+   "bare": 15,
+   "dropped": null
+  },
+  {
+   "doc": "log-security-en",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 756,
+   "marked": 18,
+   "bare": 18,
+   "dropped": null
+  },
+  {
+   "doc": "log-security-en",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 756,
+   "marked": 22,
+   "bare": 22,
+   "dropped": null
+  },
+  {
+   "doc": "log-security-en",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 756,
+   "marked": 25,
+   "bare": 25,
+   "dropped": null
+  },
+  {
+   "doc": "log-security-en",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 747,
+   "marked": 15,
+   "bare": 15,
+   "dropped": null
+  },
+  {
+   "doc": "log-security-en",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 747,
+   "marked": 18,
+   "bare": 18,
+   "dropped": null
+  },
+  {
+   "doc": "log-security-en",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 741,
+   "marked": 22,
+   "bare": 21,
+   "dropped": "smaller-version"
+  },
+  {
+   "doc": "log-security-en",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 741,
+   "marked": 25,
+   "bare": 24,
+   "dropped": "smaller-version"
+  },
+  {
+   "doc": "manual-troubleshooting-sv",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 1274,
+   "marked": 21,
+   "bare": 21,
+   "dropped": null
+  },
+  {
+   "doc": "manual-troubleshooting-sv",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 1274,
+   "marked": 24,
+   "bare": 24,
+   "dropped": null
+  },
+  {
+   "doc": "manual-troubleshooting-sv",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 1274,
+   "marked": 29,
+   "bare": 29,
+   "dropped": null
+  },
+  {
+   "doc": "manual-troubleshooting-sv",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 1274,
+   "marked": 33,
+   "bare": 33,
+   "dropped": null
+  },
+  {
+   "doc": "manual-troubleshooting-sv",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 1245,
+   "marked": 21,
+   "bare": 20,
+   "dropped": "smaller-version"
+  },
+  {
+   "doc": "manual-troubleshooting-sv",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 1245,
+   "marked": 24,
+   "bare": 23,
+   "dropped": "smaller-version"
+  },
+  {
+   "doc": "manual-troubleshooting-sv",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 1251,
+   "marked": 28,
+   "bare": 28,
+   "dropped": null
+  },
+  {
+   "doc": "manual-troubleshooting-sv",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 1251,
+   "marked": 33,
+   "bare": 33,
+   "dropped": null
+  },
+  {
+   "doc": "product-specs-de",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 530,
+   "marked": 13,
+   "bare": 12,
+   "dropped": "smaller-version"
+  },
+  {
+   "doc": "product-specs-de",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 536,
+   "marked": 15,
+   "bare": 15,
+   "dropped": null
+  },
+  {
+   "doc": "product-specs-de",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 530,
+   "marked": 18,
+   "bare": 17,
+   "dropped": "smaller-version"
+  },
+  {
+   "doc": "product-specs-de",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 536,
+   "marked": 20,
+   "bare": 20,
+   "dropped": null
+  },
+  {
+   "doc": "product-specs-de",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 476,
+   "marked": 12,
+   "bare": 12,
+   "dropped": null
+  },
+  {
+   "doc": "product-specs-de",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 476,
+   "marked": 13,
+   "bare": 13,
+   "dropped": null
+  },
+  {
+   "doc": "product-specs-de",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 470,
+   "marked": 17,
+   "bare": 16,
+   "dropped": "smaller-version"
+  },
+  {
+   "doc": "product-specs-de",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 476,
+   "marked": 19,
+   "bare": 19,
+   "dropped": null
+  },
+  {
+   "doc": "program-conference-fr",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 795,
+   "marked": 16,
+   "bare": 16,
+   "dropped": null
+  },
+  {
+   "doc": "program-conference-fr",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 795,
+   "marked": 18,
+   "bare": 18,
+   "dropped": null
+  },
+  {
+   "doc": "program-conference-fr",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 795,
+   "marked": 22,
+   "bare": 22,
+   "dropped": null
+  },
+  {
+   "doc": "program-conference-fr",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 795,
+   "marked": 26,
+   "bare": 26,
+   "dropped": null
+  },
+  {
+   "doc": "program-conference-fr",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 741,
+   "marked": 15,
+   "bare": 15,
+   "dropped": null
+  },
+  {
+   "doc": "program-conference-fr",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 741,
+   "marked": 18,
+   "bare": 18,
+   "dropped": null
+  },
+  {
+   "doc": "program-conference-fr",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 741,
+   "marked": 21,
+   "bare": 21,
+   "dropped": null
+  },
+  {
+   "doc": "program-conference-fr",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 741,
+   "marked": 24,
+   "bare": 24,
+   "dropped": null
+  },
+  {
+   "doc": "report-audit-es",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 1044,
+   "marked": 18,
+   "bare": 18,
+   "dropped": null
+  },
+  {
+   "doc": "report-audit-es",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 1044,
+   "marked": 22,
+   "bare": 22,
+   "dropped": null
+  },
+  {
+   "doc": "report-audit-es",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 1038,
+   "marked": 26,
+   "bare": 25,
+   "dropped": "smaller-version"
+  },
+  {
+   "doc": "report-audit-es",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 1044,
+   "marked": 30,
+   "bare": 30,
+   "dropped": null
+  },
+  {
+   "doc": "report-audit-es",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 1016,
+   "marked": 18,
+   "bare": 18,
+   "dropped": null
+  },
+  {
+   "doc": "report-audit-es",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 1016,
+   "marked": 21,
+   "bare": 21,
+   "dropped": null
+  },
+  {
+   "doc": "report-audit-es",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 1016,
+   "marked": 25,
+   "bare": 25,
+   "dropped": null
+  },
+  {
+   "doc": "report-audit-es",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 1016,
+   "marked": 29,
+   "bare": 29,
+   "dropped": null
+  },
+  {
+   "doc": "route-hiking-sv",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 699,
+   "marked": 15,
+   "bare": 15,
+   "dropped": null
+  },
+  {
+   "doc": "route-hiking-sv",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 699,
+   "marked": 17,
+   "bare": 17,
+   "dropped": null
+  },
+  {
+   "doc": "route-hiking-sv",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 699,
+   "marked": 20,
+   "bare": 20,
+   "dropped": null
+  },
+  {
+   "doc": "route-hiking-sv",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 699,
+   "marked": 24,
+   "bare": 24,
+   "dropped": null
+  },
+  {
+   "doc": "shipping-customs-en",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 615,
+   "marked": 13,
+   "bare": 13,
+   "dropped": null
+  },
+  {
+   "doc": "shipping-customs-en",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 615,
+   "marked": 16,
+   "bare": 16,
+   "dropped": null
+  },
+  {
+   "doc": "shipping-customs-en",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 615,
+   "marked": 19,
+   "bare": 19,
+   "dropped": null
+  },
+  {
+   "doc": "shipping-customs-en",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 615,
+   "marked": 22,
+   "bare": 22,
+   "dropped": null
+  },
+  {
+   "doc": "shipping-customs-en",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 386,
+   "marked": 10,
+   "bare": 10,
+   "dropped": null
+  },
+  {
+   "doc": "shipping-customs-en",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 386,
+   "marked": 12,
+   "bare": 12,
+   "dropped": null
+  },
+  {
+   "doc": "shipping-customs-en",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 386,
+   "marked": 15,
+   "bare": 15,
+   "dropped": null
+  },
+  {
+   "doc": "shipping-customs-en",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 386,
+   "marked": 17,
+   "bare": 17,
+   "dropped": null
+  },
+  {
+   "doc": "warranty-claim-fr",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 926,
+   "marked": 17,
+   "bare": 17,
+   "dropped": null
+  },
+  {
+   "doc": "warranty-claim-fr",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 926,
+   "marked": 20,
+   "bare": 20,
+   "dropped": null
+  },
+  {
+   "doc": "warranty-claim-fr",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 926,
+   "marked": 24,
+   "bare": 24,
+   "dropped": null
+  },
+  {
+   "doc": "warranty-claim-fr",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 926,
+   "marked": 28,
+   "bare": 28,
+   "dropped": null
+  },
+  {
+   "doc": "warranty-claim-fr",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 869,
+   "marked": 17,
+   "bare": 17,
+   "dropped": null
+  },
+  {
+   "doc": "warranty-claim-fr",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 869,
+   "marked": 19,
+   "bare": 19,
+   "dropped": null
+  },
+  {
+   "doc": "warranty-claim-fr",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 869,
+   "marked": 23,
+   "bare": 23,
+   "dropped": null
+  },
+  {
+   "doc": "warranty-claim-fr",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 863,
+   "marked": 27,
+   "bare": 26,
+   "dropped": "smaller-version"
+  },
+  {
+   "doc": "openfoodfacts-product",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 1386,
+   "marked": 22,
+   "bare": 22,
+   "dropped": null
+  },
+  {
+   "doc": "openfoodfacts-product",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 1386,
+   "marked": 25,
+   "bare": 25,
+   "dropped": null
+  },
+  {
+   "doc": "openfoodfacts-product",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 1386,
+   "marked": 30,
+   "bare": 30,
+   "dropped": null
+  },
+  {
+   "doc": "openfoodfacts-product",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 1386,
+   "marked": 34,
+   "bare": 34,
+   "dropped": null
+  },
+  {
+   "doc": "smhi-harnosand-temperature",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 2607,
+   "marked": 31,
+   "bare": 31,
+   "dropped": null
+  },
+  {
+   "doc": "smhi-harnosand-temperature",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 2607,
+   "marked": 35,
+   "bare": 35,
+   "dropped": null
+  },
+  {
+   "doc": "smhi-harnosand-temperature",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 2607,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "smhi-harnosand-temperature",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 2607,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "smhi-harnosand-temperature",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 2600,
+   "marked": 31,
+   "bare": 31,
+   "dropped": null
+  },
+  {
+   "doc": "smhi-harnosand-temperature",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 2600,
+   "marked": 35,
+   "bare": 35,
+   "dropped": null
+  },
+  {
+   "doc": "smhi-harnosand-temperature",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 2600,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "smhi-harnosand-temperature",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 2600,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "access-log",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 3137,
+   "marked": 34,
+   "bare": 34,
+   "dropped": null
+  },
+  {
+   "doc": "access-log",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 3137,
+   "marked": 39,
+   "bare": 39,
+   "dropped": null
+  },
+  {
+   "doc": "access-log",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 3137,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "access-log",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 3137,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "access-log",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 3129,
+   "marked": 34,
+   "bare": 34,
+   "dropped": null
+  },
+  {
+   "doc": "access-log",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 3129,
+   "marked": 39,
+   "bare": 39,
+   "dropped": null
+  },
+  {
+   "doc": "access-log",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 3129,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "access-log",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 3129,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "air-quality-series",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 7962,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "air-quality-series",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 7962,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "air-quality-series",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 7962,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "air-quality-series",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 7962,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "air-quality-series",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 7947,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "air-quality-series",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 7947,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "air-quality-series",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 7947,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "air-quality-series",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 7947,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "api-error",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 261,
+   "marked": 8,
+   "bare": 8,
+   "dropped": null
+  },
+  {
+   "doc": "api-error",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 261,
+   "marked": 9,
+   "bare": 9,
+   "dropped": null
+  },
+  {
+   "doc": "api-error",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 255,
+   "marked": 12,
+   "bare": 11,
+   "dropped": "smaller-version"
+  },
+  {
+   "doc": "api-error",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 255,
+   "marked": 14,
+   "bare": 13,
+   "dropped": "smaller-version"
+  },
+  {
+   "doc": "app-config",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 249,
+   "marked": 8,
+   "bare": 8,
+   "dropped": null
+  },
+  {
+   "doc": "app-config",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 249,
+   "marked": 9,
+   "bare": 9,
+   "dropped": null
+  },
+  {
+   "doc": "app-config",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 249,
+   "marked": 11,
+   "bare": 11,
+   "dropped": null
+  },
+  {
+   "doc": "app-config",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 249,
+   "marked": 13,
+   "bare": 13,
+   "dropped": null
+  },
+  {
+   "doc": "bank-transactions",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 975,
+   "marked": 18,
+   "bare": 18,
+   "dropped": null
+  },
+  {
+   "doc": "bank-transactions",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 969,
+   "marked": 21,
+   "bare": 20,
+   "dropped": "smaller-version"
+  },
+  {
+   "doc": "bank-transactions",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 975,
+   "marked": 25,
+   "bare": 25,
+   "dropped": null
+  },
+  {
+   "doc": "bank-transactions",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 975,
+   "marked": 29,
+   "bare": 29,
+   "dropped": null
+  },
+  {
+   "doc": "bank-transactions",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 951,
+   "marked": 18,
+   "bare": 18,
+   "dropped": null
+  },
+  {
+   "doc": "bank-transactions",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 951,
+   "marked": 20,
+   "bare": 20,
+   "dropped": null
+  },
+  {
+   "doc": "bank-transactions",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 951,
+   "marked": 24,
+   "bare": 24,
+   "dropped": null
+  },
+  {
+   "doc": "bank-transactions",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 951,
+   "marked": 28,
+   "bare": 28,
+   "dropped": null
+  },
+  {
+   "doc": "building-permits",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 5343,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "building-permits",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 5343,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "building-permits",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 5343,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "building-permits",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 5343,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "building-permits",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 5267,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "building-permits",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 5267,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "building-permits",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 5267,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "building-permits",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 5267,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "calendar-events",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 1701,
+   "marked": 25,
+   "bare": 24,
+   "dropped": "smaller-version"
+  },
+  {
+   "doc": "calendar-events",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 1707,
+   "marked": 28,
+   "bare": 28,
+   "dropped": null
+  },
+  {
+   "doc": "calendar-events",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 1707,
+   "marked": 34,
+   "bare": 34,
+   "dropped": null
+  },
+  {
+   "doc": "calendar-events",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 1707,
+   "marked": 39,
+   "bare": 39,
+   "dropped": null
+  },
+  {
+   "doc": "calendar-events",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 1674,
+   "marked": 24,
+   "bare": 24,
+   "dropped": null
+  },
+  {
+   "doc": "calendar-events",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 1674,
+   "marked": 28,
+   "bare": 28,
+   "dropped": null
+  },
+  {
+   "doc": "calendar-events",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 1674,
+   "marked": 33,
+   "bare": 33,
+   "dropped": null
+  },
+  {
+   "doc": "calendar-events",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 1674,
+   "marked": 39,
+   "bare": 39,
+   "dropped": null
+  },
+  {
+   "doc": "chat-messages",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 2231,
+   "marked": 29,
+   "bare": 29,
+   "dropped": null
+  },
+  {
+   "doc": "chat-messages",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 2231,
+   "marked": 32,
+   "bare": 32,
+   "dropped": null
+  },
+  {
+   "doc": "chat-messages",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 2231,
+   "marked": 39,
+   "bare": 39,
+   "dropped": null
+  },
+  {
+   "doc": "chat-messages",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 2231,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "chat-messages",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 1998,
+   "marked": 27,
+   "bare": 27,
+   "dropped": null
+  },
+  {
+   "doc": "chat-messages",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 1992,
+   "marked": 31,
+   "bare": 30,
+   "dropped": "smaller-version"
+  },
+  {
+   "doc": "chat-messages",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 1998,
+   "marked": 37,
+   "bare": 37,
+   "dropped": null
+  },
+  {
+   "doc": "chat-messages",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 1998,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "color-palette",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 269,
+   "marked": 8,
+   "bare": 8,
+   "dropped": null
+  },
+  {
+   "doc": "color-palette",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 269,
+   "marked": 10,
+   "bare": 10,
+   "dropped": null
+  },
+  {
+   "doc": "color-palette",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 269,
+   "marked": 12,
+   "bare": 12,
+   "dropped": null
+  },
+  {
+   "doc": "color-palette",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 269,
+   "marked": 14,
+   "bare": 14,
+   "dropped": null
+  },
+  {
+   "doc": "contact-list",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 1220,
+   "marked": 20,
+   "bare": 20,
+   "dropped": null
+  },
+  {
+   "doc": "contact-list",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 1220,
+   "marked": 23,
+   "bare": 23,
+   "dropped": null
+  },
+  {
+   "doc": "contact-list",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 1220,
+   "marked": 28,
+   "bare": 28,
+   "dropped": null
+  },
+  {
+   "doc": "contact-list",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 1220,
+   "marked": 32,
+   "bare": 32,
+   "dropped": null
+  },
+  {
+   "doc": "contact-list",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 1085,
+   "marked": 19,
+   "bare": 19,
+   "dropped": null
+  },
+  {
+   "doc": "contact-list",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 1085,
+   "marked": 22,
+   "bare": 22,
+   "dropped": null
+  },
+  {
+   "doc": "contact-list",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 1085,
+   "marked": 26,
+   "bare": 26,
+   "dropped": null
+  },
+  {
+   "doc": "contact-list",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 1079,
+   "marked": 31,
+   "bare": 30,
+   "dropped": "smaller-version"
+  },
+  {
+   "doc": "customer-database",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 6191,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "customer-database",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 6191,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "customer-database",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 6191,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "customer-database",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 6191,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "customer-database",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 6113,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "customer-database",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 6113,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "customer-database",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 6113,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "customer-database",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 6113,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "employee-directory",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 2220,
+   "marked": 28,
+   "bare": 28,
+   "dropped": null
+  },
+  {
+   "doc": "employee-directory",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 2220,
+   "marked": 32,
+   "bare": 32,
+   "dropped": null
+  },
+  {
+   "doc": "employee-directory",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 2220,
+   "marked": 39,
+   "bare": 39,
+   "dropped": null
+  },
+  {
+   "doc": "employee-directory",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 2220,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "employee-directory",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 1581,
+   "marked": 23,
+   "bare": 23,
+   "dropped": null
+  },
+  {
+   "doc": "employee-directory",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 1581,
+   "marked": 27,
+   "bare": 27,
+   "dropped": null
+  },
+  {
+   "doc": "employee-directory",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 1581,
+   "marked": 32,
+   "bare": 32,
+   "dropped": null
+  },
+  {
+   "doc": "employee-directory",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 1581,
+   "marked": 37,
+   "bare": 37,
+   "dropped": null
+  },
+  {
+   "doc": "feature-flags",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 254,
+   "marked": 8,
+   "bare": 8,
+   "dropped": null
+  },
+  {
+   "doc": "feature-flags",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 254,
+   "marked": 9,
+   "bare": 9,
+   "dropped": null
+  },
+  {
+   "doc": "feature-flags",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 254,
+   "marked": 11,
+   "bare": 11,
+   "dropped": null
+  },
+  {
+   "doc": "feature-flags",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 254,
+   "marked": 13,
+   "bare": 13,
+   "dropped": null
+  },
+  {
+   "doc": "fishing-log",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 4212,
+   "marked": 40,
+   "bare": 40,
+   "dropped": null
+  },
+  {
+   "doc": "fishing-log",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 4212,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "fishing-log",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 4212,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "fishing-log",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 4212,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "fishing-log",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 4028,
+   "marked": 39,
+   "bare": 39,
+   "dropped": null
+  },
+  {
+   "doc": "fishing-log",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 4028,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "fishing-log",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 4028,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "fishing-log",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 4028,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "flight-booking",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 662,
+   "marked": 14,
+   "bare": 14,
+   "dropped": null
+  },
+  {
+   "doc": "flight-booking",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 656,
+   "marked": 17,
+   "bare": 16,
+   "dropped": "smaller-version"
+  },
+  {
+   "doc": "flight-booking",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 662,
+   "marked": 20,
+   "bare": 20,
+   "dropped": null
+  },
+  {
+   "doc": "flight-booking",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 662,
+   "marked": 23,
+   "bare": 23,
+   "dropped": null
+  },
+  {
+   "doc": "flight-booking",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 653,
+   "marked": 14,
+   "bare": 14,
+   "dropped": null
+  },
+  {
+   "doc": "flight-booking",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 653,
+   "marked": 16,
+   "bare": 16,
+   "dropped": null
+  },
+  {
+   "doc": "flight-booking",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 653,
+   "marked": 20,
+   "bare": 20,
+   "dropped": null
+  },
+  {
+   "doc": "flight-booking",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 653,
+   "marked": 23,
+   "bare": 23,
+   "dropped": null
+  },
+  {
+   "doc": "forest-inventory",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 6642,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "forest-inventory",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 6642,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "forest-inventory",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 6642,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "forest-inventory",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 6642,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "forest-inventory",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 6342,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "forest-inventory",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 6342,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "forest-inventory",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 6342,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "forest-inventory",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 6342,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "geo-point",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 209,
+   "marked": 7,
+   "bare": 7,
+   "dropped": null
+  },
+  {
+   "doc": "geo-point",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 209,
+   "marked": 8,
+   "bare": 8,
+   "dropped": null
+  },
+  {
+   "doc": "geo-point",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 209,
+   "marked": 10,
+   "bare": 10,
+   "dropped": null
+  },
+  {
+   "doc": "geo-point",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 209,
+   "marked": 12,
+   "bare": 12,
+   "dropped": null
+  },
+  {
+   "doc": "geo-point",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 195,
+   "marked": 6,
+   "bare": 6,
+   "dropped": null
+  },
+  {
+   "doc": "geo-point",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 195,
+   "marked": 8,
+   "bare": 8,
+   "dropped": null
+  },
+  {
+   "doc": "geo-point",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 189,
+   "marked": 10,
+   "bare": 9,
+   "dropped": "smaller-version"
+  },
+  {
+   "doc": "geo-point",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 195,
+   "marked": 11,
+   "bare": 11,
+   "dropped": null
+  },
+  {
+   "doc": "geojson-route",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 1703,
+   "marked": 25,
+   "bare": 24,
+   "dropped": "smaller-version"
+  },
+  {
+   "doc": "geojson-route",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 1709,
+   "marked": 28,
+   "bare": 28,
+   "dropped": null
+  },
+  {
+   "doc": "geojson-route",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 1709,
+   "marked": 34,
+   "bare": 34,
+   "dropped": null
+  },
+  {
+   "doc": "geojson-route",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 1709,
+   "marked": 39,
+   "bare": 39,
+   "dropped": null
+  },
+  {
+   "doc": "geojson-route",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 1683,
+   "marked": 24,
+   "bare": 24,
+   "dropped": null
+  },
+  {
+   "doc": "geojson-route",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 1683,
+   "marked": 28,
+   "bare": 28,
+   "dropped": null
+  },
+  {
+   "doc": "geojson-route",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 1683,
+   "marked": 33,
+   "bare": 33,
+   "dropped": null
+  },
+  {
+   "doc": "geojson-route",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 1683,
+   "marked": 39,
+   "bare": 39,
+   "dropped": null
+  },
+  {
+   "doc": "git-commits",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 1502,
+   "marked": 23,
+   "bare": 23,
+   "dropped": null
+  },
+  {
+   "doc": "git-commits",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 1502,
+   "marked": 26,
+   "bare": 26,
+   "dropped": null
+  },
+  {
+   "doc": "git-commits",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 1496,
+   "marked": 32,
+   "bare": 31,
+   "dropped": "smaller-version"
+  },
+  {
+   "doc": "git-commits",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 1502,
+   "marked": 36,
+   "bare": 36,
+   "dropped": null
+  },
+  {
+   "doc": "git-commits",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 1460,
+   "marked": 23,
+   "bare": 22,
+   "dropped": "smaller-version"
+  },
+  {
+   "doc": "git-commits",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 1466,
+   "marked": 26,
+   "bare": 26,
+   "dropped": null
+  },
+  {
+   "doc": "git-commits",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 1466,
+   "marked": 31,
+   "bare": 31,
+   "dropped": null
+  },
+  {
+   "doc": "git-commits",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 1466,
+   "marked": 36,
+   "bare": 36,
+   "dropped": null
+  },
+  {
+   "doc": "high-entropy-ids",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 14027,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "high-entropy-ids",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 14027,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "high-entropy-ids",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 14027,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "high-entropy-ids",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 14027,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "high-entropy-ids",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 13901,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "high-entropy-ids",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 13901,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "high-entropy-ids",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 13901,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "high-entropy-ids",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 13901,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "inventory",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 2190,
+   "marked": 28,
+   "bare": 28,
+   "dropped": null
+  },
+  {
+   "doc": "inventory",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 2190,
+   "marked": 32,
+   "bare": 32,
+   "dropped": null
+  },
+  {
+   "doc": "inventory",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 2190,
+   "marked": 39,
+   "bare": 39,
+   "dropped": null
+  },
+  {
+   "doc": "inventory",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 2190,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "inventory",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 2183,
+   "marked": 28,
+   "bare": 28,
+   "dropped": null
+  },
+  {
+   "doc": "inventory",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 2183,
+   "marked": 32,
+   "bare": 32,
+   "dropped": null
+  },
+  {
+   "doc": "inventory",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 2177,
+   "marked": 39,
+   "bare": 38,
+   "dropped": "smaller-version"
+  },
+  {
+   "doc": "inventory",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 2183,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "invoice",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 693,
+   "marked": 15,
+   "bare": 15,
+   "dropped": null
+  },
+  {
+   "doc": "invoice",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 693,
+   "marked": 17,
+   "bare": 17,
+   "dropped": null
+  },
+  {
+   "doc": "invoice",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 693,
+   "marked": 20,
+   "bare": 20,
+   "dropped": null
+  },
+  {
+   "doc": "invoice",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 693,
+   "marked": 24,
+   "bare": 24,
+   "dropped": null
+  },
+  {
+   "doc": "invoice",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 653,
+   "marked": 14,
+   "bare": 14,
+   "dropped": null
+  },
+  {
+   "doc": "invoice",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 653,
+   "marked": 16,
+   "bare": 16,
+   "dropped": null
+  },
+  {
+   "doc": "invoice",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 653,
+   "marked": 20,
+   "bare": 20,
+   "dropped": null
+  },
+  {
+   "doc": "invoice",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 653,
+   "marked": 23,
+   "bare": 23,
+   "dropped": null
+  },
+  {
+   "doc": "iot-telemetry",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 2091,
+   "marked": 27,
+   "bare": 27,
+   "dropped": null
+  },
+  {
+   "doc": "iot-telemetry",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 2091,
+   "marked": 31,
+   "bare": 31,
+   "dropped": null
+  },
+  {
+   "doc": "iot-telemetry",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 2091,
+   "marked": 38,
+   "bare": 38,
+   "dropped": null
+  },
+  {
+   "doc": "iot-telemetry",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 2091,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "iot-telemetry",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 2088,
+   "marked": 27,
+   "bare": 27,
+   "dropped": null
+  },
+  {
+   "doc": "iot-telemetry",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 2088,
+   "marked": 31,
+   "bare": 31,
+   "dropped": null
+  },
+  {
+   "doc": "iot-telemetry",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 2088,
+   "marked": 38,
+   "bare": 38,
+   "dropped": null
+  },
+  {
+   "doc": "iot-telemetry",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 2088,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "library-catalog",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 6413,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "library-catalog",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 6413,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "library-catalog",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 6413,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "library-catalog",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 6413,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "library-catalog",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 6251,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "library-catalog",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 6251,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "library-catalog",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 6251,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "library-catalog",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 6251,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "log-entries",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 3293,
+   "marked": 35,
+   "bare": 35,
+   "dropped": null
+  },
+  {
+   "doc": "log-entries",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 3293,
+   "marked": 40,
+   "bare": 40,
+   "dropped": null
+  },
+  {
+   "doc": "log-entries",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 3293,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "log-entries",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 3293,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "log-entries",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 3288,
+   "marked": 35,
+   "bare": 35,
+   "dropped": null
+  },
+  {
+   "doc": "log-entries",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 3288,
+   "marked": 40,
+   "bare": 40,
+   "dropped": null
+  },
+  {
+   "doc": "log-entries",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 3288,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "log-entries",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 3288,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "long-form-text",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 8199,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "long-form-text",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 8199,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "long-form-text",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 8199,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "long-form-text",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 8199,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "long-form-text",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 7929,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "long-form-text",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 7929,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "long-form-text",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 7929,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "long-form-text",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 7929,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "medical-record",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 1890,
+   "marked": 26,
+   "bare": 26,
+   "dropped": null
+  },
+  {
+   "doc": "medical-record",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 1890,
+   "marked": 30,
+   "bare": 30,
+   "dropped": null
+  },
+  {
+   "doc": "medical-record",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 1890,
+   "marked": 36,
+   "bare": 36,
+   "dropped": null
+  },
+  {
+   "doc": "medical-record",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 1890,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "medical-record",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 1277,
+   "marked": 21,
+   "bare": 21,
+   "dropped": null
+  },
+  {
+   "doc": "medical-record",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 1277,
+   "marked": 24,
+   "bare": 24,
+   "dropped": null
+  },
+  {
+   "doc": "medical-record",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 1277,
+   "marked": 29,
+   "bare": 29,
+   "dropped": null
+  },
+  {
+   "doc": "medical-record",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 1277,
+   "marked": 33,
+   "bare": 33,
+   "dropped": null
+  },
+  {
+   "doc": "municipal-budget",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 5367,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "municipal-budget",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 5367,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "municipal-budget",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 5367,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "municipal-budget",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 5367,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "municipal-budget",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 5150,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "municipal-budget",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 5150,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "municipal-budget",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 5150,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "municipal-budget",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 5150,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "nested-org-chart",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 1986,
+   "marked": 27,
+   "bare": 26,
+   "dropped": "smaller-version"
+  },
+  {
+   "doc": "nested-org-chart",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 1992,
+   "marked": 30,
+   "bare": 30,
+   "dropped": null
+  },
+  {
+   "doc": "nested-org-chart",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 1992,
+   "marked": 37,
+   "bare": 37,
+   "dropped": null
+  },
+  {
+   "doc": "nested-org-chart",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 1992,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "nested-org-chart",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 1878,
+   "marked": 26,
+   "bare": 26,
+   "dropped": null
+  },
+  {
+   "doc": "nested-org-chart",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 1878,
+   "marked": 30,
+   "bare": 30,
+   "dropped": null
+  },
+  {
+   "doc": "nested-org-chart",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 1878,
+   "marked": 36,
+   "bare": 36,
+   "dropped": null
+  },
+  {
+   "doc": "nested-org-chart",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 1878,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "order-list-35kb",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 4256,
+   "marked": 40,
+   "bare": 40,
+   "dropped": null
+  },
+  {
+   "doc": "order-list-35kb",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 4256,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "order-list-35kb",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 4256,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "order-list-35kb",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 4256,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "order-list-35kb",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 2718,
+   "marked": 32,
+   "bare": 32,
+   "dropped": null
+  },
+  {
+   "doc": "order-list-35kb",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 2718,
+   "marked": 36,
+   "bare": 36,
+   "dropped": null
+  },
+  {
+   "doc": "order-list-35kb",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 2718,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "order-list-35kb",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 2718,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "order-list-53kb",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 6098,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "order-list-53kb",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 6098,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "order-list-53kb",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 6098,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "order-list-53kb",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 6098,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "order-list-53kb",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 4118,
+   "marked": 40,
+   "bare": 40,
+   "dropped": null
+  },
+  {
+   "doc": "order-list-53kb",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 4118,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "order-list-53kb",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 4118,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "order-list-53kb",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 4118,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "order-list",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 2376,
+   "marked": 30,
+   "bare": 30,
+   "dropped": null
+  },
+  {
+   "doc": "order-list",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 2376,
+   "marked": 34,
+   "bare": 34,
+   "dropped": null
+  },
+  {
+   "doc": "order-list",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 2376,
+   "marked": 40,
+   "bare": 40,
+   "dropped": null
+  },
+  {
+   "doc": "order-list",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 2376,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "order-list",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 2246,
+   "marked": 29,
+   "bare": 29,
+   "dropped": null
+  },
+  {
+   "doc": "order-list",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 2246,
+   "marked": 33,
+   "bare": 33,
+   "dropped": null
+  },
+  {
+   "doc": "order-list",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 2246,
+   "marked": 39,
+   "bare": 39,
+   "dropped": null
+  },
+  {
+   "doc": "order-list",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 2246,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "playlist",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 867,
+   "marked": 17,
+   "bare": 17,
+   "dropped": null
+  },
+  {
+   "doc": "playlist",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 867,
+   "marked": 19,
+   "bare": 19,
+   "dropped": null
+  },
+  {
+   "doc": "playlist",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 867,
+   "marked": 23,
+   "bare": 23,
+   "dropped": null
+  },
+  {
+   "doc": "playlist",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 861,
+   "marked": 27,
+   "bare": 26,
+   "dropped": "smaller-version"
+  },
+  {
+   "doc": "playlist",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 849,
+   "marked": 17,
+   "bare": 16,
+   "dropped": "smaller-version"
+  },
+  {
+   "doc": "playlist",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 855,
+   "marked": 19,
+   "bare": 19,
+   "dropped": null
+  },
+  {
+   "doc": "playlist",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 855,
+   "marked": 23,
+   "bare": 23,
+   "dropped": null
+  },
+  {
+   "doc": "playlist",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 855,
+   "marked": 26,
+   "bare": 26,
+   "dropped": null
+  },
+  {
+   "doc": "power-meter-series",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 7170,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "power-meter-series",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 7170,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "power-meter-series",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 7170,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "power-meter-series",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 7170,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "power-meter-series",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 7125,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "power-meter-series",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 7125,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "power-meter-series",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 7125,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "power-meter-series",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 7125,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "product-catalog",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 3428,
+   "marked": 36,
+   "bare": 36,
+   "dropped": null
+  },
+  {
+   "doc": "product-catalog",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 3428,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "product-catalog",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 3428,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "product-catalog",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 3428,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "product-catalog",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 3171,
+   "marked": 34,
+   "bare": 34,
+   "dropped": null
+  },
+  {
+   "doc": "product-catalog",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 3171,
+   "marked": 39,
+   "bare": 39,
+   "dropped": null
+  },
+  {
+   "doc": "product-catalog",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 3171,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "product-catalog",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 3171,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "race-results",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 5211,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "race-results",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 5211,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "race-results",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 5211,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "race-results",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 5211,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "race-results",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 3746,
+   "marked": 38,
+   "bare": 38,
+   "dropped": null
+  },
+  {
+   "doc": "race-results",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 3746,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "race-results",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 3746,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "race-results",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 3746,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "recipe",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 801,
+   "marked": 16,
+   "bare": 16,
+   "dropped": null
+  },
+  {
+   "doc": "recipe",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 801,
+   "marked": 18,
+   "bare": 18,
+   "dropped": null
+  },
+  {
+   "doc": "recipe",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 801,
+   "marked": 22,
+   "bare": 22,
+   "dropped": null
+  },
+  {
+   "doc": "recipe",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 801,
+   "marked": 26,
+   "bare": 26,
+   "dropped": null
+  },
+  {
+   "doc": "recipe",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 362,
+   "marked": 10,
+   "bare": 10,
+   "dropped": null
+  },
+  {
+   "doc": "recipe",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 362,
+   "marked": 11,
+   "bare": 11,
+   "dropped": null
+  },
+  {
+   "doc": "recipe",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 362,
+   "marked": 14,
+   "bare": 14,
+   "dropped": null
+  },
+  {
+   "doc": "recipe",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 362,
+   "marked": 16,
+   "bare": 16,
+   "dropped": null
+  },
+  {
+   "doc": "school-grades",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 3263,
+   "marked": 35,
+   "bare": 35,
+   "dropped": null
+  },
+  {
+   "doc": "school-grades",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 3263,
+   "marked": 40,
+   "bare": 40,
+   "dropped": null
+  },
+  {
+   "doc": "school-grades",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 3263,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "school-grades",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 3263,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "school-grades",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 3152,
+   "marked": 34,
+   "bare": 34,
+   "dropped": null
+  },
+  {
+   "doc": "school-grades",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 3152,
+   "marked": 39,
+   "bare": 39,
+   "dropped": null
+  },
+  {
+   "doc": "school-grades",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 3152,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "school-grades",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 3152,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "sensor-archive",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 12723,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "sensor-archive",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 12723,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "sensor-archive",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 12723,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "sensor-archive",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 12723,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "sensor-archive",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 12713,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "sensor-archive",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 12713,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "sensor-archive",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 12713,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "sensor-archive",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 12713,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "sensor-readings",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 1742,
+   "marked": 25,
+   "bare": 25,
+   "dropped": null
+  },
+  {
+   "doc": "sensor-readings",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 1742,
+   "marked": 29,
+   "bare": 29,
+   "dropped": null
+  },
+  {
+   "doc": "sensor-readings",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 1742,
+   "marked": 34,
+   "bare": 34,
+   "dropped": null
+  },
+  {
+   "doc": "sensor-readings",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 1742,
+   "marked": 39,
+   "bare": 39,
+   "dropped": null
+  },
+  {
+   "doc": "sensor-readings",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 1737,
+   "marked": 25,
+   "bare": 25,
+   "dropped": null
+  },
+  {
+   "doc": "sensor-readings",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 1731,
+   "marked": 29,
+   "bare": 28,
+   "dropped": "smaller-version"
+  },
+  {
+   "doc": "sensor-readings",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 1737,
+   "marked": 34,
+   "bare": 34,
+   "dropped": null
+  },
+  {
+   "doc": "sensor-readings",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 1737,
+   "marked": 39,
+   "bare": 39,
+   "dropped": null
+  },
+  {
+   "doc": "shipping-manifest",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 2115,
+   "marked": 27,
+   "bare": 27,
+   "dropped": null
+  },
+  {
+   "doc": "shipping-manifest",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 2109,
+   "marked": 32,
+   "bare": 31,
+   "dropped": "smaller-version"
+  },
+  {
+   "doc": "shipping-manifest",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 2115,
+   "marked": 38,
+   "bare": 38,
+   "dropped": null
+  },
+  {
+   "doc": "shipping-manifest",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 2115,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "shipping-manifest",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 2040,
+   "marked": 27,
+   "bare": 27,
+   "dropped": null
+  },
+  {
+   "doc": "shipping-manifest",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 2040,
+   "marked": 31,
+   "bare": 31,
+   "dropped": null
+  },
+  {
+   "doc": "shipping-manifest",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 2040,
+   "marked": 37,
+   "bare": 37,
+   "dropped": null
+  },
+  {
+   "doc": "shipping-manifest",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 2040,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "sparse-matrix",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 4376,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "sparse-matrix",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 4376,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "sparse-matrix",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 4376,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "sparse-matrix",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 4376,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "sparse-matrix",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 4373,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "sparse-matrix",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 4373,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "sparse-matrix",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 4373,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "sparse-matrix",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 4373,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "survey-response",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 773,
+   "marked": 16,
+   "bare": 16,
+   "dropped": null
+  },
+  {
+   "doc": "survey-response",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 773,
+   "marked": 18,
+   "bare": 18,
+   "dropped": null
+  },
+  {
+   "doc": "survey-response",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 773,
+   "marked": 22,
+   "bare": 22,
+   "dropped": null
+  },
+  {
+   "doc": "survey-response",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 773,
+   "marked": 25,
+   "bare": 25,
+   "dropped": null
+  },
+  {
+   "doc": "survey-response",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 344,
+   "marked": 10,
+   "bare": 10,
+   "dropped": null
+  },
+  {
+   "doc": "survey-response",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 344,
+   "marked": 11,
+   "bare": 11,
+   "dropped": null
+  },
+  {
+   "doc": "survey-response",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 344,
+   "marked": 13,
+   "bare": 13,
+   "dropped": null
+  },
+  {
+   "doc": "survey-response",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 344,
+   "marked": 16,
+   "bare": 16,
+   "dropped": null
+  },
+  {
+   "doc": "ticket-system",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 9059,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "ticket-system",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 9059,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "ticket-system",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 9059,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "ticket-system",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 9059,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "ticket-system",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 8744,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "ticket-system",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 8744,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "ticket-system",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 8744,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "ticket-system",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 8744,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "time-series-flat",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 4140,
+   "marked": 40,
+   "bare": 40,
+   "dropped": null
+  },
+  {
+   "doc": "time-series-flat",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 4140,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "time-series-flat",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 4140,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "time-series-flat",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 4140,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "time-series-flat",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 4136,
+   "marked": 40,
+   "bare": 40,
+   "dropped": null
+  },
+  {
+   "doc": "time-series-flat",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 4136,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "time-series-flat",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 4136,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "time-series-flat",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 4136,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "transaction-ledger",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 6299,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "transaction-ledger",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 6299,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "transaction-ledger",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 6299,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "transaction-ledger",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 6299,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "transaction-ledger",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 5991,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "transaction-ledger",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 5991,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "transaction-ledger",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 5991,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "transaction-ledger",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 5991,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "translation-strings",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 2481,
+   "marked": 30,
+   "bare": 30,
+   "dropped": null
+  },
+  {
+   "doc": "translation-strings",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 2481,
+   "marked": 34,
+   "bare": 34,
+   "dropped": null
+  },
+  {
+   "doc": "translation-strings",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 2481,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "translation-strings",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 2481,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "translation-strings",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 2282,
+   "marked": 29,
+   "bare": 29,
+   "dropped": null
+  },
+  {
+   "doc": "translation-strings",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 2282,
+   "marked": 33,
+   "bare": 33,
+   "dropped": null
+  },
+  {
+   "doc": "translation-strings",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 2282,
+   "marked": 39,
+   "bare": 39,
+   "dropped": null
+  },
+  {
+   "doc": "translation-strings",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 2282,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "unit-conversions",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 240,
+   "marked": 8,
+   "bare": 8,
+   "dropped": null
+  },
+  {
+   "doc": "unit-conversions",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 240,
+   "marked": 9,
+   "bare": 9,
+   "dropped": null
+  },
+  {
+   "doc": "unit-conversions",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 240,
+   "marked": 11,
+   "bare": 11,
+   "dropped": null
+  },
+  {
+   "doc": "unit-conversions",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 240,
+   "marked": 13,
+   "bare": 13,
+   "dropped": null
+  },
+  {
+   "doc": "user-profile",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 239,
+   "marked": 8,
+   "bare": 8,
+   "dropped": null
+  },
+  {
+   "doc": "user-profile",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 239,
+   "marked": 9,
+   "bare": 9,
+   "dropped": null
+  },
+  {
+   "doc": "user-profile",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 239,
+   "marked": 11,
+   "bare": 11,
+   "dropped": null
+  },
+  {
+   "doc": "user-profile",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 239,
+   "marked": 13,
+   "bare": 13,
+   "dropped": null
+  },
+  {
+   "doc": "user-profile",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 234,
+   "marked": 8,
+   "bare": 8,
+   "dropped": null
+  },
+  {
+   "doc": "user-profile",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 234,
+   "marked": 9,
+   "bare": 9,
+   "dropped": null
+  },
+  {
+   "doc": "user-profile",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 234,
+   "marked": 11,
+   "bare": 11,
+   "dropped": null
+  },
+  {
+   "doc": "user-profile",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 234,
+   "marked": 13,
+   "bare": 13,
+   "dropped": null
+  },
+  {
+   "doc": "vehicle-fleet",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 5577,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "vehicle-fleet",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 5577,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "vehicle-fleet",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 5577,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "vehicle-fleet",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 5577,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "vehicle-fleet",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 5465,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "vehicle-fleet",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 5465,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "vehicle-fleet",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 5465,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "vehicle-fleet",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 5465,
+   "marked": null,
+   "bare": null,
+   "dropped": null
+  },
+  {
+   "doc": "weather-forecast",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 732,
+   "marked": 15,
+   "bare": 15,
+   "dropped": null
+  },
+  {
+   "doc": "weather-forecast",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 732,
+   "marked": 17,
+   "bare": 17,
+   "dropped": null
+  },
+  {
+   "doc": "weather-forecast",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 732,
+   "marked": 21,
+   "bare": 21,
+   "dropped": null
+  },
+  {
+   "doc": "weather-forecast",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 732,
+   "marked": 24,
+   "bare": 24,
+   "dropped": null
+  },
+  {
+   "doc": "weather-forecast",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 711,
+   "marked": 15,
+   "bare": 15,
+   "dropped": null
+  },
+  {
+   "doc": "weather-forecast",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 711,
+   "marked": 17,
+   "bare": 17,
+   "dropped": null
+  },
+  {
+   "doc": "weather-forecast",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 711,
+   "marked": 21,
+   "bare": 21,
+   "dropped": null
+  },
+  {
+   "doc": "weather-forecast",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 711,
+   "marked": 24,
+   "bare": 24,
+   "dropped": null
+  },
+  {
+   "doc": "webhook-event",
+   "kind": "packed",
+   "ecc": "L",
+   "chars": 245,
+   "marked": 8,
+   "bare": 8,
+   "dropped": null
+  },
+  {
+   "doc": "webhook-event",
+   "kind": "packed",
+   "ecc": "M",
+   "chars": 245,
+   "marked": 9,
+   "bare": 9,
+   "dropped": null
+  },
+  {
+   "doc": "webhook-event",
+   "kind": "packed",
+   "ecc": "Q",
+   "chars": 245,
+   "marked": 11,
+   "bare": 11,
+   "dropped": null
+  },
+  {
+   "doc": "webhook-event",
+   "kind": "packed",
+   "ecc": "H",
+   "chars": 245,
+   "marked": 13,
+   "bare": 13,
+   "dropped": null
+  },
+  {
+   "doc": "webhook-event",
+   "kind": "profile",
+   "ecc": "L",
+   "chars": 219,
+   "marked": 8,
+   "bare": 7,
+   "dropped": "smaller-version"
+  },
+  {
+   "doc": "webhook-event",
+   "kind": "profile",
+   "ecc": "M",
+   "chars": 219,
+   "marked": 9,
+   "bare": 8,
+   "dropped": "smaller-version"
+  },
+  {
+   "doc": "webhook-event",
+   "kind": "profile",
+   "ecc": "Q",
+   "chars": 219,
+   "marked": 11,
+   "bare": 10,
+   "dropped": "smaller-version"
+  },
+  {
+   "doc": "webhook-event",
+   "kind": "profile",
+   "ecc": "H",
+   "chars": 225,
+   "marked": 12,
+   "bare": 12,
+   "dropped": null
+  }
+ ]
+}

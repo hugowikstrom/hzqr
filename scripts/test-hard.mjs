@@ -82,6 +82,9 @@ try {
     ["unknown marker", "HZ1:QB123456:" + P.slice(13)],
     ["no marker at all", "HZ1:" + P.slice(13)],
     ["key id that does not exist", "HZ1:EZZZZZZ:" + P.slice(13)],
+    ["bare, key id that does not exist", "ZZZZZZ" + P.slice(13)],
+    ["bare, body one character short of a triplet", "ZZZZZZ" + P.slice(13, 13 + 25)],
+    ["bare, six id characters and nothing else", "ZZZZZZ"],
     ["codec that is not B or Z", "HZ1:FXABCDEF:" + P.slice(13)],
     ["whole thing lowercased", P.toLowerCase()],
     ["a bare colon", "HZ1:"],
@@ -93,6 +96,22 @@ try {
        `${namn}: expected a refusal, got ${r.status} ${JSON.stringify(r.data).slice(0, 90)}`);
     ok(r.status !== 500, `${namn}: a 500 is a crash, not a refusal`);
   }
+
+  // A bare code -- no "HZ1:E" -- cut short. Its key still exists, so every
+  // cut that keeps the key id must be refused as a damaged encrypted code.
+  // The danger specific to this form is sliding through as plain text.
+  const bar = await encode({ json: JSON.stringify(DOC), type: "packed", codec: "B",
+                             encrypt: { suite: "K", code: CODE, marker: false } });
+  ok(bar.status === 200 && bar.data.payload.startsWith(bar.data.keyId),
+     `bare encode: ${bar.status} ${JSON.stringify(bar.data).slice(0, 90)}`);
+  let bareSlipped = 0, bare5xx = 0;
+  for (let cut = 7; cut < bar.data.payload.length; cut += 5) {
+    const r = await api("/api/decode", { payload: bar.data.payload.slice(0, cut), code: CODE });
+    if (r.status === 200) bareSlipped += 1;
+    if (r.status >= 500) bare5xx += 1;
+  }
+  ok(bareSlipped === 0, `${bareSlipped} truncated bare codes came back as success`);
+  ok(bare5xx === 0, `${bare5xx} truncated bare codes crashed the server`);
 
   // Whitespace inside a payload is content: space is a Base45 character and
   // stripping it is how a careless decoder corrupts a perfectly good code.

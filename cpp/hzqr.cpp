@@ -13,6 +13,7 @@
 //   HZ1:F<K><SALT>:<Base45>      encrypted, fetch-free: the password is the
 //   HZ1:F<K><ID>[.<V>].<SALT>:…  only secret and nothing is stored anywhere
 //   HZ1:E<KEYID>:<Base45>        encrypted under a key record on the server
+//   <KEYID><Base45>              the same, label dropped to save a QR version
 //   <bare Base45>                legacy format: packed zstd
 //   ...#<base64url>              legacy fragment: zstd (or <K><base64url>)
 //
@@ -470,14 +471,25 @@ static int decode_free(char codec, const std::string& pid, int version,
 }
 
 // HZ1:E -- the envelope and the key material live in a record on the server.
+//
+// `bare` is the same code with its "HZ1:E" label dropped, which the server
+// does only when the label would cost a QR version. Then nothing in the
+// string says it is encrypted, and the failures have to be worded as a
+// possibility instead of a fact.
 static int decode_keyed(const std::string& key_id, const std::string& body,
-                        Profile* profile, const CryptOptions& o) {
+                        Profile* profile, const CryptOptions& o,
+                        bool bare = false) {
   std::string raw;
   if (!o.key_record.empty()) {
     auto f = read_file(o.key_record);
     if (!f) die("cannot read key record: " + o.key_record);
     raw.assign(f->begin(), f->end());
   } else {
+    if (o.offline && bare)
+      die("unrecognized payload format. It has the shape of an encrypted code "
+          "without its HZ1:E label (key " + key_id + "), and only the key "
+          "server can confirm that -- which --offline rules out. Pass "
+          "--key-record <file> if you hold the record.");
     if (o.offline)
       die("payload is encrypted under key " + key_id + " and --offline was "
           "given. The key record lives on the server; pass --key-record "
@@ -489,6 +501,10 @@ static int decode_keyed(const std::string& key_id, const std::string& body,
           key_id + " lives there");
     // The server cannot tell these two apart either: revoking deletes the
     // record, so a revoked key and one that never existed are both a 404.
+    if (got.status == 404 && bare)
+      die("unrecognized payload format. If this is an encrypted hZqr code, "
+          "its key " + key_id + " is not at " + o.server + ": it was never "
+          "there, or it has been revoked");
     if (got.status == 404)
       die("key " + key_id + " is not at " + o.server + ": it was never there, "
           "or it has been revoked — and a revoked key ends the paper");
@@ -672,15 +688,24 @@ static int cmd_decode(Profile* profile, std::string payload, const CryptOptions&
   // one thing that confirms the guess was right. Content that is not JSON has
   // a HZ1: header saying so.
   if (looks_like_base45(s)) {
-    bytes raw = base45_decode(s);
+    // The alphabet is not the encoding: "HELLO WORLD" gets this far and is
+    // not Base45, so the decode itself sits inside the try.
     for (char k : {'Z', 'B'}) {
       try {
-        bytes out = decompress_with(k, raw, nullptr);
+        bytes out = decompress_with(k, base45_decode(s), nullptr);
         std::cout << json::parse(out.begin(), out.end()).dump(2) << "\n";
         return 0;
       } catch (...) {}
     }
   }
+  // Last, because it costs a network call and the string proves nothing by
+  // itself: an encrypted code without its label. 24 characters is Base45 for
+  // the cipher's 16-byte floor.
+  static const std::regex rx_bare("^([A-Z2-9]{6})(.{24,})$");
+  std::smatch bm;
+  if (std::regex_match(s, bm, rx_bare) && bm[2].length() % 3 != 1 &&
+      looks_like_base45(bm[2]))
+    return decode_keyed(bm[1], bm[2], profile, crypt, true);
   die("unrecognized payload format");
 }
 

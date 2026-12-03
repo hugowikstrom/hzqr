@@ -170,6 +170,17 @@ ersätter både kodekbokstaven och profil-id:t, så huvudet är tolv tecken där
 ett profilhuvud är tretton — en krypterad profilkod **ett tecken kortare** än
 den läsbara. Ingenting på papperet säger vad för slags dokument det är.
 
+**Etiketten `HZ1:E` behålls om inte utrymmet behövs.** Etiketten är det som
+gör att vem som helst kan bygga en läsare: den säger vad koden är och var
+nyckel-id:t sitter. Med sitt kolon är den sex tecken, och en QR-kods kapacitet
+ökar i steg, så för ungefär en kod av tolv (8,7 % av 427 uppmätta) kostar de
+sex tecknen en hel QR-version. Bara för de koderna utelämnar servern etiketten
+och skriver det bara nyckel-id:t följt av kroppen; en läsare känner igen den
+på att nyckeln finns. Priset sägs rakt ut: en bar kod säger ingenting till en
+läsare som inte känner formatet, och när dess nyckel återkallats går den inte
+att skilja från vanlig text. Den fetch-fria formen `HZ1:F` behåller alltid
+sitt huvud, eftersom den inte har någon nyckelpost att fråga.
+
 En FHIR-bunt, mätt här, samma dokument i alla tre former:
 
 | | tecken |
@@ -269,6 +280,8 @@ HZ1:P<K>:<Base45>            packad      K: B = brotli, Z = zstd
 HZ1:R<K><ID>[.<V>]:<Base45>  profil      ID = 6 tecken, V = ordboksversion
 HZ1:E<NYCKELID>:<Base45>     krypterad   NYCKELID = 6 tecken; kodek, profil
                                          och ordbok ligger i nyckelposten
+<NYCKELID><Base45>           samma kod utan etikett — skrivs bara när
+                                         etiketten kostar en QR-version
 HZ1:F<K><SALT>:<Base45>      krypterad, fetch-fri — ingen profil
 HZ1:F<K><ID>[.<V>].<SALT>:   krypterad, fetch-fri — SALT = 6 tecken, per kod
 https://värd/r/<id>          länk

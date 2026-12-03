@@ -343,6 +343,138 @@ provi("encrypting a link or plain text is refused, since it protects nothing",
     assert.equal(ren.status, 400);
   });
 
+// ------------------------------------------------- the label, and when it goes
+//
+// "HZ1:E" and its colon are six characters. They stay by default, because
+// they are what tells a reader it has never met what it is holding; they go
+// only when they are what stands between the code and a smaller QR version.
+
+provi("the HZ1:E label stays when dropping it would buy nothing", async () => {
+  const enc = await encode({ encrypt: { suite: "L", code: CODE } });
+  assert.equal(enc.status, 200);
+  const { marked, bare } = enc.data.markerVersions;
+  assert.equal(marked, bare, "this document is expected to sit inside a version");
+  assert.equal(enc.data.marker, true);
+  assert.equal(enc.data.markerDropped, null);
+  assert.match(enc.data.payload, /^HZ1:E[A-Z2-9]{6}:/);
+});
+
+/** Grow a document until six characters are the difference between two QR
+ *  versions. Incompressible filler, two characters at a time: each step moves
+ *  the Base45 body by about three characters, under the six-wide window. */
+async function onTheEdge(extra = {}) {
+  let fill = "";
+  for (let i = 0; i < 120; i += 1) {
+    fill += Math.random().toString(36).slice(2, 4);
+    const r = await api("/api/encode", "POST", {
+      json: JSON.stringify({ ...DOC, fill }), type: "packed", codec: "B",
+      encrypt: { suite: "L", code: CODE, ...extra },
+    });
+    assert.equal(r.status, 200, JSON.stringify(r.data));
+    if (r.data.markerDropped === "smaller-version") {
+      minted.add(r.data.keyId);
+      minnen.set(r.data.keyId, { payload: r.data.payload, password: CODE });
+      return { r, fill };
+    }
+    revokeKey(r.data.keyId);
+  }
+  throw new Error("no version boundary within 120 steps");
+}
+
+provi("the label is dropped when it costs a QR version, and the code still reads",
+  async () => {
+    const { r, fill } = await onTheEdge();
+    const { marked, bare } = r.data.markerVersions;
+    assert.equal(bare, marked - 1);
+    assert.equal(r.data.marker, false);
+    assert.equal(r.data.fits.L, bare, "the code that was returned is the smaller one");
+    assert.ok(r.data.payload.startsWith(r.data.keyId), "bare: key id, then body");
+    assert.doesNotMatch(r.data.payload, /^HZ1:/);
+
+    const dec = await api("/api/decode", "POST", { payload: r.data.payload, code: CODE });
+    assert.equal(dec.status, 200, JSON.stringify(dec.data));
+    assert.equal(dec.data.type, "encrypted");
+    assert.deepEqual(JSON.parse(dec.data.json), { ...DOC, fill });
+
+    // Bare changes nothing about what the code demands.
+    const utan = await api("/api/decode", "POST", { payload: r.data.payload });
+    assert.equal(utan.status, 401);
+    assert.equal(utan.data.needsCode, true);
+    const fel = await api("/api/decode", "POST",
+      { payload: r.data.payload, code: "FELFELFELFEL1" });
+    assert.equal(fel.status, 400);
+    assert.equal(fel.data.wrongCodeOrCorrupt, true);
+
+    // And the two spellings are the same code: put the label back by hand.
+    const labelled = `HZ1:E${r.data.keyId}:${r.data.payload.slice(6)}`;
+    const dec2 = await api("/api/decode", "POST", { payload: labelled, code: CODE });
+    assert.equal(dec2.status, 200);
+    assert.equal(dec2.data.json, dec.data.json);
+
+    // marker: true keeps the label on the very same document, a version up.
+    const kept = await api("/api/encode", "POST", {
+      json: JSON.stringify({ ...DOC, fill }), type: "packed", codec: "B",
+      encrypt: { suite: "L", code: CODE, marker: true },
+    });
+    minted.add(kept.data.keyId);
+    assert.match(kept.data.payload, /^HZ1:E/);
+    assert.equal(kept.data.fits.L, marked);
+  });
+
+provi("marker: false always drops the label; anything else odd is refused",
+  async () => {
+    const bar = await encode({ encrypt: { suite: "K", code: CODE, marker: false } });
+    assert.equal(bar.status, 200);
+    assert.equal(bar.data.marker, false);
+    assert.equal(bar.data.markerDropped, "requested");
+    assert.ok(bar.data.payload.startsWith(bar.data.keyId));
+    const dec = await api("/api/decode", "POST", { payload: bar.data.payload, code: CODE });
+    assert.equal(dec.status, 200);
+    assert.deepEqual(JSON.parse(dec.data.json), DOC);
+
+    const fel = await encode({ encrypt: { suite: "L", code: CODE, marker: "sometimes" } });
+    assert.equal(fel.status, 400);
+    assert.match(fel.data.error, /marker/);
+  });
+
+// What dropping the label costs, stated as a test. Revoking deletes the
+// record, and for a bare code the record was the only thing that said what it
+// was. The server can no longer KNOW it is an encrypted code -- but it must
+// not hand it back as ordinary text without saying so.
+provi("a bare code whose key is revoked is not passed off as plain text silently",
+  async () => {
+    const bar = await encode({ encrypt: { suite: "K", code: CODE, marker: false } });
+    await api(`/api/keys/${bar.data.keyId}`, "DELETE");
+    minted.delete(bar.data.keyId);
+    const efter = await api("/api/decode", "POST", { payload: bar.data.payload, code: CODE });
+    assert.equal(efter.status, 200);
+    assert.equal(efter.data.type, "standard");
+    assert.equal(efter.data.possiblyEncrypted, true);
+    assert.match(efter.data.hint, new RegExp(bar.data.keyId));
+    assert.match(efter.data.hint, /revoked/);
+  });
+
+provi("the fetch-free form never loses its header", async () => {
+  const f = await encode({ encrypt: { suite: "F", code: CODE, marker: false } });
+  assert.equal(f.status, 200);
+  assert.match(f.data.payload, /^HZ1:FB[A-Z2-9]{6}:/);
+  assert.equal(f.data.marker, null);
+});
+
+provi("ordinary text that merely looks like a bare code stays ordinary text",
+  async () => {
+    // Never an error: text is text. The first of these answered 400 until
+    // this test was written -- every character is in the Base45 alphabet, the
+    // triplets are not valid, and the exception escaped.
+    for (const text of ["HELLO WORLD", "ABC234 THIS IS JUST A SHOUTED SENTENCE OK",
+                        "ORDER 66 CONFIRMED FOR TUESDAY AT NOON EXACTLY"]) {
+      const r = await api("/api/decode", "POST", { payload: text });
+      assert.equal(r.status, 200, text);
+      assert.equal(r.data.type, "standard", text);
+      assert.equal(r.data.text, text);
+    }
+  });
+
 provi("an unknown suite names the three that exist", async () => {
   const r = await encode({ encrypt: { suite: "X", code: CODE } });
   assert.equal(r.status, 400);

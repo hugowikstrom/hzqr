@@ -386,7 +386,13 @@ $("koda-knapp").addEventListener("click", async () => {
   if (r.keyId) {
     $("krypto-kvitto").textContent = t("crypt.receipt", r.keyId, r.suite);
     $("krypto-kvitto-varning").textContent =
-      t("crypt.noteCode") + (r.oneTime ? " " + t("crypt.receiptOneTime") : "");
+      t("crypt.noteCode") + (r.oneTime ? " " + t("crypt.receiptOneTime") : "") +
+      // The label is kept unless it costs a QR version; say which happened.
+      (r.markerDropped === "smaller-version"
+         ? " " + t("crypt.markerSmaller", r.markerVersions.marked, r.markerVersions.bare)
+       : r.markerDropped === "only-way-to-fit" ? " " + t("crypt.markerOnlyWay")
+       : r.markerDropped === "requested" ? " " + t("crypt.markerRequested")
+       : "");
     $("krypto-aterkallat").hidden = true;
     $("krypto-aterkalla").disabled = false;
     $("krypto-aterkalla").onclick = async () => {
@@ -456,6 +462,7 @@ async function avkoda(payload, code = null, sparad = false) {
     (r.linkId ? ` — ${t("dec.record")} ${r.linkId}` : "") +
     (r.keyId ? ` — ${t("crypt.decKey")} ${r.keyId} (${r.suite})` : "") +
     (r.legacyFormat ? ` — ${t("dec.legacy")}` : "") +
+    (r.possiblyEncrypted ? ` — ${t("dec.possiblyEncrypted", r.possibleKeyId)}` : "") +
     ` — ${t(r.type === "link" ? "dec.fromServer"
             : r.type !== "encrypted" ? "dec.selfContained"
             : r.suite === "F" ? "crypt.decNoteFree" : "crypt.decNote")}`;

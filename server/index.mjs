@@ -14,6 +14,11 @@
 //              the same length and the header is one character shorter than
 //              the profile header it stands in for (five longer than the
 //              packed header, which carries no id).
+//              When those six characters of label are what stands between
+//              the code and a smaller QR version, they are dropped and the
+//              code is the bare <KEYID><Base45>, recognised by the key
+//              existing. Otherwise the label stays, so a reader that has
+//              never met this server knows what it is holding.
 //   encrypted, fetch-free — HZ1:F<K><SALT>: or HZ1:F<K><ID>[.<V>].<SALT>:,
 //              the same cipher keyed from the password alone. The envelope
 //              stays on the wire, so nothing is stored on any server and the
@@ -49,7 +54,7 @@ import { shortlist, catalogProfileCount, v2DictPath, v2Bundle, v2Shortlist,
          readV2Profile, v2ProfileCount, listV2Profiles } from "./catalog.mjs";
 import { seal, open as unseal, deriveKey, deriveProfileKey, deriveCodeKey,
          buildTweak, MIN_BYTES, MAX_BYTES } from "./encrypt.mjs";
-import { createKeyRecord, readKeyRecord, recordDelivery, publicKeyView,
+import { createKeyRecord, readKeyRecord, keyRecordExists, recordDelivery, publicKeyView,
          revokeKey, SUITES, KEY_ID, newCode, newSalt } from "./keys.mjs";
 import {
   HttpError, mayWrite, LINK_BASE,
@@ -326,7 +331,15 @@ async function sealPayload(compressed, envelope, encrypt) {
     throw e;
   }
   return {
+    // Two spellings of the same code. The labelled one says what it is, so
+    // any reader -- including one written by someone else -- knows what to do
+    // with it. The bare one is the six-character key id and then the body:
+    // six characters shorter, and recognisable only by asking whether the key
+    // exists. apiEncode picks between them (see chooseMarker); the cipher,
+    // the key and the body are identical either way.
     payload: `HZ1:E${record.id}:${base45Encode(cipher)}`,
+    barePayload: record.id + base45Encode(cipher),
+    markerMode: encrypt.marker,
     compressedBytes: compressed.length,
     keyId: record.id, suite: record.suite, codeRequired: record.codeRequired,
     oneTime: record.oneTime, profile: envelope.profile ?? null,
@@ -682,10 +695,31 @@ async function parsePayload(ratt, { code = null } = {}) {
     }
   }
 
+  // The bare encrypted form: <KEYID><Base45>, no marker at all. It is
+  // recognised by the key existing, which is a local file check here. Tried
+  // before the legacy bare format below because that one decodes the WHOLE
+  // string as Base45, and six id characters in front of a body are not
+  // guaranteed to be valid Base45 triplets.
+  //
+  // The existing key decides, not the body's length: a bare code cut short in
+  // transit still starts with a key that exists, and must fail as a damaged
+  // encrypted code rather than slide through as text.
+  const bar = s.match(/^([A-Z2-9]{6})(.+)$/s);
+  if (bar && looksLikeBase45(bar[2]) && keyRecordExists(bar[1]))
+    return await decryptPayload(bar[1], bar[2], code);
+  // Without the key there is only the shape to go on. 24 characters is
+  // Base45 for the cipher's 16-byte floor.
+  const kanVaraBar = bar && bar[2].length >= 24 && bar[2].length % 3 !== 1 &&
+                     looksLikeBase45(bar[2]);
+
   // Bare Base45 = the pre-type-system format (zstd). Brotli as the fallback.
   if (looksLikeBase45(s)) {
-    const buf = base45Decode(s);
-    for (const k of ["Z", "B"]) {
+    // The Base45 ALPHABET is not Base45: "HELLO WORLD" is all valid
+    // characters and an invalid triplet. That used to escape as a 400, so a
+    // QR code holding ordinary uppercase text could not be read at all.
+    let buf = null;
+    try { buf = base45Decode(s); } catch { /* not Base45 after all */ }
+    for (const k of buf ? ["Z", "B"] : []) {
       // Bare Base45 has no header to confirm the codec, so a wrong guess can
       // still "decompress" into noise. Only accept it if the result is JSON.
       try { const v = JSON.parse((await decompress(buf, k)).toString("utf8"));
@@ -695,7 +729,17 @@ async function parsePayload(ratt, { code = null } = {}) {
     }
   }
 
-  // Nothing matched — treat it as plain text.
+  // Nothing matched — treat it as plain text. One thing is worth saying on
+  // the way out: a bare encrypted code whose key has been revoked looks
+  // exactly like this, because revoking deletes the record and the record
+  // was the only thing that identified the code. That is what dropping the
+  // marker costs, and the hint is how a reader finds out.
+  if (kanVaraBar)
+    return { type: "standard", text: ratt, possiblyEncrypted: true,
+             possibleKeyId: bar[1],
+             hint: `If this is an encrypted hZqr code, its key ${bar[1]} is ` +
+                   "not on this server: it was never here, or it has been " +
+                   "revoked." };
   return { type: "standard", text: ratt };
 }
 
@@ -723,6 +767,44 @@ async function apiAnalyze(req, res) {
  * asked to encrypt must never come back encrypted, since the password is
  * unrecoverable and an accidentally encrypted code is a lost document.
  */
+function parseMarker(v) {
+  if (v === undefined || v === null || v === "auto") return "auto";
+  if (v === true || v === false) return v;
+  throw new HttpError(400, 'encrypt.marker must be "auto", true or false');
+}
+
+/** Keep the "HZ1:E" label unless the room is actually needed.
+ *
+ * The label is what lets the format be implemented widely: a reader that has
+ * never seen this server still knows it is holding an encrypted hZqr code and
+ * where the key id sits. So it stays by default. But QR capacity moves in
+ * steps, and six characters are now and then the difference between two
+ * versions -- or between fitting and not. Only then is the label dropped,
+ * and the response says that it was and why.
+ *
+ * "Needed" is measured, never estimated: both spellings are handed to
+ * qrencode at the requested error-correction level.
+ */
+async function chooseMarker(build, ecc) {
+  if (!build.barePayload) return build;
+  const { barePayload, markerMode, ...rest } = build;
+  if (markerMode === true)
+    return { ...rest, marker: true, markerDropped: null };
+  if (markerMode === false)
+    return { ...rest, payload: barePayload, marker: false, markerDropped: "requested" };
+  const [marked, bare] = await Promise.all(
+    [rest.payload, barePayload].map((p) => tryEcc(p, ecc)));
+  const drop = bare !== null && (marked === null || bare < marked);
+  return {
+    ...rest,
+    payload: drop ? barePayload : rest.payload,
+    marker: !drop,
+    markerDropped: !drop ? null
+      : marked === null ? "only-way-to-fit" : "smaller-version",
+    markerVersions: { marked, bare },
+  };
+}
+
 function parseEncryptOption(raw) {
   if (raw === null || raw === undefined || raw === false) return null;
   if (typeof raw !== "object")
@@ -752,6 +834,11 @@ function parseEncryptOption(raw) {
       "codeRequired: false and accept that.",
       { needsCode: true });
   return { suite, code, codeRequired, oneTime: !!raw.oneTime,
+           // Key-record suites only. "auto" keeps the "HZ1:E<ID>:" label
+           // unless dropping it buys a smaller QR code; true always keeps it;
+           // false never does. The fetch-free form always carries its header,
+           // because there is no record to ask.
+           marker: parseMarker(raw.marker),
            note: typeof raw.note === "string" ? raw.note : "" };
 }
 
@@ -787,8 +874,9 @@ async function apiEncode(req, res) {
   if (type === "link") requireWriteBudget(req);
 
   const encrypt = parseEncryptOption(encryptRaw);
-  const build = await buildPayload({ type, obj, text: json, codec,
-                                     profilId: profile, mode, encrypt });
+  const build = await chooseMarker(
+    await buildPayload({ type, obj, text: json, codec,
+                         profilId: profile, mode, encrypt }), ecc);
   const payload = build.payload;
 
   const niver = ["L", "M", "Q", "H"];
@@ -818,6 +906,10 @@ async function apiEncode(req, res) {
     codeRequired: build.codeRequired ?? null,
     oneTime: build.oneTime ?? null,
     profile: build.profile ?? null,
+    // Whether the code carries its "HZ1:E" label, and if not, why not.
+    marker: build.marker ?? null,
+    markerDropped: build.markerDropped ?? null,
+    markerVersions: build.markerVersions ?? null,
   });
 }
 

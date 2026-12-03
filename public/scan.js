@@ -278,6 +278,7 @@ async function traff(text, code = null, sparad = false) {
     (r.profileName ? ` — ${t("dec.profileWord")} ${r.profileName} (${r.profile})` : "") +
     (r.dictVersion ? `, ${t("dec.dictionary")} v${r.dictVersion}` : "") +
     (r.legacyFormat ? ` — ${t("dec.legacy")}` : "") +
+    (r.possiblyEncrypted ? ` — ${t("dec.possiblyEncrypted", r.possibleKeyId)}` : "") +
     ` — ${t(r.type === "link" ? "dec.fromServer"
             : r.type !== "encrypted" ? "dec.selfContained"
             : r.suite === "F" ? "crypt.decNoteFree" : "crypt.decNote")}`;

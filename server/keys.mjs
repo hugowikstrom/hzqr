@@ -21,7 +21,11 @@
 // (`HZ1:E` + 6 + `:`) against the profile header's 13, so an encrypted
 // profile code is ONE CHARACTER SHORTER than the code it replaces; against a
 // self-contained packed code (`HZ1:PB:`, 7 characters) it is five longer,
-// because a packed header carries no id at all. Those are the two numbers,
+// because a packed header carries no id at all. Where those twelve
+// characters push a code into a larger QR version, index.mjs drops the label
+// and the colon and sends the bare `<ID><Base45>` -- six characters, the id
+// alone -- which a reader recognises by this record existing (E21: about one
+// code in twelve). Those are the two numbers,
 // and the tests assert them rather than this comment claiming them.
 //
 // THREE SUITES, and the difference between them is what can be revoked:
@@ -173,6 +177,13 @@ export function createKeyRecord({
   };
   fs.writeFileSync(recordPath(id), JSON.stringify(record, null, 2));
   return record;
+}
+
+/** Whether a record exists, without reading it. The bare wire form has no
+ * marker, so the decoder's only way to tell an encrypted code from six
+ * characters of something else is to ask whether that key was ever minted. */
+export function keyRecordExists(id) {
+  return KEY_ID.test(id) && fs.existsSync(recordPath(id));
 }
 
 export function readKeyRecord(id) {

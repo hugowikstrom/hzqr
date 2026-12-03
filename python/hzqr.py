@@ -487,6 +487,20 @@ def fetch(profile_id: str, base: str, out_dir: str | Path) -> Path:
 
 # ------------------------------------------------------------ payload layer
 _HZ1_E = re.compile(r"^HZ1:E([A-Z2-9]{6}):(.+)$", re.S)
+# The same code with its label dropped: six characters of key id, then the
+# body. The server writes this only when the label would cost a QR version.
+# Nothing in the string says what it is, so matching this is a reason to ASK
+# the key server, never a conclusion. 24 is Base45 for the cipher's 16-byte
+# floor.
+_BARE_E = re.compile(r"^([A-Z2-9]{6})(.{24,})$", re.S)
+
+
+def _bare_candidate(s: str):
+    """(key id, body) if `s` has the shape of a bare encrypted code."""
+    m = _BARE_E.match(s)
+    if not m or len(m[2]) % 3 == 1 or any(c not in _B45REV for c in m[2]):
+        return None
+    return m[1], m[2]
 # Two disjoint fetch-free forms: with a profile there is always a dot before
 # the salt, without one there is none, so neither can match the other.
 _HZ1_F_PROF = re.compile(
@@ -713,14 +727,39 @@ def decode(payload: str, profile: Profile | None = None, code: str | None = None
     # "decompress" into noise. Only JSON is accepted here — parsing is what
     # confirms the guess. Non-JSON content always carries an HZ1: header.
     if all(c in _B45REV for c in s):
-        raw = base45_decode(s)
-        for k in ("Z", "B"):
+        # The alphabet is not the encoding: "HELLO WORLD" passes the test
+        # above and is not Base45.
+        try:
+            raw = base45_decode(s)
+        except ValueError:
+            raw = None
+        for k in ("Z", "B") if raw is not None else ():
             try:
                 v = json.loads(decompress(raw, k))
                 if isinstance(v, (dict, list)):
                     return v
             except Exception:
                 continue
+
+    # Last, because it costs a network call and proves nothing by itself: a
+    # bare encrypted code. Only the key server can say whether it is one.
+    bare = _bare_candidate(s)
+    if bare:
+        key_id, body = bare
+        if offline:
+            raise ValueError(
+                "unrecognized payload format. It has the shape of an encrypted "
+                f"code without its HZ1:E label (key {key_id}), and only the "
+                "key server can confirm that -- which --offline rules out.")
+        try:
+            return _decrypt(key_id, body, code, profile, base, offline)
+        except urllib.error.HTTPError as e:
+            if e.code != 404:
+                raise
+            raise ValueError(
+                "unrecognized payload format. If this is an encrypted hZqr "
+                f"code, its key {key_id} is not at {base}: it was never "
+                "there, or it has been revoked.") from None
     raise ValueError("unrecognized payload format")
 
 
@@ -1009,6 +1048,14 @@ def describe_payload(payload: str) -> dict:
     if re.match(r"^HTTPS?://[^/]+/R/[A-Z2-9]{8}/?$", s, re.I):
         out.update(kind="link", needsServer=True, needsPassword=False)
         return out
+    bare = _bare_candidate(s)
+    if bare:
+        # Said as a possibility, because that is all the string supports.
+        out.update(kind="plain text or legacy -- or an encrypted code without "
+                        "its HZ1:E label; only the key server can tell",
+                   possibleKeyId=bare[0], body=len(bare[1]),
+                   needsServer=None, needsPassword=None)
+        return out
     out.update(kind="plain text or legacy", needsServer=False,
                needsPassword=False)
     return out
@@ -1032,7 +1079,11 @@ def inspect_payload(payload: str) -> list[str]:
         rows.append(("key record", d["keyId"]))
     if d.get("salt"):
         rows.append(("salt", d["salt"]))
-    rows.append(("needs the server", "yes" if d["needsServer"] else "no"))
+    if d.get("possibleKeyId"):
+        rows.append(("key record, if it is one", d["possibleKeyId"]))
+    rows.append(("needs the server",
+                 "to find out" if d["needsServer"] is None
+                 else "yes" if d["needsServer"] else "no"))
     if d["needsPassword"] is not None:
         rows.append(("needs a password", "yes" if d["needsPassword"] else "no"))
     elif d["kind"].startswith("encrypted"):

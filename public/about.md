@@ -175,6 +175,17 @@ characters where a profile header is thirteen — an encrypted profile code
 **one character shorter** than the readable one. Nothing on the paper says
 what kind of document it is.
 
+**The `HZ1:E` label is kept unless the room is needed.** The label is what
+lets anyone implement a reader: it says what the code is and where the key id
+sits. It is six characters with its colon, and QR capacity moves in steps, so
+for about one code in twelve (8.7 % of 427 measured) those six characters
+cost a whole QR version. Only for those codes does the server leave the label
+out and print the bare key id followed by the body; a reader recognises it by
+the key existing. The price is stated plainly: a bare code tells an unfamiliar
+reader nothing, and once its key is revoked it cannot be told from ordinary
+text. The fetch-free form `HZ1:F` always keeps its header, because it has no
+key record to ask.
+
 One FHIR bundle, measured here, all three forms of the same document:
 
 | | characters |
@@ -274,6 +285,8 @@ HZ1:P<K>:<Base45>            packed      K: B = brotli, Z = zstd
 HZ1:R<K><ID>[.<V>]:<Base45>  profile     ID = 6 chars, V = dictionary version
 HZ1:E<KEYID>:<Base45>        encrypted   KEYID = 6 chars; codec, profile and
                                          dictionary live in the key record
+<KEYID><Base45>              the same code without its label — written only
+                                         when the label costs a QR version
 HZ1:F<K><SALT>:<Base45>      encrypted, fetch-free — no profile
 HZ1:F<K><ID>[.<V>].<SALT>:   encrypted, fetch-free — SALT = 6 chars, per code
 https://host/r/<id>          link
