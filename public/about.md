@@ -224,9 +224,9 @@ A pharmacy is given the password for `prescriptions` once. It enters the
 password into its reader and then scans all day without typing anything. That
 is why the expensive half of the key derivation is keyed on the *profile*.
 scrypt runs once per profile and the result is cached. Each code then costs
-one HMAC instead of another 150–400 milliseconds on a phone. The site's
-decoder and scanner both remember one password per profile in the browser.
-They ask only the first time they meet that profile.
+one HMAC instead of another 150–400 milliseconds on a phone. This site
+does not do that. Its decoder and scanner ask for the password every time, on
+purpose: the site is there to show that a code cannot be read without it.
 
 Sharing the derivation across a profile does not weaken it. Every code of a
 profile has the same password anyway, so breaking one already breaks all of
@@ -336,8 +336,10 @@ is exactly as long as the readable one.
 
 Ordinary encryption cannot meet that. It adds a random starting value so that
 two equal documents do not look equal, and a check value so that a change is
-noticed. Together they are 28 bytes in AES-GCM. hZqr-E1 adds neither. What it
-does in their place is described below, and so is what that costs.
+noticed. Together they are 28 bytes in AES-GCM. hZqr-E1 adds neither to the
+encrypted content. The fetch-free form does carry a six-character salt in its
+header. What the cipher does in their place is described below, and so is
+what that costs.
 
 ### Two steps: scramble, then cover
 
@@ -350,28 +352,30 @@ read:    Base45 → remove the matrix → unscramble with the key
 ```
 
 **The scramble** treats the whole compressed document as one block and
-rearranges it under a key. It is a permutation: every possible input has
-exactly one output of the same length, and the key decides which. Change one
+rearranges it using a key. It is a permutation: two different inputs never
+give the same output, the output is as long as the input, and the key decides
+which output it is. Change one
 bit of the input and about half the output bits change. The same holds in the
 other direction, which is the point. Change one bit of a printed code and the
 whole document turns to noise when it is opened.
 
 Technically it is a Feistel network of four rounds with HMAC-SHA256 as its
-round function. The block is split in two halves. In each round one half is
+round function. The block is split into two halves. In each round one half is
 mixed into the other. Four rounds is the smallest number for which the
 construction is proven to resist an attacker who can also submit altered
-codes, and a printed code can be photographed and altered.
+codes, provided HMAC-SHA256 holds. A printed code can be photographed and
+altered.
 
 **The cover** is optional. It is a matrix of random bytes exactly as long as
 the document, made for that one code and combined with it byte by byte. A
-document covered by a matrix it has never been used with before cannot be
+document covered by a matrix that has never been used before cannot be
 recovered without the matrix, however much computing power is spent. Every
 possible document of that length is equally likely.
 
 ### Why both steps are needed
 
 A matrix alone hides the content perfectly and protects it from nothing.
-Flipping one bit in the code flips exactly that bit in the document. Someone
+Flipping one bit in the code flips exactly that bit in the packed document. Someone
 who cannot read a prescription can still change a dose from 10 to 11.
 
 | What is done to the printed code | Matrix alone | Scramble | Both |
@@ -390,19 +394,19 @@ decompression.
 ### From password to key
 
 A password is short and a key must be long, so the password is run through
-the function scrypt. It is deliberately slow and needs 32 MB of memory for every
-attempt. That costs a reader about 120 milliseconds once. It costs someone
-guessing passwords the same for every single guess.
+the function scrypt. It is deliberately slow and needs 32 MB of memory for
+every attempt. That costs a reader about 120 milliseconds, once. Someone
+guessing passwords pays for the same work on every guess.
 
 The password is given to a reader once per profile, not once per code. So the
 slow step is done once per profile and its result is kept. Each code then has
-its own key, derived from that result with one fast step.
+its own key, derived from that result in one fast step.
 
 ### The label is locked in too
 
 The cipher is also given the facts around the document: which suite, which
-key id, which compressor, which profile and which dictionary. They are mixed
-into every round. If someone relabels an encrypted code as another profile,
+key id, which codec, which profile and which dictionary. They are mixed
+into every round. If someone relabels a fetch-free code as another profile,
 it opens as noise. This costs no bytes, because both ends already know these
 facts.
 
@@ -412,14 +416,14 @@ facts.
 |---|---|
 | neither the password nor the matrix | **impossible**, not merely hard |
 | the password but not the matrix | **impossible**; the password does not help |
-| the code and the key record, but not the password | guess the password, at 120 ms a guess |
+| the code and the key record, but not the password | guess the password, one scrypt run a guess |
 
 The third row is the ordinary case, and one thing about it is easy to get
 wrong. **The matrix and the server key are not a second lock for someone who
 holds the code.** The key id is printed in the code, and the server hands the
 key record to anyone who asks for it by that id. It has to, or no reader
 could open the code. The dictionary is no obstacle either, because the
-catalogue is public. Decompression even helps the attacker: a guess that
+catalogue is public. Compression even helps the attacker. A guess that
 produces a valid document is the right one, so guesses can be checked by
 machine.
 
@@ -430,15 +434,21 @@ outcome:
 |---|---|---|
 | made by the site, 13 characters | 64 bits | 33 million GPU-years |
 | 50 bits | 50 bits | 2,042 GPU-years; 7.5 days on 100,000 GPUs |
-| chosen by a person, for example 30 bits | 30 bits | 4 GPU-years; a day and a half on 1,000 GPUs |
+| chosen by a person, for example 30 bits | 30 bits | 17 GPU-hours |
+
+These figures are calculated, not measured. They assume a graphics card that
+runs scrypt 8,736 times a second, and that the right password turns up after
+half the possibilities have been tried.
 
 Use the password the site makes. A password a person finds easy to remember
 is one a machine finds easy to guess.
 
 The matrix becomes a real second lock in one situation: when it is gone. A
-one-time matrix is destroyed after the first read. A server key is destroyed
-when the key is revoked. After that the code cannot be opened by anyone, with
-the right password or without it.
+one-time matrix is destroyed after the first read. After that the code
+cannot be opened by anyone, with the right password or without it, however
+much computing power is spent. A server key is destroyed when the key is
+revoked. Opening the code then means guessing 32 random bytes, which is out
+of reach in practice.
 
 ### What it does not do
 
@@ -455,7 +465,8 @@ the right password or without it.
 
 HMAC-SHA256 was chosen over AES for a practical reason. It is the only keyed
 building block that Python, Node, Android and a short C++ file all have
-without installing anything, and the format has to be readable in all four.
+without anything having to be installed. The format has to be readable in
+all four.
 
 ---
 
@@ -528,11 +539,12 @@ to serve many unrelated documents before it is kept.
 ## Compared with other systems
 
 Three decisions settle how much a code can carry: how the content is
-**packed**, how the packed bytes are **written into the symbol**, and whether
+**packed**, how the packed bytes are **written into the code**, and whether
 the two ends share a **dictionary**. This table shows what each combination
-costs on 136 documents that no dictionary had seen. The figures are medians.
+costs on 136 documents that no dictionary had seen. Each column is summarised
+on its own, so a row does not describe one single document.
 
-| Approach | How it packs | Packed bytes | QR characters | QR version | Fits one code |
+| Approach | How it packs | Packed bytes | QR characters | QR version | Fits in one code |
 |---|---|---:|---:|---:|---:|
 | Uncompressed | the text, byte mode | 3,121 B | 3,060 | 32 | 57 / 136 |
 | SMART Health Cards | deflate → base64url → digits | 946 B | 2,527 | 23 | 126 / 136 |
@@ -540,28 +552,29 @@ costs on 136 documents that no dictionary had seen. The figures are medians.
 | Plain deflate | zlib → Base45 | 946 B | 1,418 | 22 | 128 / 136 |
 | hzQR, no dictionary | brotli → Base45 | 800 B | 1,208 | 20 | 130 / 136 |
 | hzQR | brotli + dictionary → Base45 | 504 B | 770 | 16 | 130 / 136 |
-| **hzQR, packed alphabet** | **brotli + dictionary → base 44** | **504 B** | **741** | **15** | **132 / 136** |
+| **hzQR, denser encoding** | **brotli + dictionary → base 44** | **504 B** | **741** | **15** | **132 / 136** |
 
 Without compression, 79 of the 136 documents do not fit in any QR code. Plain
-compression brings that down to 8. A dictionary then takes the median code
+compression brings that down to 8. A dictionary then takes the typical code
 from 1,208 characters to 770, and from QR version 20 to version 16. The last
-row writes the same bytes in a denser alphabet, base 44, instead of Base45.
+row writes the same bytes in a denser encoding, base 44, instead of Base45.
 
 **Bytes alone do not settle it.** SMART Health Cards and plain deflate
 produce the same 946 bytes. SMART Health Cards then writes them as decimal
-digits. That takes 78 % more characters and, because a digit is cheaper to
-store than a letter, about 8 % more of the code: one QR version. What decides
+digits. That takes 78 % more characters. But a digit is cheaper to store
+than a letter, so it takes only about 8 % more of the code. That is the
+difference of one QR version. What decides
 whether a code can be printed is the QR version, and here it is read back
 from the finished code.
 
-**A binary format does not help once you compress.** The EU certificate
+**A binary format does not help once you compress.** The EU covid certificate
 converts its content to CBOR first. On these documents that gives 1,447
 characters, against 1,418 for the same JSON compressed directly. The
 compressor already removes the quotation marks and repeated keys that CBOR
 removes.
 
 On health records in the FHIR format the difference is largest. hzQR needs QR
-version 9, and the EU certificate and SMART Health Cards both need version
+version 9, and the EU covid certificate and SMART Health Cards both need version
 22. That is 53 modules a side against 105.
 
 ### What each part is worth
@@ -574,7 +587,7 @@ version 9, and the EU certificate and SMART Health Cards both need version
 | The compressor | 1.0 % | brotli against zlib, both with a dictionary |
 
 Each part was measured by itself, on its own set of documents, so these
-figures cannot be read off the table above. The dictionary is worth more than
+figures cannot be worked out from the table above. The dictionary is worth more than
 the other three together. The parts do not add up, because they find the same
 repetition. The better a structure transform does alone, the more of its work
 the dictionary has already done.
@@ -600,13 +613,13 @@ trade, and the table shows what each one costs and gives.
 | System | Added to the payload | Keeps the content secret | Detects a change | Proves who wrote it |
 |---|---|---|---|---|
 | **hzQR** | **0 bytes** | yes, with the password | yes, through the document's own structure | no |
-| AES-GCM or ChaCha20-Poly1305 | 28 bytes, 42 characters | yes | yes, with an authentication tag | no |
+| AES-GCM or ChaCha20-Poly1305 | 28 bytes, 42 characters | yes | yes, with a check value (an authentication tag) | no |
 | RSA encryption | at least 66 bytes, and it cannot hold a document of median size | yes | yes | no |
 | RSA-2048 encryption with a signature | 544 bytes | yes | yes | yes |
 | EU covid certificate, SMART Health Cards | one signature | **no, signed only** | yes | yes |
 
-The AES-GCM row is calculated, not measured: a 12-byte nonce and a 16-byte
-tag, written in Base45. The other rows are measured or taken from the
+The AES-GCM row is calculated, not measured: a 12-byte starting value and a
+16-byte check value, written in Base45. The other rows are measured or taken from the
 documented key sizes.
 
 The EU covid certificate and SMART Health Cards solve the opposite problem. Their codes prove
@@ -620,7 +633,7 @@ What hzQR gives up for its zero bytes:
   examined by many people. hZqr-E1 has not been reviewed by anyone outside
   the project. Where 42 characters can be spared, a standard cipher is the
   safer choice.
-- **It has no authentication tag.** A wrong password and a damaged code look
+- **It has no check value.** A wrong password and a damaged code look
   the same. A changed code is rejected because the result no longer
   decompresses, not because a check value fails.
 - **It has no signature.** Anyone who holds the key can make a code that
@@ -628,7 +641,7 @@ What hzQR gives up for its zero bytes:
 - **Everything rests on the password.** Someone who has the code can try
   passwords. The password the site makes has 64 bits, and guessing it takes
   33 million GPU-years. A short password chosen by a person can fall in
-  days.
+  hours.
 - **The length shows.** The size of the code reveals the size of the
   document. In the fetch-free form the kind of document shows as well.
 

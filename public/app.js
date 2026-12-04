@@ -222,28 +222,14 @@ function nyKod() {
   return ut.length === 13 ? ut : nyKod();
 }
 
-// The password belongs to the PROFILE, not to the code. A pharmacy is given
-// the password for `prescriptions` once and then scans all day without
-// typing anything, so the reader holds one password per profile. Kept in
-// localStorage, next to hzqr-lang, and never sent anywhere except as the
-// `code` field of a decode the user asked for.
-//
-// This is also why the expensive half of the derivation is keyed on the
-// profile: scrypt runs once per profile, not once per scan.
-const KODLAGER = "hzqr-koder";
-
-function sparadeKoder() {
-  try { return JSON.parse(localStorage.getItem(KODLAGER) || "{}"); }
-  catch { return {}; }
-}
-const kodFor = (profil) => sparadeKoder()[profil || "-"] || null;
-function sparaKod(profil, kod) {
-  try {
-    const alla = sparadeKoder();
-    alla[profil || "-"] = kod;
-    localStorage.setItem(KODLAGER, JSON.stringify(alla));
-  } catch { /* a private window simply does not remember */ }
-}
+// THE SITE NEVER REMEMBERS A PASSWORD. It used to keep one per profile in
+// localStorage, the way a pharmacy's reader would, so the second code of a
+// profile opened without typing. On a site whose job is to show that an
+// encrypted code cannot be read without the right password, that hid the very
+// thing being shown: you made a code, switched to Decode, and it opened by
+// itself. So every encrypted code asks, every time, and whatever an earlier
+// version stored is removed.
+try { localStorage.removeItem("hzqr-koder"); } catch { /* private window */ }
 
 let profilKrav = {};   // profile id -> meta.encryption, for the lock below
 
@@ -326,9 +312,6 @@ function tillampaProfilKrav(profilId) {
 /** What /api/encode wants, or null. */
 function kryptoVal() {
   if (kryptoAv()) return null;
-  // Remember it for the reader, so decoding this profile later does not ask.
-  const k = $("krypto-kod").value.trim();
-  if (k) sparaKod(valt?.type === "profile" ? valt.profile : null, k);
   return {
     suite: $("krypto-suite").value,
     code: $("krypto-kod").value.trim() || null,
@@ -439,7 +422,7 @@ $("koda-knapp").addEventListener("click", async () => {
 });
 
 // ------------------------------------------------------------------ decode
-async function avkoda(payload, code = null, sparad = false) {
+async function avkoda(payload, code = null) {
   $("avkoda-error").hidden = true;
   $("json-ut").hidden = true;
   $("avkoda-typ").hidden = true;
@@ -447,22 +430,15 @@ async function avkoda(payload, code = null, sparad = false) {
   try { r = await api("/api/decode", "POST", { payload, code }); }
   catch (e) {
     // needsCode is the server saying "this is encrypted and I cannot help".
-    // Before asking, try the password this reader already holds for that
-    // profile -- which is the normal case, because a password is issued per
-    // profile and entered once.
-    if (e.data?.needsCode && !sparad) {
-      const sparadKod = kodFor(e.data.profile);
-      if (sparadKod) return avkoda(payload, sparadKod, true);
-    }
+    // Ask, always, with an empty field: nothing is remembered between codes.
     if (e.data?.needsCode) {
+      $("avkoda-kod").value = "";
       $("avkoda-kod-text").textContent = e.data.keyId
         ? t("crypt.askCode", e.data.keyId)
         : t("crypt.askCodeFree");
       $("avkoda-kod-ruta").hidden = false;
       $("avkoda-kod-knapp").onclick = () => {
-        const kod = $("avkoda-kod").value.trim() || null;
-        if (kod) sparaKod(e.data.profile, kod);
-        avkoda(payload, kod, true);
+        avkoda(payload, $("avkoda-kod").value.trim() || null);
       };
       $("avkoda-kod").focus();
       return;
@@ -480,12 +456,7 @@ async function avkoda(payload, code = null, sparad = false) {
     return visaFel("avkoda-error", e);
   }
   $("avkoda-kod-ruta").hidden = true;
-  if (sparad && code) {
-    $("avkoda-sparad").textContent = t("crypt.remembered");
-    $("avkoda-sparad").hidden = false;
-  } else {
-    $("avkoda-sparad").hidden = true;
-  }
+  $("avkoda-kod").value = "";
   $("avkoda-typ").textContent =
     `${t("dec.type")}: ${t("type." + r.type) !== "type." + r.type ? t("type." + r.type) : r.type}` +
     (r.codec ? ` (${t("dec.codec")} ${r.codec === "B" ? "brotli" : "zstd"})` : "") +

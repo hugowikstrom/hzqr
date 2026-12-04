@@ -29,7 +29,7 @@ Uncompressed, 58 % of those documents do not fit in a QR code at all.
 
 ## Why it works, in one paragraph
 
-It is not a better compressor. The two ends **share a dictionary** trained on
+hZqr is not a better compressor. The two ends **share a dictionary** trained on
 documents of that kind, so the parts every such document has in common never
 travel. Four layers were measured in combination, not one at a time. The
 ranking is lopsided: the dictionary is worth 67.5 %, the structure transform
@@ -64,16 +64,16 @@ cannot be compressed and has to be transmitted:
 | encryption and signature, RSA-2048 | +544 B | 2,385 B |
 
 The signature algorithm is set by what the verifier's certificate chain can
-check, not by preference. This is the one thing here I could only partly
+check, not by preference. This is the one thing here we could only partly
 establish. SITHS end-entity certificates are documented as RSA 2048–4096, which
 makes the signature 256 bytes. But mobile SITHS is documented as also supporting
 ECDSA on P-256, whose signature is about 72 bytes. A signature-only code could
 then cost roughly +76 bytes instead of +260, leaving about 2,850 bytes of
-document. I found no primary specification for what eIDAS qualified certificates
+document. We found no primary specification for what eIDAS qualified certificates
 require.
 
 **So treat the RSA rows as the conservative case, and check the ECDSA path
-against current Inera documentation.** If P-256 is verifiable in your chain,
+against current documentation from Inera, which runs SITHS.** If P-256 is verifiable in your chain,
 authenticity is three and a half times cheaper than the table above suggests.
 That is large enough to change the decision.
 
@@ -84,6 +84,7 @@ conflict.
 
 ## On the hexadecimal-first proposal
 
+The proposal is to convert a document to hexadecimal before compressing it.
 It was tested on 2,560 documents. **All 2,560 grew.** The reason is
 structural. Hex doubles the character count, and a QR code's alphanumeric mode
 charges 5.5 bits per character however few distinct characters are used. The
@@ -104,9 +105,9 @@ size of its correction:
 
 | claim | was | is | what was wrong |
 |---|--:|--:|---|
-| the structure layer | 35 % | **8.3 %** | measured against no dictionary, then with a proxy that never sent the shape a real decoder must |
+| the structure layer | 35 % | **8.3 %** | measured against no dictionary, then with a proxy that never sent the shape a real decoder needs |
 | overall saving | 31.0 % | **24.8 %** | the corpus was never deduplicated — 92 byte-identical documents |
-| bicycle-share feeds | 90.7 % | **8.3 %** | the same leakage; weather data became unmeasurable at all |
+| bicycle-share feeds | 90.7 % | **8.3 %** | the same duplication; weather data could not be measured at all |
 | a summary row | 6.7 % | **no source** | a figure that appeared only in summary tables and in no experiment |
 
 Everything is measured on held-out documents. The set that chose what to ship
@@ -139,4 +140,5 @@ Two concrete offers:
 - [What we measured](/results) — the head-to-head comparison
 - [What it is](/about) — the plain description, in English and Swedish
 
-The hexadecimal test is experiment E01 if you want it in detail.
+The hexadecimal test is written up in detail as experiment E01 in the
+repository.

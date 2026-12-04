@@ -214,24 +214,11 @@ $("fil-in").addEventListener("change", async () => {
 });
 
 // ------------------------------------------------------------------ result
-// One password per profile, held by the reader. A phone at a pharmacy
-// counter is given the password for `prescriptions` once; after that every
-// scan opens without typing. Same store and same key as the decode tab.
-const KODLAGER = "hzqr-koder";
-function sparadeKoder() {
-  try { return JSON.parse(localStorage.getItem(KODLAGER) || "{}"); }
-  catch { return {}; }
-}
-const kodFor = (profil) => sparadeKoder()[profil || "-"] || null;
-function sparaKod(profil, kod) {
-  try {
-    const alla = sparadeKoder();
-    alla[profil || "-"] = kod;
-    localStorage.setItem(KODLAGER, JSON.stringify(alla));
-  } catch { /* a private window simply does not remember */ }
-}
+// Nothing is remembered: every encrypted code asks for its password, so the
+// scanner shows what it is there to show. See app.js for the reasoning.
+try { localStorage.removeItem("hzqr-koder"); } catch { /* private window */ }
 
-async function traff(text, code = null, sparad = false) {
+async function traff(text, code = null) {
   stoppaKamera();
   $("start-ruta").hidden = false;
   $("skan-error").hidden = true;
@@ -251,12 +238,6 @@ async function traff(text, code = null, sparad = false) {
       // and throwing away a scan that took effort to get.
       if (r.needsCode || r.wrongCodeOrCorrupt) {
         status("");
-        // Try what this reader already holds for that profile before asking
-        // anyone to type on a phone.
-        if (r.needsCode && !sparad) {
-          const k = kodFor(r.profile);
-          if (k) return traff(text, k, true);
-        }
         fragaKod(text, r);
         return;
       }
@@ -303,9 +284,7 @@ function fragaKod(text, svar) {
   $("kod-knapp").onclick = () => {
     const kod = $("kod-in").value.trim();
     if (!kod) return;
-    // Remembered against the profile, so this is the last time it is asked.
-    sparaKod(svar.profile, kod);
-    traff(text, kod, true);
+    traff(text, kod);
   };
 }
 

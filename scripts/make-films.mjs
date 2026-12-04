@@ -295,11 +295,9 @@ const filmer = {
     await f.kor(`await __visa("#qr-bild", "center")`);
     await paus(1100);
     await f.kor(`await __klick("#kopiera-payload")`);
-    // "Another device": this browser remembers the password it just set for
-    // the profile and would unlock without asking. Forget it, as a second
-    // device never had it.
-    await f.kor(`localStorage.removeItem("hzqr-koder");
-                 __cap(${T("lock.6")}); await __klick("#flik-avkoda");
+    // The site never remembers a password, so the decoder asks here exactly
+    // as a second device would.
+    await f.kor(`__cap(${T("lock.6")}); await __klick("#flik-avkoda");
                  await __klistra("#payload-in", window.__clip)`);
     await paus(550);
     await f.kor(`await __klick("#avkoda-knapp");
@@ -318,8 +316,7 @@ const filmer = {
                  await __klick("#krypto-aterkalla");
                  await __tills(() => !document.getElementById("krypto-aterkallat").hidden)`);
     await paus(1600);
-    await f.kor(`localStorage.removeItem("hzqr-koder");
-                 __cap(${T("lock.10")}); await __klick("#flik-avkoda");
+    await f.kor(`__cap(${T("lock.10")}); await __klick("#flik-avkoda");
                  await __klick("#avkoda-knapp");
                  await __tills(() => !document.getElementById("avkoda-error").hidden)`);
     await f.kor(`await __visa("#avkoda-error", "center")`);

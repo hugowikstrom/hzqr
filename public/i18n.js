@@ -116,7 +116,6 @@ const STRINGS = {
     // the two strings above would both be false for it.
     "crypt.askCodeFree": "This code is locked. Enter its password. There is no key on any server, so the password is the only thing that opens it.",
     "crypt.decNoteFree": "encrypted without a server: no key record was involved, and your password was not stored",
-    "crypt.remembered": "Unlocked with the password this browser already holds for that profile.",
     "crypt.forget": "Forget the stored passwords",
     "crypt.forgot": "The stored passwords were removed from this browser.",
     "scan.wrongCode": "Wrong password, or the code was read with an error. The code cannot say which: a check value would have made it longer. Try the password again, then scan again.",
@@ -339,7 +338,6 @@ const STRINGS = {
     "crypt.decKey": "nyckel",
     "crypt.askCodeFree": "Koden är låst. Ange lösenordet. Det finns ingen nyckel på någon server, så lösenordet är det enda som öppnar den.",
     "crypt.decNoteFree": "krypterad utan server: ingen nyckelpost användes, och ditt lösenord sparades inte",
-    "crypt.remembered": "Upplåst med lösenordet som den här webbläsaren redan har för profilen.",
     "crypt.forget": "Glöm sparade lösenord",
     "crypt.forgot": "De sparade lösenorden är borttagna ur den här webbläsaren.",
     "scan.wrongCode": "Fel lösenord, eller så lästes koden fel. Koden kan inte tala om vilket: ett kontrollvärde hade gjort den längre. Prova lösenordet igen och skanna sedan om.",

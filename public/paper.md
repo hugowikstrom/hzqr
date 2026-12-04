@@ -11,9 +11,9 @@ Draft, 2026-11-27
 A QR code holds at most 2,953 bytes in binary mode and 4,296 characters in
 alphanumeric mode. Deployed designs for carrying structured data through one —
 the EU Digital COVID Certificate (HC1) and SMART Health Cards (SHC) — compress
-without a dictionary and therefore operate far below the achievable bound. We
+without a dictionary and therefore operate far below what is achievable. We
 describe hZqr, which combines a measured, clustered dictionary library with a
-compact header and a radix-45-family payload encoding, and we evaluate it
+compact header and a base-44 payload encoding, and we evaluate it
 against those designs on 136 held-out documents drawn from seven payload
 families. hZqr produces a median of 746 QR characters where HC1 produces 1,450
 and SHC 2,541 — factors of 1.94 and 3.41 — and fits 132 of 136 documents into a
@@ -66,7 +66,7 @@ cost is that both parties must hold the dictionary; the benefit, as we measure
 below, is a factor of three to four against the deployed alternatives.
 
 **Scope.** hZqr addresses two channels. The first is the QR symbol, where the
-alphabet and the symbol version are the binding constraints and the measurements
+alphabet and the symbol version are the binding constraints and where the measurements
 in this paper are taken. The second is device-to-device communication over a
 link whose protocol messages are themselves compressible and repetitive. The
 dictionary and header machinery is identical; only the final alphabet layer
@@ -138,7 +138,7 @@ Every family contributes 16 documents to a held-out set, which is divided into
 a **selection** half and a **validation** half. The greedy selection in §3.4
 sees only the selection half. Every figure reported for the final library is
 computed on the validation half, which nothing that chose what to ship has
-seen. This separation was introduced after observing that selecting 400
+seen. This separation was introduced after we observed that selecting 400
 candidates against a few hundred documents and then scoring on the same
 documents is selection on test data.
 
@@ -159,13 +159,13 @@ it produces is a lower bound on what better candidate generation would reach.
 
 A document's payload under a library *S* is `min(no-dictionary, min over S)`,
 because an encoder measures its options and takes the best. Selection is greedy
-facility location over the measurement matrix, which is within (1 − 1/e) of
-optimal for this objective and yields the entire size-versus-saving curve from
+facility location over the measurement matrix, which achieves at least
+(1 − 1/e) of the optimum for this objective and yields the entire size-versus-saving curve from
 a single matrix.
 
 ### 3.5 The per-format floor
 
-Greedy maximises total bytes saved and therefore starves a family with few
+Greedy selection maximises total bytes saved and therefore starves a family with few
 documents however compressible it is. A per-family dictionary is admitted on
 top of the greedy library when, on the selection half, it beats the library by
 more than 5 %. §7.4 reports what this is worth.
@@ -220,7 +220,7 @@ Building each payload family's dictionary at twelve caps from 32 kB to 2,048 kB
 and measuring held-out documents against each gives a median improvement of
 **9.8 %** and a mean of **18.5 %** across 17 families. The spread matters more
 than the average: FHIR JSON improves 56.2 % and GeoJSON 2.6 %, and the knee —
-the smallest cap within one per cent of that family's best — ranges from 48 kB
+the smallest cap within 1 % of a family's best — ranges from 48 kB
 to 2,048 kB, a factor of 43. **A single global cap is therefore the wrong
 instrument at any value.**
 
@@ -334,7 +334,7 @@ Measured on the 64 held-out documents of §6:
 
 The wider identifier costs 2.9 characters and gives back 4 of the 22 version
 improvements. Nothing gets worse, and the single-symbol ceiling still rises
-from 2,855 to 2,926 bytes. We judge an entire class of silent misdecode, in
+from 2,855 to 2,926 bytes. We judge removing an entire class of silent misdecode, in
 what will eventually be four independent implementations, worth more than four
 documents' worth of version improvement — but the trade should be stated
 rather than assumed.
@@ -377,7 +377,7 @@ anyone specifying a comparable format.
 136 held-out documents, seven payload families, nine encodings, error
 correction level L. The hZqr rows were measured against an earlier 63-dictionary
 library; the shipped 87-dictionary library is better on every family measured,
-so these rows are conservative. QR versions measured with `qrencode` and read back from the
+so these rows are conservative. QR versions were measured with `qrencode` and read back from the
 rendered symbol rather than computed from the capacity tables.
 
 | encoding | median QR characters | vs hZqr | fits one symbol |
@@ -408,7 +408,7 @@ level 19 produced 63,381 (+10.1 %), at level 22 with `--ultra` 63,356, and with
 `--patch-from` 63,405. Enlarging Brotli's window to 2²⁴ changed nothing, which
 is expected at a 32 kB dictionary and indicates that Zstandard's deficit is not
 a window effect. We attribute it to Brotli's mandatory 120 kB static
-dictionary, which Zstandard has no counterpart to.
+dictionary, for which Zstandard has no counterpart.
 
 **Implementation cost.** The compiled Brotli decoder is 55.7 kB against an
 encoder of 686.9 kB, a ratio of 12. A conforming decoder must additionally
@@ -470,12 +470,12 @@ deeply nested record with no rows to transpose.
 Both of those were measured with **one-way proxies**. A proxy emits the values
 and assumes the receiver already knows the shape, which is true only if the
 shape never varies; in FHIR it varies constantly through optional elements,
-choice types and arrays of differing length. Implementing a codec that actually
+choice types and arrays of differing length. With a codec that actually
 decodes — 84 of 84 held-out documents round-tripping — the structure layer is
 worth **8.3 %**, and the difference is the shape stream, 46 bytes of a 211-byte
 payload, which a proxy never pays for.
 
-So the figure fell 35 % → 18.3 % → 8.3 %, and at no point did the code get
+So the figure fell 35 % → 18.3 % → 8.3 %, and at no point did the implementation get
 worse. Each step was a measurement becoming honest: first the dictionary
 entered the comparison, then the decoder did.
 
@@ -544,7 +544,7 @@ trained on itself:
 
 | structure | no dictionary | with dictionary |
 |---|--:|--:|
-| plain | 1084 | 339 |
+| plain | 1,084 | 339 |
 | keys-dropped | 695 | **278** |
 | typed by inferred schema | 588 | 292 |
 
@@ -583,10 +583,10 @@ that were the explanation the gap should collapse under the transform. It
 narrowed from +6.9 % to +5.4 % — 1.5 points, the right direction and nowhere
 near enough.
 
-More usefully: **zlib is 1.0 % behind brotli once a dictionary is present.**
-That corrects a figure we quoted earlier, which compared brotli *with* a
+More usefully: **zlib is 1.0 % behind Brotli once a dictionary is present.**
+That corrects a figure we quoted earlier, which compared Brotli *with* a
 dictionary against zlib *without* one. At a third of the decoder footprint, and
-with `DICTID` giving it the in-stream dictionary identity check brotli lacks,
+with `DICTID` giving it the in-stream dictionary identity check Brotli lacks,
 zlib is a live option for an embedded reader rather than a concession.
 
 All four dimensions, each measured with the others at their best: the
@@ -594,7 +594,7 @@ dictionary 67.5 %, the structure layer 35.9 % alone and 18.3 % on top of a
 dictionary — 8.3 % once a codec that actually decodes pays for the shape
 stream — the codec 1.0 %, the alphabet 3.0 %. They are not additive.
 
-An earlier version of this table read "18.3 % alone and 6.7 % on top of a
+An earlier version of this summary read "18.3 % alone and 6.7 % on top of a
 dictionary". Both labels were wrong. 18.3 % is E10's figure for the structure
 layer **on top of** a dictionary, which E12's crossed design independently
 measured at 18.1 %; the figure without a dictionary is 35.9 %. The 6.7 % has no
@@ -683,17 +683,17 @@ We specify `hZqr-E1` as two layers, each with one responsibility:
 The outer layer is a one-time pad as long as the payload, distributed with the
 profile's key. A pad used once is information-theoretically secure and
 length-preserving. The inner layer is a four-round unbalanced Feistel network
-keyed by a user-supplied code, with HMAC-SHA256 as the round function.
+keyed by a user-supplied password, with HMAC-SHA256 as the round function.
 
 The choice of primitive is dictated by portability rather than preference.
-HMAC-SHA256 is the only keyed primitive present in Python's standard library,
+HMAC-SHA256 is the only keyed primitive common to Python's standard library,
 Node's `node:crypto`, Android's `javax.crypto.Mac` and a short portable C++
-file. Python has no AES, which excludes HCTR2 and EME2 — both of which
+file. Python's standard library has no AES, which excludes HCTR2 and EME2 — both of which
 additionally require GF(2¹²⁸) arithmetic — and the NIST FF1/FF3 constructions.
 Selecting the primitive on the weakest implementation is what keeps four
 implementations in byte-for-byte agreement, and a disagreement in this layer
 does not raise an exception: it decrypts to garbage and presents as a wrong
-password. Four rounds rather than three because Luby–Rackoff yields a *strong*
+password. We use four rounds rather than three because Luby–Rackoff yields a *strong*
 pseudorandom permutation, secure under chosen ciphertext, only at four, and a
 printed symbol can be photographed and modified at leisure.
 
@@ -708,10 +708,10 @@ documents compressed with a matching dictionary:
 |---|--:|--:|--:|
 | flip one chosen bit | **90/293 accepted** | 0/293 | **0/293** |
 | flip eight chosen bits | 0/293 | 0/293 | 0/293 |
-| reuse one key across two codes | reveals P₁ ⊕ P₂ | no | no |
+| reuse one pad across two symbols | reveals P₁ ⊕ P₂ | no | no |
 
 "Accepted" means the modified payload still decompressed and was therefore
-taken by a reader. The permutation eliminates the single-bit case because any
+accepted by a reader. The permutation eliminated the single-bit case in this test because any
 change randomises the entire plaintext, which the plaintext's own redundancy
 then rejects: 0 of 40,000 random byte strings survived decompression, bounding
 that redundancy at ≥ 16.9 bits. The composition also degrades gracefully under
@@ -722,24 +722,24 @@ P₁ ⊕ P₂ and the composition does not.
 
 | the adversary holds | work to recover the plaintext |
 |---|---|
-| neither the code nor the pad | **information-theoretically impossible** |
-| the 50-bit code, not the pad | **information-theoretically impossible** |
-| the pad, not the code | 2⁵⁰ scrypt evaluations |
+| neither the password nor the pad | **information-theoretically impossible** |
+| the 50-bit password, not the pad | **information-theoretically impossible** |
+| the pad, not the password | 2⁵⁰ scrypt evaluations |
 
 The first two are not computational claims. For a 504-byte payload there are
 2⁴⁰³² candidate pads, of which approximately 2⁴⁰¹⁵ decrypt the observed
 ciphertext to a byte string that decompresses; unbounded computation yields
 astronomically many equally consistent plaintexts and no means of
-discrimination. Holding the code without the pad gains nothing at all, which is
+discrimination. Holding the password without the pad gains nothing at all, which is
 worth stating as a design property: the pad carries the entire secrecy, and the
-code exists solely to resist the party that *has* the pad.
+password exists solely to resist the party that *has* the pad.
 
 The third case is the only computation, and its cost is dominated by the key
 derivation — measured at 120 ms per scrypt evaluation at N = 2¹⁵, r = 8, which
 is 681 times the cost of the Feistel inversion. Assuming memory-bandwidth-bound
-scrypt at 8,736 evaluations per second on a 3.35 TB/s part, a 50-bit code
+scrypt at 8,736 evaluations per second on a 3.35 TB/s GPU, a 50-bit password
 requires 2,042 GPU-years, two years on a thousand GPUs and 7.5 days on a
-hundred thousand. Raising the code to 64 bits multiplies that by 16,384 at no
+hundred thousand. Raising the password to 64 bits multiplies that by 16,384 at no
 cost in bytes or latency, whereas raising scrypt to N = 2¹⁷ multiplies it by
 four and quadruples a mobile client's memory requirement. **Entropy is the
 cheap parameter; key-derivation cost is not.**
@@ -795,9 +795,9 @@ profile identifier off the wire is that the kind of document is no longer
 legible from the symbol, which removes a leak the earlier design accepted.
 
 Three key-distribution suites are implemented, distinguished by what can be
-withdrawn rather than by cipher strength: one in which the record holds no
+revoked rather than by cipher strength: one in which the record holds no
 secret and the password is the entire key, one in which the record holds
-thirty-two secret bytes and deletion revokes every code under it, and one in
+32 secret bytes and deletion revokes every symbol under it, and one in
 which the record holds a one-time pad bound to a single payload. The key
 record is served publicly, necessarily — a decoder unable to resolve it cannot
 decode — so the password, which the issuing server never holds, is the only
@@ -861,14 +861,14 @@ exist is permanently unable to read the symbol; nor can the key be rotated,
 since for a printed artefact the key is its readability. What the dependency
 buys is revocation and an opaque envelope. Deployments that require the
 unconditional guarantee should use the fetch-free form, and deployments that
-require withdrawal should not.
+require revocation should not.
 
-The password is a property of the profile rather than of the code: a reader
+The password is a property of the profile rather than of the individual symbol: a reader
 is provisioned once and thereafter decodes without interaction. The
 derivation is split accordingly, with the memory-hard step salted by the
 profile and cached, and a per-code salt mixed in by a single HMAC. A shared
-memory-hard derivation across a profile's codes is not a weakening, since
-those codes share a password and compromising one compromises all; the
+memory-hard derivation across a profile's symbols is not a weakening, since
+those symbols share a password and compromising one compromises all; the
 per-code salt exists to keep identical documents from producing identical
 symbols, which the key-record form, having no nonce, cannot avoid.
 
@@ -911,7 +911,7 @@ typed encoding it was designed to enable is measurably *worse* in combination
 than simply not transmitting the field names (§7.6). The difference is the
 dictionary doing the structure layer's work before it runs. It is the kind of
 error that only appears when the dimensions are crossed rather than measured
-one at a time, and it is why this paper reports a factorial rather than a list
+one at a time, and it is why this paper reports a factorial design rather than a list
 of improvements.
 
 Two results arrived after the factorial and point in opposite directions about
@@ -919,7 +919,7 @@ how much is left. The dictionary size cap was never measured, only inherited
 from a mistaken comment, and measuring it returns a median 9.8 % for storage
 alone — so the dominant layer was not even being operated at its own optimum.
 Against that, confidentiality turns out to be available at exactly zero
-expansion, while issuer authentication is provably not: a signature is
+expansion, while issuer authentication is not: a signature is
 incompressible evidence, and a channel this narrow cannot carry one for free.
 For a printed clinical artefact that is the binding limitation, and it is
 arithmetic rather than engineering.

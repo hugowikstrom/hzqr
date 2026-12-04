@@ -228,9 +228,9 @@ Ett apotek får lösenordet för `prescriptions` en gång och lägger in det i s
 läsare. Sedan skannar personalen hela dagen utan att skriva något. Därför är den dyra
 halvan av nyckelhärledningen knuten till *profilen*. scrypt körs en gång per
 profil och resultatet sparas. Varje enskild kod kostar sedan en HMAC i stället
-för ytterligare 150–400 millisekunder på en telefon. Sajtens avkodare och
-skanner kommer båda ihåg ett lösenord per profil i webbläsaren. De frågar bara
-första gången de möter en profil.
+för ytterligare 150–400 millisekunder på en telefon. Den här sajten
+gör inte så. Avkodaren och skannern frågar efter lösenordet varje gång, med
+avsikt: sajten finns för att visa att en kod inte går att läsa utan det.
 
 En gemensam härledning per profil gör inte skyddet svagare. Alla koder i en
 profil har ändå samma lösenord, så den som knäcker en kod har redan knäckt
@@ -339,14 +339,16 @@ knäcka det måste göra.
 
 ### Kravet: inte en byte längre
 
-En QR-kod har en bestämd storlek. Om krypteringen gör kodtexten längre får
-ett dokument som nyss fick plats inte längre plats. Kravet var därför att en
+En QR-kod har en bestämd storlek. Om krypteringen gör kodtexten längre ryms
+inte ett dokument som nyss fick plats. Kravet var därför att en
 krypterad kodtext ska vara exakt lika lång som den läsbara.
 
 Vanlig kryptering klarar inte det. Den lägger till ett slumpat startvärde,
 så att två lika dokument inte ser lika ut, och ett kontrollvärde, så att en
 ändring märks. I AES-GCM är de tillsammans 28 byte. hZqr-E1 lägger inte till
-något av dem. Vad chiffret gör i stället, och vad det kostar, står nedan.
+något av dem till det krypterade innehållet. Den serverlösa formen har dock
+ett salt på sex tecken i huvudet. Vad chiffret gör i stället, och vad det
+kostar, står nedan.
 
 ### Två steg: blanda om, sedan täcka över
 
@@ -359,8 +361,9 @@ läsa:    Base45 → ta bort matrisen → blanda tillbaka med nyckeln
 ```
 
 **Omblandningen** behandlar hela det komprimerade dokumentet som ett enda
-block och kastar om det med hjälp av en nyckel. Varje möjligt innehåll ger
-exakt ett resultat av samma längd, och nyckeln avgör vilket. Om en enda bit
+block och kastar om det med hjälp av en nyckel. Två olika innehåll ger
+aldrig samma resultat, resultatet är lika långt som innehållet, och nyckeln
+avgör vilket det blir. Om en enda bit
 ändras i innehållet ändras ungefär hälften av bitarna i resultatet. Det
 gäller också åt andra hållet, och det är det som är poängen. Om någon ändrar
 en bit i en tryckt kod blir hela dokumentet brus när koden öppnas.
@@ -368,8 +371,8 @@ en bit i en tryckt kod blir hela dokumentet brus när koden öppnas.
 Tekniskt är det ett Feistelnät med fyra varv, där HMAC-SHA256 är
 varvfunktionen. Blocket delas i två halvor, och i varje varv blandas den ena
 halvan in i den andra. Fyra varv är det minsta antal där konstruktionen är
-bevisat säker även mot en angripare som kan lämna in ändrade koder. En tryckt
-kod går att fotografera och ändra.
+bevisat säker även mot en angripare som kan lämna in ändrade koder, givet att
+HMAC-SHA256 håller. Och en tryckt kod går att fotografera och ändra.
 
 **Övertäckningen** är valfri. Den är en matris av slumpade byte som är exakt
 lika lång som dokumentet. Matrisen skapas för just den koden och läggs
@@ -380,7 +383,7 @@ datorkraft man än har. Alla tänkbara dokument av den längden är lika troliga
 ### Varför båda stegen behövs
 
 En matris ensam döljer innehållet fullständigt men skyddar det inte mot
-någonting. Den som ändrar en bit i koden ändrar exakt den biten i dokumentet.
+någonting. Den som ändrar en bit i koden ändrar exakt den biten i det packade dokumentet.
 Någon som inte kan läsa ett recept kan ändå ändra dosen från 10 till 11.
 
 | Vad som görs med den tryckta koden | Bara matris | Omblandning | Båda |
@@ -399,8 +402,8 @@ uppackningen.
 
 Ett lösenord är kort och en nyckel måste vara lång. Därför körs lösenordet
 genom funktionen scrypt. Den är långsam med avsikt och kräver 32 MB minne för
-varje försök. För en läsare kostar det ungefär 120 millisekunder, en gång. För den
-som gissar lösenord kostar det lika mycket för varje gissning.
+varje försök. För en läsare kostar det ungefär 120 millisekunder, en gång. Den som
+gissar lösenord måste göra samma arbete för varje gissning.
 
 En läsare får lösenordet en gång per profil, inte en gång per kod. Det
 långsamma steget görs därför en gång per profil, och resultatet sparas. Varje
@@ -410,9 +413,9 @@ snabbt steg.
 ### Etiketten låses också in
 
 Chiffret får även veta det som står runt dokumentet: vilken svit, vilket
-nyckel-id, vilken komprimering, vilken profil och vilken ordbok. De
-uppgifterna blandas in i varje varv. Om någon märker om en krypterad kod till
-en annan profil öppnas den som brus. Det kostar inga byte, eftersom båda
+nyckel-id, vilken kodek, vilken profil och vilken ordbok. De uppgifterna
+blandas in i varje varv. Om någon ger en serverlös kod etiketten för en
+annan profil öppnas den som brus. Det kostar inga byte, eftersom båda
 sidor redan känner till uppgifterna.
 
 ### Vad den som har koden måste göra
@@ -421,14 +424,14 @@ sidor redan känner till uppgifterna.
 |---|---|
 | varken lösenordet eller matrisen | **omöjligt**, inte bara svårt |
 | lösenordet men inte matrisen | **omöjligt**; lösenordet hjälper inte |
-| koden och nyckelposten, men inte lösenordet | gissa lösenordet, 120 ms per gissning |
+| koden och nyckelposten, men inte lösenordet | gissa lösenordet, en scrypt-körning per gissning |
 
 Den tredje raden är det vanliga fallet, och en sak med den är lätt att få
 fel. **Matrisen och servernyckeln är inget andra lås för den som har koden.**
 Nyckel-id:t står tryckt i koden, och servern lämnar ut nyckelposten till
 alla som frågar efter det id:t. Det måste den göra, annars skulle ingen
 läsare kunna öppna koden. Ordboken är inte heller något hinder, eftersom
-katalogen är offentlig. Komprimeringen hjälper till och med angriparen. En
+katalogen är offentlig. Komprimeringen hjälper rentav angriparen. En
 gissning som ger ett giltigt dokument är den rätta, så gissningarna kan
 kontrolleras av en maskin.
 
@@ -438,15 +441,20 @@ Hela försvaret vilar alltså på lösenordet, och dess styrka avgör utgången:
 |---|---|---|
 | skapat av sajten, 13 tecken | 64 bitar | 33 miljoner GPU-år |
 | 50 bitar | 50 bitar | 2 042 GPU-år; 7,5 dygn på 100 000 grafikkort |
-| valt av en människa, till exempel 30 bitar | 30 bitar | 4 GPU-år; ett och ett halvt dygn på 1 000 grafikkort |
+| valt av en människa, till exempel 30 bitar | 30 bitar | 17 GPU-timmar |
+
+Siffrorna är uträknade, inte uppmätta. De förutsätter ett grafikkort som kör
+scrypt 8 736 gånger i sekunden, och att rätt lösenord dyker upp när hälften
+av möjligheterna är prövade.
 
 Använd lösenordet som sajten skapar. Ett lösenord som är lätt för en
 människa att komma ihåg är lätt för en maskin att gissa.
 
-I ett läge blir matrisen ett verkligt andra lås: när den är borta. En
-engångsmatris förstörs efter första läsningen. En servernyckel förstörs när
-nyckeln spärras. Sedan kan ingen öppna koden, varken med eller utan rätt
-lösenord.
+I ett enda fall blir matrisen ett verkligt andra lås: när den är borta. En
+engångsmatris förstörs efter första läsningen. Sedan kan ingen öppna koden,
+varken med eller utan rätt lösenord, hur mycket datorkraft som än sätts in.
+En servernyckel förstörs när nyckeln spärras. Att öppna koden kräver då att
+man gissar 32 slumpade byte, och det är i praktiken ogörligt.
 
 ### Vad den inte gör
 
@@ -454,14 +462,14 @@ lösenord.
   signatur kostar byte.
 - **Den döljer inte längden.** Kodens storlek visar dokumentets storlek.
 - **Den kan inte skilja fel lösenord från en skadad kod.** Båda ger brus.
-- **Den vägrar dokument under 16 byte.** Under den gränsen är omblandningen
+- **Den tar inte emot dokument under 16 byte.** Under den gränsen är omblandningen
   för smal för att vara säker, och utfyllnad skulle göra koden längre.
 - **Ingen utanför projektet har granskat den.** Delarna är standard:
   HMAC-SHA256, scrypt och Feistelkonstruktionen. Sättet de är hopsatta på är
   vårt eget.
 
 HMAC-SHA256 valdes framför AES av ett praktiskt skäl. Det är den enda
-byggsten med nyckel som Python, Node, Android och en kort C++-fil alla har
+byggsten som tar en nyckel och som Python, Node, Android och en kort C++-fil alla har
 utan att något behöver installeras, och formatet ska gå att läsa i alla fyra.
 
 ---
@@ -539,8 +547,9 @@ varandra att göra innan den får en plats.
 
 Tre val avgör hur mycket en kod kan bära: hur innehållet **packas**, hur det
 packade **skrivs in i koden** och om den som skriver och den som läser har en
-gemensam **ordbok**. Tabellen visar medianen för varje kombination på 136
-dokument som ingen ordbok hade sett.
+gemensam **ordbok**. Tabellen visar vad varje kombination kostar på 136
+dokument som ingen ordbok hade sett. Varje kolumn är sammanfattad för sig, så
+en rad beskriver inte ett enskilt dokument.
 
 | Metod | Så packas det | Packade byte | Tecken i koden | QR-version | Ryms i en kod |
 |---|---|---:|---:|---:|---:|
@@ -550,17 +559,18 @@ dokument som ingen ordbok hade sett.
 | Vanlig deflate | zlib → Base45 | 946 B | 1 418 | 22 | 128 / 136 |
 | hzQR utan ordbok | brotli → Base45 | 800 B | 1 208 | 20 | 130 / 136 |
 | hzQR | brotli + ordbok → Base45 | 504 B | 770 | 16 | 130 / 136 |
-| **hzQR, tätare alfabet** | **brotli + ordbok → bas 44** | **504 B** | **741** | **15** | **132 / 136** |
+| **hzQR, tätare kodning** | **brotli + ordbok → bas 44** | **504 B** | **741** | **15** | **132 / 136** |
 
 Utan komprimering ryms 79 av de 136 dokumenten inte i någon QR-kod. Med
-vanlig komprimering är det 8 som inte ryms. Med en ordbok krymper mediankoden
+vanlig komprimering är det 8 som inte ryms. Med en ordbok krymper den typiska koden
 sedan från 1 208 tecken till 770, och från QR-version 20 till 16. Sista raden
-skriver samma byte med ett tätare alfabet, bas 44, i stället för Base45.
+skriver samma byte med en tätare kodning, bas 44, i stället för Base45.
 
 **Antalet byte avgör inte ensamt.** SMART Health Cards och vanlig deflate ger
 samma 946 byte. SMART Health Cards skriver sedan ut dem som siffror. Det ger
-78 % fler tecken. En siffra är billigare att lagra än en bokstav, så av
-själva koden går det åt ungefär 8 % mer, vilket är en QR-version. Det som
+78 % fler tecken. Men en siffra är billigare att lagra än en bokstav, så av
+själva koden går det bara åt ungefär 8 % mer. Det motsvarar en QR-version.
+Det som
 avgör om en kod går att trycka är QR-versionen, och här är den avläst på den
 färdiga koden.
 
@@ -599,7 +609,8 @@ på 32 kB:
 
 Brotli slår zlib med en procent. Valet av komprimeringsmetod är alltså ett
 av de minst viktiga besluten i hela systemet. Avkodaren för zlib
-är en tredjedel så stor, och därför är zlib det bättre valet för en liten
+är en tredjedel så stor som brotlis, och därför är zlib det bättre valet för
+en liten
 inbyggd läsare.
 
 ### Krypteringen jämförd med andras
@@ -607,37 +618,37 @@ inbyggd läsare.
 hzQR krypterar utan att koden blir längre. Andra system har valt annorlunda,
 och tabellen visar vad vart och ett kostar och ger.
 
-| System | Läggs till kodtexten | Håller innehållet hemligt | Upptäcker en ändring | Visar vem som skrev |
+| System | Läggs till kodtexten | Håller innehållet hemligt | Upptäcker en ändring | Styrker vem som skrev |
 |---|---|---|---|---|
 | **hzQR** | **0 byte** | ja, med lösenordet | ja, genom dokumentets egen struktur | nej |
-| AES-GCM eller ChaCha20-Poly1305 | 28 byte, 42 tecken | ja | ja, med en autentiseringstagg | nej |
+| AES-GCM eller ChaCha20-Poly1305 | 28 byte, 42 tecken | ja | ja, med ett kontrollvärde (en autentiseringstagg) | nej |
 | RSA-kryptering | minst 66 byte, och ett dokument av medianstorlek får inte plats | ja | ja | nej |
 | Kryptering med RSA-2048 och signatur | 544 byte | ja | ja | ja |
 | EU:s covidbevis, SMART Health Cards | en signatur | **nej, bara signerat** | ja | ja |
 
-Raden om AES-GCM är uträknad, inte uppmätt: ett engångstal på 12 byte och en
-tagg på 16 byte, skrivna i Base45. De övriga raderna är uppmätta eller
-hämtade ur dokumenterade nyckelstorlekar.
+Raden om AES-GCM är uträknad, inte uppmätt: ett startvärde på 12 byte och
+ett kontrollvärde på 16 byte, skrivna i Base45. De övriga raderna är
+uppmätta eller hämtade ur dokumenterade nyckelstorlekar.
 
-EU:s covidbevis och SMART Health Cards löser det omvända problemet. Deras koder visar vem som
-har utfärdat dem, och vem som helst med en skanner kan läsa innehållet. En
-hzQR-kod döljer innehållet för den som saknar lösenordet, men visar
-ingenting om vem som har gjort den.
+EU:s covidbevis och SMART Health Cards löser det omvända problemet. Deras
+koder styrker vem som har utfärdat dem, och vem som helst med en skanner kan
+läsa innehållet. En hzQR-kod döljer innehållet för den som saknar
+lösenordet, men säger ingenting om vem som har gjort den.
 
 Det här avstår hzQR från för att hålla sig på noll byte:
 
 - **Chiffret är vår egen konstruktion.** AES-GCM är en standard som många
   har granskat. hZqr-E1 har ingen utanför projektet granskat. Där 42 tecken
   finns att avvara är ett standardchiffer det säkrare valet.
-- **Autentiseringstagg saknas.** Fel lösenord och en skadad kod ser likadana
+- **Kontrollvärde saknas.** Fel lösenord och en skadad kod ser likadana
   ut. En ändrad kod avvisas för att resultatet inte längre går att packa upp,
-  inte för att ett kontrollvärde slår fel.
+  inte för att ett kontrollvärde inte stämmer.
 - **Signatur saknas.** Den som har nyckeln kan göra en kod som avkodas
   felfritt.
 - **Allt hänger på lösenordet.** Den som har koden kan pröva lösenord.
   Lösenordet som sajten skapar har 64 bitar, och att gissa det tar 33
   miljoner GPU-år. Ett kort lösenord som en människa har valt kan falla på
-  några dygn.
+  några timmar.
 - **Längden syns.** Kodens storlek avslöjar dokumentets storlek. I den
   serverlösa formen syns dessutom vilken sorts dokument det är.
 

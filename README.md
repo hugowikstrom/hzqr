@@ -60,7 +60,7 @@ so scrypt runs once and is cached; each code then costs one HMAC rather than
 another 150–400 ms on a phone.
 
 Encryption is deliberately **not part of a profile**: a profile is public,
-shared and immutable, a key is per code, secret and revocable. A profile may
+shared and immutable; a key is per code, secret and revocable. A profile may
 *demand* encryption and the encoder then refuses to produce a readable code
 for it, but the key and the password never live in it. The key record is
 served publicly because every decoder must resolve it, so **the password is
@@ -72,7 +72,7 @@ option — payload actually built, QR encoder actually asked — and recommends 
 
 ### Choosing a profile: automatic, or locked
 
-Pass `profil: "auto"` to `/api/encode` and the server finds the best profile
+Pass `profile: "auto"` to `/api/encode` and the server finds the best profile
 itself. Trying every catalogue profile would mean one compression each per
 request, so each profile carries a precomputed signature — its key names and
 its most frequent words — and only a shortlist of the best-scoring candidates
@@ -83,7 +83,7 @@ on average** than locking to the type the document actually is, and never
 larger. It optimises bytes rather than names, so it will happily pick
 `contract-employment-en` for an NDA when that dictionary compresses it better.
 
-Lock instead — `profil: "<ID>"` — when you want every printed code to name the
+Lock instead — `profile: "<ID>"` — when you want every printed code to name the
 same profile regardless of content, which is usually what you want for a
 production run. The web UI offers both in the **Profile** dropdown.
 
@@ -137,7 +137,7 @@ are web-only (the CLI refuses them explicitly).
 
 ## Server API
 
-The server (Node, zero dependencies, [`server/`](server/)) exposes. Request
+The server (Node, zero dependencies, [`server/`](server/)) exposes the endpoints below. Request
 and response bodies use English field names throughout — `type`, `codec`,
 `profile`, `samples`, `sizes`, `options`, `metrics`, `fits`, `error`:
 
@@ -191,13 +191,13 @@ measurements and for how overfitted dictionaries are guarded against.
 
 ## Where the catalogue lives
 
-This repository is **private**. The catalogue's artifacts are not: the
+This repository is **private**. The catalogue's artefacts are not: the
 dictionaries and schemas are published on their own at
 [hugowikstrom/hzqr-catalog](https://github.com/hugowikstrom/hzqr-catalog) under CC0, because a printed QR
 code has to stay decodable without an account and without this particular
 server surviving.
 
-**The promise holds for encrypted codes too, as long as they are the
+**That guarantee holds for encrypted codes too, provided they are the
 fetch-free kind** — `HZ1:F`, where the codec, the profile and a salt travel
 in the header and the password is the reader's own. Nothing is stored
 anywhere, so there is no server to outlive. That form exists precisely
@@ -251,8 +251,8 @@ dictionary version added after the bundle was built:
 
 The catalogue is published both ways for exactly this reason: as
 `catalog.tar.gz` for the bulk install, and as individual
-`profiles/<ID>/{profile.json,ordbok-v1.bin}` files for fetching one at a time.
-Both clients work out which kind of source a `--base` points at on their own.
+`profiles/<ID>/{profile.json,dict-v1.bin}` files for fetching one at a time.
+Both clients work out for themselves which kind of source `--base` points at.
 
 ## Other implementations
 

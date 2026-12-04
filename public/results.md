@@ -30,9 +30,8 @@ the two ends share a **dictionary**. Here is what each combination costs, on
 | **hZqr, packed** | **brotli + dict → packed base-44** | **504 B** | **741** | **15** | **132 / 136** |
 
 The last three rows carry **identical payloads**. They differ only in how the
-header and the alphabet are written, and should be read that way. That is
-also why the structure transform is not in this table. It is measured on its
-own below.
+header and the alphabet are written. The structure transform is not in this
+table. It is measured on its own below.
 
 ### Payload size is the wrong thing to compare
 
@@ -61,10 +60,10 @@ from a table.
 | Codec | 1.0 % | brotli against zlib, both with a dictionary |
 
 The dictionary is worth more than the other three together, and the ordering
-is stable across every family measured. Choosing a compressor is close to the
+is stable across every family measured. Choosing a codec is close to the
 least important decision in the system.
 
-### The packing algorithms, head to head
+### The codecs, head to head
 
 Same documents, same 32 kB dictionaries, so only the algorithm differs:
 
@@ -74,15 +73,15 @@ Same documents, same 32 kB dictionaries, so only the algorithm differs:
 | zlib -9 | 867 B | 242 B |
 | zstd -19 | 884 B | 256 B |
 
-brotli wins, but by one per cent over zlib, not the ten per cent we quoted
+brotli wins, but by 1 % over zlib, not the 10 % we quoted
 before measuring it properly. zlib's decoder is a third the size, and its
 format carries a dictionary-identity check that brotli's does not. That makes
 zlib the better choice for an embedded reader, and we found no case where it
 is clearly the worse one.
 
-Zstandard trails both by about seven per cent. We expected the gap to be
+zstd trails both by about 7 %. We expected the cause to be
 brotli's built-in 120 kB dictionary of ordinary web vocabulary, and tested it
-by compressing structure-stripped streams that contain far less of that. The
+by compressing structure-stripped streams, which contain far fewer such words. The
 gap narrowed by 1.5 points. The hypothesis was wrong, and whatever gives
 brotli its lead is something else.
 
@@ -96,15 +95,16 @@ SMART Health Cards deflates a signed token, writes it in base64url, and maps
 each character to two digits so the symbol can use numeric mode. Neither uses
 a dictionary.
 
-136 held-out documents, seven payload families, error correction level L, QR
-versions read back from the rendered symbol rather than computed from a table.
+The test used 136 held-out documents from seven payload families, at error
+correction level L. QR versions were read back from the rendered symbol, not
+computed from a table.
 
 | | median QR characters | fits in one symbol |
 |---|---|---|
 | Uncompressed | 3,062 | 57 / 136 |
 | SMART Health Cards | 2,541 | 126 / 136 |
-| EU Digital COVID Certificate | 1,450 | 128 / 136 |
-| Plain deflate + Base45 | 1,427 | 128 / 136 |
+| EU covid certificate | 1,450 | 128 / 136 |
+| Plain deflate | 1,427 | 128 / 136 |
 | **hZqr** | **746** | **132 / 136** |
 
 Uncompressed, **58 % of these documents do not fit in a QR code at all**. That
@@ -133,7 +133,7 @@ performs alone, the more of its work the dictionary has already done.** Take
 an elaborate encoding that types every value: constants as nothing, enums as
 an index, dates as integers. It beats simply omitting the field names by ten
 points when there is no dictionary, and *loses to it by four points* when
-there is one. Sixty-nine per cent of what it achieves has already been
+there is one. Of what it achieves, 69 % has already been
 collected by the dictionary.
 
 The reason is simple. A dictionary is shared knowledge about bytes. A schema
@@ -150,7 +150,7 @@ entire subsystem.
 
 ## Four times we were wrong
 
-Three were measurements that flattered the thing being measured. The fourth was
+Three were measurements that flattered the thing being measured. One was
 different in kind, and it reached this page.
 
 **The structure layer: 35 % → 18.3 % → 8.3 %.** The first number left out the
@@ -168,11 +168,11 @@ anywhere**. It appeared only in summary rows, never in an experiment. 18.3 %
 is the figure for the structure layer *on top of* a dictionary, measured twice
 independently. Without a dictionary it is 35.9 %. The row is corrected above.
 It is recorded here and not quietly fixed, because it was caught in a
-different way. The first three errors were caught by measuring more carefully.
+different way. The other three errors were caught by measuring more carefully.
 This one was caught only by reading our own experiment against our own summary
 of it.
 
-**The corpus: 31.0 % → 24.8 %.** It was never deduplicated. An audit found 92
+**The corpus: 31.0 % → 24.8 %.** The corpus was never deduplicated. An audit found 92
 byte-identical duplicates, one test document with an identical twin in
 training, and a news feed harvested twice under two addresses that compressed
 15,218 bytes to 24. Two families were near-copies of themselves, and they
@@ -182,7 +182,7 @@ all**: after excluding near-copies it had no test documents left.
 
 **zlib: "10 % behind brotli" → 1.0 %.** The old figure compared brotli *with*
 a dictionary against zlib *without* one. Measured properly, with the same
-documents and the same dictionaries, zlib is one per cent behind. Its decoder
+documents and the same dictionaries, zlib is 1 % behind. Its decoder
 is a third of the size, and its format has a built-in dictionary-identity
 check that brotli lacks.
 
@@ -194,7 +194,7 @@ should be assumed inflated until shown otherwise.
 ## Things that sound right and are not
 
 **Converting to hexadecimal first makes everything bigger.** All 2,560
-documents tested, across two corpora and three codecs, by 20–35 %. Hexadecimal
+documents tested grew by 20–35 %, across two corpora and three codecs. Hexadecimal
 doubles the number of symbols while halving the information in each, which
 pushes every match length and back-reference into longer codes and destroys
 the byte alignment the compressor's modelling assumes. As a transport alphabet
@@ -225,9 +225,10 @@ compressible family is not starved by a large one. 30 of them carry a
 structure transform that was chosen by measurement, not assumed. 50 carry
 none, because none was measured to be better.
 
-Across 33 payload families it takes the median payload from 920 to 728 bytes.
+Across 33 payload families the library takes the median payload from 920 to
+728 bytes.
 
-It stops helping at prose: Markdown gains about 12 %, plain text essentially
+The library stops helping at prose: Markdown gains about 12 %, plain text essentially
 nothing. The gain comes from structure, and a document that is mostly unique
 sentences has none to share.
 
@@ -237,9 +238,10 @@ Each dictionary is capped at 32 kB. The number came from a comment in our own
 source attributing it to brotli's compression window. **Brotli's window is
 4 MB**, so the cap was a third of a figure that was already wrong.
 
-Raising it costs storage and nothing else: no format change and no new code.
+Raising the cap costs storage and nothing else: no format change and no new code.
 Across 17 payload families it is worth a median **9.8 %** and a mean of 18.5 %.
-FHIR JSON improves by 56 %. It also reverses the paragraph above. With a big
+FHIR JSON improves by 56 %. A larger cap also reverses the finding about
+prose above. With a big
 enough dictionary, **plain text gains the most per kilobyte**, because what
 drives the gain is document *size*, not structure.
 
@@ -263,7 +265,8 @@ A payload that no longer fits in one code defeats the purpose.
 That rules out RSA. An RSA ciphertext is the size of the key whatever goes in.
 Its padding costs 66 bytes before anything else. And the only key size big
 enough to hold a typical payload directly caps the message *below* our median.
-What works at zero cost is a one-time key as long as the payload, combined with
+What works at zero cost is a one-time key of the same length as the payload,
+combined with
 a length-preserving permutation.
 
 Both layers are needed, and this is why:
@@ -292,13 +295,14 @@ more possible keys than plausible documents. Every possible document is
 therefore equally consistent with the code, and nothing distinguishes one from
 another. More computing power does not help.
 
-**What this cannot provide is proof of who wrote it.** Anyone with the key can
+**What encryption cannot provide is proof of who wrote the document.** Anyone with the key can
 make a code that decodes perfectly, so a pharmacy cannot tell a forgery from a
-genuine prescription. A signature fixes that, and it cannot be free. RSA-2048
+genuine prescription. A signature fixes that, but a signature cannot be free. RSA-2048
 with a signature costs 544 bytes, which cuts the largest document a QR code
 can hold from 2,929 to 2,385 bytes. For clinical use that is the right trade.
 The signature algorithm is set by what the reader's certificate chain can
-check. SITHS end-entity certificates are documented as RSA 2048–4096, giving
+check. End-entity certificates in SITHS, the Swedish healthcare identity
+service, are documented as RSA 2048–4096, giving
 the 544 bytes above. Mobile SITHS also documents ECDSA on P-256, whose
 signature is about 72 bytes instead of 256. We could not establish what eIDAS
 qualified certificates require. So the RSA figure is the conservative one, and
@@ -354,7 +358,8 @@ shorter than the readable profile code, and a bystander can no longer tell a
 prescription from a train ticket by looking at the symbol. It costs a fetch
 on every read, and the code stops working if the key server does.
 
-The **fetch-free** form does the opposite. The envelope stays on the paper
+The **fetch-free** form does the opposite. The codec and the profile id stay
+on the paper
 with a per-code salt, so the reader needs the paper and the password and
 nothing else. That works offline, with the server gone, for as long as the
 paper lasts. It costs seven characters, and the document kind is visible
@@ -387,10 +392,11 @@ obscures the content and makes it revocable, and the encoder refuses it.
 
 ## Read further
 
-The [working report](https://github.com/hugowikstrom/hzqr/blob/master/REPORT.md)
+The [working report](/report)
 is the short version: what was measured, what is broken, what comes next. The
-[paper](https://github.com/hugowikstrom/hzqr/blob/master/paper/hzqr-paper.md)
-is the argued version, with threats to validity. Each experiment in
-[`research/`](https://github.com/hugowikstrom/hzqr/tree/master/research) states
+[paper](/paper)
+is the argued version, with threats to validity. Each experiment in the
+`research/` directory of the repository, which is private and open
+[on request](/access), states
 the claim it tested, where its corpus came from, the result, **what it does not
 show**, and the commands that reproduce it.

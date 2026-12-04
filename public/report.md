@@ -27,8 +27,8 @@ useful.
 
 ## What the measurements say to build
 
-Four dimensions were crossed rather than measured one at a time, each with the
-others at their best:
+Four dimensions were measured in every combination, not one at a time. Each
+figure below is one dimension's gain with the other three at their best:
 
 | dimension | worth | note |
 |---|--:|---|
@@ -55,7 +55,8 @@ type-named ones — 330 B against 662 B at a quarter of the storage — and stil
 won on the type-named library's own home ground, 486 B against 590 B.
 
 **And the cap on those dictionaries turned out to be folklore.** The catalogue
-ships a 32 kB limit whose comment attributes it to brotli's LZ window. Brotli's
+ships a 32 kB limit. A source comment attributes the limit to brotli's LZ
+window. Brotli's
 window at `-q 11` is 4 MB. Raising the cap costs nothing but storage, and
 across 17 payload families it is worth a median **9.8 %** and a mean 18.5 % —
 the largest unclaimed gain left in the format. Family knees range from 48 kB to
@@ -77,19 +78,19 @@ corrections and their sizes because the size of the correction is the finding.
 without the dictionary the layer would compete with. The second used a one-way
 proxy that emits values and assumes the receiver knows the shape — true only if
 the shape never varies, and in FHIR it varies constantly. A codec that actually
-decodes pays 46 bytes of shape stream out of a 211-byte payload. The code never
+decodes pays 46 bytes of shape stream out of a 211-byte payload. The implementation never
 got worse; the measurement got honest.
 
 **The corpus: 31.0 % → 24.8 %.** The harvested corpus was never deduplicated.
 An audit found 92 byte-identical duplicates, one validation document with a
 byte-identical twin in training, and one RSS feed harvested twice under
-different URLs that compressed 15,218 B to 24. Two families were 0.95-similar
-to themselves — and they were exactly the two reporting the largest savings.
+different URLs, which compressed from 15,218 B to 24 B. In two families the
+documents were 0.95-similar to one another — and they were exactly the two reporting the largest savings.
 Bicycle-share feeds fell from **90.7 % to 8.3 %**; weather went from 55.8 % to
 **not measurable at all**, because after a near-duplicate-aware split it has no
 held-out documents left.
 
-**zlib: "10 % behind brotli" → 1.0 %.** That figure compared brotli *with* a
+**zlib: "10 % behind brotli" → 1.0 %.** The 10 % figure compared brotli *with* a
 dictionary against zlib *without* one. Measured properly, same documents, same
 dictionaries, zlib is one per cent behind — at a third of the decoder footprint
 and with an in-stream dictionary identity check brotli lacks.
@@ -122,7 +123,7 @@ near-universal optionality. Neither is recoverable from samples at any sample
 count. Both are stated in the resource's StructureDefinition.
 
 **Utility allocation starves narrow families.** Greedy selection maximises
-total bytes saved and therefore allocates against document volume, not against
+total bytes saved and therefore allocates by document volume, not by
 compressibility. Short comment records gained 12.1 points from a dictionary of
 their own. Two more dramatic examples have been **withdrawn** — they were
 measured before deduplication.
@@ -143,7 +144,7 @@ shortlist was always empty. Rebuilding them was not enough: the *scorer* was
 also wrong. Signatures are now read off the dictionaries themselves — a brotli
 raw dictionary **is** the concatenated training bytes — and that changes the
 size of the sets being compared, from one document's keys to roughly fifty
-documents' keys. Jaccard is defined on that ratio, so it punished a dictionary
+documents' keys. Jaccard divides the overlap by the union of the two sets, so it punished a dictionary
 for knowing more than the one document in hand, and set size decided the
 ranking rather than the match. Containment asks the question a shortlist
 actually asks: how much of *this document's* vocabulary does the dictionary
@@ -167,9 +168,9 @@ This is current behaviour, not a future risk.
 
 ## The format, respecified
 
-A profile identifier now denotes a *combination* — a dictionary, a transform,
-a codec — with one dictionary shared by many profiles, carried as a flat 24-bit
-field in a pure bitstream whose conversion to the QR alphabet is the last step.
+A profile id now denotes a *combination* of a dictionary, a transform and a
+codec. One dictionary can be shared by many profiles. The id is a flat 24-bit
+field in a pure bitstream, and conversion to the QR alphabet is the last step.
 
 The fixed width is the point. The previous variable-width design had header
 widths of 8, 32 and 40 bits, all congruent to 0 modulo 8, so several are
@@ -177,9 +178,9 @@ arithmetically plausible for any given length and a decoder must cross-check
 tags against widths. Without that check a reserved payload decodes as a
 dictionary that does not exist, silently. One fixed width removes the class.
 
-Measured cost: 2.9 characters, giving back 4 of 22 QR-version improvements,
-nothing made worse, and the single-symbol ceiling still rising from 2,855 to
-2,926 bytes.
+Measured cost: 2.9 characters. That gives back 4 of the 22 QR-version
+improvements. No document gets worse, and the single-symbol ceiling still
+rises from 2,855 to 2,926 bytes.
 
 **Implemented and verified so far:** the bitstream codec in Python and
 JavaScript, the transform registry in both, the length-preserving cipher in
@@ -188,7 +189,7 @@ content-addressed dictionaries, each verified to resolve to the same bytes as
 its v1 twin. **137 conformance vectors** assert that the two implementations
 agree byte for byte. 56 tests, `./scripts/test.sh`.
 
-The 30 remaining profiles are not minted on purpose: they were trained on
+The 30 remaining profiles are deliberately not minted: they were trained on
 `json-shape-v1` output, and that transform cannot be reproduced in JavaScript
 at all — Python's `json.loads("1.0")` is a float where `JSON.parse("1.0")` is
 `1`, with no float-ness left to detect. They await a retrain.
@@ -206,7 +207,7 @@ with an empty dictionary list** and a client following that export received a
 profile it could not decode with. Nothing failed loudly. It now carries the
 dictionary, its sha256 and a fetch URL.
 
-That cross-implementation test is new, and it earned itself immediately by
+The cross-implementation test is new, and it paid for itself immediately by
 finding three divergences that would not have raised an exception — a number
 tag that cannot be ported between Python and JavaScript at all, a key ordering
 that differs above the Basic Multilingual Plane, and a segment-boundary
@@ -220,7 +221,7 @@ quietly stops compressing.
 
 A QR code is readable by anyone holding a phone. Every self-contained hZqr type
 is therefore plaintext to a bystander, and the catalogue ships `prescriptions`
-and `credentials` profiles. The requirement that came with the request was the
+and `credentials` profiles. Encryption was asked for with one condition, and the condition was the
 hard part: **the payload must not grow when it is encrypted.**
 
 **That rules out RSA, and the arithmetic is not close.** An RSA ciphertext is
@@ -228,13 +229,13 @@ the size of the modulus whatever goes in, OAEP padding costs 66 bytes before
 anything else, and RSA-4096 — the only size whose modulus could hold a median
 payload at all — caps the message at 446 bytes, below our median of 504. For
 real payloads it means hybrid encryption and a 256-byte wrapped key, +56 % on
-the median. The *goal* behind naming RSA survives: the sender encrypts, only
-the key holder reads, and the keys travel separately from the code. Only the
+the median. RSA was the cipher first asked for. The *goal* behind that choice survives: the sender encrypts, only
+the key holder reads, and the keys travel separately from the printed code. Only the
 mechanism changes.
 
 Zero expansion forces a cipher that is a permutation of the message space,
 which over a variable-length message means a wide-block tweakable PRP. There is
-no third option: a tag, a nonce and a wrapped key all cost bytes.
+no other option: a tag, a nonce and a wrapped key all cost bytes.
 
 **`hZqr-E1` is two layers, each doing one job, together costing nothing:**
 
@@ -244,7 +245,7 @@ no third option: a tag, a nonce and a wrapped key all cost bytes.
 The outer layer is a one-time pad as long as the payload, fetched with the
 profile's key. A pad used once is information-theoretically unbreakable and
 length-preserving — nothing beats it on secrecy. The inner layer is a 4-round
-unbalanced Feistel network keyed by a user-supplied code, over HMAC-SHA256.
+unbalanced Feistel network keyed by a user-supplied password, over HMAC-SHA256.
 
 **The inner layer is not decoration, and the measurement is why.** A one-time
 pad is perfectly *malleable*: flipping a ciphertext bit flips exactly that
@@ -267,17 +268,17 @@ guess:
 
 | the attacker holds | work |
 |---|---|
-| neither the code nor the pad | **impossible**, not merely hard |
-| the 50-bit code but not the pad | **impossible** — the code gains nothing |
-| the pad but not the code | 2⁵⁰ scrypt evaluations |
+| neither the password nor the pad | **impossible**, not merely hard |
+| the 50-bit password but not the pad | **impossible** — the password gains nothing |
+| the pad but not the password | 2⁵⁰ scrypt evaluations |
 
 The first two are information-theoretic. For a 504-byte payload there are 2⁴⁰³²
-possible pads and roughly 2⁴⁰¹⁵ of them decrypt the code to something that
+possible pads and roughly 2⁴⁰¹⁵ of them decrypt the printed code to something that
 decompresses, so there are astronomically many equally plausible plaintexts and
 nothing to choose between them. Unlimited computing power changes nothing. The
 third is the only computation: at a measured 120 ms per scrypt it is 2,042 GPU
 years, 2 years on a thousand GPUs, 7.5 days on a hundred thousand. Raising the
-code from 50 to 64 bits buys a further 16,384× and costs nothing, so **entropy
+password from 50 to 64 bits buys a further 16,384× and costs nothing, so **entropy
 is the cheap lever and KDF cost is not**.
 
 **The gap, stated plainly: there is no issuer signature.** Anyone holding the
@@ -291,7 +292,7 @@ could only partly establish, and it matters a lot.** SITHS end-entity
 certificates are documented as RSA 2048–4096, which makes an RSA-PSS-2048
 signature 256 bytes. But mobile SITHS is documented as also supporting ECDSA
 on P-256, and a P-256 signature is about 72 bytes DER-encoded — a quarter of
-the size. I could not establish what eIDAS qualified certificates require, and
+the size. We could not establish what eIDAS qualified certificates require, and
 found no primary specification either way.
 
 So the costs below are the **conservative RSA case**, and the P-256 case would
@@ -342,7 +343,7 @@ shared and immutable; a key is per code, secret and revocable. Fusing them
 would mean either a secret published to everyone or a profile nobody else can
 use. The coupling runs one way only: a profile may carry
 `meta.encryption.required`, and the encoder then refuses to produce a
-readable code for it — enforced in code, because the failure mode being
+readable code for it — enforced in the encoder, because the failure mode being
 guarded against is a prescription printed in the clear by default.
 
 Three suites, which differ in what can be taken back rather than in strength
@@ -380,12 +381,13 @@ telling the server the plaintext.
 
 ### A fetch-free form, and twelve defects a matrix found
 
-Two mapping passes over the code and the tests turned up **twelve defects**,
+Two mapping passes over the source code and the tests turned up **twelve defects**,
 four of which predate encryption. Fixing them cost less than finding them,
 and finding them needed a different kind of test.
 
-**The fetch-free suite, `HZ1:F`.** The point was made simply: a crypto matrix
-should not need a key fetch — RSA does, a matrix does not. It was right. Even
+**The fetch-free form, `HZ1:F`.** The objection was simple: a crypto matrix
+should not need a key fetch — RSA does, a matrix does not. The objection was
+right. Even
 the password-only suite needed one round trip, not for secrecy (its material
 is public by construction) but because the envelope had moved into the key
 record. So the envelope goes back on the wire:
@@ -443,13 +445,13 @@ And eight in the encryption, of which two deserve naming:
 - **A wrong password returned HTTP 200 with an empty document, 2 times in
   25.** Brotli read the garbage as a valid zero-length stream and the result
   was reported as a successful decode — a pharmacy would have seen an empty
-  prescription rather than "wrong password". The ≥16.9 bits of redundancy
-  that reject a wrong key are about garbage that fails to decompress;
-  decompressing to *nothing* was the degenerate case underneath. Rejecting an
+  prescription rather than "wrong password". The ≥ 16.9 bits of redundancy
+  reject a wrong password only when the garbage fails to decompress. Garbage
+  that decompresses to *nothing* was the case they missed. Rejecting an
   empty or non-text plaintext costs nothing and cannot refuse a real
   document: **0 of 200 after the fix.**
-- **A `GET` of a key record spent a one-time pad.** The same shape as the
-  invite prefetch bug: crawlers and link previews fetch URLs unasked. A GET
+- **A `GET` of a key record spent a one-time pad.** It has the same shape as
+  the invite prefetch bug described under Access below: crawlers and link previews fetch URLs unasked. A GET
   now withholds the pad and collecting it is a POST.
 
 The rest: every post-decrypt failure was relabelled "wrong password",
@@ -515,11 +517,11 @@ to exist outside test runs.
 
 ---
 
-## Access, and a bug that was worth the finding
+## Access, and a bug that was worth finding
 
 The site has no access control and says so in its own source: "deliberately
-wide open — the brakes are brakes, not security." Invite links add the other
-half. A link grants access to the **browser** it is opened in, for a set number
+wide open — the brakes are brakes, not security." Invite links add access
+control. A link grants access to the **browser** it is opened in, for a set number
 of uses, and keeps it for a year.
 
 A cookie rather than an IP address, because an address is shared by everyone
@@ -533,7 +535,7 @@ whoever is reading a printed code at that moment, so it is a separate act
 rather than a side effect of shipping the feature.
 
 **And a use is spent only on POST, never on GET or HEAD.** That is not how it
-was written first. I found it by spending one use with a single `HEAD` request
+was written first. We found it by spending one use with a single `HEAD` request
 while testing: mail clients and chat applications fetch links to build
 previews, so a five-use link that redeemed on GET could be empty before the
 person it was sent to ever clicked. Opening the link now shows a page with a
@@ -591,7 +593,7 @@ right order.
 serving a document whenever it beat sending *no* dictionary — even when an
 already-published profile did better. A dictionary that had memorised one
 document and marginally beat no-dictionary on twenty-nine others therefore
-looked broad. It must beat every published profile, which is the only
+looked broad. A candidate must now beat every published profile, which is the only
 comparison that means anything when the question is whether to publish
 something new.
 
@@ -614,7 +616,7 @@ everything" would pass — a genuinely broad candidate is **accepted**.
 
 ## A pass over the code itself, 3 December
 
-The measurements above were about the format. This one was about the source:
+The measurements above were about the format. This pass was about the source:
 every comment in `server/`, `python/`, `cpp/`, `public/`, `scripts/` and `bin/`
 was read for two things — language, and whether it is still true.
 
@@ -734,8 +736,8 @@ The label with its colon is six characters. Across every example document
 label is free and stays. In no case was it the difference between fitting and
 not fitting; six characters do not rescue a document that is too big.
 
-A bare code is recognised by its key existing, which a reader has to fetch
-anyway. The server, Python and C++ all read both forms; the response says
+A bare code is recognised because its key record exists, and a reader has to
+fetch that record anyway. The server, Python and C++ all read both forms; the response says
 which was written and why, and the page shows it on the receipt. `encrypt.marker`
 set to `true` or `false` overrides the rule in either direction.
 
@@ -813,7 +815,7 @@ the data it was fitted to is not a result.
 | | |
 |---|---|
 | [`paper/hzqr-paper.md`](/paper) | the argued version, with threats to validity |
-| [`research/`](https://github.com/hugowikstrom/hzqr/blob/master/research/) | E01–E17, each stating what it does *not* show |
+| [`research/`](https://github.com/hugowikstrom/hzqr/blob/master/research/) | E01–E21, each stating what it does *not* show |
 | [`catalog/`](https://github.com/hugowikstrom/hzqr/blob/master/catalog/) | 81 dictionaries, 2.53 MB, and how they were chosen |
 | [`catalog/v2/`](https://github.com/hugowikstrom/hzqr/blob/master/catalog/v2/) | the same dictionaries, content-addressed, 51 profiles |
 | [`python/structure.py`](https://github.com/hugowikstrom/hzqr/blob/master/python/structure.py) | the transform registry and its conformance oracle |
