@@ -260,29 +260,45 @@ function kryptoAv() { return $("krypto-suite").value === "off"; }
 function ritaKrypto() {
   const suite = $("krypto-suite").value;
   const av = suite === "off";
-  $("krypto-kod-ruta").hidden = av;
-  $("krypto-generera").hidden = av;
+  $("krypto-kod-rad").hidden = av;
   $("krypto-engangs-ruta").hidden = suite !== "P";
+  // A password mode with an empty field gets a generated password at once.
+  // Sixty-four random bits are better than anything typed, and the field
+  // stays editable for whoever has been issued one already.
+  if (!av && !$("krypto-kod").value.trim()) $("krypto-kod").value = nyKod();
   const f = $("krypto-varning");
-  if (av) {
-    f.hidden = true;
-  } else {
-    const forklaring = t("crypt.explain" + suite);
+  f.hidden = av;
+  if (!av) f.textContent = t("crypt.explain" + suite);
+  const n = $("krypto-kodnot");
+  n.hidden = av;
+  if (!av) {
     const kod = $("krypto-kod").value.trim();
-    f.textContent = kod
-      ? `${forklaring} ${t("crypt.noteCode")}`
-      : `${forklaring} ${t("crypt.needCode")}`;
-    f.className = kod ? "not" : "fel";
-    f.hidden = false;
+    n.textContent = t(kod ? "crypt.noteCode" : "crypt.needCode");
+    n.className = kod ? "not" : "fel";
   }
 }
 
-$("krypto-suite").addEventListener("change", ritaKrypto);
-$("krypto-kod").addEventListener("input", ritaKrypto);
+let senasteSuite = "off";
+$("krypto-suite").addEventListener("change", () => {
+  // "Readable once" is why anyone picks the one-time mode, so it starts ticked.
+  if ($("krypto-suite").value === "P" && senasteSuite !== "P")
+    $("krypto-engangs").checked = true;
+  senasteSuite = $("krypto-suite").value;
+  ritaKrypto();
+});
+$("krypto-kod").addEventListener("input", () => {
+  const n = $("krypto-kodnot");
+  const kod = $("krypto-kod").value.trim();
+  n.textContent = t(kod ? "crypt.noteCode" : "crypt.needCode");
+  n.className = kod ? "not" : "fel";
+});
 $("krypto-generera").addEventListener("click", () => {
   $("krypto-kod").value = nyKod();
   ritaKrypto();
 });
+$("krypto-kopiera").addEventListener("click", () =>
+  navigator.clipboard.writeText($("krypto-kod").value.trim()));
+document.addEventListener("i18n", ritaKrypto);
 
 /** A profile that requires encryption sets the reglage and takes it away.
  *
@@ -304,7 +320,6 @@ function tillampaProfilKrav(profilId) {
   sel.disabled = true;
   ruta.textContent = t("crypt.forced");
   ruta.hidden = false;
-  $("krypto-ruta").open = true;
   ritaKrypto();
 }
 
@@ -341,7 +356,6 @@ $("koda-knapp").addEventListener("click", async () => {
     // field that is missing rather than showing a red box the user has to
     // interpret.
     if (e.data?.needsEncryption || e.data?.needsCode) {
-      $("krypto-ruta").open = true;
       if (e.data.needsEncryption) {
         $("krypto-suite").value = e.data.suite ?? "L";
         tillampaProfilKrav(valt.profile);
@@ -381,9 +395,22 @@ $("koda-knapp").addEventListener("click", async () => {
     $("qr-saknas").textContent = t("enc.tooLarge");
     $("qr-saknas").hidden = false;
   }
-  // The key receipt. The password is never shown back -- the browser has what
-  // was typed, and repeating it adds a copy on screen for no gain.
-  if (r.keyId) {
+  // The receipt. The password is shown once more, from the field and not from
+  // the server (which never returns it): the moment the code exists is the
+  // moment to write the password down, and there is no second chance.
+  const anvandKod = kryptoAv() ? "" : $("krypto-kod").value.trim();
+  $("krypto-kvitto-kod").textContent = anvandKod;
+  $("krypto-kvitto-kodrad").hidden = !anvandKod;
+  $("krypto-kvitto-kopiera").onclick = () => navigator.clipboard.writeText(anvandKod);
+  if (r.suite === "F" && !r.keyId) {
+    // Suite F: no key record, so nothing to revoke and no id to show.
+    $("krypto-kvitto").textContent = t("crypt.receiptFree");
+    $("krypto-kvitto-varning").textContent = t("crypt.noteCode");
+    $("krypto-aterkalla").hidden = true;
+    $("krypto-aterkallat").hidden = true;
+    $("krypto-resultat").hidden = false;
+  } else if (r.keyId) {
+    $("krypto-aterkalla").hidden = false;
     $("krypto-kvitto").textContent = t("crypt.receipt", r.keyId, r.suite);
     $("krypto-kvitto-varning").textContent =
       t("crypt.noteCode") + (r.oneTime ? " " + t("crypt.receiptOneTime") : "") +
@@ -444,6 +471,11 @@ async function avkoda(payload, code = null, sparad = false) {
       $("avkoda-kod-ruta").hidden = false;
       $("avkoda-kod-knapp").onclick = () =>
         avkoda(payload, $("avkoda-kod").value.trim() || null);
+      return visaFel("avkoda-error", t("scan.wrongCode"));
+    }
+    if (e.data?.keyMissing) {
+      $("avkoda-kod-ruta").hidden = true;
+      return visaFel("avkoda-error", t("crypt.noKey", e.data.keyId));
     }
     return visaFel("avkoda-error", e);
   }

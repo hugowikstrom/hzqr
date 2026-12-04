@@ -260,7 +260,8 @@ async function traff(text, code = null, sparad = false) {
         fragaKod(text, r);
         return;
       }
-      throw new Error(r.error || `HTTP ${svar.status}`);
+      throw new Error(r.keyMissing ? t("crypt.noKey", r.keyId)
+                                   : r.error || `HTTP ${svar.status}`);
     }
   } catch (e) {
     status("");

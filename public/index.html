@@ -10,7 +10,8 @@
 <header>
   <h1><span class="hz">hz</span>QR</h1>
   <p class="under"><span data-i18n="head.tagline"></span>
-  <span data-i18n="head.new"></span> <a href="/demo" data-i18n="head.demo"></a>.
+  <span data-i18n="head.new"></span> <a href="/demo" data-i18n="head.demo"></a>
+  <span data-i18n="head.or"></span> <a href="/demo#filmer" data-i18n="head.films"></a>.
   <span data-i18n="head.phone"></span> <a href="/scan" data-i18n="head.scanner"></a>.
   <span data-i18n="head.source"></span>
   <a href="https://github.com/hugowikstrom/hzqr">github.com/hugowikstrom/hzqr</a>.</p>
@@ -73,15 +74,15 @@
           <option value="link" data-i18n="enc.fragment"></option>
         </select>
       </label>
-      <button id="koda-knapp" class="primar" data-i18n="enc.createBtn"></button>
     </div>
 
     <!-- Encryption is NOT a profile setting. A profile may ask for it (and
-         then krypto-tvang below says so and the reglage is locked), but the
-         matrix and the password belong to the single code, never to the
-         shared, published profile. -->
-    <details id="krypto-ruta">
-      <summary data-i18n="crypt.summary"></summary>
+         then krypto-tvang below says so and the choice is locked), but the
+         password belongs to the single code, never to the shared, published
+         profile. The panel is always open: it used to be a collapsed
+         <details>, and nobody found it. -->
+    <div id="krypto-ruta">
+      <h3 data-i18n="crypt.summary"></h3>
       <p class="not" data-i18n="crypt.help"></p>
       <p id="krypto-tvang" class="not" hidden></p>
       <div class="rad">
@@ -94,19 +95,25 @@
             <option value="P" data-i18n="crypt.suiteP"></option>
           </select>
         </label>
-        <label id="krypto-kod-ruta" hidden><span data-i18n="crypt.code"></span>
+      </div>
+      <p id="krypto-varning" class="not" hidden></p>
+      <div class="rad" id="krypto-kod-rad" hidden>
+        <label id="krypto-kod-ruta"><span data-i18n="crypt.code"></span>
           <input id="krypto-kod" type="text" autocomplete="off" spellcheck="false"
             inputmode="text" data-i18n-ph="crypt.codePlaceholder">
         </label>
-        <button id="krypto-generera" class="knappa" hidden
-          data-i18n="crypt.generate"></button>
-        <label id="krypto-engangs-ruta" hidden class="kryss">
-          <input id="krypto-engangs" type="checkbox">
-          <span data-i18n="crypt.oneTime"></span>
-        </label>
+        <button id="krypto-generera" class="knappa" data-i18n="crypt.generate"></button>
+        <button id="krypto-kopiera" class="knappa" data-i18n="crypt.copy"></button>
       </div>
-      <p id="krypto-varning" class="not" hidden></p>
-    </details>
+      <label id="krypto-engangs-ruta" hidden class="kryss">
+        <input id="krypto-engangs" type="checkbox">
+        <span data-i18n="crypt.oneTime"></span>
+      </label>
+      <p id="krypto-kodnot" class="not" hidden></p>
+    </div>
+    <div class="rad">
+      <button id="koda-knapp" class="primar" data-i18n="enc.createBtn"></button>
+    </div>
   </div>
 
   <div id="resultat" hidden>
@@ -128,6 +135,10 @@
     <div id="krypto-resultat" class="krypto-kvitto" hidden>
       <h2 data-i18n="crypt.resultHead"></h2>
       <p id="krypto-kvitto"></p>
+      <p id="krypto-kvitto-kodrad" hidden><span data-i18n="crypt.code"></span>:
+        <code id="krypto-kvitto-kod"></code>
+        <button id="krypto-kvitto-kopiera" class="knappa liten"
+          data-i18n="crypt.copy"></button></p>
       <p class="not" id="krypto-kvitto-varning"></p>
       <div class="rad">
         <button id="krypto-aterkalla" class="knappa farlig"

@@ -46,6 +46,8 @@ echo "== the paper as a standalone print page"
 python3 scripts/paper-to-html.py paper/hzqr-paper.md paper/hzqr-paper.html
 
 echo
-echo "built. The PDF is a separate step and needs headless Chrome:"
+echo "built. The films on /demo are a separate step (headless Chrome + ffmpeg):"
+echo "  node scripts/make-films.mjs"
+echo "The PDF is a separate step too:"
 echo "  chromium --headless --print-to-pdf=paper/hzqr-paper.pdf \\"
 echo "           --no-pdf-header-footer paper/hzqr-paper.html"

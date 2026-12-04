@@ -8,83 +8,85 @@
 </head>
 <body>
 <header>
-  <h1><span class="hz">hz</span>QR <span class="demo-tag">demo</span></h1>
-  <p class="under">35 kilobytes of JSON in — one scannable QR code out. Everything
-  below runs live against the server; nothing is pre-recorded.</p>
+  <h1><span class="hz">hz</span>QR <span class="demo-tag" data-i18n="tag.demo"></span></h1>
+  <p class="under" data-i18n="demo.tagline"></p>
 </header>
 
 <div class="rad">
-  <button id="kor-knapp" class="primar">Run the demo</button>
-  <a class="knappa" href="/">Open the tool</a>
-  <a class="knappa" href="/about">Read the write-up</a>
+  <button id="kor-knapp" class="primar" data-i18n="demo.run"></button>
+  <a class="knappa" href="/" data-i18n="demo.tool"></a>
+  <a class="knappa" href="/about" data-i18n="head.about"></a>
+  <a class="knappa" href="#filmer" data-i18n="film.head"></a>
 </div>
 <div id="demo-error" class="fel" hidden></div>
 
 <main id="steg-lista">
 
 <section class="steg" id="steg-1" hidden>
-  <h2><span class="stegnr">1</span> The data</h2>
-  <p class="berattelse">The starting point: a JSON order list of
-  <strong id="s1-byte"></strong> — roughly ten times more than a QR code can hold
-  (~3 KB at best). This is what it looks like:</p>
+  <h2><span class="stegnr">1</span> <span data-i18n="demo.h1"></span></h2>
+  <p class="berattelse"><span data-i18n="demo.p1a"></span>
+  <strong id="s1-byte"></strong><span data-i18n="demo.p1b"></span></p>
   <pre id="s1-utdrag"></pre>
 </section>
 
 <section class="steg" id="steg-2" hidden>
-  <h2><span class="stegnr">2</span> The analysis</h2>
-  <p class="berattelse">The server profiles the data statistically, then pressure-tests
-  every distribution option for real — each payload is actually built and the QR
-  encoder is actually asked:</p>
+  <h2><span class="stegnr">2</span> <span data-i18n="demo.h2"></span></h2>
+  <p class="berattelse" data-i18n="demo.p2"></p>
   <p id="s2-metrics" class="not"></p>
   <table id="s2-tabell">
-    <thead><tr><th>Option</th><th>Payload</th><th>Fits in one QR?</th></tr></thead>
+    <thead><tr><th data-i18n="demo.colOption"></th><th data-i18n="demo.colPayload"></th>
+      <th data-i18n="demo.colFits"></th></tr></thead>
     <tbody></tbody>
   </table>
   <p class="berattelse" id="s2-slutsats"></p>
 </section>
 
 <section class="steg" id="steg-3" hidden>
-  <h2><span class="stegnr">3</span> The QR code</h2>
+  <h2><span class="stegnr">3</span> <span data-i18n="demo.h3"></span></h2>
   <p class="berattelse" id="s3-berattelse"></p>
   <div class="demo-kedja" id="s3-kedja"></div>
   <img id="s3-qr" alt="QR code carrying the whole order list">
-  <p class="not" id="s3-not">Scan it with your phone — open the
-  <a href="/scan">mobile scanner</a> and point the camera at the screen, or paste
-  what any scanner gives you into the <a href="/d">decoder page</a>. Or let the
-  demo do it itself:</p>
+  <p class="not" id="s3-not"><span data-i18n="demo.p3a"></span>
+  <a href="/scan" data-i18n="demo.p3link"></a>
+  <span data-i18n="demo.p3b"></span></p>
 </section>
 
 <section class="steg" id="steg-4" hidden>
-  <h2><span class="stegnr">4</span> Back to JSON</h2>
-  <p class="berattelse">The payload from the QR code goes to the decoder, which reads
-  the type header, fetches the profile's dictionary and schema from the server, and
-  unpacks:</p>
+  <h2><span class="stegnr">4</span> <span data-i18n="demo.h4"></span></h2>
+  <p class="berattelse" data-i18n="demo.p4"></p>
   <p id="s4-resultat"></p>
   <pre id="s4-utdrag"></pre>
 </section>
 
 <section class="steg" id="steg-5" hidden>
-  <h2><span class="stegnr">5</span> That's the demo</h2>
-  <p class="berattelse">The recipe: keys and known values are never transmitted
-  (schema encoding), the rest is brotli-compressed against a dictionary built from
-  sample files, then packed as Base45 into the QR code's alphanumeric mode — the
-  same core idea as the EU covid certificate, packed considerably harder.
-  Dictionaries are versioned and immutable, so codes printed today keep decoding
-  forever even as the dictionary grows. There is also a standalone
-  <a href="https://github.com/hugowikstrom/hzqr">C++ encoder/decoder</a> that
-  downloads a profile's configuration and dictionaries and works offline.
-  Try your own data in the <a href="/">tool</a>: paste, hit Analyze, pick a type.</p>
-  <div class="rad"><button id="igen-knapp" class="knappa">Run again</button></div>
+  <h2><span class="stegnr">5</span> <span data-i18n="demo.h5"></span></h2>
+  <p class="berattelse" data-i18n="demo.p5"></p>
+  <div class="rad"><button id="igen-knapp" class="knappa" data-i18n="demo.again"></button></div>
 </section>
 
 </main>
 
+<!-- The films are recorded by scripts/make-films.mjs from the running site,
+     once per language. demo.js points each player at the chosen language. -->
+<section id="filmer">
+  <h2 data-i18n="film.head"></h2>
+  <p class="not" data-i18n="film.intro"></p>
+  <div class="filmrad">
+    <figure class="film"><video controls preload="none" playsinline muted data-film="pack"></video>
+      <figcaption><strong data-i18n="film.pack"></strong><br><span data-i18n="film.packText"></span></figcaption></figure>
+    <figure class="film"><video controls preload="none" playsinline muted data-film="lock"></video>
+      <figcaption><strong data-i18n="film.lock"></strong><br><span data-i18n="film.lockText"></span></figcaption></figure>
+    <figure class="film smal"><video controls preload="none" playsinline muted data-film="scan"></video>
+      <figcaption><strong data-i18n="film.scan"></strong><br><span data-i18n="film.scanText"></span></figcaption></figure>
+  </div>
+</section>
+
 <footer>
-  <p>Demo data: a synthetic order list, 49 orders. The profile was built from 24
-  sibling files in the same format. Source:
+  <p><span data-i18n="demo.foot"></span>
   <a href="https://github.com/hugowikstrom/hzqr">github.com/hugowikstrom/hzqr</a>.</p>
 </footer>
 
+<script src="i18n.js"></script>
 <script src="demo.js"></script>
 </body>
 </html>

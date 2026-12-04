@@ -2,7 +2,7 @@
 
 const $ = (id) => document.getElementById(id);
 const paus = (ms) => new Promise((r) => setTimeout(r, ms));
-const fmtB = (n) => n.toLocaleString("en-GB") + " bytes";
+const fmtB = (n) => n.toLocaleString(locale()) + " " + t("unit.bytes");
 
 async function api(vag, kropp) {
   const svar = await fetch(vag, {
@@ -10,7 +10,7 @@ async function api(vag, kropp) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(kropp),
   });
-  const data = await svar.json().catch(() => ({ error: "Unreadable response" }));
+  const data = await svar.json().catch(() => ({ error: t("err.unreadable") }));
   if (!svar.ok) throw new Error(data.error || `HTTP ${svar.status}`);
   return data;
 }
@@ -36,42 +36,31 @@ async function korDemo() {
     const js = await (await fetch("/exempel-35kb.json")).text();
     $("s1-byte").textContent = fmtB(js.length);
     $("s1-utdrag").textContent =
-      js.split("\n").slice(0, 22).join("\n") + "\n  … and 49 more orders.";
+      js.split("\n").slice(0, 22).join("\n") + "\n" + t("demo.more");
     await visaSteg(1);
     await paus(1400);
 
     // --------------------------------------------------- step 2: analysis
     const analys = await api("/api/analyze", { json: js });
     const m = analys.metrics;
-    $("s2-metrics").textContent =
-      `${m.uniqueKeys} unique keys repeat ${m.keyOccurrences} times and make ` +
-      `up ~${m.keyShare} % of the data. ${m.enumerable.length} fields are ` +
-      `enumerable (e.g. ${m.enumerable[0]?.field ?? "status"}). That redundancy ` +
-      `is what can be conjured away.`;
+    $("s2-metrics").textContent = t("demo.metrics", m.uniqueKeys, m.keyOccurrences,
+      m.keyShare, m.enumerable.length, m.enumerable[0]?.field ?? "status");
     const kropp = $("s2-tabell").querySelector("tbody");
     kropp.innerHTML = "";
     for (const a of analys.options) {
       const rad = document.createElement("tr");
       rad.innerHTML =
-        `<td>${a.label}${a.recommended ? ' <span class="rek">Recommended</span>' : ""}</td>` +
-        `<td>${a.payloadChars ? a.payloadChars.toLocaleString("en-GB") + " chars" : "—"}</td>` +
-        `<td class="${a.fits ? "ok" : "nej"}">${a.fits ? `✓ version ${a.versionL}/L` : "✗ too large"}</td>`;
+        `<td>${a.label}${a.recommended ? ` <span class="rek">${t("enc.recommended")}</span>` : ""}</td>` +
+        `<td>${a.payloadChars ? a.payloadChars.toLocaleString(locale()) + " " + t("unit.chars") : "—"}</td>` +
+        `<td class="${a.fits ? "ok" : "nej"}">${a.fits ? `✓ version ${a.versionL}/L` : t("msg.tooLargeShort")}</td>`;
       kropp.appendChild(rad);
       if (a.recommended) rad.classList.add("vald-rad");
     }
     const rek = analys.options.find((x) => x.recommended);
     const packadB = analys.options.find((x) => x.type === "packed" && x.codec === "B");
     $("s2-slutsats").textContent =
-      rek.type === "profile"
-        ? (packadB?.fits
-            ? `Plain compression squeaks in — but the profile wins big: its ` +
-              `dictionary and schema were built from files in the same format, so ` +
-              `the QR code only has to carry what is unique to this particular ` +
-              `list. Smaller code, more margin.`
-            : `Compressed raw, the list is still too large — but the profile wins: ` +
-              `its dictionary and schema were built from files in the same format, ` +
-              `so the QR code only has to carry what is unique to this list.`)
-        : `The recommendation is ${rek.label}.`;
+      rek.type === "profile" ? t(packadB?.fits ? "demo.winA" : "demo.winB")
+                             : t("demo.winOther", rek.label);
     await visaSteg(2);
     await paus(2200);
 
@@ -81,16 +70,13 @@ async function korDemo() {
       codec: rek.codec || "B", profile: rek.profile || null,
     });
     const s = enc.sizes;
-    $("s3-berattelse").textContent =
-      rek.type === "profile"
-        ? `The encoding: minify, schema-encode (the keys vanish), compress with ` +
-          `brotli against the profile's dictionary (version ` +
-          `${enc.dictVersion || 1}), Base45-encode. Left of ${fmtB(s.original)}:`
-        : `The encoding: minify, compress, Base45-encode. Left of ${fmtB(s.original)}:`;
+    $("s3-berattelse").textContent = rek.type === "profile"
+      ? t("demo.encProfile", enc.dictVersion || 1, fmtB(s.original))
+      : t("demo.encPlain", fmtB(s.original));
     const kedja = [
-      ["Original", s.original],
-      ["Minified", s.minified],
-      ["Compressed", s.compressed],
+      [t("enc.original"), s.original],
+      [t("enc.minified"), s.minified],
+      [t("enc.compressed"), s.compressed],
     ].filter(([, v]) => v !== null);
     $("s3-kedja").innerHTML = kedja
       .map(([namn, v], i) =>
@@ -110,10 +96,11 @@ async function korDemo() {
     const ut = dec.json ?? dec.text;
     const identisk = JSON.stringify(JSON.parse(ut)) === JSON.stringify(JSON.parse(js));
     $("s4-resultat").innerHTML = identisk
-      ? `<span class="ok">✓ Bit-for-bit identical</span> — all ${JSON.parse(js).records.length} ` +
-        `orders back, decoded as <em>${dec.profileName ? `profile ${dec.profileName}` : dec.type}</em>` +
-        (dec.dictVersion ? ` with dictionary v${dec.dictVersion}` : "") + `.`
-      : `<span class="nej">✗ Differs — this should never happen.</span>`;
+      ? `<span class="ok">${t("demo.same")}</span>. ` +
+        t("demo.sameRest", JSON.parse(js).records.length,
+          `<em>${dec.profileName ? t("demo.asProfile", dec.profileName) : dec.type}</em>`,
+          dec.dictVersion ? t("demo.withDict", dec.dictVersion) : "")
+      : `<span class="nej">${t("demo.differs")}</span>`;
     $("s4-utdrag").textContent = ut.split("\n").slice(0, 14).join("\n") + "\n…";
     await visaSteg(4);
     await paus(1600);
@@ -132,3 +119,15 @@ $("igen-knapp").addEventListener("click", () => {
   window.scrollTo({ top: 0, behavior: "smooth" });
   korDemo();
 });
+
+// The films exist once per language; the player follows the language choice.
+function riktaFilmer() {
+  for (const v of document.querySelectorAll("video[data-film]")) {
+    const bas = `/film-${v.dataset.film}.${sprakKod()}`;
+    if (v.dataset.bas === bas) continue;
+    v.dataset.bas = bas;
+    v.poster = bas + ".jpg";
+    v.src = bas + ".mp4";
+  }
+}
+document.addEventListener("i18n", riktaFilmer);

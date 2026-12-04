@@ -206,22 +206,25 @@ body.dokument { max-width: 44rem; padding: 1.6rem 1.2rem 3rem; }
 }
 
 /* ------------------------------------------------------ the encryption panel */
-/* Encryption deliberately lives in its own box below the type choice, because
-   it does not belong to the profile: the profile is public and shared, the
-   password is yours and belongs to that one code. The box is closed by
-   default — most codes should not be encrypted, and a pre-ticked box that
-   locks a document behind a password nobody wrote down is worse than no box. */
+/* Encryption lives in its own box below the type choice, because it does not
+   belong to the profile: the profile is public and shared, the password is
+   yours and belongs to that one code. The box is always visible and starts at
+   "no password" — most codes should not be locked, and nothing is locked
+   until someone chooses it. */
 #krypto-ruta { border: 1px solid var(--ram); border-radius: 10px;
                padding: .7rem .9rem; margin-top: 1.2rem; }
-#krypto-ruta summary { color: var(--hz); }
+#krypto-ruta h3 { color: var(--hz); margin: .1rem 0 .3rem; }
+#krypto-ruta select { max-width: 100%; }
+#krypto-kod { font-family: ui-monospace, monospace; letter-spacing: .06em; }
 #krypto-ruta input[type="text"] { display: block; margin-top: .3rem; }
 #krypto-tvang { color: var(--hz); font-weight: 600; }
 .rad label.kryss { display: flex; align-items: center; gap: .4rem;
                    font-weight: 400; }
 .rad label.kryss input { margin: 0; }
 
-/* The receipt: the key id is the only thing printed on the paper, and the
-   password is never shown back. The border warns rather than decorates — the
+/* The receipt: the key id is the only thing printed on the paper. The
+   password is shown here once more, from the browser's own field, because
+   this is the moment to write it down. The border warns rather than decorates — the
    text says a forgotten password is a lost document, and that is true. */
 .krypto-kvitto { border: 1px solid var(--hz); border-radius: 10px;
                  padding: .2rem .9rem .9rem; margin-top: 1.4rem; }
@@ -231,3 +234,16 @@ body.dokument { max-width: 44rem; padding: 1.6rem 1.2rem 3rem; }
 #kod-ruta { border: 1px solid var(--hz); border-radius: 10px;
             padding: .8rem .9rem; margin-top: 1rem; }
 #kod-ruta input { width: 100%; }
+
+#krypto-kvitto-kod { font-size: 1.15rem; letter-spacing: .08em; padding: .15rem .4rem;
+                     border: 1px dashed var(--hz); border-radius: 6px; }
+.knappa.liten { padding: .15rem .6rem; font-size: .85rem; margin-left: .4rem; }
+
+/* ------------------------------------------------------------------ films */
+#filmer { margin-top: 2.5rem; }
+.filmrad { display: flex; flex-wrap: wrap; gap: 1.2rem; align-items: flex-start; }
+.film { margin: 0; flex: 1 1 320px; max-width: 560px; }
+.film.smal { flex: 0 1 240px; }
+.film video { width: 100%; height: auto; display: block; background: #000;
+              border: 1px solid var(--ram); border-radius: 10px; }
+.film figcaption { margin-top: .4rem; font-size: .92rem; }

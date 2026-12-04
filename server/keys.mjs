@@ -190,7 +190,9 @@ export function readKeyRecord(id) {
   if (!KEY_ID.test(id)) throw new HttpError(400, `Invalid key id: ${id}`);
   let record;
   try { record = JSON.parse(fs.readFileSync(recordPath(id), "utf8")); }
-  catch { throw new HttpError(404, `No key ${id}`); }
+  // keyMissing lets a client say this in its own language: a revoked key is
+  // an expected outcome, not a fault, and deserves a sentence, not "No key".
+  catch { throw new HttpError(404, `No key ${id}`, { keyMissing: true, keyId: id }); }
   return record;
 }
 

@@ -935,7 +935,8 @@ const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; cha
                ".webmanifest": "application/manifest+json", ".json": "application/json; charset=utf-8",
                // about.md is served as-is too: it is the page's source, and
                // readable without a browser.
-               ".md": "text/markdown; charset=utf-8" };
+               ".md": "text/markdown; charset=utf-8",
+               ".mp4": "video/mp4", ".jpg": "image/jpeg" };
 
 const server = http.createServer(async (req, res) => {
   res.setHeader("X-Content-Type-Options", "nosniff");
@@ -1156,7 +1157,25 @@ const server = http.createServer(async (req, res) => {
       if (!/^\/[a-z0-9._-]+$/i.test(fil)) { res.writeHead(404); return res.end("not found"); }
       try {
         const data = readFileSync(path.join(PUBLIC_DIR, fil));
-        res.writeHead(200, { "Content-Type": MIME[path.extname(fil)] ?? "application/octet-stream" });
+        const typ = MIME[path.extname(fil)] ?? "application/octet-stream";
+        // Byte ranges, for the films: Safari will not play a video from a
+        // server that cannot answer a range request, and a player that seeks
+        // should not have to fetch the whole file again.
+        const omf = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range ?? "");
+        if (omf && (omf[1] || omf[2])) {
+          const start = omf[1] ? Number(omf[1]) : Math.max(0, data.length - Number(omf[2]));
+          const slut = omf[1] && omf[2] ? Math.min(Number(omf[2]), data.length - 1) : data.length - 1;
+          if (start > slut || start >= data.length) {
+            res.writeHead(416, { "Content-Range": `bytes */${data.length}` });
+            return res.end();
+          }
+          res.writeHead(206, { "Content-Type": typ, "Accept-Ranges": "bytes",
+            "Content-Range": `bytes ${start}-${slut}/${data.length}`,
+            "Content-Length": slut - start + 1 });
+          return res.end(req.method === "HEAD" ? undefined : data.subarray(start, slut + 1));
+        }
+        res.writeHead(200, { "Content-Type": typ, "Accept-Ranges": "bytes",
+                             "Content-Length": data.length });
         return res.end(req.method === "HEAD" ? undefined : data);
       } catch {
         res.writeHead(404); return res.end("not found");

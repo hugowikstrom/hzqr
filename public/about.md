@@ -2,32 +2,33 @@
 
 **Get far more into a QR code than it should hold.**
 
-The largest QR code there is holds 2,953 bytes. That is not much. A restaurant
-menu, a train ticket with two legs, a month of hourly temperature readings —
-all of them blow past it the moment you write them as JSON.
+The largest QR code holds 2,953 bytes. That is not much. A restaurant menu, a
+train ticket with two legs or a month of hourly temperature readings is larger
+than that as soon as it is written as JSON.
 
-hzQR gets an order of magnitude more through, by giving up the assumption
-that a code must stand alone. If the reader already knows what *kind* of
-thing it is about to read, the code only has to carry what is unique to this
-particular one.
+hzQR gets about ten times more through. It does so by giving up the assumption
+that a code must stand alone. If the reader already knows what *kind* of thing
+it is about to read, the code only has to carry what is unique to this one.
+
+Three short films show it in use: [watch the films](/demo#filmer).
 
 ---
 
 ## The idea in one paragraph
 
-Two documents of the same kind — two menus, two invoices, two prescriptions —
-share almost everything. The same keys, the same boilerplate, the same
-vocabulary, the same shape. Only the values differ. So: agree on the shape
-once, in advance, and the code carries the difference. That agreement is a
-**profile**, and it comes in two layers that do quite different jobs.
+Two documents of the same kind share almost everything. Two menus, two
+invoices or two prescriptions have the same keys, the same boilerplate, the
+same vocabulary and the same shape. Only the values differ. So the two ends
+agree on the shape once, in advance, and the code carries the difference. That
+agreement is a **profile**. It has two layers, and they do different jobs.
 
 ---
 
 ## Layer one: the schema
 
-The schema is a shared description of the document's shape. Because both ends
-have it, **the keys are never transmitted at all**, and values that come from
-a known set are sent as a number instead of a word.
+The schema is a shared description of the document's shape. Both ends have
+it, so **the keys are never transmitted**. Values that come from a known set
+are sent as a number instead of a word.
 
 Here is a real Swedish receipt, before and after:
 
@@ -43,7 +44,7 @@ What the schema did to it:
  30004902, "Kassa 4", [[25,1240],[12,3108]], 0, [[1,"Arla Mellanmjölk…
 ```
 
-Every key is gone — position carries that meaning now. `"KV-409188"` became
+Every key is gone. Position carries that meaning now. `"KV-409188"` became
 `409188`, because the schema knows the receipt number always looks like
 `KV-{n}`. The `type` field became `0`, an index into a table of known values.
 The timestamp became `30004902`, minutes since the epoch. The amounts became
@@ -53,28 +54,28 @@ Field types are `const`, `int`, `number`, `string`, `bool`, `enum`,
 `datetimeMin`, `decimal2`, `pattern`, `object` and `array`.
 
 **The schema is a contract, not a filter.** If a document has a key the schema
-does not describe, or lacks one it does, encoding is refused. That sounds
-unhelpful until you see the alternative: an earlier version quietly dropped
-unknown keys, so a 41 kB ticket list "compressed" to 16 bytes and decoded into
-something else entirely. A schema that does not describe your document belongs
-to a different profile.
+does not describe, or lacks one the schema requires, encoding is refused. The
+alternative is worse. An earlier version dropped unknown keys without saying
+so. A 41 kB ticket list then "compressed" to 16 bytes and decoded into a
+different document. A schema that does not describe your document belongs to
+a different profile.
 
 ---
 
 ## Layer two: the dictionary
 
 Compression works by finding repetition. A single small document has almost
-none — that is why a 1 kB JSON file barely compresses. But across a hundred
-documents of the same kind, the repetition is enormous, and it is all in the
-wrong place: in the *other* documents, which the decoder never sees.
+none, which is why a 1 kB JSON file barely compresses. Across a hundred
+documents of the same kind there is a great deal of repetition. But it sits in
+the *other* documents, and the decoder never sees those.
 
-A **shared dictionary** fixes that. Both brotli and zstd can be handed a block
-of bytes before compression starts, and treat it as if it were text that came
-just before the real input. Anything in that block can be referenced instead
-of spelled out.
+A **shared dictionary** fixes that. Both brotli and zstd accept a block of
+bytes before compression starts. They treat it as text that came just before
+the real input. Anything in that block can be referenced instead of spelled
+out.
 
-So a dictionary here is not a word list. It is **literally a few example
-documents, concatenated**. Here is how one actually begins:
+So a dictionary here is not a word list. It is **a few example documents,
+concatenated**. This is how one of them begins:
 
 ```
 {"venue":"Luleå lunch","menu":"lunch","validFrom":"2026-02-21",
@@ -83,26 +84,27 @@ documents, concatenated**. Here is how one actually begins:
 ```
 
 When a new menu is compressed against that, `"currency":"SEK","address":` is
-not written out — it becomes a short back-reference. So does `"Ärtsoppa"`, and
-every other phrase the examples happened to contain.
+not written out. It becomes a short back-reference. So does `"Ärtsoppa"`, and
+so does every other phrase the examples contain.
 
 ### How a dictionary is built
 
-1. **Collect samples** of one kind of document — five is enough to start.
-2. **Schema-encode them** first, so the dictionary learns the compact form
-   the encoder will actually produce, not the verbose JSON.
+1. **Collect samples** of one kind of document. Five is enough to start.
+2. **Schema-encode them** first. The dictionary then learns the compact form
+   the encoder produces, not the verbose JSON.
 3. **Concatenate** and keep the last 32 kB.
-4. **Measure honestly** on a sample that was held out of the dictionary.
+4. **Measure** on a sample that was held out of the dictionary.
 
-That last step matters more than it sounds. Measuring a document against a
-dictionary that contains that document is meaningless — the compressor simply
-points at it. Doing so once reported **14 bytes** where the truthful figure
-was **881**.
+The last step matters. Measuring a document against a dictionary that
+contains that document says nothing, because the compressor only has to point
+at it. We made that mistake once. It reported **14 bytes** where the true
+figure was **881**.
 
 ### Why 32 kB
 
-Brotli allows a dictionary up to 110 kB, so the cap is a choice. Sweeping it
-across 100 types, measured on a document no dictionary at any cap had seen:
+Brotli allows a dictionary up to 110 kB, so the cap is a choice. We tried
+four caps across 100 types. Each was measured on a document that no
+dictionary at any cap had seen:
 
 | Dictionary cap | Share of plain |
 |---|---:|
@@ -111,26 +113,25 @@ across 100 types, measured on a document no dictionary at any cap had seen:
 | 16 kB | 54.6 % |
 | 8 kB | 57.6 % |
 
-110 kB and 32 kB come out **identical**, which looks surprising until you
-notice the median dictionary is 8.3 kB. Five samples of one type rarely add up
-to 32 kB in the first place, so for most of the catalogue the cap never binds
-and the two settings produce exactly the same file. 16 kB costs a tenth of a
-point. Only at 8 kB, below the typical dictionary, does truncation start
-throwing away training material that was doing work.
+110 kB and 32 kB come out **identical**. The reason is that the median
+dictionary is 8.3 kB. Five samples of one type rarely add up to 32 kB, so for
+most of the catalogue the cap is never reached and the two settings produce
+the same file. 16 kB costs a tenth of a point. Only at 8 kB, below the typical
+dictionary, does the cap cut away training material that was doing work.
 
-So 32 kB is chosen as the point where the cap is still a genuine ceiling for
-the largest types while costing nothing measurable for the rest.
+So 32 kB is the cap. It still limits the largest types, and it costs nothing
+measurable for the rest.
 
 ### Why dictionaries are versioned and never edited
 
-A brotli raw dictionary is an LZ prefix: back-reference distances are counted
+A brotli raw dictionary is an LZ prefix. Back-reference distances are counted
 from the start of the data. Append one byte to a dictionary and **every
-distance shifts**, which silently breaks every code already printed against
-it.
+distance shifts**. Every code already printed against it then breaks, with no
+error to say why.
 
 So dictionaries are immutable. Extending a profile with new samples builds a
-*new version*; the old one is kept forever. The payload names the version it
-was packed with, and a code printed today will still decode in ten years.
+*new version*, and the old one is kept forever. The payload names the version
+it was packed with, so a code printed today will still decode in ten years.
 
 ---
 
@@ -145,48 +146,47 @@ was packed with, and a code printed today will still decode in ten years.
 | **Encrypted, with a key record** | a key id + encrypted data | the decoder, the key record and **the password** | **nobody without the password** | **the server, every read** |
 | **Link** | a short address | connectivity + the server | the server, and anyone it tells | **the server, every scan** |
 
-The last two columns are the ones people skip, and they answer different
-questions. Three of the five types are self-contained, so the content never
-leaves the code and nobody learns that you read it — **but self-contained
-does not mean private.** Compression is not encryption. Anyone who scans a
-Packed code and runs a decoder reads it in full, and a Profile code needs only
-the profile, which is published.
+Encrypted comes in two forms, so the five types fill six rows. The last two
+columns are easy to skip, and they answer different questions. In the first
+four rows the content never leaves the code and nobody learns that you read it. **But self-contained does not mean
+private.** Compression is not encryption. Anyone who scans a Packed code and
+runs a decoder reads all of it. A Profile code needs only the profile, and
+the profile is published.
 
-The Link type is a pointer, and whoever runs the server has your content in
-plain sight. It buys unlimited size and a tiny code; it costs privacy and
-permanence.
+The Link type is a pointer. Whoever runs the server can read your content. It
+gives unlimited size and a tiny code. It costs privacy and permanence.
 
-### The Encrypted type, and exactly what it does and does not give you
+### The Encrypted type: what it gives you and what it does not
 
-Encryption is now wired, not merely designed, and **the body costs nothing**:
-the cipher is length-preserving, so the Base45 body is character for character
-as long as it would have been in the clear. Only the header changes, and there
-are two forms with opposite trades.
+Encryption is built and running. **The body costs nothing.** The cipher is
+length-preserving, so the Base45 body is exactly as long as it would have been
+in the clear. Only the header changes. There are two forms, and each gives up
+what the other keeps.
 
-**The fetch-free form, `HZ1:F`, needs no server, ever.** The codec, the profile
-and a per-code salt travel in the header, so a reader with the profile and the
-password opens the code offline — with this server gone, for as long as the
-paper lasts. It costs six characters against a packed code and seven against a
-profile code; the body is unchanged.
+**The fetch-free form, `HZ1:F`, never needs a server.** The codec, the profile
+and a per-code salt travel in the header. A reader with the profile and the
+password opens the code offline. That works with this server gone, for as long
+as the paper lasts. The header costs six characters against a packed code and
+seven against a profile code. The body is unchanged.
 
 **The fetched form, `HZ1:E`, hides more and depends on the server.** The key id
-replaces the codec letter and the profile id together, so the header is twelve
-characters where a profile header is thirteen — an encrypted profile code
+replaces both the codec letter and the profile id. The header is twelve
+characters where a profile header is thirteen, so an encrypted profile code is
 **one character shorter** than the readable one. Nothing on the paper says
 what kind of document it is.
 
-**The `HZ1:E` label is kept unless the room is needed.** The label is what
-lets anyone implement a reader: it says what the code is and where the key id
-sits. It is six characters with its colon, and QR capacity moves in steps, so
-for about one code in twelve (8.7 % of 427 measured) those six characters
-cost a whole QR version. Only for those codes does the server leave the label
-out and print the bare key id followed by the body; a reader recognises it by
-the key existing. The price is stated plainly: a bare code tells an unfamiliar
-reader nothing, and once its key is revoked it cannot be told from ordinary
-text. The fetch-free form `HZ1:F` always keeps its header, because it has no
-key record to ask.
+**The `HZ1:E` label is kept unless the room is needed.** The label lets anyone
+implement a reader. It says what the code is and where the key id sits. With
+its colon it is six characters. QR capacity moves in steps, so for about one
+code in twelve (8.7 % of 427 measured) those six characters cost a whole QR
+version. Only for those codes does the server leave the label out. It then
+prints the bare key id followed by the body, and a reader recognises the code
+because the key exists. This has a price. A bare code tells an unfamiliar
+reader nothing. Once its key is revoked, it cannot be told from ordinary text.
+The fetch-free form `HZ1:F` always keeps its header, because it has no key
+record to ask.
 
-One FHIR bundle, measured here, all three forms of the same document:
+One FHIR bundle, measured here, in all three forms:
 
 | | characters |
 |---|--:|
@@ -194,7 +194,7 @@ One FHIR bundle, measured here, all three forms of the same document:
 | the same, encrypted with a key record | **317** |
 | the same, encrypted fetch-free | 325 |
 
-So the two forms answer different questions, and the choice is real:
+The two forms differ like this:
 
 | | `HZ1:F` fetch-free | `HZ1:E` with a key record |
 |---|---|---|
@@ -204,37 +204,37 @@ So the two forms answer different questions, and the choice is real:
 | can be revoked | no | **yes** |
 | header cost | +6 or +7 characters | −1 character |
 
-In the fetched form the profile id leaves the code, so a bystander with a
-phone cannot tell a prescription from a train ticket; in the fetch-free form
-it is back, and they can. What remains visible in both is the prefix and
-**the length** — and the length leaks how large the document is and how well
-it matched its dictionary. The printed symbol's QR version leaks that much
-with no scanner at all. The body is indistinguishable from random; the
-envelope and the length are not, and cannot be made so at zero cost.
+In the fetched form the profile id is not in the code. A bystander with a
+phone cannot tell a prescription from a train ticket. In the fetch-free form
+the profile id is back, and they can. Both forms still show the prefix and
+**the length**. The length reveals how large the document is and how well it
+matched its dictionary. The QR version of the printed symbol reveals the same
+thing without a scanner. The body cannot be told from random data. The
+envelope and the length can, and hiding them would cost bytes.
 
 ### The password belongs to the profile, not to the code
 
-A pharmacy is given the password for `prescriptions` once, enters it into its
-reader, and then scans all day without typing anything. That is why the
-expensive half of the key derivation is keyed on the *profile*: scrypt runs
-once per profile and is cached, and each individual code costs one HMAC
-instead of another 150–400 milliseconds on a phone. The site's decoder and
-scanner both remember a password per profile in the browser and ask only the
-first time they meet that profile.
+A pharmacy is given the password for `prescriptions` once. It enters the
+password into its reader and then scans all day without typing anything. That
+is why the expensive half of the key derivation is keyed on the *profile*.
+scrypt runs once per profile and the result is cached. Each code then costs
+one HMAC instead of another 150–400 milliseconds on a phone. The site's
+decoder and scanner both remember one password per profile in the browser.
+They ask only the first time they meet that profile.
 
-A shared derivation per profile is not a weakening. Every code of a profile
-has the same password anyway, so breaking one already breaks all of them —
-a per-code derivation would have bought nothing against that attacker and
-cost the caching. The password's own entropy and scrypt's cost remain the
-entire defence.
+Sharing the derivation across a profile does not weaken it. Every code of a
+profile has the same password anyway, so breaking one already breaks all of
+them. A per-code derivation would not have stopped that attacker, and it would
+have made caching impossible. The defence is the password's own entropy and
+the cost of scrypt, and nothing else.
 
 **Encryption is not part of the profile.** A profile is public, shared and
-immutable; a key is per code, secret and revocable. Putting a key in a profile
-would mean either a secret published to everyone or a profile nobody else can
+immutable. A key is per code, secret and revocable. A key inside a profile
+would be either a secret published to everyone or a profile nobody else can
 use. The only coupling runs one way: a profile may *demand* encryption, and
 then the encoder refuses to produce a readable code for it.
 
-Three suites, differing in what can be taken back:
+Four suites, differing in what can be taken back:
 
 | Suite | What protects it | What it buys |
 |---|---|---|
@@ -243,40 +243,39 @@ Three suites, differing in what can be taken back:
 | **Password + server key** | the password plus 32 bytes held here | **revocation** — deleting the key record puts every code under it permanently out of service |
 | **Password + one-time matrix** | the password plus a matrix as long as that one payload | unconditional secrecy against anyone who never gets the matrix, and the matrix can be destroyed on the first read |
 
-**The password is the part that protects the content, and this is the
-sentence to read twice.** The key record is public, because every decoder has
-to resolve it or no encrypted code could ever be read. So the server key and
-the matrix do not keep the content from someone who scanned the code and has a
-network. Without a password, encryption is obfuscation plus revocability — and
-that is why the site refuses to encrypt without one. The password is the only
-secret the server never sees.
+**The password is what protects the content. This is the most important
+point in this section.** The key record is public. It has to be, because every
+decoder must fetch it, or no encrypted code could be read. So the server key
+and the matrix do not keep the content from someone who scanned the code and
+has a network. Without a password, encryption only obscures the content and
+makes it revocable. That is why the site refuses to encrypt without one. The
+password is the only secret the server never sees.
 
 **What it still does not give you: proof of who wrote the code.** Anyone
-holding the key can mint a code that decodes perfectly, so a pharmacy cannot
-distinguish a forgery from a genuine prescription. That needs a signature,
-and a signature is incompressible evidence that has to be transmitted — it
-cannot be free. The arithmetic is in [what we measured](/results).
+holding the key can make a code that decodes perfectly. A pharmacy cannot
+tell a forgery from a genuine prescription. That needs a signature. A
+signature cannot be compressed and has to be transmitted, so it cannot be
+free. The arithmetic is in [what we measured](/results).
 
-Two more consequences of growing by zero bytes, both honest rather than
-unfortunate:
+Growing by zero bytes has two more consequences:
 
-- **A wrong password and a damaged code are indistinguishable.** Telling them
-  apart needs an authentication tag, and a tag costs bytes. What rejects a
-  wrong password is the document's own redundancy — measured at ≥16.9 bits,
-  with 0 of 40,000 random strings surviving decompression.
+- **A wrong password and a damaged code look the same.** Telling them apart
+  needs an authentication tag, and a tag costs bytes. What rejects a wrong
+  password is the document's own redundancy. It was measured at ≥16.9 bits,
+  and 0 of 40,000 random strings survived decompression.
 - **A lost password is a lost document.** There is no recovery and no
-  rotation: a printed code's key *is* its readability.
+  rotation. A printed code can be read only with its key.
 
-One limit that surprises people: hZqr-E1 refuses payloads under 16 bytes, and
-a profile whose dictionary fits a document exceptionally well can compress it
-below that. The dictionary working at its best leaves too little to encrypt.
+One limit is easy to miss. hZqr-E1 refuses payloads under 16 bytes. A profile
+whose dictionary fits a document very well can compress it below that. When
+the dictionary works at its best, too little is left to encrypt.
 
 **Only the Profile type needs JSON**, because only it has a schema to satisfy.
-Standard, Packed, Encrypted and Link take whatever you give them — an iCalendar file, a
-CSV, a vCard, a log, prose. JSON is minified before packing, which is free;
-everything else is packed exactly as written, because for plain content every
-byte is content. A 13 kB calendar file with 80 events packs to a 747-character
-payload and a version 15 code, with no profile involved at all.
+Standard, Packed, Encrypted and Link take whatever you give them: an iCalendar
+file, a CSV, a vCard, a log, prose. JSON is minified before packing, which
+loses nothing. Everything else is packed exactly as written, because in plain
+content every byte is content. A 13 kB calendar file with 80 events packs to
+a 747-character payload and a version 15 code, with no profile involved.
 
 The payload grammar:
 
@@ -292,14 +291,13 @@ HZ1:F<K><ID>[.<V>].<SALT>:   encrypted, fetch-free — SALT = 6 chars, per code
 https://host/r/<id>          link
 ```
 
-Base45 (RFC 9285) is the final step, the same encoding the EU covid
+Base45 (RFC 9285) is the final step. It is the encoding the EU covid
 certificate used. Its alphabet is exactly QR's alphanumeric charset, which
-costs 5.5 bits per character instead of byte mode's 8.
+costs 5.5 bits per character instead of the 8 of byte mode.
 
-It is worth being precise about why, because the obvious explanation is wrong:
-Base45 is **not** a capacity win over raw binary. At version 40/L a QR code
-holds 4,296 alphanumeric characters or 2,953 bytes, both confirmed by
-measurement, so:
+The obvious explanation for choosing it is wrong. Base45 does **not** hold
+more than raw binary. At version 40/L a QR code holds 4,296 alphanumeric
+characters or 2,953 bytes. Both figures are confirmed by measurement, so:
 
 | Encoding | Fits at version 40/L | |
 |---|---:|---:|
@@ -307,21 +305,21 @@ measurement, so:
 | Base45, alphanumeric mode | 2,864 B | −3 % |
 | Base64, byte mode | 2,214 B | −25 % |
 
-Base45 costs 3 %. What it buys is that the payload stays printable text: it
-survives any scanner, any clipboard, any text channel, with no binary handling
-anywhere. Base64 would buy the same thing for 25 %, because its lowercase
-letters fall outside the alphanumeric charset and force the whole code into
-byte mode.
+Base45 costs 3 %. In return the payload stays printable text. It survives
+any scanner, any clipboard and any text channel, and nothing has to handle
+binary data. Base64 would give the same thing for 25 %. Its lowercase letters
+fall outside the alphanumeric charset and force the whole code into byte
+mode.
 
 ---
 
 ## The catalogue
 
-Rather than make everyone train their own, **81 dictionaries ship ready to
-use**, together **2.5 MB**. They are not named after document types. They were
-found by clustering documents on what they actually contain, and then kept or
-discarded by how much each one measurably saved on documents it had never
-seen.
+Nobody has to train their own dictionary to start. **81 dictionaries ship
+ready to use**, together **2.5 MB**. They are not named after document types.
+They were found by clustering documents on what they contain. Each one was
+then kept or discarded by how much it saved, measured on documents it had
+never seen.
 
 | | |
 |---|---|
@@ -334,25 +332,26 @@ seen.
 
 ### Why they are not named after types
 
-An earlier catalogue was: 1,000 profiles, 25 families × 8 subtypes × 5
-languages, 9.3 MB. It was replaced because naming lost to measuring.
+An earlier catalogue was named after types: 1,000 profiles, 25 families × 8
+subtypes × 5 languages, 9.3 MB. It was replaced because the measured catalogue
+did better.
 
-Against the same held-out documents, 71 content-clustered dictionaries reached
-a median payload of **330 bytes where the 1,000 type-named ones reached 662**,
-at a quarter of the storage. More tellingly, they still won on the type-named
-catalogue's own ground — the documents whose types those names were chosen for
-— **486 bytes against 590**.
+Both were tested against the same held-out documents. 71 content-clustered
+dictionaries reached a median payload of **330 bytes where the 1,000
+type-named ones reached 662**, at a quarter of the storage. They also won on
+the documents the type names were chosen for: **486 bytes against 590**.
 
-The reason is that a type name is a guess about which documents resemble each
-other, and the guess is often wrong in both directions. "JSON" is not one
-thing: a FHIR resource, a weather forecast and a package manifest share only
-the braces. Meanwhile documents from unrelated families sometimes share a great
-deal. Clustering finds the real neighbourhoods; naming imposes imagined ones.
+A type name is a guess about which documents resemble each other. The guess
+is often wrong in both directions. "JSON" is not one thing: a FHIR resource, a
+weather forecast and a package manifest share only the braces. And documents
+from unrelated families sometimes share a great deal. Clustering groups
+documents by what they have in common. Naming groups them by what someone
+expected.
 
 ### What a dictionary is worth, and when it is worth nothing
 
-Not every kind of document can use one. The gain tracks how much of a document
-is shared structure rather than unique content:
+Not every kind of document can use one. The gain depends on how much of a
+document is shared structure and how much is unique content:
 
 | | saving |
 |---|---:|
@@ -363,30 +362,29 @@ is shared structure rather than unique content:
 | Markdown documentation | 8–11 % |
 | Plain prose | ~0 % |
 
-Prose is where it stops. A document that is mostly unique sentences has no
-shared vocabulary to point at, and no amount of training invents any.
+Prose gains nothing. A document that is mostly unique sentences has no shared
+vocabulary to point at, and training cannot create one.
 
 ### Two things we got wrong here, and corrected
 
-The first catalogue measurements were **six points too good**, because the
-harvested corpus was never deduplicated: documents that were near-copies of
-their own training data appeared on both sides of the split. One family fell
-from 90.7 % to 8.3 % once that was fixed, and another could no longer be
-measured at all. The current figures are after the correction.
+The first catalogue measurements were **six points too good**. The harvested
+corpus had never been deduplicated, so near-copies of the training documents
+appeared on both sides of the split. When that was fixed, one family fell from
+90.7 % to 8.3 %, and another could no longer be measured at all. The current
+figures are from after the correction.
 
-And a dictionary must be *general*. One that is the best choice for a single
-document has memorised it, not learned anything, so a candidate now has to
-serve many unrelated documents before it earns a place.
+A dictionary must also be *general*. One that is the best choice for a single
+document has memorised that document and learned nothing. A candidate now has
+to serve many unrelated documents before it is kept.
 
 ---
 
 ## What it actually saves
 
-This is the part most compression write-ups fudge, so: one number, measured
-one way, over three populations. The number is the finished payload's length
-in characters, divided by the same document's length as a plain packed payload
-with no dictionary at all. Lower is better. Nothing being measured was in any
-dictionary.
+We use one number, measured one way, over three sets of documents. The number
+is the length of the finished payload in characters, divided by the length of
+the same document as a plain packed payload with no dictionary. Lower is
+better. No measured document was in any dictionary.
 
 | Measured on | Documents | Median size | Share of plain |
 |---|---:|---:|---:|
@@ -394,34 +392,35 @@ dictionary.
 | Hand-written set, written first | 11 | 1.1 kB | **75.6 %** |
 | Hand-written set, never used to fix anything | 15 | 0.9 kB | **74.6 %** |
 
-The headline for anyone with real data is the last two: **a catalogue profile
-saves about a quarter.** The two sets agreeing to within one point is what
-makes it trustworthy — the second was written only after every bug the first
-had exposed was already fixed, so it could not have been tuned against.
+For anyone with real data, the last two rows are the ones that count: **a
+catalogue profile saves about a quarter.** The two sets agree to within one
+point, and that is why the figure can be trusted. The second set was written
+only after every bug the first had exposed was fixed, so nothing could have
+been tuned against it.
 
 ### Why the synthetic number is so much better, and why to ignore it
 
-56.9 % against 75 % is a big gap, and the obvious suspicion is size: the
-synthetic documents are three times larger, and bigger documents behave
-differently. That turns out to explain none of it. Comparing only documents in
-the same 1–3 kB bucket:
+56.9 % against 75 % is a large gap. Size is the obvious suspect, because the
+synthetic documents are three times larger and bigger documents behave
+differently. Size explains none of it. Here are only the documents in the
+same 1–3 kB range:
 
 | 1–3 kB documents | Share of plain |
 |---|---:|
 | Synthetic | **51.6 %** |
 | Hand-written | **77.7 %** |
 
-Same size, 26 points apart. The gap is real and it is the generator: synthetic
-documents draw their text from a bounded pool of phrases, so a dictionary
-built from five of them has genuinely seen most of what the sixth will say.
+Same size, 26 points apart. The gap comes from the generator. Synthetic
+documents draw their text from a limited pool of phrases, so a dictionary
+built from five of them has already seen most of what the sixth will say.
 Real text does not work that way. **Treat 56.9 % as an upper bound that no
 real corpus will reach.**
 
 ### Size matters too, in the other direction
 
-Separately from all that, the benefit shrinks as documents grow — a long
-document contains enough internal repetition to compress well on its own, so
-the dictionary has less left to contribute:
+Apart from that, the benefit shrinks as documents grow. A long document
+repeats itself enough to compress well on its own, so the dictionary has less
+to add:
 
 | Synthetic documents | Share of plain |
 |---|---:|
@@ -429,15 +428,14 @@ the dictionary has less left to contribute:
 | 3–10 kB | 61.7 % |
 | over 10 kB | 79.8 % |
 
-The hand-written sets show the same slope: under 1 kB they land at 64–67 %,
-at 1–3 kB at 78–80 %. **A profile is worth most on exactly the documents that
-most need it** — the small ones, where a QR code is a plausible container in
-the first place.
+The hand-written sets show the same trend: 64–67 % under 1 kB, and 78–80 % at
+1–3 kB. **A profile is worth most on the documents that most need it.** Those
+are the small ones, which are also the ones a QR code can reasonably hold.
 
 ### Best and worst
 
-Within every set the same pattern: structured records gain most, prose gains
-least. Payload characters for real hand-written documents:
+Every set shows the same pattern: structured records gain most, prose gains
+least. These are payload characters for real hand-written documents:
 
 | Document | No dictionary | With its profile |
 |---|---:|---:|
@@ -448,35 +446,34 @@ least. Payload characters for real hand-written documents:
 | `contract-nda-en` | 1,317 | **1,189** (90 %) |
 
 A ticket is almost entirely structure the dictionary already knows. A
-non-disclosure agreement is unique sentences, and no dictionary can invent
+non-disclosure agreement is unique sentences, and a dictionary cannot add
 redundancy that is not there.
 
 ### The reference case
 
-The thing this was built for. A 35 kB order list, which is well past every
-limit a QR code has:
+This is the case hzQR was built for: a 35 kB order list, far larger than
+any QR code can hold as it is.
 
 | | Payload | Smallest QR that fits |
 |---|---:|---|
 | Plain compression | 4,251 chars | version 40/L — the largest code there is |
 | With a profile | **2,719 chars** | **version 32/L** |
 
-35,126 bytes of JSON down to 1,804 compressed bytes, and it decodes
-bit-for-bit identical.
+35,126 bytes of JSON become 1,804 compressed bytes, and the decoded result is
+identical bit for bit.
 
 ---
 
 ## Implementations
 
-The format exists three times over. All nine encoder-to-decoder combinations
-are verified to round-trip the same document: each implementation reads what
-either of the others wrote.
+There are three implementations of the format. All nine encoder-to-decoder
+combinations are verified to round-trip the same document. Each
+implementation reads what the other two wrote.
 
-They do not produce byte-identical payloads — the three brotli bindings make
-slightly different choices, so the Python encoder's output came out 402
-characters against the other two's 385 for one test document. That is fine and
-expected. What has to hold is that every decoder reads every encoder, and it
-does.
+They do not produce byte-identical payloads. The three brotli bindings make
+slightly different choices. For one test document the Python encoder produced
+402 characters and the other two 385. That is expected. What must hold is
+that every decoder reads every encoder, and it does.
 
 | | Where | Notes |
 |---|---|---|
@@ -495,40 +492,41 @@ does.
 
 Counted on 3 December 2026, tests excluded.
 
-Own code only. The scanner page also carries a vendored QR *reader*, which is
-someone else's 10,000 lines and is not counted here.
+This is our own code only. The scanner page also includes a vendored QR
+*reader*. That is 10,000 lines written by someone else and is not counted
+here.
 
 ### On the phone
 
-The Android app carries the **whole catalogue inside the installation** —
-all 81 dictionaries, unpacked from the APK on first launch. Scanning a
-catalogue code makes no network call at all; verified in airplane mode. Only a
-Link code reaches out, and the app says which happened on every result.
+The Android app carries the **whole catalogue inside the installation**: all
+81 dictionaries, unpacked from the APK on first launch. Scanning a catalogue
+code makes no network call. This was verified in airplane mode. Only a Link
+code uses the network, and every result says whether it did.
 
-There is also a mobile web app at `/scan` — an installable PWA that works on
-both Android and iPhone, with camera scanning, photo decoding and paste.
+There is also a mobile web app at `/scan`. It is an installable PWA that works
+on both Android and iPhone, with camera scanning, photo decoding and paste.
 
 ### Reading a code that will not read
 
-A frame that fails is usually not unreadable — it is noisy, dim, unevenly lit,
-or the hand moved. Each has a different remedy and the one that rescues a
-given frame spoils another, so both scanners keep reading and cycle through
-six treatments: the frame as it came, several frames averaged, contrast
-stretched, a 3×3 median against speckle, a hard Otsu threshold, and a local
-adaptive threshold for uneven light.
+A frame that fails is usually not unreadable. It is noisy, dim or unevenly
+lit, or the hand moved. Each problem has a different remedy, and the remedy
+that rescues one frame spoils another. So both scanners keep reading and cycle
+through six treatments: the frame as it came, several frames averaged,
+contrast stretched, a 3×3 median against speckle, a hard Otsu threshold, and
+a local adaptive threshold for uneven light.
 
-Averaging is the one that genuinely needs more than one photo, and it is the
-strongest. Sensor noise differs in every frame while the code does not, so
-averaging cancels the noise and leaves the code. Measured across 12 synthetic
+Averaging is the only one that needs more than one photo, and it is the
+strongest. Sensor noise differs in every frame and the code does not, so
+averaging cancels the noise and leaves the code. We measured 12 synthetic
 cases where **no single frame could be read at all** (Gaussian noise, σ 70 to
-120), averaging plus a median plus a stretch read the code in **all 12**; a
-bare average managed 5. Six frames beat four, so six is the history depth.
-A frame taken while the camera moved is discarded rather than averaged in.
+120). Averaging plus a median plus a stretch read the code in **all 12**. A
+bare average managed 5. Six frames beat four, so the scanner keeps six. A
+frame taken while the camera moved is discarded, not averaged in.
 
-The remedies also pay on a single still photo. On deliberately degraded test
+The remedies also help on a single still photo. On deliberately degraded test
 images, heavy speckle was read **only** by the median pass, and a washed-out
-code **only** after a contrast stretch — in both cases the untouched image
-could not be read by anything.
+code **only** after a contrast stretch. In both cases nothing could read the
+untouched image.
 
 ---
 
@@ -546,23 +544,22 @@ hzqr-invite list                              # what is left on each link
 | | |
 |---|---|
 | what a client is | a browser. Each one that accepts gets its own signed cookie, valid for a year |
-| what spends a use | pressing the button on the invite page — never opening the link, so a mail or chat preview cannot empty it |
+| what spends a use | pressing the button on the invite page. Opening the link never does, so a mail or chat preview cannot empty it |
 | what it records | a random id and a time per client. No name, no address, no account |
 | taking it back | `hzqr-invite revoke <grant-id>`, one client at a time |
 | what the sixth client sees | a page saying the link is used up |
 
-All of that is a test that runs with every build: five separate clients are
-let in through one link, a sixth is refused, eight previews spend nothing,
-and a forged cookie is turned away.
+All of this is covered by a test that runs with every build. Five separate
+clients are let in through one link, a sixth is refused, eight previews spend
+nothing, and a forged cookie is turned away.
 
-**Two things to know before relying on it.** An invite link is a bearer
-token: whoever holds the URL can spend a use, and five uses are five browsers,
-not five people — the same person on a phone and a laptop is two. And the
-link only *means* something when the instance is closed to everyone else.
-That is a separate switch, `HZQR_INVITE_ONLY`, and it is off by default,
-because closing a public instance also closes it to whoever is holding a
-printed code and wants to read it. `hzqr-invite gate` says which state an
-instance is in.
+**Two things to know before relying on it.** First, an invite link is a bearer
+token. Whoever holds the URL can spend a use. Five uses are five browsers, not
+five people: the same person on a phone and a laptop is two. Second, the link
+only *means* something when the instance is closed to everyone else. That is
+a separate switch, `HZQR_INVITE_ONLY`. It is off by default, because closing a
+public instance also closes it to anyone who holds a printed code and wants
+to read it. `hzqr-invite gate` says which state an instance is in.
 
 ## The manual pages
 
@@ -578,12 +575,12 @@ Each command has one, with a CAVEATS section that says what it does not do.
 ## Honest limitations
 
 - **A profile only helps if it matches.** A dictionary trained on Swedish
-  menus does little for a German invoice, and the schema will refuse it
-  outright rather than mangle it.
+  menus does little for a German invoice. The schema will refuse the invoice
+  outright and not mangle it.
 - **High-entropy data cannot be helped.** Random identifiers, hashes and UUIDs
   have no redundancy to find. A 26 kB test file of random identifiers still
-  needs a 14,000-character payload — 3.3 times what the largest QR code holds
-  — and no dictionary will ever change that.
+  needs a 14,000-character payload. That is 3.3 times what the largest QR code
+  holds, and no dictionary can change it.
 - **The catalogue's figures are an upper bound**, for the reason above.
 - **Link codes are not private**, and they die if the server does.
 - **Dictionaries must never be edited**, only versioned.
@@ -596,7 +593,7 @@ Each command has one, with a CAVEATS section that says what it does not do.
 ## Where the numbers come from
 
 Every figure on this page is measured on documents the dictionaries were never
-trained on, with the set used to *choose* what to ship kept apart from the set
+trained on. The set used to *choose* what to ship was kept apart from the set
 used to *score* it.
 
 - **[What we measured](/results)** — hZqr against the EU Digital COVID
