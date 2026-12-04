@@ -13,7 +13,7 @@ structured health data through one: the EU Digital COVID Certificate (HC1) and
 SMART Health Cards. **Both compress without a dictionary**, and that gives up
 a factor of two to three.
 
-Measured on 136 documents none of the dictionaries had seen, across seven
+Measured on 136 documents none of the dictionaries had seen, across nine
 payload families:
 
 | design | median QR characters | fits in one code |
@@ -22,9 +22,10 @@ payload families:
 | EU covid certificate (HC1) | 1,450 | 128 of 136 |
 | **hZqr** | **746** | **132 of 136** |
 
-On FHIR JSON that is **QR version 9 where both deployed designs reach version
-22** — 53 modules a side against 105. That is the difference between a code
-that scans off a sheet of paper at arm's length and one that does not.
+On FHIR JSON that is **QR version 9 where the EU certificate reaches version
+22 and SMART Health Cards version 23** — 53 modules a side against 105 and
+109. At the same printed size each module is twice as wide. Scanning distance
+was not measured.
 Uncompressed, 58 % of those documents do not fit in a QR code at all.
 
 ## Why it works, in one paragraph
@@ -59,9 +60,9 @@ cannot be compressed and has to be transmitted:
 
 | | cost | largest document a QR code still holds |
 |---|--:|--:|
-| no signature | 0 B | 2,929 B |
-| signature only, no encryption | +260 B | 2,669 B |
-| encryption and signature, RSA-2048 | +544 B | 2,385 B |
+| no signature | 0 B | 2,926 B |
+| signature only, no encryption | +260 B | 2,666 B |
+| encryption and signature, RSA-2048 | +544 B | 2,382 B |
 
 The signature algorithm is set by what the verifier's certificate chain can
 check, not by preference. This is the one thing here we could only partly
@@ -106,8 +107,8 @@ size of its correction:
 | claim | was | is | what was wrong |
 |---|--:|--:|---|
 | the structure layer | 35 % | **8.3 %** | measured against no dictionary, then with a proxy that never sent the shape a real decoder needs |
-| overall saving | 31.0 % | **24.8 %** | the corpus was never deduplicated — 92 byte-identical documents |
-| bicycle-share feeds | 90.7 % | **8.3 %** | the same duplication; weather data could not be measured at all |
+| overall saving | 31.0 % | **24.8 %** | the corpus was never deduplicated — 92 byte-identical documents; bicycle-share feeds alone fell from 90.7 % to 8.3 % and weather could not be measured at all |
+| zlib behind brotli | 10 % | **1.0 %** | brotli with a dictionary had been compared against zlib without one |
 | a summary row | 6.7 % | **no source** | a figure that appeared only in summary tables and in no experiment |
 
 Everything is measured on held-out documents. The set that chose what to ship
@@ -115,7 +116,7 @@ is kept apart from the set that scores it. Every experiment is written up with
 a section headed *what this does not show*, because that section is usually
 the most useful one.
 
-The limit on all of it: only seven payload families were measured. The figures
+The limit on all of it: the head-to-head comparison covers nine payload families, and only four of them — FHIR JSON, FHIR XML, system XML and a generated catalogue, 30 documents each — carry weight. The figures
 are as sound as we know how to make them, and they are not a promise about
 your data.
 

@@ -46,7 +46,7 @@ No authentication and no issuer signature: anyone holding the key can mint a
 code that decodes perfectly. That is inherent to zero growth, and it is what
 suite C (RSA-PSS over the payload) exists to fix by paying for the bytes.
 Tamper DETECTION here rests on the plaintext's own redundancy, measured at
->= 16.9 bits for brotli -- and QR's own Reed-Solomon already covers accidental
+about 15 bits for brotli -- and QR's own Reed-Solomon already covers accidental
 damage, so that redundancy guards something that was not the problem.
 """
 import hashlib
@@ -140,6 +140,37 @@ def derive_key(key_material, key_id, code=None):
     else:
         k_code = hmac.new(key_material, LABEL + b"/nocode", hashlib.sha256).digest()
     return hmac.new(key_material, LABEL + b"/key" + k_code, hashlib.sha256).digest()
+
+
+# ------------------------------------------------------------------ suite S
+#
+# The server holds the lock. A reader computes x from the password, the
+# server -- and only the server -- turns x into y with a secret that never
+# leaves it, and the reader derives the key from y. So a password cannot be
+# tested without asking, and the server counts the asking. See
+# server/encrypt.mjs for the reasoning; these four MUST match it byte for byte.
+
+def assist_input(code, salt):
+    """x: what a reader sends to be unlocked. The salt is public, per key."""
+    if not code:
+        raise ValueError("suite S has no meaning without a password")
+    normalised = unicodedata.normalize("NFKC", code).strip(WHITESPACE).encode("utf8")
+    return hashlib.scrypt(normalised, salt=salt, n=SCRYPT_N, r=SCRYPT_R,
+                          p=SCRYPT_P, dklen=32, maxmem=SCRYPT_MAXMEM)
+
+
+def assist_answer(secret, key_id, x):
+    """y: the server's half. Whoever can evaluate this can test a guess."""
+    return hmac.new(secret, LABEL + b"/assist" + key_id.encode("ascii") + x,
+                    hashlib.sha256).digest()
+
+
+def assist_key(y):
+    return hmac.new(y, LABEL + b"/key-assist", hashlib.sha256).digest()
+
+
+def assist_verifier(y):
+    return hmac.new(y, LABEL + b"/verify", hashlib.sha256).digest()
 
 
 def derive_profile_key(code, profile_id="", dict_version=0):
@@ -282,6 +313,17 @@ def _emit_vectors(path):
                               code).hex(),
         })
 
+    assist = []
+    for code in ("0123456789ABCDEF", "  korrekt häst batteri  ", "ﬁ"):
+        salt = bytes(range(16, 32))
+        secret = b"server-secret-never-leaves-32-b!"
+        x = assist_input(code, salt)
+        y = assist_answer(secret, "ABCDEF", x)
+        assist.append({"code": code, "salt": salt.hex(), "secret": secret.hex(),
+                       "keyId": "ABCDEF", "x": x.hex(), "y": y.hex(),
+                       "key": assist_key(y).hex(),
+                       "verifier": assist_verifier(y).hex()})
+
     doc = {
         "format": "hzqr-encrypt-vectors-1",
         "note": ("Python emits, Node asserts. hZqr-E1 is a 4-round unbalanced "
@@ -297,6 +339,7 @@ def _emit_vectors(path):
         "vectors": vectors,
         "withPad": padded,
         "derivations": derivations,
+        "assist": assist,
     }
     with open(path, "w", encoding="utf-8") as fh:
         json.dump(doc, fh, indent=1, sort_keys=True)

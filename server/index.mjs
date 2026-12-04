@@ -56,8 +56,10 @@ import { AccessError, REPO, createRequest, listRequests, setStatus, deleteReques
 import { shortlist, catalogProfileCount, v2DictPath, v2Bundle, v2Shortlist,
          readV2Profile, v2ProfileCount, listV2Profiles } from "./catalog.mjs";
 import { seal, open as unseal, deriveKey, deriveProfileKey, deriveCodeKey,
+         assistInput, assistKey,
          buildTweak, MIN_BYTES, MAX_BYTES } from "./encrypt.mjs";
 import { createKeyRecord, readKeyRecord, keyRecordExists, recordDelivery, publicKeyView,
+         assistUnlock,
          revokeKey, SUITES, KEY_ID, newCode, newSalt } from "./keys.mjs";
 import {
   HttpError, mayWrite, LINK_BASE,
@@ -368,8 +370,10 @@ async function sealPayload(compressed, envelope, encrypt) {
   });
   let cipher;
   try {
-    const key = deriveKey(Buffer.from(record.material, "hex"), record.id,
-                          encrypt.code || null);
+    const key = record.suite === "S"
+      ? assistKey(record.assistY)
+      : deriveKey(Buffer.from(record.material, "hex"), record.id,
+                  encrypt.code || null);
     const pad = record.pad ? Buffer.from(record.pad, "hex") : null;
     cipher = seal(key, tweakFor(record.suite, record.id, envelope),
                   compressed, pad);
@@ -566,7 +570,7 @@ async function decodeInner(compressed, env, { strict = false } = {}) {
  * HTTP 200 with an EMPTY document. Brotli read the garbage as a valid
  * zero-length stream, and asContent happily reported `{text: ""}` as a
  * successful decode -- so a pharmacy would have seen an empty prescription
- * instead of "wrong password". The >=16.9 bits of redundancy that reject a
+ * instead of "wrong password". The roughly 15 bits of redundancy that reject a
  * wrong key are about garbage that fails to decompress; decompressing to
  * NOTHING is the degenerate case that slipped through.
  *
@@ -639,7 +643,14 @@ async function decryptPayload(keyId, body, code) {
       "destroyed, so this code cannot be decoded again by anyone, including " +
       "the server. That is what one-time means.");
 
-  const key = deriveKey(Buffer.from(record.material, "hex"), keyId, code || null);
+  // Suite S goes through the same counter as a remote reader's unlock. If
+  // this path derived the key by itself, /api/decode would be the way around
+  // the limit. A wrong password is refused here, by name -- the one suite
+  // that can tell a wrong password from a damaged code.
+  const key = record.suite === "S"
+    ? assistKey(assistUnlock(keyId,
+        assistInput(code, Buffer.from(record.salt, "hex"))))
+    : deriveKey(Buffer.from(record.material, "hex"), keyId, code || null);
   const pad = record.pad ? Buffer.from(record.pad, "hex") : null;
   const plain = unseal(key, tweakFor(record.suite, keyId, record.envelope),
                        base45Decode(body), pad);
@@ -657,7 +668,7 @@ async function decryptPayload(keyId, body, code) {
     // a consequence of zero growth rather than an oversight: telling them
     // apart needs an authentication tag, and a tag costs bytes. What rejects
     // a wrong password is the plaintext's own redundancy -- measured at
-    // >=16.9 bits, with 0 of 40 000 random strings surviving decompression.
+    // about 15 bits: 0 of 40 000 random strings decompressed to a document.
     throw new HttpError(400,
       "Wrong password, or the code was damaged. These are indistinguishable: " +
       "nothing in the payload says which, because an authentication tag would " +
@@ -866,7 +877,8 @@ function parseEncryptOption(raw) {
     throw new HttpError(400,
       `Unknown suite ${suite}. F = password only, fetch-free, nothing on the ` +
       "server at all; L = password only with a key record; K = password plus " +
-      "a revocable server key; P = password plus a one-time pad.");
+      "a revocable server key; P = password plus a one-time pad; S = password " +
+      "that only the server can test, a few tries at a time.");
   const code = typeof raw.code === "string" && raw.code.trim() ? raw.code : null;
   const codeRequired = raw.codeRequired !== false;
   // Refused HERE rather than two layers down in createKeyRecord, where it
@@ -877,6 +889,10 @@ function parseEncryptOption(raw) {
       "Suite L holds no secret but the password, so codeRequired: false " +
       "would leave the content readable by anyone who fetches the key " +
       "record. Use suite K or P if you want a code without a password.");
+  if (!codeRequired && suite === "S")
+    throw new HttpError(400,
+      "Suite S exists to limit password guesses, so it cannot be used " +
+      "without a password. Use suite K for a revocable code without one.");
   if (codeRequired && !code)
     throw new HttpError(400,
       "Encryption was asked for without a password. The password is the only " +
@@ -1129,6 +1145,18 @@ const server = http.createServer(async (req, res) => {
       if (vag === "/api/analyze") return await apiAnalyze(req, res);
       if (vag === "/api/encode") return await apiEncode(req, res);
       if (vag === "/api/decode") return await apiDecode(req, res);
+      // Suite S: one guess. The body is x = scrypt(password, salt); the
+      // answer is y, or a refusal that has already been counted.
+      const las = vag.match(/^\/api\/keys\/([A-Z2-9]{6})\/unlock$/);
+      if (las) {
+        const { x } = await readJsonBody(req);
+        if (typeof x !== "string" || !/^[0-9a-f]{64}$/i.test(x))
+          throw new HttpError(400, "x must be 64 hexadecimal characters");
+        const y = assistUnlock(las[1], Buffer.from(x, "hex"));
+        recordDelivery(las[1], { spend: false });
+        res.setHeader("Cache-Control", "no-store");
+        return sendJson(res, 200, { id: las[1], y: y.toString("hex") });
+      }
       // Collect a one-time pad. POST because it spends the single delivery.
       const nyckel = vag.match(/^\/api\/keys\/([A-Z2-9]{6})$/);
       if (nyckel) {

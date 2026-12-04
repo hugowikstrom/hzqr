@@ -60,11 +60,21 @@ so scrypt runs once and is cached; each code then costs one HMAC rather than
 another 150–400 ms on a phone.
 
 Encryption is deliberately **not part of a profile**: a profile is public,
-shared and immutable; a key is per code, secret and revocable. A profile may
+shared and immutable; a key record belongs to one code, is readable by anyone holding that code (except in suite S, which keeps its secret on the server), and can be deleted. A profile may
 *demand* encryption and the encoder then refuses to produce a readable code
 for it, but the key and the password never live in it. The key record is
 served publicly because every decoder must resolve it, so **the password is
-the only thing that withholds the content** — and the server never sees it.
+the only thing that withholds the content**, and the server never stores it.
+
+A served key record also means a password can be guessed offline by anyone
+who has photographed the code. **Suite S closes that.** The server keeps a
+32-byte secret it never serves; a reader sends `scrypt(password, salt)` to
+`POST /api/keys/<ID>/unlock` and derives the key from the answer. The server
+allows five wrong passwords per key in fifteen minutes, so a password can be
+guessed only there, 480 times a day. The code is no longer than under any
+other suite. It needs the network at every read, and anyone holding the code
+can lock it for fifteen minutes. Passwords the tools generate are 16
+characters (79 bits), which is what the other suites rely on.
 
 `<K>` is the codec: `B` = brotli -q 11 (default; measured 5–9 % smaller than
 zstd -19 on JSON), `Z` = zstd -19. The web tool's **Analyze** step measures every

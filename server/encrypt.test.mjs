@@ -12,6 +12,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { seal, open, deriveKey, buildTweak, MIN_BYTES, MAX_BYTES, ROUNDS,
+         assistInput, assistAnswer, assistKey, assistVerifier,
          SCRYPT_N, SCRYPT_R, SCRYPT_P, VERSION } from "./encrypt.mjs";
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
@@ -56,6 +57,18 @@ test("key derivation agrees with Python, with and without a code", () => {
 });
 
 // --- the properties the whole design rests on ------------------------------
+
+test("suite S derivations match Python's, byte for byte", () => {
+  assert.ok(V.assist.length >= 3);
+  for (const a of V.assist) {
+    const x = assistInput(a.code, Buffer.from(a.salt, "hex"));
+    const y = assistAnswer(Buffer.from(a.secret, "hex"), a.keyId, x);
+    assert.equal(x.toString("hex"), a.x, `x for ${JSON.stringify(a.code)}`);
+    assert.equal(y.toString("hex"), a.y);
+    assert.equal(assistKey(y).toString("hex"), a.key);
+    assert.equal(assistVerifier(y).toString("hex"), a.verifier);
+  }
+});
 
 test("ZERO GROWTH: the ciphertext is exactly as long as the plaintext", () => {
   // This is the binding requirement. If it ever fails the feature is pointless.

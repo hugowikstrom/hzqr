@@ -1,7 +1,8 @@
 # E09 — hzQR as it now stands, against the other compressing-QR designs
 
 **Status:** complete. **Date:** 2026-11-27.
-136 held-out documents, seven payload families, nine stacks, QR versions
+136 held-out documents, nine payload families and one document never
+trained on, nine stacks, QR versions
 measured with `qrencode` at ECC level L.
 
 ## Stacks
@@ -52,6 +53,7 @@ is the baseline every one of these designs exists to move.
 | markdown | 3 | 2829 | 2300 | 3656 | 2323 | 4093 | 1867 | **1737** |
 | cospirit | 1 | 3551 | 2774 | 4400 | 2785 | 4937 | 2226 | **2062** |
 | source-js | 4 | 6854 | 4025 | 6258 | 4050 | 7161 | 3460 | **3341** |
+| examples-json | 4 | 13181 | 3762 | 6020 | 3885 | 6693 | 3132 | **3020** |
 
 Only the four n=30 rows carry weight. markdown at n=3, plain-text at n=2,
 source-js at n=4, testdata at n=2 and cospirit at n=1 are illustrations, not
@@ -66,8 +68,9 @@ measurements.
 | system-xml | 21 | 21 | 22 | 19 | **16** |
 | fhir-xml | 22 | 22 | 23 | 20 | **17** |
 
-On FHIR JSON the full stack is **thirteen QR versions** below the deployed
-health-QR designs — version 9 against 22. That is 53 modules a side against 105.
+On FHIR JSON the full stack is **thirteen and fourteen QR versions** below the
+deployed health-QR designs — version 9 against 22 for HC1 and 23 for SHC. That
+is 53 modules a side against 105 and 109.
 
 ## What the comparison actually says
 

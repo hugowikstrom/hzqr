@@ -201,15 +201,21 @@ function fyllProfilval(forvalt) {
 // and belongs to this one code. The only coupling is one-directional -- a
 // profile may DEMAND encryption, and then the reglage is set and locked.
 
-// 13 characters from a 31-symbol alphabet = 64 bits, generated in the browser
-// so the password never passes through the server before it is used. The
-// attack analysis put the floor at 50 bits and the recommendation at 64: at 50
-// a thousand GPUs need two years, at 64 a hundred thousand need three
-// centuries. The alphabet drops I, L, O, 0 and 1, so a password read off
+// 16 characters from a 31-symbol alphabet = 79 bits, generated in the browser
+// so the password never passes through the server before it is used. For
+// every form but suite S the key record is public, so a password can be
+// guessed offline and its length is the whole defence; three more characters
+// than the earlier 13 make that about 30,000 times dearer and cost nothing in
+// the code. The alphabet drops I, L, O, 0 and 1, so a password read off
 // paper cannot be mistyped into a different valid one.
 const KOD_ALFABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+const KOD_LANGD = 16;
+function assistFel(d) {
+  if (d.assistLocked) return t("crypt.locked", Math.ceil(d.retryAfter / 60));
+  return d.triesLeft > 0 ? t("crypt.wrongTries", d.triesLeft) : t("crypt.wrongLocked");
+}
 function nyKod() {
-  const b = new Uint8Array(13 * 2);
+  const b = new Uint8Array(KOD_LANGD * 2);
   crypto.getRandomValues(b);
   let ut = "";
   // Rejection sampling, not modulo: 256 % 31 != 0, so modulo would make the
@@ -217,9 +223,9 @@ function nyKod() {
   for (const x of b) {
     if (x >= 248) continue;
     ut += KOD_ALFABET[x % 31];
-    if (ut.length === 13) break;
+    if (ut.length === KOD_LANGD) break;
   }
-  return ut.length === 13 ? ut : nyKod();
+  return ut.length === KOD_LANGD ? ut : nyKod();
 }
 
 // THE SITE NEVER REMEMBERS A PASSWORD. It used to keep one per profile in
@@ -442,6 +448,14 @@ async function avkoda(payload, code = null) {
       };
       $("avkoda-kod").focus();
       return;
+    }
+    // Suite S: the server tests the password and counts the wrong ones, so
+    // here -- and only here -- a wrong password is known to be one.
+    if (e.data?.wrongCode || e.data?.assistLocked) {
+      $("avkoda-kod-ruta").hidden = false;
+      $("avkoda-kod-knapp").onclick = () =>
+        avkoda(payload, $("avkoda-kod").value.trim() || null);
+      return visaFel("avkoda-error", assistFel(e.data));
     }
     if (e.data?.wrongCodeOrCorrupt) {
       $("avkoda-kod-ruta").hidden = false;

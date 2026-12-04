@@ -139,7 +139,7 @@ locally: this is the only encrypted form
 .B hzqr
 can make without a network.
 .TP
-.BR \-\-suite " " L | K | P
+.BR \-\-suite " " L | K | P | S
 .B Key record on the server.
 The codec and the profile move into a record the decoder fetches, so the
 header is one character
@@ -149,7 +149,16 @@ document it is. In exchange every read needs the server.
 .B K
 can be revoked by deleting the record;
 .B P
-adds a one\-time matrix that is destroyed on first delivery. Minting the
+adds a one\-time matrix that is destroyed on first delivery.
+.B S
+keeps a secret on the server that is never handed out: a password can be
+tested only by asking the server, which allows five wrong ones per key in
+fifteen minutes, so even a short password cannot be guessed offline. It can
+be revoked like
+.BR K ,
+it needs the network at every read, and
+.B \-\-offline
+cannot open it. Minting the
 record is a server action, so these go to
 .BR \-\-base .
 .SS The password belongs to the profile

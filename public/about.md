@@ -30,7 +30,7 @@ The schema is a shared description of the document's shape. Both ends have
 it, so **the keys are never transmitted**. Values that come from a known set
 are sent as a number instead of a word.
 
-Here is a real Swedish receipt, before and after:
+Here is a hand-written Swedish receipt from the test set, before and after:
 
 ```
 before   1,066 characters of minified JSON
@@ -124,7 +124,7 @@ measurable for the rest.
 
 That was true of the earlier catalogue, and it is not the last word. The 81
 dictionaries that ship today are all at the cap. A later measurement across
-17 payload families found that raising it is worth a median of 9.8 %, and
+17 payload families found that raising it is worth up to a median of 9.8 %, and
 much more for some families. That change is not shipped yet. The details are
 in [what we measured](/results).
 
@@ -235,7 +235,7 @@ code, and it would make caching impossible. The defence is the password's own en
 the cost of scrypt, and nothing else.
 
 **Encryption is not part of the profile.** A profile is public, shared and
-immutable. A key is per code, secret and revocable. A key inside a profile
+immutable. A key record belongs to one code and can be deleted; it is not secret from anyone who has scanned that code. A key inside a profile
 would be either a secret published to everyone or a profile nobody else can
 use. The only coupling runs one way: a profile may *demand* encryption, and
 then the encoder refuses to produce a readable code for it.
@@ -246,16 +246,16 @@ There are four variants, called suites. They differ in what can be taken back:
 |---|---|---|
 | **Password only, fetch-free** | the password alone | nothing is stored anywhere at all. No key record, no fetch, no server — the reader needs the paper and the password. |
 | **Password only, with a record** | the password alone | nothing *secret* is stored, so a stolen server database reveals nothing; the record still has to be fetched. |
-| **Password + server key** | the password plus 32 bytes held on the server | **revocation** — deleting the key record puts every code under it permanently out of service |
+| **Password + server key** | the password plus 32 bytes held on the server | **revocation** — deleting the key record puts that code, every printed copy of it, permanently out of service |
 | **Password + one-time matrix** | the password plus a matrix as long as the payload | unconditional secrecy against anyone who never gets the matrix, and the matrix can be destroyed on the first read |
 
 **The password is what protects the content. This is the most important
-point in this section.** The key record is public. It has to be, because every
+point in this section.** The key record can be fetched by anyone who has the six-character key id printed in the code. It has to be, because every
 decoder must fetch it, or no encrypted code could be read. So the server key
 and the matrix do not keep the content from someone who has scanned the code
 and has network access. Without a password, encryption only obscures the content and
 makes it revocable. That is why the site refuses to encrypt without one. The
-password is the only secret the server never sees.
+password is the only secret the server never stores.
 
 **What encryption still does not give you: proof of who wrote the code.** Anyone
 holding the key can make a code that decodes perfectly. A pharmacy cannot
@@ -267,8 +267,8 @@ Growing by zero bytes has two more consequences:
 
 - **A wrong password and a damaged code look the same.** Telling them apart
   needs an authentication tag, and a tag costs bytes. What rejects a wrong
-  password is the document's own redundancy. It was measured at 16.9 bits or
-  more, and 0 of 40,000 random strings survived decompression.
+  password is the document's own redundancy. In a test, 0 of 40,000
+  random strings came out as a document, which puts it at about 15 bits.
 - **A lost password is a lost document.** There is no recovery and no
   rotation. A printed code can be read only with its password.
 
@@ -432,7 +432,7 @@ outcome:
 
 | Password | Strength | Work to guess it |
 |---|---|---|
-| made by the site, 13 characters | 64 bits | 33 million GPU-years |
+| made by the site, 16 characters | 79 bits | 1.3 trillion GPU-years |
 | 50 bits | 50 bits | 2,042 GPU-years; 7.5 days on 100,000 GPUs |
 | chosen by a person, for example 30 bits | 30 bits | 17 GPU-hours |
 
@@ -441,7 +441,56 @@ runs scrypt 8,736 times a second, and that the right password turns up after
 half the possibilities have been tried.
 
 Use the password the site makes. A password a person finds easy to remember
-is one a machine finds easy to guess.
+is one a machine finds easy to guess. The site's password used to be 13
+characters, 64 bits. It is now 16, which makes the search about 30,000 times
+longer and costs nothing in the code.
+
+### A lock the server keeps
+
+The table above has one weakness. Everything in the key record is handed
+out, so the guessing happens on the attacker's own machines, and a short
+password falls in hours.
+
+One protection choice closes that. It is called suite S, and on the site it
+is "Password that cannot be guessed". The server keeps 32 secret bytes and
+never gives them out. Opening a code then takes three steps:
+
+1. The reader runs the password through scrypt, with a salt from the key
+   record, and sends the result to the server.
+2. The server combines that result with its secret and sends back the answer.
+   Only the server can do this step.
+3. The reader derives the key from the answer.
+
+Every guess is therefore a question to the server, and the server counts
+them. It allows five wrong passwords for one key in fifteen minutes. After
+that it refuses everything for that key, the right password included, until
+the fifteen minutes have passed.
+
+| Password | Guessing it elsewhere | Guessing it through the server |
+|---|---|---|
+| chosen by a person, 30 bits | 17 GPU-hours | about 3,000 years |
+
+Five tries in fifteen minutes is 480 a day. More hardware does not help,
+because the limit is in the server and not in the arithmetic. The code is
+exactly as long as before: which suite it is stands in the key record, not
+in the code.
+
+This is the one form that can tell a wrong password from a damaged code. The
+server knows which it was, and says how many tries are left.
+
+It has four costs.
+
+- **The reader needs the network at every read.** The fetch-free form cannot
+  have this protection.
+- **Anyone who holds the code can lock it.** Five wrong passwords close it to
+  its owner for fifteen minutes. That is why it is a delay, and not a code
+  that is destroyed.
+- **The server sees the scrypt result.** A reader on another machine sends
+  it neither the password nor the content. The site's own decoder sends
+  both, as it does for every protected code, and stores neither.
+- **It does not protect against the server.** Someone who steals the
+  server's key store and also has the code can guess on their own machines
+  again.
 
 The matrix becomes a real second lock in one situation: when it is gone. A
 one-time matrix is destroyed after the first read. After that the code
@@ -457,6 +506,7 @@ of reach in practice.
 - **It does not hide the length.** The size of the code shows the size of the
   document.
 - **It cannot tell a wrong password from a damaged code.** Both give noise.
+  The server-kept lock above is the exception.
 - **It refuses documents under 16 bytes.** Below that the scramble is too
   narrow to be safe, and padding would make the code longer.
 - **Nobody outside the project has reviewed it.** The parts are standard:
@@ -483,7 +533,7 @@ never seen.
 | Dictionaries | 81 |
 | All of them together | **2.5 MB** |
 | What one decoder downloads | one dictionary — **never more than 32 kB** |
-| With a structure transform, which rearranges the document before packing | 30, each chosen by measurement |
+| With a structure transform, which rearranges the document before packing | 31, each chosen by measurement |
 | Payload families covered | 33 |
 | Median payload, held-out | 920 B → **728 B** |
 
@@ -493,7 +543,7 @@ An earlier catalogue was named after types: 1,000 profiles, 25 families × 8
 subtypes × 5 languages, 9.3 MB. It was replaced because the measured catalogue
 did better.
 
-Both were tested against the same held-out documents. 71 content-clustered
+Both were tested against the same 299 held-out documents, in an experiment before the present catalogue was built. 71 content-clustered
 dictionaries reached a median payload of **330 bytes where the 1,000
 type-named ones reached 662**, at a quarter of the storage. They also won on
 the documents the type names were chosen for: **486 bytes against 590**.
@@ -516,7 +566,7 @@ document is shared structure and how much is unique content:
 | Wikipedia summaries | 41 % |
 | OpenAPI descriptions | 29 % |
 | XML, both flavours | 18–42 % |
-| Markdown documentation | 8–11 % |
+| Markdown documentation | about 10 % (few documents) |
 | Plain prose | ~0 % |
 
 Prose gains nothing. A document that is mostly unique sentences has no shared
@@ -541,26 +591,27 @@ to serve many unrelated documents before it is kept.
 Three decisions settle how much a code can carry: how the content is
 **packed**, how the packed bytes are **written into the code**, and whether
 the two ends share a **dictionary**. This table shows what each combination
-costs on 136 documents that no dictionary had seen. Each column is summarised
-on its own, so a row does not describe one single document.
+costs on 136 documents that no dictionary had seen. The figures are
+medians, each column on its own, so a row does not describe one single
+document.
 
 | Approach | How it packs | Packed bytes | QR characters | QR version | Fits in one code |
 |---|---|---:|---:|---:|---:|
-| Uncompressed | the text, byte mode | 3,121 B | 3,060 | 32 | 57 / 136 |
-| SMART Health Cards | deflate → base64url → digits | 946 B | 2,527 | 23 | 126 / 136 |
-| EU covid certificate | CBOR → zlib → Base45 | 962 B | 1,447 | 22 | 128 / 136 |
-| Plain deflate | zlib → Base45 | 946 B | 1,418 | 22 | 128 / 136 |
-| hzQR, no dictionary | brotli → Base45 | 800 B | 1,208 | 20 | 130 / 136 |
-| hzQR | brotli + dictionary → Base45 | 504 B | 770 | 16 | 130 / 136 |
-| **hzQR, denser encoding** | **brotli + dictionary → base 44** | **504 B** | **741** | **15** | **132 / 136** |
+| Uncompressed | the text, byte mode | 3,129 B | 3,062 | 32 | 57 / 136 |
+| SMART Health Cards | deflate → base64url → digits | 951 B | 2,541 | 23 | 126 / 136 |
+| EU covid certificate | CBOR → zlib → Base45 | 964 B | 1,450 | 22 | 128 / 136 |
+| Plain deflate | zlib → Base45 | 951 B | 1,427 | 22 | 128 / 136 |
+| hzQR, no dictionary | brotli → Base45 | 801 B | 1,209 | 20 | 130 / 136 |
+| hzQR | brotli + dictionary → Base45 | 508 B | 775 | 16 | 130 / 136 |
+| **hzQR, denser encoding** | **brotli + dictionary → base 44** | **508 B** | **746** | **15** | **132 / 136** |
 
 Without compression, 79 of the 136 documents do not fit in any QR code. Plain
-compression brings that down to 8. A dictionary then takes the typical code
-from 1,208 characters to 770, and from QR version 20 to version 16. The last
+compression brings that down to 8. A dictionary then takes the median code
+from 1,209 characters to 775, and from QR version 20 to version 16. The last
 row writes the same bytes in a denser encoding, base 44, instead of Base45.
 
 **Bytes alone do not settle it.** SMART Health Cards and plain deflate
-produce the same 946 bytes. SMART Health Cards then writes them as decimal
+produce the same 951 bytes. SMART Health Cards then writes them as decimal
 digits. That takes 78 % more characters. But a digit is cheaper to store
 than a letter, so it takes only about 8 % more of the code. That is the
 difference of one QR version. What decides
@@ -568,14 +619,14 @@ whether a code can be printed is the QR version, and here it is read back
 from the finished code.
 
 **A binary format does not help once you compress.** The EU covid certificate
-converts its content to CBOR first. On these documents that gives 1,447
-characters, against 1,418 for the same JSON compressed directly. The
+converts its content to CBOR first. On these documents that gives 1,450
+characters, against 1,427 for the same JSON compressed directly. The
 compressor already removes the quotation marks and repeated keys that CBOR
 removes.
 
 On health records in the FHIR format the difference is largest. hzQR needs QR
-version 9, and the EU covid certificate and SMART Health Cards both need version
-22. That is 53 modules a side against 105.
+version 9. The EU covid certificate needs version 22 and SMART Health Cards
+version 23. That is 53 modules a side against 105 and 109.
 
 ### What each part is worth
 
@@ -639,9 +690,9 @@ What hzQR gives up for its zero bytes:
 - **It has no signature.** Anyone who holds the key can make a code that
   decodes perfectly.
 - **Everything rests on the password.** Someone who has the code can try
-  passwords. The password the site makes has 64 bits, and guessing it takes
-  33 million GPU-years. A short password chosen by a person can fall in
-  hours.
+  passwords. The password the site makes has 79 bits, and guessing it takes
+  1.3 trillion GPU-years. A short password chosen by a person can fall in
+  hours, unless the code uses the lock the server keeps.
 - **The length shows.** The size of the code reveals the size of the
   document. In the fetch-free form the kind of document shows as well.
 
@@ -678,7 +729,7 @@ same 1–3 kB range:
 | 1–3 kB documents | Share of plain |
 |---|---:|
 | Synthetic | **51.6 %** |
-| Hand-written | **77.7 %** |
+| Hand-written, first set | **77.7 %** |
 
 Same size, 26 points apart. The gap comes from the generator. Synthetic
 documents draw their text from a limited pool of phrases, so a dictionary
@@ -698,7 +749,7 @@ to add:
 | 3–10 kB | 61.7 % |
 | over 10 kB | 79.8 % |
 
-The hand-written sets show the same trend: 64–67 % under 1 kB, and 78–80 % at
+The hand-written sets show the same trend: 64 % and 67 % under 1 kB, and 77.7 % and 79.8 % at
 1–3 kB. **A profile is worth most on the documents that most need it.** Those
 are the small ones, which are also the ones a QR code can reasonably hold.
 
@@ -748,7 +799,7 @@ that every decoder reads every encoder's output, and it does.
 | | Where | Notes |
 |---|---|---|
 | JavaScript | the server and web UI | zero dependencies |
-| C++ | command-line tool, and the Android core | brotli + zstd via system libraries; for encrypted codes also libcrypto and ICU |
+| C++ | command-line tool | brotli + zstd via system libraries; for encrypted codes also libcrypto and ICU |
 | Python | one file for readable codes, three small modules beside it | zstd needs nothing installed on Python 3.14 |
 
 | Component | Files | Lines |
@@ -757,8 +808,6 @@ that every decoder reads every encoder's output, and it does.
 | C++ core, cipher and CLI | 5 | 1,583 |
 | Python | 4 | 2,205 |
 | Web UI, scripts only | 5 | 1,645 |
-| Android, Kotlin | 5 | 767 |
-| Android, JNI shim | 1 | 196 |
 
 Counted on 3 December 2026, tests excluded.
 
@@ -768,10 +817,11 @@ here.
 
 ### On the phone
 
-The Android app carries the **whole catalogue inside the installation**: all
-81 dictionaries, unpacked from the APK on first launch. Scanning a catalogue
-code makes no network call. This was verified in airplane mode. Only a Link
-code uses the network, and every result says whether it did.
+An Android app exists in the repository but is no longer maintained. It
+carries the earlier 1,000-profile library, not the 81 dictionaries, and it
+cannot read encrypted codes. Scanning a catalogue code of that earlier
+library made no network call, which was verified in airplane mode. Only a
+Link code uses the network, and every result says whether it did.
 
 There is also a mobile web app at `/scan`. It is an installable PWA that works
 on both Android and iPhone, with camera scanning, photo decoding and paste.

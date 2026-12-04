@@ -44,11 +44,11 @@ const TEXT = {
     "pack.7": "The whole list is back, identical byte for byte.",
     "lock.1": "A prescription. It should not be readable by whoever finds the paper.",
     "lock.2": "Pick a type as usual.",
-    "lock.3": "Protect the code with a password. This kind can be revoked later.",
+    "lock.3": "Protect the code with a password. This kind cannot be guessed: the server counts the tries.",
     "lock.4": "A password is generated. Write it down: it cannot be recovered.",
     "lock.5": "The code is no larger than an unprotected one.",
     "lock.6": "Reading it on another device: the code asks for its password.",
-    "lock.7": "A wrong password opens nothing.",
+    "lock.7": "A wrong password opens nothing, and five of them lock the code for a while.",
     "lock.fel": "WRONGPASSWORD",
     "lock.8": "The right password opens it.",
     "lock.9": "Revoke the key, and the printed code is dead for everyone.",
@@ -69,11 +69,11 @@ const TEXT = {
     "pack.7": "Hela listan är tillbaka, identisk byte för byte.",
     "lock.1": "Ett recept. Den som hittar papperet ska inte kunna läsa det.",
     "lock.2": "Välj typ som vanligt.",
-    "lock.3": "Skydda koden med lösenord. Den här sorten kan spärras i efterhand.",
+    "lock.3": "Skydda koden med lösenord. Den här sorten går inte att gissa: servern räknar försöken.",
     "lock.4": "Ett lösenord skapas. Skriv ner det: det går inte att ta fram igen.",
     "lock.5": "Koden är inte större än en oskyddad.",
     "lock.6": "Läsning på en annan enhet: koden frågar efter lösenordet.",
-    "lock.7": "Fel lösenord öppnar ingenting.",
+    "lock.7": "Fel lösenord öppnar ingenting, och fem fel låser koden en stund.",
     "lock.fel": "FELLOSENORD23",
     "lock.8": "Rätt lösenord öppnar den.",
     "lock.9": "Spärra nyckeln, så är den utskrivna koden död för alla.",
@@ -282,7 +282,7 @@ const filmer = {
     await paus(550);
     await f.kor(`__cap(${T("lock.3")}); await __visa("#krypto-ruta", "center")`);
     await paus(950);
-    await f.kor(`await __valj("#krypto-suite", "K")`);
+    await f.kor(`await __valj("#krypto-suite", "S")`);
     await paus(1350);
     await f.kor(`__cap(${T("lock.4")}); await __peka("#krypto-kod")`);
     await paus(1850);

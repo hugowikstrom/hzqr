@@ -50,6 +50,16 @@ bytes derive_profile_key(const std::string& code, const std::string& profile_id,
                          unsigned dict_version);
 bytes derive_code_key(const bytes& profile_key, const std::string& salt);
 
+// Suite S: the server holds the lock. A reader computes x from the password
+// and the record's public salt, asks the server to turn x into y (the server
+// counts wrong ones), and derives the key from y. assist_answer and
+// assist_verifier are the server's half; they are here so the vectors can be
+// checked, not because a reader ever holds the secret.
+bytes assist_input(const std::string& code, const bytes& salt);
+bytes assist_answer(const bytes& secret, const std::string& key_id, const bytes& x);
+bytes assist_key(const bytes& y);
+bytes assist_verifier(const bytes& y);
+
 // The permutation first, then the pad; open() is the exact inverse. `pad`
 // may be null. Throws on a payload under CRYPT_MIN_BYTES or a short pad.
 bytes seal(const bytes& key, const bytes& tweak, const bytes& plaintext,

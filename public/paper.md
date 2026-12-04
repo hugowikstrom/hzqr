@@ -14,11 +14,11 @@ the EU Digital COVID Certificate (HC1) and SMART Health Cards (SHC) — compress
 without a dictionary and therefore operate far below what is achievable. We
 describe hZqr, which combines a measured, clustered dictionary library with a
 compact header and a base-44 payload encoding, and we evaluate it
-against those designs on 136 held-out documents drawn from seven payload
+against those designs on 136 held-out documents drawn from nine payload
 families. hZqr produces a median of 746 QR characters where HC1 produces 1,450
 and SHC 2,541 — factors of 1.94 and 3.41 — and fits 132 of 136 documents into a
 single symbol against 128 and 126. On FHIR JSON the full stack reaches QR
-version 9 where both deployed designs reach version 22.
+version 9 where HC1 reaches version 22 and SHC version 23.
 
 The larger contribution is methodological, and most of it is negative. A
 proposed hexadecimal pre-transform enlarges every one of 2,560 documents
@@ -29,7 +29,7 @@ than measuring them one at a time shows they are not additive: the better a
 structure layer performs alone, the more of its work the dictionary has already
 done, so an elaborate typed encoding loses to simply omitting field names. And
 four of our own published figures were wrong — a structure layer measured at
-35 % without a dictionary is worth 8.3 % with one and a working decoder; an
+35 % without a dictionary is worth 18.3 % with one, and 8.3 % once a working decoder pays for the shape stream; an
 overall saving of 31 % was 24.8 % after deduplication; and a summary table
 mislabelled which of its own measurements was which. We report the corrections
 and their sizes, because the size of the correction is the finding. We further
@@ -63,7 +63,7 @@ That omission is the subject of this work. A dictionary trained on the kind of
 document being sent converts repeated structure — field names, terminology
 URIs, boilerplate — from transmitted bytes into shared prior knowledge. The
 cost is that both parties must hold the dictionary; the benefit, as we measure
-below, is a factor of three to four against the deployed alternatives.
+below, is a factor of 1.9 against HC1 and 3.4 against SHC.
 
 **Scope.** hZqr addresses two channels. The first is the QR symbol, where the
 alphabet and the symbol version are the binding constraints and where the measurements
@@ -71,27 +71,27 @@ in this paper are taken. The second is device-to-device communication over a
 link whose protocol messages are themselves compressible and repetitive. The
 dictionary and header machinery is identical; only the final alphabet layer
 differs, and for a byte-transparent link it is omitted entirely, which removes
-the 3 % alphabet overhead described in §5.
+the alphabet overhead of §2.1 and §5.3 — 2.89 % for Base45, 0.59 % for the packed form.
 
 **Contributions.**
 
 0. A measurement showing that a dictionary and a structure-encoding layer
    overlap: measured separately they appear to sum to more than they deliver
-   together (§7.3).
+   together (§7.6).
 1. A method for selecting a dictionary library by measured saving on held-out
    data rather than by document type, and the measured demonstration that this
    beats type-named allocation even on the types the names were chosen for
    (§4).
-2. A compact header carrying the dictionary identity in a single 8-bit field
-   with four escapes for privately registered dictionaries, reducing framing
-   from 13 QR characters to approximately 1.5 (§5).
+2. A compact header carrying the profile identity in a flat 24-bit field,
+   chosen over an 8-bit field with four escapes because it removes a silent misdecode, reducing framing
+   from 13 QR characters to approximately 4.4, or 7.6 with the `HZ:` marker measured in §5.4 (§5).
 3. A payload encoding that converts the whole message in one radix conversion
    rather than two bytes at a time, recovering most of the 2.89 % that Base45
    discards — 2.3 % net, the remainder being the cost of dropping the space
    character from the alphabet (§5.3).
 4. An evaluation against HC1, SHC, plain deflate and a proposed hexadecimal
-   scheme across seven payload families (§6).
-5. Four negative results that constrain the design space (§7).
+   scheme across nine payload families (§6).
+5. Seven negative and self-critical results that constrain the design space (§7).
 
 ---
 
@@ -112,8 +112,8 @@ Brotli (RFC 7932) accepts a raw dictionary that functions as an LZ prefix:
 back-references may point into it as though it preceded the data. Zstandard
 accepts trained dictionaries that additionally carry entropy tables. Deflate
 accepts a preset dictionary bounded by its 32 kB window, and the zlib container
-records an Adler-32 of that dictionary in the header, giving a dictionary
-identity check the other two formats lack.
+records an Adler-32 of that dictionary in the header (`DICTID`, RFC 1950). A Zstandard frame has an optional
+`Dictionary_ID` (RFC 8878) for formatted dictionaries, but the raw-content dictionaries hZqr passes to it carry none, and a Brotli stream has no such field at all.
 
 An LZ prefix cannot be extended in place. Growing a dictionary shifts every
 back-reference distance and silently invalidates every previously encoded
@@ -126,7 +126,7 @@ property, not compression ratio, dominates their governance.
 
 ### 3.1 Corpus
 
-7,906 documents in 29 evaluable families, after deduplication: HL7 FHIR R4 instance examples in JSON and XML,
+The corpus held 7,906 documents in 29 evaluable families at the deduplication of §7.5, and has since been extended by 217 weather documents from eight providers and validated on 33 families: HL7 FHIR R4 instance examples in JSON and XML,
 system XML, a generated catalogue of 1,000 document types, and 1,672 documents
 harvested from public APIs and repositories — JSON Schema, OpenAPI, npm and
 PyPI metadata, GBFS bicycle-share feeds, weather forecasts, RSS and Atom,
@@ -175,16 +175,16 @@ more than 5 %. §7.4 reports what this is worth.
 ## 4. The dictionary library
 
 The shipped library is **81 dictionaries, 2.53 MB**, reducing the median
-payload on the validation half from 920 B to 728 B (20.8 %) and reaching 88.6 %
-of what all 401 candidates could attain, across 33 payload families. 30 of the
+payload on the validation half from 920 B to 728 B (20.8 % on the unrounded medians) and reaching 88.6 %
+of what all 401 candidates — the 400 clusters of §3.3 and one per-family floor dictionary of §3.5 — could attain, across 33 payload families. 30 of the
 81 carry a structure transform chosen by measurement; 50 carry none; one
 carries `markup-split-v1`.
 
 Two cautions attach to that headline. It is **after** the deduplication of
 §7.5, where the same pipeline previously reported 31.0 % — the difference is
-leakage, not regression. And it is **not comparable** to the 24.8 % reported
-before the weather corpus was split across eight providers: the median is taken
-over families, and the number of families changed. Per family almost everything
+leakage, not regression. And it is **not comparable** to the 24.8 % that §7.5 reports
+after deduplication but before the weather corpus was re-harvested from eight providers: the median is taken
+over validation documents, at most eight per family, and the number of families changed. Per family almost everything
 improved; the aggregate did not, and the two should not be read as a trend.
 
 Against 299 held-out documents, a library of 71 content-clustered dictionaries
@@ -201,16 +201,16 @@ at a quarter of the storage, not that clustering beats naming at matched size.
 
 **Saturation.** With 400 candidates, greedy ran dry after 139 dictionaries;
 95 % of the attainable gain was reached at 64, 99 % at 108, 99.9 % at 128. The
-marginal value per dictionary falls by a factor of 240 across that range: 22.0
-bytes each for the first eight, 0.00 for the hundredth through the
+marginal value per dictionary falls by a factor of about 180 across that range: 14,311
+bytes saved across the held-out set for each of the first eight, 79 for each of the hundredth through the
 hundred-and-twenty-eighth. An earlier run with 150 candidates appeared to
 saturate at 52; that was a property of the candidate generator, not of the
 corpus, and is reported here because it changed the recommended library size.
 
 ### 4.1 How large should a dictionary be
 
-The library was built under a 32 kB cap per dictionary, a figure inherited from
-a source comment attributing it to Brotli's LZ window. Brotli's window at
+The library was built under a 32 kB cap per dictionary, a figure chosen as a third of
+the 110 kB that a source comment attributes to Brotli's LZ window. Brotli's window at
 quality 11 is 4 MB, so the cap was a third of a number that was itself
 mistaken. Because raising it costs storage and nothing else, this is the
 cheapest unexamined parameter in the design, and it is the largest unclaimed
@@ -237,7 +237,7 @@ A sizing *policy* outperforms a cap. Allocating `clamp(5 % of available
 training material, 32 kB, 256 kB)` buys a median 1.9 % for 1.99 MB of
 dictionaries, where reaching every family's measured best costs 18.86 MB. It
 also **beats greedy marginal allocation at equal storage**, which is not the
-expected result: greedy allocation is optimal when the marginal-return curves
+expected result: greedy allocation is optimal when returns diminish — when the payload-against-size curves
 are convex, and these are not. Several families are flat for three successive
 caps and then drop, so greedy spends its budget on the families that improve
 soonest rather than on those that improve most.
@@ -300,7 +300,7 @@ decoder reads it, and the conversion is bignum arithmetic over the whole
 message — irrelevant for payloads under a few kilobytes that are always read
 whole, and not irrelevant above that.
 
-Over 64 held-out documents this framing moves 27 to a lower QR version and
+Over 64 held-out documents this framing, with the one-character header E08 measured and no marker, moves 27 to a lower QR version and
 raises the largest payload that fits a single version-40-L symbol from 2,855 to
 2,930 bytes.
 
@@ -324,13 +324,13 @@ and a codec — so the codec and the dictionary version leave the wire entirely,
 the latter because a new dictionary becomes a new identifier rather than a
 version bump of an old one.
 
-Measured on the 64 held-out documents of §6:
+Measured on the 64 held-out FHIR documents of §5.1, framing only:
 
 | form | median characters | documents dropping ≥1 QR version | documents made worse |
 |---|--:|--:|--:|
 | `HZ1:R<K><ID>:` + Base45 | 326 | — | — |
-| 8-bit slot, packed | 310 | 22/64 | 0 |
-| **24-bit flat, packed** | **314** | **18/64** | **0** |
+| `HZ:` + 8-bit slot, packed | 310 | 22/64 | 0 |
+| **`HZ:` + 24-bit flat, packed** | **314** | **18/64** | **0** |
 
 The wider identifier costs 2.9 characters and gives back 4 of the 22 version
 improvements. Nothing gets worse, and the single-symbol ceiling still rises
@@ -374,10 +374,10 @@ anyone specifying a comparable format.
 
 ## 6. Evaluation
 
-136 held-out documents, seven payload families, nine encodings, error
+136 held-out documents, nine payload families and one document never trained on, nine encodings, error
 correction level L. The hZqr rows were measured against an earlier 63-dictionary
-library; the shipped 87-dictionary library is better on every family measured,
-so these rows are conservative. QR versions were measured with `qrencode` and read back from the
+library; the shipped 81-dictionary library has not been re-measured on these documents,
+so these rows describe the earlier library. QR versions were measured with `qrencode` and read back from the
 rendered symbol rather than computed from the capacity tables.
 
 | encoding | median QR characters | vs hZqr | fits one symbol |
@@ -389,6 +389,7 @@ rendered symbol rather than computed from the capacity tables.
 | SHC (deflate + base64url + numeric) | 2,541 | 3.41× | 126/136 |
 | Brotli, no dictionary | 1,209 | 1.62× | 130/136 |
 | hZqr, long header | 775 | 1.04× | 130/136 |
+| hZqr, one-character header, Base45 | 763 | 1.02× | 130/136 |
 | **hZqr, compact header, packed base-44** | **746** | **1.00×** | **132/136** |
 
 Uncompressed, 58 % of these documents do not fit in a QR code at all.
@@ -407,8 +408,8 @@ documents, Brotli at quality 11 produced 57,542 bytes in total; Zstandard at
 level 19 produced 63,381 (+10.1 %), at level 22 with `--ultra` 63,356, and with
 `--patch-from` 63,405. Enlarging Brotli's window to 2²⁴ changed nothing, which
 is expected at a 32 kB dictionary and indicates that Zstandard's deficit is not
-a window effect. We attribute it to Brotli's mandatory 120 kB static
-dictionary, for which Zstandard has no counterpart.
+a window effect. Nor is it explained by Brotli's mandatory 120 kB static dictionary:
+§7.6 tests that attribution and it fails. The cause is not established; context modelling and block splitting at quality 11 are the most plausible candidates, and neither was measured.
 
 **Implementation cost.** The compiled Brotli decoder is 55.7 kB against an
 encoder of 686.9 kB, a ratio of 12. A conforming decoder must additionally
@@ -429,7 +430,7 @@ before compressing. Across 2,560 documents in two corpora and three codecs,
 information per symbol, which leaves the entropy nominally unchanged but moves
 every match length and back-reference distance into longer codes and destroys
 the byte-aligned structure Brotli's context modelling assumes. As a transport
-alphabet it costs a further 33.3 % of QR capacity against Base45.
+alphabet it needs 33.3 % more QR characters than Base45 for the same bytes, which is 25 % less data in a given symbol.
 
 The instinct behind the proposal was nonetheless partly correct. A table
 mapping field names to short codes is worth −18.4 % on FHIR; not transmitting
@@ -483,16 +484,16 @@ entered the comparison, then the decoder did.
 
 Greedy facility location maximises total bytes saved and therefore allocates
 against document volume, not against compressibility. On the validation half,
-short comment records obtained 33.3 % from the best of 53 utility-selected
-dictionaries and 45.4 % from a single dictionary of their own, a swing of 12.1
+short comment records obtained 33.3 % from the best of the 53 utility-selected dictionaries of an earlier build, measured before the deduplication of §7.5,
+and 45.4 % from a single dictionary of their own, a swing of 12.1
 points, and a dedicated dictionary for them survives the admission test in the
 shipped library.
 
 Two more dramatic examples — weather forecasts at 57.2 points and
 bicycle-share feeds at 39.9 — **are withdrawn**. Both were measured before the
 deduplication of §7.5, and both families consist of documents that are
-near-copies of one another; after a near-duplicate-aware split, weather has no
-evaluable held-out documents at all and bicycle-share falls from 90.7 % to
+near-copies of one another; after a near-duplicate-aware split, weather, then a single family, had no
+evaluable held-out documents at all and bicycle-share fell from 90.7 % to
 8.3 %. The starvation effect is real and the mechanism is not in doubt, but
 this corpus cannot quantify it on the families where it looked largest.
 
@@ -548,8 +549,8 @@ trained on itself:
 | keys-dropped | 695 | **278** |
 | typed by inferred schema | 588 | 292 |
 
-Main effects, each with the others at their best: the dictionary is worth
-68.7 %, the structure layer 45.7 %, the alphabet 3.0 %.
+Main effects, each measured alone from the plain, dictionary-free baseline — not with the others at their best: the dictionary is worth
+68.7 % on plain documents (1,084 → 339), the typed structure layer 45.7 % without a dictionary (1,084 → 588), the alphabet 3.0 % (350 → 339). With the others at their best the dictionary is worth 60 % (695 → 278) and the structure layer 18.1 %. Percentages are computed from unrounded medians.
 
 The interaction is the result. Typing the values beats merely dropping the
 field names by ten points when there is no dictionary — 45.7 % against 35.9 % —
@@ -580,19 +581,19 @@ A hypothesis failed here that is worth recording. Brotli's lead is widely
 attributed to its mandatory 120 kB static dictionary of natural-language and
 web vocabulary, of which a shape stream and a value stream contain far less. If
 that were the explanation the gap should collapse under the transform. It
-narrowed from +6.9 % to +5.4 % — 1.5 points, the right direction and nowhere
+narrowed from +6.9 % to +5.4 % (ratios of the unrounded medians; the table shows them rounded) — 1.5 points, the right direction and nowhere
 near enough.
 
-More usefully: **zlib is 1.0 % behind Brotli once a dictionary is present.**
+More usefully: **raw deflate is 1.0 % behind Brotli on plain documents once a dictionary is present** (unrounded medians; 242 against 240 as tabulated), and about 1.8 % behind under the transform (228 against 224).
 That corrects a figure we quoted earlier, which compared Brotli *with* a
 dictionary against zlib *without* one. At a third of the decoder footprint, and
-with `DICTID` giving it the in-stream dictionary identity check Brotli lacks,
+with the zlib container's `DICTID` available as an in-stream dictionary identity check for 10 further bytes (not in the 242: the measurement is raw deflate),
 zlib is a live option for an embedded reader rather than a concession.
 
-All four dimensions, each measured with the others at their best: the
-dictionary 67.5 %, the structure layer 35.9 % alone and 18.3 % on top of a
+All four dimensions, each with the condition it was measured under: the
+dictionary 67.5 % on plain documents in bytes (739 → 240; 68.7 % in QR characters above), the structure layer 35.9 % without a dictionary and 18.3 % on top of a
 dictionary — 8.3 % once a codec that actually decodes pays for the shape
-stream — the codec 1.0 %, the alphabet 3.0 %. They are not additive.
+stream — the codec 1.0 % (Brotli over raw deflate, plain documents, with a dictionary), the alphabet 3.0 %. They are not additive.
 
 An earlier version of this summary read "18.3 % alone and 6.7 % on top of a
 dictionary". Both labels were wrong. 18.3 % is E10's figure for the structure
@@ -605,8 +606,8 @@ same failure mode as §7.5 and reached further.
 
 ### 7.7 A shortlist asks containment, not similarity
 
-Automatic profile selection requires a cheap pre-filter: scoring 81 — or 1,000
-— dictionaries by running the codec with each is not available at packing time,
+The shipped encoder selects a profile through a cheap pre-filter: scoring 81 — or 1,000
+— dictionaries by running the codec with each costs about 1.2 s single-threaded at 81 and 15 s at 1,000 (14.9 ms a run, E05),
 so each profile carries a signature of key names and frequent words, and only a
 shortlist is measured for real.
 
@@ -657,7 +658,7 @@ Over a variable-length message that means a wide-block tweakable
 pseudorandom permutation; an authentication tag, a transmitted nonce and a
 wrapped key each cost bytes, and there is no fourth option.
 
-This is not a novel situation but a standardised one. IEEE 1619.2-2025,
+This is not a novel situation but a standardised one. IEEE Std 1619.2,
 *Wide-Block Encryption for Shared Storage Media*, specifies EME2-AES for
 precisely this shape of problem, and its own rationale states the trade we
 arrive at independently: it favours fixed-size blocks without expansion, and
@@ -667,9 +668,9 @@ ours — confidentiality is available at zero expansion, and detection is not.
 
 This excludes RSA, and not marginally. An RSA ciphertext is the size of the
 modulus whatever the input; OAEP padding costs 2·hashlen + 2 = 66 bytes before
-anything else; and RSA-4096, the only modulus large enough to hold a median
-payload directly, caps the message at 446 bytes, below our median of 504. For
-real payloads RSA means hybrid encryption and a 256-byte wrapped key, 56 % of
+anything else; and RSA-4096, the only common modulus (512 bytes) at least as long as a median
+payload, caps the message at 512 − 66 = 446 bytes, below our median of 504. For
+real payloads RSA means hybrid encryption — a 256-byte wrapped key, a 12-byte nonce and a 16-byte tag, 284 bytes, 56 % of
 the median. X25519 with ChaCha20-Poly1305 costs 60 bytes, password-derived
 AES-GCM 44 bytes, and a length-preserving symmetric construction zero.
 
@@ -714,7 +715,7 @@ documents compressed with a matching dictionary:
 accepted by a reader. The permutation eliminated the single-bit case in this test because any
 change randomises the entire plaintext, which the plaintext's own redundancy
 then rejects: 0 of 40,000 random byte strings survived decompression, bounding
-that redundancy at ≥ 16.9 bits. The composition also degrades gracefully under
+that redundancy at about 15 bits (log₂ 40,000 = 15.3; 13.7 at 95 % confidence), once an empty result is refused. The composition also degrades gracefully under
 the operator's worst plausible error, pad reuse, where a bare pad surrenders
 P₁ ⊕ P₂ and the composition does not.
 
@@ -724,11 +725,11 @@ P₁ ⊕ P₂ and the composition does not.
 |---|---|
 | neither the password nor the pad | **information-theoretically impossible** |
 | the 50-bit password, not the pad | **information-theoretically impossible** |
-| the pad, not the password | 2⁵⁰ scrypt evaluations |
+| the pad, not the password | up to 2⁵⁰ scrypt evaluations, 2⁴⁹ expected |
 
 The first two are not computational claims. For a 504-byte payload there are
-2⁴⁰³² candidate pads, of which approximately 2⁴⁰¹⁵ decrypt the observed
-ciphertext to a byte string that decompresses; unbounded computation yields
+2⁴⁰³² candidate pads, and one of them for every well-formed 504-byte compressed document decrypts the observed
+ciphertext to it — fewer than one pad in 2¹⁵ by the measurement of §8.3, and still as many as there are such documents; unbounded computation yields
 astronomically many equally consistent plaintexts and no means of
 discrimination. Holding the password without the pad gains nothing at all, which is
 worth stating as a design property: the pad carries the entire secrecy, and the
@@ -738,11 +739,28 @@ The third case is the only computation, and its cost is dominated by the key
 derivation — measured at 120 ms per scrypt evaluation at N = 2¹⁵, r = 8, which
 is 681 times the cost of the Feistel inversion. Assuming memory-bandwidth-bound
 scrypt at 8,736 evaluations per second on a 3.35 TB/s GPU, a 50-bit password
-requires 2,042 GPU-years, two years on a thousand GPUs and 7.5 days on a
+requires 2,042 GPU-years on average (2⁴⁹ evaluations; 4,084 to exhaust the space), two years on a thousand GPUs and 7.5 days on a
 hundred thousand. Raising the password to 64 bits multiplies that by 16,384 at no
 cost in bytes or latency, whereas raising scrypt to N = 2¹⁷ multiplies it by
 four and quadruples a mobile client's memory requirement. **Entropy is the
 cheap parameter; key-derivation cost is not.**
+
+**A fifth suite removes the offline search altogether.** The middle case
+above assumes the adversary can evaluate the key derivation at will, which
+holds because the key record is served to anyone presenting the identifier
+printed in the symbol. Suite S withholds one 32-byte secret: the reader
+computes x = scrypt(password, salt) and the server alone computes
+y = HMAC(secret, id ‖ x), from which the reader derives the key. Each guess is
+then a request, and the server admits five wrong ones per key in fifteen
+minutes — 480 a day, so a 30-bit password lasts about 3,000 years on average
+irrespective of the adversary's hardware. The symbol is no longer, since the
+suite is recorded in the key record and bound into the tweak. The costs are a
+network round trip at every read, a fifteen-minute lockout that anyone holding
+the symbol can provoke, and a server that sees x; an adversary who obtains
+both the server's store and the symbol is back in the middle case. The
+construction uses only HMAC-SHA256 and scrypt. A blinded evaluation (an OPRF)
+would also hide x from the server, at the price of group arithmetic in every
+implementation, and is left as future work.
 
 ### 8.5 What zero growth cannot provide
 
@@ -754,7 +772,7 @@ signature is incompressible evidence and must be transmitted.
 
 A clinical suite therefore pays for what it needs: RSA-2048-OAEP wrapping an
 AES-256-GCM key together with an **RSA-PSS-2048 signature**, 544 bytes, which
-reduces the largest document a single QR code can carry from 2,929 to 2,385
+reduces the largest document a single QR code can carry from 2,926 to 2,382
 bytes.
 
 The choice of signature algorithm is constrained by deployed PKI rather than by
@@ -782,7 +800,7 @@ than the other self-contained types disclose, and a property that belongs in
 the user-facing comparison rather than in a footnote. **No decoder caches
 yet**, so at present the server observes every read.
 
-`hZqr-E1` is implemented and carried on the wire as a fifth payload type,
+The wire format in service is still the `HZ1:` header with a Base45 body; the packed form of §5.3–5.4 exists as a verified codec and is not yet wired in. `hZqr-E1` is implemented and carried on that wire as a fifth payload type,
 `HZ1:E<KEYID>:`, in which the six-character key id replaces both the codec
 letter and the profile identifier; the codec, profile, transform and
 dictionary move into the key record the decoder fetches. The consequence is
@@ -813,7 +831,7 @@ The corpus is not a sample of what is placed behind QR codes; it is a sample of
 what is freely available, and it is dominated by FHIR and XML because those are
 published in bulk. Families with few validation documents — plain text, CSV,
 PyPI — are reported for the shape of their behaviour and support no
-quantitative claim. Weather forecasts have none at all after deduplication.
+quantitative claim. Weather forecasts had none at all after deduplication; re-harvested from eight providers, four provider families now have validation documents.
 
 No signatures are counted anywhere. HC1 and SHC carry COSE and JWS respectively,
 roughly 100–300 incompressible bytes, and hZqr carries none. Including them
@@ -828,8 +846,8 @@ The hexadecimal encoding evaluated in §6 and §7.1 is a reconstruction from a
 written description, not from a reference implementation.
 
 Dictionary selection is oracular: each document is measured against the whole
-library and the best taken. At this scale this is what an encoder does in
-practice — 784 ms single-threaded over 55 dictionaries, measured — so the oracle is realistic at
+library and the best taken. The shipped encoder does not do this — it measures a signature shortlist of 16 (§7.7), which contains the oracle's choice for 86 % of documents — but an encoder could in
+practice — 784 ms single-threaded over an earlier 55-dictionary build, measured, and not re-timed for the shipped 81 — so the oracle is attainable at
 this scale, and was not at the 1,000-profile scale it replaced.
 
 ---
@@ -874,8 +892,8 @@ symbols, which the key-record form, having no nonce, cannot avoid.
 
 Admission to the fixed library should require evidence rather than assertion: a
 candidate dictionary demonstrating, on documents it was not trained on, an
-improvement over the dictionaries that already exist. The escape tiers of §5.2
-exist so that the long tail need not be permanent — a dictionary serving a
+improvement over the dictionaries that already exist. The escape tiers of §5.2, which the flat identifier of §5.4 replaces without yet providing a private range,
+existed so that the long tail need not be permanent — a dictionary serving a
 quarter of a byte on average and two hundred bytes to its own users belongs
 behind a private serial, downloaded by those who need it, rather than carried
 forever by everyone.
@@ -897,16 +915,16 @@ measurements was which, and a figure in it with no measured source at all,
 reproduced from the paper onto the project's public pages. Selecting by measured
 saving on held-out data outperforms selecting by document type even on the
 types the names were chosen for, and the deployed health-QR designs — which
-select no dictionary at all — leave a factor of three to four unclaimed.
+select no dictionary at all — leave a factor of 1.9 to 3.4 unclaimed.
 
 Framing is worth pursuing and is second-order: the complete header and alphabet
-work recovers 3.7 %, against the dictionary's factor of 3.7 on matching
+work recovers 3.7 %, against the dictionary's factor of 3.5 on matching
 content. Its value is not only in bytes — the flat identifier of §5.4 removes
 a silent-misdecode class from every future implementation, which is worth more
-than the characters it costs. The largest unclaimed item remains the schema layer of §7.3,
-generated from specification rather than inferred from examples — but measured
-fairly, against a dictionary trained on the same arrangement, it is worth about
-18 %, not the 35 % a dictionary-free measurement suggests, and the elaborate
+than the characters it costs. The largest unclaimed gain is the dictionary cap of §4.1, a median 9.8 %. The schema layer of §7.3,
+generated from specification rather than inferred from examples, comes second: measured
+fairly, against a dictionary trained on the same arrangement and with a codec that decodes, it is worth
+8.3 % — not the 18 % of a one-way proxy, nor the 35 % a dictionary-free measurement suggests — and the elaborate
 typed encoding it was designed to enable is measurably *worse* in combination
 than simply not transmitting the field names (§7.6). The difference is the
 dictionary doing the structure layer's work before it runs. It is the kind of
@@ -915,7 +933,7 @@ one at a time, and it is why this paper reports a factorial design rather than a
 of improvements.
 
 Two results arrived after the factorial and point in opposite directions about
-how much is left. The dictionary size cap was never measured, only inherited
+how much is left. The dictionary size cap was never measured above 110 kB, a ceiling inherited
 from a mistaken comment, and measuring it returns a median 9.8 % for storage
 alone — so the dominant layer was not even being operated at its own optimum.
 Against that, confidentiality turns out to be available at exactly zero
@@ -930,7 +948,7 @@ arithmetic rather than engineering.
 
 Implementation, corpora manifests, every measurement script and the per-document
 results for each experiment are in the project repository under [`research/`](https://github.com/hugowikstrom/hzqr/tree/master/research),
-E01 through E17.
+E01 through E21.
 Each experiment directory states the claim tested, the method, the provenance of
 its corpus, the results, **what the experiment does not show**, and the commands
 that reproduce it.

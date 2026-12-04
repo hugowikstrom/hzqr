@@ -23,7 +23,7 @@ const int ROUNDS = 4;
 const uint64_t SCRYPT_N = 1u << 15;
 const uint64_t SCRYPT_R = 8;
 const uint64_t SCRYPT_P = 1;
-// These parameters need 128 * r * (N + 2) bytes = 32 MiB + 3072. OpenSSL's
+// These parameters need 128 * r * (N + p + 2) bytes = 32 MiB + 3072. OpenSSL's
 // default ceiling and the obvious 32 MiB are BOTH refused (measured), and the
 // refusal reads like a bug rather than a limit. So it is set well clear.
 const uint64_t SCRYPT_MAXMEM = 64ull << 20;
@@ -209,6 +209,22 @@ bytes derive_code_key(const bytes& profile_key, const std::string& salt) {
   append(info, salt);
   return hmac_sha256(profile_key, info);
 }
+
+bytes assist_input(const std::string& code, const bytes& salt) {
+  if (code.empty())
+    throw std::runtime_error("suite S has no meaning without a password");
+  return scrypt32(normalise_code(code), salt);
+}
+
+bytes assist_answer(const bytes& secret, const std::string& key_id, const bytes& x) {
+  bytes info = labelled("/assist");
+  append(info, key_id);
+  info.insert(info.end(), x.begin(), x.end());
+  return hmac_sha256(secret, info);
+}
+
+bytes assist_key(const bytes& y) { return hmac_sha256(y, labelled("/key-assist")); }
+bytes assist_verifier(const bytes& y) { return hmac_sha256(y, labelled("/verify")); }
 
 bytes seal(const bytes& key, const bytes& tweak, const bytes& plaintext,
            const bytes* pad) {

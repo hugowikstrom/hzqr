@@ -30,7 +30,7 @@ Schemat beskriver dokumentets form, och både den som skriver och den som läser
 har det. Därför **skickas nycklarna aldrig**. Värden som kommer ur en känd
 uppsättning skickas som ett tal i stället för ett ord.
 
-Här är ett riktigt svenskt kvitto, före och efter:
+Här är ett handskrivet svenskt kvitto ur testuppsättningen, före och efter:
 
 ```
 före   1 066 tecken minifierad JSON
@@ -125,7 +125,7 @@ inget mätbart för de övriga.
 
 Det gällde den tidigare katalogen, och det är inte sista ordet. De 81
 ordböcker som följer med i dag ligger alla på gränsen. En senare mätning på
-17 dokumentfamiljer visade att en högre gräns är värd 9,8 % i median, och
+17 dokumentfamiljer visade att en högre gräns är värd upp till 9,8 % i median, och
 betydligt mer för vissa familjer. Den ändringen är inte införd än. Mer om det
 finns under [vad vi mätte](/results).
 
@@ -239,7 +239,8 @@ gjort det omöjligt att spara resultatet. Skyddet består fortfarande helt av
 lösenordets entropi och kostnaden för scrypt.
 
 **Krypteringen ligger inte i profilen.** En profil är offentlig, delad och
-oföränderlig. En nyckel hör till en enda kod, är hemlig och går att spärra.
+oföränderlig. En nyckelpost hör till en enda kod och går att radera. Den är
+inte hemlig för den som har skannat koden.
 En nyckel i en profil skulle antingen vara en hemlighet som publiceras för alla
 eller ge en profil som ingen annan kan använda. Kopplingen går bara åt ett
 håll: en profil får *kräva* kryptering, och då vägrar kodaren att göra en
@@ -252,16 +253,16 @@ att ta tillbaka:
 |---|---|---|
 | **Bara lösenord, serverlös** | enbart lösenordet | ingenting lagras någonstans. Ingen nyckelpost, ingen hämtning, ingen server. Läsaren behöver papperet och lösenordet. |
 | **Bara lösenord, med post** | enbart lösenordet | ingenting *hemligt* lagras, så en stulen serverdatabas avslöjar inget. Posten måste ändå hämtas. |
-| **Lösenord + servernyckel** | lösenordet och 32 byte som ligger på servern | **spärr**. När nyckelposten raderas slutar alla koder under den att fungera, för gott. |
+| **Lösenord + servernyckel** | lösenordet och 32 byte som ligger på servern | **spärr**. När nyckelposten raderas slutar koden, och alla utskrifter av den, att fungera för gott. |
 | **Lösenord + engångsmatris** | lösenordet och en matris som är lika lång som just den kodtexten | ovillkorlig sekretess mot den som aldrig får matrisen, och matrisen kan förstöras vid första läsningen. |
 
 **Det är lösenordet som skyddar innehållet. Läs gärna den meningen två
-gånger.** Nyckelposten är offentlig, eftersom varje avkodare måste kunna slå
-upp den. Annars skulle ingen krypterad kod gå att läsa. Servernyckeln och
+gånger.** Nyckelposten kan hämtas av alla som har det sex tecken långa
+nyckel-id som står i koden, eftersom varje avkodare måste kunna slå upp den. Annars skulle ingen krypterad kod gå att läsa. Servernyckeln och
 matrisen stoppar därför inte den som har skannat koden och har nät. Utan
 lösenord blir koden bara svårläst och möjlig att spärra, inte hemlig.
 Därför vägrar sajten att kryptera utan lösenord. Lösenordet är den enda hemlighet som
-servern aldrig ser.
+servern aldrig sparar.
 
 **Det här ger krypteringen fortfarande inte: bevis för vem som har gjort
 koden.** Den
@@ -275,8 +276,8 @@ inte misstag:
 
 - **Det går inte att skilja fel lösenord från en skadad kod.** För det krävs
   en autentiseringstagg, och en sådan kostar byte. Det som avvisar ett felaktigt
-  lösenord är dokumentets egen redundans. Den är uppmätt till minst 16,9 bitar, och
-  0 av 40 000 slumpsträngar klarade dekomprimeringen.
+  lösenord är dokumentets egen redundans. I ett test blev 0 av 40 000
+  slumpsträngar ett dokument, vilket motsvarar ungefär 15 bitar.
 - **Ett förlorat lösenord är ett förlorat dokument.** Lösenordet går varken
   att återställa eller byta. En utskriven kod går bara att läsa med sitt lösenord.
 
@@ -439,7 +440,7 @@ Hela försvaret vilar alltså på lösenordet, och dess styrka avgör utgången:
 
 | Lösenord | Styrka | Arbete för att gissa det |
 |---|---|---|
-| skapat av sajten, 13 tecken | 64 bitar | 33 miljoner GPU-år |
+| skapat av sajten, 16 tecken | 79 bitar | 1 300 miljarder GPU-år |
 | 50 bitar | 50 bitar | 2 042 GPU-år; 7,5 dygn på 100 000 grafikkort |
 | valt av en människa, till exempel 30 bitar | 30 bitar | 17 GPU-timmar |
 
@@ -448,7 +449,53 @@ scrypt 8 736 gånger i sekunden, och att rätt lösenord dyker upp när hälften
 av möjligheterna är prövade.
 
 Använd lösenordet som sajten skapar. Ett lösenord som är lätt för en
-människa att komma ihåg är lätt för en maskin att gissa.
+människa att komma ihåg är lätt för en maskin att gissa. Sajtens lösenord
+var tidigare 13 tecken, 64 bitar. Nu är det 16, vilket gör sökningen ungefär
+30 000 gånger längre och inte kostar något i koden.
+
+### Ett lås som servern behåller
+
+Tabellen ovan har en svaghet. Allt i nyckelposten lämnas ut, så gissandet
+sker på angriparens egna maskiner, och ett kort lösenord faller på några
+timmar.
+
+Ett av skyddsvalen stänger den vägen. Det heter svit S, och på sajten heter
+det "Lösenord som inte går att gissa". Servern behåller 32 hemliga byte och
+lämnar aldrig ut dem. Att öppna en kod tar då tre steg:
+
+1. Läsaren kör lösenordet genom scrypt, med ett salt ur nyckelposten, och
+   skickar resultatet till servern.
+2. Servern blandar resultatet med sin hemlighet och skickar tillbaka svaret.
+   Det steget kan bara servern göra.
+3. Läsaren räknar fram nyckeln ur svaret.
+
+Varje gissning är alltså en fråga till servern, och servern räknar dem. Den
+släpper igenom fem felaktiga lösenord per nyckel på en kvart. Sedan avvisar
+den allt för den nyckeln, även rätt lösenord, tills kvarten har gått.
+
+| Lösenord | Gissa det på egen hand | Gissa det genom servern |
+|---|---|---|
+| valt av en människa, 30 bitar | 17 GPU-timmar | ungefär 3 000 år |
+
+Fem försök per kvart är 480 om dygnet. Mer hårdvara hjälper inte, eftersom
+gränsen sitter i servern och inte i räknearbetet. Koden är exakt lika lång
+som förut: vilken svit det är står i nyckelposten, inte i koden.
+
+Det här är den enda formen som kan skilja fel lösenord från en skadad kod.
+Servern vet vilket det var och talar om hur många försök som är kvar.
+
+Det har fyra kostnader.
+
+- **Läsaren behöver nät vid varje läsning.** Den serverlösa formen kan inte
+  få det här skyddet.
+- **Den som har koden kan låsa den.** Fem felaktiga lösenord stänger den för
+  ägaren i en kvart. Därför är det en fördröjning och inte en kod som
+  förstörs.
+- **Servern ser resultatet av scrypt.** En läsare på en annan maskin skickar
+  varken lösenordet eller innehållet till den. Sajtens egen avkodare skickar
+  båda, som för alla skyddade koder, och sparar ingetdera.
+- **Det skyddar inte mot servern.** Den som stjäl serverns nyckelförråd och
+  dessutom har koden kan gissa på egna maskiner igen.
 
 I ett enda fall blir matrisen ett verkligt andra lås: när den är borta. En
 engångsmatris förstörs efter första läsningen. Sedan kan ingen öppna koden,
@@ -487,7 +534,7 @@ den aldrig hade sett.
 | Ordböcker | 81 |
 | Alla tillsammans | **2,5 MB** |
 | Vad en avkodare hämtar | en ordbok, **aldrig mer än 32 kB** |
-| Med strukturomvandling, som ordnar om dokumentet före packningen | 30, var och en vald efter mätning |
+| Med strukturomvandling, som ordnar om dokumentet före packningen | 31, var och en vald efter mätning |
 | Dokumentfamiljer som täcks | 33 |
 | Kodtextens median, på dokument utanför träningen | 920 B → **728 B** |
 
@@ -522,7 +569,7 @@ innehåll:
 | Wikipedia-sammanfattningar | 41 % |
 | OpenAPI-beskrivningar | 29 % |
 | XML, båda varianterna | 18–42 % |
-| Markdown-dokumentation | 8–11 % |
+| Markdown-dokumentation | ungefär 10 % (få dokument) |
 | Ren löptext | ~0 % |
 
 Vid löptext tar det stopp. Ett dokument som mest består av unika meningar har
@@ -547,27 +594,27 @@ varandra att göra innan den får en plats.
 
 Tre val avgör hur mycket en kod kan bära: hur innehållet **packas**, hur det
 packade **skrivs in i koden** och om den som skriver och den som läser har en
-gemensam **ordbok**. Tabellen visar vad varje kombination kostar på 136
-dokument som ingen ordbok hade sett. Varje kolumn är sammanfattad för sig, så
-en rad beskriver inte ett enskilt dokument.
+gemensam **ordbok**. Tabellen visar medianen för varje kombination på 136
+dokument som ingen ordbok hade sett. Varje kolumn har sin egen median, så en
+rad beskriver inte ett enskilt dokument.
 
 | Metod | Så packas det | Packade byte | Tecken i koden | QR-version | Ryms i en kod |
 |---|---|---:|---:|---:|---:|
-| Okomprimerat | texten, byteläge | 3 121 B | 3 060 | 32 | 57 / 136 |
-| SMART Health Cards | deflate → base64url → siffror | 946 B | 2 527 | 23 | 126 / 136 |
-| EU:s covidbevis | CBOR → zlib → Base45 | 962 B | 1 447 | 22 | 128 / 136 |
-| Vanlig deflate | zlib → Base45 | 946 B | 1 418 | 22 | 128 / 136 |
-| hzQR utan ordbok | brotli → Base45 | 800 B | 1 208 | 20 | 130 / 136 |
-| hzQR | brotli + ordbok → Base45 | 504 B | 770 | 16 | 130 / 136 |
-| **hzQR, tätare kodning** | **brotli + ordbok → bas 44** | **504 B** | **741** | **15** | **132 / 136** |
+| Okomprimerat | texten, byteläge | 3 129 B | 3 062 | 32 | 57 / 136 |
+| SMART Health Cards | deflate → base64url → siffror | 951 B | 2 541 | 23 | 126 / 136 |
+| EU:s covidbevis | CBOR → zlib → Base45 | 964 B | 1 450 | 22 | 128 / 136 |
+| Vanlig deflate | zlib → Base45 | 951 B | 1 427 | 22 | 128 / 136 |
+| hzQR utan ordbok | brotli → Base45 | 801 B | 1 209 | 20 | 130 / 136 |
+| hzQR | brotli + ordbok → Base45 | 508 B | 775 | 16 | 130 / 136 |
+| **hzQR, tätare kodning** | **brotli + ordbok → bas 44** | **508 B** | **746** | **15** | **132 / 136** |
 
 Utan komprimering ryms 79 av de 136 dokumenten inte i någon QR-kod. Med
-vanlig komprimering är det 8 som inte ryms. Med en ordbok krymper den typiska koden
-sedan från 1 208 tecken till 770, och från QR-version 20 till 16. Sista raden
+vanlig komprimering är det 8 som inte ryms. Med en ordbok krymper mediankoden
+sedan från 1 209 tecken till 775, och från QR-version 20 till 16. Sista raden
 skriver samma byte med en tätare kodning, bas 44, i stället för Base45.
 
 **Antalet byte avgör inte ensamt.** SMART Health Cards och vanlig deflate ger
-samma 946 byte. SMART Health Cards skriver sedan ut dem som siffror. Det ger
+samma 951 byte. SMART Health Cards skriver sedan ut dem som siffror. Det ger
 78 % fler tecken. Men en siffra är billigare att lagra än en bokstav, så av
 själva koden går det bara åt ungefär 8 % mer. Det motsvarar en QR-version.
 Det som
@@ -575,13 +622,13 @@ avgör om en kod går att trycka är QR-versionen, och här är den avläst på 
 färdiga koden.
 
 **Ett binärt format hjälper inte när man ändå komprimerar.** EU:s covidbevis
-gör först om innehållet till CBOR. På de här dokumenten ger det 1 447 tecken,
-mot 1 418 när samma JSON komprimeras direkt. Komprimeringen tar redan bort de
+gör först om innehållet till CBOR. På de här dokumenten ger det 1 450 tecken,
+mot 1 427 när samma JSON komprimeras direkt. Komprimeringen tar redan bort de
 citattecken och upprepade nycklar som CBOR tar bort.
 
 Störst är skillnaden på journaldata i formatet FHIR. Där räcker QR-version 9
-för hzQR, medan EU:s covidbevis och SMART Health Cards behöver version 22.
-Det är 53 rutor per sida mot 105.
+för hzQR. EU:s covidbevis behöver version 22 och SMART Health Cards version
+23. Det är 53 rutor per sida mot 105 och 109.
 
 ### Vad varje del är värd
 
@@ -646,9 +693,9 @@ Det här avstår hzQR från för att hålla sig på noll byte:
 - **Signatur saknas.** Den som har nyckeln kan göra en kod som avkodas
   felfritt.
 - **Allt hänger på lösenordet.** Den som har koden kan pröva lösenord.
-  Lösenordet som sajten skapar har 64 bitar, och att gissa det tar 33
-  miljoner GPU-år. Ett kort lösenord som en människa har valt kan falla på
-  några timmar.
+  Lösenordet som sajten skapar har 79 bitar, och att gissa det tar 1 300
+  miljarder GPU-år. Ett kort lösenord som en människa har valt kan falla på
+  några timmar, om koden inte använder låset som servern behåller.
 - **Längden syns.** Kodens storlek avslöjar dokumentets storlek. I den
   serverlösa formen syns dessutom vilken sorts dokument det är.
 
@@ -685,7 +732,7 @@ ser det ut om vi bara jämför dokument i samma storleksklass, 1–3 kB:
 | Dokument på 1–3 kB | Andel av storleken utan ordbok |
 |---|---:|
 | Syntetiska | **51,6 %** |
-| Handskrivna | **77,7 %** |
+| Handskrivna, första uppsättningen | **77,7 %** |
 
 Samma storlek, och ändå 26 procentenheter emellan. Skillnaden är verklig och
 kommer från generatorn. Syntetiska dokument hämtar sin text ur ett begränsat
@@ -707,7 +754,7 @@ ordboken har mindre att tillföra:
 | över 10 kB | 79,8 % |
 
 De handskrivna uppsättningarna visar samma mönster. Under 1 kB hamnar de på
-64–67 %, och vid 1–3 kB på 78–80 %. **En profil gör störst nytta på just de
+64 % och 67 %, och vid 1–3 kB på 77,7 % och 79,8 %. **En profil gör störst nytta på just de
 dokument som behöver den mest.** Det är de små, där en QR-kod över huvud taget
 är ett rimligt sätt att bära dem.
 
@@ -757,7 +804,7 @@ avkodare läser det som varje kodare skriver, och det gör de.
 | | Var | Anmärkningar |
 |---|---|---|
 | JavaScript | servern och webbgränssnittet | inga beroenden |
-| C++ | kommandoradsverktyget och kärnan i Android-appen | brotli + zstd via systembiblioteken; för krypterade koder även libcrypto och ICU |
+| C++ | kommandoradsverktyget | brotli + zstd via systembiblioteken; för krypterade koder även libcrypto och ICU |
 | Python | en fil för läsbara koder, tre små moduler bredvid | zstd kräver inga installationer på Python 3.14 |
 
 | Del | Filer | Rader |
@@ -766,8 +813,6 @@ avkodare läser det som varje kodare skriver, och det gör de.
 | C++-kärna, chiffer och CLI | 5 | 1 583 |
 | Python | 4 | 2 205 |
 | Webbgränssnitt, enbart skript | 5 | 1 645 |
-| Android, Kotlin | 5 | 767 |
-| Android, JNI-skal | 1 | 196 |
 
 Räknat den 3 december 2026, utan tester.
 
@@ -776,9 +821,10 @@ någon annan har skrivit. Dess 10 000 rader räknas inte här.
 
 ### På telefonen
 
-Android-appen har **hela katalogen med i installationen**, alla 81 ordböcker.
-De packas upp ur APK:n vid första starten. När du skannar en katalogkod görs
-inget nätanrop alls. Det är kontrollerat i flygplansläge. Bara en länkkod går
+Det finns en Android-app i repot, men den underhålls inte längre. Den har det
+tidigare biblioteket med 1 000 profiler, inte de 81 ordböckerna, och kan inte
+läsa krypterade koder. När en katalogkod ur det äldre biblioteket skannades
+gjordes inget nätanrop alls. Det kontrollerades i flygplansläge. Bara en länkkod går
 ut på nätet, och appen visar vid varje resultat om nätet användes eller inte.
 
 Det finns också en webbapp för mobilen på `/scan`. Den är en PWA som går att

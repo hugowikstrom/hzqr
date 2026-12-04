@@ -13,10 +13,10 @@ A QR code holds at most 2,953 bytes. The two deployed designs for putting
 structured health data through one — the EU Digital COVID Certificate and
 SMART Health Cards — compress without a dictionary and therefore operate well
 below what the channel allows. Measured against them on 136 held-out documents
-across seven payload families, hZqr produces a median of **746 QR characters
+across nine payload families, hZqr produces a median of **746 QR characters
 against their 1,450 and 2,541**, and fits 132 of 136 documents into a single
-symbol against 128 and 126. On FHIR JSON it reaches **QR version 9 where both
-reach version 22** — 53 modules a side against 105.
+symbol against 128 and 126. On FHIR JSON it reaches **QR version 9 where HC1
+reaches version 22 and SHC version 23** — 53 modules a side against 105 and 109.
 
 Uncompressed, 58 % of those documents do not fit in a QR code at all.
 
@@ -55,23 +55,23 @@ type-named ones — 330 B against 662 B at a quarter of the storage — and stil
 won on the type-named library's own home ground, 486 B against 590 B.
 
 **And the cap on those dictionaries turned out to be folklore.** The catalogue
-ships a 32 kB limit. A source comment attributes the limit to brotli's LZ
+ships a 32 kB limit, chosen as equal in effect to 110 kB. A source comment attributes that 110 kB to brotli's LZ
 window. Brotli's
 window at `-q 11` is 4 MB. Raising the cap costs nothing but storage, and
-across 17 payload families it is worth a median **9.8 %** and a mean 18.5 % —
+across 17 payload families it is worth up to a median **9.8 %** and a mean 18.5 %, if every family gets the size it can use (18.86 MB in all) —
 the largest unclaimed gain left in the format. Family knees range from 48 kB to
 2,048 kB, a factor of 43, so a single global cap is the wrong instrument at any
 value. A sizing *policy* instead — `clamp(5 % of available, 32 kB, 256 kB)` —
-buys a median 1.9 % for 1.99 MB of dictionaries and **beats greedy marginal
+stops at 256 kB and so captures a median 1.9 % (mean 5.0 %) for 1.99 MB of dictionaries, and on total payload **beats greedy marginal
 allocation at equal storage**, which is not what one expects: greedy is optimal
 only when the curves are convex, and several families are flat for three steps
 and then drop. Measured in E16, not yet shipped.
 
 ---
 
-## Three times we were wrong, in the same direction
+## Four times we were wrong, three of them in the same direction
 
-Each error was a measurement that flattered the layer under test. We report the
+Three were measurements that flattered the layer under test; the fourth was a summary figure with no source (a row that gave the structure layer as 6.7 % on top of a dictionary, where the experiment it cited measured 18.1 %). We report the
 corrections and their sizes because the size of the correction is the finding.
 
 **The structure layer: 35 % → 18.3 % → 8.3 %.** The first figure was measured
@@ -132,15 +132,15 @@ measured before deduplication.
 
 ## What is broken right now
 
-**38 % of the shipped catalogue cannot be decoded by this repository.** 31 of
+**38 % of the shipped catalogue is used without the transform it was trained with.** 31 of
 81 profiles declare a structure transform — 30 `json-shape-v1`, 1
 `markup-split-v1` — and their dictionaries were trained on transformed bytes,
-but no decoder here produces those bytes. The transform
+but neither encoder nor decoder here applies it, so those codes round-trip and compress a median 4.5 % worse than measured (E19). The transform
 registry exists and is verified; it is not yet wired into the server.
 
 ~~**Automatic profile selection is dead.**~~ **Fixed, and the second half of
 the fix was the surprise.** The catalogue index carried no signatures, so the
-shortlist was always empty. Rebuilding them was not enough: the *scorer* was
+shortlist was empty for every document. Rebuilding them was not enough — with signatures back, seven of 22 documents still got none: the *scorer* was
 also wrong. Signatures are now read off the dictionaries themselves — a brotli
 raw dictionary **is** the concatenated training bytes — and that changes the
 size of the sets being compared, from one document's keys to roughly fifty
@@ -156,7 +156,7 @@ in 22 documents became none. E17.
 the decoded payload to `/api/decode` for decompression and then labelled the
 result "decoded here, nothing sent". The server stores and logs nothing, so no
 data was retained — but the label was false, and it is now corrected. The
-Android app and the command-line tools do decode locally and their claims
+command-line tools do decode locally and their claims
 stand.
 
 **Anyone who created a profile from private samples has already published
@@ -187,7 +187,7 @@ JavaScript, the transform registry in both, the length-preserving cipher in
 both, and the v2 catalogue minted read-only — 51 of the 81 profiles, with
 content-addressed dictionaries, each verified to resolve to the same bytes as
 its v1 twin. **137 conformance vectors** assert that the two implementations
-agree byte for byte. 56 tests, `./scripts/test.sh`.
+agree byte for byte. `./scripts/test.sh` runs 18 steps: 194 Node tests and 26 Python tests, plus the CLI, end-to-end, awkward-case and C++ scripts (counted 4 December).
 
 The 30 remaining profiles are deliberately not minted: they were trained on
 `json-shape-v1` output, and that transform cannot be reproduced in JavaScript
@@ -260,8 +260,9 @@ dose of 10 into 11. Over 293 real catalogue documents:
 
 "Accepted" means the altered code still decompressed, so a reader took it. The
 permutation removes that because any change randomises the whole document and
-the plaintext's own redundancy rejects it — measured at **≥ 16.9 bits**, with
-0 of 40,000 random strings surviving decompression.
+the plaintext's own redundancy rejects it — measured at **about 15 bits**
+(0 of 40,000 random strings decompressed to a non-empty document; log₂ 40,000
+is 15.3).
 
 **How hard is it to break?** Three cases, and they differ more than one would
 guess:
@@ -301,10 +302,10 @@ anyone builds on it:
 
 | suite | signature | overhead | largest document still carried |
 |---|---|--:|--:|
-| no signature | — | 0 B | 2,929 B |
+| no signature | — | 0 B | 2,926 B |
 | signature only, ECDSA P-256 | ~72 B | ~+76 B | ~2,850 B |
-| signature only, RSA-PSS-2048 | 256 B | +260 B | 2,669 B |
-| encryption and signature, RSA | 256 B | +544 B | 2,385 B |
+| signature only, RSA-PSS-2048 | 256 B | +260 B | 2,666 B |
+| encryption and signature, RSA | 256 B | +544 B | 2,382 B |
 
 The signature-only row is the one worth weighing: a prescription that must be
 *provably issued*, but whose content is not secret from whoever already holds
@@ -445,7 +446,7 @@ And eight in the encryption, of which two deserve naming:
 - **A wrong password returned HTTP 200 with an empty document, 2 times in
   25.** Brotli read the garbage as a valid zero-length stream and the result
   was reported as a successful decode — a pharmacy would have seen an empty
-  prescription rather than "wrong password". The ≥ 16.9 bits of redundancy
+  prescription rather than "wrong password". The roughly 15 bits of redundancy
   reject a wrong password only when the garbage fails to decompress. Garbage
   that decompresses to *nothing* was the case they missed. Rejecting an
   empty or non-text plaintext costs nothing and cannot refuse a real
@@ -653,7 +654,7 @@ those is a refactor with deployment consequences, not a comment fix, and is
 its own decision. Swedish test data and the Swedish half of the interface are
 content, not leftovers.
 
-**Verified after the pass.** C++ rebuilt; the whole suite run: 15 steps, 158
+**Verified after the pass (3 December; the suite has since grown to 18 steps, 194 Node and 26 Python tests).** C++ rebuilt; the whole suite run: 15 steps, 158
 Node tests and 25 Python tests passing, the CLI through a QR image and back,
 server and Python agreeing in both directions, and C++ reading back 154 of
 154 payloads. `data/nycklar` empty afterwards.
@@ -684,7 +685,7 @@ every suite, and writes `HZ1:F`.
 
 Two traps, both recorded where the next port will meet them. **scrypt's
 memory ceiling must be set, and the obvious value fails:** these parameters
-need 128·r·(N+2) bytes, which is 32 MiB plus 3,072, so both OpenSSL's default
+need 128·r·(N+p+2) bytes, which is 32 MiB plus 3,072, so both OpenSSL's default
 and a hand-written `32 * 1024 * 1024` are refused, with an error that reads
 like a bug. **And scrypt was never the hard half.** The derivation is
 `scrypt(NFKC(strip(password)))`, C++ has no NFKC, and a password normalised
@@ -775,6 +776,65 @@ sits exactly on a version boundary, truncation of a bare code at every fifth
 character with none read as success, and the bare form read by Python and C++
 for suites L, K and P.
 
+## Suite S: a password that can only be guessed at the server, 4 December
+
+Every suite so far hands its key record to whoever asks for it by the id
+printed in the code. It has to, or no reader could open the code. The
+consequence was stated in the attack table and not acted on: someone who has
+photographed a code fetches the record once and then guesses passwords on
+their own hardware. At the paper's assumption of 8,736 scrypt evaluations a
+second per GPU, a 30-bit password — what a person picks — falls in about 17
+GPU-hours.
+
+Suite S closes that for codes that already depend on the server. One 32-byte
+secret stays on the server and is never served:
+
+    x   = scrypt(password, salt)              the reader; the salt is public
+    y   = HMAC(secret, "/assist" | id | x)    the server only
+    key = HMAC(y, "/key-assist")              the reader
+
+`GET /api/keys/<ID>` returns the salt and the envelope with `material: null`.
+`POST /api/keys/<ID>/unlock` takes `x` and returns `y`, or refuses. The
+server stores `HMAC(y, "/verify")` when the code is made, so it can tell a
+wrong password from a right one, and it counts only the wrong ones: five per
+key in fifteen minutes, kept in the key record so a restart does not reset
+it. Once the window is full nothing is evaluated, a correct `x` included.
+The site's own decoder goes through the same function, so `/api/decode` is
+not a way round the count.
+
+Five in fifteen minutes is 480 guesses a day. A 30-bit password then lasts
+about 3,000 years on average, and more hardware does not change that.
+
+**The code does not grow.** The suite is in the key record and in the tweak,
+not on the wire; an S code is exactly as long as a K code (asserted in
+`server/assist.test.mjs`).
+
+Only HMAC-SHA256 and scrypt are used, so Python and C++ needed no new
+primitive, and all three implementations are held to the same vectors
+(`testdata/encrypt-vectors.json`, `assist`). A blinded exchange (an OPRF)
+would hide `x` from the server too. It needs elliptic-curve arithmetic in
+every implementation and was left for a later suite.
+
+What it costs, and does not do:
+
+- The reader needs the network at every read. The fetch-free form cannot have
+  this protection.
+- Anyone holding the code can type five wrong passwords and lock its owner
+  out for fifteen minutes. That is why it is a delay and not destruction.
+- The server sees `x`. A remote reader sends it neither the password nor the
+  content; the site's own decoder sends both, as it always has.
+- Someone who steals the key store and has the code can guess offline again.
+  It protects against the holder of the paper, not against the operator.
+- It is the one suite that can tell a wrong password from a damaged code.
+
+On the site the choice "can be revoked later" now makes S instead of K. K is
+still read and can still be made from the command line.
+
+**Generated passwords are 16 characters, up from 13.** That is 79 bits against
+64, about 30,000 times the offline search, and nothing in the code. It
+matters for F, L, K and P, where offline guessing remains possible. Codes
+already printed keep their passwords; length is not checked on the way in.
+
 ## What comes next, in order
 
 1. ~~Grammar tests locking the current payload format **before** it is
@@ -784,7 +844,7 @@ for suites L, K and P.
    **Done** — 51 profiles minted, resolver and content-addressed dictionary
    route live, selection working again at 86 % recall@16.
 3. Wiring the transform layer into the server, which is what makes the 30
-   stranded profiles decodable — and which must be preceded by retraining them
+   `json-shape-v1` profiles left out of v2 usable there — and which must be preceded by retraining them
    against `json-shape-v2`, since v1's bytes cannot be reproduced in
    JavaScript.
 4. ~~Encryption on the wire: key records, the two key modes, and the clinical
@@ -792,7 +852,7 @@ for suites L, K and P.
    suites ship, and the site can turn encryption and a password on. The
    clinical suite with an RSA signature remains, as does key caching in the
    decoders, without which the server sees every read.
-5. Raising the dictionary cap, which E16 prices at a median 9.8 % and which
+5. Raising the dictionary cap, which E16 prices at a median 9.8 % for 18.86 MB, or 1.9 % for 1.99 MB under the sizing policy, and which
    needs no format change at all.
 6. Usage accounting, so "fetch the most common profiles" has an input. Nothing
    records which profile is used today.

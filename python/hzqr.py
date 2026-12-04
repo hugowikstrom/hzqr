@@ -46,6 +46,7 @@ import os
 import shutil
 import subprocess
 import sys
+import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -622,6 +623,32 @@ def _post(url: str) -> bytes:
         return r.read()
 
 
+def _unlock(key_id: str, x: bytes, base: str) -> bytes:
+    """Suite S: ask the server to test one password. Returns y.
+
+    This is the only way to turn a password into the key: the secret that
+    does it never leaves the server, which is the whole point -- a guess that
+    has to be asked for can be counted, and the server allows five wrong ones
+    per key in fifteen minutes. A refusal is reported in the server's own
+    words, because it says how many tries are left.
+    """
+    url = f"{base.rstrip('/')}/api/keys/{key_id}/unlock"
+    req = urllib.request.Request(
+        url, data=json.dumps({"x": x.hex()}).encode(), method="POST",
+        headers={"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return bytes.fromhex(json.loads(r.read())["y"])
+    except urllib.error.HTTPError as e:
+        try:
+            said = json.loads(e.read()).get("error")
+        except Exception:
+            said = None
+        if e.code in (403, 429) and said:
+            raise _Nameable(said) from None
+        raise
+
+
 def _decrypt(key_id: str, body: str, code: str | None, profile, base, offline):
     enc = _enc()
 
@@ -650,14 +677,22 @@ def _decrypt(key_id: str, body: str, code: str | None, profile, base, offline):
     tweak = enc.build_tweak(
         record["suite"], key_id, env["codec"], env.get("profile") or "",
         f"dict-v{version}" if version else "", None)
-    key = enc.derive_key(bytes.fromhex(record["material"]), key_id, code or None)
+    if record["suite"] == "S":
+        if not code:
+            raise ValueError(
+                f"payload is encrypted under key {key_id} and needs its "
+                "password (--code). The server cannot supply one.")
+        y = _unlock(key_id, enc.assist_input(code, bytes.fromhex(record["salt"])), base)
+        key = enc.assist_key(y)
+    else:
+        key = enc.derive_key(bytes.fromhex(record["material"]), key_id, code or None)
     pad = bytes.fromhex(record["pad"]) if record.get("pad") else None
     plain = enc.open_(key, tweak, base45_decode(body), pad)
 
     # From here it is an ordinary packed or profile payload. A wrong password
     # fails HERE, in decompression, because there is no tag to fail on -- that
     # is what zero growth costs, and the plaintext's own redundancy is what
-    # does the rejecting (measured at >=16.9 bits).
+    # does the rejecting (measured at about 15 bits).
     pid = env.get("profile")
     try:
         if not pid:
@@ -1176,7 +1211,7 @@ def main(argv=None):
         x.add_argument("--code", help="the password; '-' reads it from stdin. "
                                       "Omitted, the store is consulted.")
         x.add_argument("--base", default=KEY_BASE,
-                       help="the hzqr server, for key records and suites K/P")
+                       help="the hzqr server, for key records and suites K/P/S")
 
     def qr_flags(x):
         x.add_argument("--qr", metavar="FILE",
@@ -1206,9 +1241,11 @@ def main(argv=None):
                    help="self-contained: no profile, no dictionary")
     e.add_argument("--codec", default="B", choices=["B", "Z"],
                    help="B = brotli (default), Z = zstd")
-    e.add_argument("--suite", choices=["F", "L", "K", "P"],
-                   help="encrypt: F fetch-free (local, no server), "
-                        "L/K/P need the server to mint a key record")
+    e.add_argument("--suite", choices=["F", "L", "K", "P", "S"],
+                   help="encrypt: F fetch-free (local, no server); "
+                        "L/K/P/S need the server to mint a key record. "
+                        "S keeps its secret on the server, which then "
+                        "allows five wrong passwords per quarter of an hour")
     e.add_argument("--one-time", action="store_true",
                    help="suite P: destroy the matrix on first delivery")
     e.add_argument("--save-code", action="store_true",

@@ -178,7 +178,10 @@ async function run(c) {
                       payload: enc.data.payload, password: CODE });
       if (enc.data.keyId) minted.delete(enc.data.keyId);
     }
-    assert.equal(dec.status, 400,
+    // Suite S is the one form where the server KNOWS the password was
+    // wrong, and says so: 403, counted. Everywhere else it is the document's
+    // own redundancy that refuses, and that is a 400.
+    assert.equal(dec.status, c.suite === "S" ? 403 : 400,
       `${etikett}: a wrong password was ACCEPTED — ` +
       JSON.stringify(dec.data).slice(0, 200));
     return;
@@ -212,7 +215,7 @@ function cells() {
 
   // type x suite x password -- the three that genuinely interact.
   for (const type of ["standard", "packed", "profile", "link"])
-    for (const suite of ["off", "F", "L", "K", "P"])
+    for (const suite of ["off", "F", "L", "K", "P", "S"])
       for (const password of ["right", "wrong", "none"]) {
         // Without encryption the password dimension is meaningless.
         if (suite === "off" && password !== "right") continue;
@@ -258,7 +261,7 @@ test(`the matrix covers ${CELLER.length} combinations`, () => {
   // coverage was lost rather than tidied.
   assert.ok(CELLER.length >= 80, `only ${CELLER.length} cells`);
   const sviter = new Set(CELLER.map((c) => c.suite));
-  assert.deepEqual([...sviter].sort(), ["F", "K", "L", "P", "off"]);
+  assert.deepEqual([...sviter].sort(), ["F", "K", "L", "P", "S", "off"]);
   assert.ok(CELLER.some((c) => c.codec === "Z"), "codec Z must be exercised");
   assert.ok(CELLER.some((c) => c.mode === "link"), "the fragment mode must be exercised");
 });

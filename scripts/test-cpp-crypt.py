@@ -169,6 +169,40 @@ try:
         ok(rc != 0 and "wrong password" in err, f"suite {suite}: a wrong password was not refused")
         rc, _, err = cli("decode", "-p", d["payload"], "--code", CODE, "--offline")
         ok(rc != 0 and "--offline" in err, f"suite {suite}: --offline must say why it cannot")
+    # Suite S: the server holds the lock. The record gives no key away, both
+    # readers have to ask, and a wrong password is refused BY NAME with the
+    # number of tries left -- the one suite that can tell.
+    for marker in (True, False):
+        st, d = server_encode({"json": doc, "type": "packed", "codec": "B",
+                               "encrypt": {"suite": "S", "code": CODE, "marker": marker}})
+        if not ok(st == 200, f"suite S: server encode failed: {d}"):
+            continue
+        _, rec = api(f"/api/keys/{d['keyId']}")
+        ok(rec.get("assist") is True and rec.get("material") is None
+           and "verifier" not in rec, "suite S: the key record gave something away")
+        rc, out, err = cli("decode", "-p", d["payload"], "--code", CODE, "--server", BASE)
+        ok(rc == 0 and same(out, doc), f"suite S, C++: {err.strip()[:120]}")
+        r = subprocess.run(PY + ["decode", "--payload", d["payload"], "--code", CODE,
+                                 "--base", BASE], capture_output=True, text=True)
+        ok(r.returncode == 0 and same(r.stdout, doc),
+           f"suite S, Python: {r.stderr.strip()[:120]}")
+        rc, _, err = cli("decode", "-p", d["payload"], "--code", CODE + "x", "--server", BASE)
+        ok(rc != 0 and "Wrong password. 4 tries left" in err,
+           f"suite S: C++ must pass on the server's count: {err.strip()[:120]}")
+        r = subprocess.run(PY + ["decode", "--payload", d["payload"], "--code", CODE + "y",
+                                 "--base", BASE], capture_output=True, text=True)
+        ok(r.returncode != 0 and "Wrong password. 3 tries left" in r.stderr,
+           f"suite S: Python must pass on the server's count: {r.stderr.strip()[:120]}")
+        for i in range(3):
+            cli("decode", "-p", d["payload"], "--code", f"{CODE}{i}", "--server", BASE)
+        rc, _, err = cli("decode", "-p", d["payload"], "--code", CODE, "--server", BASE)
+        ok(rc != 0 and "Too many wrong passwords" in err,
+           "suite S: the sixth try must be refused even with the right password")
+        if marker:
+            rc, _, err = cli("decode", "-p", d["payload"], "--code", CODE, "--offline")
+            ok(rc != 0 and "--offline" in err, "suite S: --offline must say why it cannot")
+    print("  c++ crypt: suite S read by C++ and Python through the server's lock; "
+          "wrong passwords counted, the sixth refused")
     st, d = server_encode({"json": doc, "type": "packed", "codec": "B",
                            "encrypt": {"suite": "P", "code": CODE, "oneTime": True}})
     if ok(st == 200, f"suite P: server encode failed: {d}"):

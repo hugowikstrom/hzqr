@@ -121,6 +121,49 @@ export function deriveKey(keyMaterial, keyId, code = null) {
     Buffer.concat([LABEL, Buffer.from("/key", "utf8"), kCode]));
 }
 
+// ---------------------------------------------------------------- suite S
+//
+// THE SERVER HOLDS THE LOCK. In suites L, K and P the key record is handed to
+// whoever asks, so a person who photographed a code fetches the record once
+// and then guesses passwords on their own machines, as fast as they can buy
+// hardware. Suite S takes that away: one 32-byte secret never leaves the
+// server, and the key cannot be computed without it.
+//
+//     x   = scrypt(password, salt)            the reader computes this
+//     y   = HMAC(secret, "/assist" | id | x)  ONLY the server can
+//     key = HMAC(y, "/key-assist")            the reader again
+//
+// So every guess is a request, and the server counts them (keys.mjs). The
+// server sees x, never the password, and for a remote reader never the
+// content. HMAC and scrypt only -- the same two primitives as everything
+// else here, so Python and C++ need nothing new. A blinded exchange (an
+// OPRF) would hide x from the server as well, at the price of elliptic-curve
+// arithmetic in every implementation; that is a later suite, not this one.
+
+/** What a reader sends to be unlocked. The salt is public and per key. */
+export function assistInput(code, salt) {
+  if (!code) throw new Error("suite S has no meaning without a password");
+  const normalised = Buffer.from(stripWhitespace(code.normalize("NFKC")), "utf8");
+  return crypto.scryptSync(normalised, salt, 32, {
+    N: SCRYPT_N, r: SCRYPT_R, p: SCRYPT_P, maxmem: SCRYPT_MAXMEM,
+  });
+}
+
+/** The server's half. Whoever can evaluate this can test a guess. */
+export function assistAnswer(secret, keyId, x) {
+  return mac(secret, Buffer.concat(
+    [LABEL, Buffer.from("/assist", "utf8"), Buffer.from(keyId, "ascii"), x]));
+}
+
+export const assistKey = (y) =>
+  mac(y, Buffer.concat([LABEL, Buffer.from("/key-assist", "utf8")]));
+
+/** Stored beside the secret, so the server can tell a wrong password from a
+ * right one and count only the wrong ones. It reveals nothing the secret
+ * next to it does not. */
+export const assistVerifier = (y) =>
+  mac(y, Buffer.concat([LABEL, Buffer.from("/verify", "utf8")]));
+
 /** The fetch-free suite's two-step key derivation.
  *
  * The password is entered into the reader ONCE PER PROFILE, so the expensive

@@ -105,7 +105,8 @@ finished payload:
 | Crockford Base32 | 1.60 | 8.80 | +6.7 % | yes |
 | **hex** (Base16) | 2.00 | **11.00** | **+33.3 %** | yes |
 
-Hex costs a third of the QR's capacity against Base45. Verified on corpus A's
+Hex needs a third more of the QR's capacity than Base45 for the same bytes,
+which is a quarter less data in a given symbol. Verified on corpus A's
 169,699 compressed bytes: 1,400,020 bits as Base45 against 1,866,689 as hex.
 
 This is the finding that matters most, because the QR symbol is the binding

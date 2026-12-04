@@ -86,6 +86,10 @@ using hzqr::build_tweak;
 using hzqr::derive_key;
 using hzqr::derive_profile_key;
 using hzqr::derive_code_key;
+using hzqr::assist_input;
+using hzqr::assist_answer;
+using hzqr::assist_key;
+using hzqr::assist_verifier;
 using hzqr::seal;
 using hzqr::new_salt;
 using hzqr::from_hex;
@@ -378,9 +382,14 @@ static std::string resolve_code(const CryptOptions& o, const std::string& profil
 // to tell whoever is holding the paper. -f would throw the explanation away.
 struct HttpReply { int status = 0; std::string body; };
 
-static HttpReply http_text(const std::string& url, bool post) {
+static HttpReply http_text(const std::string& url, bool post,
+                           const std::string& json_body = "") {
   const std::string cmd = std::string("curl -sSL --max-time 30 -w '\\n%{http_code}' ") +
-                          (post ? "-X POST " : "") + shell_quote(url) + " 2>/dev/null";
+                          (post ? "-X POST " : "") +
+                          (json_body.empty() ? "" :
+                             "-H 'Content-Type: application/json' --data-binary " +
+                             shell_quote(json_body) + " ") +
+                          shell_quote(url) + " 2>/dev/null";
   HttpReply r;
   FILE* f = popen(cmd.c_str(), "r");
   if (!f) return r;
@@ -551,9 +560,38 @@ static int decode_keyed(const std::string& key_id, const std::string& body,
   const bytes tweak = build_tweak(suite, key_id, codec, pid,
       version ? "dict-v" + std::to_string(version) : "", "");
   bytes plain;
+  bytes assisted;
+  if (suite == "S") {
+    // The server holds the lock: the key cannot be derived from the record,
+    // only asked for, one password at a time. So this form is never offline,
+    // whatever copy of the record is on disk.
+    if (o.offline)
+      die("key " + key_id + " is a suite S key: the server tests the password, "
+          "so this code cannot be read with --offline");
+    if (code.empty())
+      die("payload is encrypted under key " + key_id + " and needs its password "
+          "(--code). The server cannot supply one.");
+    if (!rec.contains("salt") || !rec["salt"].is_string())
+      die("the key record for " + key_id + " has no salt");
+    const bytes x = assist_input(code, from_hex(rec["salt"].get<std::string>()));
+    const HttpReply un = http_text(o.server + "/api/keys/" + key_id + "/unlock",
+                                   true, "{\"x\":\"" + to_hex(x) + "\"}");
+    if (un.status == 0)
+      die("the key server at " + o.server + " could not be reached, and only it "
+          "can test the password for key " + key_id);
+    // 403 is a wrong password and 429 a locked key; both say so themselves,
+    // and say how many tries are left.
+    if (un.status != 200)
+      die(refusal(un, "the key server answered " + std::to_string(un.status) +
+                      " when asked to unlock key " + key_id));
+    const json ans = json::parse(un.body, nullptr, false);
+    if (!ans.is_object() || !ans.contains("y") || !ans["y"].is_string())
+      die("the key server's answer for key " + key_id + " is not an unlock");
+    assisted = assist_key(from_hex(ans["y"].get<std::string>()));
+  }
   try {
-    const bytes key = derive_key(from_hex(rec.at("material").get<std::string>()),
-                                 key_id, code);
+    const bytes key = suite == "S" ? assisted
+        : derive_key(from_hex(rec.at("material").get<std::string>()), key_id, code);
     const bytes pad = has_pad ? from_hex(rec["pad"].get<std::string>()) : bytes();
     plain = hzqr::open(key, tweak, base45_decode(body), has_pad ? &pad : nullptr);
   } catch (const std::exception&) { die(WRONG_CODE); }
@@ -592,6 +630,18 @@ static int cmd_crypt_vectors(const std::string& path) {
         d.at("key").get<std::string>()) {
       bad++;
       std::cerr << "  MISMATCH derivation code=" << code << "\n";
+    }
+  }
+  if (v.contains("assist")) for (const auto& a : v.at("assist")) {
+    const bytes x = assist_input(a.at("code").get<std::string>(), from_hex(a.at("salt")));
+    const bytes y = assist_answer(from_hex(a.at("secret")), a.at("keyId").get<std::string>(), x);
+    checked++;
+    if (to_hex(x) != a.at("x").get<std::string>() ||
+        to_hex(y) != a.at("y").get<std::string>() ||
+        to_hex(assist_key(y)) != a.at("key").get<std::string>() ||
+        to_hex(assist_verifier(y)) != a.at("verifier").get<std::string>()) {
+      bad++;
+      std::cerr << "  MISMATCH assist code=" << a.at("code").get<std::string>() << "\n";
     }
   }
   // Both ends of the range, which no vector file can carry: the floor, and

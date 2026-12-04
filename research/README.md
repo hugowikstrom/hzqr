@@ -18,7 +18,7 @@ is not "I remember measuring that".
 | [E05](E05-dictionary-set/) | How many dictionaries does a JSON standard library need? — saturates at ~50; 71 clustered beat the existing 1000 at a quarter of the storage |
 | [E06](E06-header/) | The HZ1 header is 25 % efficient; a 4-character compact form (`HZ` + 11 packed bits) drops a QR version on 14/64 documents |
 | [E08](E08-packed-base45/) | Header as bits in the payload, profile id as a 44-ary tree — expected header 1.05 characters, 27/64 documents drop a QR version |
-| [E09](E09-multiformat/) | hzQR against HC1, SMART Health Cards, the hex proposal and plain deflate, across seven payload families — 1.9× to 4.1× fewer QR characters |
+| [E09](E09-multiformat/) | hzQR against HC1, SMART Health Cards, the hex proposal and plain deflate, across nine payload families — 1.9× to 4.1× fewer QR characters |
 | [E10](E10-structure-values/) | Does the structure layer stack with the dictionary? — worth 18.3 %, not the 35 % reported earlier; columnar grouping adds nothing on FHIR |
 | [E11](E11-typed-schema/) | Encoding values by an inferred schema's logic — 73.3 % alone, but only 14 % on top of a dictionary |
 | [E12](E12-dimensions/) | Structure x dictionary x alphabet, crossed — the better a structure layer is alone, the more the dictionary already did its work |

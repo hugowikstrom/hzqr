@@ -236,7 +236,7 @@ async function traff(text, code = null) {
       // An encrypted code is not a failed scan. Ask for the password here --
       // on a phone, in front of the symbol -- rather than reporting an error
       // and throwing away a scan that took effort to get.
-      if (r.needsCode || r.wrongCodeOrCorrupt) {
+      if (r.needsCode || r.wrongCodeOrCorrupt || r.wrongCode || r.assistLocked) {
         status("");
         fragaKod(text, r);
         return;
@@ -275,7 +275,11 @@ async function traff(text, code = null) {
  * is no tag to tell them apart, because a tag would have made the code
  * longer -- so the message says both. */
 function fragaKod(text, svar) {
-  $("kod-text").textContent = !svar.needsCode ? t("scan.wrongCode")
+  $("kod-text").textContent =
+      svar.assistLocked ? t("crypt.locked", Math.ceil(svar.retryAfter / 60))
+    : svar.wrongCode ? (svar.triesLeft > 0 ? t("crypt.wrongTries", svar.triesLeft)
+                                           : t("crypt.wrongLocked"))
+    : !svar.needsCode ? t("scan.wrongCode")
     : svar.keyId ? t("crypt.askCode", svar.keyId)
     : t("crypt.askCodeFree");
   $("kod-ruta").hidden = false;

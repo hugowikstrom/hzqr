@@ -19,15 +19,15 @@ the two ends share a **dictionary**. Here is what each combination costs, on
 
 | Approach | How it packs | Payload | QR characters | QR version | Fits one symbol |
 |---|---|---:|---:|---:|---:|
-| Uncompressed | the text, byte mode | 3,121 B | 3,060 | 32 | 57 / 136 |
-| Hex + dictionary | hex → zlib + dict → hex | 1,100 B | 2,200 | 27 | 121 / 136 |
-| SMART Health Cards | deflate → base64url → digits | 946 B | 2,527 | 23 | 126 / 136 |
-| EU covid certificate | CBOR → zlib → Base45 | 962 B | 1,447 | 22 | 128 / 136 |
-| Plain deflate | zlib → Base45 | 946 B | 1,418 | 22 | 128 / 136 |
-| hZqr, no dictionary | brotli → Base45 | 800 B | 1,208 | 20 | 130 / 136 |
-| hZqr | brotli + dict → Base45 | 504 B | 770 | 16 | 130 / 136 |
-| hZqr, compact header | brotli + dict → Base45 | 504 B | 758 | 15 | 130 / 136 |
-| **hZqr, packed** | **brotli + dict → packed base-44** | **504 B** | **741** | **15** | **132 / 136** |
+| Uncompressed | the text, byte mode | 3,129 B | 3,062 | 32 | 57 / 136 |
+| Hex + dictionary | hex → zlib + dict → hex | 1,105 B | 2,210 | 27 | 121 / 136 |
+| SMART Health Cards | deflate → base64url → digits | 951 B | 2,541 | 23 | 126 / 136 |
+| EU covid certificate | CBOR → zlib → Base45 | 964 B | 1,450 | 22 | 128 / 136 |
+| Plain deflate | zlib → Base45 | 951 B | 1,427 | 22 | 128 / 136 |
+| hZqr, no dictionary | brotli → Base45 | 801 B | 1,209 | 20 | 130 / 136 |
+| hZqr | brotli + dict → Base45 | 508 B | 775 | 16 | 130 / 136 |
+| hZqr, compact header | brotli + dict → Base45 | 508 B | 763 | 15 | 130 / 136 |
+| **hZqr, packed** | **brotli + dict → packed base-44** | **508 B** | **746** | **15** | **132 / 136** |
 
 The last three rows carry **identical payloads**. They differ only in how the
 header and the alphabet are written. The structure transform is not in this
@@ -36,12 +36,12 @@ table. It is measured on its own below.
 ### Payload size is the wrong thing to compare
 
 Compare the two middle columns. **SMART Health Cards and plain deflate
-produce identical payloads, 946 bytes, and SMART Health Cards needs 78 % more
+produce identical payloads, 951 bytes, and SMART Health Cards needs 78 % more
 characters.** Digits are cheaper to store than letters, so in symbol capacity
 the difference is about 8 %, which is one QR version. Mapping base64url to
 pairs of decimal digits still throws away part of what the alphanumeric mode
 would have given it. The hexadecimal scheme is
-the reverse: a *larger* payload than either, 1,100 bytes, yet fewer characters
+the reverse: a *larger* payload than either, 1,105 bytes, yet fewer characters
 than SMART Health Cards.
 
 So a comparison in bytes ranks these designs differently from a comparison in
@@ -95,7 +95,7 @@ SMART Health Cards deflates a signed token, writes it in base64url, and maps
 each character to two digits so the symbol can use numeric mode. Neither uses
 a dictionary.
 
-The test used 136 held-out documents from seven payload families, at error
+The test used 136 held-out documents from nine payload families, at error
 correction level L. QR versions were read back from the rendered symbol, not
 computed from a table.
 
@@ -110,9 +110,10 @@ computed from a table.
 Uncompressed, **58 % of these documents do not fit in a QR code at all**. That
 is the baseline every one of these designs exists to move.
 
-On HL7 FHIR JSON specifically, hZqr reaches **QR version 9** where both
-deployed designs reach version 22. That is 53 modules a side against 105: the
-difference between a code that scans across a room and one that does not.
+On HL7 FHIR JSON specifically, hZqr reaches **QR version 9** where the EU
+certificate reaches version 22 and SMART Health Cards version 23. That is 53
+modules a side against 105 and 109: at the same printed size, each module is
+twice as wide. How much further away that scans was not measured.
 
 ---
 
@@ -221,25 +222,25 @@ the storage. It also won on the documents the named library was built for,
 
 81 dictionaries, 2.5 MB. They were chosen by greedy selection over measured
 savings on held-out documents, with a floor so that a narrow but highly
-compressible family is not starved by a large one. 30 of them carry a
+compressible family is not starved by a large one. 31 of them carry a
 structure transform that was chosen by measurement, not assumed. 50 carry
 none, because none was measured to be better.
 
 Across 33 payload families the library takes the median payload from 920 to
 728 bytes.
 
-The library stops helping at prose: Markdown gains about 12 %, plain text essentially
+The library stops helping at prose: Markdown gains on the order of a tenth (7–12 % on three documents, too few to be a finding), plain text essentially
 nothing. The gain comes from structure, and a document that is mostly unique
 sentences has none to share.
 
 ### And the size limit on those dictionaries was folklore
 
-Each dictionary is capped at 32 kB. The number came from a comment in our own
-source attributing it to brotli's compression window. **Brotli's window is
-4 MB**, so the cap was a third of a figure that was already wrong.
+Each dictionary is capped at 32 kB. It was chosen because it measured the same as 110 kB, and 110 kB was taken for the ceiling because a comment in our own
+source called it brotli's LZ window. **Brotli's window is
+4 MB**, so the cap was a third of a ceiling that was never there.
 
 Raising the cap costs storage and nothing else: no format change and no new code.
-Across 17 payload families it is worth a median **9.8 %** and a mean of 18.5 %.
+Across 17 payload families it is worth up to a median **9.8 %** and a mean of 18.5 %, with every family at its own best size: 18.9 MB of dictionaries where 0.5 MB ship today.
 FHIR JSON improves by 56 %. A larger cap also reverses the finding about
 prose above. With a big
 enough dictionary, **plain text gains the most per kilobyte**, because what
@@ -249,7 +250,7 @@ The complication is that there is no single right size. The point where a
 family stops benefiting ranges from 48 kB to 2,048 kB, a factor of 43. So one
 global cap is the wrong tool at any value. A rule that scales with how much
 material a family has, `clamp(5 % of available, 32 kB, 256 kB)`, gives a
-median 1.9 % for 2 MB of dictionaries. That beats allocating greedily at the
+median 1.9 % (mean 5.0 %) for 2 MB of dictionaries: a fifth of that gain for a tenth of the storage. On total payload that beats allocating greedily at the
 same storage.
 
 None of this is shipped yet. It is the largest unclaimed gain we have measured.
@@ -299,7 +300,7 @@ another. More computing power does not help.
 make a code that decodes perfectly, so a pharmacy cannot tell a forgery from a
 genuine prescription. A signature fixes that, but a signature cannot be free. RSA-2048
 with a signature costs 544 bytes, which cuts the largest document a QR code
-can hold from 2,929 to 2,385 bytes. For clinical use that is the right trade.
+can hold from 2,926 to 2,382 bytes. For clinical use that is the right trade.
 The signature algorithm is set by what the reader's certificate chain can
 check. End-entity certificates in SITHS, the Swedish healthcare identity
 service, are documented as RSA 2048–4096, giving
@@ -362,7 +363,7 @@ The **fetch-free** form does the opposite. The codec and the profile id stay
 on the paper
 with a per-code salt, so the reader needs the paper and the password and
 nothing else. That works offline, with the server gone, for as long as the
-paper lasts. It costs seven characters, and the document kind is visible
+paper lasts. It costs six characters on a packed code and seven on a profile code, and the document kind is visible
 again. This was verified by stopping the server and reading the code anyway.
 
 **The password belongs to the profile, not the code.** A reader is given it
@@ -375,17 +376,22 @@ is public, shared and immutable. A key is per code, secret and revocable. A
 profile may *demand* encryption, and then the encoder refuses to produce a
 readable code for it. But the key and the password are never stored in it.
 
-There are four suites, and they differ in what can be taken back. The first
+There are five suites, and they differ in what can be taken back and in
+where a password can be guessed. The first
 is the password alone in the fetch-free form, with nothing stored anywhere.
 The second is the password alone with a key record, where the record holds
 nothing secret. The third is the password plus a server-held key that can be
 deleted, which revokes every code under it permanently. The fourth is the
-password plus a one-time matrix that can be destroyed on first read.
+password plus a one-time matrix that can be destroyed on first read. The
+fifth is the password plus a secret the server never hands out: a password
+can then be tested only by asking the server, which allows five wrong ones
+per key in fifteen minutes.
 
-**The password is what protects the
+**In the first four, the password is what protects the
 content.** The key record has to be public, or no decoder could fetch it. So
 the server key and the matrix do not keep the content from someone who
-scanned the code and has a network. Encryption without a password only
+scanned the code and has a network, and a short password can be guessed
+offline. The fifth suite is the one where it cannot. Encryption without a password only
 obscures the content and makes it revocable, and the encoder refuses it.
 
 ---
