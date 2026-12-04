@@ -38,8 +38,10 @@ own below.
 
 Compare the two middle columns. **SMART Health Cards and plain deflate
 produce identical payloads, 946 bytes, and SMART Health Cards needs 78 % more
-of the symbol.** Mapping base64url to pairs of decimal digits throws away most
-of what the alphanumeric mode would have given it. The hexadecimal scheme is
+characters.** Digits are cheaper to store than letters, so in symbol capacity
+the difference is about 8 %, which is one QR version. Mapping base64url to
+pairs of decimal digits still throws away part of what the alphanumeric mode
+would have given it. The hexadecimal scheme is
 the reverse: a *larger* payload than either, 1,100 bytes, yet fewer characters
 than SMART Health Cards.
 
@@ -109,7 +111,7 @@ Uncompressed, **58 % of these documents do not fit in a QR code at all**. That
 is the baseline every one of these designs exists to move.
 
 On HL7 FHIR JSON specifically, hZqr reaches **QR version 9** where both
-deployed designs reach version 22. That is 36 modules a side against 105: the
+deployed designs reach version 22. That is 53 modules a side against 105: the
 difference between a code that scans across a room and one that does not.
 
 ---
@@ -281,9 +283,9 @@ How hard is it to break? Three very different answers:
 
 | the attacker has | work |
 |---|---|
-| neither the code nor the key | **impossible**, not merely hard |
-| the password but not the key | **impossible** — the password helps not at all |
-| the key but not the password | 2 042 GPU-years at 50 bits; 7.5 days on 100 000 GPUs |
+| neither the password nor the key | **impossible**, not merely hard |
+| the password but not the key | **impossible** — the password does not help at all |
+| the key but not the password | 2,042 GPU-years at 50 bits; 7.5 days on 100,000 GPUs |
 
 The first two are not "very expensive". For a 504-byte payload there are far
 more possible keys than plausible documents. Every possible document is
@@ -294,13 +296,40 @@ another. More computing power does not help.
 make a code that decodes perfectly, so a pharmacy cannot tell a forgery from a
 genuine prescription. A signature fixes that, and it cannot be free. RSA-2048
 with a signature costs 544 bytes, which cuts the largest document a QR code
-can hold from 2 929 to 2 385 bytes. For clinical use that is the right trade.
+can hold from 2,929 to 2,385 bytes. For clinical use that is the right trade.
 The signature algorithm is set by what the reader's certificate chain can
 check. SITHS end-entity certificates are documented as RSA 2048–4096, giving
 the 544 bytes above. Mobile SITHS also documents ECDSA on P-256, whose
 signature is about 72 bytes instead of 256. We could not establish what eIDAS
 qualified certificates require. So the RSA figure is the conservative one, and
 a cheaper path may be available.
+
+### Against other ways to protect a code
+
+| System | Added to the payload | Keeps the content secret | Detects a change | Proves who wrote it |
+|---|---|---|---|---|
+| **hZqr** | **0 bytes** | yes, with the password | yes, through the document's own structure | no |
+| AES-GCM or ChaCha20-Poly1305 | 28 bytes, 42 characters | yes | yes, with an authentication tag | no |
+| RSA encryption | at least 66 bytes, and it cannot hold a document of median size | yes | yes | no |
+| RSA-2048 encryption with a signature | 544 bytes | yes | yes | yes |
+| EU covid certificate, SMART Health Cards | one signature | **no, signed only** | yes | yes |
+
+The AES-GCM row is calculated, not measured: a 12-byte nonce and a 16-byte
+tag, written in Base45. The others are measured above or taken from the
+documented key sizes.
+
+The EU covid certificate and SMART Health Cards solve the opposite problem. Their codes prove
+who issued them, and anyone with a scanner can read the content. An hZqr code
+keeps the content from anyone without the password, and proves nothing about
+who made it.
+
+The zero bytes are paid for elsewhere. hZqr-E1 is our own construction, and
+nobody outside the project has reviewed it. AES-GCM is standardised and widely
+examined, so where 42 characters can be spared it is the safer choice. hZqr-E1
+has no authentication tag: a changed code is rejected because the result no
+longer decompresses, not because a check value fails. And everything rests on
+the password, because the key record is public. How the cipher works is
+described step by step in [how it works](/about).
 
 ### What this costs in the code, now that it is built
 
@@ -341,11 +370,14 @@ is public, shared and immutable. A key is per code, secret and revocable. A
 profile may *demand* encryption, and then the encoder refuses to produce a
 readable code for it. But the key and the password are never stored in it.
 
-There are three suites, and they differ in what can be taken back. The first
-is the password alone, with no secret stored on the server. The second is the
-password plus a server-held key that can be deleted, which revokes every code
-under it permanently. The third is the password plus a one-time matrix that
-can be destroyed on first read. **The password is what protects the
+There are four suites, and they differ in what can be taken back. The first
+is the password alone in the fetch-free form, with nothing stored anywhere.
+The second is the password alone with a key record, where the record holds
+nothing secret. The third is the password plus a server-held key that can be
+deleted, which revokes every code under it permanently. The fourth is the
+password plus a one-time matrix that can be destroyed on first read.
+
+**The password is what protects the
 content.** The key record has to be public, or no decoder could fetch it. So
 the server key and the matrix do not keep the content from someone who
 scanned the code and has a network. Encryption without a password only

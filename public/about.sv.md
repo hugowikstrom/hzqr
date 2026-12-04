@@ -3,8 +3,8 @@
 **Få in mycket mer i en QR-kod än den egentligen rymmer.**
 
 Den största QR-kod som finns rymmer 2 953 byte. Det är inte mycket. En
-lunchmeny, en tågbiljett med byte eller en månads temperaturer timme för timme
-blir för stora så fort du skriver dem som JSON.
+lunchmeny, en tågbiljett med ett tågbyte eller en månads temperaturer timme
+för timme blir för stora så fort du skriver dem som JSON.
 
 hzQR får in ungefär tio gånger mer. Det går eftersom koden inte behöver klara
 sig på egen hand. Om läsaren redan vet vilken *sorts* dokument den ska läsa
@@ -28,7 +28,7 @@ samma ordförråd och samma form. Bara värdena skiljer sig. Därför kommer vi
 
 Schemat beskriver dokumentets form, och både den som skriver och den som läser
 har det. Därför **skickas nycklarna aldrig**. Värden som kommer ur en känd
-uppsättning skickas som en siffra i stället för ett ord.
+uppsättning skickas som ett tal i stället för ett ord.
 
 Här är ett riktigt svenskt kvitto, före och efter:
 
@@ -47,8 +47,9 @@ Så här ser det ut efter schemat:
 Alla nycklar är borta. Platsen i listan talar om vad varje värde betyder.
 `"KV-409188"` blev `409188`, eftersom schemat vet att kvittonumret alltid ser ut
 som `KV-{n}`. Fältet `type` blev `0`, ett index i en tabell med kända värden.
-Tidsstämpeln blev `30004902`, minuter sedan epoken. Beloppen blev heltal i öre
-i stället för kronor. Då behövs varken decimaltecken eller avslutande nollor.
+Tidsstämpeln blev `30004902`, antalet minuter sedan den 1 januari 1970. Beloppen
+blev heltal i öre i stället för kronor. Då behövs varken decimaltecken eller
+avslutande nollor.
 
 Fälttyperna är `const`, `int`, `number`, `string`, `bool`, `enum`,
 `datetimeMin`, `decimal2`, `pattern`, `object` och `array`.
@@ -71,8 +72,8 @@ ligger på fel ställe: i de *andra* dokumenten, som avkodaren aldrig får se.
 
 En **delad ordbok** löser det. Både brotli och zstd kan ta emot ett block byte
 innan komprimeringen börjar. De behandlar blocket som text som kom precis före
-de riktiga indata. Allt som finns i blocket kan de hänvisa till i stället för
-att skriva ut det.
+det som ska komprimeras. Allt som finns i blocket kan de hänvisa till i
+stället för att skriva ut det.
 
 En ordbok är alltså ingen ordlista här. Den är **helt enkelt några
 exempeldokument som lagts efter varandra**. Så här börjar en av dem:
@@ -89,7 +90,7 @@ alla andra fraser som råkade finnas i exemplen.
 
 ### Så byggs en ordbok
 
-1. **Samla exempel** av en sorts dokument. Fem räcker för att börja.
+1. **Samla exempel** på en sorts dokument. Fem räcker för att börja.
 2. **Koda dem med schemat** först. Då lär sig ordboken den kompakta form som
    kodaren faktiskt skriver, inte den långa JSON-texten.
 3. **Lägg dem efter varandra** och behåll de sista 32 kB.
@@ -102,9 +103,9 @@ var **881**.
 
 ### Varför ordboken är högst 32 kB
 
-Brotli tillåter ordböcker på upp till 110 kB, så gränsen är ett val. Vi provade
-olika gränser på 100 typer. Mätningen gjordes på ett dokument som ingen av
-ordböckerna hade sett, oavsett gräns:
+Brotli klarar mycket större ordböcker, så gränsen är ett val. På den tidigare
+katalogen provade vi fyra gränser på 100 typer. Varje typ mättes på ett
+dokument som dess ordbok inte hade sett, vilken gräns den än byggdes med:
 
 | Största ordbok | Andel av storleken utan ordbok |
 |---|---:|
@@ -113,24 +114,30 @@ ordböckerna hade sett, oavsett gräns:
 | 16 kB | 54,6 % |
 | 8 kB | 57,6 % |
 
-110 kB och 32 kB ger **samma resultat**. Det ser konstigt ut tills man ser att
-medianordboken är 8,3 kB. Fem exempel av en typ blir sällan 32 kB tillsammans. För
-större delen av katalogen nås gränsen därför aldrig, och de två inställningarna
-ger exakt samma fil. 16 kB kostar en tiondels procentenhet. Först vid 8 kB, som
+110 kB och 32 kB ger **samma resultat**. Det ser konstigt ut tills man vet att
+medianordboken var 8,3 kB. Fem exempel på en typ blir sällan 32 kB tillsammans.
+För större delen av katalogen nås gränsen därför aldrig, och de två
+inställningarna ger exakt samma fil. 16 kB kostar en tiondels procentenhet. Först vid 8 kB, som
 är mindre än en typisk ordbok, kapas träningsmaterial som gjorde nytta.
 
-32 kB är alltså den punkt där gränsen fortfarande begränsar de största typerna
-men inte kostar något mätbart för de övriga.
+Därför blev gränsen 32 kB. Den begränsade de största typerna men kostade
+inget mätbart för de övriga.
+
+Det gällde den tidigare katalogen, och det är inte sista ordet. De 81
+ordböcker som följer med i dag ligger alla på gränsen. En senare mätning på
+17 dokumentfamiljer visade att en högre gräns är värd 9,8 % i median, och
+betydligt mer för vissa familjer. Den ändringen är inte införd än. Mer om det
+finns under [vad vi mätte](/results).
 
 ### Varför en ordbok får nya versioner men aldrig ändras
 
 En rå brotli-ordbok är ett LZ-prefix. Hänvisningarna bakåt anger ett avstånd,
-och avståndet räknas från början av datat. Om du lägger till en enda byte i en
-ordbok **flyttas alla avstånd**. Då går ingen kod som redan är tryckt mot den
-ordboken att läsa, och inget varnar för det.
+och avståndet räknas från ordbokens början. Om du lägger till en enda byte i
+en ordbok **flyttas alla avstånd**. Då går ingen redan tryckt kod som packats
+mot den ordboken att läsa, och inget varnar för det.
 
-Därför ändras en ordbok aldrig. När en profil utökas med nya exempel byggs en *ny
-version*, och den gamla sparas för alltid. Kodtexten anger vilken version den
+Därför ändras en ordbok aldrig. När en profil utökas med nya exempel byggs en
+*ny version*, och den gamla sparas för alltid. Kodtexten anger vilken version den
 packades med. En kod som trycks i dag går därför att avkoda även om tio år.
 
 ---
@@ -140,32 +147,33 @@ packades med. En kod som trycks i dag går därför att avkoda även om tio år.
 | Typ | Koden bär | Kräver | Vem kan läsa den ur koden | Vem får veta att du läst den |
 |---|---|---|---|---|
 | **Standard** | texten som den är | vilken skanner som helst | **vem som helst** | ingen |
-| **Packad** | komprimerat data, fristående | en hzQR-avkodare | **vem som helst med en avkodare** | ingen |
-| **Profil** | profil-id + komprimerat data | avkodaren och den profilen | **vem som helst med avkodaren och profilen** | ingen |
-| **Krypterad, serverlös** | kodek, profil, ett salt och krypterat data | avkodaren, profilen och **lösenordet** | **ingen utan lösenordet** | **ingen** |
-| **Krypterad, med nyckelpost** | ett nyckel-id + krypterat data | avkodaren, nyckelposten och **lösenordet** | **ingen utan lösenordet** | **servern, vid varje läsning** |
+| **Packad** | komprimerade data, fristående | en hzQR-avkodare | **vem som helst med en avkodare** | ingen |
+| **Profil** | profil-id + komprimerade data | avkodaren och den profilen | **vem som helst med avkodaren och profilen** | ingen |
+| **Krypterad, serverlös** | kodek, profil-id om det finns ett, ett salt och krypterade data | avkodaren, profilen och **lösenordet** | **ingen utan lösenordet** | **ingen** |
+| **Krypterad, med nyckelpost** | ett nyckel-id + krypterade data | avkodaren, nyckelposten och **lösenordet** | **ingen utan lösenordet** | **servern, vid varje läsning** |
 | **Länk** | en kort adress | uppkoppling + servern | servern, och den som servern berättar för | **servern, vid varje skanning** |
 
 Krypterad finns i två former, så de fem typerna blir sex rader. De två sista
 kolumnerna hoppar många över, och de svarar på olika frågor. På de fyra första
-raderna lämnar innehållet aldrig koden, och ingen får veta att du har läst
-den. **Men fristående betyder inte privat.** Komprimering är inte kryptering. Den som skannar en packad kod och kör en
-avkodare kan läsa allt. En profilkod kräver bara profilen, och den är
-publicerad.
+raderna finns innehållet bara i koden, och ingen får veta att du har läst
+den. **Men fristående betyder inte privat.** Komprimering är inte kryptering.
+Den som skannar en packad kod och kör en avkodare kan läsa allt. En profilkod
+kräver bara profilen, och den är publicerad.
 
 Länktypen är en pekare, och den som driver servern har ditt innehåll i
 klartext. Du får obegränsad storlek och en liten kod. Du betalar med
-integritet och hållbarhet.
+integritet och livslängd.
 
 ### Den krypterade typen: vad den ger och vad den inte ger
 
 Krypteringen finns inte längre bara på papper. Den är inbyggd och fungerar, och
-**kroppen kostar ingenting**. Chiffret behåller längden, så Base45-kroppen är
+**kroppen blir inte längre**. Chiffret behåller längden, så Base45-kroppen är
 tecken för tecken lika lång som i klartext. Bara huvudet ändras. Det finns två
 former, och de har motsatta för- och nackdelar.
 
-**Den serverlösa formen, `HZ1:F`, behöver aldrig någon server.** Kodek, profil
-och ett salt per kod ligger i huvudet. En läsare som har profilen och
+**Den serverlösa formen, `HZ1:F`, behöver aldrig någon server.** Kodeken
+(alltså vilken komprimering som användes), profil-id:t och ett salt per kod
+ligger i huvudet. En läsare som har profilen och
 lösenordet öppnar koden utan nät, även om den här servern är borta, så länge
 papperet finns kvar. Huvudet kostar sex tecken jämfört med en packad kod och
 sju jämfört med en profilkod. Kroppen är oförändrad.
@@ -182,13 +190,13 @@ nyckel-id:t står. Med sitt kolon är den sex tecken. En QR-kods kapacitet ökar
 stegvis, så för ungefär en kod av tolv (8,7 % av 427 uppmätta) kostar de sex
 tecknen en hel QR-version. Bara för de koderna utelämnar servern etiketten.
 Koden består då av nyckel-id:t direkt följt av kroppen, och en läsare känner
-igen den på att nyckeln finns. Det har ett pris. En kod utan etikett säger
+igen den på att nyckel-id:t finns hos servern. Det har ett pris. En kod utan etikett säger
 ingenting till en läsare som inte känner formatet. När nyckeln har spärrats
 går koden inte att skilja från vanlig text. Den serverlösa formen `HZ1:F`
 behåller alltid sitt huvud, eftersom den inte har någon nyckelpost att fråga
 efter.
 
-En FHIR-bunt, uppmätt här. Det är samma dokument i alla tre former:
+En FHIR-bunt, uppmätt här. Det är samma dokument i alla tre formerna:
 
 | | tecken |
 |---|--:|
@@ -208,16 +216,16 @@ De två formerna löser alltså olika problem, och du måste välja:
 
 I formen med nyckelpost står profil-id:t inte i koden. Den som står bredvid med
 en telefon kan då inte skilja ett recept från en tågbiljett. I den serverlösa
-formen står profil-id:t där igen, och då går det. I båda formerna syns prefixet
-och **längden**. Längden avslöjar hur stort dokumentet är och hur väl det
-passade sin ordbok. QR-versionen på den utskrivna symbolen avslöjar lika mycket,
-helt utan skanner. Kroppen går inte att skilja från slumptal. Det gör däremot
-kuvertet och längden, och det går inte att ändra på utan att koden växer.
+formen står profil-id:t där igen, och då går det. I båda formerna syns
+**längden**. Längden avslöjar hur stort dokumentet är och hur väl det
+passade sin ordbok. QR-versionen på den utskrivna koden avslöjar lika mycket,
+helt utan skanner. Kroppen går inte att skilja från slumptal. Men huvudet och
+längden syns, och det går inte att ändra på utan att koden växer.
 
 ### Lösenordet hör till profilen, inte till koden
 
 Ett apotek får lösenordet för `prescriptions` en gång och lägger in det i sin
-läsare. Sedan skannar de hela dagen utan att skriva något. Därför är den dyra
+läsare. Sedan skannar personalen hela dagen utan att skriva något. Därför är den dyra
 halvan av nyckelhärledningen knuten till *profilen*. scrypt körs en gång per
 profil och resultatet sparas. Varje enskild kod kostar sedan en HMAC i stället
 för ytterligare 150–400 millisekunder på en telefon. Sajtens avkodare och
@@ -237,24 +245,26 @@ eller ge en profil som ingen annan kan använda. Kopplingen går bara åt ett
 håll: en profil får *kräva* kryptering, och då vägrar kodaren att göra en
 läsbar kod av den.
 
-Det finns fyra sviter. De skiljer sig i vad som går att ta tillbaka:
+Det finns fyra varianter, här kallade sviter. De skiljer sig i vad som går
+att ta tillbaka:
 
 | Svit | Vad som skyddar | Vad du får |
 |---|---|---|
 | **Bara lösenord, serverlös** | enbart lösenordet | ingenting lagras någonstans. Ingen nyckelpost, ingen hämtning, ingen server. Läsaren behöver papperet och lösenordet. |
 | **Bara lösenord, med post** | enbart lösenordet | ingenting *hemligt* lagras, så en stulen serverdatabas avslöjar inget. Posten måste ändå hämtas. |
-| **Lösenord + servernyckel** | lösenordet och 32 byte som ligger här | **spärr**. När nyckelposten raderas slutar alla koder under den att fungera, för gott |
-| **Lösenord + engångsmatris** | lösenordet och en matris som är lika lång som just den kodtexten | ovillkorlig sekretess mot den som aldrig får matrisen, och matrisen kan förstöras vid första läsningen |
+| **Lösenord + servernyckel** | lösenordet och 32 byte som ligger på servern | **spärr**. När nyckelposten raderas slutar alla koder under den att fungera, för gott. |
+| **Lösenord + engångsmatris** | lösenordet och en matris som är lika lång som just den kodtexten | ovillkorlig sekretess mot den som aldrig får matrisen, och matrisen kan förstöras vid första läsningen. |
 
 **Det är lösenordet som skyddar innehållet. Läs gärna den meningen två
 gånger.** Nyckelposten är offentlig, eftersom varje avkodare måste kunna slå
 upp den. Annars skulle ingen krypterad kod gå att läsa. Servernyckeln och
 matrisen stoppar därför inte den som har skannat koden och har nät. Utan
-lösenord gör krypteringen bara koden svårläst, med möjlighet att spärra den. Därför
-vägrar sajten att kryptera utan lösenord. Lösenordet är den enda hemlighet som
+lösenord blir koden bara svårläst och möjlig att spärra, inte hemlig.
+Därför vägrar sajten att kryptera utan lösenord. Lösenordet är den enda hemlighet som
 servern aldrig ser.
 
-**Det här ger den fortfarande inte: bevis för vem som har skrivit koden.** Den
+**Det här ger krypteringen fortfarande inte: bevis för vem som har gjort
+koden.** Den
 som har nyckeln kan också göra en kod som avkodas felfritt. Ett apotek kan
 alltså inte skilja ett förfalskat recept från ett äkta. Det kräver en signatur.
 En signatur är bevis som inte går att komprimera och som måste skickas med, så
@@ -265,23 +275,23 @@ inte misstag:
 
 - **Det går inte att skilja fel lösenord från en skadad kod.** För det krävs
   en autentiseringstagg, och en sådan kostar byte. Det som avvisar ett felaktigt
-  lösenord är dokumentets egen redundans. Den är uppmätt till ≥16,9 bitar, och
+  lösenord är dokumentets egen redundans. Den är uppmätt till minst 16,9 bitar, och
   0 av 40 000 slumpsträngar klarade dekomprimeringen.
 - **Ett förlorat lösenord är ett förlorat dokument.** Lösenordet går varken
-  att återställa eller byta. För en utskriven kod *är* nyckeln det som gör den
-  läsbar.
+  att återställa eller byta. En utskriven kod går bara att läsa med sitt lösenord.
 
-En gräns som brukar överraska: hZqr-E1 vägrar kryptera mindre än 16 byte. En
-profil vars ordbok passar ett dokument ovanligt bra kan komprimera det till mindre än
-så. När ordboken gör sitt allra bästa blir det alltså för lite kvar att
+En gräns som brukar överraska: chiffret, hZqr-E1, vägrar kryptera färre än 16
+byte. En
+profil vars ordbok passar ett dokument ovanligt bra kan komprimera det till
+mindre än så. När ordboken gör sitt allra bästa blir det alltså för lite kvar att
 kryptera.
 
 **Bara profiltypen kräver JSON**, eftersom bara den har ett schema att uppfylla.
 Standard, Packad, Krypterad och Länk tar emot vad som helst: en iCalendar-fil,
 en CSV, ett vCard, en logg eller löpande text. JSON minifieras före packningen,
 och det kostar ingenting. Allt annat packas precis som det är skrivet, eftersom
-varje byte i vanligt innehåll är innehåll. En kalenderfil på 13 kB med 80
-poster blir en kodtext på 747 tecken och en kod i version 15, helt utan profil.
+varje byte där kan betyda något. En kalenderfil på 13 kB med 80
+händelser blir en kodtext på 747 tecken och en kod i QR-version 15, helt utan profil.
 
 Så här är kodtexten uppbyggd:
 
@@ -293,7 +303,8 @@ HZ1:E<NYCKELID>:<Base45>     krypterad   NYCKELID = 6 tecken; kodek, profil
 <NYCKELID><Base45>           samma kod utan etikett — skrivs bara när
                                          etiketten kostar en QR-version
 HZ1:F<K><SALT>:<Base45>      krypterad, serverlös — ingen profil
-HZ1:F<K><ID>[.<V>].<SALT>:   krypterad, serverlös — SALT = 6 tecken, per kod
+HZ1:F<K><ID>[.<V>].<SALT>:<Base45>
+                             krypterad, serverlös — SALT = 6 tecken, per kod
 https://värd/r/<id>          länk
 ```
 
@@ -301,7 +312,7 @@ Base45 (RFC 9285) är det sista steget. Det är samma kodning som EU:s covidbevi
 använde. Alfabetet är exakt QR-kodens alfanumeriska teckenuppsättning, som
 kostar 5,5 bitar per tecken i stället för 8 i byteläget.
 
-Skälet till valet är värt att få rätt, eftersom den förklaring som ligger
+Skälet till valet är värt att reda ut, eftersom den förklaring som ligger
 närmast till hands är fel. Base45 ger **inte** mer plats än rå binärdata. I
 version 40/L rymmer en QR-kod 4 296 alfanumeriska tecken eller 2 953 byte. Båda
 siffrorna är bekräftade med mätning. Det ger:
@@ -320,6 +331,141 @@ måste hela koden skrivas i byteläge.
 
 ---
 
+## Så fungerar krypteringen
+
+Det här avsnittet beskriver själva chiffret, hZqr-E1: vad det är byggt för,
+vad som händer med ett dokument på väg in i en kod, och vad den som vill
+knäcka det måste göra.
+
+### Kravet: inte en byte längre
+
+En QR-kod har en bestämd storlek. Om krypteringen gör kodtexten längre får
+ett dokument som nyss fick plats inte längre plats. Kravet var därför att en
+krypterad kodtext ska vara exakt lika lång som den läsbara.
+
+Vanlig kryptering klarar inte det. Den lägger till ett slumpat startvärde,
+så att två lika dokument inte ser lika ut, och ett kontrollvärde, så att en
+ändring märks. I AES-GCM är de tillsammans 28 byte. hZqr-E1 lägger inte till
+något av dem. Vad chiffret gör i stället, och vad det kostar, står nedan.
+
+### Två steg: blanda om, sedan täcka över
+
+```
+skriva:  dokument → komprimera → blanda om med nyckeln
+                  → täcka med matrisen → Base45
+
+läsa:    Base45 → ta bort matrisen → blanda tillbaka med nyckeln
+                → packa upp → dokument
+```
+
+**Omblandningen** behandlar hela det komprimerade dokumentet som ett enda
+block och kastar om det med hjälp av en nyckel. Varje möjligt innehåll ger
+exakt ett resultat av samma längd, och nyckeln avgör vilket. Om en enda bit
+ändras i innehållet ändras ungefär hälften av bitarna i resultatet. Det
+gäller också åt andra hållet, och det är det som är poängen. Om någon ändrar
+en bit i en tryckt kod blir hela dokumentet brus när koden öppnas.
+
+Tekniskt är det ett Feistelnät med fyra varv, där HMAC-SHA256 är
+varvfunktionen. Blocket delas i två halvor, och i varje varv blandas den ena
+halvan in i den andra. Fyra varv är det minsta antal där konstruktionen är
+bevisat säker även mot en angripare som kan lämna in ändrade koder. En tryckt
+kod går att fotografera och ändra.
+
+**Övertäckningen** är valfri. Den är en matris av slumpade byte som är exakt
+lika lång som dokumentet. Matrisen skapas för just den koden och läggs
+samman med dokumentet byte för byte. Ett dokument som täckts av en matris som
+aldrig har använts förut går inte att få fram utan matrisen, hur mycket
+datorkraft man än har. Alla tänkbara dokument av den längden är lika troliga.
+
+### Varför båda stegen behövs
+
+En matris ensam döljer innehållet fullständigt men skyddar det inte mot
+någonting. Den som ändrar en bit i koden ändrar exakt den biten i dokumentet.
+Någon som inte kan läsa ett recept kan ändå ändra dosen från 10 till 11.
+
+| Vad som görs med den tryckta koden | Bara matris | Omblandning | Båda |
+|---|--:|--:|--:|
+| en bit ändras | **90 av 293 godtogs** | 0 av 293 | **0 av 293** |
+| åtta bitar ändras | 0 av 293 | 0 av 293 | 0 av 293 |
+
+Med bara matrisen godtog läsaren det ändrade dokumentet i 31 % av fallen. Med omblandningen sprids varje ändring över hela dokumentet. Resultatet
+är då inte längre giltiga komprimerade data, och det avvisas.
+
+På samma sätt märks ett felaktigt lösenord. Det finns inget kontrollvärde.
+Dokumentets egen struktur är kontrollen: 0 av 40 000 slumpsträngar klarade
+uppackningen.
+
+### Från lösenord till nyckel
+
+Ett lösenord är kort och en nyckel måste vara lång. Därför körs lösenordet
+genom funktionen scrypt. Den är långsam med avsikt och kräver 32 MB minne för
+varje försök. För en läsare kostar det ungefär 120 millisekunder, en gång. För den
+som gissar lösenord kostar det lika mycket för varje gissning.
+
+En läsare får lösenordet en gång per profil, inte en gång per kod. Det
+långsamma steget görs därför en gång per profil, och resultatet sparas. Varje
+kod får sedan sin egen nyckel, som räknas fram ur det resultatet i ett enda
+snabbt steg.
+
+### Etiketten låses också in
+
+Chiffret får även veta det som står runt dokumentet: vilken svit, vilket
+nyckel-id, vilken komprimering, vilken profil och vilken ordbok. De
+uppgifterna blandas in i varje varv. Om någon märker om en krypterad kod till
+en annan profil öppnas den som brus. Det kostar inga byte, eftersom båda
+sidor redan känner till uppgifterna.
+
+### Vad den som har koden måste göra
+
+| Angriparen har | Arbete |
+|---|---|
+| varken lösenordet eller matrisen | **omöjligt**, inte bara svårt |
+| lösenordet men inte matrisen | **omöjligt**; lösenordet hjälper inte |
+| koden och nyckelposten, men inte lösenordet | gissa lösenordet, 120 ms per gissning |
+
+Den tredje raden är det vanliga fallet, och en sak med den är lätt att få
+fel. **Matrisen och servernyckeln är inget andra lås för den som har koden.**
+Nyckel-id:t står tryckt i koden, och servern lämnar ut nyckelposten till
+alla som frågar efter det id:t. Det måste den göra, annars skulle ingen
+läsare kunna öppna koden. Ordboken är inte heller något hinder, eftersom
+katalogen är offentlig. Komprimeringen hjälper till och med angriparen. En
+gissning som ger ett giltigt dokument är den rätta, så gissningarna kan
+kontrolleras av en maskin.
+
+Hela försvaret vilar alltså på lösenordet, och dess styrka avgör utgången:
+
+| Lösenord | Styrka | Arbete för att gissa det |
+|---|---|---|
+| skapat av sajten, 13 tecken | 64 bitar | 33 miljoner GPU-år |
+| 50 bitar | 50 bitar | 2 042 GPU-år; 7,5 dygn på 100 000 grafikkort |
+| valt av en människa, till exempel 30 bitar | 30 bitar | 4 GPU-år; ett och ett halvt dygn på 1 000 grafikkort |
+
+Använd lösenordet som sajten skapar. Ett lösenord som är lätt för en
+människa att komma ihåg är lätt för en maskin att gissa.
+
+I ett läge blir matrisen ett verkligt andra lås: när den är borta. En
+engångsmatris förstörs efter första läsningen. En servernyckel förstörs när
+nyckeln spärras. Sedan kan ingen öppna koden, varken med eller utan rätt
+lösenord.
+
+### Vad den inte gör
+
+- **Den visar inte vem som har gjort koden.** Det kräver en signatur, och en
+  signatur kostar byte.
+- **Den döljer inte längden.** Kodens storlek visar dokumentets storlek.
+- **Den kan inte skilja fel lösenord från en skadad kod.** Båda ger brus.
+- **Den vägrar dokument under 16 byte.** Under den gränsen är omblandningen
+  för smal för att vara säker, och utfyllnad skulle göra koden längre.
+- **Ingen utanför projektet har granskat den.** Delarna är standard:
+  HMAC-SHA256, scrypt och Feistelkonstruktionen. Sättet de är hopsatta på är
+  vårt eget.
+
+HMAC-SHA256 valdes framför AES av ett praktiskt skäl. Det är den enda
+byggsten med nyckel som Python, Node, Android och en kort C++-fil alla har
+utan att något behöver installeras, och formatet ska gå att läsa i alla fyra.
+
+---
+
 ## Katalogen
 
 Du behöver inte träna egna ordböcker. **81 ordböcker följer med färdiga**, och
@@ -333,9 +479,9 @@ den aldrig hade sett.
 | Ordböcker | 81 |
 | Alla tillsammans | **2,5 MB** |
 | Vad en avkodare hämtar | en ordbok, **aldrig mer än 32 kB** |
-| Med en strukturtransform | 30, var och en vald efter mätning |
+| Med strukturomvandling, som ordnar om dokumentet före packningen | 30, var och en vald efter mätning |
 | Dokumentfamiljer som täcks | 33 |
-| Kodtextens median, på undanhållna dokument | 920 B → **728 B** |
+| Kodtextens median, på dokument utanför träningen | 920 B → **728 B** |
 
 ### Varför de inte har namn efter typer
 
@@ -343,11 +489,11 @@ En tidigare katalog hade det: 1 000 profiler, 25 familjer × 8 undertyper ×
 5 språk, 9,3 MB. Den byttes ut eftersom namngivning gav sämre resultat än
 mätning.
 
-På samma undanhållna dokument nådde 71 ordböcker, grupperade efter innehåll, en
-median på **330 byte** för kodtexten. De 1 000 med typnamn nådde **662**, och de tog fyra
-gånger så mycket plats. Ännu tydligare är att de innehållsgrupperade vann även
-på den gamla katalogens hemmaplan, alltså på de dokument vars typer namnen var
-valda för: **486 byte mot 590**.
+På samma dokument utanför träningen nådde 71 ordböcker, grupperade efter
+innehåll, en median på **330 byte** för kodtexten. De 1 000 med typnamn nådde
+**662**, och de tog fyra gånger så mycket plats. Ännu tydligare är att de innehållsgrupperade vann även
+på den gamla katalogens hemmaplan, alltså på just de dokumenttyper som namnen
+var valda för: **486 byte mot 590**.
 
 Förklaringen är att ett typnamn är en gissning om vilka dokument som liknar
 varandra, och gissningen slår ofta fel åt båda hållen. "JSON" är inte en enda
@@ -358,7 +504,7 @@ finns. Namn hittar på likheter som inte finns.
 
 ### Vad en ordbok är värd, och när den inte är värd något
 
-Alla sorters dokument har inte nytta av en ordbok. Vinsten beror på hur stor
+Inte alla sorters dokument har nytta av en ordbok. Vinsten beror på hur stor
 del av dokumentet som är gemensam struktur och hur stor del som är unikt
 innehåll:
 
@@ -384,8 +530,118 @@ annan gick inte längre att mäta alls. Siffrorna ovan gäller efter rättningen
 
 En ordbok måste dessutom vara *generell*. En ordbok som är bästa valet för ett
 enda dokument har lärt sig det dokumentet utantill och ingenting annat. En
-kandidat måste därför numera fungera för många orelaterade dokument innan den
-får en plats.
+kandidat måste därför numera fungera för många dokument som inte har med
+varandra att göra innan den får en plats.
+
+---
+
+## Jämfört med andra system
+
+Tre val avgör hur mycket en kod kan bära: hur innehållet **packas**, hur det
+packade **skrivs in i koden** och om den som skriver och den som läser har en
+gemensam **ordbok**. Tabellen visar medianen för varje kombination på 136
+dokument som ingen ordbok hade sett.
+
+| Metod | Så packas det | Packade byte | Tecken i koden | QR-version | Ryms i en kod |
+|---|---|---:|---:|---:|---:|
+| Okomprimerat | texten, byteläge | 3 121 B | 3 060 | 32 | 57 / 136 |
+| SMART Health Cards | deflate → base64url → siffror | 946 B | 2 527 | 23 | 126 / 136 |
+| EU:s covidbevis | CBOR → zlib → Base45 | 962 B | 1 447 | 22 | 128 / 136 |
+| Vanlig deflate | zlib → Base45 | 946 B | 1 418 | 22 | 128 / 136 |
+| hzQR utan ordbok | brotli → Base45 | 800 B | 1 208 | 20 | 130 / 136 |
+| hzQR | brotli + ordbok → Base45 | 504 B | 770 | 16 | 130 / 136 |
+| **hzQR, tätare alfabet** | **brotli + ordbok → bas 44** | **504 B** | **741** | **15** | **132 / 136** |
+
+Utan komprimering ryms 79 av de 136 dokumenten inte i någon QR-kod. Med
+vanlig komprimering är det 8 som inte ryms. Med en ordbok krymper mediankoden
+sedan från 1 208 tecken till 770, och från QR-version 20 till 16. Sista raden
+skriver samma byte med ett tätare alfabet, bas 44, i stället för Base45.
+
+**Antalet byte avgör inte ensamt.** SMART Health Cards och vanlig deflate ger
+samma 946 byte. SMART Health Cards skriver sedan ut dem som siffror. Det ger
+78 % fler tecken. En siffra är billigare att lagra än en bokstav, så av
+själva koden går det åt ungefär 8 % mer, vilket är en QR-version. Det som
+avgör om en kod går att trycka är QR-versionen, och här är den avläst på den
+färdiga koden.
+
+**Ett binärt format hjälper inte när man ändå komprimerar.** EU:s covidbevis
+gör först om innehållet till CBOR. På de här dokumenten ger det 1 447 tecken,
+mot 1 418 när samma JSON komprimeras direkt. Komprimeringen tar redan bort de
+citattecken och upprepade nycklar som CBOR tar bort.
+
+Störst är skillnaden på journaldata i formatet FHIR. Där räcker QR-version 9
+för hzQR, medan EU:s covidbevis och SMART Health Cards behöver version 22.
+Det är 53 rutor per sida mot 105.
+
+### Vad varje del är värd
+
+| Del | Värde | Jämfört med |
+|---|---:|---|
+| **En gemensam ordbok** | **67,5 %** | samma komprimering utan ordbok |
+| Strukturomvandling | 18,3 % | ovanpå en ordbok; 35,9 % utan ordbok; 8,3 % när även formen måste skickas med |
+| Alfabetet | 3,0 % | bas 44 mot Base45 |
+| Komprimeringsmetoden | 1,0 % | brotli mot zlib, båda med ordbok |
+
+Varje del är mätt för sig, på sin egen uppsättning dokument. Siffrorna går
+därför inte att räkna fram ur tabellen ovan. Ordboken är värd mer än de tre
+andra tillsammans. Delarna går inte att lägga ihop, eftersom de hittar samma
+upprepningar. Ju bättre en strukturomvandling fungerar ensam, desto mer av
+dess arbete har ordboken redan gjort.
+
+De tre komprimeringsmetoderna, alla på samma dokument och med samma ordböcker
+på 32 kB:
+
+| | Utan ordbok | Med ordbok |
+|---|---:|---:|
+| **brotli** | 739 B | **240 B** |
+| zlib | 867 B | 242 B |
+| zstd | 884 B | 256 B |
+
+Brotli slår zlib med en procent. Valet av komprimeringsmetod är alltså ett
+av de minst viktiga besluten i hela systemet. Avkodaren för zlib
+är en tredjedel så stor, och därför är zlib det bättre valet för en liten
+inbyggd läsare.
+
+### Krypteringen jämförd med andras
+
+hzQR krypterar utan att koden blir längre. Andra system har valt annorlunda,
+och tabellen visar vad vart och ett kostar och ger.
+
+| System | Läggs till kodtexten | Håller innehållet hemligt | Upptäcker en ändring | Visar vem som skrev |
+|---|---|---|---|---|
+| **hzQR** | **0 byte** | ja, med lösenordet | ja, genom dokumentets egen struktur | nej |
+| AES-GCM eller ChaCha20-Poly1305 | 28 byte, 42 tecken | ja | ja, med en autentiseringstagg | nej |
+| RSA-kryptering | minst 66 byte, och ett dokument av medianstorlek får inte plats | ja | ja | nej |
+| Kryptering med RSA-2048 och signatur | 544 byte | ja | ja | ja |
+| EU:s covidbevis, SMART Health Cards | en signatur | **nej, bara signerat** | ja | ja |
+
+Raden om AES-GCM är uträknad, inte uppmätt: ett engångstal på 12 byte och en
+tagg på 16 byte, skrivna i Base45. De övriga raderna är uppmätta eller
+hämtade ur dokumenterade nyckelstorlekar.
+
+EU:s covidbevis och SMART Health Cards löser det omvända problemet. Deras koder visar vem som
+har utfärdat dem, och vem som helst med en skanner kan läsa innehållet. En
+hzQR-kod döljer innehållet för den som saknar lösenordet, men visar
+ingenting om vem som har gjort den.
+
+Det här avstår hzQR från för att hålla sig på noll byte:
+
+- **Chiffret är vår egen konstruktion.** AES-GCM är en standard som många
+  har granskat. hZqr-E1 har ingen utanför projektet granskat. Där 42 tecken
+  finns att avvara är ett standardchiffer det säkrare valet.
+- **Autentiseringstagg saknas.** Fel lösenord och en skadad kod ser likadana
+  ut. En ändrad kod avvisas för att resultatet inte längre går att packa upp,
+  inte för att ett kontrollvärde slår fel.
+- **Signatur saknas.** Den som har nyckeln kan göra en kod som avkodas
+  felfritt.
+- **Allt hänger på lösenordet.** Den som har koden kan pröva lösenord.
+  Lösenordet som sajten skapar har 64 bitar, och att gissa det tar 33
+  miljoner GPU-år. Ett kort lösenord som en människa har valt kan falla på
+  några dygn.
+- **Längden syns.** Kodens storlek avslöjar dokumentets storlek. I den
+  serverlösa formen syns dessutom vilken sorts dokument det är.
+
+Mätningarna bakom det här finns under [vad vi mätte](/results).
 
 ---
 
@@ -403,8 +659,8 @@ ordbok. Lägre är bättre. Inget av de mätta dokumenten fanns i någon ordbok.
 | Handskriven uppsättning, aldrig använd för att rätta något | 15 | 0,9 kB | **74,6 %** |
 
 Har du riktiga data är det de två sista raderna som gäller: **en katalogprofil
-sparar ungefär en fjärdedel.** De två uppsättningarna skiljer sig med mindre än
-en procentenhet, och det är därför siffran går att lita på. Den andra skrevs
+sparar ungefär en fjärdedel.** De två uppsättningarna skiljer sig med en
+procentenhet, och det är därför siffran går att lita på. Den andra skrevs
 först när alla fel som den första hade avslöjat redan var rättade. Systemet kan
 alltså inte ha anpassats efter den.
 
@@ -424,7 +680,7 @@ Samma storlek, och ändå 26 procentenheter emellan. Skillnaden är verklig och
 kommer från generatorn. Syntetiska dokument hämtar sin text ur ett begränsat
 förråd av fraser. En ordbok som är byggd av fem sådana dokument har därför
 redan sett det mesta av vad det sjätte kommer att innehålla. Riktig text
-fungerar inte så. **Se 56,9 % som en övre gräns som inget verkligt material
+fungerar inte så. **Se 56,9 % som ett bästa fall som inget verkligt material
 kommer att nå.**
 
 ### Storleken spelar också roll, åt andra hållet
@@ -463,8 +719,8 @@ upprepningar som inte finns.
 
 ### Referensfallet
 
-Det här är fallet som allt byggdes för. En orderlista på 35 kB, långt över
-varje gräns en QR-kod har:
+Det här är fallet som allt byggdes för: en orderlista på 35 kB, långt mer än
+någon QR-kod rymmer som den är.
 
 | | Kodtext | Minsta QR-kod som rymmer den |
 |---|---:|---|
@@ -480,7 +736,7 @@ identiskt bit för bit.
 
 Formatet finns i tre implementationer. Alla nio kombinationer av kodare och
 avkodare är kontrollerade med samma dokument, fram och tillbaka. Varje
-implementation läser det som någon av de andra har skrivit.
+implementation läser det som de två andra har skrivit.
 
 De ger inte kodtexter som är identiska byte för byte. De tre brotli-bindningarna
 gör lite olika val. För ett testdokument gav Python-kodaren 402 tecken, medan
@@ -504,15 +760,15 @@ avkodare läser det som varje kodare skriver, och det gör de.
 
 Räknat den 3 december 2026, utan tester.
 
-Bara egen kod räknas. Skannersidan har dessutom en inlånad QR-*läsare*. Den är
-någon annans 10 000 rader och är inte med här.
+Bara egen kod räknas. Skannersidan innehåller dessutom en QR-*läsare* som
+någon annan har skrivit. Dess 10 000 rader räknas inte här.
 
 ### På telefonen
 
 Android-appen har **hela katalogen med i installationen**, alla 81 ordböcker.
 De packas upp ur APK:n vid första starten. När du skannar en katalogkod görs
 inget nätanrop alls. Det är kontrollerat i flygplansläge. Bara en länkkod går
-ut på nätet, och appen visar vid varje resultat vilket av de två som hände.
+ut på nätet, och appen visar vid varje resultat om nätet användes eller inte.
 
 Det finns också en webbapp för mobilen på `/scan`. Den är en PWA som går att
 installera och fungerar på både Android och iPhone. Den kan skanna med kameran,
@@ -566,7 +822,7 @@ Allt detta kontrolleras av ett test som körs vid varje bygge. Fem separata
 klienter släpps in genom en länk, en sjätte nekas, åtta förhandsvisningar
 förbrukar ingenting och en förfalskad kaka avvisas.
 
-**Två saker att känna till innan du förlitar dig på inbjudningar.** En
+**Tre saker att känna till innan du förlitar dig på inbjudningar.** En
 inbjudningslänk fungerar som en nyckel för den som har den. Alla som har
 adressen kan förbruka en plats. Fem platser är dessutom fem webbläsare, inte
 fem personer. Samma person på telefon och dator räknas som två. Länken
@@ -581,10 +837,10 @@ som skriver rätt får samma åtkomst som en inbjudningslänk ger, och kan bli a
 med den på samma sätt. Bara en hash av lösenordet sparas, och efter fem
 felaktiga försök från samma adress stängs fältet för den adressen i en kvart.
 
-Källkodens repo är privat. På sidan [/access](/access) lämnar man sitt
-användarnamn på GitHub och säger om man vill hämta koden eller bidra till den.
+Källkodens repo är privat. På sidan [/access](/access) lämnar du ditt
+användarnamn på GitHub och säger om du vill hämta koden eller bidra till den.
 Ägaren ser förfrågningarna på en adminsida, eller med `hzqr-access list`, och
-lägger till personen som medarbetare från något av ställena.
+lägger till personen som medarbetare från vilket som helst av dem.
 
 ## Manualsidorna
 
@@ -596,9 +852,9 @@ kommandot inte gör. Sidorna är på engelska.
 | [hzqr(1)](/man-hzqr.html) | Python-verktyget: varje steg i kedjan som ett eget kommando |
 | [hzqr-cli(1)](/man-hzqr-cli.html) | C++-verktyget: samma koder, kompilerat, även de krypterade formerna |
 | [hzqr-keys(1)](/man-hzqr-keys.html) | nyckelposter för krypterade koder: lista, granska, spärra |
-| [hzqr-invite(1)](/man-hzqr-invite.html) | inbjudningslänkar: skapa, lista, återkalla |
+| [hzqr-invite(1)](/man-hzqr-invite.html) | inbjudningslänkar och spärrens lösenord: skapa, lista, ta tillbaka |
 
-## Begränsningar, rakt sagt
+## Begränsningar, utan omsvep
 
 - **En profil hjälper bara om den passar.** En ordbok som är tränad på svenska
   menyer gör inte mycket för en tysk faktura. Schemat avvisar den dessutom helt
@@ -607,7 +863,8 @@ kommandot inte gör. Sidorna är på engelska.
   och UUID:n har inga upprepningar att hitta. En testfil på 26 kB med slumpade
   identifierare kräver fortfarande en kodtext på 14 000 tecken. Det är 3,3 gånger
   vad den största QR-koden rymmer, och ingen ordbok kan ändra på det.
-- **Katalogens siffror är en övre gräns**, av skälet ovan.
+- **Den syntetiska siffran är ett bästa fall.** Riktiga dokument sparar ungefär
+  en fjärdedel, inte de 43 % som de syntetiska gör.
 - **Länkkoder är inte privata**, och de slutar fungera om servern försvinner.
 - **En ordbok får aldrig ändras**, bara få nya versioner.
 - **Tal kommer tillbaka med samma värde, inte med samma text.** Ett `88.0` som
@@ -619,11 +876,11 @@ kommandot inte gör. Sidorna är på engelska.
 ## Var siffrorna kommer ifrån
 
 Alla siffror på den här sidan är mätta på dokument som ordböckerna aldrig har
-tränats på. Den mängd som användes för att *välja* vad som skulle följa med är
+tränats på, utom där texten säger att en siffra är uträknad. Den mängd som användes för att *välja* vad som skulle följa med är
 skild från den som användes för att *betygsätta* det.
 
-- **[Vad vi mätte](/results)**: hZqr jämfört med EU:s digitala covidbevis och
-  SMART Health Cards, de fyra dimensionerna i designen och varför de inte går
+- **[Vad vi mätte](/results)**: hzQR jämfört med EU:s digitala covidbevis och
+  SMART Health Cards, de fyra dimensionerna i konstruktionen och varför de inte går
   att lägga ihop, samt sådant som låter rätt men inte är det.
 - **[Arbetsrapport](/report)**: vad som har mätts, vad som är trasigt just nu
   och vad som står på tur.
@@ -632,6 +889,7 @@ skild från den som användes för att *betygsätta* det.
 
 ---
 
-*Källkod och avkodare: katalogen ligger öppet på
+*Katalogen ligger öppet på
 [hugowikstrom/hzqr-catalog](https://github.com/hugowikstrom/hzqr-catalog)
-under CC0.*
+under CC0. Källkodens repo är privat, och du kan
+[be om åtkomst](/access).*

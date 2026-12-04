@@ -16,7 +16,7 @@ below what the channel allows. Measured against them on 136 held-out documents
 across seven payload families, hZqr produces a median of **746 QR characters
 against their 1,450 and 2,541**, and fits 132 of 136 documents into a single
 symbol against 128 and 126. On FHIR JSON it reaches **QR version 9 where both
-reach version 22** — 36 modules a side against 105.
+reach version 22** — 53 modules a side against 105.
 
 Uncompressed, 58 % of those documents do not fit in a QR code at all.
 

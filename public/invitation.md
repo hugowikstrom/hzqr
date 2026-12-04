@@ -23,7 +23,7 @@ payload families:
 | **hZqr** | **746** | **132 of 136** |
 
 On FHIR JSON that is **QR version 9 where both deployed designs reach version
-22** — 36 modules a side against 105. That is the difference between a code
+22** — 53 modules a side against 105. That is the difference between a code
 that scans off a sheet of paper at arm's length and one that does not.
 Uncompressed, 58 % of those documents do not fit in a QR code at all.
 

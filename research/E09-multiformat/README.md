@@ -67,7 +67,7 @@ measurements.
 | fhir-xml | 22 | 22 | 23 | 20 | **17** |
 
 On FHIR JSON the full stack is **thirteen QR versions** below the deployed
-health-QR designs — version 9 against 22. That is 36 modules a side against 105.
+health-QR designs — version 9 against 22. That is 53 modules a side against 105.
 
 ## What the comparison actually says
 
