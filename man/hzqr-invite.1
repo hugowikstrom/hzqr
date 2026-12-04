@@ -23,6 +23,9 @@ hzqr-invite \- issue and administer invite links for an hzqr instance
 .I GRANT-ID
 .br
 .B hzqr-invite gate
+.br
+.B hzqr-invite password
+.RB [ \-\-clear | \-\-status ]
 .SH DESCRIPTION
 An invite link grants access to the browser it is opened in, a limited number
 of times. It asks for no account and records nothing about who was invited.
@@ -93,6 +96,21 @@ Print
 .B on
 or
 .BR off .
+.TP
+.B password
+Set a shared password that also opens the gate. The password is read as one
+line from standard input, never from an argument, so that it reaches neither
+the shell history nor the process list. Only a hash of it is stored, under
+.IR data/ ,
+and it takes effect at once, without a restart. A browser that enters it gets
+the same grant an invite gives, and
+.B revoke
+withdraws it the same way. Five wrong guesses from one address close the
+form to that address for fifteen minutes.
+.B \-\-status
+says whether a password is set and lists the grants it has made;
+.B \-\-clear
+removes it and leaves existing grants alone.
 .SH OPTIONS
 .TP
 .BI \-\-uses " N"

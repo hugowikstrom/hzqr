@@ -40,6 +40,7 @@
 // more with version 40 forced.
 
 import http from "node:http";
+import crypto from "node:crypto";
 import { spawn } from "node:child_process";
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import path from "node:path";
@@ -49,7 +50,9 @@ import { base45Encode, base45Decode, looksLikeBase45 } from "./base45.mjs";
 import { compress, decompress, CODECS } from "./codec.mjs";
 import { measureData, measureText, measureOptions } from "./analysis.mjs";
 import { createInvite, redeemInvite, readInvite, hasAccess, grantCookie, inviteOnly,
-         alwaysOpen, listInvites } from "./invite.mjs";
+         alwaysOpen, listInvites, hasGatePassword, redeemPassword, isAdmin } from "./invite.mjs";
+import { AccessError, REPO, createRequest, listRequests, setStatus, deleteRequest,
+         addCollaborator, canAdd } from "./access.mjs";
 import { shortlist, catalogProfileCount, v2DictPath, v2Bundle, v2Shortlist,
          readV2Profile, v2ProfileCount, listV2Profiles } from "./catalog.mjs";
 import { seal, open as unseal, deriveKey, deriveProfileKey, deriveCodeKey,
@@ -67,21 +70,32 @@ const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const PUBLIC_DIR = path.join(ROOT, "public");
 // Two small self-contained pages. No stylesheet dependency: the gate must
 // render even when /style.css is the thing being gated.
-const gatePage = (title, body) => `<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${title} — hZqr</title>
-<style>
+//
+// The site's policy forbids inline styles, so this one block is admitted by
+// its hash and nothing else is: no style attributes, only the classes below.
+const GATE_CSS = `
  :root { color-scheme: light dark }
  body { margin:0; min-height:100vh; display:grid; place-items:center;
-        font:16px/1.6 system-ui,sans-serif; padding:24px }
+        font:16px/1.6 system-ui,sans-serif; padding:24px; box-sizing:border-box }
  main { max-width:34rem }
  h1 { font-size:1.4rem; margin:0 0 .6em }
  .hz { color:#1668c1; font-weight:700 }
  p { margin:0 0 1em; color:#444 }
  @media (prefers-color-scheme: dark) { p { color:#bbb } body { background:#111; color:#eee } }
  code { background:#8882; padding:.1em .35em; border-radius:3px }
-</style></head><body><main>
+ button { font:inherit; padding:.6em 1.2em; border:0; border-radius:6px;
+          background:#1668c1; color:#fff; cursor:pointer }
+ input { font:inherit; padding:.55em .7em; border:1px solid #8886; border-radius:6px;
+         width:14em; max-width:100%; box-sizing:border-box; margin-right:.4em }
+ .wrong { color:#b3261e }
+ @media (prefers-color-scheme: dark) { .wrong { color:#ff8a80 } }
+`;
+const GATE_CSS_HASH = crypto.createHash("sha256").update(GATE_CSS).digest("base64");
+const gatePage = (title, body) => `<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${title} — hZqr</title>
+<style>${GATE_CSS}</style></head><body><main>
 <h1><span class="hz">hZ</span>qr — ${title}</h1>
 ${body}
 </main></body></html>
@@ -93,14 +107,51 @@ for a year. It does not ask for an account and collects no details about you.</p
 <p>${left} of the link's uses ${left === 1 ? "remains" : "remain"}. Opening this
 page spends none of them — only the button does.</p>
 <form method="POST" action="/i/${token}">
-<button type="submit" style="font:inherit;padding:.6em 1.2em;border:0;border-radius:6px;background:#1668c1;color:#fff;cursor:pointer">Accept the invitation</button>
+<button type="submit">Accept the invitation</button>
 </form>`);
 
-const inviteNeededPage = () => gatePage("invitation needed", `
-<p>This instance is open by invitation. An invite link grants access to the
+// The one gate page that picks a language: it is the page a stranger meets,
+// and the password form on it has to be readable to whoever was told the
+// password. `note` is one of "", "wrong", "throttled".
+const GATE_TEXT = {
+  en: {
+    title: "invitation needed",
+    lead: `<p>This instance is open by invitation. An invite link grants access to the
 browser it is opened in, and keeps it for a year.</p>
 <p>If someone sent you a link of the form <code>/i/…</code>, open that link
-rather than this page.</p>`);
+rather than this page.</p>`,
+    or: "Or enter the password you were given:",
+    label: "Password", button: "Enter",
+    wrong: "That password is not right.",
+    throttled: "Too many wrong attempts. Wait fifteen minutes and try again.",
+  },
+  sv: {
+    title: "inbjudan krävs",
+    lead: `<p>Den här sajten är öppen för inbjudna. En inbjudningslänk släpper in den
+webbläsare som öppnar den, och gäller i ett år.</p>
+<p>Har du fått en länk som ser ut som <code>/i/…</code>, öppna den i stället
+för den här sidan.</p>`,
+    or: "Eller skriv lösenordet du har fått:",
+    label: "Lösenord", button: "Gå in",
+    wrong: "Lösenordet stämmer inte.",
+    throttled: "För många felaktiga försök. Vänta en kvart och försök igen.",
+  },
+};
+const gateLanguage = (req) =>
+  /^\s*sv\b/i.test(String(req.headers["accept-language"] || "")) ? "sv" : "en";
+
+const inviteNeededPage = (req, note = "") => {
+  const x = GATE_TEXT[gateLanguage(req)];
+  const form = hasGatePassword() ? `
+<form method="POST" action="/i/password">
+<p>${x.or}</p>
+${note ? `<p role="alert" class="wrong">${x[note]}</p>` : ""}
+<p><input type="password" name="password" aria-label="${x.label}" placeholder="${x.label}"
+ autocomplete="current-password" required autofocus>
+<button type="submit">${x.button}</button></p>
+</form>` : "";
+  return gatePage(x.title, x.lead + form);
+};
 
 const inviteSpentPage = () => gatePage("that link is used up", `
 <p>That invite link has been used as many times as it was issued for, or it
@@ -946,7 +997,7 @@ const server = http.createServer(async (req, res) => {
   // — such a header in Caddy would silently kill getUserMedia.
   res.setHeader("Content-Security-Policy",
     "default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; " +
-    "style-src 'self'; script-src 'self'; connect-src 'self'");
+    "style-src 'self' 'sha256-" + GATE_CSS_HASH + "'; script-src 'self'; connect-src 'self'");
   try {
     const url = new URL(req.url, "http://x");
     const vag = url.pathname;
@@ -975,6 +1026,7 @@ const server = http.createServer(async (req, res) => {
         return res.end(left > 0 ? invitePage(token, left) : inviteSpentPage());
       }
       if (req.method === "POST") {
+        const toAdmin = readInvite(token)?.admin === true;
         const cookie = redeemInvite(token);
         if (!cookie) {
           res.writeHead(410, { "Content-Type": "text/html; charset=utf-8" });
@@ -983,11 +1035,38 @@ const server = http.createServer(async (req, res) => {
         res.writeHead(303, {
           "Set-Cookie": grantCookie(cookie, url.protocol === "https:" ||
             req.headers["x-forwarded-proto"] === "https"),
-          "Location": "/",
+          "Location": toAdmin ? "/admin" : "/",
           "Cache-Control": "no-store",
         });
         return res.end();
       }
+    }
+
+    // The password, the other way through the gate. POST only, a form body,
+    // and the same grant cookie an invite gives. A wrong guess answers 403
+    // and a rationed address 429 -- both 4xx, so a proxy that counts those
+    // (fail2ban does here) sees guessing as guessing.
+    if (vag === "/i/password") {
+      const html = { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store",
+                     "X-Robots-Tag": "noindex, nofollow" };
+      if (req.method !== "POST" || !hasGatePassword()) {
+        res.writeHead(303, { "Location": "/", "Cache-Control": "no-store" });
+        return res.end();
+      }
+      const kropp = (await readBody(req)).toString("utf8").slice(0, 4096);
+      const got = redeemPassword(new URLSearchParams(kropp).get("password") ?? "",
+                                 clientIp(req));
+      if (!got.cookie) {
+        res.writeHead(got.throttled ? 429 : 403, html);
+        return res.end(inviteNeededPage(req, got.throttled ? "throttled" : "wrong"));
+      }
+      res.writeHead(303, {
+        "Set-Cookie": grantCookie(got.cookie, url.protocol === "https:" ||
+          req.headers["x-forwarded-proto"] === "https"),
+        "Location": "/",
+        "Cache-Control": "no-store",
+      });
+      return res.end();
     }
 
     // The gate. Off unless HZQR_INVITE_ONLY is set, because turning a running
@@ -995,10 +1074,58 @@ const server = http.createServer(async (req, res) => {
     if (inviteOnly() && !alwaysOpen(vag) && !hasAccess(req)) {
       res.writeHead(403, { "Content-Type": "text/html; charset=utf-8",
                            "Cache-Control": "no-store" });
-      return res.end(inviteNeededPage());
+      return res.end(inviteNeededPage(req));
+    }
+
+    // Admin: the requests for repository access. Anyone who is not an admin
+    // gets the same 404 a path that does not exist gets, so the pages do not
+    // advertise themselves.
+    if (vag === "/admin" || vag === "/admin.html" || vag === "/admin.js" ||
+        vag.startsWith("/api/admin/")) {
+      if (!isAdmin(req)) { res.writeHead(404); return res.end("not found"); }
+      res.setHeader("Cache-Control", "no-store");
+      if (vag === "/api/admin/access-requests" && req.method === "GET")
+        return sendJson(res, 200, { repo: REPO, canAdd: canAdd(), requests: listRequests() });
+      const am = vag.match(/^\/api\/admin\/access-requests\/([A-Za-z0-9_-]{16})$/);
+      if (am && req.method === "POST") {
+        // A form on another site cannot send JSON with this content type
+        // without a preflight the server never answers; that, with the
+        // SameSite cookie, is what keeps a foreign page from pressing "add".
+        if (!/^application\/json\b/i.test(req.headers["content-type"] || ""))
+          throw new HttpError(415, "Send JSON");
+        const { action, want } = await readJsonBody(req);
+        try {
+          if (action === "add") return sendJson(res, 200, await addCollaborator(am[1], want));
+          if (action === "decline") {
+            const r = setStatus(am[1], "declined");
+            if (!r) throw new AccessError(404, "No such request");
+            return sendJson(res, 200, r);
+          }
+          if (action === "delete") {
+            if (!deleteRequest(am[1])) throw new AccessError(404, "No such request");
+            return sendJson(res, 200, { deleted: am[1] });
+          }
+        } catch (e) {
+          if (e instanceof AccessError) throw new HttpError(e.status, e.message);
+          throw e;
+        }
+        throw new HttpError(400, "Unknown action");
+      }
+      if (vag.startsWith("/api/")) { res.writeHead(404); return res.end("not found"); }
     }
 
     if (req.method === "POST") {
+      // Ask for access to the source repository.
+      if (vag === "/api/access-requests") {
+        requireWriteBudget(req);
+        try {
+          const r = createRequest(await readJsonBody(req));
+          return sendJson(res, 201, { id: r.id, github: r.github, want: r.want });
+        } catch (e) {
+          if (e instanceof AccessError) throw new HttpError(e.status, e.message);
+          throw e;
+        }
+      }
       if (vag === "/api/analyze") return await apiAnalyze(req, res);
       if (vag === "/api/encode") return await apiEncode(req, res);
       if (vag === "/api/decode") return await apiDecode(req, res);
@@ -1154,6 +1281,8 @@ const server = http.createServer(async (req, res) => {
       if (fil.toLowerCase() === "/report") fil = "/report.html";
       if (fil.toLowerCase() === "/paper") fil = "/paper.html";
       if (fil.toLowerCase() === "/invitation") fil = "/invitation.html";
+      if (fil.toLowerCase() === "/access") fil = "/access.html";
+      if (fil.toLowerCase() === "/admin") fil = "/admin.html";
       if (!/^\/[a-z0-9._-]+$/i.test(fil)) { res.writeHead(404); return res.end("not found"); }
       try {
         const data = readFileSync(path.join(PUBLIC_DIR, fil));

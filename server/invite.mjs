@@ -62,7 +62,7 @@ const invitePath = (t) => path.join(INVITE_DIR, `${t}.json`);
 const SAFE = /^[A-Za-z0-9_-]{16,64}$/;
 
 /** Mint an invite. Returns { token, url, uses }. */
-export function createInvite({ uses = DEFAULT_USES, note = "", base = "" } = {}) {
+export function createInvite({ uses = DEFAULT_USES, note = "", base = "", admin = false } = {}) {
   const n = Math.max(1, Math.min(100, Number(uses) || DEFAULT_USES));
   const t = token(16);
   fs.writeFileSync(invitePath(t), JSON.stringify({
@@ -70,6 +70,9 @@ export function createInvite({ uses = DEFAULT_USES, note = "", base = "" } = {})
     uses: n,
     redeemed: [],
     note: String(note).slice(0, 200),
+    // An admin invite grants the admin pages as well as the site. It is the
+    // only way to become admin: there is no admin password to guess.
+    ...(admin ? { admin: true } : {}),
   }, null, 2) + "\n");
   return { token: t, uses: n, url: `${base}/i/${t}` };
 }
@@ -98,43 +101,146 @@ export function redeemInvite(t) {
   if (!inv) return null;
   if (inv.redeemed.length >= inv.uses) return null;
 
-  const id = token(16);
-  const sig = crypto.createHmac("sha256", secret()).update(id).digest("base64url");
-  inv.redeemed.push({ id, at: new Date().toISOString() });
   // Written before the cookie is handed out: a crash between the two must
   // lose the grant, never the count. Over-counting a use is recoverable by
   // minting another invite; under-counting is not recoverable at all.
+  const id = token(16);
+  inv.redeemed.push({ id, at: new Date().toISOString() });
   fs.writeFileSync(invitePath(t), JSON.stringify(inv, null, 2) + "\n");
+  return mintGrant(id, { invite: t, ...(inv.admin ? { admin: true } : {}) });
+}
+
+/** Write the grant record and return the signed cookie value for it. */
+function mintGrant(id, origin) {
+  const sig = crypto.createHmac("sha256", secret()).update(id).digest("base64url");
   fs.writeFileSync(path.join(GRANT_DIR, `${id}.json`), JSON.stringify({
-    invite: t, granted: new Date().toISOString(),
+    ...origin, granted: new Date().toISOString(),
   }, null, 2) + "\n");
   return `${id}.${sig}`;
 }
 
-/** Does this request carry a valid, unrevoked grant? */
-export function hasAccess(req) {
+// ------------------------------------------------------------ the password
+//
+// A second way through the gate: one shared password, for the people an
+// invite link is awkward to hand to. It grants exactly what an invite grants
+// -- the same cookie, one grant record per browser, revocable one at a time --
+// and is not counted, because a password has no number of uses.
+//
+// ONLY A SCRYPT HASH IS STORED, in data/ (which git ignores), never the
+// password and never in the environment: `systemctl show` and /proc print a
+// unit's environment to anyone who may read them.
+//
+// A shared password is guessable in a way a 128-bit invite token is not, so
+// wrong guesses are rationed per address. The ration lives in memory: a
+// restart forgets it, which costs an attacker nothing they could not get by
+// waiting, and keeps addresses off the disk.
+
+// Read at call time, not import time: the test points it at a scratch file so
+// that running the suite can never replace the password of a live instance
+// sharing this data directory.
+const passwordFile = () =>
+  process.env.HZQR_GATE_PASSWORD_FILE || path.join(DATA, "gate-password.json");
+const SCRYPT = { N: 16384, r: 8, p: 1 };
+export const PASSWORD_TRIES = 5;
+const PASSWORD_WINDOW_MS = 15 * 60 * 1000;
+const misses = new Map();           // address -> times of recent wrong guesses
+
+const hashPassword = (pw, salt) =>
+  crypto.scryptSync(String(pw).normalize("NFC"), salt, 32, SCRYPT);
+
+/** Set (or replace) the gate password. Existing grants are left alone. */
+export function setGatePassword(pw) {
+  if (typeof pw !== "string" || pw.length < 8)
+    throw new Error("the gate password must be at least 8 characters");
+  const salt = crypto.randomBytes(16);
+  fs.writeFileSync(passwordFile(), JSON.stringify({
+    set: new Date().toISOString(),
+    salt: salt.toString("base64url"),
+    hash: hashPassword(pw, salt).toString("base64url"),
+  }, null, 2) + "\n", { mode: 0o600 });
+  fs.chmodSync(passwordFile(), 0o600);   // mode is ignored when the file exists
+}
+
+export function clearGatePassword() {
+  try { fs.unlinkSync(passwordFile()); return true; } catch { return false; }
+}
+
+function passwordRecord() {
+  try { return JSON.parse(fs.readFileSync(passwordFile(), "utf8")); }
+  catch { return null; }
+}
+
+export const hasGatePassword = () => !!passwordRecord();
+export const gatePasswordSetAt = () => passwordRecord()?.set ?? null;
+
+/** Try the password for one address.
+ *  Returns { cookie } on success, { throttled: true } when the address has
+ *  used up its guesses, and { cookie: null } for a wrong password. */
+export function redeemPassword(pw, address, now = Date.now()) {
+  const rec = passwordRecord();
+  if (!rec) return { cookie: null };
+  const recent = (misses.get(address) ?? []).filter((t) => now - t < PASSWORD_WINDOW_MS);
+  if (recent.length >= PASSWORD_TRIES) {
+    misses.set(address, recent);
+    return { cookie: null, throttled: true };
+  }
+  const want = Buffer.from(rec.hash, "base64url");
+  const got = hashPassword(pw ?? "", Buffer.from(rec.salt, "base64url"));
+  if (want.length !== got.length || !crypto.timingSafeEqual(want, got)) {
+    recent.push(now);
+    misses.set(address, recent);
+    // The map must not grow without bound under a spray of addresses.
+    if (misses.size > 10000) {
+      for (const [a, ts] of misses)
+        if (!ts.some((t) => now - t < PASSWORD_WINDOW_MS)) misses.delete(a);
+    }
+    return { cookie: null, left: PASSWORD_TRIES - recent.length };
+  }
+  misses.delete(address);
+  return { cookie: mintGrant(token(16), { password: true }) };
+}
+
+/** Grants made with the password, newest first — for the admin tool. */
+export function listPasswordGrants() {
+  return fs.readdirSync(GRANT_DIR).filter((f) => f.endsWith(".json")).map((f) => {
+    try {
+      const g = JSON.parse(fs.readFileSync(path.join(GRANT_DIR, f), "utf8"));
+      return g.password ? { id: f.slice(0, -5), granted: g.granted } : null;
+    } catch { return null; }
+  }).filter(Boolean).sort((a, b) => a.granted < b.granted ? 1 : -1);
+}
+
+/** The grant record behind this request's cookie, or null. */
+function grantOf(req) {
   const raw = req.headers?.cookie;
-  if (!raw) return false;
+  if (!raw) return null;
   for (const part of raw.split(";")) {
     const eq = part.indexOf("=");
     if (eq < 0) continue;
     if (part.slice(0, eq).trim() !== COOKIE) continue;
     const value = part.slice(eq + 1).trim();
     const dot = value.indexOf(".");
-    if (dot < 0) return false;
+    if (dot < 0) return null;
     const id = value.slice(0, dot);
     const sig = value.slice(dot + 1);
-    if (!SAFE.test(id)) return false;
+    if (!SAFE.test(id)) return null;
     const want = crypto.createHmac("sha256", secret()).update(id).digest("base64url");
     // Constant-time: a length check first, because timingSafeEqual throws on
     // a length mismatch rather than returning false.
-    if (sig.length !== want.length) return false;
-    if (!crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(want))) return false;
+    if (sig.length !== want.length) return null;
+    if (!crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(want))) return null;
     // Revocation: delete the grant file and the cookie stops working.
-    return fs.existsSync(path.join(GRANT_DIR, `${id}.json`));
+    try { return JSON.parse(fs.readFileSync(path.join(GRANT_DIR, `${id}.json`), "utf8")); }
+    catch { return null; }
   }
-  return false;
+  return null;
 }
+
+/** Does this request carry a valid, unrevoked grant? */
+export const hasAccess = (req) => !!grantOf(req);
+
+/** Does it carry a grant made from an admin invite? */
+export const isAdmin = (req) => grantOf(req)?.admin === true;
 
 export function revokeGrant(id) {
   if (!SAFE.test(id)) return false;

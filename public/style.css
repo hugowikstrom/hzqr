@@ -247,3 +247,12 @@ body.dokument { max-width: 44rem; padding: 1.6rem 1.2rem 3rem; }
 .film video { width: 100%; height: auto; display: block; background: #000;
               border: 1px solid var(--ram); border-radius: 10px; }
 .film figcaption { margin-top: .4rem; font-size: .92rem; }
+
+/* /access and /admin */
+.atkomst form label { display: block; margin-top: 1rem; }
+.atkomst input[type="text"], .atkomst textarea { display: block; width: 100%; max-width: 32rem; margin-top: .3rem; }
+.atkomst-val { border: 0; padding: 0; margin: 1rem 0 0; }
+.atkomst-val label { margin-top: .3rem; }
+.admin-rad { border-top: 1px solid color-mix(in srgb, var(--fg) 15%, transparent); padding: .8rem 0; }
+.admin-rad p { margin: 0 0 .4rem; }
+.admin-not { white-space: pre-wrap; color: var(--dampad); }

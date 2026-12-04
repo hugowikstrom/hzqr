@@ -6,6 +6,10 @@
 //     hzqr-invite show TOKEN [--json]
 //     hzqr-invite revoke GRANT-ID
 //     hzqr-invite gate
+//     hzqr-invite password [--clear | --status]
+//
+// `password` reads the new gate password from standard input, never from an
+// argument: an argument lands in the shell history and in `ps`.
 //
 // SCRIPTABLE BY DEFAULT. `create` prints the URL and nothing else, so
 // `URL=$(hzqr-invite create)` is the whole idiom. Anything a human needs to
@@ -26,7 +30,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const { createInvite, listInvites, readInvite, revokeGrant, inviteOnly, DEFAULT_USES } =
+const { createInvite, listInvites, readInvite, revokeGrant, inviteOnly, DEFAULT_USES,
+        setGatePassword, clearGatePassword, gatePasswordSetAt, listPasswordGrants } =
   await import(path.join(HERE, "..", "server", "invite.mjs"));
 
 const USAGE = `hzqr-invite — invite links for hzqr
@@ -36,12 +41,18 @@ const USAGE = `hzqr-invite — invite links for hzqr
   hzqr-invite show TOKEN [--json]
   hzqr-invite revoke GRANT-ID
   hzqr-invite gate
+  hzqr-invite password [--clear | --status]
 
 create prints only the URL, so URL=$(hzqr-invite create) works.
 Default uses: ${DEFAULT_USES}. Default base: https://hzqr.nattviken.com
 
 Opening an invite URL spends nothing; only the button on that page does, so a
 mail client's link preview cannot empty the invite before anyone clicks.
+
+password sets a shared password that also opens the gate. It is read from
+standard input (one line), stored only as a hash, and takes effect at once.
+--status says whether one is set and lists the browsers it has let in;
+--clear removes it. Browsers already let in keep their access until revoked.
 
 The gate that makes invites meaningful is off unless HZQR_INVITE_ONLY is set
 in the server's environment.
@@ -140,6 +151,28 @@ try {
           "invite. Until then the site is open and an invite grants nothing " +
           "that a visitor does not already have.\n");
       }
+      break;
+    }
+
+    case "password": {
+      if (has("status")) {
+        const set = gatePasswordSetAt();
+        const grants = listPasswordGrants();
+        if (json) { out({ set, grants }, ""); break; }
+        process.stdout.write(set ? `set      ${set}\n` : "not set\n");
+        for (const g of grants) process.stdout.write(`grant    ${g.id}  ${g.granted}\n`);
+        break;
+      }
+      if (has("clear")) {
+        const was = clearGatePassword();
+        process.stderr.write(was ? "gate password removed\n" : "no gate password was set\n");
+        break;
+      }
+      if (process.stdin.isTTY) process.stderr.write("New gate password: ");
+      let buf = "";
+      for await (const d of process.stdin) { buf += d; if (buf.includes("\n")) break; }
+      setGatePassword(buf.split(/\r?\n/)[0]);
+      process.stderr.write("gate password set (stored as a hash only)\n");
       break;
     }
 

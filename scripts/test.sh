@@ -27,6 +27,9 @@ node --test server/catalog.test.mjs
 echo "== node: one invite link, five clients and not a sixth"
 node --test server/invite.test.mjs
 
+echo "== node: asking for repository access, and the admin page"
+node --test server/access.test.mjs
+
 echo "== python: hZqr-E1, and that tampering is actually rejected"
 python3 python/encrypt.py --emit-vectors >/dev/null
 python3 python/test_encrypt.py -q

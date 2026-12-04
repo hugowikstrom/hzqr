@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hzQR — source access</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1><span class="hz">hz</span>QR</h1>
+  <p class="under" data-i18n="acc.tagline"></p>
+</header>
+
+<div class="rad">
+  <a class="knappa" href="/" data-i18n="demo.tool"></a>
+  <a class="knappa" href="/about" data-i18n="head.about"></a>
+</div>
+
+<main>
+<section class="atkomst">
+  <p data-i18n="acc.lead"></p>
+  <form id="atkomst-form">
+    <label><span data-i18n="acc.github"></span>
+      <input type="text" id="atkomst-github" maxlength="40" autocomplete="username"
+             autocapitalize="off" spellcheck="false" required></label>
+    <fieldset class="atkomst-val">
+      <legend data-i18n="acc.want"></legend>
+      <label><input type="radio" name="want" value="read" checked>
+        <span data-i18n="acc.read"></span></label>
+      <label><input type="radio" name="want" value="write">
+        <span data-i18n="acc.write"></span></label>
+    </fieldset>
+    <label><span data-i18n="acc.note"></span>
+      <textarea id="atkomst-note" rows="4" maxlength="500"></textarea></label>
+    <p class="not" data-i18n="acc.kept"></p>
+    <div class="rad"><button type="submit" class="primar" data-i18n="acc.send"></button></div>
+  </form>
+  <div id="atkomst-fel" class="fel" hidden></div>
+  <div id="atkomst-klar" class="okruta" hidden></div>
+</section>
+</main>
+
+<script src="i18n.js"></script>
+<script src="access.js"></script>
+</body>
+</html>

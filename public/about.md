@@ -561,6 +561,17 @@ a separate switch, `HZQR_INVITE_ONLY`. It is off by default, because closing a
 public instance also closes it to anyone who holds a printed code and wants
 to read it. `hzqr-invite gate` says which state an instance is in.
 
+A closed instance can also be opened with one shared password, set with
+`hzqr-invite password`. The gate page then shows a password field. A browser
+that enters it gets the same access an invite link gives, and can lose it the
+same way. Only a hash of the password is stored, and five wrong guesses from
+one address close the field to that address for fifteen minutes.
+
+The source repository is private. The page [/access](/access) takes a GitHub
+user name and whether the person wants to fetch the code or contribute to it.
+The owner sees the requests on an admin page, or with `hzqr-access list`, and
+adds the person as a collaborator from either place.
+
 ## The manual pages
 
 Each command has one, with a CAVEATS section that says what it does not do.

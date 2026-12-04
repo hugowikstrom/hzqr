@@ -1,0 +1,107 @@
+#!/usr/bin/env node
+// Requests for access to the source repository, from a terminal.
+//
+//     hzqr-access list [--all] [--json]
+//     hzqr-access add ID [--write | --read]
+//     hzqr-access decline ID
+//     hzqr-access delete ID
+//     hzqr-access admin-link [--base URL]
+//
+// `add` goes through the `gh` command and therefore through the login of
+// whoever runs it; the server's own token, if it has one, is not involved.
+// `admin-link` prints a one-use link that makes the browser opening it an
+// admin of the site, which is what the /admin page requires.
+//
+// Exit codes: 0 done · 1 failed · 2 wrong usage · 4 no such request
+
+import process from "node:process";
+import path from "node:path";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const { REPO, listRequests, readRequest, setStatus, deleteRequest, permissionFor } =
+  await import(path.join(HERE, "..", "server", "access.mjs"));
+const { createInvite } = await import(path.join(HERE, "..", "server", "invite.mjs"));
+
+const USAGE = `hzqr-access — requests for access to ${REPO}
+
+  hzqr-access list [--all] [--json]
+  hzqr-access add ID [--write | --read]
+  hzqr-access decline ID
+  hzqr-access delete ID
+  hzqr-access admin-link [--base URL]
+
+list shows the requests still waiting; --all shows handled ones too.
+add makes the requester a collaborator through gh, with what they asked for
+unless --write or --read says otherwise. GitHub then sends them an invitation.
+On a repository owned by a personal account every collaborator can push;
+read-only access exists only under an organisation.
+admin-link prints a one-use link that opens /admin for one browser.
+
+Exit: 0 done · 1 failed · 2 usage · 4 no such request`;
+
+const argv = process.argv.slice(2);
+const cmd = argv.shift();
+const has = (n) => argv.includes(`--${n}`);
+const first = () => argv.find((a) => !a.startsWith("--"));
+const fail = (code, msg) => { process.stderr.write(`hzqr-access: ${msg}\n`); process.exit(code); };
+const need = () => {
+  const id = first();
+  if (!id) fail(2, `${cmd} needs a request id`);
+  const r = readRequest(id);
+  if (!r) fail(4, `no request ${id}`);
+  return r;
+};
+
+switch (cmd) {
+  case "list": {
+    const rows = listRequests().filter((r) => has("all") || r.status === "pending");
+    if (has("json")) { process.stdout.write(JSON.stringify(rows, null, 2) + "\n"); break; }
+    if (!rows.length) { process.stderr.write("no requests\n"); break; }
+    process.stdout.write(["id", "github", "want", "status", "created", "note"].join("\t") + "\n");
+    for (const r of rows) {
+      process.stdout.write([r.id, r.github, r.want, r.status, r.created.slice(0, 19),
+        r.note.replace(/\s+/g, " ")].join("\t") + "\n");
+    }
+    break;
+  }
+  case "add": {
+    const r = need();
+    const permission = permissionFor(has("write") ? "write" : has("read") ? "read" : r.want);
+    const gh = spawnSync("gh", ["api", "-X", "PUT",
+      `repos/${REPO}/collaborators/${r.github}`, "-f", `permission=${permission}`],
+      { stdio: ["ignore", "ignore", "inherit"] });
+    if (gh.error) fail(1, `could not run gh: ${gh.error.message}`);
+    if (gh.status !== 0) fail(1, `gh refused to add ${r.github}`);
+    setStatus(r.id, "added", { permission });
+    process.stderr.write(`${r.github} added to ${REPO} (${permission}); GitHub sends the invitation\n`);
+    break;
+  }
+  case "decline": {
+    const r = need();
+    setStatus(r.id, "declined");
+    process.stderr.write(`declined ${r.github}\n`);
+    break;
+  }
+  case "delete": {
+    const r = need();
+    deleteRequest(r.id);
+    process.stderr.write(`deleted the request from ${r.github}\n`);
+    break;
+  }
+  case "admin-link": {
+    const i = argv.indexOf("--base");
+    const base = i >= 0 && argv[i + 1] ? argv[i + 1] : "https://hzqr.nattviken.com";
+    const inv = createInvite({ uses: 1, note: "admin", base, admin: true });
+    process.stdout.write(inv.url + "\n");
+    process.stderr.write("One use. The browser that accepts it can open /admin.\n");
+    break;
+  }
+  case "-h": case "--help": case "help":
+    process.stdout.write(USAGE + "\n");
+    break;
+  default:
+    process.stderr.write(USAGE + "\n");
+    process.exit(2);
+}

@@ -575,6 +575,17 @@ en separat inställning, `HZQR_INVITE_ONLY`, som är avstängd från början. En
 stängd publik instans är nämligen stängd även för den som har en tryckt kod i
 handen och vill läsa den. `hzqr-invite gate` visar vilket läge en instans är i.
 
+En stängd instans kan också öppnas med ett gemensamt lösenord, som sätts med
+`hzqr-invite password`. Då visar spärrsidan ett lösenordsfält. Den webbläsare
+som skriver rätt får samma åtkomst som en inbjudningslänk ger, och kan bli av
+med den på samma sätt. Bara en hash av lösenordet sparas, och efter fem
+felaktiga försök från samma adress stängs fältet för den adressen i en kvart.
+
+Källkodens repo är privat. På sidan [/access](/access) lämnar man sitt
+användarnamn på GitHub och säger om man vill hämta koden eller bidra till den.
+Ägaren ser förfrågningarna på en adminsida, eller med `hzqr-access list`, och
+lägger till personen som medarbetare från något av ställena.
+
 ## Manualsidorna
 
 Varje kommando har en manualsida. Avsnittet CAVEATS på sidan säger vad
