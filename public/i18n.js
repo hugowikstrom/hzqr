@@ -40,6 +40,24 @@ const STRINGS = {
     "adm.addRead": "Add: fetch", "adm.addWrite": "Add: contribute",
     "adm.decline": "Decline", "adm.delete": "Delete",
     "adm.failed": "That did not work.",
+    "adm.logLink": "Log", "adm.requestsLink": "Requests",
+    "log.tagline": "What the site has done: every request, every encode and decode, every scan",
+    "log.off": "Logging is off on this server.",
+    "log.day": "Day", "log.kind": "Show", "log.status": "Result", "log.search": "Search",
+    "log.searchHint": "path, error text, visitor, profile …",
+    "log.kind.all": "Everything", "log.kind.work": "Encode, decode and scans",
+    "log.kind.decode": "Decodes", "log.kind.encode": "Encodes", "log.kind.scan": "Scans",
+    "log.kind.jserror": "Script errors", "log.kind.pages": "Pages and files",
+    "log.status.all": "All", "log.status.fail": "Failed only", "log.status.ok": "Succeeded only",
+    "log.refresh": "Refresh", "log.auto": "Refresh every 5 s", "log.export": "Download what is shown",
+    "log.showing": "Showing {0} of {1} lines.", "log.truncated": "Only the last 20,000 lines of this day are loaded.",
+    "log.none": "Nothing matches.",
+    "log.stat.requests": "lines", "log.stat.visitors": "visitors", "log.stat.decodes": "decodes",
+    "log.stat.encodes": "encodes", "log.stat.scans": "scans", "log.stat.failed": "failed",
+    "log.stat.median": "median time", "log.stat.errors": "Most common errors",
+    "log.col.time": "Time", "log.col.what": "What", "log.col.result": "Result",
+    "log.col.detail": "Detail", "log.col.ms": "ms", "log.col.who": "Visitor",
+    "log.privacy": "The log holds no content, no passwords and no addresses. A visitor is a keyed hash of the address.",
 
     "enc.example": "Load an example",
     "enc.exampleNone": "— paste your own —",
@@ -136,8 +154,9 @@ const STRINGS = {
     "dec.dictionary": "dictionary", "dec.record": "record",
     "dec.legacy": "older Base45 format without a label",
     // This page has no decoder of its own: the payload is POSTed to /api/decode
-    // and decompressed there. The server keeps nothing — apiDecode writes no
-    // file and logs no body — but it is sent, so do not say it is not. The
+    // and decompressed there. The server keeps no content — apiDecode writes no
+    // file, and the log records lengths and error texts, never a body — but
+    // it is sent, so do not say it is not. The
     // Android app and the CLIs do decode locally and may say so; this page
     // may not.
     "dec.selfContained": "self-contained: this server decoded it and stored nothing",
@@ -273,6 +292,24 @@ const STRINGS = {
     "adm.addRead": "Lägg till: hämta", "adm.addWrite": "Lägg till: bidra",
     "adm.decline": "Neka", "adm.delete": "Ta bort",
     "adm.failed": "Det gick inte.",
+    "adm.logLink": "Logg", "adm.requestsLink": "Förfrågningar",
+    "log.tagline": "Vad sajten har gjort: varje anrop, varje kodning och avkodning, varje skanning",
+    "log.off": "Loggningen är avstängd på den här servern.",
+    "log.day": "Dag", "log.kind": "Visa", "log.status": "Utfall", "log.search": "Sök",
+    "log.searchHint": "sökväg, feltext, besökare, profil …",
+    "log.kind.all": "Allt", "log.kind.work": "Kodning, avkodning och skanning",
+    "log.kind.decode": "Avkodningar", "log.kind.encode": "Kodningar", "log.kind.scan": "Skanningar",
+    "log.kind.jserror": "Skriptfel", "log.kind.pages": "Sidor och filer",
+    "log.status.all": "Alla", "log.status.fail": "Bara misslyckade", "log.status.ok": "Bara lyckade",
+    "log.refresh": "Uppdatera", "log.auto": "Uppdatera var 5:e sekund", "log.export": "Ladda ner det som visas",
+    "log.showing": "Visar {0} av {1} rader.", "log.truncated": "Bara dagens senaste 20 000 rader är inlästa.",
+    "log.none": "Inget matchar.",
+    "log.stat.requests": "rader", "log.stat.visitors": "besökare", "log.stat.decodes": "avkodningar",
+    "log.stat.encodes": "kodningar", "log.stat.scans": "skanningar", "log.stat.failed": "misslyckade",
+    "log.stat.median": "mediantid", "log.stat.errors": "Vanligaste felen",
+    "log.col.time": "Tid", "log.col.what": "Vad", "log.col.result": "Utfall",
+    "log.col.detail": "Detaljer", "log.col.ms": "ms", "log.col.who": "Besökare",
+    "log.privacy": "Loggen innehåller inget innehåll, inga lösenord och inga adresser. En besökare är ett nycklat hashvärde av adressen.",
 
     "enc.example": "Hämta ett exempel",
     "enc.exampleNone": "— klistra in eget —",
@@ -510,3 +547,17 @@ function byggValjare() {
 }
 
 document.addEventListener("DOMContentLoaded", () => { byggValjare(); tillampa(); });
+
+// A script error on any page goes to the site's log: the message and where,
+// nothing the visitor typed. At most five a page, so a loop cannot flood it.
+let felSkickade = 0;
+window.addEventListener("error", (e) => {
+  if (felSkickade++ >= 5) return;
+  try {
+    fetch("/api/log", { method: "POST", keepalive: true,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ event: "js-error", page: location.pathname,
+        message: String(e.message || "error"),
+        where: `${String(e.filename || "").split("/").pop()}:${e.lineno || 0}` }) }).catch(() => {});
+  } catch { /* never let reporting an error cause one */ }
+});

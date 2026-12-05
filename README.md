@@ -161,6 +161,25 @@ and response bodies use English field names throughout — `type`, `codec`,
 | `POST /api/profiles/<ID>/extend` | extend with new samples → new dictionary version |
 | `POST /api/links` · `GET /r/<id>` | store data / have the QR return it directly |
 | `GET /api/examples` · `GET /api/examples/<name>` | the bundled example documents, offered as a picker in the UI |
+| `POST /api/log` · `GET /api/admin/log?day=` | a scanner or script-error report from a page / one day of the log, admin only |
+
+### The log
+
+The server writes one JSON line per request to `data/logg/<day>.jsonl`
+([`server/log.mjs`](server/log.mjs)): method, path, status, duration and
+sizes, and for an encode or a decode what it did — type, profile, suite,
+lengths, and the error text when it failed. The scanner page reports each read
+to `POST /api/log`: image size, attempts, which enhancement found the code, or
+that none did. A script error on any page is reported the same way.
+
+The log never holds a payload, a password, a cookie or an address. A visitor
+is a keyed hash of the address, so one visitor's requests can be followed
+without the log saying who it is. Files older than 90 days are deleted.
+
+An admin reads it at `/admin/log`: one day at a time, filtered by kind, by
+outcome and by free text, with counts and the most common errors for whatever
+the filter leaves, and a download of the lines shown. Logging is on when
+`HZQR_LOG_DIR` is set or `NODE_ENV=production`; a test server has neither.
 
 Profile schemas are declarative JSON — `{"fields": [{"name": …, "type": …}]}`
 with types `const`, `int`, `number`, `string`, `bool`, `enum`, `datetimeMin`,

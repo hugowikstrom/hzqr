@@ -16,6 +16,19 @@ if ("BarcodeDetector" in window) {
   try { detektor = new BarcodeDetector({ formats: ["qr_code"] }); } catch { detektor = null; }
 }
 
+// What a read looked like, for the site's log: sizes, attempts and which
+// remedy found the code. Never the code's text -- only its length and the
+// five characters of header that say which kind it is.
+function logga(event, falt = {}) {
+  try {
+    fetch("/api/log", { method: "POST", keepalive: true,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ event, page: "scan", detector: !!detektor, ...falt }) }).catch(() => {});
+  } catch { /* logging must never break a scan */ }
+}
+const huvud = (text) => (/^HZ1:[A-Z]/.exec(text) ?? [/^https?:/i.test(text) ? "url" : "other"])[0];
+let kameraStart = 0, senastVariant = "";
+
 function status(text) {
   $("skan-status").textContent = text || "";
   $("skan-status").hidden = !text;
@@ -35,6 +48,7 @@ async function startaKamera() {
       audio: false,
     });
   } catch (e) {
+    logga("scan-camera-error", { message: e.name || e.message });
     return error(new Error(t("scan.noCamera", e.name || e.message)));
   }
   video.srcObject = stream;
@@ -45,11 +59,15 @@ async function startaKamera() {
   $("klistra-ruta").hidden = true;
   await video.play();
   aktiv = true;
+  kameraStart = Date.now();
   status(t(detektor ? "scan.native" : "scan.scanning"));
   loop();
 }
 
-function stoppaKamera() {
+function stoppaKamera(avbruten = false) {
+  if (avbruten && aktiv)
+    logga("scan-stopped", { source: "camera", attempts: forsok, ms: Date.now() - kameraStart,
+                            width: video.videoWidth, height: video.videoHeight });
   aktiv = false;
   $("stopp-knapp").hidden = true;
   $("klistra-ruta").hidden = false;
@@ -98,7 +116,12 @@ async function loop() {
   while (aktiv) {
     try {
       const text = await lasEnRuta();
-      if (text) { traff(text); return; }
+      if (text) {
+        logga("scan-hit", { source: "camera", variant: senastVariant, attempts: forsok,
+                            ms: Date.now() - kameraStart, width: video.videoWidth,
+                            height: video.videoHeight, chars: text.length, prefix: huvud(text) });
+        traff(text); return;
+      }
     } catch { /* a frame that fails to read is not news — keep going */ }
     // Tell the user it is working rather than stuck. The count is the point:
     // scanning a difficult code is supposed to take several frames.
@@ -150,7 +173,7 @@ async function lasEnRuta() {
   // so it always gets the untouched frame first.
   if (detektor) {
     const koder = await detektor.detect(video);
-    if (koder.length) return koder[0].rawValue;
+    if (koder.length) { senastVariant = "native"; return koder[0].rawValue; }
   }
 
   const { luma, width, height } = fangaRuta();
@@ -172,17 +195,22 @@ async function lasEnRuta() {
   if (!bearbetad) return null;
   const kod = jsQR(hzImg.fromLuma(bearbetad, width, height).data, width, height,
                    { inversionAttempts: "attemptBoth" });
+  senastVariant = namn;
   return kod ? kod.data : null;
 }
 
 // ------------------------------------------------------------- photo fallback
 $("fil-in").addEventListener("change", async () => {
   $("skan-error").hidden = true;
+  $("traff").hidden = true;        // an earlier result must not sit under a new miss
   const fil = $("fil-in").files[0];
   if (!fil) return;
   status(t("scan.reading"));
   try {
+    const t0 = Date.now();
     const bitmap = await createImageBitmap(fil);
+    const bild = { source: "photo", width: bitmap.width, height: bitmap.height,
+                   fileBytes: fil.size, fileType: fil.type };
     // A still photo has no time pressure, so be exhaustive: every remedy at
     // every size. There is only one frame, so no averaging — the variants
     // that clean up a single image do the work instead.
@@ -204,12 +232,21 @@ $("fil-in").addEventListener("change", async () => {
         if (!b) continue;
         const kod = jsQR(hzImg.fromLuma(b, kanvas.width, kanvas.height).data,
                          kanvas.width, kanvas.height, { inversionAttempts: "attemptBoth" });
-        if (kod) { traff(kod.data); return; }
+        if (kod) {
+          logga("scan-hit", { ...bild, variant: `${v}@${mal}`, attempts: n, ms: Date.now() - t0,
+                              chars: kod.data.length, prefix: huvud(kod.data) });
+          traff(kod.data); return;
+        }
       }
     }
     status("");
+    logga("scan-miss", { ...bild, attempts: n, ms: Date.now() - t0 });
     error(new Error(t("scan.notFound")));
-  } catch (e) { status(""); error(e); }
+  } catch (e) {
+    logga("scan-miss", { source: "photo", fileBytes: fil.size, fileType: fil.type,
+                         message: e.name || e.message });
+    status(""); error(e);
+  }
   $("fil-in").value = "";
 });
 
@@ -301,7 +338,7 @@ $("igen-knapp").addEventListener("click", () => {
 });
 $("start-knapp").addEventListener("click", startaKamera);
 $("stopp-knapp").addEventListener("click", () => {
-  stoppaKamera();
+  stoppaKamera(true);
   $("start-ruta").hidden = false;
   status("");
 });
@@ -321,5 +358,5 @@ if (navigator.share) {
     navigator.share({ title: "hzQR", text: $("traff-json").textContent }).catch(() => {}));
 }
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden) { stoppaKamera(); $("start-ruta").hidden = false; }
+  if (document.hidden) { stoppaKamera(true); $("start-ruta").hidden = false; }
 });

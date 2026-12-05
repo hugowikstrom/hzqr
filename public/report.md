@@ -154,8 +154,10 @@ in 22 documents became none. E17.
 
 **The web scanner uploaded every payload while saying it did not.** It POSTs
 the decoded payload to `/api/decode` for decompression and then labelled the
-result "decoded here, nothing sent". The server stores and logs nothing, so no
-data was retained — but the label was false, and it is now corrected. The
+result "decoded here, nothing sent". The server stored and logged nothing at the
+time, so no data was retained — but the label was false, and it is now corrected.
+(Since 5 December the server keeps a log of what each request did; it holds
+sizes, types and error texts, never a payload or a password. See below.) The
 command-line tools do decode locally and their claims
 stand.
 
@@ -187,7 +189,7 @@ JavaScript, the transform registry in both, the length-preserving cipher in
 both, and the v2 catalogue minted read-only — 51 of the 81 profiles, with
 content-addressed dictionaries, each verified to resolve to the same bytes as
 its v1 twin. **137 conformance vectors** assert that the two implementations
-agree byte for byte. `./scripts/test.sh` runs 18 steps: 194 Node tests and 26 Python tests, plus the CLI, end-to-end, awkward-case and C++ scripts (counted 4 December).
+agree byte for byte. `./scripts/test.sh` runs 19 steps: 201 Node tests and 26 Python tests, plus the CLI, end-to-end, awkward-case and C++ scripts (counted 4 December).
 
 The 30 remaining profiles are deliberately not minted: they were trained on
 `json-shape-v1` output, and that transform cannot be reproduced in JavaScript
@@ -654,7 +656,7 @@ those is a refactor with deployment consequences, not a comment fix, and is
 its own decision. Swedish test data and the Swedish half of the interface are
 content, not leftovers.
 
-**Verified after the pass (3 December; the suite has since grown to 18 steps, 194 Node and 26 Python tests).** C++ rebuilt; the whole suite run: 15 steps, 158
+**Verified after the pass (3 December; the suite has since grown to 19 steps, 201 Node and 26 Python tests).** C++ rebuilt; the whole suite run: 15 steps, 158
 Node tests and 25 Python tests passing, the CLI through a QR image and back,
 server and Python agreeing in both directions, and C++ reading back 154 of
 154 payloads. `data/nycklar` empty afterwards.
@@ -867,6 +869,32 @@ already printed keep their passwords; length is not checked on the way in.
 Items 7 and 8 are where the real risk lies, and both are governed by the same
 principle the measurements kept teaching: an artefact that looks spectacular on
 the data it was fitted to is not a result.
+
+---
+
+## The site keeps a log, 5 December
+
+A photo of a code would not decode on the site, and there was nothing to look
+at afterwards: the service logged its own start and stop, the proxy logged
+nothing for this host, and reading a QR image happens in the browser, so a
+failed read never reached the server at all.
+
+The server now writes one line per request, with what an encode or a decode
+did and why it failed. The scanner page reports every read — the image's size,
+how many attempts, which enhancement found the code, or that none did — and
+any page reports a script error. `/admin/log` shows a day at a time with
+filters, counts and the most common errors.
+
+What it holds was decided before what it shows: no payload, no password, no
+cookie, no address. A test asserts that a password and a document sent through
+the server appear nowhere in the file. The log does record that a decode
+happened, how long the code was and which profile it used, which the server
+did not record before; two sentences that said it logged nothing are
+corrected.
+
+**Not covered:** the image itself is not kept, so a read that fails can be
+described (size, format, attempts) but not replayed. The log is local to the
+machine and unsigned.
 
 ---
 

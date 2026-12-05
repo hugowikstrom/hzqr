@@ -43,6 +43,9 @@ node --test server/encrypted-payload.test.mjs
 echo "== node: suite S, where the server holds the lock and counts the guesses"
 node --test server/assist.test.mjs
 
+echo "== node: the log says what happened and never what was in it"
+node --test server/log.test.mjs
+
 echo "== node: every combination of type, codec, suite, password, mode"
 node --test server/combination-matrix.test.mjs
 

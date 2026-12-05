@@ -58,6 +58,7 @@ import { shortlist, catalogProfileCount, v2DictPath, v2Bundle, v2Shortlist,
 import { seal, open as unseal, deriveKey, deriveProfileKey, deriveCodeKey,
          assistInput, assistKey,
          buildTweak, MIN_BYTES, MAX_BYTES } from "./encrypt.mjs";
+import { logEnabled, logDir, logLine, visitorId, shortAgent, cleanClientEvent } from "./log.mjs";
 import { createKeyRecord, readKeyRecord, keyRecordExists, recordDelivery, publicKeyView,
          assistUnlock,
          revokeKey, SUITES, KEY_ID, newCode, newSalt } from "./keys.mjs";
@@ -940,6 +941,8 @@ async function apiEncode(req, res) {
       "Use type \"packed\" instead.");
   if (type === "link") requireWriteBudget(req);
 
+  Object.assign(req.logg, { op: "encode", type, ecc, codec, mode,
+    originalBytes: Buffer.byteLength(json, "utf8") });
   const encrypt = parseEncryptOption(encryptRaw);
   const build = await chooseMarker(
     await buildPayload({ type, obj, text: json, codec,
@@ -952,6 +955,9 @@ async function apiEncode(req, res) {
 
   let png = null;
   if (fits[ecc] !== null) png = await makeQr(payload, ecc, ["-s", "4", "-m", "4"]);
+  Object.assign(req.logg, { chars: payload.length, qrVersion: fits[ecc],
+    compressedBytes: build.compressedBytes ?? build.packedBytes ?? null,
+    profile: build.profile ?? null, suite: build.suite ?? null });
 
   sendJson(res, 200, {
     type,
@@ -986,6 +992,10 @@ async function apiDecode(req, res) {
     throw new HttpError(400, "The payload field is missing");
   if (code !== null && typeof code !== "string")
     throw new HttpError(400, "code must be a string");
+  // For the log: how long the code is and which kind its header says it is.
+  // Never the code itself.
+  Object.assign(req.logg, { op: "decode", chars: payload.length, withPassword: !!code,
+    format: (/^HZ1:([A-Z])/.exec(payload) ?? [])[1] ?? (/^https?:/i.test(payload) ? "url" : "other") });
   let svar;
   try { svar = await parsePayload(payload, { code }); }
   catch (e) {
@@ -993,7 +1003,29 @@ async function apiDecode(req, res) {
     throw new HttpError(400, `Could not decode: ${e.message}`);
   }
   if (svar.json !== undefined) svar.json = JSON.stringify(svar.json, null, 2);
+  Object.assign(req.logg, { type: svar.type, codec: svar.codec ?? null,
+    profile: svar.profile ?? null, suite: svar.suite ?? null,
+    contentBytes: Buffer.byteLength(svar.json ?? svar.text ?? "", "utf8") });
   sendJson(res, 200, svar);
+}
+
+/** One day of the log for the admin page: the days there are, and that day's
+ * lines, newest last. Capped, so a busy day cannot be megabytes of JSON. */
+const LOG_MAX_LINES = 20_000;
+function readLog(day) {
+  const dir = logDir();
+  if (!dir) return { enabled: false, days: [], day: null, lines: [], truncated: false };
+  let days = [];
+  try { days = readdirSync(dir).filter((f) => /^\d{4}-\d\d-\d\d\.jsonl$/.test(f))
+          .map((f) => f.slice(0, 10)).sort(); } catch { /* nothing logged yet */ }
+  const vald = days.includes(day) ? day : days[days.length - 1] ?? null;
+  let lines = [], truncated = false;
+  if (vald) {
+    const rader = readFileSync(path.join(dir, vald + ".jsonl"), "utf8").split("\n").filter(Boolean);
+    truncated = rader.length > LOG_MAX_LINES;
+    for (const r of rader.slice(-LOG_MAX_LINES)) { try { lines.push(JSON.parse(r)); } catch { /* torn line */ } }
+  }
+  return { enabled: true, days, day: vald, lines, truncated };
 }
 
 // ---------------------------------------------------------------- routing
@@ -1006,6 +1038,22 @@ const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; cha
                ".mp4": "video/mp4", ".jpg": "image/jpeg" };
 
 const server = http.createServer(async (req, res) => {
+  // One log line per request, written when the answer has gone out. The
+  // handlers add what they did to req.logg; nothing here reads a body.
+  req.logg = {};
+  if (logEnabled()) {
+    const t0 = Date.now(), skrivet0 = req.socket.bytesWritten;
+    res.on("finish", () => {
+      const vagen = (req.url || "").split("?")[0];
+      if (vagen === "/api/admin/log") return;      // reading the log is not news
+      logLine({ kind: req.logg.kind ?? "request", method: req.method, path: vagen.slice(0, 120),
+        status: res.statusCode, ms: Date.now() - t0,
+        in: Number(req.headers["content-length"]) || 0,
+        out: req.socket.bytesWritten - skrivet0,
+        who: visitorId(clientIp(req)), agent: shortAgent(req.headers["user-agent"]),
+        ...req.logg });
+    });
+  }
   res.setHeader("X-Content-Type-Options", "nosniff");
   // media-src/blob: is needed by the scanner page. The camera feed goes
   // through srcObject (no fetch), but the canvas/ImageBitmap path in photo
@@ -1097,9 +1145,12 @@ const server = http.createServer(async (req, res) => {
     // gets the same 404 a path that does not exist gets, so the pages do not
     // advertise themselves.
     if (vag === "/admin" || vag === "/admin.html" || vag === "/admin.js" ||
+        vag === "/admin/log" || vag === "/admin-log.html" || vag === "/admin-log.js" ||
         vag.startsWith("/api/admin/")) {
       if (!isAdmin(req)) { res.writeHead(404); return res.end("not found"); }
       res.setHeader("Cache-Control", "no-store");
+      if (vag === "/api/admin/log" && req.method === "GET")
+        return sendJson(res, 200, readLog(url.searchParams.get("day")));
       if (vag === "/api/admin/access-requests" && req.method === "GET")
         return sendJson(res, 200, { repo: REPO, canAdd: canAdd(), requests: listRequests() });
       const am = vag.match(/^\/api\/admin\/access-requests\/([A-Za-z0-9_-]{16})$/);
@@ -1141,6 +1192,16 @@ const server = http.createServer(async (req, res) => {
           if (e instanceof AccessError) throw new HttpError(e.status, e.message);
           throw e;
         }
+      }
+      // What the scanner page saw: a read that worked, or one that did not.
+      // The request line itself becomes the log entry.
+      if (vag === "/api/log") {
+        const kropp = await readBody(req);
+        let h = null;
+        if (kropp.length <= 2048) { try { h = cleanClientEvent(JSON.parse(kropp.toString("utf8"))); } catch { /* not JSON */ } }
+        if (!h) throw new HttpError(400, "Not a log event");
+        Object.assign(req.logg, { kind: "client", ...h });
+        res.writeHead(204); return res.end();
       }
       if (vag === "/api/analyze") return await apiAnalyze(req, res);
       if (vag === "/api/encode") return await apiEncode(req, res);
@@ -1310,6 +1371,7 @@ const server = http.createServer(async (req, res) => {
       if (fil.toLowerCase() === "/paper") fil = "/paper.html";
       if (fil.toLowerCase() === "/invitation") fil = "/invitation.html";
       if (fil.toLowerCase() === "/access") fil = "/access.html";
+      if (fil === "/admin/log") fil = "/admin-log.html";
       if (fil.toLowerCase() === "/admin") fil = "/admin.html";
       if (!/^\/[a-z0-9._-]+$/i.test(fil)) { res.writeHead(404); return res.end("not found"); }
       try {
@@ -1342,6 +1404,9 @@ const server = http.createServer(async (req, res) => {
   } catch (e) {
     const status = e instanceof HttpError ? e.status : 500;
     if (status === 500) console.error(e);
+    req.logg.error = String(e.message).slice(0, 300);
+    const flaggor = Object.keys(e.extra ?? {}).filter((k) => e.extra[k] === true);
+    if (flaggor.length) req.logg.flags = flaggor;
     sendJson(res, status, { error: e.message, ...(e.extra ?? {}) });
   }
 });

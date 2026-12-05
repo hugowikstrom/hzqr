@@ -256,3 +256,22 @@ body.dokument { max-width: 44rem; padding: 1.6rem 1.2rem 3rem; }
 .admin-rad { border-top: 1px solid color-mix(in srgb, var(--fg) 15%, transparent); padding: .8rem 0; }
 .admin-rad p { margin: 0 0 .4rem; }
 .admin-not { white-space: pre-wrap; color: var(--dampad); }
+
+/* -------------------------------------------------------------- admin log */
+body.bred { max-width: 72rem; }
+.logg-filter { display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; align-items: end; margin-bottom: .8rem; }
+.logg-filter label { display: flex; flex-direction: column; gap: .2rem; font-size: .88rem; color: var(--dampad); }
+.logg-filter .logg-sok { flex: 1 1 14rem; }
+.logg-filter input, .logg-filter select { font: inherit; padding: .35rem .5rem; }
+.logg-auto { font-size: .88rem; margin: 0 .8rem; }
+.logg-stat { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: .6rem; margin: 1rem 0; }
+.logg-tal { border: 1px solid var(--ram); border-radius: 8px; padding: .6rem .8rem; display: flex; flex-direction: column; }
+.logg-tal strong { font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+.logg-tal span { color: var(--dampad); font-size: .85rem; }
+.logg-tal small { color: var(--fel-fg); font-size: .8rem; }
+.logg-fellista { margin: .2rem 0 1rem; padding-left: 1.2rem; font-size: .9rem; }
+.logg-tabell { font-size: .86rem; }
+.logg-tabell td { vertical-align: top; white-space: nowrap; }
+.logg-tabell td.logg-detalj { white-space: normal; min-width: 18rem; overflow-wrap: anywhere; }
+.logg-tabell small { color: var(--dampad); }
+.logg-illa { background: color-mix(in srgb, var(--fel-bg) 55%, transparent); }

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>hzQR — log</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="bred">
+<header>
+  <h1><span class="hz">hz</span>QR <span class="demo-tag">log</span></h1>
+  <p class="under" data-i18n="log.tagline"></p>
+</header>
+
+<div class="rad">
+  <a class="knappa" href="/" data-i18n="demo.tool"></a>
+  <a class="knappa" href="/admin" data-i18n="adm.requestsLink"></a>
+</div>
+
+<main>
+<section>
+  <div id="logg-fel" class="fel" hidden></div>
+  <div class="logg-filter">
+    <label><span data-i18n="log.day"></span>
+      <select id="logg-dag"></select></label>
+    <label><span data-i18n="log.kind"></span>
+      <select id="logg-sort">
+        <option value="work" data-i18n="log.kind.work"></option>
+        <option value="all" data-i18n="log.kind.all"></option>
+        <option value="decode" data-i18n="log.kind.decode"></option>
+        <option value="encode" data-i18n="log.kind.encode"></option>
+        <option value="scan" data-i18n="log.kind.scan"></option>
+        <option value="jserror" data-i18n="log.kind.jserror"></option>
+        <option value="pages" data-i18n="log.kind.pages"></option>
+      </select></label>
+    <label><span data-i18n="log.status"></span>
+      <select id="logg-utfall">
+        <option value="all" data-i18n="log.status.all"></option>
+        <option value="fail" data-i18n="log.status.fail"></option>
+        <option value="ok" data-i18n="log.status.ok"></option>
+      </select></label>
+    <label class="logg-sok"><span data-i18n="log.search"></span>
+      <input id="logg-sok" type="search" data-i18n-ph="log.searchHint"></label>
+  </div>
+  <div class="rad">
+    <button type="button" class="knappa liten" id="logg-uppdatera" data-i18n="log.refresh"></button>
+    <label class="logg-auto"><input type="checkbox" id="logg-auto"> <span data-i18n="log.auto"></span></label>
+    <button type="button" class="knappa liten" id="logg-export" data-i18n="log.export"></button>
+  </div>
+
+  <div id="logg-stat" class="logg-stat"></div>
+  <div id="logg-vanliga"></div>
+  <p class="not" id="logg-antal"></p>
+  <div class="tabellruta">
+    <table class="logg-tabell">
+      <thead><tr>
+        <th data-i18n="log.col.time"></th><th data-i18n="log.col.what"></th>
+        <th data-i18n="log.col.result"></th><th data-i18n="log.col.detail"></th>
+        <th data-i18n="log.col.ms"></th><th data-i18n="log.col.who"></th>
+      </tr></thead>
+      <tbody id="logg-rader"></tbody>
+    </table>
+  </div>
+  <p class="not" data-i18n="log.privacy"></p>
+</section>
+</main>
+
+<script src="/i18n.js"></script>
+<script src="/admin-log.js"></script>
+</body>
+</html>
