@@ -306,3 +306,18 @@ The web UI is available in English and Swedish; the picker is in the page
 header and the choice is remembered. Adding a language means adding a block to
 `public/i18n.js` — missing strings fall back to English rather than showing
 keys.
+
+## Licence
+
+hZqr is free software: you can redistribute it and/or modify it under the
+terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version. It is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR
+A PARTICULAR PURPOSE. The full text is in [`LICENSE`](LICENSE).
+
+Copyright © 2026 Hugo Wikström.
+
+Two files are other people's work and keep their own licences, both of which
+allow use in a GPL-3 work: `public/jsqr.js` (jsQR, Apache License 2.0) and
+`cpp/vendor/json.hpp` (JSON for Modern C++, MIT).
