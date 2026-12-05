@@ -900,6 +900,35 @@ machine and unsigned.
 
 ---
 
+## The whole matrix in one unit, 5 December
+
+E12 had the structure layers in QR characters and the codecs in bytes, and
+neither kept the original size. E22 runs every codec against every structure
+with and without a dictionary, on the same 84 held-out FHIR documents, in
+bytes. It reproduces E12's cells exactly where they overlap.
+
+Three things it shows that the earlier tables could not:
+
+- **The earlier baseline included whitespace.** A third of each document is
+  whitespace (minifying alone saves 34.6 %), and E10, E12 and E13 measured
+  their structure layers against the published file. With Brotli and a
+  dictionary, minified JSON is 212 B and `json-shape-v1` is 224 B; minified is
+  smaller in 66 of 84 documents and 3.0 % smaller in total.
+- **zlib is 1.0 % behind Brotli at the median of as-file documents and 13.6 %
+  behind in total bytes on minified ones.** The median hid the larger
+  documents.
+- **Zstandard's checksum and dictionary id are 4 bytes**, so its container
+  does not explain its deficit.
+
+**Not yet carried into the headline tables.** The figures "structure 18.3 % on
+top of a dictionary, 8.3 % with a real codec" and "brotli 1.0 % over zlib" on
+the site, in the paper and above are E10/E12/E13's, measured against the
+as-file baseline. E22 says they need restating against minified JSON. E20
+found the transform about 2 % ahead on the catalogue's own examples, so the
+sign for the shipped profiles is not settled.
+
+---
+
 ## Where things live
 
 | | |
