@@ -161,7 +161,7 @@ and response bodies use English field names throughout — `type`, `codec`,
 | `POST /api/profiles/<ID>/extend` | extend with new samples → new dictionary version |
 | `POST /api/links` · `GET /r/<id>` | store data / have the QR return it directly |
 | `GET /api/examples` · `GET /api/examples/<name>` | the bundled example documents, offered as a picker in the UI |
-| `POST /api/log` · `GET /api/admin/log?day=` | a scanner or script-error report from a page / one day of the log, admin only |
+| `POST /api/log` · `GET /api/log?day=` | a scanner or script-error report from a page / one day of the log |
 
 ### The log
 
@@ -176,7 +176,9 @@ The log never holds a payload, a password, a cookie or an address. A visitor
 is a keyed hash of the address, so one visitor's requests can be followed
 without the log saying who it is. Files older than 90 days are deleted.
 
-An admin reads it at `/admin/log`: one day at a time, filtered by kind, by
+Everyone the gate has let in reads it at `/log` (key ids are shown to an
+admin only, because a key id is enough to revoke a key; an invite link's
+token is never written at all): one day at a time, filtered by kind, by
 outcome and by free text, with counts and the most common errors for whatever
 the filter leaves, and a download of the lines shown. Logging is on when
 `HZQR_LOG_DIR` is set or `NODE_ENV=production`; a test server has neither.

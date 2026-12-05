@@ -1,5 +1,5 @@
-// /admin/log: one day of the site's log, filtered in the browser.
-// The server answers 404 to anyone whose browser is not an admin's.
+// /log: one day of the site's log, filtered in the browser. Everyone the
+// gate has let in may read it; key ids are shown to an admin only.
 "use strict";
 
 const $ = (id) => document.getElementById(id);
@@ -132,7 +132,7 @@ function rita() {
 }
 
 async function hamta(dag = $("logg-dag").value) {
-  const svar = await fetch("/api/admin/log" + (dag ? `?day=${encodeURIComponent(dag)}` : ""));
+  const svar = await fetch("/api/log" + (dag ? `?day=${encodeURIComponent(dag)}` : ""));
   if (!svar.ok) { $("logg-fel").textContent = t("adm.failed"); $("logg-fel").hidden = false; return; }
   data = await svar.json();
   const val = $("logg-dag");

@@ -119,19 +119,26 @@ test("neither the password nor the content is anywhere in the file", () => {
   assert.equal(/127\.0\.0\.1|::1/.test(allt), false);
 });
 
-test("the log is the admin's to read, and a 404 to everyone else", async () => {
-  assert.equal((await fetch(`${BASE}/api/admin/log`)).status, 404);
-  assert.equal((await fetch(`${BASE}/admin/log`)).status, 404);
-  const svar = await fetch(`${BASE}/api/admin/log`, { headers: { Cookie: cookie } });
+test("everyone inside may read the log, and only an admin sees key ids", async () => {
+  const svar = await fetch(`${BASE}/api/log`);
   assert.equal(svar.status, 200);
   const d = await svar.json();
   assert.equal(d.enabled, true);
   assert.equal(d.days.length, 1);
   assert.ok(d.lines.some((r) => r.op === "encode"));
-  assert.equal(d.lines.some((r) => r.path === "/api/admin/log"), false);
-  const sida = await fetch(`${BASE}/admin/log`, { headers: { Cookie: cookie } });
+  assert.equal(d.lines.some((r) => r.path === "/api/log" && r.method === "GET"), false);
+  const ask = (rows) => rows.find((r) => r.status === 401 && r.flags?.includes("needsCode"));
+  assert.match(ask(d.lines).error, /key ······/);
+  const full = await (await fetch(`${BASE}/api/log`, { headers: { Cookie: cookie } })).json();
+  assert.match(ask(full.lines).error, /key [A-Z2-9]{6}\b/);
+  const sida = await fetch(`${BASE}/log`);
   assert.equal(sida.status, 200);
-  assert.match(await sida.text(), /admin-log\.js/);
+  assert.match(await sida.text(), /\/log\.js/);
+});
+
+test("an invite link's token is not written", () => {
+  assert.equal(fileText().includes(invite.token), false);
+  assert.ok(lines().some((r) => r.path === "/i/…"));
 });
 
 test("a server with nowhere to write logs nothing", async () => {

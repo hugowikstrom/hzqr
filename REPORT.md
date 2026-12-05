@@ -189,7 +189,7 @@ JavaScript, the transform registry in both, the length-preserving cipher in
 both, and the v2 catalogue minted read-only — 51 of the 81 profiles, with
 content-addressed dictionaries, each verified to resolve to the same bytes as
 its v1 twin. **137 conformance vectors** assert that the two implementations
-agree byte for byte. `./scripts/test.sh` runs 19 steps: 201 Node tests and 26 Python tests, plus the CLI, end-to-end, awkward-case and C++ scripts (counted 4 December).
+agree byte for byte. `./scripts/test.sh` runs 19 steps: 202 Node tests and 26 Python tests, plus the CLI, end-to-end, awkward-case and C++ scripts (counted 4 December).
 
 The 30 remaining profiles are deliberately not minted: they were trained on
 `json-shape-v1` output, and that transform cannot be reproduced in JavaScript
@@ -656,7 +656,7 @@ those is a refactor with deployment consequences, not a comment fix, and is
 its own decision. Swedish test data and the Swedish half of the interface are
 content, not leftovers.
 
-**Verified after the pass (3 December; the suite has since grown to 19 steps, 201 Node and 26 Python tests).** C++ rebuilt; the whole suite run: 15 steps, 158
+**Verified after the pass (3 December; the suite has since grown to 19 steps, 202 Node and 26 Python tests).** C++ rebuilt; the whole suite run: 15 steps, 158
 Node tests and 25 Python tests passing, the CLI through a QR image and back,
 server and Python agreeing in both directions, and C++ reading back 154 of
 154 payloads. `data/nycklar` empty afterwards.
@@ -882,8 +882,10 @@ failed read never reached the server at all.
 The server now writes one line per request, with what an encode or a decode
 did and why it failed. The scanner page reports every read — the image's size,
 how many attempts, which enhancement found the code, or that none did — and
-any page reports a script error. `/admin/log` shows a day at a time with
-filters, counts and the most common errors.
+any page reports a script error. `/log` shows a day at a time with
+filters, counts and the most common errors, to everyone the gate has let in.
+Key ids are shown to an admin only, since a key id is enough to revoke a key,
+and an invite link's token is never written.
 
 What it holds was decided before what it shows: no payload, no password, no
 cookie, no address. A test asserts that a password and a document sent through

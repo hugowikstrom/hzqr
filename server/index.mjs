@@ -1012,7 +1012,12 @@ async function apiDecode(req, res) {
 /** One day of the log for the admin page: the days there are, and that day's
  * lines, newest last. Capped, so a busy day cannot be megabytes of JSON. */
 const LOG_MAX_LINES = 20_000;
-function readLog(day) {
+const hideKeyIds = (r) => {
+  if (r.path) r.path = r.path.replace(/^(\/api\/keys\/)[A-Z2-9]{6}/, "$1······");
+  if (r.error) r.error = r.error.replace(/\b(key )[A-Z2-9]{6}\b/gi, "$1······");
+  return r;
+};
+function readLog(day, admin = false) {
   const dir = logDir();
   if (!dir) return { enabled: false, days: [], day: null, lines: [], truncated: false };
   let days = [];
@@ -1023,7 +1028,9 @@ function readLog(day) {
   if (vald) {
     const rader = readFileSync(path.join(dir, vald + ".jsonl"), "utf8").split("\n").filter(Boolean);
     truncated = rader.length > LOG_MAX_LINES;
-    for (const r of rader.slice(-LOG_MAX_LINES)) { try { lines.push(JSON.parse(r)); } catch { /* torn line */ } }
+    for (const r of rader.slice(-LOG_MAX_LINES)) {
+      try { const rad = JSON.parse(r); lines.push(admin ? rad : hideKeyIds(rad)); } catch { /* torn line */ }
+    }
   }
   return { enabled: true, days, day: vald, lines, truncated };
 }
@@ -1045,8 +1052,11 @@ const server = http.createServer(async (req, res) => {
     const t0 = Date.now(), skrivet0 = req.socket.bytesWritten;
     res.on("finish", () => {
       const vagen = (req.url || "").split("?")[0];
-      if (vagen === "/api/admin/log") return;      // reading the log is not news
-      logLine({ kind: req.logg.kind ?? "request", method: req.method, path: vagen.slice(0, 120),
+      if (vagen === "/api/log" && req.method === "GET") return;   // reading the log is not news
+      // An invite link's token is a way in for as long as it has uses left,
+      // so the path is logged without it.
+      logLine({ kind: req.logg.kind ?? "request", method: req.method,
+        path: vagen.replace(/^\/i\/(?!password$).+/, "/i/…").slice(0, 120),
         status: res.statusCode, ms: Date.now() - t0,
         in: Number(req.headers["content-length"]) || 0,
         out: req.socket.bytesWritten - skrivet0,
@@ -1145,12 +1155,9 @@ const server = http.createServer(async (req, res) => {
     // gets the same 404 a path that does not exist gets, so the pages do not
     // advertise themselves.
     if (vag === "/admin" || vag === "/admin.html" || vag === "/admin.js" ||
-        vag === "/admin/log" || vag === "/admin-log.html" || vag === "/admin-log.js" ||
         vag.startsWith("/api/admin/")) {
       if (!isAdmin(req)) { res.writeHead(404); return res.end("not found"); }
       res.setHeader("Cache-Control", "no-store");
-      if (vag === "/api/admin/log" && req.method === "GET")
-        return sendJson(res, 200, readLog(url.searchParams.get("day")));
       if (vag === "/api/admin/access-requests" && req.method === "GET")
         return sendJson(res, 200, { repo: REPO, canAdd: canAdd(), requests: listRequests() });
       const am = vag.match(/^\/api\/admin\/access-requests\/([A-Za-z0-9_-]{16})$/);
@@ -1244,6 +1251,12 @@ const server = http.createServer(async (req, res) => {
 
     if (req.method === "GET") {
       if (vag === "/api/health") return sendJson(res, 200, { status: "ok" });
+      // The log, for everyone the gate has let in. Only an admin sees key
+      // ids: a key id is all it takes to revoke a key.
+      if (vag === "/api/log") {
+        res.setHeader("Cache-Control", "no-store");
+        return sendJson(res, 200, readLog(url.searchParams.get("day"), isAdmin(req)));
+      }
       // Example files to try straight from the UI. The list is built from the
       // directories on every request — it is small, and that avoids a
       // generated manifest drifting out of step with reality.
@@ -1371,7 +1384,7 @@ const server = http.createServer(async (req, res) => {
       if (fil.toLowerCase() === "/paper") fil = "/paper.html";
       if (fil.toLowerCase() === "/invitation") fil = "/invitation.html";
       if (fil.toLowerCase() === "/access") fil = "/access.html";
-      if (fil === "/admin/log") fil = "/admin-log.html";
+      if (fil.toLowerCase() === "/log" || fil === "/admin/log") fil = "/log.html";
       if (fil.toLowerCase() === "/admin") fil = "/admin.html";
       if (!/^\/[a-z0-9._-]+$/i.test(fil)) { res.writeHead(404); return res.end("not found"); }
       try {
