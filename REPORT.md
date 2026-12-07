@@ -951,12 +951,42 @@ either way, is.
 
 ---
 
+## Large payloads, and five expectations checked, 7 December
+
+E22 stops at 60 kB. E23 measures 178 real FHIR JSON files of 60 kB to 30 MB
+and bundles assembled up to 1 MB, against five expectations in Nilsson's
+working paper on zlib for FHIR (doi:10.5281/zenodo.24584625), which states
+them without measurements.
+
+- **zlib alone saves 88.4 %** of large minified FHIR JSON. The paper assumed
+  80 %; that holds only below about 10 kB.
+- **The 32 KiB window does lose matches.** On the 17 real files of 0.5 MB and
+  more, a 16 MiB window halves Brotli's output, 7.54 MB to 3.75 MB. zlib -9
+  gives 9.14 MB.
+- **The paper's 21-string token table makes zlib's output 1.2 % smaller**, not
+  the 31.6 % projected. Its strings cover 8.7 % of a 1 MB Observation bundle,
+  not 55 %. A table of 255 strings derived from training documents gives 14 to
+  30 % on assembled bundles and 6.7 % on the real files.
+- **A dictionary is worth a constant 0.7 to 1.4 kB.** That is 62.1 % at 8 kB,
+  36.5 % at 33 kB and 1.0 % at 1 MB. "Up to 42 %" holds below about 25 kB.
+- **Tokenising first is slower end to end**, by 31 to 41 % with the paper's
+  table. zlib's own time does fall, by up to 44 % with the derived table; the
+  token pass costs more than it returns unless it runs above roughly 94 to
+  185 MB/s, which was not tested with a compiled matcher.
+
+Assembled bundles repeat their resources once they run out of distinct ones.
+The claims above rest on the sizes where every resource is distinct and on the
+real files, which are mostly Questionnaires and definitional bundles, not
+patient records.
+
+---
+
 ## Where things live
 
 | | |
 |---|---|
 | [`paper/hzqr-paper.md`](paper/hzqr-paper.md) | the argued version, with threats to validity |
-| [`research/`](research/) | E01–E21, each stating what it does *not* show |
+| [`research/`](research/) | E01–E23, each stating what it does *not* show |
 | [`catalog/`](catalog/) | 81 dictionaries, 2.53 MB, and how they were chosen |
 | [`catalog/v2/`](catalog/v2/) | the same dictionaries, content-addressed, 51 profiles |
 | [`python/structure.py`](python/structure.py) | the transform registry and its conformance oracle |
