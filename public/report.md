@@ -27,15 +27,22 @@ useful.
 
 ## What the measurements say to build
 
-Four dimensions were measured in every combination, not one at a time. Each
-figure below is one dimension's gain with the other three at their best:
+Four dimensions were measured in every combination, not one at a time. The
+baseline is **minified JSON**, which is what the encoder feeds the codec; the
+figures are from E22, 84 held-out FHIR documents, in bytes:
 
-| dimension | worth | note |
-|---|--:|---|
-| **dictionary** | **67.5 %** | more than the other three combined |
-| structure layer | 35.9 % alone, **18.3 %** on top of a dictionary, **8.3 %** once the codec pays for the shape stream | negative on value-heavy documents |
-| codec | **1.0 %** brotli over zlib | 6.9 % over zstd |
-| alphabet | 3.0 % | Base45 → packed base-44 |
+| dimension | worth at the median | in total bytes | note |
+|---|--:|--:|---|
+| **dictionary** | **65.7 %** (616 → 212 B) | 41.1 % | smaller in 84 of 84; more than the other three combined |
+| codec | 4.3 % brotli over zlib | 12.0 % | 7.4 % and 11.0 % over zstd; all with a dictionary |
+| alphabet | 3.0 % | | Base45 → packed base-44 |
+| structure layer, as shipped | **−5.7 %** (212 → 224 B) | −3.1 % | smaller in 16 of 84; +2 % on the catalogue's own examples (E20) |
+| structure layer, upper bound | 9.7 % | 8.9 % | field names not sent at all, which no decoder can reverse |
+
+Until 7 December this table read "structure 35.9 % alone, 18.3 % on top of a
+dictionary, 8.3 % with a real codec" and "codec 1.0 %". Those were measured
+against the published files, whitespace included, and whitespace is a third of
+every document. See the fifth correction below.
 
 **They are not additive.** The better a structure layer performs alone, the
 more of its work the dictionary has already done: an elaborate typed encoding
@@ -47,7 +54,9 @@ with indices removes the very byte sequences the dictionary is made of.
 
 The engineering conclusion inverts the intuitive one: **with a dictionary
 present, build the simplest structure layer, not the cleverest.** That decision
-saves an entire subsystem.
+saves an entire subsystem. E22 takes it one step further: with a dictionary
+present, minified JSON with no structure layer at all is smaller than the
+shipped transform in 66 of 84 documents.
 
 And the dictionary must be chosen by what it saves, not by what the document is
 called. 71 content-clustered dictionaries beat a pre-existing library of 1,000
@@ -69,9 +78,9 @@ and then drop. Measured in E16, not yet shipped.
 
 ---
 
-## Four times we were wrong, three of them in the same direction
+## Five times we were wrong, four of them in the same direction
 
-Three were measurements that flattered the layer under test; the fourth was a summary figure with no source (a row that gave the structure layer as 6.7 % on top of a dictionary, where the experiment it cited measured 18.1 %). We report the
+Four were measurements that flattered the layer under test; one was a summary figure with no source (a row that gave the structure layer as 6.7 % on top of a dictionary, where the experiment it cited measured 18.1 %). We report the
 corrections and their sizes because the size of the correction is the finding.
 
 **The structure layer: 35 % → 18.3 % → 8.3 %.** The first figure was measured
@@ -90,10 +99,24 @@ Bicycle-share feeds fell from **90.7 % to 8.3 %**; weather went from 55.8 % to
 **not measurable at all**, because after a near-duplicate-aware split it has no
 held-out documents left.
 
-**zlib: "10 % behind brotli" → 1.0 %.** The 10 % figure compared brotli *with* a
-dictionary against zlib *without* one. Measured properly, same documents, same
-dictionaries, zlib is one per cent behind — at a third of the decoder footprint
-and with an in-stream dictionary identity check brotli lacks.
+**zlib: "10 % behind brotli" → 1.0 % → 4.3 % at the median, 12.0 % in total.**
+The 10 % figure compared brotli *with* a dictionary against zlib *without*
+one. Measured on the same documents and dictionaries it became 1.0 %, and that
+was the median of files with their whitespace. On minified JSON brotli is
+4.3 % smaller at the median and 12.0 % smaller in total bytes, because zlib
+loses most on the larger documents; zlib is still the smaller of the two in 32
+of 84. It has a third of the decoder footprint and an in-stream dictionary
+identity check brotli lacks, so the choice is a trade and not a rounding
+error.
+
+**The baseline: whitespace was counted as the structure layer's work.** E10,
+E12 and E13 compared each structure layer against the document as published.
+Minifying alone removes 35.1 % of the bytes, so every layer was credited with
+that as well. Against minified JSON and with a dictionary, the shipped
+reversible transform is 5.7 % *larger* at the median (3.1 % in total, on
+per-type dictionaries; E20 found it about 2 % smaller on the catalogue's own
+examples). The 18.3 % and 8.3 % are withdrawn as headline figures. The 8.3 %
+cannot be re-measured, because its corpus is not in the repository.
 
 A compression result measured on a harvested corpus without deduplication
 should be assumed inflated until shown otherwise.
@@ -920,12 +943,11 @@ Three things it shows that the earlier tables could not:
 - **Zstandard's checksum and dictionary id are 4 bytes**, so its container
   does not explain its deficit.
 
-**Not yet carried into the headline tables.** The figures "structure 18.3 % on
-top of a dictionary, 8.3 % with a real codec" and "brotli 1.0 % over zlib" on
-the site, in the paper and above are E10/E12/E13's, measured against the
-as-file baseline. E22 says they need restating against minified JSON. E20
-found the transform about 2 % ahead on the catalogue's own examples, so the
-sign for the shipped profiles is not settled.
+**Carried into the headline tables on 7 December.** The site, the paper and
+the table at the top of this report now state every dimension against minified
+JSON. E20 found the transform about 2 % ahead on the catalogue's own examples,
+so the sign for the shipped profiles is not settled; its size, a few per cent
+either way, is.
 
 ---
 

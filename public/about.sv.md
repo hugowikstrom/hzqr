@@ -634,16 +634,19 @@ för hzQR. EU:s covidbevis behöver version 22 och SMART Health Cards version
 
 | Del | Värde | Jämfört med |
 |---|---:|---|
-| **En gemensam ordbok** | **67,5 %** | samma komprimering utan ordbok |
-| Strukturomvandling | 18,3 % | ovanpå en ordbok; 35,9 % utan ordbok; 8,3 % när även formen måste skickas med |
+| **En gemensam ordbok** | **65,7 %** | samma komprimering utan ordbok |
+| Komprimeringsmetoden | 4,3 % | brotli mot zlib, båda med ordbok; 12,0 % räknat i totala byte |
 | Alfabetet | 3,0 % | bas 44 mot Base45 |
-| Komprimeringsmetoden | 1,0 % | brotli mot zlib, båda med ordbok |
+| Strukturomvandling | −5,7 % | JSON utan blanksteg, båda med ordbok |
 
-Varje del är mätt för sig, på sin egen uppsättning dokument. Siffrorna går
-därför inte att räkna fram ur tabellen ovan. Ordboken är värd mer än de tre
-andra tillsammans. Delarna går inte att lägga ihop, eftersom de hittar samma
-upprepningar. Ju bättre en strukturomvandling fungerar ensam, desto mer av
-dess arbete har ordboken redan gjort.
+Alla siffror utgår från JSON utan blanksteg, på 84 FHIR-dokument som ingen
+ordbok hade sett. De går därför inte att räkna fram ur tabellen ovan. Ordboken
+är värd mer än de tre andra tillsammans. Delarna går inte att lägga ihop,
+eftersom de hittar samma upprepningar. Strukturomvandlingen visar det
+tydligast: ensam sparar den 2 %, och med ordbok gör den de här dokumenten
+5,7 % större, eftersom ordboken redan har gjort dess arbete. På katalogens
+egna exempel sparar den ungefär 2 %, så den är liten åt båda hållen. Tidigare
+versioner av sidan angav 18,3 %; det var mätt mot filer med blankstegen kvar.
 
 De tre komprimeringsmetoderna, alla på samma dokument och med samma ordböcker
 på 32 kB:

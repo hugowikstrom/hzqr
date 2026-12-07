@@ -33,9 +33,10 @@ Uncompressed, 58 % of those documents do not fit in a QR code at all.
 hZqr is not a better compressor. The two ends **share a dictionary** trained on
 documents of that kind, so the parts every such document has in common never
 travel. Four layers were measured in combination, not one at a time. The
-ranking is lopsided: the dictionary is worth 67.5 %, the structure transform
-18.3 % on top of it, the alphabet 3.0 %, the codec itself 1.0 %. The
-dictionary is worth more than the other three together.
+ranking is lopsided: against minified JSON the dictionary is worth 65.7 %,
+the codec 4.3 % (brotli over zlib), the alphabet 3.0 %, and the structure
+transform between −6 % and +2 % depending on the documents. The dictionary is
+worth more than the other three together.
 
 The layers also do not add up. The better a structure layer performs on its
 own, the more of its work the dictionary has already done. An elaborate typed
@@ -101,14 +102,15 @@ right mechanism and the wrong layer to put it in. The right layer is worth
 
 ## Why these numbers should be believed, and where to check
 
-Four of our own published figures were wrong, and each is recorded with the
+Five of our own published figures were wrong, and each is recorded with the
 size of its correction:
 
 | claim | was | is | what was wrong |
 |---|--:|--:|---|
 | the structure layer | 35 % | **8.3 %** | measured against no dictionary, then with a proxy that never sent the shape a real decoder needs |
 | overall saving | 31.0 % | **24.8 %** | the corpus was never deduplicated — 92 byte-identical documents; bicycle-share feeds alone fell from 90.7 % to 8.3 % and weather could not be measured at all |
-| zlib behind brotli | 10 % | **1.0 %** | brotli with a dictionary had been compared against zlib without one |
+| zlib behind brotli | 10 % | **4.3 %** | brotli with a dictionary had been compared against zlib without one; it then read 1.0 % on files with their whitespace, and is 12.0 % in total bytes |
+| the structure layer, again | 8.3 % | **−5.7 % to +2 %** | the baseline was the published file, and a third of that is whitespace; against minified JSON the transform is small in either direction |
 | a summary row | 6.7 % | **no source** | a figure that appeared only in summary tables and in no experiment |
 
 Everything is measured on held-out documents. The set that chose what to ship

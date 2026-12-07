@@ -1,5 +1,7 @@
 # E13 — A real reversible structure codec, and what being real costs
 
+> **Baseline note, 2026-12-07.** The figures here take the document as published, whitespace included, as their input. E22 repeats the design against minified JSON, which is what the encoder actually sends: with a dictionary the shipped transform is then 5.7 % larger at the median, not smaller. Read this experiment for its method and its interaction, and E22 for the size.
+
 ## Claim
 
 Every structure measurement before this one used a one-way proxy. Implementing

@@ -52,16 +52,19 @@ from a table.
 
 ### What each layer is actually worth
 
-| Layer | Worth | Measured against |
-|---|---:|---|
-| **A shared dictionary** | **67.5 %** | the same codec with none |
-| Structure transform | 18.3 % | on top of a dictionary (35.9 % without one; 8.3 % with a real codec) |
-| Alphabet | 3.0 % | packed base-44 against Base45 |
-| Codec | 1.0 % | brotli against zlib, both with a dictionary |
+| Layer | Worth at the median | In total bytes | Measured against |
+|---|---:|---:|---|
+| **A shared dictionary** | **65.7 %** | 41.1 % | the same codec with none |
+| Codec | 4.3 % | 12.0 % | brotli against zlib, both with a dictionary |
+| Alphabet | 3.0 % | | packed base-44 against Base45 |
+| Structure transform, as shipped | −5.7 % | −3.1 % | minified JSON, both with a dictionary |
 
-The dictionary is worth more than the other three together, and the ordering
-is stable across every family measured. Choosing a codec is close to the
-least important decision in the system.
+Every row starts from **minified JSON**, on 84 held-out FHIR documents. The
+dictionary is worth more than the other three together. The codec comes
+second, and matters more on large documents than the median shows. The
+shipped structure transform makes these documents slightly larger once a
+dictionary is present; on the catalogue's own examples it makes them about
+2 % smaller, so its sign is not settled and its size is small either way.
 
 ### The codecs, head to head
 
@@ -122,12 +125,16 @@ twice as wide. How much further away that scans was not measured.
 A compressing QR format has four places to spend effort. Measured separately,
 they look as if they should add up. Measured in combination, they do not.
 
-| | worth | note |
+| | worth at the median | note |
 |---|---|---|
-| **The dictionary** | **67.5 %** | more than the other three combined |
-| The structure layer | 18.3 % | on top of a dictionary; 35.9 % on its own, 8.3 % with a codec that decodes |
-| The codec | 1.0 % | brotli over zlib; 6.9 % over zstd |
+| **The dictionary** | **65.7 %** | more than the other three combined; 41.1 % in total bytes |
+| The codec | 4.3 % | brotli over zlib, 12.0 % in total bytes; 7.4 % over zstd |
 | The alphabet | 3.0 % | Base45 to a packed base-44 bitstream |
+| The structure layer, as shipped | −5.7 % | on top of a dictionary; +2.0 % without one |
+| The structure layer, upper bound | 9.7 % | field names never sent, which cannot be decoded; 23.3 % without a dictionary |
+
+All against minified JSON. Until 7 December the structure row read 18.3 % and
+the codec row 1.0 %; the fifth correction below says why they changed.
 
 The interaction is the useful finding. **The better a structure layer
 performs alone, the more of its work the dictionary has already done.** Take
@@ -149,9 +156,9 @@ entire subsystem.
 
 ---
 
-## Four times we were wrong
+## Five times we were wrong
 
-Three were measurements that flattered the thing being measured. One was
+Four were measurements that flattered the thing being measured. One was
 different in kind, and it reached this page.
 
 **The structure layer: 35 % → 18.3 % → 8.3 %.** The first number left out the
@@ -169,7 +176,7 @@ anywhere**. It appeared only in summary rows, never in an experiment. 18.3 %
 is the figure for the structure layer *on top of* a dictionary, measured twice
 independently. Without a dictionary it is 35.9 %. The row is corrected above.
 It is recorded here and not quietly fixed, because it was caught in a
-different way. The other three errors were caught by measuring more carefully.
+different way. The other errors were caught by measuring more carefully.
 This one was caught only by reading our own experiment against our own summary
 of it.
 
@@ -181,11 +188,22 @@ were the two reporting the best savings. Bicycle-share feeds fell
 from **90.7 % to 8.3 %**. Weather went from 55.8 % to **not measurable at
 all**: after excluding near-copies it had no test documents left.
 
-**zlib: "10 % behind brotli" → 1.0 %.** The old figure compared brotli *with*
-a dictionary against zlib *without* one. Measured properly, with the same
-documents and the same dictionaries, zlib is 1 % behind. Its decoder
-is a third of the size, and its format has a built-in dictionary-identity
-check that brotli lacks.
+**zlib: "10 % behind brotli" → 1.0 % → 4.3 %.** The old figure compared brotli
+*with* a dictionary against zlib *without* one. With the same documents and
+the same dictionaries it became 1.0 %, but that was the median of files with
+their whitespace left in. On minified JSON brotli is 4.3 % smaller at the
+median and 12.0 % smaller in total bytes, because zlib loses most on the
+larger documents. zlib's decoder is a third of the size, and its format has a
+built-in dictionary-identity check that brotli lacks, so it is a trade.
+
+**The baseline: whitespace was counted as the structure layer's work.** The
+structure figures above were measured against each document as published.
+Minifying alone removes 35.1 % of the bytes, and every structure layer was
+credited with that too. Against minified JSON, with a dictionary, the shipped
+transform is 5.7 % *larger* at the median on FHIR documents and about 2 %
+smaller on the catalogue's own examples. The 18.3 % and 8.3 % are withdrawn
+as headline figures. The 8.3 % cannot be measured again, because its corpus
+was not kept.
 
 A compression result measured on a harvested corpus without deduplication
 should be assumed inflated until shown otherwise.

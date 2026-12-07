@@ -632,16 +632,20 @@ version 23. That is 53 modules a side against 105 and 109.
 
 | Part | Worth | Measured against |
 |---|---:|---|
-| **A shared dictionary** | **67.5 %** | the same compressor with none |
-| A structure transform | 18.3 % | on top of a dictionary; 35.9 % without one; 8.3 % once the shape has to be sent too |
+| **A shared dictionary** | **65.7 %** | the same compressor with none |
+| The compressor | 4.3 % | brotli against zlib, both with a dictionary; 12.0 % counted in total bytes |
 | The alphabet | 3.0 % | base 44 against Base45 |
-| The compressor | 1.0 % | brotli against zlib, both with a dictionary |
+| A structure transform | −5.7 % | JSON with its whitespace removed, both with a dictionary |
 
-Each part was measured by itself, on its own set of documents, so these
-figures cannot be worked out from the table above. The dictionary is worth more than
-the other three together. The parts do not add up, because they find the same
-repetition. The better a structure transform does alone, the more of its work
-the dictionary has already done.
+Every figure starts from JSON with its whitespace removed, on 84 FHIR
+documents no dictionary had seen, so these figures cannot be worked out from
+the table above. The dictionary is worth more than the other three together.
+The parts do not add up, because they find the same repetition. The structure
+transform shows it most clearly: alone it saves 2 %, and with a dictionary it
+makes these documents 5.7 % larger, because the dictionary has already done
+its work. On the catalogue's own examples it saves about 2 %, so it is small
+either way. Earlier versions of this page gave it 18.3 %; that was measured
+against files with their whitespace left in.
 
 The three compressors, each on the same documents with the same 32 kB
 dictionaries:
