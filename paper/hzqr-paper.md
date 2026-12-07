@@ -1,46 +1,59 @@
 # hZqr: dictionary-selected compression for single-symbol QR codes and for compressible device protocols
 
-**Hugo Wikström**
-Nattviken · `proj@nattviken.com`
-Draft, 2026-11-27
+**Contributors:** Hugo Wikström¹†
+
+¹ Nattviken, Sweden
+
+† Correspondence should be addressed to Hugo Wikström; e-mail: `proj@nattviken.com`.
+
+Preprint draft, 2026-12-07. Not peer reviewed.
 
 ---
 
 ## Abstract
 
-A QR code holds at most 2,953 bytes in binary mode and 4,296 characters in
-alphanumeric mode. Deployed designs for carrying structured data through one —
-the EU Digital COVID Certificate (HC1) and SMART Health Cards (SHC) — compress
-without a dictionary and therefore operate far below what is achievable. We
-describe hZqr, which combines a measured, clustered dictionary library with a
-compact header and a base-44 payload encoding, and we evaluate it
-against those designs on 136 held-out documents drawn from nine payload
-families. hZqr produces a median of 746 QR characters where HC1 produces 1,450
-and SHC 2,541 — factors of 1.94 and 3.41 — and fits 132 of 136 documents into a
-single symbol against 128 and 126. On FHIR JSON the full stack reaches QR
-version 9 where HC1 reaches version 22 and SHC version 23.
+**Background:** A QR code holds at most 2,953 bytes in binary mode and 4,296
+characters in alphanumeric mode. The deployed designs for carrying structured
+health data through one, the EU Digital COVID Certificate (HC1) and SMART
+Health Cards (SHC), compress without a dictionary. A recent working paper
+(Nilsson, 2026a) proposes preset dictionaries and a token translation table
+for zlib on HL7 FHIR JSON, and states its expected gains without measuring
+them. We describe hZqr, a format that selects a dictionary from a measured
+library, and we report what each part of such a design is worth.
 
-The larger contribution is methodological, and most of it is negative. A
-proposed hexadecimal pre-transform enlarges every one of 2,560 documents
-tested. CBOR confers no benefit over minified JSON once either is compressed.
-Dictionary selection by measured saving beats selection by document type even
-on the types the names were chosen for. Crossing the design dimensions rather
-than measuring them one at a time shows they are not additive: the better a
-structure layer performs alone, the more of its work the dictionary has already
-done, so an elaborate typed encoding loses to simply omitting field names. And
-four of our own published figures were wrong — a structure layer measured at
-35 % without a dictionary is worth 18.3 % with one, and 8.3 % once a working decoder pays for the shape stream; an
-overall saving of 31 % was 24.8 % after deduplication; and a summary table
-mislabelled which of its own measurements was which. We report the corrections
-and their sizes, because the size of the correction is the finding. We further
-show that the dictionary size cap the library was built under was folklore and
-costs a median 9.8 %, that a shortlist must score containment rather than
-similarity, and that confidentiality is achievable at exactly zero expansion
-while issuer authentication is not. All figures are measured on held-out data with
-the selection and evaluation sets disjoint.
+**Methods:** hZqr combines a clustered dictionary library, a compact header
+and a base-44 payload encoding. We compare it with HC1 and SHC on 136 held-out
+documents from nine payload families, reading the QR version back from the
+rendered symbol. We then cross codec, structure layer and dictionary on 84
+held-out FHIR documents of 28 resource types, in bytes, against minified JSON.
+For payloads beyond what a symbol holds we measure 178 real FHIR files of 60 kB
+to 30 MB and bundles assembled up to 1 MB. All selection and evaluation sets are disjoint.
 
-**Keywords** — QR codes, dictionary compression, Brotli, HL7 FHIR, constrained
-channels, protocol compression
+**Results:** hZqr produces a median of 746 QR characters where HC1 produces
+1,450 and SHC 2,541, and fits 132 of 136 documents into one symbol against 128
+and 126. On FHIR JSON it reaches QR version 9 where HC1 reaches 22 and SHC 23.
+Against minified JSON the dictionary saves 65.7 % at the median; Brotli over
+zlib 4.3 % (12.0 % in total bytes); the alphabet 3.0 %. The shipped structure
+transform makes these documents 5.7 % larger once a dictionary is present and
+about 2 % smaller on the catalogue's own examples. Of five expectations in the working paper, three hold (zlib alone saves 88 %
+of large FHIR JSON; a 32 KiB window loses matches; a dictionary improves
+small payloads, by 62 % at 8 kB and 1 % at 1 MB), and two do not as stated
+(its 21-string token table makes zlib's output 1.2 % smaller where 31.6 % was
+projected, and tokenising first is slower end to end). A
+hexadecimal pre-transform enlarges every one of 2,560 documents. CBOR confers
+no benefit over minified JSON once either is compressed. Selecting
+dictionaries by measured saving beats selecting by document type. Five of our
+own earlier figures were wrong, four of them in the direction that flattered
+the layer under test, and we report each correction with its size.
+
+**Conclusions:** In a channel this narrow the dictionary dominates, and it is
+dominated in turn by how it is chosen and how large it may be. With a
+dictionary present, a structure layer has little left to remove, and the
+simplest one is the right one. Confidentiality is available at exactly zero
+expansion; issuer authentication is not.
+
+**Keywords:** QR codes, dictionary compression, Brotli, zlib, HL7® FHIR®,
+constrained channels, air-gapped transport, negative results
 
 ---
 
@@ -91,7 +104,9 @@ the alphabet overhead of §2.1 and §5.3 — 2.89 % for Base45, 0.59 % for the p
    character from the alphabet (§5.3).
 4. An evaluation against HC1, SHC, plain deflate and a proposed hexadecimal
    scheme across nine payload families (§6).
-5. Seven negative and self-critical results that constrain the design space (§7).
+5. Nine negative and self-critical results that constrain the design space (§7).
+6. Measured answers to the hypotheses of a published proposal for dictionary
+   and token-table compression of FHIR with zlib (§2.3, §7.9).
 
 ---
 
@@ -119,6 +134,44 @@ An LZ prefix cannot be extended in place. Growing a dictionary shifts every
 back-reference distance and silently invalidates every previously encoded
 message. Dictionaries are therefore immutable, versioned artefacts, and this
 property, not compression ratio, dominates their governance.
+
+### 2.3 A related proposal
+
+Nilsson (2026a) proposes, as a plan for collaborative work, to improve zlib on
+HL7 FHIR JSON in two ways: a preset dictionary passed through
+`deflateSetDictionary`, and a static translation table that replaces frequent
+strings with two-byte tokens before compression. It gives a table of 21
+tokens and a theoretical model in which a 1 MB bundle of 1,200 Observations
+goes from 80 % saved by zlib alone to 86.3 % with the table. It expects a
+dictionary to improve small resources "by up to 42 %" over standard zlib, and
+tokenising to raise throughput. It reports no measurements. The use case
+behind it is stated in Nilsson (2026c): a compressed study protocol carried
+whole in a QR code and read on an air-gapped machine, with 4–6 kB manifests
+in symbols of version 30 to 40.
+
+hZqr was built independently and for the same channel. Its measurements
+answer most of those hypotheses, and §7.9 takes them in turn.
+
+### 2.4 Terms
+
+Compression results are reported in the literature under words that are used
+interchangeably and mean different things. We fix them here.
+
+| term | meaning in this paper |
+|---|---|
+| original | the document as published, insignificant whitespace included |
+| minified | the same JSON without insignificant whitespace. **The baseline, unless a figure says otherwise** |
+| saving | 1 − output ÷ input, in per cent. Every saving names its input. We do not use "compression rate" |
+| factor | input ÷ output, written 1.94× |
+| at the median | the median over documents of one cell. A row of medians does not describe one document |
+| in total bytes | the sum over all documents. It weights large documents; we give both where they differ |
+| dictionary | bytes both ends hold, given to the codec as preset history. It is never transmitted |
+| translation table | a fixed map from strings to short tokens, applied before the codec (Nilsson, 2026a). A structure layer, in our terms |
+| structure layer, transform | a rearrangement of the document before the codec. *Reversible* if a decoder restores the document byte for byte; otherwise a *bound* |
+| schema | a description of a document type that lets field names be left out |
+| profile | a published triple of dictionary, transform and codec, named by an identifier in the header |
+| held out | not used to train or select any dictionary, schema or table |
+| QR character | one alphanumeric-mode character, costing 5.5 bits of the symbol |
 
 ---
 
@@ -478,7 +531,9 @@ payload, which a proxy never pays for.
 
 So the figure fell 35 % → 18.3 % → 8.3 %, and at no point did the implementation get
 worse. Each step was a measurement becoming honest: first the dictionary
-entered the comparison, then the decoder did.
+entered the comparison, then the decoder did. It had one more step to fall:
+all three figures take the original, with its whitespace, as their input.
+§7.8 restates them against minified JSON.
 
 ### 7.4 Utility allocation starves narrow families
 
@@ -590,10 +645,14 @@ dictionary against zlib *without* one. At a third of the decoder footprint, and
 with the zlib container's `DICTID` available as an in-stream dictionary identity check for 10 further bytes (not in the 242: the measurement is raw deflate),
 zlib is a live option for an embedded reader rather than a concession.
 
-All four dimensions, each with the condition it was measured under: the
-dictionary 67.5 % on plain documents in bytes (739 → 240; 68.7 % in QR characters above), the structure layer 35.9 % without a dictionary and 18.3 % on top of a
-dictionary — 8.3 % once a codec that actually decodes pays for the shape
-stream — the codec 1.0 % (Brotli over raw deflate, plain documents, with a dictionary), the alphabet 3.0 %. They are not additive.
+All four dimensions, as measured in this section, where "plain" is the
+original with its whitespace: the dictionary 67.5 % on plain documents in
+bytes (739 → 240; 68.7 % in QR characters above), the structure layer 35.9 %
+without a dictionary and 18.3 % on top of a dictionary — 8.3 % once a codec
+that actually decodes pays for the shape stream — the codec 1.0 % (Brotli over
+raw deflate, plain documents, with a dictionary), the alphabet 3.0 %. They are
+not additive. **§7.8 restates all of them against minified JSON, and the
+structure and codec figures do not survive.**
 
 An earlier version of this summary read "18.3 % alone and 6.7 % on top of a
 dictionary". Both labels were wrong. 18.3 % is E10's figure for the structure
@@ -639,6 +698,123 @@ and a *corpus summary* is not the same object as a similarity measure between
 two documents, and substituting one for the other fails quietly — the shortlist
 is merely empty, which reads as "the feature does not work" rather than as a
 wrong formula.
+
+### 7.8 The baseline included whitespace
+
+§7.3 and §7.6 compare each structure layer with the original document. The
+encoder never sends the original: where no transform applies it sends minified
+JSON. Repeating the crossed design in one unit, bytes, with the original size
+kept and minified JSON as its own column, on the same 84 held-out documents
+(original: median 3,328 B):
+
+| codec | dictionary | original | minified | shipped transform | keys not sent | typed |
+|---|---|--:|--:|--:|--:|--:|
+| none | no | 3,328 | 2,078 | 2,037 | 1,443 | 1,075 |
+| Brotli -q11 | no | 739 | 616 | 604 | 473 | 400 |
+| **Brotli -q11** | **yes** | 240 | **212** | 224 | 191 | 198 |
+| zlib -9 | no | 867 | 746 | 734 | 582 | 508 |
+| zlib -9 | yes | 242 | 221 | 228 | 196 | 202 |
+| Zstandard -19 | no | 884 | 772 | 759 | 610 | 530 |
+| Zstandard -19 | yes | 256 | 228 | 236 | 214 | 226 |
+
+Median bytes, each cell on its own. "Keys not sent" and "typed" are bounds:
+nothing decodes them. The cells this design shares with §7.6 reproduce
+exactly.
+
+**A third of every document is whitespace.** Minifying alone saves 35.1 % of
+the total bytes. Every structure figure in §7.3 and §7.6 includes it.
+
+**With a dictionary, minified JSON is smaller than the shipped transform.**
+212 B against 224 B at the median, smaller in 66 of 84 documents, and 3.1 %
+smaller in total bytes. zlib and Zstandard agree, in 67 and 63 of 84. Without
+a dictionary the order reverses and the transform saves 2.0 % at the median.
+The shape stream moves the field names out of the places the dictionary
+learned to find them. On the 81 example documents of the shipped catalogue,
+whose dictionaries are trained differently, the transform was about 2 %
+ahead over twelve random splits. Its sign is therefore not settled; its size,
+a few per cent in either direction, is.
+
+**What a structure layer could still reach is small.** The undecodable bound
+is 191 B, 9.7 % below minified JSON with a dictionary; without a dictionary
+the same bound is 23.3 % below. The dictionary has taken the difference.
+
+**The codec matters more than the median said.** On minified JSON with a
+dictionary, Brotli is 4.3 % smaller than zlib at the median and 12.0 % smaller
+in total bytes, because zlib loses most on the larger documents. zlib is still
+the smaller of the two in 32 of 84. The 1.0 % of §7.6 was a median, of
+originals. Against Zstandard, Brotli is 7.4 % smaller at the median and
+11.0 % in total. Dropping Zstandard's checksum and dictionary identifier
+saves exactly 4 B per document, so its container does not explain the gap.
+
+Restated against minified JSON:
+
+| dimension | saving at the median | in total bytes |
+|---|--:|--:|
+| dictionary (Brotli) | 65.7 % | 41.1 % |
+| codec, Brotli over zlib, with a dictionary | 4.3 % | 12.0 % |
+| alphabet, packed base-44 over Base45 | 3.0 % | |
+| structure, shipped transform, with a dictionary | −5.7 % | −3.1 % |
+| structure, undecodable bound, with a dictionary | 9.7 % | 8.9 % |
+
+The 8.3 % of §7.3 cannot be restated: it was measured on a per-family corpus
+that was not kept. It is withdrawn as a headline figure, with the 18.3 %.
+The conclusion of §7.6 stands and is stronger: with a dictionary present, the
+right structure layer for these documents is none.
+
+This is the fifth error, and the fourth of its kind. The baseline was chosen
+by the experiment's convenience, the file as it lay on disk, and not by what
+the system under test would otherwise have sent.
+
+### 7.9 Large payloads, and the cost in time
+
+The measurements above stop at 60 kB, the sizes a QR code can hold. Nilsson
+(2026a) states five expectations about larger payloads. We measured them on
+178 real FHIR JSON files of 60 kB to 30 MB from the same example pack (92 MB
+minified; mostly Questionnaires and the specification's own bundles, few of
+them patient records), and on bundles of 8 kB to 1 MB assembled from held-out
+example resources. An assembled bundle repeats its resources once it runs out
+of distinct ones, which overstates redundancy; claims below rest on the sizes
+where every resource is distinct, and on the real files.
+
+| | expectation | measured | verdict |
+|---|---|---|---|
+| H1 | zlib alone saves about 80 % of minified FHIR JSON | 88.4 % of the real total; 89.1 % of a 1 MB Observation bundle; under 80 % only below about 10 kB | holds, and is conservative |
+| H2 | the 32 KiB window loses matches in large payloads | on the 17 real files of 0.5 MB and more, a 16 MiB window halves Brotli's output (7.54 → 3.75 MB); zlib -9 gives 9.14 MB | holds |
+| H3 | a 21-string token table before zlib makes a 1 MB Observation bundle 31.6 % smaller than zlib alone | 1.2 % smaller. The 21 strings cover 8.7 % of the bundle, not 55 % | the projection fails; the mechanism holds |
+| H4 | a preset dictionary improves small payloads by up to 42 % | 62.1 % at 8 kB, 46.5 % at 22 kB, 36.5 % at 33 kB, 7.7 % at 132 kB, 1.0 % at 1 MB | holds below about 25 kB |
+| H5 | tokenising first lowers total CPU time | with the 21-string table, zlib's own time falls 4 to 7 % and the whole pipeline is 31 to 41 % slower | fails as implemented; open for a compiled matcher |
+
+**The dictionary is worth a constant, not a percentage.** It removes 0.7 to
+1.4 kB at every size. In a QR code that is most of the payload; in a 1 MB
+bundle it is 1 %. This is the same dictionary that saves 65.7 % in §7.8, and
+it is why the two designs, one for a symbol and one for a bulk transfer, should
+not share a conclusion.
+
+**A token table does work when it is derived from data.** A table of the 255
+most valuable strings found in training documents halves the input and makes
+zlib's output 14.0 to 17.5 % smaller on Observation bundles, 22.6 to 30.3 % on
+mixed bundles, and 6.7 % on the real files. The mixed 1 MB figure is close to
+the 31.6 % projected, but its training examples are in the style of the
+bundle it is tested on, and the real files are the fairer number.
+
+**A larger window does more than either.** On the real files of 0.5 MB and
+more, zlib with the derived table gives 8.51 MB and Brotli with a 16 MiB
+window and no table gives 3.75 MB. Where the payload is large and the codec
+is free to choose, the window is the instrument; the table is what remains if
+the codec must be zlib.
+
+**Time.** On a 1 MB bundle, in-process zlib compresses at 56.5 MB/s at level 6
+and 41.0 MB/s at level 9. The derived table cuts zlib's own time by 30 % and
+44 %, so the hypothesis is right about zlib; it is the token pass that costs.
+Break-even needs a token pass faster than about 185 MB/s at level 6 or
+94 MB/s at level 9. Those thresholds are derived from zlib's share and were
+not tested against a compiled tokeniser. Decompression is slower with tokens
+in every case. Timings are from a shared machine and are indicative.
+
+Not measured: real patient records; a bundle of 1,200 short vital-sign
+Observations as the proposal describes it, which would suit its table better
+than the pack's examples (2.7 kB each); a compiled Aho–Corasick pass; memory
+for Brotli and Zstandard.
 
 ---
 
@@ -905,11 +1081,12 @@ forever by everyone.
 Compression for constrained symbolic channels is dominated by the dictionary,
 and the dictionary is dominated by how it is chosen — and, we now find, by how
 large it is allowed to be. That is the engineering result. The methodological
-one is that we were wrong four times, three of them in the same direction, and
+one is that we were wrong five times, four of them in the same direction, and
 each time the error was a measurement that flattered the layer under test: a
 structure layer measured without the dictionary it would compete with, a corpus
 measured without deduplication, a transform measured with a proxy that never
-paid for what a decoder must send. The fourth was different in kind and
+paid for what a decoder must send, and a baseline that still held the
+whitespace the encoder removes anyway. The remaining one was different in kind and
 travelled further: a summary table that mislabelled which of its own
 measurements was which, and a figure in it with no measured source at all,
 reproduced from the paper onto the project's public pages. Selecting by measured
@@ -922,9 +1099,9 @@ work recovers 3.7 %, against the dictionary's factor of 3.5 on matching
 content. Its value is not only in bytes — the flat identifier of §5.4 removes
 a silent-misdecode class from every future implementation, which is worth more
 than the characters it costs. The largest unclaimed gain is the dictionary cap of §4.1, a median 9.8 %. The schema layer of §7.3,
-generated from specification rather than inferred from examples, comes second: measured
-fairly, against a dictionary trained on the same arrangement and with a codec that decodes, it is worth
-8.3 % — not the 18 % of a one-way proxy, nor the 35 % a dictionary-free measurement suggests — and the elaborate
+generated from specification rather than inferred from examples, is no longer second: measured
+against minified JSON, with a dictionary, at most 9.7 % remains for any structure layer to take on FHIR documents (§7.8),
+the shipped reversible transform takes none of it, and the elaborate
 typed encoding it was designed to enable is measurably *worse* in combination
 than simply not transmitting the field names (§7.6). The difference is the
 dictionary doing the structure layer's work before it runs. It is the kind of
@@ -944,11 +1121,102 @@ arithmetic rather than engineering.
 
 ---
 
-## Availability
+## 12. Acknowledgments and Disclaimer
 
-Implementation, corpora manifests, every measurement script and the per-document
-results for each experiment are in the project repository under `research/`,
-E01 through E21.
-Each experiment directory states the claim tested, the method, the provenance of
-its corpus, the results, **what the experiment does not show**, and the commands
-that reproduce it.
+The author discloses extensive use of a Large Language Model coding assistant
+(Claude, Anthropic) throughout this work. Under the author's direction it
+wrote most of the implementation and of the measurement scripts, ran the
+experiments, and drafted the text of this manuscript, including the
+corrections reported in §7. The author set the questions, decided what was
+built and what was measured, and is responsible for the result. Every figure
+is produced by a script in the repository and can be regenerated without the
+assistant; no figure rests on the assistant's statement alone.
+
+The author assumes full and sole responsibility for the content, integrity
+and conclusions of this work.
+
+*Funding: to be stated by the author before deposit.*
+
+## 13. Management of Author Interests
+
+*To be stated by the author before deposit. A declaration of interests form
+is attached to the preprint record for each author.*
+
+## 14. Author Contributions - CRediT
+
+Conceptualization: Hugo Wikström.
+
+Data curation: Hugo Wikström.
+
+Investigation: Hugo Wikström.
+
+Methodology: Hugo Wikström.
+
+Software: Hugo Wikström.
+
+Validation: Hugo Wikström.
+
+Writing - original draft: Hugo Wikström.
+
+The assistant named in §12 is a tool and not a contributor. Roles of further
+authors are to be added when they join.
+
+## 15. Data and Software Availability
+
+The implementation in three languages (JavaScript, Python, C++), the
+dictionary catalogue, the test suite, every measurement script and the
+per-document results of each experiment are public at
+https://github.com/hugowikstrom/hzqr under GPL-3.0-or-later. The experiments
+are under `research/`, E01 through E23. Each experiment directory states the
+claim tested, the method, the provenance of its corpus, the results, **what
+the experiment does not show**, and the commands that reproduce it.
+
+The FHIR corpus of §7.6, §7.8 and §7.9 is HL7's published R4 example pack
+(HL7 International, 2019) and is not redistributed; the scripts take its
+location as an argument. The harvested corpus of §3.1 is not in the
+repository; its manifests and harvest scripts are. Two figures therefore
+cannot be regenerated from the repository alone, and the text says so where
+they appear (§7.3, §7.8).
+
+## 16. References
+
+Alakuijala, J. & Szabadka, Z., 2016. Brotli Compressed Data Format. RFC 7932.
+    Available at: https://doi.org/10.17487/RFC7932.
+
+Collet, Y. & Kucherawy, M., 2021. Zstandard Compression and the
+    'application/zstd' Media Type. RFC 8878. Available at:
+    https://doi.org/10.17487/RFC8878.
+
+Deutsch, P., 1996. DEFLATE Compressed Data Format Specification version 1.3.
+    RFC 1951. Available at: https://doi.org/10.17487/RFC1951.
+
+Deutsch, P. & Gailly, J.-L., 1996. ZLIB Compressed Data Format Specification
+    version 3.3. RFC 1950. Available at: https://doi.org/10.17487/RFC1950.
+
+eHealth Network, 2021. Technical Specifications for EU Digital COVID
+    Certificates, Volume 1. European Commission.
+
+Fältström, P., Ljunggren, F. & van Gulik, D.W., 2022. The Base45 Data
+    Encoding. RFC 9285. Available at: https://doi.org/10.17487/RFC9285.
+
+HL7 International, 2019. HL7 FHIR Release 4. Available at:
+    https://hl7.org/fhir/R4/.
+
+ISO/IEC, 2015. ISO/IEC 18004:2015 Information technology — Automatic
+    identification and data capture techniques — QR Code bar code symbology
+    specification. Geneva: International Organization for Standardization.
+
+Nilsson, J.-P., 2026a. Optimizing zlib Compression for Repetitive Structured
+    Medical Data (HL7® FHIR®). ResinTox Antivenoms Sweden. Available at:
+    https://doi.org/10.5281/zenodo.24584625.
+
+Nilsson, J.-P., 2026b. The Advisory Catalyst: Cultivating Insight Through
+    Deterministic Sovereignty and Lightweight Models. ResinTox. Available at:
+    https://doi.org/10.5281/zenodo.24138256.
+
+Nilsson, J.-P., 2026c. Vision & Strategic Objectives for Automated Clinical
+    Query Translation. ResinTox. Available at:
+    https://doi.org/10.5281/zenodo.22961752.
+
+SMART Health IT, 2021. SMART Health Cards Framework. Available at:
+    https://spec.smarthealth.cards/.
