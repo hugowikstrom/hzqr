@@ -12,6 +12,9 @@ cd "$(dirname "$0")/.."
 echo "== python: v2 payload codec"
 python3 python/test_packed44.py -q
 
+echo "== python: codec D, the model set its letter pins, and raw-mode limits"
+python3 python/test_davinci.py -q
+
 echo "== python: transform registry, round-trip over the corpus"
 python3 python/structure.py --emit-vectors
 

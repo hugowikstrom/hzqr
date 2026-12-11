@@ -981,12 +981,65 @@ patient records.
 
 ---
 
+## A third codec, and what a dictionary is actually worth, 11 December
+
+E24 measures [DaVinci](https://github.com/hugowikstrom/davinci), a
+context-mixing codec, as a third codec letter `D`, on 29 `testdata/`
+documents against all 82 catalogue dictionaries. Dictionary selection is left
+to brotli: for each document the dictionary used is the one brotli does best
+with, which is the incumbent's own best case.
+
+The interesting result is not the headline but the pair of columns behind it.
+
+| set | docs | brotli | DaVinci | brotli + dict | DaVinci + dict | |
+|---|---|---|---|---|---|---|
+| `catalogue` | 11 | 6 367 | 6 574 | 6 069 | 5 321 | **−12.3 %** |
+| `holdout` | 15 | 7 392 | 7 853 | 6 814 | 5 958 | **−12.6 %** |
+| `wild` | 3 | 30 358 | 26 042 | 30 284 | 25 975 | **−14.2 %** |
+
+- **Cold, DaVinci is worse than brotli** on short documents, +3.3 % and
+  +6.2 %. A context-mixing model has learned almost nothing at 700 bytes.
+- **The dictionary is worth −21.8 % to it and −6.4 % to brotli**, three and a
+  half times as much. Every codec hZqr has measured until now uses a
+  dictionary as an LZ prefix — match *sources*. DaVinci has no LZ layer, so
+  its dictionary runs the whole model over the dictionary bytes without
+  coding them, warming every context table, both match indices, the word
+  model and all five mixers. That is the difference the two columns measure,
+  and it is why this is the one domain where it matters most: a CM codec pays
+  its whole cost at the start of a stream, and a QR payload is almost all
+  start.
+- **19 of 26 short documents land on a strictly smaller QR version.**
+  `product-specs-de` goes from version 12 to 9.
+- **Two get bigger**, and are named rather than averaged away:
+  `contract-nda-en` 21 → 23 and `shipping-customs-en` 10 → 11. Both have
+  dictionaries holding near-duplicate text, which an LZ match copies for
+  almost nothing. Free choice among all 82 dictionaries fixes neither.
+- **The level does nothing** at these sizes: levels 1–9 are byte-identical,
+  because the tables are capped by the input. So the letter can pin a model
+  set without also pinning a level.
+- **The cost is the dictionary, not the payload**: ~130 ms each way, of which
+  the payload is ~5 ms. Fine per code, too slow inside automatic profile
+  selection — score the shortlist with brotli, pack the winner with D.
+
+`D` is CLI-only and in no catalogue profile. The browser and PWA decoders are
+JavaScript and there is no DaVinci build for them, so a `D` code cannot be
+read where most codes are scanned; that, not the ratio, is the gate. The
+letter pins **model set 2** and `python/hzqr.py` asks the binary
+(`davinci modelset`) and refuses a mismatch, because a context-mixing stream
+is decodable only by the exact model stack that produced it and a printed code
+has to decode forever — the discipline the dictionaries are already under.
+
+Found on the way, in DaVinci rather than here: a framed stream that declared
+its length unknown and a block of 4 GiB ran until it was killed. Fixed there.
+
+---
+
 ## Where things live
 
 | | |
 |---|---|
 | [`paper/hzqr-paper.md`](paper/hzqr-paper.md) | the argued version, with threats to validity |
-| [`research/`](research/) | E01–E23, each stating what it does *not* show |
+| [`research/`](research/) | E01–E24, each stating what it does *not* show |
 | [`catalog/`](catalog/) | 81 dictionaries, 2.53 MB, and how they were chosen |
 | [`catalog/v2/`](catalog/v2/) | the same dictionaries, content-addressed, 51 profiles |
 | [`python/structure.py`](python/structure.py) | the transform registry and its conformance oracle |

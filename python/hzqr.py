@@ -167,7 +167,63 @@ def _brotli_cli(args: list[str], data: bytes) -> bytes:
     return p.stdout
 
 
+# `D` is DaVinci, and the letter pins the MODEL SET, not just the codec.
+#
+# A context-mixing stream is decodable only by the exact model stack that
+# produced it, and that stack is still being improved.  The dictionaries here
+# are already immutable for the same reason - a printed code must decode
+# forever - so the discipline exists; it just has to cover the codec too.
+# Hence: letter D means model set 2, the build is ASKED which set it has, and
+# a mismatch is refused rather than producing a stream nothing can read back.
+# A future model set gets its own letter and leaves every printed D alone.
+DV_CODEC = {"D": 2}
+_DV_EXE = None
+
+
+def _davinci() -> str:
+    """The davinci binary, checked against the model set its letter pins."""
+    global _DV_EXE
+    if _DV_EXE:
+        return _DV_EXE
+    exe = os.environ.get("HZQR_DAVINCI") or shutil.which("davinci")
+    if not exe:
+        raise RuntimeError(
+            "codec D needs the `davinci` binary on PATH or in HZQR_DAVINCI "
+            "(https://github.com/hugowikstrom/davinci)")
+    p = subprocess.run([exe, "modelset"], capture_output=True)
+    if p.returncode != 0:
+        raise RuntimeError("this davinci build is too old for codec D: "
+                           "it has no `modelset` verb")
+    got = p.stdout.decode().strip()
+    if got != str(DV_CODEC["D"]):
+        raise RuntimeError(
+            f"this davinci build is model set {got}, but codec letter D means "
+            f"model set {DV_CODEC['D']}.  A stream it produced could not be "
+            f"read back by any other decoder, so it is refused.")
+    _DV_EXE = exe
+    return exe
+
+
+def _davinci_run(verb: str, data: bytes, dictionary: bytes | None,
+                 limit: int | None = None) -> bytes:
+    exe = _davinci()
+    with _tmpdict(dictionary) as d:
+        args = [exe, verb, "-1"] + (["-D", d] if d else [])
+        # Raw mode has no header, so a length read out of a scanned symbol is
+        # attacker-chosen.  One QR code holds 2 953 bytes of payload, so
+        # nothing honest here decodes to a megabyte; say so rather than let a
+        # malformed code decide how much memory to ask for.
+        if verb == "unraw":
+            args += ["-n", str(limit or 1 << 20)]
+        p = subprocess.run(args, input=data, capture_output=True)
+    if p.returncode != 0:
+        raise ValueError(f"davinci failed: {p.stderr.decode()[:200]}")
+    return p.stdout
+
+
 def compress(data: bytes, codec: str = "B", dictionary: bytes | None = None) -> bytes:
+    if codec in DV_CODEC:
+        return _davinci_run("raw", data, dictionary)
     if codec == "Z":
         from compression import zstd
         opts = {zstd.CompressionParameter.compression_level: 19}
@@ -192,6 +248,8 @@ def compress(data: bytes, codec: str = "B", dictionary: bytes | None = None) -> 
 
 
 def decompress(data: bytes, codec: str = "B", dictionary: bytes | None = None) -> bytes:
+    if codec in DV_CODEC:
+        return _davinci_run("unraw", data, dictionary)
     if codec == "Z":
         from compression import zstd
         if dictionary:
@@ -505,10 +563,10 @@ def _bare_candidate(s: str):
 # Two disjoint fetch-free forms: with a profile there is always a dot before
 # the salt, without one there is none, so neither can match the other.
 _HZ1_F_PROF = re.compile(
-    r"^HZ1:F([BZ])([A-Z2-9]{6})\.(?:([0-9]+)\.)?([A-Z2-9]{6}):(.+)$", re.S)
-_HZ1_F = re.compile(r"^HZ1:F([BZ])([A-Z2-9]{6}):(.+)$", re.S)
-_HZ1_P = re.compile(r"^HZ1:P([BZ]):(.+)$", re.S)
-_HZ1_R = re.compile(r"^HZ1:R([BZ])([A-Z2-9]{6})(?:\.(\d+))?:(.+)$", re.S)
+    r"^HZ1:F([BZD])([A-Z2-9]{6})\.(?:([0-9]+)\.)?([A-Z2-9]{6}):(.+)$", re.S)
+_HZ1_F = re.compile(r"^HZ1:F([BZD])([A-Z2-9]{6}):(.+)$", re.S)
+_HZ1_P = re.compile(r"^HZ1:P([BZD]):(.+)$", re.S)
+_HZ1_R = re.compile(r"^HZ1:R([BZD])([A-Z2-9]{6})(?:\.(\d+))?:(.+)$", re.S)
 _ZSTD_MAGIC = b"\x28\xb5\x2f\xfd"
 
 
@@ -754,7 +812,7 @@ def decode(payload: str, profile: Profile | None = None, code: str | None = None
         raw = _b64url(frag)
         if raw[:4] == _ZSTD_MAGIC:
             return _content(decompress(raw, "Z"))
-        if frag[:1] in ("B", "Z"):
+        if frag[:1] in ("B", "Z", "D"):
             return _content(decompress(_b64url(frag[1:]), frag[0]))
         raise ValueError("could not decode the fragment")
 
@@ -768,6 +826,10 @@ def decode(payload: str, profile: Profile | None = None, code: str | None = None
             raw = base45_decode(s)
         except ValueError:
             raw = None
+        # D is deliberately NOT guessed at here.  A raw DaVinci stream has no
+        # magic either, so guessing it means guessing one header-less codec
+        # from another - and each guess costs ~130 ms of dictionary priming.
+        # Every D payload carries an HZ1: header that names it.
         for k in ("Z", "B") if raw is not None else ():
             try:
                 v = json.loads(decompress(raw, k))
@@ -819,7 +881,8 @@ def minify(doc) -> str:
     return json.dumps(doc, ensure_ascii=False, separators=(",", ":"))
 
 
-def encode(doc, profile: Profile | None = None, codec: str = "B") -> str:
+def encode(doc, profile: Profile | None = None, codec: str = "B",
+           override: str | None = None) -> str:
     """
     Encode a document to a payload string.
 
@@ -837,10 +900,14 @@ def encode(doc, profile: Profile | None = None, codec: str = "B") -> str:
                          "this input is not JSON; use --packed instead")
     tup = schema_encode(doc, profile.schema) if profile.schema else doc
     version = profile.config.get("dictVersion", 1)
-    packed = compress(minify(tup).encode(),
-                      profile.codec, profile.dictionary(version))
+    # A profile names a codec, but the PAYLOAD HEADER is what a decoder reads,
+    # so the letter can be overridden per code and the dictionary is just
+    # bytes to all three codecs.  Until now --codec was accepted and silently
+    # ignored whenever a profile was used, which is worse than refusing it.
+    k = override or profile.codec
+    packed = compress(minify(tup).encode(), k, profile.dictionary(version))
     suffix = f".{version}" if version > 1 else ""
-    return f"HZ1:R{profile.codec}{profile.id}{suffix}:{base45_encode(packed)}"
+    return f"HZ1:R{k}{profile.id}{suffix}:{base45_encode(packed)}"
 
 
 # ------------------------------------------------------- the password store
@@ -1235,12 +1302,24 @@ def main(argv=None):
     sub.add_parser("profiles", help="list the locally installed profiles")
 
     # ------------------------------------------------------- the whole way
+    class _CodecGiven(argparse.Action):
+        """argparse cannot tell its own default from a letter the user typed,
+        and here the difference decides a format question: a profile names its
+        codec, so --codec means OVERRIDE only when it was actually passed."""
+
+        def __call__(self, parser_, ns, values, option_string=None):
+            setattr(ns, self.dest, values)
+            setattr(ns, "codec_given", True)
+
     e = sub.add_parser("encode", help="a document on stdin to a payload")
     profile_flags(e)
     e.add_argument("--packed", action="store_true",
                    help="self-contained: no profile, no dictionary")
-    e.add_argument("--codec", default="B", choices=["B", "Z"],
-                   help="B = brotli (default), Z = zstd")
+    e.add_argument("--codec", default="B", choices=["B", "Z", "D"],
+                   action=_CodecGiven,
+                   help="B = brotli (default), Z = zstd, D = DaVinci.  With a "
+                        "profile this OVERRIDES the letter the profile names; "
+                        "D needs the davinci binary at both ends")
     e.add_argument("--suite", choices=["F", "L", "K", "P", "S"],
                    help="encrypt: F fetch-free (local, no server); "
                         "L/K/P/S need the server to mint a key record. "
@@ -1269,21 +1348,21 @@ def main(argv=None):
     # ------------------------------------------------------- single stages
     c = sub.add_parser("compress", help="stage: document on stdin to compressed bytes")
     profile_flags(c)
-    c.add_argument("--codec", default="B", choices=["B", "Z"])
+    c.add_argument("--codec", default="B", choices=["B", "Z", "D"])
 
     x = sub.add_parser("decompress", help="stage: compressed bytes to the document")
     profile_flags(x)
-    x.add_argument("--codec", default="B", choices=["B", "Z"])
+    x.add_argument("--codec", default="B", choices=["B", "Z", "D"])
 
     en = sub.add_parser("encrypt", help="stage: bytes on stdin to ciphertext")
     profile_flags(en, offline=False)
-    en.add_argument("--codec", default="B", choices=["B", "Z"])
+    en.add_argument("--codec", default="B", choices=["B", "Z", "D"])
     en.add_argument("--salt", help="6 characters; generated and reported if omitted")
     en.add_argument("--code", help="the password; '-' reads it from stdin")
 
     de = sub.add_parser("decrypt", help="stage: ciphertext on stdin to bytes")
     profile_flags(de, offline=False)
-    de.add_argument("--codec", default="B", choices=["B", "Z"])
+    de.add_argument("--codec", default="B", choices=["B", "Z", "D"])
     de.add_argument("--salt", required=True, help="the 6 characters from the header")
     de.add_argument("--code", help="the password; '-' reads it from stdin")
 
@@ -1465,8 +1544,18 @@ def _run(a, ap):
         raise ValueError("encode needs --id, --config or --packed")
     doc = _read_document()
 
+    # The encrypted suites bind the codec letter into the key-derivation
+    # tweak, built in three places that do not see this override.  A mismatch
+    # there does not fail as an error - it decrypts to garbage and reads as a
+    # mistyped password - so the override is refused rather than risked.
+    override = a.codec if getattr(a, "codec_given", False) else None
+    if override and a.suite is not None:
+        raise ValueError(
+            "--codec cannot be overridden for an encrypted code: the codec "
+            "letter is part of the key-derivation tweak.  Set the codec in "
+            "the profile instead.")
     if a.suite is None:
-        payload = encode(doc, prof, a.codec)
+        payload = encode(doc, prof, a.codec, override)
     elif a.suite == "F":
         code = resolve_code(a.code, prof.id if prof else None)
         if not code:

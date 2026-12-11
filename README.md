@@ -77,8 +77,10 @@ can lock it for fifteen minutes. Passwords the tools generate are 16
 characters (79 bits), which is what the other suites rely on.
 
 `<K>` is the codec: `B` = brotli -q 11 (default; measured 5–9 % smaller than
-zstd -19 on JSON), `Z` = zstd -19. The web tool's **Analyze** step measures every
-option — payload actually built, QR encoder actually asked — and recommends one.
+zstd -19 on JSON), `Z` = zstd -19, `D` = DaVinci — smaller again, and CLI-only
+for now; see [Codec D](#codec-d-davinci) below. The web tool's **Analyze** step
+measures every option — payload actually built, QR encoder actually asked — and
+recommends one.
 
 ### Choosing a profile: automatic, or locked
 
@@ -114,6 +116,94 @@ mutates a dictionary:
   absent means version 1), so a code printed today decodes forever.
 - The schema is **frozen** on extension — new samples must round-trip through
   it, or the extension is refused.
+
+## Codec D: DaVinci
+
+A QR payload is 300–3000 bytes, and that is the worst possible size for a
+dictionary — which is exactly why it is the best size for this one.
+
+brotli's `-D` is an LZ prefix: it offers back-reference **sources** and
+nothing else. [DaVinci](https://github.com/hugowikstrom/davinci) is a
+context-mixing codec, and its dictionary runs the whole model over the
+dictionary bytes without coding them, so every context table, both match
+indices, the word model and all five mixers start warm. A context-mixing
+codec pays its entire cost at the start of a stream; on a payload this short
+that is nearly the whole bill, so warming it is worth more here than anywhere
+else.
+
+Measured against brotli -q 11 **with the dictionary brotli itself picked**,
+chosen by measuring all 82 catalogue profiles per document — the incumbent's
+own best case, not a handicapped one. Both codecs are also measured with no
+dictionary at all, and that column is the point:
+
+| set | docs | brotli | DaVinci | | brotli + dict | DaVinci + dict | |
+|---|---|---|---|---|---|---|---|
+| `testdata/catalogue` | 11 | 6 367 B | 6 574 B | +3.3 % | 6 069 B | 5 321 B | **−12.3 %** |
+| `testdata/holdout` | 15 | 7 392 B | 7 853 B | +6.2 % | 6 814 B | 5 958 B | **−12.6 %** |
+| `testdata/wild` | 3 | 30 358 B | 26 042 B | −14.2 % | 30 284 B | 25 975 B | **−14.2 %** |
+
+**Read the two halves against each other.** On short documents DaVinci cold
+is *worse* than brotli — a context-mixing model has learned nothing yet at
+700 bytes, and that is exactly the weakness the architecture is known for. It
+does not win here by being the better codec. It wins because the dictionary is
+worth **−21.8 %** to it and only **−6.4 %** to brotli, three and a half times
+as much, which is the measurable difference between warming a model and
+offering an LZ prefix. Take the dictionary away and the result reverses.
+
+DaVinci is smaller on 23 of the 26 short documents. But bytes are a proxy; a
+symbol is one of forty fixed sizes. Asking qrencode for the real version:
+**19 of 26 land on a strictly smaller QR version**, several by two or three — `product-specs-de` goes from
+version 12 to 9, `telemetry-weather-sv` from 25 to 21.
+
+**Two documents get bigger**, and the reason is worth stating because it says
+where this codec does not belong. `contract-nda-en` goes 21 → 23 and
+`shipping-customs-en` 10 → 11. Both have dictionaries holding text that is
+nearly a duplicate of the document, which an LZ match copies for almost
+nothing, while a context-mixing coder must still pay per bit however certain
+it is. Letting DaVinci pick its own dictionary from all 82 does not fix
+either one — it gains 0.9 pp overall — so it is not a selection problem. It
+is the shape of the data. Measure both and keep the smaller, which is what
+Analyze already does.
+
+Three further things that were measured rather than assumed:
+
+- **The level does nothing at this size.** Levels 1 through 9 give
+  byte-identical output, because DaVinci's tables are capped by the input and
+  level 1 already allocates more than a QR payload can fill. So the letter
+  pins the model set and never has to pin a level too.
+- **DaVinci wants the same dictionary brotli does**, in 11 of 15 held-out
+  documents. The existing selection machinery carries over unchanged.
+- **The cost is the dictionary, not the payload.** ~130 ms to pack and the
+  same to unpack, of which the payload is about 5 ms; the rest is priming on
+  a 32 kB dictionary. That is affordable per code — the scrypt step already
+  costs 150–400 ms on a phone — but it is *not* affordable inside automatic
+  profile selection, which measures a shortlist. Score the shortlist with
+  brotli and pack the winner with D.
+
+### Why it is CLI-only
+
+The letter `D` pins **model set 2**, not merely "DaVinci". A context-mixing
+stream is decodable only by the exact model stack that produced it, and that
+stack is still being improved — so a new model set gets a new letter and
+leaves every printed `D` alone. `python/hzqr.py` asks the binary
+(`davinci modelset`) and refuses a mismatch instead of producing a payload
+nothing can read back. This is the same discipline the dictionaries are
+already under, and for the same reason: a printed code must decode forever.
+
+It is deliberately **not** reachable from the web tool, the server or any
+catalogue profile, because the browser and PWA decoders are JavaScript and
+there is no DaVinci build for them yet. Until there is, a `D` code is
+readable only where the binary is — so do not print production codes with it.
+Encode it with `--codec D` and set `HZQR_DAVINCI` to the binary, or put it on
+`PATH`:
+
+```sh
+hzqr encode --id <ID> --codec D < doc.json
+```
+
+The encrypted suites refuse the override: the codec letter is part of the
+key-derivation tweak, and a mismatch there does not raise — it decrypts to
+garbage and reads as a mistyped password.
 
 ## The C++ CLI
 

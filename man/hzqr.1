@@ -10,7 +10,7 @@ hzqr \- pack a document into a single QR code, encrypt it, and unpack it again
 .IR FILE \ |
 .BR \-\-packed ]
 .RB [ \-\-codec
-.IR B | Z ]
+.IR B | Z | D ]
 .RB [ \-\-suite
 .IR F | L | K | P ]
 .RB [ \-\-code
@@ -38,7 +38,7 @@ hzqr \- pack a document into a single QR code, encrypt it, and unpack it again
 .RB [ \-\-id
 .IR ID ]
 .RB [ \-\-codec
-.IR B | Z ]
+.IR B | Z | D ]
 .br
 .B hzqr
 .IR encrypt | decrypt
@@ -251,13 +251,35 @@ Use a profile configuration file, as written by
 Self\-contained: compress with no dictionary and no profile. The payload is
 larger but decodes anywhere.
 .TP
-.BI \-\-codec " B|Z"
+.BI \-\-codec " B|Z|D"
 .B B
-for brotli, the default, or
+for brotli, the default,
 .B Z
-for zstd. Brotli measures 1.0 % better than zlib and 6.9 % better than zstd on
-the catalogue's corpus \(em far less than folklore suggests, so zstd is a
+for zstd, or
+.B D
+for DaVinci. Brotli measures 1.0 % better than zlib and 6.9 % better than zstd
+on the catalogue's corpus \(em far less than folklore suggests, so zstd is a
 reasonable choice where its decoder is already present.
+.IP
+.B D
+is 12\(en14 % smaller than brotli against the same dictionary, and puts 19 of
+26 test documents on a strictly smaller QR version, because its dictionary
+warms a whole context\-mixing model rather than offering LZ sources. It needs
+the
+.B davinci
+binary on
+.B PATH
+or in
+.BR HZQR_DAVINCI ,
+at both ends: the browser and PWA decoders cannot read it, so do not print
+production codes with it yet. The letter pins model set 2 and a mismatched
+build is refused rather than packed.
+.IP
+With a profile,
+.B \-\-codec
+overrides the letter the profile names \(em the payload header is what a
+decoder reads. It is refused for the encrypted suites, where the letter is
+part of the key\-derivation tweak.
 .TP
 .BI \-\-code " PASSWORD"
 The password.
