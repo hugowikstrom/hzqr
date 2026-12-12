@@ -10,3 +10,6 @@ android/app/src/main/assets/catalog.dat
 # Python bytecode — never useful in the repo.
 __pycache__/
 *.pyc
+
+# E26: where the corpus files live on the machine that built it.
+research/E26-smart-pack/corpus.local.json
