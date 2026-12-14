@@ -12,6 +12,21 @@ const ctx = kanvas.getContext("2d", { willReadFrequently: true });
 let stream = null;
 let aktiv = false;
 let detektor = null;
+
+// A QR code in byte mode (codecs/FORMAT.md) is bytes, not text: its first
+// byte is 0x80 or above, which no hZqr text payload starts with. It travels
+// through this file as BIN + base64 and is sent to the server as `binary`.
+const BIN = "\u0000hzqr-bin:";
+let binarSedd = false;
+function nyttolast(kod) {
+  const b = kod.binaryData;
+  if (!b || !b.length || b[0] < 0x80) return kod.data;
+  let s = "";
+  for (const x of b) s += String.fromCharCode(x);
+  return BIN + btoa(s);
+}
+// What a string looks like when a detector decoded such bytes as text.
+const arOmkodad = (s) => !s || s.includes("\uFFFD") || s.charCodeAt(0) >= 0x80;
 if ("BarcodeDetector" in window) {
   try { detektor = new BarcodeDetector({ formats: ["qr_code"] }); } catch { detektor = null; }
 }
@@ -173,7 +188,11 @@ async function lasEnRuta() {
   // so it always gets the untouched frame first.
   if (detektor) {
     const koder = await detektor.detect(video);
-    if (koder.length) { senastVariant = "native"; return koder[0].rawValue; }
+    // The native detector hands over a string. A byte-mode symbol has been
+    // re-encoded by then and cannot be recovered, so such a hit is left to
+    // jsQR below, which keeps the bytes.
+    if (koder.length && !arOmkodad(koder[0].rawValue)) { senastVariant = "native"; return koder[0].rawValue; }
+    if (koder.length) binarSedd = true;
   }
 
   const { luma, width, height } = fangaRuta();
@@ -189,14 +208,14 @@ async function lasEnRuta() {
   // With a native detector present, jsQR is only here to rescue the frames it
   // could not read — so skip the plain variant, which it has already seen.
   const namn = VARIANTER[varianten++ % VARIANTER.length];
-  if (detektor && namn === "plain") return null;
+  if (detektor && namn === "plain" && !binarSedd) return null;
 
   const bearbetad = berakna(namn, luma, width, height);
   if (!bearbetad) return null;
   const kod = jsQR(hzImg.fromLuma(bearbetad, width, height).data, width, height,
                    { inversionAttempts: "attemptBoth" });
   senastVariant = namn;
-  return kod ? kod.data : null;
+  return kod ? nyttolast(kod) : null;
 }
 
 // ------------------------------------------------------------- photo fallback
@@ -234,8 +253,8 @@ $("fil-in").addEventListener("change", async () => {
                          kanvas.width, kanvas.height, { inversionAttempts: "attemptBoth" });
         if (kod) {
           logga("scan-hit", { ...bild, variant: `${v}@${mal}`, attempts: n, ms: Date.now() - t0,
-                              chars: kod.data.length, prefix: huvud(kod.data) });
-          traff(kod.data); return;
+                              chars: kod.data.length, prefix: huvud(nyttolast(kod)) });
+          traff(nyttolast(kod)); return;
         }
       }
     }
@@ -266,7 +285,8 @@ async function traff(text, code = null) {
     const svar = await fetch("/api/decode", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ payload: text, code }),
+      body: JSON.stringify(text.startsWith(BIN) ? { binary: text.slice(BIN.length), code }
+                                                : { payload: text, code }),
     });
     r = await svar.json();
     if (!svar.ok) {
@@ -293,7 +313,7 @@ async function traff(text, code = null) {
   $("kod-ruta").hidden = true;
   $("traff-typ").textContent =
     `✓ ${t("type." + r.type) !== "type." + r.type ? t("type." + r.type) : r.type}` +
-    (r.codec ? ` (${r.codec === "B" ? "brotli" : "zstd"})` : "") +
+    (r.codec ? ` (${{ B: "brotli", Z: "zstd", D: "DaVinci", A: "Aurgus" }[r.codec] ?? r.codec})` : "") +
     (r.profileName ? ` — ${t("dec.profileWord")} ${r.profileName} (${r.profile})` : "") +
     (r.dictVersion ? `, ${t("dec.dictionary")} v${r.dictVersion}` : "") +
     (r.legacyFormat ? ` — ${t("dec.legacy")}` : "") +

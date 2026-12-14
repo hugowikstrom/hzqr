@@ -4,11 +4,14 @@
 A third implementation of the format alongside the Node server and the C++
 CLI. Same payload grammar, same schema engine, same Base45:
 
-    HZ1:P<K>:<Base45>            packed, self-contained (K: B=brotli, Z=zstd)
+    HZ1:P<K>:<Base45>            packed, self-contained (K: B=brotli, Z=zstd,
+                                 D=DaVinci, A=Aurgus)
     HZ1:R<K><ID>[.<V>]:<Base45>  profile payload; <V> is the dictionary version
     HZ1:E<KEYID>:<Base45>        encrypted; the key id replaces the codec and
                                  the profile id, which move into the key record
     <bare Base45>                legacy: packed zstd
+    <byte >= 0x80>...            the binary frame of a packed form, for a QR
+                                 code in byte mode (codecs/FORMAT.md)
     ...#<base64url>              legacy fragment
 
 Dependencies, in order of preference:
@@ -25,7 +28,7 @@ anywhere `brotli` is on PATH. The catalogue uses brotli.
     hzqr.py decode --payload "HZ1:E…" --code <PASSWORD> [--base URL]
     hzqr.py encode --id <ID> < data.json          (from the local catalogue)
     hzqr.py encode --config profile-<ID>.json < data.json
-    hzqr.py encode --packed [--codec B|Z] < data.json
+    hzqr.py encode --packed [--codec B|Z|D|A] [--binary] < data.json
 
 Install the catalogue once with `bundle` (the 81 measured profiles, about
 0.6 MB in one request) and every
@@ -179,17 +182,68 @@ def _brotli_cli(args: list[str], data: bytes) -> bytes:
 DV_CODEC = {"D": 2}
 _DV_EXE = None
 
+# `A` is Aurgus, under the same rule: the letter means model set 1, which is
+# the model AND the prior compiled into it.  Aurgus takes no dictionary - the
+# prior is its dictionary, and it is the same for every document - so `A` is
+# valid in the packed forms only, never with a profile.
+AU_CODEC = {"A": 1}
+AU_MAX = 8192
+_AU_EXE = None
+
+
+def _built(name: str) -> str | None:
+    """codecs/<name>/<name> in this tree, if `make -C codecs` has been run."""
+    f = Path(__file__).resolve().parent.parent / "codecs" / name / name
+    return str(f) if f.is_file() and os.access(f, os.X_OK) else None
+
+
+def _aurgus() -> str:
+    global _AU_EXE
+    if _AU_EXE:
+        return _AU_EXE
+    exe = (os.environ.get("HZQR_AURGUS") or _built("aurgus")
+           or shutil.which("aurgus"))
+    if not exe:
+        raise RuntimeError(
+            "codec A needs the `aurgus` program: run `make -C codecs` in "
+            "the hZqr tree, or put it on PATH or in HZQR_AURGUS")
+    p = subprocess.run([exe, "modelset"], capture_output=True)
+    got = p.stdout.decode().strip()
+    if p.returncode != 0 or got != str(AU_CODEC["A"]):
+        raise RuntimeError(
+            f"this aurgus build is model set {got or '?'}, but codec letter A "
+            f"means model set {AU_CODEC['A']}.  A stream it produced could "
+            f"not be read back by any other decoder, so it is refused.")
+    _AU_EXE = exe
+    return exe
+
+
+def _aurgus_run(verb: str, data: bytes) -> bytes:
+    p = subprocess.run([_aurgus(), verb], input=data, capture_output=True)
+    if p.returncode != 0:
+        raise ValueError(f"aurgus failed: {p.stderr.decode()[:200]}")
+    return p.stdout
+
+
+def _no_dictionary(dictionary):
+    if dictionary:
+        raise ValueError(
+            "codec A (Aurgus) takes no dictionary: its prior is built in, and "
+            "a profile's schema and dictionary are what it replaces.  Use it "
+            "with --packed, or pick B, Z or D for a profile.")
+
 
 def _davinci() -> str:
     """The davinci binary, checked against the model set its letter pins."""
     global _DV_EXE
     if _DV_EXE:
         return _DV_EXE
-    exe = os.environ.get("HZQR_DAVINCI") or shutil.which("davinci")
+    exe = (os.environ.get("HZQR_DAVINCI") or _built("davinci")
+           or shutil.which("davinci"))
     if not exe:
         raise RuntimeError(
-            "codec D needs the `davinci` binary on PATH or in HZQR_DAVINCI "
-            "(https://github.com/hugowikstrom/davinci)")
+            "codec D needs the `davinci` program: run `make -C codecs` in "
+            "the hZqr tree, or put it on PATH or in HZQR_DAVINCI")
     p = subprocess.run([exe, "modelset"], capture_output=True)
     if p.returncode != 0:
         raise RuntimeError("this davinci build is too old for codec D: "
@@ -222,6 +276,13 @@ def _davinci_run(verb: str, data: bytes, dictionary: bytes | None,
 
 
 def compress(data: bytes, codec: str = "B", dictionary: bytes | None = None) -> bytes:
+    if codec in AU_CODEC:
+        _no_dictionary(dictionary)
+        if not 1 <= len(data) <= AU_MAX:
+            raise ValueError(
+                f"codec A (Aurgus) codes 1 to {AU_MAX} bytes and this is "
+                f"{len(data)}.  Pick B, Z or D for it.")
+        return _aurgus_run("c", data)
     if codec in DV_CODEC:
         return _davinci_run("raw", data, dictionary)
     if codec == "Z":
@@ -248,6 +309,9 @@ def compress(data: bytes, codec: str = "B", dictionary: bytes | None = None) -> 
 
 
 def decompress(data: bytes, codec: str = "B", dictionary: bytes | None = None) -> bytes:
+    if codec in AU_CODEC:
+        _no_dictionary(dictionary)
+        return _aurgus_run("d", data)
     if codec in DV_CODEC:
         return _davinci_run("unraw", data, dictionary)
     if codec == "Z":
@@ -564,8 +628,8 @@ def _bare_candidate(s: str):
 # the salt, without one there is none, so neither can match the other.
 _HZ1_F_PROF = re.compile(
     r"^HZ1:F([BZD])([A-Z2-9]{6})\.(?:([0-9]+)\.)?([A-Z2-9]{6}):(.+)$", re.S)
-_HZ1_F = re.compile(r"^HZ1:F([BZD])([A-Z2-9]{6}):(.+)$", re.S)
-_HZ1_P = re.compile(r"^HZ1:P([BZD]):(.+)$", re.S)
+_HZ1_F = re.compile(r"^HZ1:F([BZDA])([A-Z2-9]{6}):(.+)$", re.S)
+_HZ1_P = re.compile(r"^HZ1:P([BZDA]):(.+)$", re.S)
 _HZ1_R = re.compile(r"^HZ1:R([BZD])([A-Z2-9]{6})(?:\.(\d+))?:(.+)$", re.S)
 _ZSTD_MAGIC = b"\x28\xb5\x2f\xfd"
 
@@ -594,6 +658,44 @@ def _enc():
         sys.path.insert(0, str(Path(__file__).resolve().parent))
         import encrypt as _e
     return _e
+
+
+# ------------------------------------------------- the check under encryption
+# hZqr-E1 has no tag: a wrong password is rejected because garbage fails to
+# decompress.  That holds for brotli and zstd (about 15 bits, measured).  It
+# does NOT hold for a context mixer: Aurgus and DaVinci turn any bits into
+# likely-looking text, and a wrong password came back as a plausible document
+# 18 times in 180 with A.  So under encryption - and only there - a stream
+# from codec A or D is followed by two bytes: CRC-16/CCITT-FALSE of the bytes
+# the codec was given, high byte first.  Two bytes buy back the 16 bits the
+# codec does not have.  codecs/FORMAT.md is the contract.
+CM_CODECS = "AD"
+
+
+def _crc16(data: bytes) -> int:
+    c = 0xFFFF
+    for b in data:
+        c ^= b << 8
+        for _ in range(8):
+            c = ((c << 1) ^ 0x1021) & 0xFFFF if c & 0x8000 else (c << 1) & 0xFFFF
+    return c
+
+
+def _sealed_stream(stream: bytes, raw: bytes, codec: str) -> bytes:
+    """what goes into the cipher: the stream, plus the check for A and D"""
+    return stream + _crc16(raw).to_bytes(2, "big") if codec in CM_CODECS else stream
+
+
+def _open_stream(plain: bytes, codec: str, dictionary: bytes | None = None) -> bytes:
+    """decompress what came out of the cipher; raises on a failed check"""
+    if codec not in CM_CODECS:
+        return decompress(plain, codec, dictionary)
+    if len(plain) < 3:
+        raise ValueError("too short")
+    raw = decompress(plain[:-2], codec, dictionary)
+    if _crc16(raw) != int.from_bytes(plain[-2:], "big"):
+        raise ValueError("check failed")
+    return raw
 
 
 def _decrypt_free(codec, profile_id, version, salt, body, code, profile):
@@ -627,14 +729,14 @@ def _decrypt_free(codec, profile_id, version, salt, body, code, profile):
         if not profile_id:
             if not plain:
                 raise ValueError("empty")
-            return _content(decompress(plain, codec))
+            return _content(_open_stream(plain, codec))
         if profile is None:
             # A fetch-free code needs no server for its KEY, but it still
             # needs the profile's dictionary. That is not a contradiction:
             # the dictionary is public, cacheable and immutable, exactly like
             # the catalogue, while the key never existed anywhere.
             profile = resolve_profile(profile_id, SERVER_BASE, False)
-        raw = decompress(plain, codec, profile.dictionary(version or 1))
+        raw = _open_stream(plain, codec, profile.dictionary(version or 1))
         packed = json.loads(raw)
         return schema_decode(packed, profile.schema) if profile.schema else packed
     except (_Nameable, FileNotFoundError):
@@ -754,10 +856,10 @@ def _decrypt(key_id: str, body: str, code: str | None, profile, base, offline):
     pid = env.get("profile")
     try:
         if not pid:
-            return _content(decompress(plain, env["codec"]))
+            return _content(_open_stream(plain, env["codec"]))
         if profile is None:
             profile = resolve_profile(pid, base, offline)
-        raw = decompress(plain, env["codec"], profile.dictionary(version or 1))
+        raw = _open_stream(plain, env["codec"], profile.dictionary(version or 1))
         packed = json.loads(raw)
         return schema_decode(packed, profile.schema) if profile.schema else packed
     except (_Nameable, FileNotFoundError):
@@ -905,9 +1007,56 @@ def encode(doc, profile: Profile | None = None, codec: str = "B",
     # bytes to all three codecs.  Until now --codec was accepted and silently
     # ignored whenever a profile was used, which is worse than refusing it.
     k = override or profile.codec
+    _no_dictionary(k in AU_CODEC)
     packed = compress(minify(tup).encode(), k, profile.dictionary(version))
     suffix = f".{version}" if version > 1 else ""
     return f"HZ1:R{k}{profile.id}{suffix}:{base45_encode(packed)}"
+
+
+# --------------------------------------------------------- the binary frame
+#
+# A QR code in byte mode carries the codec's bytes as they are: no Base45, one
+# marker byte.  The frame is an exact re-packaging of a text payload, so every
+# rule (decoding, decryption, limits) stays on the text form and this is the
+# only code that knows the frame exists.  codecs/FORMAT.md is the contract.
+_BIN_P = {"A": 0xA1, "B": 0xB1, "Z": 0xC1, "D": 0xD2}
+_BIN_F = {"A": 0xFA, "B": 0xFB, "Z": 0xFC, "D": 0xFD}
+_BIN_P_REV = {v: k for k, v in _BIN_P.items()}
+_BIN_F_REV = {v: k for k, v in _BIN_F.items()}
+
+
+def payload_to_binary(payload: str) -> bytes:
+    s = re.sub(r"[\r\n\t]+", "", payload)
+    m = _HZ1_P.match(s)
+    if m:
+        return bytes([_BIN_P[m[1]]]) + base45_decode(m[2])
+    m = _HZ1_F.match(s)
+    if m:
+        return bytes([_BIN_F[m[1]]]) + m[2].encode("ascii") + base45_decode(m[3])
+    raise ValueError(
+        "only the packed forms have a binary frame (HZ1:P<K>: and "
+        "HZ1:F<K><SALT>:); a profile or key-record payload stays text")
+
+
+def payload_from_binary(data: bytes) -> str:
+    if not data:
+        raise ValueError("empty payload")
+    k = _BIN_P_REV.get(data[0])
+    if k:
+        if len(data) < 2:
+            raise ValueError("binary frame with no body")
+        return f"HZ1:P{k}:{base45_encode(data[1:])}"
+    k = _BIN_F_REV.get(data[0])
+    if k:
+        salt = data[1:7]
+        if len(data) < 8 or any(chr(c) not in _SALT_ALPHABET for c in salt):
+            raise ValueError("binary frame with a damaged salt")
+        return f"HZ1:F{k}{salt.decode('ascii')}:{base45_encode(data[7:])}"
+    raise ValueError(f"unknown binary frame marker 0x{data[0]:02X}")
+
+
+def is_binary_frame(data: bytes) -> bool:
+    return bool(data) and data[0] >= 0x80
 
 
 # ------------------------------------------------------- the password store
@@ -987,7 +1136,7 @@ def encode_free(doc, code: str, profile: "Profile | None" = None,
 
     if profile is None:
         body = doc if isinstance(doc, str) else minify(doc)
-        plain = compress(body.encode(), codec)
+        plain = _sealed_stream(compress(body.encode(), codec), body.encode(), codec)
         pid, version, head_codec = "", 0, codec
     else:
         if isinstance(doc, str):
@@ -995,8 +1144,9 @@ def encode_free(doc, code: str, profile: "Profile | None" = None,
                              "schema — this input is not JSON; use --packed")
         tup = schema_encode(doc, profile.schema) if profile.schema else doc
         version = profile.config.get("dictVersion", 1)
-        plain = compress(minify(tup).encode(),
-                         profile.codec, profile.dictionary(version))
+        raw = minify(tup).encode()
+        plain = _sealed_stream(compress(raw, profile.codec, profile.dictionary(version)),
+                               raw, profile.codec)
         pid, head_codec = profile.id, profile.codec
 
     if len(plain) < enc.MIN_BYTES:
@@ -1103,8 +1253,20 @@ def read_qr(image: str) -> str:
         raise ValueError(
             f"no QR code found in {image}: "
             + (r.stderr.decode("utf8", "replace").strip() or "nothing decoded"))
+    # A byte-mode symbol is a binary frame, and --raw alone would hand it over
+    # re-encoded as text.  Ask again for the symbol's bytes when the text does
+    # not look like a text payload; no text payload starts above ASCII.
+    try:
+        text = r.stdout.decode("utf8").rstrip("\n")
+    except UnicodeDecodeError:
+        text = ""
+    if not text or ord(text[0]) >= 0x80:
+        b = subprocess.run(["zbarimg", "-q", "--raw", "--oneshot", "-Sbinary", image],
+                           capture_output=True).stdout
+        if is_binary_frame(b):
+            return payload_from_binary(b)
     # zbarimg appends a newline of its own; a payload never ends in one.
-    return r.stdout.decode("utf8").rstrip("\n")
+    return text
 
 
 def describe_payload(payload: str) -> dict:
@@ -1163,7 +1325,8 @@ def describe_payload(payload: str) -> dict:
     return out
 
 
-_CODEC_NAMES = {"B": "brotli", "Z": "zstd"}
+_CODEC_NAMES = {"B": "brotli", "Z": "zstd", "D": "DaVinci (model set 2)",
+                "A": "Aurgus (model set 1)"}
 
 
 def inspect_payload(payload: str) -> list[str]:
@@ -1315,11 +1478,14 @@ def main(argv=None):
     profile_flags(e)
     e.add_argument("--packed", action="store_true",
                    help="self-contained: no profile, no dictionary")
-    e.add_argument("--codec", default="B", choices=["B", "Z", "D"],
+    e.add_argument("--codec", default="B", choices=["B", "Z", "D", "A"],
                    action=_CodecGiven,
                    help="B = brotli (default), Z = zstd, D = DaVinci.  With a "
                         "profile this OVERRIDES the letter the profile names; "
                         "D needs the davinci binary at both ends")
+    e.add_argument("--binary", action="store_true",
+                   help="write the binary frame (for a QR code in byte mode) "
+                        "instead of the text payload; packed forms only")
     e.add_argument("--suite", choices=["F", "L", "K", "P", "S"],
                    help="encrypt: F fetch-free (local, no server); "
                         "L/K/P/S need the server to mint a key record. "
@@ -1334,6 +1500,8 @@ def main(argv=None):
 
     d = sub.add_parser("decode", help="a payload to the document it carried")
     d.add_argument("--payload", help="the payload; omitted, read from stdin")
+    d.add_argument("--payload-file", metavar="FILE",
+                   help="read the payload, text or binary frame, from FILE")
     d.add_argument("--image", metavar="FILE",
                    help="read the payload out of a QR image instead")
     profile_flags(d)
@@ -1348,21 +1516,21 @@ def main(argv=None):
     # ------------------------------------------------------- single stages
     c = sub.add_parser("compress", help="stage: document on stdin to compressed bytes")
     profile_flags(c)
-    c.add_argument("--codec", default="B", choices=["B", "Z", "D"])
+    c.add_argument("--codec", default="B", choices=["B", "Z", "D", "A"])
 
     x = sub.add_parser("decompress", help="stage: compressed bytes to the document")
     profile_flags(x)
-    x.add_argument("--codec", default="B", choices=["B", "Z", "D"])
+    x.add_argument("--codec", default="B", choices=["B", "Z", "D", "A"])
 
     en = sub.add_parser("encrypt", help="stage: bytes on stdin to ciphertext")
     profile_flags(en, offline=False)
-    en.add_argument("--codec", default="B", choices=["B", "Z", "D"])
+    en.add_argument("--codec", default="B", choices=["B", "Z", "D", "A"])
     en.add_argument("--salt", help="6 characters; generated and reported if omitted")
     en.add_argument("--code", help="the password; '-' reads it from stdin")
 
     de = sub.add_parser("decrypt", help="stage: ciphertext on stdin to bytes")
     profile_flags(de, offline=False)
-    de.add_argument("--codec", default="B", choices=["B", "Z", "D"])
+    de.add_argument("--codec", default="B", choices=["B", "Z", "D", "A"])
     de.add_argument("--salt", required=True, help="the 6 characters from the header")
     de.add_argument("--code", help="the password; '-' reads it from stdin")
 
@@ -1525,8 +1693,17 @@ def _run(a, ap):
 
     # --------------------------------------------------- encode and decode
     if a.cmd == "decode":
-        payload = (a.payload if a.payload else
-                   read_qr(a.image) if a.image else sys.stdin.read())
+        if a.payload:
+            payload = a.payload
+        elif a.image:
+            payload = read_qr(a.image)
+        else:
+            # A binary frame is bytes, so stdin is read as bytes and looked at
+            # before anything decodes it as text.
+            raw = (Path(a.payload_file).read_bytes() if a.payload_file
+                   else sys.stdin.buffer.read())
+            payload = (payload_from_binary(raw) if is_binary_frame(raw)
+                       else raw.decode("utf-8"))
         prof = _profile_from(a)
         hint = describe_payload(payload).get("profile")
         code = resolve_code(a.code, hint or (prof.id if prof else None))
@@ -1549,7 +1726,9 @@ def _run(a, ap):
     # there does not fail as an error - it decrypts to garbage and reads as a
     # mistyped password - so the override is refused rather than risked.
     override = a.codec if getattr(a, "codec_given", False) else None
-    if override and a.suite is not None:
+    if prof and a.codec in AU_CODEC and override:
+        _no_dictionary(True)
+    if override and a.suite is not None and prof:
         raise ValueError(
             "--codec cannot be overridden for an encrypted code: the codec "
             "letter is part of the key-derivation tweak.  Set the codec in "
@@ -1580,7 +1759,10 @@ def _run(a, ap):
         if a.save_code:
             save_code(prof.id if prof else None, code)
 
-    print(payload)
+    if getattr(a, "binary", False):
+        _out_bytes(payload_to_binary(payload))
+    else:
+        print(payload)
     if a.qr:
         print(write_qr(payload, a.qr, a.ecc, a.size, a.margin), file=sys.stderr)
     return 0

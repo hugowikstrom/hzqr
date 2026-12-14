@@ -18,12 +18,12 @@ u { text-decoration: none; font-style: italic }
        again
 
 <b>SYNOPSIS</b>
-       <b>hzqr</b> <b>encode</b> [<b>--id</b> <u>ID</u> | <b>--config</b> <u>FILE</u> | <b>--packed</b>] [<b>--codec</b> <u>B</u>|<u>Z</u>]  [<b>--suite</b>
-       <u>F</u>|<u>L</u>|<u>K</u>|<u>P</u>] [<b>--code</b> <u>PASSWORD</u>] [<b>--qr</b> <u>FILE</u>]
+       <b>hzqr</b>  <b>encode</b>  [<b>--id</b>  <u>ID</u> |  <b>--config</b>  <u>FILE</u> |  <b>--packed</b>]  [<b>--codec</b>  <u>B</u>|<u>Z</u>|<u>D</u>]
+       [<b>--suite</b> <u>F</u>|<u>L</u>|<u>K</u>|<u>P</u>] [<b>--code</b> <u>PASSWORD</u>] [<b>--qr</b> <u>FILE</u>]
        <b>hzqr</b>  <b>decode</b>  [<b>--payload</b>  <u>TEXT</u> |  <b>--image</b> <u>FILE</u>] [<b>--code</b> <u>PASSWORD</u>] [<b>--of‐</b>
        <b>fline</b>]
        <b>hzqr</b> <b>inspect</b> [<b>--payload</b> <u>TEXT</u> | <b>--image</b> <u>FILE</u>]
-       <b>hzqr</b> <u>compress</u>|<u>decompress</u> [<b>--id</b> <u>ID</u>] [<b>--codec</b> <u>B</u>|<u>Z</u>]
+       <b>hzqr</b> <u>compress</u>|<u>decompress</u> [<b>--id</b> <u>ID</u>] [<b>--codec</b> <u>B</u>|<u>Z</u>|<u>D</u>]
        <b>hzqr</b> <u>encrypt</u>|<u>decrypt</u> [<b>--id</b> <u>ID</u>] <b>--code</b> <u>PASSWORD</u> [<b>--salt</b> <u>SALT</u>]
        <b>hzqr</b> <b>base45</b> [<b>--decode</b>]
        <b>hzqr</b> <b>qr</b> <b>--out</b> <u>FILE</u> [<b>--payload</b> <u>TEXT</u>] [<b>--ecc</b> <u>L</u>|<u>M</u>|<u>Q</u>|<u>H</u>] [<b>--size</b> <u>N</u>] [<b>--margin</b>
@@ -159,11 +159,43 @@ u { text-decoration: none; font-style: italic }
               Self-contained:  compress  with no dictionary and no profile. The
               payload is larger but decodes anywhere.
 
-       <b>--codec</b> <u>B|Z</u>
-              <b>B</b> for brotli, the default, or <b>Z</b> for zstd. Brotli measures  1.0  %
-              better  than  zlib  and 6.9 % better than zstd on the catalogue&#x27;s
-              corpus — far less than folklore suggests, so zstd is a reasonable
-              choice where its decoder is already present.
+       <b>--binary</b>
+              With <b>--packed</b>: write the binary frame instead of the text payload
+              — one marker byte and the codec&#x27;s bytes, for a QR  code  in  byte
+              mode  (<b>qrencode</b> <b>-8</b>).  It is the same code without Base45, about a
+              third fewer bytes to carry, and  only  a  scanner  that  delivers
+              bytes  can read it.  <b>decode</b> recognises a binary frame on standard
+              input, in <b>--payload-file</b> and in an image.
+
+       <b>--codec</b> <u>B|Z|D|A</u>
+              <b>B</b> for brotli, the default, <b>Z</b> for zstd, or <b>D</b> for  DaVinci.  Brotli
+              measures 1.0 % better than zlib and 6.9 % better than zstd on the
+              catalogue&#x27;s  corpus — far less than folklore suggests, so zstd is
+              a reasonable choice where its decoder is already present.
+
+              <b>D</b> is 12–14 % smaller than brotli against the same dictionary, and
+              puts 19 of 26 test documents on a strictly  smaller  QR  version,
+              because  its dictionary warms a whole context-mixing model rather
+              than offering LZ sources. It needs the <b>davinci</b> binary on <b>PATH</b>  or
+              in <b>HZQR_DAVINCI</b>, or built in the source tree with <b>make</b> <b>-C</b> <b>codecs</b>.
+              The  server,  the  C++  tool  and  the Android app build the same
+              source, so a <b>D</b> code is read wherever one of them is.  The  letter
+              pins  model  set  2 and a mismatched build is refused rather than
+              packed.
+
+              <b>A</b> is Aurgus, model set 1: a  context-mixing  coder  with  half  a
+              megabyte  of  general  prior built in, for documents of 1 to 8192
+              bytes. It takes no dictionary, so it is valid only with  <b>--packed</b>
+              (and  the fetch-free encrypted form of it), never with a profile.
+              It needs the <b>aurgus</b>  program,  found  the  same  way  or  through
+              <b>HZQR_AURGUS</b>.   The first run on a machine primes the model, which
+              takes about twelve seconds and writes a 52 MB  cache  file  under
+              <b>AURGUS_CACHE</b>, <b>XDG_CACHE_HOME</b> or <u>~/.cache/aurgus</u>.
+
+              With  a profile, <b>--codec</b> overrides the letter the profile names —
+              the payload header is what a decoder reads. It is refused for the
+              encrypted suites, where the letter is part of the  key-derivation
+              tweak.
 
        <b>--code</b> <u>PASSWORD</u>
               The password.  <b>-</b> reads it from standard input, which keeps it out
@@ -173,25 +205,25 @@ u { text-decoration: none; font-style: italic }
               Remember the password for this profile after it works.
 
        <b>--ecc</b> <u>L|M|Q|H</u>
-              Error correction: 7, 15, 25 or 30 % recoverable. Higher  means  a
+              Error  correction:  7, 15, 25 or 30 % recoverable. Higher means a
               denser code for the same content.
 
        <b>--size</b> <u>N</u>
-              Pixels  per  module,  default 4. A version 40 code is 177 modules
+              Pixels per module, default 4. A version 40 code  is  177  modules
               across, so at the default it is 708 px — too coarse to scan reli‐
               ably off paper. Raise it for print.
 
        <b>--margin</b> <u>N</u>
-              Quiet zone in modules, default 4. The standard requires  4;  less
+              Quiet  zone  in modules, default 4. The standard requires 4; less
               and some scanners refuse the code.
 
        <b>--base</b> <u>URL</u>
-              The  hzqr  server, for key records and for suites <b>L</b>/<b>K</b>/<b>P</b>.  Not the
+              The hzqr server, for key records and for suites <b>L</b>/<b>K</b>/<b>P</b>.   Not  the
               catalogue — <b>fetch</b> <b>--base</b> means that one.
 
        <b>--offline</b>
-              Never touch the network. A profile that is not  installed  is  an
-              error  rather than a download. A fetch-free encrypted code is un‐
+              Never  touch  the  network. A profile that is not installed is an
+              error rather than a download. A fetch-free encrypted code is  un‐
               affected, because it never needed the network.
 
 <b>EXIT</b> <b>STATUS</b>
@@ -199,7 +231,7 @@ u { text-decoration: none; font-style: italic }
 
        <b>1</b>      Failed. The reason is on standard error, prefixed <b>hzqr:</b>.
 
-       <b>4</b>      Nothing to show — no profiles  installed,  no  stored  passwords,
+       <b>4</b>      Nothing  to  show  —  no profiles installed, no stored passwords,
               nothing to forget.
 
 <b>FILES</b>
@@ -223,7 +255,7 @@ u { text-decoration: none; font-style: italic }
               Base directory for the password store.
 
 <b>EXAMPLES</b>
-       Pack  a FHIR resource and check that it round-trips before printing any‐
+       Pack a FHIR resource and check that it round-trips before printing  any‐
        thing:
 
               p=$(hzqr encode --id 42PPK3 &lt; bundle.json) || exit 1
@@ -233,7 +265,7 @@ u { text-decoration: none; font-style: italic }
               }
               echo &quot;${#p} characters&quot;
 
-       An encrypted prescription that needs no server, printed at a  size  that
+       An  encrypted  prescription that needs no server, printed at a size that
        actually scans off paper:
 
               hzqr codes set --id R5ZTD5 --code -   # typed, not in the history
@@ -251,60 +283,60 @@ u { text-decoration: none; font-style: italic }
               hzqr encode   --id R5ZTD5 &lt; doc.json | wc -c
 
 <b>CAVEATS</b>
-       <b>A</b>  <b>dictionary</b> <b>is</b> <b>not</b> <b>a</b> <b>secret</b> <b>and</b> <b>packing</b> <b>is</b> <b>not</b> <b>encryption.</b>  Anyone who
-       scans a packed code and runs a decoder reads it in full, and  a  profile
-       code  needs  only  the profile, which is published. Self-contained means
-       the content never leaves the code; it does not mean the content is  pri‐
+       <b>A</b> <b>dictionary</b> <b>is</b> <b>not</b> <b>a</b> <b>secret</b> <b>and</b> <b>packing</b> <b>is</b> <b>not</b> <b>encryption.</b>  Anyone  who
+       scans  a  packed code and runs a decoder reads it in full, and a profile
+       code needs only the profile, which is  published.  Self-contained  means
+       the  content never leaves the code; it does not mean the content is pri‐
        vate.  Encryption is a separate choice, made per code.
 
-       <b>An</b>  <b>encrypted</b> <b>code</b> <b>may</b> <b>arrive</b> <b>without</b> <b>its</b> <b>label.</b>  The server keeps <u>HZ1:E</u>
+       <b>An</b> <b>encrypted</b> <b>code</b> <b>may</b> <b>arrive</b> <b>without</b> <b>its</b> <b>label.</b>  The server keeps  <u>HZ1:E</u>
        in front of a key-record code unless those six characters push it into a
-       larger QR version; then it prints the bare key id followed by the  body.
+       larger  QR version; then it prints the bare key id followed by the body.
        <b>decode</b> reads both. Because nothing in a bare code says what it is, it is
-       tried  last, after every interpretation that needs no network, and <b>--of‐</b>
+       tried last, after every interpretation that needs no network, and  <b>--of‐</b>
        <b>fline</b> refuses it by saying what the string might be.
 
        <b>An</b> <b>encrypted</b> <b>code</b> <b>is</b> <b>only</b> <b>as</b> <b>private</b> <b>as</b> <b>its</b> <b>password.</b>  For an <u>HZ1:E</u> code
-       the key record is public, because every decoder has to  resolve  it,  so
-       the  server  key  and  the  one-time matrix do not keep the content from
-       someone who scanned the code and has a network. The password  does,  and
-       the  server never sees it. An <u>HZ1:F</u> code stores nothing anywhere, so the
+       the  key  record  is public, because every decoder has to resolve it, so
+       the server key and the one-time matrix do  not  keep  the  content  from
+       someone  who  scanned the code and has a network. The password does, and
+       the server never sees it. An <u>HZ1:F</u> code stores nothing anywhere, so  the
        password is not merely the main secret but the only one. There is no re‐
-       covery either way: a printed code whose password is lost is a  piece  of
+       covery  either  way: a printed code whose password is lost is a piece of
        paper.
 
-       <b>A</b>  <b>wrong</b>  <b>password</b>  <b>and</b>  <b>a</b>  <b>damaged</b> <b>code</b> <b>fail</b> <b>identically.</b>  Telling them
+       <b>A</b> <b>wrong</b> <b>password</b> <b>and</b> <b>a</b> <b>damaged</b>  <b>code</b>  <b>fail</b>  <b>identically.</b>   Telling  them
        apart needs an authentication tag, and a tag costs bytes. What rejects a
        wrong password is the document&#x27;s own redundancy.
 
-       <b>A</b> <b>very</b> <b>small</b> <b>payload</b> <b>cannot</b> <b>be</b> <b>encrypted</b> <b>at</b> <b>all.</b>  hZqr-E1  refuses  any‐
+       <b>A</b>  <b>very</b>  <b>small</b> <b>payload</b> <b>cannot</b> <b>be</b> <b>encrypted</b> <b>at</b> <b>all.</b>  hZqr-E1 refuses any‐
        thing under 16 bytes, and a profile whose dictionary fits a document ex‐
-       ceptionally  well  can  compress  it below that. Padding up to the floor
+       ceptionally well can compress it below that. Padding  up  to  the  floor
        would need a length field, and a length field is growth.
 
-       <b>High-entropy</b> <b>data</b> <b>cannot</b> <b>be</b>  <b>helped.</b>   Random  identifiers,  hashes  and
-       UUIDs  have  no  redundancy  to find. A 26 kB file of random identifiers
-       still needs a 14000-character payload, 3.3 times  what  the  largest  QR
+       <b>High-entropy</b>  <b>data</b>  <b>cannot</b>  <b>be</b>  <b>helped.</b>   Random identifiers, hashes and
+       UUIDs have no redundancy to find. A 26 kB  file  of  random  identifiers
+       still  needs  a  14000-character  payload, 3.3 times what the largest QR
        code holds.
 
-       <b>Prose</b>  <b>gains</b>  <b>little.</b>  Markdown gains about 12 %, plain text essentially
-       nothing. Structure is what pays, and a document of  mostly  unique  sen‐
+       <b>Prose</b> <b>gains</b> <b>little.</b>  Markdown gains about 12 %, plain  text  essentially
+       nothing.  Structure  is  what pays, and a document of mostly unique sen‐
        tences has none to share.
 
-       <b>Without</b>  <b>a</b> <b>dictionary,</b> <b>this</b> <b>tool</b> <b>and</b> <b>the</b> <b>server</b> <b>produce</b> <b>different</b> <b>bytes.</b>
-       Both are valid and each reads the other&#x27;s codes; Node&#x27;s built-in  brotli
+       <b>Without</b> <b>a</b> <b>dictionary,</b> <b>this</b> <b>tool</b> <b>and</b> <b>the</b> <b>server</b> <b>produce</b> <b>different</b>  <b>bytes.</b>
+       Both  are valid and each reads the other&#x27;s codes; Node&#x27;s built-in brotli
        and Python&#x27;s simply encode the same input differently. With a dictionary
        both call the same <b>brotli</b>(1) binary and the payloads are identical.
 
 <b>SEE</b> <b>ALSO</b>
        <a href="/man-hzqr-invite.html"><b>hzqr-invite</b>(1)</a>, <a href="/man-hzqr-keys.html"><b>hzqr-keys</b>(1)</a>, <b>qrencode</b>(1), <b>zbarimg</b>(1), <b>brotli</b>(1)
 
-       <a href="/man-hzqr-cli.html"><b>hzqr-cli</b>(1)</a>  is a faster build with no Python dependency. It reads every
-       encrypted form and writes the fetch-free one, taking the  password  from
-       <b>--code</b>,  from  <b>HZQR_CODE</b>  or  from  the same per-profile store this tool
+       <a href="/man-hzqr-cli.html"><b>hzqr-cli</b>(1)</a> is a faster build with no Python dependency. It reads  every
+       encrypted  form  and writes the fetch-free one, taking the password from
+       <b>--code</b>, from <b>HZQR_CODE</b> or from the  same  per-profile  store  this  tool
        keeps.
 
-       The measurements behind every figure quoted here, each  with  a  section
+       The  measurements  behind  every figure quoted here, each with a section
        stating what it does <u>not</u> show, are under <u>research/</u> in the project repos‐
        itory.
 

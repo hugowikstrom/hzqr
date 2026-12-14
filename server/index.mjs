@@ -47,7 +47,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { base45Encode, base45Decode, looksLikeBase45 } from "./base45.mjs";
-import { compress, decompress, CODECS } from "./codec.mjs";
+import { compress, decompress, CODECS, PACKED_CODECS, CODEC_NAMES, haveCodec,
+         payloadToBinary, payloadFromBinary, sealedStream, openStream } from "./codec.mjs";
 import { measureData, measureText, measureOptions } from "./analysis.mjs";
 import { createInvite, redeemInvite, readInvite, hasAccess, grantCookie, inviteOnly,
          alwaysOpen, listInvites, hasGatePassword, redeemPassword, isAdmin } from "./invite.mjs";
@@ -203,7 +204,9 @@ function findExample(name) {
 // -------------------------------------------------------------- qrencode
 function runQrencode(payload, argv) {
   return new Promise((los) => {
-    const p = spawn("qrencode", [...argv, "-o", "-"], { stdio: ["pipe", "pipe", "pipe"] });
+    // A Buffer is a binary frame: -8 puts it in byte mode exactly as given.
+    const bin = Buffer.isBuffer(payload) ? ["-8"] : [];
+    const p = spawn("qrencode", [...bin, ...argv, "-o", "-"], { stdio: ["pipe", "pipe", "pipe"] });
     const bitar = [];
     p.stdout.on("data", (d) => bitar.push(d));
     p.on("close", (kod) => los(kod === 0 ? Buffer.concat(bitar) : null));
@@ -488,7 +491,8 @@ async function buildPayload({ type, obj, text, codec, profilId, mode, encrypt = 
           "A link fragment carries the payload in a URL, and there is no " +
           "encrypted fragment form. Use the plain payload with encryption, " +
           "or the fragment without it.");
-        return await sealPayload(compressed, { profile: null, codec }, encrypt);
+        return await sealPayload(sealedStream(compressed, Buffer.from(source, "utf8"), codec),
+                                 { profile: null, codec }, encrypt);
       }
       if (mode === "link")
         return { payload: FRAGMENT_BASE + codec + compressed.toString("base64url"), packedBytes: compressed.length };
@@ -509,7 +513,7 @@ async function buildPayload({ type, obj, text, codec, profilId, mode, encrypt = 
       const krav = demandedEncryption(id, meta, encrypt);
       if (krav)
         return await sealPayload(
-          compressed,
+          sealedStream(compressed, buf, meta.codec),
           { profile: id, codec: meta.codec, dictVersion: meta.dictVersion },
           krav);
       // The dictionary version goes in as .{V} — but only when V > 1, so that
@@ -555,12 +559,14 @@ async function decodeInner(compressed, env, { strict = false } = {}) {
   if (env.profile) {
     const { meta, jsCode } = readProfile(env.profile);
     const dictPath = dictionaryPathForVersion(env.profile, env.dictVersion || 1);
-    const buf = await decompress(compressed, env.codec, dictPath);
+    const buf = strict ? await openStream(compressed, env.codec, dictPath)
+                       : await decompress(compressed, env.codec, dictPath);
     return { profile: env.profile, profileName: meta.name,
              dictVersion: env.dictVersion || 1,
              json: await untransform(buf, meta, jsCode) };
   }
-  const buf = await decompress(compressed, env.codec);
+  const buf = strict ? await openStream(compressed, env.codec)
+                     : await decompress(compressed, env.codec);
   if (strict) requirePlausible(buf);
   return asContent(buf);
 }
@@ -702,7 +708,7 @@ async function parsePayload(ratt, { code = null } = {}) {
   if (s.startsWith("HZ1:")) {
     const rest = s.slice(4);
     let m;
-    if ((m = rest.match(/^P([BZ]):(.+)$/s))) {
+    if ((m = rest.match(/^P([BZDA]):(.+)$/s))) {
       const buf = await decompress(base45Decode(m[2]), m[1]);
       return { type: "packed", codec: m[1], ...asContent(buf) };
     }
@@ -711,11 +717,11 @@ async function parsePayload(ratt, { code = null } = {}) {
     // Two disjoint fetch-free forms: with a profile there is always a dot
     // before the salt, without one there is none, so neither can match the
     // other. Try the longer first.
-    if ((m = rest.match(/^F([BZ])([A-Z2-9]{6})\.(?:([0-9]+)\.)?([A-Z2-9]{6}):(.+)$/s)))
+    if ((m = rest.match(/^F([BZD])([A-Z2-9]{6})\.(?:([0-9]+)\.)?([A-Z2-9]{6}):(.+)$/s)))
       return await decryptFree(m[1], m[2], m[3] ? Number(m[3]) : 1, m[4], m[5], code);
-    if ((m = rest.match(/^F([BZ])([A-Z2-9]{6}):(.+)$/s)))
+    if ((m = rest.match(/^F([BZDA])([A-Z2-9]{6}):(.+)$/s)))
       return await decryptFree(m[1], null, 0, m[2], m[3], code);
-    if ((m = rest.match(/^R([BZ])([A-Z2-9]{6})(?:\.(\d+))?:(.+)$/s))) {
+    if ((m = rest.match(/^R([BZD])([A-Z2-9]{6})(?:\.(\d+))?:(.+)$/s))) {
       const { meta, jsCode } = readProfile(m[2]);
       // Without .{V} the payload is from version 1 — dictionaries are
       // immutable, so an old code always decodes against exactly the
@@ -747,7 +753,7 @@ async function parsePayload(ratt, { code = null } = {}) {
       const hel = Buffer.from(frag, "base64url");
       if (hel.length >= 4 && hel.subarray(0, 4).equals(ZSTD_MAGIC))
         return { type: "packed", codec: "Z", ...asContent(await decompress(hel, "Z")) };
-      if (CODECS.includes(frag[0])) {
+      if (PACKED_CODECS.includes(frag[0])) {
         const buf = Buffer.from(frag.slice(1), "base64url");
         return { type: "packed", codec: frag[0], ...asContent(await decompress(buf, frag[0])) };
       }
@@ -912,14 +918,16 @@ function parseEncryptOption(raw) {
 
 async function apiEncode(req, res) {
   const { json, type = "packed", ecc = "L", codec = "B", profile = null,
-          mode = "plain", encrypt: encryptRaw = null }
+          mode = "plain", encrypt: encryptRaw = null, binary = false }
     = await readJsonBody(req);
   if (typeof json !== "string" || !json.trim())
     throw new HttpError(400, "The json field is missing or empty");
   if (!["L", "M", "Q", "H"].includes(ecc))
     throw new HttpError(400, "ecc must be L, M, Q or H");
-  if (!CODECS.includes(codec))
-    throw new HttpError(400, "kodek must be B (brotli) or Z (zstd)");
+  if (!PACKED_CODECS.includes(codec))
+    throw new HttpError(400, "codec must be B (brotli), Z (zstd), D (DaVinci) or A (Aurgus)");
+  if (!haveCodec(codec))
+    throw new HttpError(501, `codec ${codec} (${CODEC_NAMES[codec]}) is not built on this server`);
   if (profile !== null && profile !== "auto" && !/^[A-Z2-9]{6}$/.test(profile))
     throw new HttpError(400, 'profil must be a 6-character id or "auto"');
   // Silence here is what hid the client/server drift for months: an
@@ -944,17 +952,35 @@ async function apiEncode(req, res) {
   Object.assign(req.logg, { op: "encode", type, ecc, codec, mode,
     originalBytes: Buffer.byteLength(json, "utf8") });
   const encrypt = parseEncryptOption(encryptRaw);
-  const build = await chooseMarker(
-    await buildPayload({ type, obj, text: json, codec,
-                         profilId: profile, mode, encrypt }), ecc);
+  let built;
+  try {
+    built = await buildPayload({ type, obj, text: json, codec,
+                                 profilId: profile, mode, encrypt });
+  } catch (e) {
+    // Aurgus refuses what it cannot code (over 8192 bytes); that is the
+    // caller's choice of codec, not a fault in the server.
+    if (!(e instanceof HttpError) && /^codec A /.test(e.message)) throw new HttpError(400, e.message);
+    throw e;
+  }
+  const build = await chooseMarker(built, ecc);
   const payload = build.payload;
 
+  // binary: true asks for the QR code in byte mode - the codec's bytes as
+  // they are, behind one marker byte, instead of Base45 text. The text
+  // payload is returned either way; it is the same code in another wrapping.
+  const frame = binary ? payloadToBinary(payload) : null;
+  if (binary && !frame)
+    throw new HttpError(400,
+      "Only the packed forms have a binary frame (packed, or packed with the " +
+      "fetch-free password suite). A profile, key-record or link code stays text.");
+  const symbol = frame ?? payload;
+
   const niver = ["L", "M", "Q", "H"];
-  const versioner = await Promise.all(niver.map((n) => tryEcc(payload, n)));
+  const versioner = await Promise.all(niver.map((n) => tryEcc(symbol, n)));
   const fits = Object.fromEntries(niver.map((n, i) => [n, versioner[i]]));
 
   let png = null;
-  if (fits[ecc] !== null) png = await makeQr(payload, ecc, ["-s", "4", "-m", "4"]);
+  if (fits[ecc] !== null) png = await makeQr(symbol, ecc, ["-s", "4", "-m", "4"]);
   Object.assign(req.logg, { chars: payload.length, qrVersion: fits[ecc],
     compressedBytes: build.compressedBytes ?? build.packedBytes ?? null,
     profile: build.profile ?? null, suite: build.suite ?? null });
@@ -970,6 +996,8 @@ async function apiEncode(req, res) {
     fits,
     qrPng: png ? png.toString("base64") : null,
     payload,
+    binary: frame ? frame.toString("base64") : null,
+    binaryBytes: frame ? frame.length : null,
     linkId: build.linkId ?? null,
     // The key id is what the reader's decoder resolves; the password is never
     // echoed, because the client already has what it typed and the server has
@@ -987,7 +1015,15 @@ async function apiEncode(req, res) {
 }
 
 async function apiDecode(req, res) {
-  const { payload, code = null } = await readJsonBody(req);
+  const body = await readJsonBody(req);
+  const { code = null } = body;
+  let { payload } = body;
+  // A scanner that read a byte-mode symbol sends its bytes as base64; they
+  // become the text payload they stand for and everything else is unchanged.
+  if (typeof body.binary === "string" && body.binary) {
+    try { payload = payloadFromBinary(Buffer.from(body.binary, "base64")); }
+    catch (e) { throw new HttpError(400, `Could not decode: ${e.message}`); }
+  }
   if (typeof payload !== "string" || !payload)
     throw new HttpError(400, "The payload field is missing");
   if (code !== null && typeof code !== "string")

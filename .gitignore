@@ -13,3 +13,11 @@ __pycache__/
 
 # E26: where the corpus files live on the machine that built it.
 research/E26-smart-pack/corpus.local.json
+
+# The two codec programs and their libraries are built, not kept.
+codecs/davinci/davinci
+codecs/aurgus/aurgus
+codecs/aurgus/tests/aurgus-*
+codecs/**/*.o
+codecs/**/*.a
+research/E26-smart-pack/src/sp

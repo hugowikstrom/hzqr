@@ -15,6 +15,19 @@ python3 python/test_packed44.py -q
 echo "== python: codec D, the model set its letter pins, and raw-mode limits"
 python3 python/test_davinci.py -q
 
+echo "== codecs: Aurgus model set 1 - pinned bytes, two builds, hostile streams"
+make -s -C codecs
+make -s -C codecs/aurgus check
+
+echo "== python: codec A, the binary frame, and the vectors every implementation shares"
+python3 python/test_aurgus.py -q
+
+echo "== node: codecs A and D write Python's bytes, and the binary frame"
+node --test server/codec-ad.test.mjs
+
+echo "== node: a byte-mode QR image through the web scanner's own decoder"
+node --test server/scan-binary.test.mjs
+
 echo "== python: transform registry, round-trip over the corpus"
 python3 python/structure.py --emit-vectors
 
@@ -69,6 +82,9 @@ sh scripts/test-hard.sh
 
 echo "== c++: every example document, and every encrypted form in both directions"
 sh scripts/test-cpp.sh
+
+echo "== c++: codecs D and A against the reference programs, and the binary frame"
+sh scripts/test-cpp-codecs.sh
 
 echo
 echo "all green"

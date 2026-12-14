@@ -251,7 +251,20 @@ Use a profile configuration file, as written by
 Self\-contained: compress with no dictionary and no profile. The payload is
 larger but decodes anywhere.
 .TP
-.BI \-\-codec " B|Z|D"
+.B \-\-binary
+With
+.BR \-\-packed :
+write the binary frame instead of the text payload \(em one marker byte and
+the codec's bytes, for a QR code in byte mode
+.RB ( "qrencode \-8" ).
+It is the same code without Base45, about a third fewer bytes to carry, and
+only a scanner that delivers bytes can read it.
+.B decode
+recognises a binary frame on standard input, in
+.B \-\-payload\-file
+and in an image.
+.TP
+.BI \-\-codec " B|Z|D|A"
 .B B
 for brotli, the default,
 .B Z
@@ -271,9 +284,28 @@ binary on
 .B PATH
 or in
 .BR HZQR_DAVINCI ,
-at both ends: the browser and PWA decoders cannot read it, so do not print
-production codes with it yet. The letter pins model set 2 and a mismatched
-build is refused rather than packed.
+or built in the source tree with
+.BR "make \-C codecs" .
+The server, the C++ tool and the Android app build the same source, so a
+.B D
+code is read wherever one of them is. The letter pins model set 2 and a
+mismatched build is refused rather than packed.
+.IP
+.B A
+is Aurgus, model set 1: a context\-mixing coder with half a megabyte of general
+prior built in, for documents of 1 to 8192 bytes. It takes no dictionary, so
+it is valid only with
+.B \-\-packed
+(and the fetch\-free encrypted form of it), never with a profile. It needs the
+.B aurgus
+program, found the same way or through
+.BR HZQR_AURGUS .
+The first run on a machine primes the model, which takes about twelve seconds
+and writes a 52 MB cache file under
+.BR AURGUS_CACHE ,
+.B XDG_CACHE_HOME
+or
+.IR ~/.cache/aurgus .
 .IP
 With a profile,
 .B \-\-codec

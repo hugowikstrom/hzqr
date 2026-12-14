@@ -1,0 +1,45 @@
+{
+ "structured-test": {
+  "files": 125,
+  "rawBytes": 3710831,
+  "withoutArgus": 318807,
+  "withArgus": 301248,
+  "percent": -5.51,
+  "packSecondsWithout": 30,
+  "packSecondsWith": 60,
+  "unpackSecondsWith": 22,
+  "blocksWithArgus": {
+   "argus": 1
+  },
+  "unpackedIdentical": true
+ },
+ "kod": {
+  "files": 5974,
+  "rawBytes": 58237899,
+  "withoutArgus": 6884591,
+  "withArgus": 6587175,
+  "percent": -4.32,
+  "packSecondsWithout": 162,
+  "packSecondsWith": 254,
+  "unpackSecondsWith": 211,
+  "blocksWithArgus": {
+   "argus-p": 1
+  },
+  "unpackedIdentical": true
+ },
+ "silesia": {
+  "files": 12,
+  "rawBytes": 211938580,
+  "withoutArgus": 40171012,
+  "withArgus": 39898459,
+  "percent": -0.68,
+  "packSecondsWithout": 176,
+  "packSecondsWith": 264,
+  "unpackSecondsWith": 217,
+  "blocksWithArgus": {
+   "davinci-p": 1,
+   "argus-p": 1
+  },
+  "unpackedIdentical": true
+ }
+}

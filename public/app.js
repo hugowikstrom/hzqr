@@ -39,9 +39,12 @@ for (const b of document.querySelectorAll(".flik"))
 // Option headings are built here, not on the server — UI copy belongs in the
 // client where the language choice lives. The server sends type, codec and
 // profile id.
+// The letter in a payload header, and what it stands for.
+const KODEK = { B: "brotli", Z: "zstd", D: "DaVinci", A: "Aurgus" };
+
 function label(a) {
   const namn = t("type." + a.type);
-  if (a.type === "packed") return `${namn} — ${a.codec === "B" ? "brotli" : "zstd"}`;
+  if (a.type === "packed") return `${namn} — ${KODEK[a.codec] ?? a.codec}`;
   if (a.type === "profile") return `${namn} ${a.label.replace(/^Profile /, "")}`;
   return namn;
 }
@@ -337,7 +340,10 @@ $("koda-knapp").addEventListener("click", async () => {
     r = await api("/api/encode", "POST", {
       json: $("json-in").value, type: valt.type, ecc: $("ecc").value,
       codec: valt.codec, profile: valt.profile,
-      mode: valt.type === "packed" ? $("lage").value : "plain",
+      // "binary" is not a third kind of payload: it is the plain packed code
+      // drawn as a byte-mode symbol, so the server gets plain + binary.
+      mode: valt.type === "packed" && $("lage").value === "link" ? "link" : "plain",
+      binary: valt.type === "packed" && $("lage").value === "binary",
       encrypt: kryptoVal(),
     });
   } catch (e) {
@@ -361,7 +367,9 @@ $("koda-knapp").addEventListener("click", async () => {
   if (s.minified !== null) $("st-min").textContent = fmtB(s.minified);
   $("rad-compressed").hidden = s.compressed === null;
   if (s.compressed !== null) $("st-compressed").textContent = fmtB(s.compressed);
-  $("st-payload").textContent = s.payloadChars.toLocaleString(locale()) + " " + t("unit.chars");
+  $("st-payload").textContent = r.binaryBytes
+    ? fmtB(r.binaryBytes)
+    : s.payloadChars.toLocaleString(locale()) + " " + t("unit.chars");
 
   const kropp = $("fits-tabell").querySelector("tbody");
   kropp.innerHTML = "";
@@ -473,7 +481,7 @@ async function avkoda(payload, code = null) {
   $("avkoda-kod").value = "";
   $("avkoda-typ").textContent =
     `${t("dec.type")}: ${t("type." + r.type) !== "type." + r.type ? t("type." + r.type) : r.type}` +
-    (r.codec ? ` (${t("dec.codec")} ${r.codec === "B" ? "brotli" : "zstd"})` : "") +
+    (r.codec ? ` (${t("dec.codec")} ${KODEK[r.codec] ?? r.codec})` : "") +
     (r.profileName ? ` — ${t("dec.profileWord")} ${r.profileName} (${r.profile})` : "") +
     (r.dictVersion ? `, ${t("dec.dictionary")} v${r.dictVersion}` : "") +
     (r.linkId ? ` — ${t("dec.record")} ${r.linkId}` : "") +
@@ -579,7 +587,7 @@ async function laddaHantera() {
     const rad = document.createElement("tr");
     rad.innerHTML =
       `<td><code>${p.id}</code></td><td>${p.name}</td>` +
-      `<td>${p.codec === "B" ? "brotli" : "zstd"}</td><td>${p.sampleCount}</td>` +
+      `<td>${KODEK[p.codec] ?? p.codec}</td><td>${p.sampleCount}</td>` +
       `<td>${p.estimatedPayload ? fmtB(p.estimatedPayload) : "—"}</td>` +
       `<td>${p.hasJsCodec ? t("man.jsCodec") : p.hasSchema ? t("man.declarative") : "—"}</td>` +
       `<td>v${p.dictVersion || 1}</td>`;
