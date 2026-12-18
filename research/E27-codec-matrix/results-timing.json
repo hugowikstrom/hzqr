@@ -1,0 +1,97 @@
+{
+ "document": "form-consent-de.json",
+ "documentBytes": 943,
+ "runs": 9,
+ "memoryFloorMB": 24,
+ "rows": [
+  {
+   "configuration": "zstd -19, no dictionary",
+   "bytes": 449,
+   "encodeMs": 44,
+   "decodeMs": 2,
+   "encodeMB": "83.3",
+   "decodeMB": "< 24"
+  },
+  {
+   "configuration": "brotli -q 11, no dictionary",
+   "bytes": 398,
+   "encodeMs": 5,
+   "decodeMs": 1,
+   "encodeMB": "< 24",
+   "decodeMB": "< 24"
+  },
+  {
+   "configuration": "DaVinci, no dictionary",
+   "bytes": 441,
+   "encodeMs": 11,
+   "decodeMs": 11,
+   "encodeMB": "< 24",
+   "decodeMB": "< 24"
+  },
+  {
+   "configuration": "zstd -19, catalogue profile, 32 kB",
+   "bytes": 454,
+   "encodeMs": 8,
+   "decodeMs": 2,
+   "encodeMB": "< 24",
+   "decodeMB": "< 24"
+  },
+  {
+   "configuration": "brotli -q 11, catalogue profile, 32 kB",
+   "bytes": 417,
+   "encodeMs": 7,
+   "decodeMs": 1,
+   "encodeMB": "< 24",
+   "decodeMB": "< 24"
+  },
+  {
+   "configuration": "DaVinci, catalogue profile, 32 kB",
+   "bytes": 357,
+   "encodeMs": 219,
+   "decodeMs": 222,
+   "encodeMB": "< 24",
+   "decodeMB": "< 24"
+  },
+  {
+   "configuration": "zstd -19, universal prior, 518 kB",
+   "bytes": 306,
+   "encodeMs": 85,
+   "decodeMs": 2,
+   "encodeMB": "< 24",
+   "decodeMB": "< 24"
+  },
+  {
+   "configuration": "brotli -q 11, universal prior, 518 kB",
+   "bytes": 300,
+   "encodeMs": 19,
+   "decodeMs": 2,
+   "encodeMB": "< 24",
+   "decodeMB": "< 24"
+  },
+  {
+   "configuration": "DaVinci, universal prior, 518 kB",
+   "bytes": 223,
+   "encodeMs": 3340,
+   "decodeMs": 3378,
+   "encodeMB": "24.5",
+   "decodeMB": "24.5"
+  },
+  {
+   "configuration": "Aurgus, built-in prior (cached)",
+   "bytes": 192,
+   "encodeMs": 76,
+   "decodeMs": 75,
+   "encodeMB": "52.5",
+   "decodeMB": "52.2"
+  },
+  {
+   "configuration": "Aurgus, first run on a machine (primes and caches)",
+   "bytes": 192,
+   "encodeMs": 11018,
+   "decodeMs": null,
+   "encodeMB": "51.9",
+   "decodeMB": null,
+   "cacheBytes": 52510016
+  }
+ ]
+}

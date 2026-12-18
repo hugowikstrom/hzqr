@@ -1,9 +1,12 @@
 // JNI bridge to hzqr_core.
 //
-// Deliberately narrow: two calls, each taking everything it needs as
+// Deliberately narrow: a few calls, each taking everything it needs as
 // arguments and returning a string. Kotlin owns the files, the network and
 // the catalogue; C++ owns the format and nothing else. Nothing is cached
-// across calls, so there is no state to get wrong.
+// across calls, so there is no state to get wrong — with one exception: the
+// directory where Aurgus (codec A) keeps its primed model, set once at
+// start-up, because priming is tens of seconds on a phone and must happen
+// once, not per code.
 //
 // Errors arrive as C++ exceptions and leave as Java exceptions — a malformed
 // payload must surface as a message on screen, never as a dead process.
@@ -54,13 +57,15 @@ struct Parsed {
 };
 
 bool parsePayload(const std::string& s, Parsed& out) {
+  // Codec letters per codecs/FORMAT.md: B brotli, Z zstd, D DaVinci, and A
+  // Aurgus — which is packed-only, so HZ1:RA is not a payload at all.
   if (s.rfind("HZ1:P", 0) == 0 && s.size() > 7 && s[6] == ':') {
     out = {'P', s[5], "", 1, s.substr(7)};
-    return out.codec == 'B' || out.codec == 'Z';
+    return out.codec == 'B' || out.codec == 'Z' || out.codec == 'D' || out.codec == 'A';
   }
   if (s.rfind("HZ1:R", 0) == 0 && s.size() > 12) {
     const char codec = s[5];
-    if (codec != 'B' && codec != 'Z') return false;
+    if (codec != 'B' && codec != 'Z' && codec != 'D') return false;
     const std::string id = s.substr(6, 6);
     size_t i = 12;
     int version = 1;
@@ -127,14 +132,21 @@ Java_com_nattviken_hzqr_Native_decode(JNIEnv* env, jclass, jstring payload,
     const bytes d = toBytes(env, dict);
     const bytes* dp = d.empty() ? nullptr : &d;
 
+    if (p.kind == 'P') {
+      // The header names the codec, so there is nothing to guess. For A this
+      // is where the model gets primed on first use — see setAurgusCache.
+      const bytes out = hzqr::decompress_with(p.codec, hzqr::base45_decode(p.body), nullptr);
+      return env->NewStringUTF(prettyOrRaw(out).c_str());
+    }
     if (p.kind != 'R') {
-      // Bare Base45 predates the type system: try zstd, then brotli.
+      // Bare Base45 predates the type system: try zstd, then brotli. D and A
+      // are never guessed at: neither has a magic number to confirm a guess.
       const bytes raw = hzqr::base45_decode(p.body);
       for (char k : {p.codec, static_cast<char>(p.codec == 'Z' ? 'B' : 'Z')}) {
         try {
           const bytes out = hzqr::decompress_with(k, raw, nullptr);
           return env->NewStringUTF(prettyOrRaw(out).c_str());
-        } catch (...) { if (p.kind == 'P') throw; }
+        } catch (...) {}
       }
       throw std::runtime_error("could not decompress the payload");
     }
@@ -181,6 +193,9 @@ Java_com_nattviken_hzqr_Native_encode(JNIEnv* env, jclass, jstring docJson,
         : hzqr::encode_object(doc, schema.at("fields"));
     const std::string ser = tuple.dump();
     const char codec = config.at("codec").get<std::string>()[0];
+    if (codec == 'A')
+      throw std::runtime_error("codec A (Aurgus) cannot be used with a profile: "
+                               "its built-in prior replaces the schema and dictionary");
     const int version = config.value("dictVersion", 1);
     const bytes packed = hzqr::compress_with(codec, bytes(ser.begin(), ser.end()), dp);
     const std::string suffix = version > 1 ? "." + std::to_string(version) : "";
@@ -191,6 +206,34 @@ Java_com_nattviken_hzqr_Native_encode(JNIEnv* env, jclass, jstring docJson,
     throwJava(env, e.what());
     return nullptr;
   }
+}
+
+// A QR code in byte mode carries a binary frame: one marker byte, then the
+// codec's bytes with no Base45. This turns one into the text payload it
+// stands for, and everything else — profileId, decode — works on the text.
+// Throws on anything that is not a frame.
+JNIEXPORT jstring JNICALL
+Java_com_nattviken_hzqr_Native_fromBinary(JNIEnv* env, jclass, jbyteArray frame) {
+  try {
+    return env->NewStringUTF(hzqr::payload_from_binary(toBytes(env, frame)).c_str());
+  } catch (const std::exception& e) {
+    throwJava(env, e.what());
+    return nullptr;
+  }
+}
+
+// Where the primed Aurgus model is kept (about 52 MB, written on the first A
+// payload). The app's cacheDir: the system may clear it, and then the model
+// is simply primed again. Empty = no cache, prime on every decode.
+JNIEXPORT void JNICALL
+Java_com_nattviken_hzqr_Native_setAurgusCache(JNIEnv* env, jclass, jstring dir) {
+  hzqr::set_aurgus_cache(toString(env, dir));
+}
+
+// True when the next codec A payload will open at once instead of priming.
+JNIEXPORT jboolean JNICALL
+Java_com_nattviken_hzqr_Native_aurgusReady(JNIEnv*, jclass) {
+  return hzqr::aurgus_cache_ready() ? JNI_TRUE : JNI_FALSE;
 }
 
 }  // extern "C"

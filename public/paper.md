@@ -27,7 +27,9 @@ documents from nine payload families, reading the QR version back from the
 rendered symbol. We then cross codec, structure layer and dictionary on 84
 held-out FHIR documents of 28 resource types, in bytes, against minified JSON.
 For payloads beyond what a symbol holds we measure 178 real FHIR files of 60 kB
-to 30 MB and bundles assembled up to 1 MB. All selection and evaluation sets are disjoint.
+to 30 MB and bundles assembled up to 1 MB. Last, we cross four codecs, two of
+them context mixers, with three kinds of prior knowledge on 15 held-out
+documents and 275 unrelated system files. All selection and evaluation sets are disjoint.
 
 **Results:** hZqr produces a median of 746 QR characters where HC1 produces
 1,450 and SHC 2,541, and fits 132 of 136 documents into one symbol against 128
@@ -42,17 +44,25 @@ small payloads, by 62 % at 8 kB and 1 % at 1 MB), and two do not as stated
 projected, and tokenising first is slower end to end). A
 hexadecimal pre-transform enlarges every one of 2,560 documents. CBOR confers
 no benefit over minified JSON once either is compressed. Selecting
-dictionaries by measured saving beats selecting by document type. Five of our
+dictionaries by measured saving beats selecting by document type. A
+context-mixing coder with a parser for context and one 518 kB general prior
+built in needs no dictionary to be chosen and is 43 % smaller than Brotli
+with the best catalogue dictionary on the held-out documents and 19 % smaller
+on the system files; the transform makes it 47 % larger. It also accepts one
+wrong password in ten unless a 16-bit check is added. Five of our
 own earlier figures were wrong, four of them in the direction that flattered
 the layer under test, and we report each correction with its size.
 
 **Conclusions:** In a channel this narrow the dictionary dominates, and it is
 dominated in turn by how it is chosen and how large it may be. With a
 dictionary present, a structure layer has little left to remove, and the
-simplest one is the right one. Confidentiality is available at exactly zero
-expansion; issuer authentication is not.
+simplest one is the right one. For documents under 8 kB a single general
+prior inside a context-mixing coder does better than a library of
+dictionaries, at 15 times Brotli's time and 52 MB. Confidentiality is
+available at exactly zero expansion with an LZ codec and at two bytes with a
+context mixer; issuer authentication is not.
 
-**Keywords:** QR codes, dictionary compression, Brotli, zlib, HL7® FHIR®,
+**Keywords:** QR codes, dictionary compression, context mixing, Brotli, zlib, HL7® FHIR®,
 constrained channels, air-gapped transport, negative results
 
 ---
@@ -424,6 +434,26 @@ Each was found by a vector file and a trap case chosen for it, not by use. A
 conformance vector set that omits the cases where implementations plausibly
 differ proves nothing, and the three above are offered as a starting list for
 anyone specifying a comparable format.
+
+### 5.6 A binary frame
+
+Everything in §5 is a text payload, because a QR code in alphanumeric mode
+is what an ordinary scanner hands on. A decoder that owns its scanner can
+read the symbol's bytes instead, and then the alphabet is not needed at all.
+The binary frame is one marker byte followed by exactly the bytes the text
+form would have encoded: `0xA1`, `0xB1`, `0xC1` and `0xD2` for the packed
+forms of the four codecs, and four more for their password-only encrypted
+forms, which add the six salt characters. No text payload begins with a
+byte above `0x7F`, so the first byte tells the two apart. It is defined as
+a re-packaging and nothing else: conversion in both directions is exact and
+every other rule stays on the text form. Profile codes have no binary frame.
+
+It is worth less than its appearance suggests. A byte-mode symbol holds
+2,953 bytes and an alphanumeric one 4,296 characters, which the alphabet
+layer turns into about 2,860 bytes, so the frame gains about 3 % of
+capacity plus the header: 0.2 to 0.4 QR versions at the mean on the
+documents of §7.10. The price is that a phone's camera application shows
+noise, so it is an option for closed deployments and not the default.
 
 ## 6. Evaluation
 
@@ -816,6 +846,152 @@ Observations as the proposal describes it, which would suit its table better
 than the pack's examples (2.7 kB each); a compiled Aho–Corasick pass; memory
 for Brotli and Zstandard.
 
+### 7.10 Context mixing: one prior in place of a catalogue
+
+Everything above assumes an LZ codec, for which a dictionary is a store of
+strings to copy from. A context-mixing coder (Mahoney, 2005) predicts each
+bit from many models at once and has no copying layer; given a dictionary it
+does not look anything up in it, it *reads* it first, and every model starts
+warm. We measured what that is worth in four steps (E24 to E27), and the
+fourth removes the catalogue from the picture for small documents.
+
+**A general context mixer in the codec slot.** DaVinci, a context-mixing
+coder written for archives, is worse than Brotli on QR-sized documents when
+neither has a dictionary (+3.3 % and +6.2 % on two test sets) and 12 to 14 %
+smaller once both are given the same catalogue dictionary, which put 19 of 26
+test documents on a strictly smaller QR version. The dictionary is worth
+about three times as much to it as to Brotli. Dictionaries built for it from
+whole training documents, one per document family, took it a further 24 %
+down on the held-out documents (5,958 to 4,527 bytes).
+
+**A coder built for the job.** Aurgus is a context mixer for a single
+document of at most 8,192 bytes. It differs from a general one in three
+ways. A tolerant JSON, XML and line-format parser runs beside the coder and
+supplies *context only* (which key a byte is the value of, how deep, which
+field of a repeated record); the bytes coded are the document's own, so there
+is no transform to invert and a document the parser misreads costs bits, not
+correctness. A column predictor looks up where the last token at the same
+structural address began and predicts that the same bytes follow. And a
+single general prior of 518 kB is compiled into the coder: the project's own
+prose, documents from its catalogue rendered as JSON, XML and YAML, and 172 kB
+of system files whose licences permit redistribution. It was arrived at in
+22 measured steps on a development set, of which the failed ones are
+recorded with the rest.
+
+**The matrix.** Four codecs, three kinds of prior knowledge and the shipped
+structure transform, on 15 held-out documents of types the catalogue does not
+hold (16,053 bytes minified) and on 275 XML, line-format and JSON files from
+installed software packages that nothing here was built for (465,100 bytes,
+each at most 8 kB). The catalogue profile is, for each document, whichever of
+the 81 Brotli does best with; the universal prior is the same 518 kB for all
+four codecs. Bytes, without the transform:
+
+| | no dictionary | catalogue profile | universal prior |
+|---|---:|---:|---:|
+| *held-out documents* | | | |
+| Zstandard -19 | 8,383 | 7,457 | 6,237 |
+| Brotli -q 11 | 7,392 | 6,814 | 5,958 |
+| DaVinci | 7,853 | 5,958 | 4,711 |
+| Aurgus | 6,707 | 4,795 | **3,869** |
+| *system files* | | | |
+| Zstandard -19 | 167,145 | 153,091 | 149,527 |
+| Brotli -q 11 | 139,401 | 135,190 | 140,132 |
+| DaVinci | 155,773 | 125,050 | 127,822 |
+| Aurgus | 133,395 | 111,126 | **109,183** |
+
+Aurgus without a prior and Aurgus primed with a catalogue dictionary are not
+shipped configurations; they are measured with the same model built without
+its prior so that the table has no empty cells.
+
+Four things follow. *First*, the coder with its built-in prior is the
+smallest cell in both halves and is the configuration with nothing to
+choose: 43 % under Brotli with the best profile on the held-out documents
+and 19 % under it on the system files, smallest of the shippable
+configurations on 15 of 15 and 262 of 275 documents, and 4.4 QR versions
+lower at the mean than the best text code the catalogue produces. *Second*,
+most of that is the prior and not the coder: the same 518 kB takes Brotli
+from 7,392 to 5,958 and DaVinci from 7,853 to 4,711, so one general prior
+beats the per-type profile for every codec on these documents. What belongs
+to the parser and the column predictor is the remaining 18 %, and it is
+present with no prior at all. *Third*, on foreign formats a universal prior
+stops helping an LZ codec (Brotli is 0.5 % larger with it than without),
+while both context mixers still gain 18 % from the same bytes: they learn
+statistics from text they cannot copy from. *Fourth*, the structure
+transform has no place beside any of this. It makes Aurgus 47 % larger on
+the held-out documents (3,869 to 5,699), because it moves the document away
+from the text the prior was made of and removes the structure the parser
+reads; on the system files it changes no codec by more than 4 %.
+
+**Cost.** Brotli packs the median held-out document in 5 ms. Aurgus takes
+76 ms to write a code and 75 ms to read one, in a fixed 52 MB, after a
+one-off 11 seconds per machine to read the prior, the result of which is
+kept in a 52 MB file. DaVinci given the same prior needs 3.4 seconds for
+every code, because it reads the prior each time. Timings are from a shared
+machine and none is from a phone.
+
+**A context mixer accepts a wrong password.** §8 relies on the plaintext's
+own redundancy to reject a wrong key: garbage does not decompress. That is a
+property of the LZ codecs, not of compression. A context mixer turns any bit
+string into text its model finds likely, and with the password-only suite 18
+of 180 wrong passwords came back as plausible-looking documents with Aurgus
+and 1 of 180 with DaVinci, against none for Brotli and Zstandard. For these
+two codecs, under encryption only, the format therefore carries a 16-bit CRC
+of the document after the stream. This is the first place the design pays
+bytes for integrity, and it pays two.
+
+**Pinning.** A context-mixing stream is readable only by the exact model
+that wrote it, so a codec letter here names a *model set*: table sizes and,
+for Aurgus, the prior's hash. A change to either is a new letter. All four
+implementations build the two coders from one source, and assert the same
+vector file.
+
+What this does not show: the held-out set is fifteen synthetic documents in
+the style of the catalogue from which the prior's JSON was drawn, so the
+system files are the fairer generality figure; no FHIR document was rerun,
+and a FHIR profile is where the catalogue is strongest; documents over 8 kB
+are refused, and for those the catalogue stands.
+
+### 7.11 The same parser in a general coder
+
+Aurgus stops at 8 kB because its prior does the work and a prior is worth a
+constant (§7.9). The parser is not so limited. Argus is DaVinci's model stack
+with the Aurgus parser and column predictor beside it, a CSV parser added,
+and no prior: seven structural models go in, the seven of DaVinci's that
+serve binary tables and executables are silenced while a parser is active,
+and where a sniffer finds no structure the coder writes DaVinci's bytes
+unchanged. It was developed on 153 files and tested once on 125 others
+(78 XML, 21 INI-style, 14 JSON and 12 CSV files of 8 kB to 364 kB from
+installed software packages, 3,710,831 bytes), with a rule fixed in advance: at least 1 % under
+DaVinci on the test files, and no loss on data without structure.
+
+| 125 structured files | bytes | against DaVinci |
+|---|---:|---:|
+| Zstandard -19 | 605,068 | +33.0 % |
+| xz -9e | 551,732 | +21.2 % |
+| hzcm | 530,510 | +16.6 % |
+| Brotli -q 11 | 501,976 | +10.3 % |
+| DaVinci | 455,085 | |
+| **Argus** | **425,657** | **−6.5 %** |
+
+The second half of the rule holds to the byte. On the seven files of the
+Silesia corpus that the sniffer calls binary, Argus writes exactly DaVinci's
+size; on the other five it is 0.9 to 16.5 % smaller, and 38,888,102 bytes
+against 39,243,502 in total, where xz -9e gives 48,456,100. Four of those
+five were used to decide when prose is given a parser and are not blind.
+Where a document is a long list of similar records the gain is much larger:
+a 251 kB streaming-video manifest packs to 19,412 bytes with Brotli, 17,659
+with DaVinci and 12,335 with Argus. Inside an archiver that chooses a codec
+per block, with Argus offered only where DaVinci had already won, the 125
+files as one archive are 5.5 % smaller, 58 MB of source code 4.3 % and the
+Silesia corpus 0.7 %, the last at half as much packing time again.
+
+The parser is therefore worth 5 to 9 % to a strong general context mixer on
+structured text of any size, against 18 % to a small one with a prior
+(§7.10): most of what it knows, a large model learns for itself given enough
+input. No single structural idea carries the result; removing any one costs
+at most 0.18 %. It costs 1.4 to 1.5 times DaVinci's time, in both
+directions.
+
 ---
 
 ## 8. Confidentiality under a zero-growth constraint
@@ -1021,6 +1197,15 @@ fits-in-one-symbol count would fall.
 The hexadecimal encoding evaluated in §6 and §7.1 is a reconstruction from a
 written description, not from a reference implementation.
 
+The context-mixing results of §7.10 rest on a held-out set of fifteen
+synthetic documents whose style is that of the catalogue the prior's JSON was
+drawn from, although their types are not in it. The 275 system files are
+independent of the project but come from one machine's installed packages.
+The coder's 22 design steps were selected on a development split of the same
+kind of file, disjoint from the test split by file but not by origin. Its
+timings are from a shared desktop machine; the cost of reading the prior on
+a phone was not measured.
+
 Dictionary selection is oracular: each document is measured against the whole
 library and the best taken. The shipped encoder does not do this — it measures a signature shortlist of 16 (§7.7), which contains the oracle's choice for 86 % of documents — but an encoder could in
 practice — 784 ms single-threaded over an earlier 55-dictionary build, measured, and not re-timed for the shipped 81 — so the oracle is attainable at
@@ -1109,7 +1294,20 @@ error that only appears when the dimensions are crossed rather than measured
 one at a time, and it is why this paper reports a factorial design rather than a list
 of improvements.
 
-Two results arrived after the factorial and point in opposite directions about
+The first sentence of this section needs a qualification that arrived last
+(§7.10). "The dictionary" need not be a library. For documents under 8 kB, one
+general prior of 518 kB read by a context-mixing coder, with a parser
+supplying context, is 43 % smaller than Brotli with the best of 81 selected
+dictionaries on held-out documents and 19 % smaller on files it was never
+built for, and it removes selection, the catalogue's permanence obligations
+and the structure layer together. The dictionary still dominates; it is how
+it is *used* that changed, from strings to copy to text to have read. The
+price is 76 ms and 52 MB per code where Brotli needs 5 ms, a decoder pinned
+to an exact model, and the discovery that the zero-growth confidentiality of
+§8 had been resting on a property of LZ codecs: a context mixer decodes a
+wrong key's garbage into plausible text, and needs two bytes to say so.
+
+Two earlier results point in opposite directions about
 how much is left. The dictionary size cap was never measured above 110 kB, a ceiling inherited
 from a mistaken comment, and measuring it returns a median 9.8 % for storage
 alone — so the dominant layer was not even being operated at its own optimum.
@@ -1163,11 +1361,15 @@ authors are to be added when they join.
 
 ## 15. Data and Software Availability
 
-The implementation in three languages (JavaScript, Python, C++), the
+The implementation in three languages (JavaScript, Python, C++) and an
+Android application, the two context-mixing coders in C (`codecs/`), the
 dictionary catalogue, the test suite, every measurement script and the
 per-document results of each experiment are public at
 https://github.com/hugowikstrom/hzqr under GPL-3.0-or-later. The experiments
-are under [`research/`](https://github.com/hugowikstrom/hzqr/tree/master/research), E01 through E23. Each experiment directory states the
+are under [`research/`](https://github.com/hugowikstrom/hzqr/tree/master/research), E01 through E28. The DaVinci coder is also published
+separately at https://github.com/hugowikstrom/davinci under GPL-2.0-or-later;
+the prior compiled into Aurgus contains third-party files, each listed with
+its licence in `codecs/aurgus/prior-1.sources.tsv`. Each experiment directory states the
 claim tested, the method, the provenance of its corpus, the results, **what
 the experiment does not show**, and the commands that reproduce it.
 
@@ -1176,7 +1378,9 @@ The FHIR corpus of §7.6, §7.8 and §7.9 is HL7's published R4 example pack
 location as an argument. The harvested corpus of §3.1 is not in the
 repository; its manifests and harvest scripts are. Two figures therefore
 cannot be regenerated from the repository alone, and the text says so where
-they appear (§7.3, §7.8).
+they appear (§7.3, §7.8). The system files of §7.10 are identified by
+checksum only; they are whatever one machine's packages installed, and are
+not redistributed.
 
 ## 16. References
 
@@ -1205,6 +1409,10 @@ HL7 International, 2019. HL7 FHIR Release 4. Available at:
 ISO/IEC, 2015. ISO/IEC 18004:2015 Information technology — Automatic
     identification and data capture techniques — QR Code bar code symbology
     specification. Geneva: International Organization for Standardization.
+
+Mahoney, M.V., 2005. Adaptive Weighing of Context Models for Lossless Data
+    Compression. Technical Report CS-2005-16, Florida Institute of
+    Technology.
 
 Nilsson, J.-P., 2026a. Optimizing zlib Compression for Repetitive Structured
     Medical Data (HL7® FHIR®). ResinTox Antivenoms Sweden. Available at:

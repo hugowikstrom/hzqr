@@ -228,6 +228,16 @@ function cells() {
       for (const codec of ["B", "Z"])
         ut.push({ ...bas, type, suite, codec, password: "right" });
 
+  // The two context-mixing codecs. D goes wherever B goes; A has its prior
+  // built in, so it is a packed-form codec - and a profile request ignores
+  // the codec field altogether, because the profile names its own.
+  for (const codec of ["D", "A"])
+    for (const suite of ["off", "F", "L"])
+      for (const content of ["json", "text"])
+        ut.push({ ...bas, type: "packed", suite, codec, content, password: "right" });
+  for (const codec of ["D", "A"])
+    ut.push({ ...bas, type: "packed", suite: "F", codec, password: "wrong" });
+
   // Content shapes, including the two that must be refused.
   for (const content of ["json", "array", "text", "tiny"])
     for (const suite of ["off", "F", "L"])
@@ -263,6 +273,8 @@ test(`the matrix covers ${CELLER.length} combinations`, () => {
   const sviter = new Set(CELLER.map((c) => c.suite));
   assert.deepEqual([...sviter].sort(), ["F", "K", "L", "P", "S", "off"]);
   assert.ok(CELLER.some((c) => c.codec === "Z"), "codec Z must be exercised");
+  for (const k of ["D", "A"])
+    assert.ok(CELLER.some((c) => c.codec === k), `codec ${k} must be exercised`);
   assert.ok(CELLER.some((c) => c.mode === "link"), "the fragment mode must be exercised");
 });
 

@@ -1,13 +1,14 @@
 // hzqr-cli — standalone encoder/decoder for hzQR payloads.
 //
 // hzQR packs JSON into a single QR code: minify -> schema-encode (optional,
-// profile-driven) -> brotli/zstd with a shared dictionary (optional) ->
-// Base45 (RFC 9285). This tool mirrors the server implementation at
+// profile-driven) -> brotli/zstd/DaVinci with a shared dictionary (optional),
+// or Aurgus with its built-in prior -> Base45 (RFC 9285). This tool mirrors the server implementation at
 // https://github.com/hugowikstrom/hzqr (server/*.mjs) and works offline from
 // a downloaded profile configuration.
 //
 // Payload grammar:
-//   HZ1:P<K>:<Base45>            packed, self-contained (K: B=brotli, Z=zstd)
+//   HZ1:P<K>:<Base45>            packed, self-contained (K: B=brotli, Z=zstd,
+//                                D=DaVinci, A=Aurgus; A is packed-only)
 //   HZ1:R<K><ID>[.<V>]:<Base45>  profile payload; <ID> is a 6-char profile id,
 //                                <V> is the dictionary version (absent = 1)
 //   HZ1:F<K><SALT>:<Base45>      encrypted, fetch-free: the password is the
@@ -16,6 +17,8 @@
 //   <KEYID><Base45>              the same, label dropped to save a QR version
 //   <bare Base45>                legacy format: packed zstd
 //   ...#<base64url>              legacy fragment: zstd (or <K><base64url>)
+//   <0xA1|B1|C1|D2|FA..FD>...    binary frame of HZ1:P<K>: or HZ1:F<K><SALT>:,
+//                                for a QR code in byte mode (codecs/FORMAT.md)
 //
 // Dictionaries are versioned and IMMUTABLE. A brotli raw dictionary is an LZ
 // prefix: back-reference distances are measured from the start of the data,
@@ -31,12 +34,17 @@
 //       Download profile-<ID>.json plus every dictionary version (uses curl).
 //   hzqr-cli decode -c <profile.json> [-p <payload>] [--offline]
 //       Decode a payload (argument or stdin) to JSON on stdout.
+//   hzqr-cli decode --payload-file <file>
+//       The same, from a file: text or a binary frame. Stdin takes both too.
 //   hzqr-cli encode -c <profile.json> [< data.json]
 //       Encode JSON from stdin to an HZ1 profile payload on stdout.
-//   hzqr-cli encode --packed [-k B|Z] [< data.json]
-//       Encode without a profile (self-contained packed payload).
+//   hzqr-cli encode --packed [-k B|Z|D|A] [--binary] [< data.json]
+//       Encode without a profile (self-contained packed payload). --binary
+//       writes the binary frame, raw bytes, instead of the text payload.
 //   ... encode ... --suite F --code <password>
 //       Encrypt with hZqr-E1, fetch-free. Decoding takes the same --code.
+//   hzqr-cli to-binary | from-binary
+//       Convert a text payload on stdin to its binary frame and back.
 //
 // The password comes from --code (`-` reads a line from stdin), else from
 // $HZQR_CODE, else from the store the Python tool keeps per profile in
@@ -50,6 +58,9 @@
 #include <brotli/encode.h>
 #include <brotli/shared_dictionary.h>
 #include <zstd.h>
+
+#include <sys/stat.h>
+#include <sys/types.h>
 
 #include <cctype>
 #include <cstdint>
@@ -97,6 +108,8 @@ using hzqr::to_hex;
 using hzqr::CRYPT_MIN_BYTES;
 using hzqr::CRYPT_MAX_BYTES;
 using hzqr::decode_object;
+using hzqr::payload_to_binary;
+using hzqr::payload_from_binary;
 
 // ----------------------------------------------------------------- utilities
 [[noreturn]] static void die(const std::string& msg) {
@@ -220,6 +233,44 @@ static std::string cache_dir() {
                    : (home ? std::string(home) + "/.cache" : std::string("."));
   return base + "/hzqr/profiles";
 }
+
+// Where the primed Aurgus model is kept: the same rule, and so the same file,
+// as the reference program (codecs/aurgus/aurgus_cli.c, default_cache()).
+// $AURGUS_CACHE, else $XDG_CACHE_HOME/aurgus, else ~/.cache/aurgus, made 0700.
+// With none of the three there is no cache and every run primes from scratch.
+static std::string aurgus_cache_dir() {
+  const char* e = std::getenv("AURGUS_CACHE");
+  const char* x = std::getenv("XDG_CACHE_HOME");
+  const char* h = std::getenv("HOME");
+  std::string d;
+  if (e && *e) d = e;
+  else if (x && *x) d = std::string(x) + "/aurgus";
+  else if (h && *h) d = std::string(h) + "/.cache/aurgus";
+  else return "";
+  for (size_t i = 1; i < d.size(); i++)
+    if (d[i] == '/') mkdir(d.substr(0, i).c_str(), 0700);
+  mkdir(d.c_str(), 0700);
+  return d;
+}
+
+// Called only on a path that is about to use the codec, so that a tool which
+// never sees an A payload never creates the directory.
+static void prepare_codec(char codec) {
+  static bool done = false;
+  if (codec != 'A' || done) return;
+  done = true;
+  const std::string dir = aurgus_cache_dir();
+  hzqr::set_aurgus_cache(dir);
+  if (!hzqr::aurgus_cache_ready())
+    std::cerr << "hzqr-cli: preparing the Aurgus model, about 12 s"
+              << (dir.empty() ? " (no cache directory: set $AURGUS_CACHE to keep it)"
+                              : " (once; kept in " + dir + ")") << "...\n";
+}
+
+static const char* const A_NO_PROFILE =
+    "codec A (Aurgus) cannot be used with a profile: its prior is built in, "
+    "and that prior is what replaces a profile's schema and dictionary. Use "
+    "--packed -k A, or another codec with the profile";
 
 static void fetch_url(const std::string& url, const std::string& dest) {
   std::string cmd = "curl -fsSL -o " + shell_quote(dest) + " " + shell_quote(url);
@@ -422,10 +473,45 @@ static const char* const WRONG_CODE =
 // fail on -- the plaintext's own redundancy does the rejecting. A missing
 // profile or dictionary is a different failure and keeps its own message:
 // reporting it as a mistyped password sends people to the wrong fix.
+// hZqr-E1 has no tag, and a context mixer turns any bits into likely text, so
+// with A or D a wrong password is not rejected by decompression. Under
+// encryption, and only there, such a stream is followed by two bytes:
+// CRC-16/CCITT-FALSE of the bytes the codec was given, high byte first.
+// codecs/FORMAT.md is the contract.
+static bool cm_codec(char k) { return k == 'A' || k == 'D'; }
+static unsigned crc16(const bytes& d) {
+  unsigned c = 0xFFFF;
+  for (uint8_t b : d) {
+    c ^= (unsigned)b << 8;
+    for (int i = 0; i < 8; i++) c = (c & 0x8000) ? ((c << 1) ^ 0x1021) & 0xFFFF : (c << 1) & 0xFFFF;
+  }
+  return c;
+}
+static bytes sealed_stream(bytes stream, const bytes& raw, char codec) {
+  if (!cm_codec(codec)) return stream;
+  const unsigned c = crc16(raw);
+  stream.push_back((uint8_t)(c >> 8));
+  stream.push_back((uint8_t)(c & 255));
+  return stream;
+}
+static bytes open_stream(char codec, const bytes& plain, const bytes* dict) {
+  if (!cm_codec(codec)) return decompress_with(codec, plain, dict);
+  if (plain.size() < 3) throw std::runtime_error("too short");
+  bytes out = decompress_with(codec, bytes(plain.begin(), plain.end() - 2), dict);
+  if (crc16(out) != (((unsigned)plain[plain.size() - 2] << 8) | plain[plain.size() - 1]))
+    throw std::runtime_error("check failed");
+  return out;
+}
+
 static int finish_decrypted(const bytes& plain, char codec, const std::string& pid,
                             int version, Profile* profile, bool offline) {
   std::optional<Profile> lokal;
   bytes dict;
+  // Only a key record can get here with A and a profile: the F grammar has
+  // no such form. It is not a payload this format defines.
+  if (codec == 'A' && !pid.empty())
+    die("unknown payload: codec A (Aurgus) is never used with a profile");
+  prepare_codec(codec);
   if (!pid.empty()) {
     if (profile && profile->id != pid)
       die("payload is for profile " + pid + " but the config is for " + profile->id);
@@ -439,7 +525,7 @@ static int finish_decrypted(const bytes& plain, char codec, const std::string& p
   }
   std::string text;
   try {
-    bytes out = decompress_with(codec, plain, pid.empty() ? nullptr : &dict);
+    bytes out = open_stream(codec, plain, pid.empty() ? nullptr : &dict);
     // Brotli now and then reads garbage as a valid zero-length stream, which
     // is how a wrong password once came back as an empty document.
     if (!plausible(out)) throw std::runtime_error("implausible");
@@ -669,9 +755,10 @@ static int cmd_decode(Profile* profile, std::string payload, const CryptOptions&
 
   if (s.rfind("HZ1:", 0) == 0) {
     std::smatch m;
-    static const std::regex rx_p("^HZ1:P([BZ]):(.+)$");
-    static const std::regex rx_r("^HZ1:R([BZ])([A-Z2-9]{6})(?:\\.([0-9]+))?:(.+)$");
+    static const std::regex rx_p("^HZ1:P([BZDA]):(.+)$");
+    static const std::regex rx_r("^HZ1:R([BZD])([A-Z2-9]{6})(?:\\.([0-9]+))?:(.+)$");
     if (std::regex_match(s, m, rx_p)) {
+      prepare_codec(m[1].str()[0]);
       bytes out = decompress_with(m[1].str()[0], base45_decode(m[2]), nullptr);
       print_content(out);
       return 0;
@@ -703,8 +790,8 @@ static int cmd_decode(Profile* profile, std::string payload, const CryptOptions&
     // from one alphabet, and only the dot tells them apart.
     static const std::regex rx_e("^HZ1:E([A-Z2-9]{6}):(.+)$");
     static const std::regex rx_fp(
-        "^HZ1:F([BZ])([A-Z2-9]{6})\\.(?:([0-9]+)\\.)?([A-Z2-9]{6}):(.+)$");
-    static const std::regex rx_f("^HZ1:F([BZ])([A-Z2-9]{6}):(.+)$");
+        "^HZ1:F([BZD])([A-Z2-9]{6})\\.(?:([0-9]+)\\.)?([A-Z2-9]{6}):(.+)$");
+    static const std::regex rx_f("^HZ1:F([BZDA])([A-Z2-9]{6}):(.+)$");
     if (std::regex_match(s, m, rx_e))
       return decode_keyed(m[1], m[2], profile, crypt);
     if (std::regex_match(s, m, rx_fp))
@@ -725,7 +812,7 @@ static int cmd_decode(Profile* profile, std::string payload, const CryptOptions&
       print_content(out);
       return 0;
     }
-    if (frag[0] == 'B' || frag[0] == 'Z') {
+    if (frag[0] == 'B' || frag[0] == 'Z' || frag[0] == 'D') {
       bytes body = base64url_decode(frag.substr(1));
       bytes out = decompress_with(frag[0], body, nullptr);
       print_content(out);
@@ -761,8 +848,18 @@ static int cmd_decode(Profile* profile, std::string payload, const CryptOptions&
 
 // Seal a compressed payload fetch-free and print it. The header gains the
 // salt -- six or seven characters -- and the body does not grow at all.
+// A payload goes out as its text, or with --binary as the binary frame: raw
+// bytes and no newline, because every byte of a frame is content.
+static int emit(const std::string& payload, bool binary) {
+  if (!binary) { std::cout << payload << "\n"; return 0; }
+  const bytes frame = payload_to_binary(payload);
+  std::cout.write((const char*)frame.data(), (std::streamsize)frame.size());
+  std::cout.flush();
+  return 0;
+}
+
 static int emit_free(const bytes& packed, char codec, const std::string& pid,
-                     int version, const CryptOptions& o) {
+                     int version, const CryptOptions& o, bool binary) {
   const std::string code = resolve_code(o, pid);
   if (code.empty())
     die("the fetch-free suite has no secret but the password, so it cannot be "
@@ -781,14 +878,19 @@ static int emit_free(const bytes& packed, char codec, const std::string& pid,
       pid.empty() ? "" : "dict-v" + std::to_string(version), "");
   const bytes key = derive_code_key(
       derive_profile_key(code, pid, pid.empty() ? 0 : (unsigned)version), salt);
-  std::cout << "HZ1:F" << codec;
+  std::string out = "HZ1:F" + k;
   if (!pid.empty())
-    std::cout << pid << (version > 1 ? "." + std::to_string(version) : "") << ".";
-  std::cout << salt << ":" << base45_encode(seal(key, tweak, packed, nullptr)) << "\n";
-  return 0;
+    out += pid + (version > 1 ? "." + std::to_string(version) : "") + ".";
+  out += salt + ":" + base45_encode(seal(key, tweak, packed, nullptr));
+  return emit(out, binary);
 }
 
-static int cmd_encode(Profile* profile, char packed_codec, const CryptOptions* crypt) {
+// `codec` is the packed codec, or with a profile an override of the codec the
+// profile names (0 = none). The header carries the letter actually used, and
+// the dictionary is just bytes to B, Z and D alike.
+static int cmd_encode(Profile* profile, char codec, const CryptOptions* crypt,
+                      bool binary) {
+  if (profile && (codec ? codec : profile->codec) == 'A') die(A_NO_PROFILE);
   const std::string input = read_stdin();
   // Only a profile needs JSON — it has a schema to satisfy. Packing takes
   // whatever it is given: JSON gets minified first, which is free and usually
@@ -799,25 +901,27 @@ static int cmd_encode(Profile* profile, char packed_codec, const CryptOptions* c
 
   if (!profile) {
     const std::string body = is_json ? data.dump() : input;
-    bytes packed = compress_with(packed_codec, bytes(body.begin(), body.end()), nullptr);
-    if (crypt) return emit_free(packed, packed_codec, "", 0, *crypt);
-    std::cout << "HZ1:P" << packed_codec << ":" << base45_encode(packed) << "\n";
-    return 0;
+    prepare_codec(codec);
+    const bytes raw(body.begin(), body.end());
+    bytes packed = compress_with(codec, raw, nullptr);
+    if (crypt) return emit_free(sealed_stream(packed, raw, codec), codec, "", 0, *crypt, binary);
+    return emit(std::string("HZ1:P") + codec + ":" + base45_encode(packed), binary);
   }
   if (!is_json)
     die("a profile encodes a JSON document against its schema — this input is "
         "not JSON; use --packed instead");
+  const char k = codec ? codec : profile->codec;
   const json& schema = profile->config.at("schema");
   json tuple = schema.is_null() ? data : encode_object(data, schema.at("fields"));
   std::string ser = tuple.dump();
   int version = profile->config.value("dictVersion", 1);
   bytes dict = load_dictionary(*profile, version);
-  bytes packed = compress_with(profile->codec, bytes(ser.begin(), ser.end()), &dict);
-  if (crypt) return emit_free(packed, profile->codec, profile->id, version, *crypt);
-  std::cout << "HZ1:R" << profile->codec << profile->id
-            << (version > 1 ? "." + std::to_string(version) : "")
-            << ":" << base45_encode(packed) << "\n";
-  return 0;
+  const bytes raw(ser.begin(), ser.end());
+  bytes packed = compress_with(k, raw, &dict);
+  if (crypt) return emit_free(sealed_stream(packed, raw, k), k, profile->id, version, *crypt, binary);
+  return emit(std::string("HZ1:R") + k + profile->id +
+              (version > 1 ? "." + std::to_string(version) : "") +
+              ":" + base45_encode(packed), binary);
 }
 
 // -------------------------------------------------------------------- main
@@ -828,12 +932,22 @@ int main(int argc, char** argv) {
       "usage:\n"
       "  hzqr-cli bundle [-d <dir>]                           install the whole catalogue\n"
       "  hzqr-cli fetch  -i <PROFILE-ID> [-b <base-url>] [-d <dir>]\n"
-      "  hzqr-cli decode [-c <profile.json>] [-p <payload>] [--offline]\n"
-      "                  [--code <password>] [--server <url>] [--key-record <file>]\n"
+      "  hzqr-cli decode [-c <profile.json>] [-p <payload> | --payload-file <file>]\n"
+      "                  [--offline] [--code <password>] [--server <url>]\n"
+      "                  [--key-record <file>]\n"
       "  hzqr-cli encode -i <PROFILE-ID>                      < data.json\n"
       "  hzqr-cli encode -c <profile.json> [--offline]        < data.json\n"
-      "  hzqr-cli encode --packed [-k B|Z]                    < data.json\n"
+      "  hzqr-cli encode --packed [-k B|Z|D|A] [--binary]     < data.json\n"
       "  ... encode ... --suite F --code <password>           encrypt, fetch-free\n"
+      "  hzqr-cli to-binary   < payload.txt > frame.bin       text payload to binary frame\n"
+      "  hzqr-cli from-binary < frame.bin                     and back\n"
+      "\n"
+      "Codecs: B brotli, Z zstd, D DaVinci, A Aurgus. With a profile, -k B|Z|D\n"
+      "overrides the codec the profile names. A has its prior built in: --packed\n"
+      "only, and documents of 1 to 8192 bytes.\n"
+      "--binary writes the binary frame (raw bytes, for a QR code in byte mode)\n"
+      "instead of the text payload; only --packed payloads have one. decode\n"
+      "reads a binary frame from stdin or --payload-file (first byte >= 0x80).\n"
       "\n"
       "The password is taken from --code (`-` reads a line from stdin), else\n"
       "$HZQR_CODE, else the per-profile store in ~/.config/hzqr/codes.json.\n";
@@ -845,13 +959,30 @@ int main(int argc, char** argv) {
     try { return cmd_crypt_vectors(args[1]); }
     catch (const std::exception& e) { die(e.what()); }
   }
+  // The binary frame by itself, stdin to stdout: a text payload to the bytes
+  // a byte-mode QR code carries, and back. Nothing is decoded or decrypted.
+  if (cmd == "to-binary" || cmd == "from-binary") {
+    if (args.size() != 1) die(cmd + " takes no arguments: stdin to stdout");
+    try {
+      const std::string in = read_stdin();
+      if (cmd == "to-binary") {
+        const bytes frame = payload_to_binary(in);
+        std::cout.write((const char*)frame.data(), (std::streamsize)frame.size());
+      } else {
+        std::cout << payload_from_binary(bytes(in.begin(), in.end())) << "\n";
+      }
+      std::cout.flush();
+      return 0;
+    } catch (const std::exception& e) { die(e.what()); }
+  }
   std::string config_path, payload, id, dir = ".", suite;
   CryptOptions crypt;
   // The catalogue is published separately and publicly; the server is the
   // fallback for profiles that are not in it (a user's own, for instance).
   std::string bas = "https://raw.githubusercontent.com/hugowikstrom/"
                     "hzqr-catalog/main/profiles";
-  bool offline = false, packed = false;
+  std::string payload_file;
+  bool offline = false, packed = false, binary = false, codec_given = false;
   char codec = 'B';
   for (size_t i = 1; i < args.size(); i++) {
     auto need = [&](const char* flag) -> std::string {
@@ -863,7 +994,15 @@ int main(int argc, char** argv) {
     else if (args[i] == "-i") id = need("-i");
     else if (args[i] == "-b") bas = need("-b");
     else if (args[i] == "-d") dir = need("-d");
-    else if (args[i] == "-k") codec = need("-k")[0];
+    else if (args[i] == "-k") {
+      const std::string k = need("-k");
+      if (k.size() != 1 || std::string("BZDA").find(k[0]) == std::string::npos)
+        die("-k takes B (brotli), Z (zstd), D (DaVinci) or A (Aurgus), not " + k);
+      codec = k[0];
+      codec_given = true;
+    }
+    else if (args[i] == "--payload-file") payload_file = need("--payload-file");
+    else if (args[i] == "--binary") binary = true;
     else if (args[i] == "--offline") offline = true;
     else if (args[i] == "--code") { crypt.code = need("--code"); crypt.code_given = true; }
     else if (args[i] == "--server") crypt.server = need("--server");
@@ -878,6 +1017,10 @@ int main(int argc, char** argv) {
     die("this tool encrypts with --suite F only: the other suites mint a key "
         "record, and that is the server's to create");
   if (!suite.empty() && cmd != "encode") die("--suite belongs to encode");
+  if (binary && cmd != "encode") die("--binary belongs to encode");
+  if (!payload_file.empty() && cmd != "decode") die("--payload-file belongs to decode");
+  if (!payload_file.empty() && !payload.empty())
+    die("give the payload with -p or with --payload-file, not both");
   try {
     if (cmd == "bundle") return cmd_bundle(dir == "." ? "" : dir);
     if (cmd == "fetch") {
@@ -894,10 +1037,22 @@ int main(int argc, char** argv) {
     if (!config_path.empty()) profile = load_profile(config_path, offline);
     if (cmd == "decode") {
       if (payload.empty()) {
-        if (crypt.code_given && crypt.code == "-")
+        if (payload_file.empty() && crypt.code_given && crypt.code == "-")
           die("--code - reads the password from stdin, so the payload has to "
-              "come from -p");
-        payload = read_stdin();
+              "come from -p or --payload-file");
+        if (!payload_file.empty()) {
+          auto f = read_file(payload_file);
+          if (!f) die("cannot read payload file: " + payload_file);
+          payload.assign(f->begin(), f->end());
+        } else {
+          payload = read_stdin();
+        }
+        // A binary frame, as scanned out of a byte-mode QR code. No text
+        // payload starts with a byte >= 0x80. It is turned into its text form
+        // here, before anything strips a line break out of it: in a frame
+        // every byte is content.
+        if (!payload.empty() && (unsigned char)payload[0] >= 0x80)
+          payload = payload_from_binary(bytes(payload.begin(), payload.end()));
       }
       return cmd_decode(profile ? &*profile : nullptr, payload, crypt);
     }
@@ -906,9 +1061,11 @@ int main(int argc, char** argv) {
         die("--code - reads the password from stdin, which encode needs for "
             "the document; use $HZQR_CODE instead");
       const CryptOptions* seal_with = suite.empty() ? nullptr : &crypt;
-      if (packed) return cmd_encode(nullptr, codec, seal_with);
+      if (binary && !packed)
+        die("--binary needs --packed: profile payloads have no binary frame");
+      if (packed) return cmd_encode(nullptr, codec, seal_with, binary);
       if (!profile) die("encode needs -c <profile.json>, -i <ID> or --packed");
-      return cmd_encode(&*profile, codec, seal_with);
+      return cmd_encode(&*profile, codec_given ? codec : 0, seal_with, false);
     }
     die("unknown command: " + cmd);
   } catch (const std::exception& e) {

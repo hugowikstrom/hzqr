@@ -1,0 +1,797 @@
+{
+ "holdout/catalog-spareparts-de.json": {
+  "bytes": 1197,
+  "format": "json",
+  "group": "holdout",
+  "plain": {
+   "A": {
+    "none": 525,
+    "profile": 363,
+    "universal": 343
+   },
+   "B": {
+    "none": 578,
+    "profile": 532,
+    "universal": 498
+   },
+   "D": {
+    "none": 618,
+    "profile": 454,
+    "universal": 397
+   },
+   "Z": {
+    "none": 648,
+    "profile": 571,
+    "universal": 533
+   },
+   "profile": "75QUBW"
+  },
+  "schema": {
+   "A": {
+    "none": 531,
+    "profile": 449,
+    "universal": 463
+   },
+   "B": {
+    "none": 568,
+    "profile": 554,
+    "universal": 558
+   },
+   "D": {
+    "none": 584,
+    "profile": 483,
+    "universal": 490
+   },
+   "Z": {
+    "none": 621,
+    "profile": 580,
+    "universal": 581
+   },
+   "profile": "75QUBW"
+  },
+  "transform": "json-shape-v2",
+  "transformedBytes": 1175
+ },
+ "holdout/certificate-training-sv.json": {
+  "bytes": 1252,
+  "format": "json",
+  "group": "holdout",
+  "plain": {
+   "A": {
+    "none": 560,
+    "profile": 346,
+    "universal": 305
+   },
+   "B": {
+    "none": 611,
+    "profile": 534,
+    "universal": 456
+   },
+   "D": {
+    "none": 657,
+    "profile": 468,
+    "universal": 367
+   },
+   "Z": {
+    "none": 679,
+    "profile": 589,
+    "universal": 472
+   },
+   "profile": "JHOA3S"
+  },
+  "schema": {
+   "A": {
+    "none": 562,
+    "profile": 444,
+    "universal": 442
+   },
+   "B": {
+    "none": 604,
+    "profile": 571,
+    "universal": 551
+   },
+   "D": {
+    "none": 636,
+    "profile": 497,
+    "universal": 463
+   },
+   "Z": {
+    "none": 651,
+    "profile": 597,
+    "universal": 566
+   },
+   "profile": "JHOA3S"
+  },
+  "transform": "json-shape-v2",
+  "transformedBytes": 1232
+ },
+ "holdout/contact-emergency-es.json": {
+  "bytes": 708,
+  "format": "json",
+  "group": "holdout",
+  "plain": {
+   "A": {
+    "none": 264,
+    "profile": 242,
+    "universal": 113
+   },
+   "B": {
+    "none": 297,
+    "profile": 294,
+    "universal": 236
+   },
+   "D": {
+    "none": 335,
+    "profile": 294,
+    "universal": 157
+   },
+   "Z": {
+    "none": 352,
+    "profile": 345,
+    "universal": 254
+   },
+   "profile": "H5D36D"
+  },
+  "schema": {
+   "A": {
+    "none": 275,
+    "profile": 248,
+    "universal": 230
+   },
+   "B": {
+    "none": 275,
+    "profile": 274,
+    "universal": 273
+   },
+   "D": {
+    "none": 319,
+    "profile": 277,
+    "universal": 240
+   },
+   "Z": {
+    "none": 331,
+    "profile": 321,
+    "universal": 291
+   },
+   "profile": "E2BCA4"
+  },
+  "transform": "json-shape-v2",
+  "transformedBytes": 677
+ },
+ "holdout/credential-badge-en.json": {
+  "bytes": 782,
+  "format": "json",
+  "group": "holdout",
+  "plain": {
+   "A": {
+    "none": 324,
+    "profile": 182,
+    "universal": 137
+   },
+   "B": {
+    "none": 339,
+    "profile": 285,
+    "universal": 246
+   },
+   "D": {
+    "none": 376,
+    "profile": 270,
+    "universal": 185
+   },
+   "Z": {
+    "none": 401,
+    "profile": 330,
+    "universal": 259
+   },
+   "profile": "75QUBW"
+  },
+  "schema": {
+   "A": {
+    "none": 324,
+    "profile": 168,
+    "universal": 257
+   },
+   "B": {
+    "none": 320,
+    "profile": 220,
+    "universal": 321
+   },
+   "D": {
+    "none": 360,
+    "profile": 172,
+    "universal": 273
+   },
+   "Z": {
+    "none": 384,
+    "profile": 244,
+    "universal": 327
+   },
+   "profile": "Z7HJ4R"
+  },
+  "transform": "json-shape-v2",
+  "transformedBytes": 759
+ },
+ "holdout/form-consent-de.json": {
+  "bytes": 943,
+  "format": "json",
+  "group": "holdout",
+  "plain": {
+   "A": {
+    "none": 358,
+    "profile": 237,
+    "universal": 192
+   },
+   "B": {
+    "none": 398,
+    "profile": 369,
+    "universal": 300
+   },
+   "D": {
+    "none": 441,
+    "profile": 319,
+    "universal": 223
+   },
+   "Z": {
+    "none": 446,
+    "profile": 397,
+    "universal": 303
+   },
+   "profile": "ORT5ID"
+  },
+  "schema": {
+   "A": {
+    "none": 358,
+    "profile": 232,
+    "universal": 303
+   },
+   "B": {
+    "none": 393,
+    "profile": 334,
+    "universal": 387
+   },
+   "D": {
+    "none": 411,
+    "profile": 261,
+    "universal": 325
+   },
+   "Z": {
+    "none": 436,
+    "profile": 346,
+    "universal": 404
+   },
+   "profile": "Z7HJ4R"
+  },
+  "transform": "json-shape-v2",
+  "transformedBytes": 891
+ },
+ "holdout/inventory-stock-fr.json": {
+  "bytes": 900,
+  "format": "json",
+  "group": "holdout",
+  "plain": {
+   "A": {
+    "none": 343,
+    "profile": 293,
+    "universal": 183
+   },
+   "B": {
+    "none": 414,
+    "profile": 401,
+    "universal": 317
+   },
+   "D": {
+    "none": 413,
+    "profile": 346,
+    "universal": 239
+   },
+   "Z": {
+    "none": 455,
+    "profile": 442,
+    "universal": 337
+   },
+   "profile": "INHTVN"
+  },
+  "schema": {
+   "A": {
+    "none": 351,
+    "profile": 298,
+    "universal": 306
+   },
+   "B": {
+    "none": 389,
+    "profile": 383,
+    "universal": 381
+   },
+   "D": {
+    "none": 386,
+    "profile": 332,
+    "universal": 321
+   },
+   "Z": {
+    "none": 433,
+    "profile": 420,
+    "universal": 404
+   },
+   "profile": "XH344E"
+  },
+  "transform": "json-shape-v2",
+  "transformedBytes": 875
+ },
+ "holdout/invoice-reminder-es.json": {
+  "bytes": 789,
+  "format": "json",
+  "group": "holdout",
+  "plain": {
+   "A": {
+    "none": 355,
+    "profile": 244,
+    "universal": 169
+   },
+   "B": {
+    "none": 389,
+    "profile": 369,
+    "universal": 287
+   },
+   "D": {
+    "none": 417,
+    "profile": 306,
+    "universal": 217
+   },
+   "Z": {
+    "none": 448,
+    "profile": 407,
+    "universal": 288
+   },
+   "profile": "ORT5ID"
+  },
+  "schema": {
+   "A": {
+    "none": 358,
+    "profile": 281,
+    "universal": 296
+   },
+   "B": {
+    "none": 377,
+    "profile": 358,
+    "universal": 370
+   },
+   "D": {
+    "none": 397,
+    "profile": 306,
+    "universal": 313
+   },
+   "Z": {
+    "none": 429,
+    "profile": 398,
+    "universal": 388
+   },
+   "profile": "IQRTFV"
+  },
+  "transform": "json-shape-v2",
+  "transformedBytes": 789
+ },
+ "holdout/log-security-en.json": {
+  "bytes": 1238,
+  "format": "json",
+  "group": "holdout",
+  "plain": {
+   "A": {
+    "none": 486,
+    "profile": 355,
+    "universal": 276
+   },
+   "B": {
+    "none": 496,
+    "profile": 490,
+    "universal": 440
+   },
+   "D": {
+    "none": 572,
+    "profile": 459,
+    "universal": 356
+   },
+   "Z": {
+    "none": 605,
+    "profile": 575,
+    "universal": 451
+   },
+   "profile": "75QUBW"
+  },
+  "schema": {
+   "A": {
+    "none": 502,
+    "profile": 411,
+    "universal": 416
+   },
+   "B": {
+    "none": 474,
+    "profile": 474,
+    "universal": 487
+   },
+   "D": {
+    "none": 552,
+    "profile": 425,
+    "universal": 428
+   },
+   "Z": {
+    "none": 577,
+    "profile": 531,
+    "universal": 515
+   },
+   "profile": "5NM4CE"
+  },
+  "transform": "json-shape-v2",
+  "transformedBytes": 1212
+ },
+ "holdout/manual-troubleshooting-sv.json": {
+  "bytes": 1773,
+  "format": "json",
+  "group": "holdout",
+  "plain": {
+   "A": {
+    "none": 766,
+    "profile": 636,
+    "universal": 538
+   },
+   "B": {
+    "none": 841,
+    "profile": 810,
+    "universal": 721
+   },
+   "D": {
+    "none": 874,
+    "profile": 682,
+    "universal": 608
+   },
+   "Z": {
+    "none": 910,
+    "profile": 858,
+    "universal": 748
+   },
+   "profile": "PV627V"
+  },
+  "schema": {
+   "A": {
+    "none": 763,
+    "profile": 648,
+    "universal": 631
+   },
+   "B": {
+    "none": 828,
+    "profile": 803,
+    "universal": 776
+   },
+   "D": {
+    "none": 843,
+    "profile": 670,
+    "universal": 683
+   },
+   "Z": {
+    "none": 891,
+    "profile": 833,
+    "universal": 795
+   },
+   "profile": "PV627V"
+  },
+  "transform": "json-shape-v2",
+  "transformedBytes": 1764
+ },
+ "holdout/product-specs-de.json": {
+  "bytes": 806,
+  "format": "json",
+  "group": "holdout",
+  "plain": {
+   "A": {
+    "none": 297,
+    "profile": 136,
+    "universal": 145
+   },
+   "B": {
+    "none": 349,
+    "profile": 309,
+    "universal": 265
+   },
+   "D": {
+    "none": 348,
+    "profile": 211,
+    "universal": 195
+   },
+   "Z": {
+    "none": 386,
+    "profile": 304,
+    "universal": 271
+   },
+   "profile": "75QUBW"
+  },
+  "schema": {
+   "A": {
+    "none": 297,
+    "profile": 222,
+    "universal": 258
+   },
+   "B": {
+    "none": 329,
+    "profile": 298,
+    "universal": 316
+   },
+   "D": {
+    "none": 325,
+    "profile": 240,
+    "universal": 265
+   },
+   "Z": {
+    "none": 356,
+    "profile": 309,
+    "universal": 330
+   },
+   "profile": "75QUBW"
+  },
+  "transform": "json-shape-v2",
+  "transformedBytes": 772
+ },
+ "holdout/program-conference-fr.json": {
+  "bytes": 1202,
+  "format": "json",
+  "group": "holdout",
+  "plain": {
+   "A": {
+    "none": 472,
+    "profile": 339,
+    "universal": 261
+   },
+   "B": {
+    "none": 522,
+    "profile": 486,
+    "universal": 402
+   },
+   "D": {
+    "none": 566,
+    "profile": 439,
+    "universal": 322
+   },
+   "Z": {
+    "none": 593,
+    "profile": 540,
+    "universal": 419
+   },
+   "profile": "JHOA3S"
+  },
+  "schema": {
+   "A": {
+    "none": 475,
+    "profile": 403,
+    "universal": 401
+   },
+   "B": {
+    "none": 521,
+    "profile": 483,
+    "universal": 481
+   },
+   "D": {
+    "none": 536,
+    "profile": 420,
+    "universal": 424
+   },
+   "Z": {
+    "none": 564,
+    "profile": 528,
+    "universal": 518
+   },
+   "profile": "CIIFJ5"
+  },
+  "transform": "json-shape-v2",
+  "transformedBytes": 1179
+ },
+ "holdout/report-audit-es.json": {
+  "bytes": 1452,
+  "format": "json",
+  "group": "holdout",
+  "plain": {
+   "A": {
+    "none": 633,
+    "profile": 495,
+    "universal": 454
+   },
+   "B": {
+    "none": 688,
+    "profile": 669,
+    "universal": 624
+   },
+   "D": {
+    "none": 721,
+    "profile": 571,
+    "universal": 526
+   },
+   "Z": {
+    "none": 778,
+    "profile": 727,
+    "universal": 665
+   },
+   "profile": "ORT5ID"
+  },
+  "schema": {
+   "A": {
+    "none": 643,
+    "profile": 551,
+    "universal": 573
+   },
+   "B": {
+    "none": 685,
+    "profile": 677,
+    "universal": 701
+   },
+   "D": {
+    "none": 707,
+    "profile": 588,
+    "universal": 606
+   },
+   "Z": {
+    "none": 769,
+    "profile": 734,
+    "universal": 735
+   },
+   "profile": "ORT5ID"
+  },
+  "transform": "json-shape-v2",
+  "transformedBytes": 1449
+ },
+ "holdout/route-hiking-sv.json": {
+  "bytes": 938,
+  "format": "json",
+  "group": "holdout",
+  "plain": {
+   "A": {
+    "none": 398,
+    "profile": 325,
+    "universal": 215
+   },
+   "B": {
+    "none": 458,
+    "profile": 446,
+    "universal": 358
+   },
+   "D": {
+    "none": 456,
+    "profile": 368,
+    "universal": 268
+   },
+   "Z": {
+    "none": 516,
+    "profile": 492,
+    "universal": 381
+   },
+   "profile": "PV627V"
+  },
+  "schema": {
+   "A": {
+    "none": 403,
+    "profile": 342,
+    "universal": 345
+   },
+   "B": {
+    "none": 451,
+    "profile": 437,
+    "universal": 418
+   },
+   "D": {
+    "none": 437,
+    "profile": 356,
+    "universal": 360
+   },
+   "Z": {
+    "none": 488,
+    "profile": 464,
+    "universal": 445
+   },
+   "profile": "PV627V"
+  },
+  "transform": "json-shape-v2",
+  "transformedBytes": 950
+ },
+ "holdout/shipping-customs-en.json": {
+  "bytes": 918,
+  "format": "json",
+  "group": "holdout",
+  "plain": {
+   "A": {
+    "none": 381,
+    "profile": 179,
+    "universal": 165
+   },
+   "B": {
+    "none": 403,
+    "profile": 249,
+    "universal": 286
+   },
+   "D": {
+    "none": 456,
+    "profile": 258,
+    "universal": 214
+   },
+   "Z": {
+    "none": 494,
+    "profile": 260,
+    "universal": 295
+   },
+   "profile": "XH344E"
+  },
+  "schema": {
+   "A": {
+    "none": 377,
+    "profile": 38,
+    "universal": 301
+   },
+   "B": {
+    "none": 383,
+    "profile": 29,
+    "universal": 377
+   },
+   "D": {
+    "none": 411,
+    "profile": 80,
+    "universal": 311
+   },
+   "Z": {
+    "none": 446,
+    "profile": 40,
+    "universal": 377
+   },
+   "profile": "XH344E"
+  },
+  "transform": "json-shape-v2",
+  "transformedBytes": 888
+ },
+ "holdout/warranty-claim-fr.json": {
+  "bytes": 1155,
+  "format": "json",
+  "group": "holdout",
+  "plain": {
+   "A": {
+    "none": 545,
+    "profile": 423,
+    "universal": 373
+   },
+   "B": {
+    "none": 609,
+    "profile": 571,
+    "universal": 522
+   },
+   "D": {
+    "none": 603,
+    "profile": 513,
+    "universal": 437
+   },
+   "Z": {
+    "none": 672,
+    "profile": 620,
+    "universal": 561
+   },
+   "profile": "JHOA3S"
+  },
+  "schema": {
+   "A": {
+    "none": 552,
+    "profile": 529,
+    "universal": 477
+   },
+   "B": {
+    "none": 603,
+    "profile": 598,
+    "universal": 598
+   },
+   "D": {
+    "none": 593,
+    "profile": 566,
+    "universal": 518
+   },
+   "Z": {
+    "none": 654,
+    "profile": 650,
+    "universal": 621
+   },
+   "profile": "E2BCA4"
+  },
+  "transform": "json-shape-v2",
+  "transformedBytes": 1141
+ }
+}

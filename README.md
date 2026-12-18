@@ -77,8 +77,9 @@ can lock it for fifteen minutes. Passwords the tools generate are 16
 characters (79 bits), which is what the other suites rely on.
 
 `<K>` is the codec: `B` = brotli -q 11 (default; measured 5–9 % smaller than
-zstd -19 on JSON), `Z` = zstd -19, `D` = DaVinci — smaller again, and CLI-only
-for now; see [Codec D](#codec-d-davinci) below. The web tool's **Analyze** step
+zstd -19 on JSON), `Z` = zstd -19, `D` = DaVinci and `A` = Aurgus — two context-mixing codecs,
+smaller again; see [Codec D](#codec-d-davinci) and [Codec A](#codec-a-aurgus)
+below. The web tool's **Analyze** step
 measures every option — payload actually built, QR encoder actually asked — and
 recommends one.
 
@@ -180,30 +181,96 @@ Three further things that were measured rather than assumed:
   profile selection, which measures a shortlist. Score the shortlist with
   brotli and pack the winner with D.
 
-### Why it is CLI-only
+### The letter pins a model set
 
 The letter `D` pins **model set 2**, not merely "DaVinci". A context-mixing
 stream is decodable only by the exact model stack that produced it, and that
 stack is still being improved — so a new model set gets a new letter and
-leaves every printed `D` alone. `python/hzqr.py` asks the binary
-(`davinci modelset`) and refuses a mismatch instead of producing a payload
-nothing can read back. This is the same discipline the dictionaries are
-already under, and for the same reason: a printed code must decode forever.
+leaves every printed `D` alone. Every implementation asks the build which
+model set it is and refuses a mismatch instead of producing a payload nothing
+can read back. This is the same discipline the dictionaries are already
+under, and for the same reason: a printed code must decode forever.
 
-It is deliberately **not** reachable from the web tool, the server or any
-catalogue profile, because the browser and PWA decoders are JavaScript and
-there is no DaVinci build for them yet. Until there is, a `D` code is
-readable only where the binary is — so do not print production codes with it.
-Encode it with `--codec D` and set `HZQR_DAVINCI` to the binary, or put it on
-`PATH`:
+### Where D and A can be read
+
+DaVinci and Aurgus are carried in source under [`codecs/`](codecs/) and built
+with `make -C codecs`. All four implementations use that one source, and
+[`testdata/codec-ad-vectors.json`](testdata/codec-ad-vectors.json) holds the
+bytes they must all write:
+
+| | how it reaches the codecs |
+|---|---|
+| `python/hzqr.py` | runs the built programs (`HZQR_DAVINCI`, `HZQR_AURGUS` override) |
+| the server, and through it the web tool and `/scan` | runs the built programs; a server without them answers 501 for `D` and `A` and offers `B` and `Z` as before |
+| `cpp/hzqr` | links the same sources |
+| the Android app | links the same sources through the NDK |
+
+The browser pages never decoded anything themselves — they hand the payload
+to the server — so they read `D` and `A` wherever the server does. What they
+cannot do is read them **offline**; the Android app and the two command-line
+tools can.
+
+No catalogue profile names `D`: the published catalogue is what printed codes
+resolve against, and it is unchanged. `--codec D` on a profile code is an
+override at encode time and is spelled out in the payload header.
 
 ```sh
+make -C codecs
 hzqr encode --id <ID> --codec D < doc.json
+hzqr encode --packed --codec A < doc.json
 ```
 
-The encrypted suites refuse the override: the codec letter is part of the
-key-derivation tweak, and a mismatch there does not raise — it decrypts to
-garbage and reads as a mistyped password.
+With a profile, the encrypted suites refuse the override: the codec letter is
+part of the key-derivation tweak, and a mismatch there does not raise — it
+decrypts to garbage and reads as a mistyped password.
+
+## Codec A: Aurgus
+
+Aurgus is a context-mixing coder built for this one job: a document of at
+most 8192 bytes, with **no profile, no schema and no dictionary to choose**.
+A tolerant JSON/XML/line parser tells the model where in the structure each
+byte is, and half a megabyte of general prior — hZqr's own prose and
+documents, and licence-clean system files — is compiled in.
+[`codecs/aurgus/`](codecs/aurgus/) is the coder; E26 is how it was arrived at
+and E27 is the measurement below.
+
+Bytes for hZqr's 15 held-out documents (16 053 bytes minified) and for 275
+system files nothing here was built for (465 100 bytes), from
+[E27](research/E27-codec-matrix/):
+
+| | holdout | system files |
+|---|---:|---:|
+| zstd -19 | 8 383 | 167 145 |
+| brotli -q 11 | 7 392 | 139 401 |
+| brotli + the best catalogue profile | 6 814 | 135 190 |
+| DaVinci + the same profile | 5 958 | 125 050 |
+| DaVinci + Aurgus's prior as its dictionary | 4 711 | 127 822 |
+| **Aurgus** | **3 869** | **109 183** |
+
+Aurgus is the smallest of the shippable configurations on all 15 holdout
+documents and on 262 of the 275 system files, and puts the holdout documents
+4.4 QR versions lower at the mean than today's best text code. The shipped
+structure transform makes it *larger* (3 869 becomes 5 699), so it is never
+combined with one.
+
+`A` is valid only in the packed forms (`HZ1:PA:` and the fetch-free encrypted
+`HZ1:FA<salt>:`): it takes no dictionary, so there is nothing for a profile
+to add. The cost is on the machine, not in the code: the first run primes the
+model (about twelve seconds, once per machine) and writes a 52 MB cache file;
+after that a code takes about a tenth of a second. The stream has no checksum
+of its own — the QR code's error correction, and the cipher's check when the
+code is encrypted, are what catch damage.
+
+## The binary frame
+
+A QR code in byte mode can carry the codec's bytes as they are. The binary
+frame is one marker byte followed by exactly the bytes the text form would
+have Base45-encoded, so it is the same code in a smaller wrapping:
+`hzqr encode --packed --binary`, or **Binary QR code** in the web tool. Only
+the packed forms have one, and only a scanner that hands over bytes can read
+it — hZqr's own pages, the Android app and `zbarimg -Sbinary`; a phone's
+camera app will show noise. [`codecs/FORMAT.md`](codecs/FORMAT.md) is the
+contract.
 
 ## The C++ CLI
 

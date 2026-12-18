@@ -94,6 +94,10 @@ class MainActivity : AppCompatActivity() {
             startActivity(Intent(this, ProfilesActivity::class.java))
         }
 
+        // Codec A primes its model on first use and keeps it here. The decode
+        // that does the priming runs in handlePayload, on Dispatchers.Default.
+        Native.setAurgusCache(cacheDir.absolutePath)
+
         installCatalogue()
         handleIntent(intent)
     }
@@ -230,8 +234,13 @@ class MainActivity : AppCompatActivity() {
     }
 
     // ------------------------------------------------------------ decoding
+    // Off the UI thread: the first Aurgus (HZ1:PA:) payload primes the model,
+    // which is 10-30 s on a phone, and "decoding" stays on screen meanwhile.
     private fun handlePayload(payload: String) = lifecycleScope.launch {
-        status.setText(R.string.decoding)
+        // The first Aurgus code on a device primes the model, which takes many
+        // seconds; say that it is a one-off rather than leave "Decoding…" up.
+        val primes = payload.trimStart().startsWith("HZ1:PA:") && !Native.aurgusReady()
+        status.setText(if (primes) R.string.preparing else R.string.decoding)
         result.text = ""
         val out = withContext(Dispatchers.Default) { runCatching { decode(payload) } }
         out.onSuccess { (label, json) ->

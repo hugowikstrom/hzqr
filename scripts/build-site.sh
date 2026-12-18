@@ -21,6 +21,8 @@ sed -e "s|](paper/hzqr-paper.md)|](/paper)|g" \
     -e "s|](python/structure.py)|]($GH/python/structure.py)|g" \
     -e "s|](python/encrypt.py)|]($GH/python/encrypt.py)|g" \
     -e "s|](scripts/test.sh)|]($GH/scripts/test.sh)|g" \
+    -e "s|](codecs/FORMAT.md)|]($GH/codecs/FORMAT.md)|g" \
+    -e "s|](codecs/)|]($GHT/codecs)|g" \
     REPORT.md > public/report.md
 
 echo "== public/paper.md from paper/hzqr-paper.md"

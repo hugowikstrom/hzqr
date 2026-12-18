@@ -35,7 +35,8 @@ PROF = ROOT / "catalog" / "profiles"
 
 
 def _exe():
-    return os.environ.get("HZQR_DAVINCI") or shutil.which("davinci")
+    return (os.environ.get("HZQR_DAVINCI") or hzqr._built("davinci")
+            or shutil.which("davinci"))
 
 
 @unittest.skipUnless(_exe(), "the davinci binary is not available")
