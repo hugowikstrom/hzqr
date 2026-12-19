@@ -36,8 +36,23 @@ FetchContent_MakeAvailable(brotli zstd)
 # place rather than copied — two copies would drift.
 set(CORE ${CMAKE_CURRENT_SOURCE_DIR}/../../../../../cpp)
 
+# The two context-mixing codecs, carried in source in the repository: Aurgus
+# (letter A, prior compiled in) and DaVinci (letter D). Plain C, no
+# dependencies. Their bitstreams are format constants: no -march, and for
+# DaVinci -fwrapv -fno-fast-math as its own Makefile has it. Optimised in
+# debug builds too — unoptimised, priming Aurgus takes minutes on a phone.
+set(CODECS ${CMAKE_CURRENT_SOURCE_DIR}/../../../../../codecs)
+set(AURGUS_SRC ${CODECS}/aurgus/aurgus.c ${CODECS}/aurgus/aurgus_prior.c)
+set(DAVINCI_SRC ${CODECS}/davinci/hzqr_dv.c)
+set_source_files_properties(${AURGUS_SRC} PROPERTIES
+  COMPILE_OPTIONS "-std=c11;-O2;-D_POSIX_C_SOURCE=200809L")
+set_source_files_properties(${DAVINCI_SRC} PROPERTIES
+  COMPILE_OPTIONS "-std=c11;-O3;-fwrapv;-fno-fast-math")
+
 add_library(hzqr SHARED
   ${CORE}/hzqr_core.cpp
+  ${AURGUS_SRC}
+  ${DAVINCI_SRC}
   jni.cpp)
 
 target_include_directories(hzqr PRIVATE

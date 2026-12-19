@@ -5,6 +5,8 @@ import com.google.zxing.BinaryBitmap
 import com.google.zxing.DecodeHintType
 import com.google.zxing.MultiFormatReader
 import com.google.zxing.PlanarYUVLuminanceSource
+import com.google.zxing.Result
+import com.google.zxing.ResultMetadataType
 import com.google.zxing.common.HybridBinarizer
 
 /**
@@ -95,12 +97,43 @@ class FrameReader {
     private fun decode(luma: ByteArray, width: Int, height: Int): String? {
         val source = PlanarYUVLuminanceSource(luma, width, height, 0, 0, width, height, false)
         return try {
-            reader.decodeWithState(BinaryBitmap(HybridBinarizer(source))).text
+            payloadOf(reader.decodeWithState(BinaryBitmap(HybridBinarizer(source))))
         } catch (_: Exception) {
             null                      // a frame that will not read is not news
         } finally {
             reader.reset()
         }
+    }
+
+    /**
+     * What the symbol carries, as a text payload.
+     *
+     * A code in byte mode may hold a binary frame: one marker byte >= 0x80
+     * and then the codec's bytes, no Base45. ZXing's `.text` is useless for
+     * that — it has already guessed a character set and re-encoded the bytes
+     * — so the bytes themselves are taken from BYTE_SEGMENTS and turned into
+     * the text payload they stand for. Everything else is text as before:
+     * no byte segments (an alphanumeric code), or a first byte below 0x80
+     * (text that happened to be stored in byte mode).
+     *
+     * A frame that will not convert falls back to the text too, so that the
+     * screen shows a failed decode rather than nothing happening at all.
+     */
+    private fun payloadOf(result: Result): String? {
+        val bytes = byteSegments(result)
+        if (!Native.isBinaryFrame(bytes)) return result.text
+        return runCatching { Native.fromBinary(bytes!!) }.getOrElse { result.text }
+    }
+
+    /** Every byte-mode segment of the symbol, joined; null when there is none. */
+    private fun byteSegments(result: Result): ByteArray? {
+        val segments = (result.resultMetadata?.get(ResultMetadataType.BYTE_SEGMENTS) as? List<*>)
+            ?.filterIsInstance<ByteArray>()
+        if (segments.isNullOrEmpty()) return null
+        if (segments.size == 1) return segments[0]
+        val out = java.io.ByteArrayOutputStream()
+        for (s in segments) out.write(s)
+        return out.toByteArray()
     }
 
     // ------------------------------------------------------------- passes

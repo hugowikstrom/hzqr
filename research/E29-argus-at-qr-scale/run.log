@@ -1,0 +1,6 @@
+1000 documents, 4,121,259 B raw (mean 4121 B); 0 over 8192 B skipped
+  aurgus    300,723 B   x13.70   vs aurgus   +0.0 %
+  prior     395,599 B   x10.42   vs aurgus  +31.5 %
+  cold      694,071 B   x 5.94   vs aurgus +130.8 %
+round-trip failures: {'cold': 0, 'prior': 0, 'aurgus': 0}
+exit=0

@@ -1,0 +1,7017 @@
+{
+ "documents": 1000,
+ "skipped_over_8192": 0,
+ "raw_bytes": 4121259,
+ "broken": {
+  "cold": 0,
+  "prior": 0,
+  "aurgus": 0
+ },
+ "totals": {
+  "cold": 694071,
+  "prior": 395599,
+  "aurgus": 300723
+ },
+ "per_document": [
+  {
+   "doc": "catalog-bundle-de.json",
+   "ra": 4169,
+   "cold": 865,
+   "prior": 447,
+   "aurgus": 365
+  },
+  {
+   "doc": "catalog-bundle-en.json",
+   "ra": 4203,
+   "cold": 832,
+   "prior": 443,
+   "aurgus": 351
+  },
+  {
+   "doc": "catalog-bundle-es.json",
+   "ra": 4282,
+   "cold": 847,
+   "prior": 524,
+   "aurgus": 434
+  },
+  {
+   "doc": "catalog-bundle-fr.json",
+   "ra": 4071,
+   "cold": 844,
+   "prior": 453,
+   "aurgus": 383
+  },
+  {
+   "doc": "catalog-bundle-sv.json",
+   "ra": 4239,
+   "cold": 849,
+   "prior": 483,
+   "aurgus": 386
+  },
+  {
+   "doc": "catalog-clearance-de.json",
+   "ra": 4236,
+   "cold": 888,
+   "prior": 449,
+   "aurgus": 366
+  },
+  {
+   "doc": "catalog-clearance-en.json",
+   "ra": 4015,
+   "cold": 838,
+   "prior": 307,
+   "aurgus": 188
+  },
+  {
+   "doc": "catalog-clearance-es.json",
+   "ra": 4124,
+   "cold": 807,
+   "prior": 506,
+   "aurgus": 415
+  },
+  {
+   "doc": "catalog-clearance-fr.json",
+   "ra": 4107,
+   "cold": 800,
+   "prior": 453,
+   "aurgus": 383
+  },
+  {
+   "doc": "catalog-clearance-sv.json",
+   "ra": 4096,
+   "cold": 896,
+   "prior": 471,
+   "aurgus": 374
+  },
+  {
+   "doc": "catalog-digital-de.json",
+   "ra": 4026,
+   "cold": 896,
+   "prior": 433,
+   "aurgus": 348
+  },
+  {
+   "doc": "catalog-digital-en.json",
+   "ra": 4055,
+   "cold": 863,
+   "prior": 429,
+   "aurgus": 345
+  },
+  {
+   "doc": "catalog-digital-es.json",
+   "ra": 4021,
+   "cold": 862,
+   "prior": 491,
+   "aurgus": 410
+  },
+  {
+   "doc": "catalog-digital-fr.json",
+   "ra": 4068,
+   "cold": 842,
+   "prior": 474,
+   "aurgus": 394
+  },
+  {
+   "doc": "catalog-digital-sv.json",
+   "ra": 4219,
+   "cold": 847,
+   "prior": 485,
+   "aurgus": 387
+  },
+  {
+   "doc": "catalog-rental-de.json",
+   "ra": 4055,
+   "cold": 921,
+   "prior": 435,
+   "aurgus": 357
+  },
+  {
+   "doc": "catalog-rental-en.json",
+   "ra": 4259,
+   "cold": 821,
+   "prior": 449,
+   "aurgus": 354
+  },
+  {
+   "doc": "catalog-rental-es.json",
+   "ra": 4160,
+   "cold": 819,
+   "prior": 524,
+   "aurgus": 424
+  },
+  {
+   "doc": "catalog-rental-fr.json",
+   "ra": 4092,
+   "cold": 837,
+   "prior": 462,
+   "aurgus": 391
+  },
+  {
+   "doc": "catalog-rental-sv.json",
+   "ra": 4201,
+   "cold": 830,
+   "prior": 480,
+   "aurgus": 382
+  },
+  {
+   "doc": "catalog-retail-de.json",
+   "ra": 4272,
+   "cold": 860,
+   "prior": 446,
+   "aurgus": 361
+  },
+  {
+   "doc": "catalog-retail-en.json",
+   "ra": 4007,
+   "cold": 850,
+   "prior": 328,
+   "aurgus": 216
+  },
+  {
+   "doc": "catalog-retail-es.json",
+   "ra": 4155,
+   "cold": 813,
+   "prior": 509,
+   "aurgus": 416
+  },
+  {
+   "doc": "catalog-retail-fr.json",
+   "ra": 4209,
+   "cold": 806,
+   "prior": 464,
+   "aurgus": 393
+  },
+  {
+   "doc": "catalog-retail-sv.json",
+   "ra": 4089,
+   "cold": 883,
+   "prior": 484,
+   "aurgus": 382
+  },
+  {
+   "doc": "catalog-seasonal-de.json",
+   "ra": 4198,
+   "cold": 865,
+   "prior": 451,
+   "aurgus": 367
+  },
+  {
+   "doc": "catalog-seasonal-en.json",
+   "ra": 4107,
+   "cold": 795,
+   "prior": 428,
+   "aurgus": 338
+  },
+  {
+   "doc": "catalog-seasonal-es.json",
+   "ra": 4167,
+   "cold": 826,
+   "prior": 526,
+   "aurgus": 427
+  },
+  {
+   "doc": "catalog-seasonal-fr.json",
+   "ra": 4169,
+   "cold": 793,
+   "prior": 462,
+   "aurgus": 386
+  },
+  {
+   "doc": "catalog-seasonal-sv.json",
+   "ra": 4048,
+   "cold": 869,
+   "prior": 468,
+   "aurgus": 369
+  },
+  {
+   "doc": "catalog-spareparts-de.json",
+   "ra": 4173,
+   "cold": 858,
+   "prior": 432,
+   "aurgus": 352
+  },
+  {
+   "doc": "catalog-spareparts-en.json",
+   "ra": 4055,
+   "cold": 867,
+   "prior": 432,
+   "aurgus": 339
+  },
+  {
+   "doc": "catalog-spareparts-es.json",
+   "ra": 4212,
+   "cold": 823,
+   "prior": 522,
+   "aurgus": 427
+  },
+  {
+   "doc": "catalog-spareparts-fr.json",
+   "ra": 4175,
+   "cold": 801,
+   "prior": 472,
+   "aurgus": 397
+  },
+  {
+   "doc": "catalog-spareparts-sv.json",
+   "ra": 4177,
+   "cold": 828,
+   "prior": 473,
+   "aurgus": 377
+  },
+  {
+   "doc": "catalog-wholesale-de.json",
+   "ra": 4009,
+   "cold": 897,
+   "prior": 308,
+   "aurgus": 228
+  },
+  {
+   "doc": "catalog-wholesale-en.json",
+   "ra": 4039,
+   "cold": 867,
+   "prior": 266,
+   "aurgus": 139
+  },
+  {
+   "doc": "catalog-wholesale-es.json",
+   "ra": 4061,
+   "cold": 853,
+   "prior": 499,
+   "aurgus": 410
+  },
+  {
+   "doc": "catalog-wholesale-fr.json",
+   "ra": 4075,
+   "cold": 849,
+   "prior": 452,
+   "aurgus": 380
+  },
+  {
+   "doc": "catalog-wholesale-sv.json",
+   "ra": 4046,
+   "cold": 869,
+   "prior": 325,
+   "aurgus": 236
+  },
+  {
+   "doc": "certificate-calibration-de.json",
+   "ra": 4238,
+   "cold": 969,
+   "prior": 506,
+   "aurgus": 394
+  },
+  {
+   "doc": "certificate-calibration-en.json",
+   "ra": 4115,
+   "cold": 910,
+   "prior": 470,
+   "aurgus": 358
+  },
+  {
+   "doc": "certificate-calibration-es.json",
+   "ra": 4028,
+   "cold": 960,
+   "prior": 546,
+   "aurgus": 408
+  },
+  {
+   "doc": "certificate-calibration-fr.json",
+   "ra": 4077,
+   "cold": 966,
+   "prior": 493,
+   "aurgus": 375
+  },
+  {
+   "doc": "certificate-calibration-sv.json",
+   "ra": 4239,
+   "cold": 921,
+   "prior": 496,
+   "aurgus": 369
+  },
+  {
+   "doc": "certificate-insurance-de.json",
+   "ra": 4185,
+   "cold": 965,
+   "prior": 499,
+   "aurgus": 394
+  },
+  {
+   "doc": "certificate-insurance-en.json",
+   "ra": 4119,
+   "cold": 901,
+   "prior": 468,
+   "aurgus": 355
+  },
+  {
+   "doc": "certificate-insurance-es.json",
+   "ra": 4088,
+   "cold": 1005,
+   "prior": 564,
+   "aurgus": 424
+  },
+  {
+   "doc": "certificate-insurance-fr.json",
+   "ra": 4158,
+   "cold": 914,
+   "prior": 491,
+   "aurgus": 365
+  },
+  {
+   "doc": "certificate-insurance-sv.json",
+   "ra": 4175,
+   "cold": 928,
+   "prior": 504,
+   "aurgus": 368
+  },
+  {
+   "doc": "certificate-membership-de.json",
+   "ra": 4170,
+   "cold": 937,
+   "prior": 487,
+   "aurgus": 378
+  },
+  {
+   "doc": "certificate-membership-en.json",
+   "ra": 4086,
+   "cold": 952,
+   "prior": 458,
+   "aurgus": 346
+  },
+  {
+   "doc": "certificate-membership-es.json",
+   "ra": 4012,
+   "cold": 975,
+   "prior": 356,
+   "aurgus": 227
+  },
+  {
+   "doc": "certificate-membership-fr.json",
+   "ra": 4181,
+   "cold": 928,
+   "prior": 494,
+   "aurgus": 375
+  },
+  {
+   "doc": "certificate-membership-sv.json",
+   "ra": 4262,
+   "cold": 921,
+   "prior": 507,
+   "aurgus": 373
+  },
+  {
+   "doc": "certificate-origin-de.json",
+   "ra": 4229,
+   "cold": 961,
+   "prior": 500,
+   "aurgus": 391
+  },
+  {
+   "doc": "certificate-origin-en.json",
+   "ra": 4070,
+   "cold": 957,
+   "prior": 464,
+   "aurgus": 351
+  },
+  {
+   "doc": "certificate-origin-es.json",
+   "ra": 4132,
+   "cold": 914,
+   "prior": 550,
+   "aurgus": 405
+  },
+  {
+   "doc": "certificate-origin-fr.json",
+   "ra": 4061,
+   "cold": 959,
+   "prior": 494,
+   "aurgus": 376
+  },
+  {
+   "doc": "certificate-origin-sv.json",
+   "ra": 4037,
+   "cold": 954,
+   "prior": 345,
+   "aurgus": 223
+  },
+  {
+   "doc": "certificate-quality-de.json",
+   "ra": 4162,
+   "cold": 923,
+   "prior": 480,
+   "aurgus": 374
+  },
+  {
+   "doc": "certificate-quality-en.json",
+   "ra": 4083,
+   "cold": 943,
+   "prior": 452,
+   "aurgus": 342
+  },
+  {
+   "doc": "certificate-quality-es.json",
+   "ra": 4100,
+   "cold": 937,
+   "prior": 551,
+   "aurgus": 406
+  },
+  {
+   "doc": "certificate-quality-fr.json",
+   "ra": 4185,
+   "cold": 925,
+   "prior": 502,
+   "aurgus": 377
+  },
+  {
+   "doc": "certificate-quality-sv.json",
+   "ra": 4167,
+   "cold": 904,
+   "prior": 480,
+   "aurgus": 354
+  },
+  {
+   "doc": "certificate-safety-de.json",
+   "ra": 4238,
+   "cold": 976,
+   "prior": 500,
+   "aurgus": 393
+  },
+  {
+   "doc": "certificate-safety-en.json",
+   "ra": 4027,
+   "cold": 931,
+   "prior": 258,
+   "aurgus": 122
+  },
+  {
+   "doc": "certificate-safety-es.json",
+   "ra": 4050,
+   "cold": 960,
+   "prior": 539,
+   "aurgus": 394
+  },
+  {
+   "doc": "certificate-safety-fr.json",
+   "ra": 4024,
+   "cold": 937,
+   "prior": 329,
+   "aurgus": 186
+  },
+  {
+   "doc": "certificate-safety-sv.json",
+   "ra": 4005,
+   "cold": 938,
+   "prior": 329,
+   "aurgus": 190
+  },
+  {
+   "doc": "certificate-training-de.json",
+   "ra": 4155,
+   "cold": 953,
+   "prior": 496,
+   "aurgus": 385
+  },
+  {
+   "doc": "certificate-training-en.json",
+   "ra": 4193,
+   "cold": 910,
+   "prior": 470,
+   "aurgus": 362
+  },
+  {
+   "doc": "certificate-training-es.json",
+   "ra": 4236,
+   "cold": 951,
+   "prior": 567,
+   "aurgus": 422
+  },
+  {
+   "doc": "certificate-training-fr.json",
+   "ra": 4214,
+   "cold": 918,
+   "prior": 492,
+   "aurgus": 379
+  },
+  {
+   "doc": "certificate-training-sv.json",
+   "ra": 4110,
+   "cold": 899,
+   "prior": 498,
+   "aurgus": 358
+  },
+  {
+   "doc": "certificate-vaccination-de.json",
+   "ra": 4281,
+   "cold": 939,
+   "prior": 493,
+   "aurgus": 382
+  },
+  {
+   "doc": "certificate-vaccination-en.json",
+   "ra": 4043,
+   "cold": 944,
+   "prior": 471,
+   "aurgus": 350
+  },
+  {
+   "doc": "certificate-vaccination-es.json",
+   "ra": 4156,
+   "cold": 947,
+   "prior": 568,
+   "aurgus": 419
+  },
+  {
+   "doc": "certificate-vaccination-fr.json",
+   "ra": 4086,
+   "cold": 944,
+   "prior": 476,
+   "aurgus": 357
+  },
+  {
+   "doc": "certificate-vaccination-sv.json",
+   "ra": 4273,
+   "cold": 936,
+   "prior": 501,
+   "aurgus": 373
+  },
+  {
+   "doc": "checklist-audit-de.json",
+   "ra": 4047,
+   "cold": 726,
+   "prior": 303,
+   "aurgus": 223
+  },
+  {
+   "doc": "checklist-audit-en.json",
+   "ra": 4152,
+   "cold": 688,
+   "prior": 348,
+   "aurgus": 287
+  },
+  {
+   "doc": "checklist-audit-es.json",
+   "ra": 4030,
+   "cold": 719,
+   "prior": 391,
+   "aurgus": 309
+  },
+  {
+   "doc": "checklist-audit-fr.json",
+   "ra": 4044,
+   "cold": 706,
+   "prior": 333,
+   "aurgus": 259
+  },
+  {
+   "doc": "checklist-audit-sv.json",
+   "ra": 4116,
+   "cold": 685,
+   "prior": 343,
+   "aurgus": 261
+  },
+  {
+   "doc": "checklist-cleaning-de.json",
+   "ra": 4027,
+   "cold": 684,
+   "prior": 199,
+   "aurgus": 97
+  },
+  {
+   "doc": "checklist-cleaning-en.json",
+   "ra": 4042,
+   "cold": 682,
+   "prior": 312,
+   "aurgus": 255
+  },
+  {
+   "doc": "checklist-cleaning-es.json",
+   "ra": 4123,
+   "cold": 684,
+   "prior": 397,
+   "aurgus": 313
+  },
+  {
+   "doc": "checklist-cleaning-fr.json",
+   "ra": 4090,
+   "cold": 695,
+   "prior": 325,
+   "aurgus": 248
+  },
+  {
+   "doc": "checklist-cleaning-sv.json",
+   "ra": 4071,
+   "cold": 738,
+   "prior": 349,
+   "aurgus": 264
+  },
+  {
+   "doc": "checklist-closing-de.json",
+   "ra": 4054,
+   "cold": 740,
+   "prior": 304,
+   "aurgus": 233
+  },
+  {
+   "doc": "checklist-closing-en.json",
+   "ra": 4087,
+   "cold": 724,
+   "prior": 339,
+   "aurgus": 283
+  },
+  {
+   "doc": "checklist-closing-es.json",
+   "ra": 4078,
+   "cold": 695,
+   "prior": 382,
+   "aurgus": 301
+  },
+  {
+   "doc": "checklist-closing-fr.json",
+   "ra": 4029,
+   "cold": 673,
+   "prior": 282,
+   "aurgus": 180
+  },
+  {
+   "doc": "checklist-closing-sv.json",
+   "ra": 4066,
+   "cold": 738,
+   "prior": 349,
+   "aurgus": 265
+  },
+  {
+   "doc": "checklist-handover-de.json",
+   "ra": 4015,
+   "cold": 739,
+   "prior": 319,
+   "aurgus": 241
+  },
+  {
+   "doc": "checklist-handover-en.json",
+   "ra": 4163,
+   "cold": 654,
+   "prior": 330,
+   "aurgus": 266
+  },
+  {
+   "doc": "checklist-handover-es.json",
+   "ra": 4156,
+   "cold": 689,
+   "prior": 399,
+   "aurgus": 320
+  },
+  {
+   "doc": "checklist-handover-fr.json",
+   "ra": 4130,
+   "cold": 689,
+   "prior": 353,
+   "aurgus": 275
+  },
+  {
+   "doc": "checklist-handover-sv.json",
+   "ra": 4117,
+   "cold": 663,
+   "prior": 332,
+   "aurgus": 252
+  },
+  {
+   "doc": "checklist-install-de.json",
+   "ra": 4056,
+   "cold": 731,
+   "prior": 307,
+   "aurgus": 231
+  },
+  {
+   "doc": "checklist-install-en.json",
+   "ra": 4152,
+   "cold": 626,
+   "prior": 309,
+   "aurgus": 251
+  },
+  {
+   "doc": "checklist-install-es.json",
+   "ra": 4129,
+   "cold": 660,
+   "prior": 377,
+   "aurgus": 300
+  },
+  {
+   "doc": "checklist-install-fr.json",
+   "ra": 4077,
+   "cold": 707,
+   "prior": 332,
+   "aurgus": 258
+  },
+  {
+   "doc": "checklist-install-sv.json",
+   "ra": 4093,
+   "cold": 756,
+   "prior": 358,
+   "aurgus": 267
+  },
+  {
+   "doc": "checklist-opening-de.json",
+   "ra": 4155,
+   "cold": 715,
+   "prior": 325,
+   "aurgus": 245
+  },
+  {
+   "doc": "checklist-opening-en.json",
+   "ra": 4260,
+   "cold": 699,
+   "prior": 360,
+   "aurgus": 296
+  },
+  {
+   "doc": "checklist-opening-es.json",
+   "ra": 4073,
+   "cold": 714,
+   "prior": 389,
+   "aurgus": 307
+  },
+  {
+   "doc": "checklist-opening-fr.json",
+   "ra": 4076,
+   "cold": 664,
+   "prior": 250,
+   "aurgus": 146
+  },
+  {
+   "doc": "checklist-opening-sv.json",
+   "ra": 4011,
+   "cold": 675,
+   "prior": 252,
+   "aurgus": 158
+  },
+  {
+   "doc": "checklist-preflight-de.json",
+   "ra": 4069,
+   "cold": 730,
+   "prior": 305,
+   "aurgus": 228
+  },
+  {
+   "doc": "checklist-preflight-en.json",
+   "ra": 4073,
+   "cold": 688,
+   "prior": 327,
+   "aurgus": 261
+  },
+  {
+   "doc": "checklist-preflight-es.json",
+   "ra": 4128,
+   "cold": 666,
+   "prior": 385,
+   "aurgus": 304
+  },
+  {
+   "doc": "checklist-preflight-fr.json",
+   "ra": 4149,
+   "cold": 662,
+   "prior": 333,
+   "aurgus": 252
+  },
+  {
+   "doc": "checklist-preflight-sv.json",
+   "ra": 4108,
+   "cold": 717,
+   "prior": 372,
+   "aurgus": 290
+  },
+  {
+   "doc": "checklist-safety-de.json",
+   "ra": 4086,
+   "cold": 721,
+   "prior": 268,
+   "aurgus": 168
+  },
+  {
+   "doc": "checklist-safety-en.json",
+   "ra": 4180,
+   "cold": 668,
+   "prior": 336,
+   "aurgus": 270
+  },
+  {
+   "doc": "checklist-safety-es.json",
+   "ra": 4032,
+   "cold": 733,
+   "prior": 403,
+   "aurgus": 317
+  },
+  {
+   "doc": "checklist-safety-fr.json",
+   "ra": 4150,
+   "cold": 637,
+   "prior": 319,
+   "aurgus": 243
+  },
+  {
+   "doc": "checklist-safety-sv.json",
+   "ra": 4023,
+   "cold": 717,
+   "prior": 330,
+   "aurgus": 248
+  },
+  {
+   "doc": "contact-association-de.json",
+   "ra": 4138,
+   "cold": 574,
+   "prior": 320,
+   "aurgus": 231
+  },
+  {
+   "doc": "contact-association-en.json",
+   "ra": 4105,
+   "cold": 539,
+   "prior": 272,
+   "aurgus": 182
+  },
+  {
+   "doc": "contact-association-es.json",
+   "ra": 4173,
+   "cold": 590,
+   "prior": 338,
+   "aurgus": 241
+  },
+  {
+   "doc": "contact-association-fr.json",
+   "ra": 4141,
+   "cold": 549,
+   "prior": 302,
+   "aurgus": 210
+  },
+  {
+   "doc": "contact-association-sv.json",
+   "ra": 4083,
+   "cold": 555,
+   "prior": 243,
+   "aurgus": 162
+  },
+  {
+   "doc": "contact-business-de.json",
+   "ra": 4125,
+   "cold": 540,
+   "prior": 304,
+   "aurgus": 214
+  },
+  {
+   "doc": "contact-business-en.json",
+   "ra": 4103,
+   "cold": 526,
+   "prior": 276,
+   "aurgus": 189
+  },
+  {
+   "doc": "contact-business-es.json",
+   "ra": 4118,
+   "cold": 562,
+   "prior": 324,
+   "aurgus": 230
+  },
+  {
+   "doc": "contact-business-fr.json",
+   "ra": 4118,
+   "cold": 553,
+   "prior": 310,
+   "aurgus": 223
+  },
+  {
+   "doc": "contact-business-sv.json",
+   "ra": 4084,
+   "cold": 560,
+   "prior": 279,
+   "aurgus": 188
+  },
+  {
+   "doc": "contact-customer-de.json",
+   "ra": 4147,
+   "cold": 568,
+   "prior": 323,
+   "aurgus": 234
+  },
+  {
+   "doc": "contact-customer-en.json",
+   "ra": 4091,
+   "cold": 564,
+   "prior": 274,
+   "aurgus": 181
+  },
+  {
+   "doc": "contact-customer-es.json",
+   "ra": 4153,
+   "cold": 585,
+   "prior": 336,
+   "aurgus": 241
+  },
+  {
+   "doc": "contact-customer-fr.json",
+   "ra": 4137,
+   "cold": 555,
+   "prior": 305,
+   "aurgus": 221
+  },
+  {
+   "doc": "contact-customer-sv.json",
+   "ra": 4068,
+   "cold": 560,
+   "prior": 245,
+   "aurgus": 158
+  },
+  {
+   "doc": "contact-emergency-de.json",
+   "ra": 4132,
+   "cold": 556,
+   "prior": 316,
+   "aurgus": 225
+  },
+  {
+   "doc": "contact-emergency-en.json",
+   "ra": 4097,
+   "cold": 532,
+   "prior": 276,
+   "aurgus": 184
+  },
+  {
+   "doc": "contact-emergency-es.json",
+   "ra": 4175,
+   "cold": 575,
+   "prior": 333,
+   "aurgus": 237
+  },
+  {
+   "doc": "contact-emergency-fr.json",
+   "ra": 4140,
+   "cold": 561,
+   "prior": 310,
+   "aurgus": 224
+  },
+  {
+   "doc": "contact-emergency-sv.json",
+   "ra": 4104,
+   "cold": 551,
+   "prior": 280,
+   "aurgus": 191
+  },
+  {
+   "doc": "contact-personal-de.json",
+   "ra": 4158,
+   "cold": 550,
+   "prior": 321,
+   "aurgus": 234
+  },
+  {
+   "doc": "contact-personal-en.json",
+   "ra": 4119,
+   "cold": 517,
+   "prior": 271,
+   "aurgus": 181
+  },
+  {
+   "doc": "contact-personal-es.json",
+   "ra": 4108,
+   "cold": 566,
+   "prior": 332,
+   "aurgus": 239
+  },
+  {
+   "doc": "contact-personal-fr.json",
+   "ra": 4119,
+   "cold": 564,
+   "prior": 315,
+   "aurgus": 220
+  },
+  {
+   "doc": "contact-personal-sv.json",
+   "ra": 4081,
+   "cold": 574,
+   "prior": 254,
+   "aurgus": 168
+  },
+  {
+   "doc": "contact-staff-de.json",
+   "ra": 4158,
+   "cold": 572,
+   "prior": 328,
+   "aurgus": 236
+  },
+  {
+   "doc": "contact-staff-en.json",
+   "ra": 4138,
+   "cold": 524,
+   "prior": 272,
+   "aurgus": 181
+  },
+  {
+   "doc": "contact-staff-es.json",
+   "ra": 4149,
+   "cold": 576,
+   "prior": 331,
+   "aurgus": 236
+  },
+  {
+   "doc": "contact-staff-fr.json",
+   "ra": 4123,
+   "cold": 556,
+   "prior": 307,
+   "aurgus": 218
+  },
+  {
+   "doc": "contact-staff-sv.json",
+   "ra": 4107,
+   "cold": 535,
+   "prior": 280,
+   "aurgus": 192
+  },
+  {
+   "doc": "contact-supplier-de.json",
+   "ra": 4153,
+   "cold": 564,
+   "prior": 320,
+   "aurgus": 229
+  },
+  {
+   "doc": "contact-supplier-en.json",
+   "ra": 4103,
+   "cold": 518,
+   "prior": 273,
+   "aurgus": 182
+  },
+  {
+   "doc": "contact-supplier-es.json",
+   "ra": 4154,
+   "cold": 592,
+   "prior": 338,
+   "aurgus": 242
+  },
+  {
+   "doc": "contact-supplier-fr.json",
+   "ra": 4140,
+   "cold": 565,
+   "prior": 313,
+   "aurgus": 220
+  },
+  {
+   "doc": "contact-supplier-sv.json",
+   "ra": 4096,
+   "cold": 575,
+   "prior": 282,
+   "aurgus": 191
+  },
+  {
+   "doc": "contact-support-de.json",
+   "ra": 4161,
+   "cold": 568,
+   "prior": 325,
+   "aurgus": 232
+  },
+  {
+   "doc": "contact-support-en.json",
+   "ra": 4080,
+   "cold": 557,
+   "prior": 215,
+   "aurgus": 110
+  },
+  {
+   "doc": "contact-support-es.json",
+   "ra": 4106,
+   "cold": 580,
+   "prior": 334,
+   "aurgus": 234
+  },
+  {
+   "doc": "contact-support-fr.json",
+   "ra": 4137,
+   "cold": 571,
+   "prior": 313,
+   "aurgus": 219
+  },
+  {
+   "doc": "contact-support-sv.json",
+   "ra": 4068,
+   "cold": 575,
+   "prior": 242,
+   "aurgus": 148
+  },
+  {
+   "doc": "contract-amendment-de.json",
+   "ra": 4041,
+   "cold": 1007,
+   "prior": 191,
+   "aurgus": 94
+  },
+  {
+   "doc": "contract-amendment-en.json",
+   "ra": 4113,
+   "cold": 891,
+   "prior": 482,
+   "aurgus": 413
+  },
+  {
+   "doc": "contract-amendment-es.json",
+   "ra": 4100,
+   "cold": 899,
+   "prior": 575,
+   "aurgus": 481
+  },
+  {
+   "doc": "contract-amendment-fr.json",
+   "ra": 4329,
+   "cold": 921,
+   "prior": 528,
+   "aurgus": 444
+  },
+  {
+   "doc": "contract-amendment-sv.json",
+   "ra": 4286,
+   "cold": 943,
+   "prior": 563,
+   "aurgus": 465
+  },
+  {
+   "doc": "contract-employment-de.json",
+   "ra": 4063,
+   "cold": 1025,
+   "prior": 250,
+   "aurgus": 177
+  },
+  {
+   "doc": "contract-employment-en.json",
+   "ra": 4396,
+   "cold": 952,
+   "prior": 526,
+   "aurgus": 456
+  },
+  {
+   "doc": "contract-employment-es.json",
+   "ra": 4216,
+   "cold": 917,
+   "prior": 595,
+   "aurgus": 494
+  },
+  {
+   "doc": "contract-employment-fr.json",
+   "ra": 4064,
+   "cold": 970,
+   "prior": 520,
+   "aurgus": 445
+  },
+  {
+   "doc": "contract-employment-sv.json",
+   "ra": 4169,
+   "cold": 933,
+   "prior": 552,
+   "aurgus": 456
+  },
+  {
+   "doc": "contract-lease-de.json",
+   "ra": 4211,
+   "cold": 955,
+   "prior": 501,
+   "aurgus": 408
+  },
+  {
+   "doc": "contract-lease-en.json",
+   "ra": 4049,
+   "cold": 987,
+   "prior": 492,
+   "aurgus": 427
+  },
+  {
+   "doc": "contract-lease-es.json",
+   "ra": 4403,
+   "cold": 921,
+   "prior": 603,
+   "aurgus": 505
+  },
+  {
+   "doc": "contract-lease-fr.json",
+   "ra": 4078,
+   "cold": 967,
+   "prior": 517,
+   "aurgus": 431
+  },
+  {
+   "doc": "contract-lease-sv.json",
+   "ra": 4061,
+   "cold": 972,
+   "prior": 536,
+   "aurgus": 450
+  },
+  {
+   "doc": "contract-nda-de.json",
+   "ra": 4226,
+   "cold": 938,
+   "prior": 480,
+   "aurgus": 389
+  },
+  {
+   "doc": "contract-nda-en.json",
+   "ra": 4263,
+   "cold": 914,
+   "prior": 506,
+   "aurgus": 436
+  },
+  {
+   "doc": "contract-nda-es.json",
+   "ra": 4221,
+   "cold": 932,
+   "prior": 601,
+   "aurgus": 499
+  },
+  {
+   "doc": "contract-nda-fr.json",
+   "ra": 4181,
+   "cold": 922,
+   "prior": 527,
+   "aurgus": 448
+  },
+  {
+   "doc": "contract-nda-sv.json",
+   "ra": 4099,
+   "cold": 920,
+   "prior": 539,
+   "aurgus": 453
+  },
+  {
+   "doc": "contract-purchase-de.json",
+   "ra": 4161,
+   "cold": 952,
+   "prior": 489,
+   "aurgus": 405
+  },
+  {
+   "doc": "contract-purchase-en.json",
+   "ra": 4392,
+   "cold": 936,
+   "prior": 519,
+   "aurgus": 450
+  },
+  {
+   "doc": "contract-purchase-es.json",
+   "ra": 4066,
+   "cold": 980,
+   "prior": 583,
+   "aurgus": 486
+  },
+  {
+   "doc": "contract-purchase-fr.json",
+   "ra": 4060,
+   "cold": 954,
+   "prior": 497,
+   "aurgus": 420
+  },
+  {
+   "doc": "contract-purchase-sv.json",
+   "ra": 4140,
+   "cold": 936,
+   "prior": 560,
+   "aurgus": 471
+  },
+  {
+   "doc": "contract-service-de.json",
+   "ra": 4109,
+   "cold": 933,
+   "prior": 490,
+   "aurgus": 399
+  },
+  {
+   "doc": "contract-service-en.json",
+   "ra": 4193,
+   "cold": 924,
+   "prior": 501,
+   "aurgus": 434
+  },
+  {
+   "doc": "contract-service-es.json",
+   "ra": 4317,
+   "cold": 940,
+   "prior": 615,
+   "aurgus": 512
+  },
+  {
+   "doc": "contract-service-fr.json",
+   "ra": 4009,
+   "cold": 964,
+   "prior": 258,
+   "aurgus": 173
+  },
+  {
+   "doc": "contract-service-sv.json",
+   "ra": 4140,
+   "cold": 909,
+   "prior": 541,
+   "aurgus": 457
+  },
+  {
+   "doc": "contract-sla-de.json",
+   "ra": 4273,
+   "cold": 945,
+   "prior": 489,
+   "aurgus": 399
+  },
+  {
+   "doc": "contract-sla-en.json",
+   "ra": 4500,
+   "cold": 956,
+   "prior": 542,
+   "aurgus": 474
+  },
+  {
+   "doc": "contract-sla-es.json",
+   "ra": 4298,
+   "cold": 901,
+   "prior": 588,
+   "aurgus": 489
+  },
+  {
+   "doc": "contract-sla-fr.json",
+   "ra": 4034,
+   "cold": 953,
+   "prior": 228,
+   "aurgus": 142
+  },
+  {
+   "doc": "contract-sla-sv.json",
+   "ra": 4053,
+   "cold": 948,
+   "prior": 256,
+   "aurgus": 177
+  },
+  {
+   "doc": "contract-termination-de.json",
+   "ra": 4068,
+   "cold": 999,
+   "prior": 467,
+   "aurgus": 379
+  },
+  {
+   "doc": "contract-termination-en.json",
+   "ra": 4113,
+   "cold": 918,
+   "prior": 511,
+   "aurgus": 437
+  },
+  {
+   "doc": "contract-termination-es.json",
+   "ra": 4193,
+   "cold": 916,
+   "prior": 595,
+   "aurgus": 494
+  },
+  {
+   "doc": "contract-termination-fr.json",
+   "ra": 4190,
+   "cold": 905,
+   "prior": 507,
+   "aurgus": 430
+  },
+  {
+   "doc": "contract-termination-sv.json",
+   "ra": 4406,
+   "cold": 945,
+   "prior": 563,
+   "aurgus": 472
+  },
+  {
+   "doc": "credential-accesskey-de.json",
+   "ra": 4012,
+   "cold": 516,
+   "prior": 266,
+   "aurgus": 199
+  },
+  {
+   "doc": "credential-accesskey-en.json",
+   "ra": 4075,
+   "cold": 481,
+   "prior": 262,
+   "aurgus": 202
+  },
+  {
+   "doc": "credential-accesskey-es.json",
+   "ra": 4017,
+   "cold": 545,
+   "prior": 319,
+   "aurgus": 249
+  },
+  {
+   "doc": "credential-accesskey-fr.json",
+   "ra": 4076,
+   "cold": 562,
+   "prior": 305,
+   "aurgus": 242
+  },
+  {
+   "doc": "credential-accesskey-sv.json",
+   "ra": 4092,
+   "cold": 579,
+   "prior": 309,
+   "aurgus": 236
+  },
+  {
+   "doc": "credential-badge-de.json",
+   "ra": 4022,
+   "cold": 550,
+   "prior": 280,
+   "aurgus": 209
+  },
+  {
+   "doc": "credential-badge-en.json",
+   "ra": 4158,
+   "cold": 494,
+   "prior": 282,
+   "aurgus": 219
+  },
+  {
+   "doc": "credential-badge-es.json",
+   "ra": 4152,
+   "cold": 534,
+   "prior": 336,
+   "aurgus": 267
+  },
+  {
+   "doc": "credential-badge-fr.json",
+   "ra": 4075,
+   "cold": 536,
+   "prior": 291,
+   "aurgus": 229
+  },
+  {
+   "doc": "credential-badge-sv.json",
+   "ra": 4059,
+   "cold": 497,
+   "prior": 279,
+   "aurgus": 212
+  },
+  {
+   "doc": "credential-idcard-de.json",
+   "ra": 4067,
+   "cold": 571,
+   "prior": 285,
+   "aurgus": 216
+  },
+  {
+   "doc": "credential-idcard-en.json",
+   "ra": 4036,
+   "cold": 469,
+   "prior": 262,
+   "aurgus": 203
+  },
+  {
+   "doc": "credential-idcard-es.json",
+   "ra": 4088,
+   "cold": 497,
+   "prior": 304,
+   "aurgus": 240
+  },
+  {
+   "doc": "credential-idcard-fr.json",
+   "ra": 4029,
+   "cold": 577,
+   "prior": 314,
+   "aurgus": 248
+  },
+  {
+   "doc": "credential-idcard-sv.json",
+   "ra": 4075,
+   "cold": 499,
+   "prior": 274,
+   "aurgus": 206
+  },
+  {
+   "doc": "credential-licence-de.json",
+   "ra": 4093,
+   "cold": 514,
+   "prior": 269,
+   "aurgus": 201
+  },
+  {
+   "doc": "credential-licence-en.json",
+   "ra": 4031,
+   "cold": 462,
+   "prior": 243,
+   "aurgus": 183
+  },
+  {
+   "doc": "credential-licence-es.json",
+   "ra": 4077,
+   "cold": 507,
+   "prior": 305,
+   "aurgus": 244
+  },
+  {
+   "doc": "credential-licence-fr.json",
+   "ra": 4124,
+   "cold": 503,
+   "prior": 291,
+   "aurgus": 226
+  },
+  {
+   "doc": "credential-licence-sv.json",
+   "ra": 4107,
+   "cold": 566,
+   "prior": 305,
+   "aurgus": 235
+  },
+  {
+   "doc": "credential-permit-de.json",
+   "ra": 4019,
+   "cold": 479,
+   "prior": 236,
+   "aurgus": 156
+  },
+  {
+   "doc": "credential-permit-en.json",
+   "ra": 4159,
+   "cold": 603,
+   "prior": 318,
+   "aurgus": 249
+  },
+  {
+   "doc": "credential-permit-es.json",
+   "ra": 4069,
+   "cold": 487,
+   "prior": 294,
+   "aurgus": 235
+  },
+  {
+   "doc": "credential-permit-fr.json",
+   "ra": 4118,
+   "cold": 476,
+   "prior": 271,
+   "aurgus": 215
+  },
+  {
+   "doc": "credential-permit-sv.json",
+   "ra": 4144,
+   "cold": 468,
+   "prior": 273,
+   "aurgus": 201
+  },
+  {
+   "doc": "credential-staffcard-de.json",
+   "ra": 4076,
+   "cold": 574,
+   "prior": 288,
+   "aurgus": 214
+  },
+  {
+   "doc": "credential-staffcard-en.json",
+   "ra": 4117,
+   "cold": 546,
+   "prior": 292,
+   "aurgus": 231
+  },
+  {
+   "doc": "credential-staffcard-es.json",
+   "ra": 4070,
+   "cold": 561,
+   "prior": 330,
+   "aurgus": 260
+  },
+  {
+   "doc": "credential-staffcard-fr.json",
+   "ra": 4110,
+   "cold": 536,
+   "prior": 313,
+   "aurgus": 246
+  },
+  {
+   "doc": "credential-staffcard-sv.json",
+   "ra": 4109,
+   "cold": 513,
+   "prior": 296,
+   "aurgus": 221
+  },
+  {
+   "doc": "credential-studentid-de.json",
+   "ra": 4140,
+   "cold": 516,
+   "prior": 279,
+   "aurgus": 210
+  },
+  {
+   "doc": "credential-studentid-en.json",
+   "ra": 4015,
+   "cold": 557,
+   "prior": 294,
+   "aurgus": 224
+  },
+  {
+   "doc": "credential-studentid-es.json",
+   "ra": 4149,
+   "cold": 515,
+   "prior": 325,
+   "aurgus": 255
+  },
+  {
+   "doc": "credential-studentid-fr.json",
+   "ra": 4069,
+   "cold": 554,
+   "prior": 304,
+   "aurgus": 238
+  },
+  {
+   "doc": "credential-studentid-sv.json",
+   "ra": 4045,
+   "cold": 555,
+   "prior": 302,
+   "aurgus": 224
+  },
+  {
+   "doc": "credential-visitor-de.json",
+   "ra": 4024,
+   "cold": 469,
+   "prior": 239,
+   "aurgus": 171
+  },
+  {
+   "doc": "credential-visitor-en.json",
+   "ra": 4019,
+   "cold": 523,
+   "prior": 279,
+   "aurgus": 218
+  },
+  {
+   "doc": "credential-visitor-es.json",
+   "ra": 4142,
+   "cold": 497,
+   "prior": 309,
+   "aurgus": 245
+  },
+  {
+   "doc": "credential-visitor-fr.json",
+   "ra": 4040,
+   "cold": 527,
+   "prior": 290,
+   "aurgus": 228
+  },
+  {
+   "doc": "credential-visitor-sv.json",
+   "ra": 4016,
+   "cold": 479,
+   "prior": 249,
+   "aurgus": 174
+  },
+  {
+   "doc": "form-application-de.json",
+   "ra": 4032,
+   "cold": 696,
+   "prior": 339,
+   "aurgus": 262
+  },
+  {
+   "doc": "form-application-en.json",
+   "ra": 4169,
+   "cold": 617,
+   "prior": 329,
+   "aurgus": 248
+  },
+  {
+   "doc": "form-application-es.json",
+   "ra": 4023,
+   "cold": 613,
+   "prior": 278,
+   "aurgus": 169
+  },
+  {
+   "doc": "form-application-fr.json",
+   "ra": 4153,
+   "cold": 591,
+   "prior": 327,
+   "aurgus": 244
+  },
+  {
+   "doc": "form-application-sv.json",
+   "ra": 4204,
+   "cold": 675,
+   "prior": 362,
+   "aurgus": 284
+  },
+  {
+   "doc": "form-booking-de.json",
+   "ra": 4068,
+   "cold": 700,
+   "prior": 347,
+   "aurgus": 263
+  },
+  {
+   "doc": "form-booking-en.json",
+   "ra": 4152,
+   "cold": 594,
+   "prior": 325,
+   "aurgus": 239
+  },
+  {
+   "doc": "form-booking-es.json",
+   "ra": 4208,
+   "cold": 643,
+   "prior": 375,
+   "aurgus": 257
+  },
+  {
+   "doc": "form-booking-fr.json",
+   "ra": 4031,
+   "cold": 688,
+   "prior": 354,
+   "aurgus": 272
+  },
+  {
+   "doc": "form-booking-sv.json",
+   "ra": 4124,
+   "cold": 607,
+   "prior": 344,
+   "aurgus": 272
+  },
+  {
+   "doc": "form-consent-de.json",
+   "ra": 4150,
+   "cold": 658,
+   "prior": 344,
+   "aurgus": 261
+  },
+  {
+   "doc": "form-consent-en.json",
+   "ra": 4085,
+   "cold": 684,
+   "prior": 339,
+   "aurgus": 256
+  },
+  {
+   "doc": "form-consent-es.json",
+   "ra": 4018,
+   "cold": 645,
+   "prior": 305,
+   "aurgus": 194
+  },
+  {
+   "doc": "form-consent-fr.json",
+   "ra": 4068,
+   "cold": 637,
+   "prior": 317,
+   "aurgus": 231
+  },
+  {
+   "doc": "form-consent-sv.json",
+   "ra": 4110,
+   "cold": 625,
+   "prior": 349,
+   "aurgus": 267
+  },
+  {
+   "doc": "form-feedback-de.json",
+   "ra": 4127,
+   "cold": 635,
+   "prior": 335,
+   "aurgus": 261
+  },
+  {
+   "doc": "form-feedback-en.json",
+   "ra": 4047,
+   "cold": 635,
+   "prior": 316,
+   "aurgus": 225
+  },
+  {
+   "doc": "form-feedback-es.json",
+   "ra": 4051,
+   "cold": 706,
+   "prior": 377,
+   "aurgus": 260
+  },
+  {
+   "doc": "form-feedback-fr.json",
+   "ra": 4155,
+   "cold": 627,
+   "prior": 343,
+   "aurgus": 258
+  },
+  {
+   "doc": "form-feedback-sv.json",
+   "ra": 4161,
+   "cold": 667,
+   "prior": 375,
+   "aurgus": 288
+  },
+  {
+   "doc": "form-incident-de.json",
+   "ra": 4250,
+   "cold": 686,
+   "prior": 359,
+   "aurgus": 275
+  },
+  {
+   "doc": "form-incident-en.json",
+   "ra": 4213,
+   "cold": 635,
+   "prior": 341,
+   "aurgus": 259
+  },
+  {
+   "doc": "form-incident-es.json",
+   "ra": 4128,
+   "cold": 610,
+   "prior": 349,
+   "aurgus": 243
+  },
+  {
+   "doc": "form-incident-fr.json",
+   "ra": 4199,
+   "cold": 631,
+   "prior": 352,
+   "aurgus": 265
+  },
+  {
+   "doc": "form-incident-sv.json",
+   "ra": 4212,
+   "cold": 657,
+   "prior": 366,
+   "aurgus": 288
+  },
+  {
+   "doc": "form-order-de.json",
+   "ra": 4214,
+   "cold": 669,
+   "prior": 353,
+   "aurgus": 265
+  },
+  {
+   "doc": "form-order-en.json",
+   "ra": 4105,
+   "cold": 633,
+   "prior": 335,
+   "aurgus": 249
+  },
+  {
+   "doc": "form-order-es.json",
+   "ra": 4095,
+   "cold": 685,
+   "prior": 373,
+   "aurgus": 261
+  },
+  {
+   "doc": "form-order-fr.json",
+   "ra": 4104,
+   "cold": 634,
+   "prior": 348,
+   "aurgus": 262
+  },
+  {
+   "doc": "form-order-sv.json",
+   "ra": 4096,
+   "cold": 665,
+   "prior": 359,
+   "aurgus": 272
+  },
+  {
+   "doc": "form-registration-de.json",
+   "ra": 4101,
+   "cold": 640,
+   "prior": 345,
+   "aurgus": 262
+  },
+  {
+   "doc": "form-registration-en.json",
+   "ra": 4090,
+   "cold": 631,
+   "prior": 319,
+   "aurgus": 235
+  },
+  {
+   "doc": "form-registration-es.json",
+   "ra": 4135,
+   "cold": 667,
+   "prior": 371,
+   "aurgus": 267
+  },
+  {
+   "doc": "form-registration-fr.json",
+   "ra": 4082,
+   "cold": 652,
+   "prior": 345,
+   "aurgus": 257
+  },
+  {
+   "doc": "form-registration-sv.json",
+   "ra": 4044,
+   "cold": 655,
+   "prior": 348,
+   "aurgus": 261
+  },
+  {
+   "doc": "form-survey-de.json",
+   "ra": 4206,
+   "cold": 658,
+   "prior": 348,
+   "aurgus": 265
+  },
+  {
+   "doc": "form-survey-en.json",
+   "ra": 4135,
+   "cold": 590,
+   "prior": 321,
+   "aurgus": 238
+  },
+  {
+   "doc": "form-survey-es.json",
+   "ra": 4080,
+   "cold": 683,
+   "prior": 363,
+   "aurgus": 255
+  },
+  {
+   "doc": "form-survey-fr.json",
+   "ra": 4121,
+   "cold": 619,
+   "prior": 344,
+   "aurgus": 267
+  },
+  {
+   "doc": "form-survey-sv.json",
+   "ra": 4208,
+   "cold": 645,
+   "prior": 360,
+   "aurgus": 279
+  },
+  {
+   "doc": "inventory-batch-de.json",
+   "ra": 4141,
+   "cold": 457,
+   "prior": 365,
+   "aurgus": 281
+  },
+  {
+   "doc": "inventory-batch-en.json",
+   "ra": 4128,
+   "cold": 457,
+   "prior": 362,
+   "aurgus": 274
+  },
+  {
+   "doc": "inventory-batch-es.json",
+   "ra": 4166,
+   "cold": 468,
+   "prior": 349,
+   "aurgus": 258
+  },
+  {
+   "doc": "inventory-batch-fr.json",
+   "ra": 4138,
+   "cold": 475,
+   "prior": 367,
+   "aurgus": 272
+  },
+  {
+   "doc": "inventory-batch-sv.json",
+   "ra": 4127,
+   "cold": 462,
+   "prior": 366,
+   "aurgus": 280
+  },
+  {
+   "doc": "inventory-count-de.json",
+   "ra": 4146,
+   "cold": 420,
+   "prior": 313,
+   "aurgus": 237
+  },
+  {
+   "doc": "inventory-count-en.json",
+   "ra": 4117,
+   "cold": 413,
+   "prior": 309,
+   "aurgus": 231
+  },
+  {
+   "doc": "inventory-count-es.json",
+   "ra": 4004,
+   "cold": 428,
+   "prior": 275,
+   "aurgus": 178
+  },
+  {
+   "doc": "inventory-count-fr.json",
+   "ra": 4144,
+   "cold": 433,
+   "prior": 314,
+   "aurgus": 228
+  },
+  {
+   "doc": "inventory-count-sv.json",
+   "ra": 4124,
+   "cold": 423,
+   "prior": 312,
+   "aurgus": 235
+  },
+  {
+   "doc": "inventory-location-de.json",
+   "ra": 4131,
+   "cold": 426,
+   "prior": 314,
+   "aurgus": 239
+  },
+  {
+   "doc": "inventory-location-en.json",
+   "ra": 4117,
+   "cold": 428,
+   "prior": 310,
+   "aurgus": 238
+  },
+  {
+   "doc": "inventory-location-es.json",
+   "ra": 4007,
+   "cold": 447,
+   "prior": 279,
+   "aurgus": 196
+  },
+  {
+   "doc": "inventory-location-fr.json",
+   "ra": 4147,
+   "cold": 432,
+   "prior": 310,
+   "aurgus": 231
+  },
+  {
+   "doc": "inventory-location-sv.json",
+   "ra": 4120,
+   "cold": 426,
+   "prior": 313,
+   "aurgus": 234
+  },
+  {
+   "doc": "inventory-movement-de.json",
+   "ra": 4140,
+   "cold": 427,
+   "prior": 320,
+   "aurgus": 243
+  },
+  {
+   "doc": "inventory-movement-en.json",
+   "ra": 4121,
+   "cold": 424,
+   "prior": 315,
+   "aurgus": 236
+  },
+  {
+   "doc": "inventory-movement-es.json",
+   "ra": 4156,
+   "cold": 430,
+   "prior": 303,
+   "aurgus": 225
+  },
+  {
+   "doc": "inventory-movement-fr.json",
+   "ra": 4141,
+   "cold": 436,
+   "prior": 314,
+   "aurgus": 235
+  },
+  {
+   "doc": "inventory-movement-sv.json",
+   "ra": 4125,
+   "cold": 425,
+   "prior": 315,
+   "aurgus": 236
+  },
+  {
+   "doc": "inventory-reorder-de.json",
+   "ra": 4142,
+   "cold": 418,
+   "prior": 316,
+   "aurgus": 241
+  },
+  {
+   "doc": "inventory-reorder-en.json",
+   "ra": 4120,
+   "cold": 422,
+   "prior": 313,
+   "aurgus": 238
+  },
+  {
+   "doc": "inventory-reorder-es.json",
+   "ra": 4011,
+   "cold": 448,
+   "prior": 297,
+   "aurgus": 215
+  },
+  {
+   "doc": "inventory-reorder-fr.json",
+   "ra": 4130,
+   "cold": 434,
+   "prior": 317,
+   "aurgus": 238
+  },
+  {
+   "doc": "inventory-reorder-sv.json",
+   "ra": 4134,
+   "cold": 426,
+   "prior": 316,
+   "aurgus": 239
+  },
+  {
+   "doc": "inventory-serial-de.json",
+   "ra": 4151,
+   "cold": 429,
+   "prior": 317,
+   "aurgus": 239
+  },
+  {
+   "doc": "inventory-serial-en.json",
+   "ra": 4115,
+   "cold": 420,
+   "prior": 313,
+   "aurgus": 233
+  },
+  {
+   "doc": "inventory-serial-es.json",
+   "ra": 4003,
+   "cold": 449,
+   "prior": 286,
+   "aurgus": 198
+  },
+  {
+   "doc": "inventory-serial-fr.json",
+   "ra": 4141,
+   "cold": 438,
+   "prior": 314,
+   "aurgus": 235
+  },
+  {
+   "doc": "inventory-serial-sv.json",
+   "ra": 4137,
+   "cold": 424,
+   "prior": 308,
+   "aurgus": 228
+  },
+  {
+   "doc": "inventory-shrinkage-de.json",
+   "ra": 4151,
+   "cold": 417,
+   "prior": 315,
+   "aurgus": 236
+  },
+  {
+   "doc": "inventory-shrinkage-en.json",
+   "ra": 4122,
+   "cold": 421,
+   "prior": 313,
+   "aurgus": 235
+  },
+  {
+   "doc": "inventory-shrinkage-es.json",
+   "ra": 4156,
+   "cold": 433,
+   "prior": 304,
+   "aurgus": 223
+  },
+  {
+   "doc": "inventory-shrinkage-fr.json",
+   "ra": 4007,
+   "cold": 449,
+   "prior": 295,
+   "aurgus": 217
+  },
+  {
+   "doc": "inventory-shrinkage-sv.json",
+   "ra": 4139,
+   "cold": 428,
+   "prior": 314,
+   "aurgus": 235
+  },
+  {
+   "doc": "inventory-stock-de.json",
+   "ra": 4147,
+   "cold": 429,
+   "prior": 313,
+   "aurgus": 237
+  },
+  {
+   "doc": "inventory-stock-en.json",
+   "ra": 4120,
+   "cold": 421,
+   "prior": 311,
+   "aurgus": 236
+  },
+  {
+   "doc": "inventory-stock-es.json",
+   "ra": 4153,
+   "cold": 433,
+   "prior": 301,
+   "aurgus": 221
+  },
+  {
+   "doc": "inventory-stock-fr.json",
+   "ra": 4139,
+   "cold": 430,
+   "prior": 312,
+   "aurgus": 233
+  },
+  {
+   "doc": "inventory-stock-sv.json",
+   "ra": 4112,
+   "cold": 425,
+   "prior": 317,
+   "aurgus": 238
+  },
+  {
+   "doc": "invoice-credit-de.json",
+   "ra": 4104,
+   "cold": 515,
+   "prior": 367,
+   "aurgus": 264
+  },
+  {
+   "doc": "invoice-credit-en.json",
+   "ra": 4100,
+   "cold": 514,
+   "prior": 346,
+   "aurgus": 247
+  },
+  {
+   "doc": "invoice-credit-es.json",
+   "ra": 4170,
+   "cold": 545,
+   "prior": 347,
+   "aurgus": 240
+  },
+  {
+   "doc": "invoice-credit-fr.json",
+   "ra": 4105,
+   "cold": 513,
+   "prior": 363,
+   "aurgus": 262
+  },
+  {
+   "doc": "invoice-credit-sv.json",
+   "ra": 4086,
+   "cold": 531,
+   "prior": 354,
+   "aurgus": 256
+  },
+  {
+   "doc": "invoice-export-de.json",
+   "ra": 4125,
+   "cold": 516,
+   "prior": 363,
+   "aurgus": 265
+  },
+  {
+   "doc": "invoice-export-en.json",
+   "ra": 4137,
+   "cold": 515,
+   "prior": 345,
+   "aurgus": 245
+  },
+  {
+   "doc": "invoice-export-es.json",
+   "ra": 4009,
+   "cold": 545,
+   "prior": 323,
+   "aurgus": 211
+  },
+  {
+   "doc": "invoice-export-fr.json",
+   "ra": 4111,
+   "cold": 524,
+   "prior": 366,
+   "aurgus": 266
+  },
+  {
+   "doc": "invoice-export-sv.json",
+   "ra": 4116,
+   "cold": 516,
+   "prior": 354,
+   "aurgus": 259
+  },
+  {
+   "doc": "invoice-partial-de.json",
+   "ra": 4106,
+   "cold": 525,
+   "prior": 368,
+   "aurgus": 270
+  },
+  {
+   "doc": "invoice-partial-en.json",
+   "ra": 4099,
+   "cold": 504,
+   "prior": 345,
+   "aurgus": 245
+  },
+  {
+   "doc": "invoice-partial-es.json",
+   "ra": 4153,
+   "cold": 536,
+   "prior": 356,
+   "aurgus": 248
+  },
+  {
+   "doc": "invoice-partial-fr.json",
+   "ra": 4148,
+   "cold": 525,
+   "prior": 367,
+   "aurgus": 264
+  },
+  {
+   "doc": "invoice-partial-sv.json",
+   "ra": 4082,
+   "cold": 529,
+   "prior": 349,
+   "aurgus": 253
+  },
+  {
+   "doc": "invoice-proforma-de.json",
+   "ra": 4121,
+   "cold": 523,
+   "prior": 369,
+   "aurgus": 272
+  },
+  {
+   "doc": "invoice-proforma-en.json",
+   "ra": 4094,
+   "cold": 534,
+   "prior": 345,
+   "aurgus": 246
+  },
+  {
+   "doc": "invoice-proforma-es.json",
+   "ra": 4042,
+   "cold": 559,
+   "prior": 347,
+   "aurgus": 240
+  },
+  {
+   "doc": "invoice-proforma-fr.json",
+   "ra": 4118,
+   "cold": 526,
+   "prior": 367,
+   "aurgus": 267
+  },
+  {
+   "doc": "invoice-proforma-sv.json",
+   "ra": 4105,
+   "cold": 511,
+   "prior": 350,
+   "aurgus": 252
+  },
+  {
+   "doc": "invoice-recurring-de.json",
+   "ra": 4127,
+   "cold": 529,
+   "prior": 372,
+   "aurgus": 272
+  },
+  {
+   "doc": "invoice-recurring-en.json",
+   "ra": 4137,
+   "cold": 511,
+   "prior": 341,
+   "aurgus": 244
+  },
+  {
+   "doc": "invoice-recurring-es.json",
+   "ra": 4021,
+   "cold": 557,
+   "prior": 314,
+   "aurgus": 212
+  },
+  {
+   "doc": "invoice-recurring-fr.json",
+   "ra": 4134,
+   "cold": 522,
+   "prior": 367,
+   "aurgus": 260
+  },
+  {
+   "doc": "invoice-recurring-sv.json",
+   "ra": 4116,
+   "cold": 522,
+   "prior": 351,
+   "aurgus": 253
+  },
+  {
+   "doc": "invoice-reminder-de.json",
+   "ra": 4136,
+   "cold": 514,
+   "prior": 362,
+   "aurgus": 265
+  },
+  {
+   "doc": "invoice-reminder-en.json",
+   "ra": 4106,
+   "cold": 515,
+   "prior": 348,
+   "aurgus": 251
+  },
+  {
+   "doc": "invoice-reminder-es.json",
+   "ra": 4150,
+   "cold": 539,
+   "prior": 342,
+   "aurgus": 235
+  },
+  {
+   "doc": "invoice-reminder-fr.json",
+   "ra": 4155,
+   "cold": 520,
+   "prior": 371,
+   "aurgus": 262
+  },
+  {
+   "doc": "invoice-reminder-sv.json",
+   "ra": 4113,
+   "cold": 524,
+   "prior": 362,
+   "aurgus": 263
+  },
+  {
+   "doc": "invoice-selfbilling-de.json",
+   "ra": 4110,
+   "cold": 524,
+   "prior": 366,
+   "aurgus": 266
+  },
+  {
+   "doc": "invoice-selfbilling-en.json",
+   "ra": 4116,
+   "cold": 512,
+   "prior": 346,
+   "aurgus": 245
+  },
+  {
+   "doc": "invoice-selfbilling-es.json",
+   "ra": 4022,
+   "cold": 556,
+   "prior": 330,
+   "aurgus": 224
+  },
+  {
+   "doc": "invoice-selfbilling-fr.json",
+   "ra": 4133,
+   "cold": 521,
+   "prior": 367,
+   "aurgus": 262
+  },
+  {
+   "doc": "invoice-selfbilling-sv.json",
+   "ra": 4098,
+   "cold": 517,
+   "prior": 352,
+   "aurgus": 254
+  },
+  {
+   "doc": "invoice-standard-de.json",
+   "ra": 4116,
+   "cold": 532,
+   "prior": 367,
+   "aurgus": 272
+  },
+  {
+   "doc": "invoice-standard-en.json",
+   "ra": 4102,
+   "cold": 518,
+   "prior": 343,
+   "aurgus": 245
+  },
+  {
+   "doc": "invoice-standard-es.json",
+   "ra": 4014,
+   "cold": 550,
+   "prior": 319,
+   "aurgus": 192
+  },
+  {
+   "doc": "invoice-standard-fr.json",
+   "ra": 4148,
+   "cold": 513,
+   "prior": 357,
+   "aurgus": 254
+  },
+  {
+   "doc": "invoice-standard-sv.json",
+   "ra": 4127,
+   "cold": 506,
+   "prior": 347,
+   "aurgus": 253
+  },
+  {
+   "doc": "log-access-de.json",
+   "ra": 4070,
+   "cold": 942,
+   "prior": 521,
+   "aurgus": 400
+  },
+  {
+   "doc": "log-access-en.json",
+   "ra": 4165,
+   "cold": 888,
+   "prior": 535,
+   "aurgus": 420
+  },
+  {
+   "doc": "log-access-es.json",
+   "ra": 4252,
+   "cold": 909,
+   "prior": 605,
+   "aurgus": 452
+  },
+  {
+   "doc": "log-access-fr.json",
+   "ra": 4029,
+   "cold": 920,
+   "prior": 426,
+   "aurgus": 273
+  },
+  {
+   "doc": "log-access-sv.json",
+   "ra": 4227,
+   "cold": 879,
+   "prior": 559,
+   "aurgus": 445
+  },
+  {
+   "doc": "log-application-de.json",
+   "ra": 4013,
+   "cold": 929,
+   "prior": 337,
+   "aurgus": 183
+  },
+  {
+   "doc": "log-application-en.json",
+   "ra": 4121,
+   "cold": 848,
+   "prior": 533,
+   "aurgus": 417
+  },
+  {
+   "doc": "log-application-es.json",
+   "ra": 4287,
+   "cold": 914,
+   "prior": 611,
+   "aurgus": 462
+  },
+  {
+   "doc": "log-application-fr.json",
+   "ra": 4208,
+   "cold": 896,
+   "prior": 538,
+   "aurgus": 408
+  },
+  {
+   "doc": "log-application-sv.json",
+   "ra": 4254,
+   "cold": 896,
+   "prior": 561,
+   "aurgus": 437
+  },
+  {
+   "doc": "log-audit-de.json",
+   "ra": 4251,
+   "cold": 934,
+   "prior": 556,
+   "aurgus": 420
+  },
+  {
+   "doc": "log-audit-en.json",
+   "ra": 4139,
+   "cold": 877,
+   "prior": 530,
+   "aurgus": 419
+  },
+  {
+   "doc": "log-audit-es.json",
+   "ra": 4036,
+   "cold": 910,
+   "prior": 577,
+   "aurgus": 438
+  },
+  {
+   "doc": "log-audit-fr.json",
+   "ra": 4107,
+   "cold": 870,
+   "prior": 526,
+   "aurgus": 397
+  },
+  {
+   "doc": "log-audit-sv.json",
+   "ra": 4087,
+   "cold": 912,
+   "prior": 555,
+   "aurgus": 432
+  },
+  {
+   "doc": "log-driver-de.json",
+   "ra": 4234,
+   "cold": 921,
+   "prior": 542,
+   "aurgus": 415
+  },
+  {
+   "doc": "log-driver-en.json",
+   "ra": 4139,
+   "cold": 871,
+   "prior": 530,
+   "aurgus": 416
+  },
+  {
+   "doc": "log-driver-es.json",
+   "ra": 4263,
+   "cold": 932,
+   "prior": 618,
+   "aurgus": 472
+  },
+  {
+   "doc": "log-driver-fr.json",
+   "ra": 4284,
+   "cold": 905,
+   "prior": 544,
+   "aurgus": 414
+  },
+  {
+   "doc": "log-driver-sv.json",
+   "ra": 4173,
+   "cold": 890,
+   "prior": 562,
+   "aurgus": 439
+  },
+  {
+   "doc": "log-maintenance-de.json",
+   "ra": 4229,
+   "cold": 918,
+   "prior": 539,
+   "aurgus": 421
+  },
+  {
+   "doc": "log-maintenance-en.json",
+   "ra": 4195,
+   "cold": 871,
+   "prior": 540,
+   "aurgus": 425
+  },
+  {
+   "doc": "log-maintenance-es.json",
+   "ra": 4254,
+   "cold": 923,
+   "prior": 612,
+   "aurgus": 464
+  },
+  {
+   "doc": "log-maintenance-fr.json",
+   "ra": 4271,
+   "cold": 915,
+   "prior": 557,
+   "aurgus": 424
+  },
+  {
+   "doc": "log-maintenance-sv.json",
+   "ra": 4040,
+   "cold": 925,
+   "prior": 548,
+   "aurgus": 428
+  },
+  {
+   "doc": "log-security-de.json",
+   "ra": 4241,
+   "cold": 925,
+   "prior": 550,
+   "aurgus": 423
+  },
+  {
+   "doc": "log-security-en.json",
+   "ra": 4195,
+   "cold": 896,
+   "prior": 546,
+   "aurgus": 431
+  },
+  {
+   "doc": "log-security-es.json",
+   "ra": 4024,
+   "cold": 923,
+   "prior": 448,
+   "aurgus": 293
+  },
+  {
+   "doc": "log-security-fr.json",
+   "ra": 4215,
+   "cold": 921,
+   "prior": 552,
+   "aurgus": 417
+  },
+  {
+   "doc": "log-security-sv.json",
+   "ra": 4188,
+   "cold": 900,
+   "prior": 561,
+   "aurgus": 436
+  },
+  {
+   "doc": "log-temperature-de.json",
+   "ra": 4228,
+   "cold": 915,
+   "prior": 543,
+   "aurgus": 421
+  },
+  {
+   "doc": "log-temperature-en.json",
+   "ra": 4224,
+   "cold": 890,
+   "prior": 526,
+   "aurgus": 425
+  },
+  {
+   "doc": "log-temperature-es.json",
+   "ra": 4242,
+   "cold": 916,
+   "prior": 607,
+   "aurgus": 464
+  },
+  {
+   "doc": "log-temperature-fr.json",
+   "ra": 4194,
+   "cold": 900,
+   "prior": 550,
+   "aurgus": 419
+  },
+  {
+   "doc": "log-temperature-sv.json",
+   "ra": 4209,
+   "cold": 894,
+   "prior": 562,
+   "aurgus": 447
+  },
+  {
+   "doc": "log-transaction-de.json",
+   "ra": 4255,
+   "cold": 938,
+   "prior": 549,
+   "aurgus": 414
+  },
+  {
+   "doc": "log-transaction-en.json",
+   "ra": 4253,
+   "cold": 870,
+   "prior": 537,
+   "aurgus": 422
+  },
+  {
+   "doc": "log-transaction-es.json",
+   "ra": 4204,
+   "cold": 921,
+   "prior": 605,
+   "aurgus": 454
+  },
+  {
+   "doc": "log-transaction-fr.json",
+   "ra": 4005,
+   "cold": 884,
+   "prior": 378,
+   "aurgus": 230
+  },
+  {
+   "doc": "log-transaction-sv.json",
+   "ra": 4056,
+   "cold": 922,
+   "prior": 552,
+   "aurgus": 436
+  },
+  {
+   "doc": "manual-assembly-de.json",
+   "ra": 4055,
+   "cold": 953,
+   "prior": 479,
+   "aurgus": 388
+  },
+  {
+   "doc": "manual-assembly-en.json",
+   "ra": 4106,
+   "cold": 824,
+   "prior": 494,
+   "aurgus": 417
+  },
+  {
+   "doc": "manual-assembly-es.json",
+   "ra": 4190,
+   "cold": 841,
+   "prior": 592,
+   "aurgus": 463
+  },
+  {
+   "doc": "manual-assembly-fr.json",
+   "ra": 4306,
+   "cold": 822,
+   "prior": 512,
+   "aurgus": 439
+  },
+  {
+   "doc": "manual-assembly-sv.json",
+   "ra": 4065,
+   "cold": 902,
+   "prior": 526,
+   "aurgus": 423
+  },
+  {
+   "doc": "manual-cleaning-de.json",
+   "ra": 4355,
+   "cold": 866,
+   "prior": 482,
+   "aurgus": 389
+  },
+  {
+   "doc": "manual-cleaning-en.json",
+   "ra": 4332,
+   "cold": 843,
+   "prior": 508,
+   "aurgus": 426
+  },
+  {
+   "doc": "manual-cleaning-es.json",
+   "ra": 4089,
+   "cold": 898,
+   "prior": 577,
+   "aurgus": 452
+  },
+  {
+   "doc": "manual-cleaning-fr.json",
+   "ra": 4234,
+   "cold": 834,
+   "prior": 514,
+   "aurgus": 435
+  },
+  {
+   "doc": "manual-cleaning-sv.json",
+   "ra": 4037,
+   "cold": 918,
+   "prior": 538,
+   "aurgus": 428
+  },
+  {
+   "doc": "manual-disposal-de.json",
+   "ra": 4243,
+   "cold": 889,
+   "prior": 474,
+   "aurgus": 384
+  },
+  {
+   "doc": "manual-disposal-en.json",
+   "ra": 4099,
+   "cold": 827,
+   "prior": 492,
+   "aurgus": 419
+  },
+  {
+   "doc": "manual-disposal-es.json",
+   "ra": 4167,
+   "cold": 849,
+   "prior": 586,
+   "aurgus": 471
+  },
+  {
+   "doc": "manual-disposal-fr.json",
+   "ra": 4138,
+   "cold": 820,
+   "prior": 508,
+   "aurgus": 431
+  },
+  {
+   "doc": "manual-disposal-sv.json",
+   "ra": 4243,
+   "cold": 867,
+   "prior": 555,
+   "aurgus": 448
+  },
+  {
+   "doc": "manual-firmware-de.json",
+   "ra": 4221,
+   "cold": 790,
+   "prior": 408,
+   "aurgus": 314
+  },
+  {
+   "doc": "manual-firmware-en.json",
+   "ra": 4020,
+   "cold": 784,
+   "prior": 284,
+   "aurgus": 164
+  },
+  {
+   "doc": "manual-firmware-es.json",
+   "ra": 4047,
+   "cold": 820,
+   "prior": 300,
+   "aurgus": 201
+  },
+  {
+   "doc": "manual-firmware-fr.json",
+   "ra": 4076,
+   "cold": 792,
+   "prior": 303,
+   "aurgus": 195
+  },
+  {
+   "doc": "manual-firmware-sv.json",
+   "ra": 4201,
+   "cold": 769,
+   "prior": 481,
+   "aurgus": 386
+  },
+  {
+   "doc": "manual-firstuse-de.json",
+   "ra": 4308,
+   "cold": 880,
+   "prior": 488,
+   "aurgus": 400
+  },
+  {
+   "doc": "manual-firstuse-en.json",
+   "ra": 4222,
+   "cold": 844,
+   "prior": 495,
+   "aurgus": 412
+  },
+  {
+   "doc": "manual-firstuse-es.json",
+   "ra": 4310,
+   "cold": 865,
+   "prior": 604,
+   "aurgus": 474
+  },
+  {
+   "doc": "manual-firstuse-fr.json",
+   "ra": 4346,
+   "cold": 858,
+   "prior": 546,
+   "aurgus": 463
+  },
+  {
+   "doc": "manual-firstuse-sv.json",
+   "ra": 4213,
+   "cold": 879,
+   "prior": 557,
+   "aurgus": 453
+  },
+  {
+   "doc": "manual-safety-de.json",
+   "ra": 4291,
+   "cold": 879,
+   "prior": 473,
+   "aurgus": 380
+  },
+  {
+   "doc": "manual-safety-en.json",
+   "ra": 4013,
+   "cold": 865,
+   "prior": 460,
+   "aurgus": 387
+  },
+  {
+   "doc": "manual-safety-es.json",
+   "ra": 4045,
+   "cold": 882,
+   "prior": 550,
+   "aurgus": 435
+  },
+  {
+   "doc": "manual-safety-fr.json",
+   "ra": 4081,
+   "cold": 905,
+   "prior": 510,
+   "aurgus": 430
+  },
+  {
+   "doc": "manual-safety-sv.json",
+   "ra": 4330,
+   "cold": 868,
+   "prior": 566,
+   "aurgus": 454
+  },
+  {
+   "doc": "manual-troubleshooting-de.json",
+   "ra": 4127,
+   "cold": 864,
+   "prior": 465,
+   "aurgus": 376
+  },
+  {
+   "doc": "manual-troubleshooting-en.json",
+   "ra": 4126,
+   "cold": 816,
+   "prior": 482,
+   "aurgus": 397
+  },
+  {
+   "doc": "manual-troubleshooting-es.json",
+   "ra": 4120,
+   "cold": 807,
+   "prior": 543,
+   "aurgus": 423
+  },
+  {
+   "doc": "manual-troubleshooting-fr.json",
+   "ra": 4172,
+   "cold": 856,
+   "prior": 532,
+   "aurgus": 449
+  },
+  {
+   "doc": "manual-troubleshooting-sv.json",
+   "ra": 4066,
+   "cold": 922,
+   "prior": 543,
+   "aurgus": 437
+  },
+  {
+   "doc": "manual-wiring-de.json",
+   "ra": 4025,
+   "cold": 832,
+   "prior": 232,
+   "aurgus": 137
+  },
+  {
+   "doc": "manual-wiring-en.json",
+   "ra": 4176,
+   "cold": 747,
+   "prior": 433,
+   "aurgus": 354
+  },
+  {
+   "doc": "manual-wiring-es.json",
+   "ra": 4237,
+   "cold": 726,
+   "prior": 481,
+   "aurgus": 367
+  },
+  {
+   "doc": "manual-wiring-fr.json",
+   "ra": 4220,
+   "cold": 734,
+   "prior": 430,
+   "aurgus": 354
+  },
+  {
+   "doc": "manual-wiring-sv.json",
+   "ra": 4204,
+   "cold": 793,
+   "prior": 486,
+   "aurgus": 387
+  },
+  {
+   "doc": "menu-allergen-de.json",
+   "ra": 4206,
+   "cold": 833,
+   "prior": 450,
+   "aurgus": 360
+  },
+  {
+   "doc": "menu-allergen-en.json",
+   "ra": 4159,
+   "cold": 766,
+   "prior": 418,
+   "aurgus": 311
+  },
+  {
+   "doc": "menu-allergen-es.json",
+   "ra": 4009,
+   "cold": 820,
+   "prior": 500,
+   "aurgus": 395
+  },
+  {
+   "doc": "menu-allergen-fr.json",
+   "ra": 4032,
+   "cold": 829,
+   "prior": 377,
+   "aurgus": 253
+  },
+  {
+   "doc": "menu-allergen-sv.json",
+   "ra": 4133,
+   "cold": 771,
+   "prior": 321,
+   "aurgus": 185
+  },
+  {
+   "doc": "menu-buffet-de.json",
+   "ra": 4154,
+   "cold": 791,
+   "prior": 436,
+   "aurgus": 348
+  },
+  {
+   "doc": "menu-buffet-en.json",
+   "ra": 4144,
+   "cold": 769,
+   "prior": 425,
+   "aurgus": 321
+  },
+  {
+   "doc": "menu-buffet-es.json",
+   "ra": 4289,
+   "cold": 830,
+   "prior": 553,
+   "aurgus": 434
+  },
+  {
+   "doc": "menu-buffet-fr.json",
+   "ra": 4115,
+   "cold": 809,
+   "prior": 469,
+   "aurgus": 366
+  },
+  {
+   "doc": "menu-buffet-sv.json",
+   "ra": 4256,
+   "cold": 833,
+   "prior": 461,
+   "aurgus": 339
+  },
+  {
+   "doc": "menu-dinner-de.json",
+   "ra": 4068,
+   "cold": 852,
+   "prior": 446,
+   "aurgus": 361
+  },
+  {
+   "doc": "menu-dinner-en.json",
+   "ra": 4246,
+   "cold": 807,
+   "prior": 433,
+   "aurgus": 327
+  },
+  {
+   "doc": "menu-dinner-es.json",
+   "ra": 4057,
+   "cold": 838,
+   "prior": 520,
+   "aurgus": 417
+  },
+  {
+   "doc": "menu-dinner-fr.json",
+   "ra": 4229,
+   "cold": 802,
+   "prior": 459,
+   "aurgus": 355
+  },
+  {
+   "doc": "menu-dinner-sv.json",
+   "ra": 4211,
+   "cold": 779,
+   "prior": 427,
+   "aurgus": 312
+  },
+  {
+   "doc": "menu-drinks-de.json",
+   "ra": 4197,
+   "cold": 811,
+   "prior": 453,
+   "aurgus": 354
+  },
+  {
+   "doc": "menu-drinks-en.json",
+   "ra": 4128,
+   "cold": 784,
+   "prior": 431,
+   "aurgus": 325
+  },
+  {
+   "doc": "menu-drinks-es.json",
+   "ra": 4189,
+   "cold": 800,
+   "prior": 512,
+   "aurgus": 411
+  },
+  {
+   "doc": "menu-drinks-fr.json",
+   "ra": 4216,
+   "cold": 806,
+   "prior": 465,
+   "aurgus": 365
+  },
+  {
+   "doc": "menu-drinks-sv.json",
+   "ra": 4103,
+   "cold": 778,
+   "prior": 421,
+   "aurgus": 303
+  },
+  {
+   "doc": "menu-lunch-de.json",
+   "ra": 4214,
+   "cold": 835,
+   "prior": 459,
+   "aurgus": 367
+  },
+  {
+   "doc": "menu-lunch-en.json",
+   "ra": 4164,
+   "cold": 775,
+   "prior": 418,
+   "aurgus": 304
+  },
+  {
+   "doc": "menu-lunch-es.json",
+   "ra": 4221,
+   "cold": 805,
+   "prior": 514,
+   "aurgus": 411
+  },
+  {
+   "doc": "menu-lunch-fr.json",
+   "ra": 4138,
+   "cold": 798,
+   "prior": 457,
+   "aurgus": 360
+  },
+  {
+   "doc": "menu-lunch-sv.json",
+   "ra": 4170,
+   "cold": 799,
+   "prior": 427,
+   "aurgus": 307
+  },
+  {
+   "doc": "menu-takeaway-de.json",
+   "ra": 4057,
+   "cold": 866,
+   "prior": 454,
+   "aurgus": 364
+  },
+  {
+   "doc": "menu-takeaway-en.json",
+   "ra": 4041,
+   "cold": 802,
+   "prior": 346,
+   "aurgus": 208
+  },
+  {
+   "doc": "menu-takeaway-es.json",
+   "ra": 4159,
+   "cold": 802,
+   "prior": 515,
+   "aurgus": 409
+  },
+  {
+   "doc": "menu-takeaway-fr.json",
+   "ra": 4058,
+   "cold": 844,
+   "prior": 438,
+   "aurgus": 343
+  },
+  {
+   "doc": "menu-takeaway-sv.json",
+   "ra": 4067,
+   "cold": 857,
+   "prior": 427,
+   "aurgus": 313
+  },
+  {
+   "doc": "menu-tasting-de.json",
+   "ra": 4073,
+   "cold": 843,
+   "prior": 453,
+   "aurgus": 360
+  },
+  {
+   "doc": "menu-tasting-en.json",
+   "ra": 4148,
+   "cold": 762,
+   "prior": 417,
+   "aurgus": 308
+  },
+  {
+   "doc": "menu-tasting-es.json",
+   "ra": 4129,
+   "cold": 807,
+   "prior": 520,
+   "aurgus": 414
+  },
+  {
+   "doc": "menu-tasting-fr.json",
+   "ra": 4255,
+   "cold": 811,
+   "prior": 455,
+   "aurgus": 360
+  },
+  {
+   "doc": "menu-tasting-sv.json",
+   "ra": 4207,
+   "cold": 787,
+   "prior": 425,
+   "aurgus": 304
+  },
+  {
+   "doc": "menu-winelist-de.json",
+   "ra": 4248,
+   "cold": 849,
+   "prior": 494,
+   "aurgus": 394
+  },
+  {
+   "doc": "menu-winelist-en.json",
+   "ra": 4248,
+   "cold": 799,
+   "prior": 455,
+   "aurgus": 349
+  },
+  {
+   "doc": "menu-winelist-es.json",
+   "ra": 4139,
+   "cold": 815,
+   "prior": 537,
+   "aurgus": 441
+  },
+  {
+   "doc": "menu-winelist-fr.json",
+   "ra": 4167,
+   "cold": 839,
+   "prior": 495,
+   "aurgus": 398
+  },
+  {
+   "doc": "menu-winelist-sv.json",
+   "ra": 4227,
+   "cold": 815,
+   "prior": 463,
+   "aurgus": 349
+  },
+  {
+   "doc": "payment-autogiro-de.json",
+   "ra": 4197,
+   "cold": 816,
+   "prior": 412,
+   "aurgus": 327
+  },
+  {
+   "doc": "payment-autogiro-en.json",
+   "ra": 4045,
+   "cold": 782,
+   "prior": 372,
+   "aurgus": 274
+  },
+  {
+   "doc": "payment-autogiro-es.json",
+   "ra": 4012,
+   "cold": 793,
+   "prior": 451,
+   "aurgus": 345
+  },
+  {
+   "doc": "payment-autogiro-fr.json",
+   "ra": 4030,
+   "cold": 802,
+   "prior": 409,
+   "aurgus": 334
+  },
+  {
+   "doc": "payment-autogiro-sv.json",
+   "ra": 4029,
+   "cold": 786,
+   "prior": 416,
+   "aurgus": 322
+  },
+  {
+   "doc": "payment-bankgiro-de.json",
+   "ra": 4187,
+   "cold": 775,
+   "prior": 384,
+   "aurgus": 298
+  },
+  {
+   "doc": "payment-bankgiro-en.json",
+   "ra": 4119,
+   "cold": 727,
+   "prior": 376,
+   "aurgus": 273
+  },
+  {
+   "doc": "payment-bankgiro-es.json",
+   "ra": 4045,
+   "cold": 804,
+   "prior": 460,
+   "aurgus": 352
+  },
+  {
+   "doc": "payment-bankgiro-fr.json",
+   "ra": 4016,
+   "cold": 782,
+   "prior": 392,
+   "aurgus": 312
+  },
+  {
+   "doc": "payment-bankgiro-sv.json",
+   "ra": 4042,
+   "cold": 816,
+   "prior": 432,
+   "aurgus": 334
+  },
+  {
+   "doc": "payment-card-de.json",
+   "ra": 4037,
+   "cold": 814,
+   "prior": 386,
+   "aurgus": 302
+  },
+  {
+   "doc": "payment-card-en.json",
+   "ra": 4217,
+   "cold": 731,
+   "prior": 380,
+   "aurgus": 273
+  },
+  {
+   "doc": "payment-card-es.json",
+   "ra": 4104,
+   "cold": 719,
+   "prior": 426,
+   "aurgus": 317
+  },
+  {
+   "doc": "payment-card-fr.json",
+   "ra": 4202,
+   "cold": 731,
+   "prior": 397,
+   "aurgus": 318
+  },
+  {
+   "doc": "payment-card-sv.json",
+   "ra": 4052,
+   "cold": 770,
+   "prior": 404,
+   "aurgus": 310
+  },
+  {
+   "doc": "payment-crypto-de.json",
+   "ra": 4191,
+   "cold": 788,
+   "prior": 401,
+   "aurgus": 323
+  },
+  {
+   "doc": "payment-crypto-en.json",
+   "ra": 4027,
+   "cold": 749,
+   "prior": 367,
+   "aurgus": 276
+  },
+  {
+   "doc": "payment-crypto-es.json",
+   "ra": 4226,
+   "cold": 763,
+   "prior": 455,
+   "aurgus": 353
+  },
+  {
+   "doc": "payment-crypto-fr.json",
+   "ra": 4045,
+   "cold": 786,
+   "prior": 407,
+   "aurgus": 329
+  },
+  {
+   "doc": "payment-crypto-sv.json",
+   "ra": 4105,
+   "cold": 748,
+   "prior": 415,
+   "aurgus": 325
+  },
+  {
+   "doc": "payment-iban-de.json",
+   "ra": 4090,
+   "cold": 838,
+   "prior": 393,
+   "aurgus": 309
+  },
+  {
+   "doc": "payment-iban-en.json",
+   "ra": 4171,
+   "cold": 718,
+   "prior": 366,
+   "aurgus": 270
+  },
+  {
+   "doc": "payment-iban-es.json",
+   "ra": 4013,
+   "cold": 780,
+   "prior": 440,
+   "aurgus": 339
+  },
+  {
+   "doc": "payment-iban-fr.json",
+   "ra": 4199,
+   "cold": 744,
+   "prior": 407,
+   "aurgus": 323
+  },
+  {
+   "doc": "payment-iban-sv.json",
+   "ra": 4135,
+   "cold": 762,
+   "prior": 423,
+   "aurgus": 326
+  },
+  {
+   "doc": "payment-installment-de.json",
+   "ra": 4114,
+   "cold": 787,
+   "prior": 406,
+   "aurgus": 322
+  },
+  {
+   "doc": "payment-installment-en.json",
+   "ra": 4017,
+   "cold": 767,
+   "prior": 284,
+   "aurgus": 157
+  },
+  {
+   "doc": "payment-installment-es.json",
+   "ra": 4114,
+   "cold": 757,
+   "prior": 463,
+   "aurgus": 352
+  },
+  {
+   "doc": "payment-installment-fr.json",
+   "ra": 4112,
+   "cold": 742,
+   "prior": 403,
+   "aurgus": 317
+  },
+  {
+   "doc": "payment-installment-sv.json",
+   "ra": 4063,
+   "cold": 802,
+   "prior": 423,
+   "aurgus": 321
+  },
+  {
+   "doc": "payment-invoice-de.json",
+   "ra": 4208,
+   "cold": 802,
+   "prior": 398,
+   "aurgus": 312
+  },
+  {
+   "doc": "payment-invoice-en.json",
+   "ra": 4040,
+   "cold": 772,
+   "prior": 258,
+   "aurgus": 133
+  },
+  {
+   "doc": "payment-invoice-es.json",
+   "ra": 4141,
+   "cold": 732,
+   "prior": 440,
+   "aurgus": 335
+  },
+  {
+   "doc": "payment-invoice-fr.json",
+   "ra": 4047,
+   "cold": 764,
+   "prior": 384,
+   "aurgus": 294
+  },
+  {
+   "doc": "payment-invoice-sv.json",
+   "ra": 4075,
+   "cold": 782,
+   "prior": 407,
+   "aurgus": 309
+  },
+  {
+   "doc": "payment-swish-de.json",
+   "ra": 4177,
+   "cold": 795,
+   "prior": 396,
+   "aurgus": 318
+  },
+  {
+   "doc": "payment-swish-en.json",
+   "ra": 4186,
+   "cold": 736,
+   "prior": 380,
+   "aurgus": 278
+  },
+  {
+   "doc": "payment-swish-es.json",
+   "ra": 4160,
+   "cold": 743,
+   "prior": 458,
+   "aurgus": 351
+  },
+  {
+   "doc": "payment-swish-fr.json",
+   "ra": 4130,
+   "cold": 758,
+   "prior": 410,
+   "aurgus": 331
+  },
+  {
+   "doc": "payment-swish-sv.json",
+   "ra": 4117,
+   "cold": 756,
+   "prior": 423,
+   "aurgus": 327
+  },
+  {
+   "doc": "prescription-allergy-de.json",
+   "ra": 4126,
+   "cold": 740,
+   "prior": 354,
+   "aurgus": 241
+  },
+  {
+   "doc": "prescription-allergy-en.json",
+   "ra": 4163,
+   "cold": 721,
+   "prior": 380,
+   "aurgus": 273
+  },
+  {
+   "doc": "prescription-allergy-es.json",
+   "ra": 4199,
+   "cold": 733,
+   "prior": 427,
+   "aurgus": 307
+  },
+  {
+   "doc": "prescription-allergy-fr.json",
+   "ra": 4010,
+   "cold": 760,
+   "prior": 384,
+   "aurgus": 283
+  },
+  {
+   "doc": "prescription-allergy-sv.json",
+   "ra": 4171,
+   "cold": 733,
+   "prior": 386,
+   "aurgus": 255
+  },
+  {
+   "doc": "prescription-discharge-de.json",
+   "ra": 4169,
+   "cold": 746,
+   "prior": 364,
+   "aurgus": 238
+  },
+  {
+   "doc": "prescription-discharge-en.json",
+   "ra": 4220,
+   "cold": 732,
+   "prior": 388,
+   "aurgus": 282
+  },
+  {
+   "doc": "prescription-discharge-es.json",
+   "ra": 4097,
+   "cold": 743,
+   "prior": 437,
+   "aurgus": 311
+  },
+  {
+   "doc": "prescription-discharge-fr.json",
+   "ra": 4185,
+   "cold": 714,
+   "prior": 387,
+   "aurgus": 285
+  },
+  {
+   "doc": "prescription-discharge-sv.json",
+   "ra": 4009,
+   "cold": 782,
+   "prior": 386,
+   "aurgus": 255
+  },
+  {
+   "doc": "prescription-dosage-de.json",
+   "ra": 4128,
+   "cold": 733,
+   "prior": 356,
+   "aurgus": 234
+  },
+  {
+   "doc": "prescription-dosage-en.json",
+   "ra": 4148,
+   "cold": 706,
+   "prior": 372,
+   "aurgus": 266
+  },
+  {
+   "doc": "prescription-dosage-es.json",
+   "ra": 4090,
+   "cold": 763,
+   "prior": 425,
+   "aurgus": 303
+  },
+  {
+   "doc": "prescription-dosage-fr.json",
+   "ra": 4160,
+   "cold": 722,
+   "prior": 387,
+   "aurgus": 283
+  },
+  {
+   "doc": "prescription-dosage-sv.json",
+   "ra": 4090,
+   "cold": 739,
+   "prior": 384,
+   "aurgus": 252
+  },
+  {
+   "doc": "prescription-labresult-de.json",
+   "ra": 4039,
+   "cold": 789,
+   "prior": 362,
+   "aurgus": 244
+  },
+  {
+   "doc": "prescription-labresult-en.json",
+   "ra": 4074,
+   "cold": 737,
+   "prior": 372,
+   "aurgus": 272
+  },
+  {
+   "doc": "prescription-labresult-es.json",
+   "ra": 4080,
+   "cold": 779,
+   "prior": 435,
+   "aurgus": 316
+  },
+  {
+   "doc": "prescription-labresult-fr.json",
+   "ra": 4143,
+   "cold": 717,
+   "prior": 387,
+   "aurgus": 282
+  },
+  {
+   "doc": "prescription-labresult-sv.json",
+   "ra": 4082,
+   "cold": 784,
+   "prior": 399,
+   "aurgus": 263
+  },
+  {
+   "doc": "prescription-medicine-de.json",
+   "ra": 4116,
+   "cold": 744,
+   "prior": 363,
+   "aurgus": 248
+  },
+  {
+   "doc": "prescription-medicine-en.json",
+   "ra": 4089,
+   "cold": 738,
+   "prior": 365,
+   "aurgus": 260
+  },
+  {
+   "doc": "prescription-medicine-es.json",
+   "ra": 4216,
+   "cold": 726,
+   "prior": 427,
+   "aurgus": 308
+  },
+  {
+   "doc": "prescription-medicine-fr.json",
+   "ra": 4018,
+   "cold": 766,
+   "prior": 384,
+   "aurgus": 280
+  },
+  {
+   "doc": "prescription-medicine-sv.json",
+   "ra": 4147,
+   "cold": 731,
+   "prior": 385,
+   "aurgus": 254
+  },
+  {
+   "doc": "prescription-referral-de.json",
+   "ra": 4045,
+   "cold": 782,
+   "prior": 364,
+   "aurgus": 250
+  },
+  {
+   "doc": "prescription-referral-en.json",
+   "ra": 4142,
+   "cold": 715,
+   "prior": 379,
+   "aurgus": 270
+  },
+  {
+   "doc": "prescription-referral-es.json",
+   "ra": 4112,
+   "cold": 734,
+   "prior": 430,
+   "aurgus": 311
+  },
+  {
+   "doc": "prescription-referral-fr.json",
+   "ra": 4227,
+   "cold": 709,
+   "prior": 384,
+   "aurgus": 282
+  },
+  {
+   "doc": "prescription-referral-sv.json",
+   "ra": 4081,
+   "cold": 765,
+   "prior": 385,
+   "aurgus": 249
+  },
+  {
+   "doc": "prescription-renewal-de.json",
+   "ra": 4114,
+   "cold": 735,
+   "prior": 357,
+   "aurgus": 242
+  },
+  {
+   "doc": "prescription-renewal-en.json",
+   "ra": 4076,
+   "cold": 747,
+   "prior": 370,
+   "aurgus": 259
+  },
+  {
+   "doc": "prescription-renewal-es.json",
+   "ra": 4025,
+   "cold": 767,
+   "prior": 428,
+   "aurgus": 310
+  },
+  {
+   "doc": "prescription-renewal-fr.json",
+   "ra": 4170,
+   "cold": 738,
+   "prior": 393,
+   "aurgus": 294
+  },
+  {
+   "doc": "prescription-renewal-sv.json",
+   "ra": 4067,
+   "cold": 761,
+   "prior": 302,
+   "aurgus": 159
+  },
+  {
+   "doc": "prescription-vaccination-de.json",
+   "ra": 4014,
+   "cold": 746,
+   "prior": 307,
+   "aurgus": 179
+  },
+  {
+   "doc": "prescription-vaccination-en.json",
+   "ra": 4152,
+   "cold": 707,
+   "prior": 370,
+   "aurgus": 268
+  },
+  {
+   "doc": "prescription-vaccination-es.json",
+   "ra": 4172,
+   "cold": 716,
+   "prior": 418,
+   "aurgus": 296
+  },
+  {
+   "doc": "prescription-vaccination-fr.json",
+   "ra": 4141,
+   "cold": 730,
+   "prior": 393,
+   "aurgus": 279
+  },
+  {
+   "doc": "prescription-vaccination-sv.json",
+   "ra": 4148,
+   "cold": 741,
+   "prior": 387,
+   "aurgus": 255
+  },
+  {
+   "doc": "product-accessories-de.json",
+   "ra": 4133,
+   "cold": 623,
+   "prior": 344,
+   "aurgus": 263
+  },
+  {
+   "doc": "product-accessories-en.json",
+   "ra": 4122,
+   "cold": 596,
+   "prior": 320,
+   "aurgus": 226
+  },
+  {
+   "doc": "product-accessories-es.json",
+   "ra": 4093,
+   "cold": 633,
+   "prior": 367,
+   "aurgus": 263
+  },
+  {
+   "doc": "product-accessories-fr.json",
+   "ra": 4002,
+   "cold": 628,
+   "prior": 358,
+   "aurgus": 270
+  },
+  {
+   "doc": "product-accessories-sv.json",
+   "ra": 4065,
+   "cold": 637,
+   "prior": 364,
+   "aurgus": 280
+  },
+  {
+   "doc": "product-care-de.json",
+   "ra": 4246,
+   "cold": 843,
+   "prior": 467,
+   "aurgus": 378
+  },
+  {
+   "doc": "product-care-en.json",
+   "ra": 4194,
+   "cold": 790,
+   "prior": 440,
+   "aurgus": 358
+  },
+  {
+   "doc": "product-care-es.json",
+   "ra": 4034,
+   "cold": 851,
+   "prior": 513,
+   "aurgus": 388
+  },
+  {
+   "doc": "product-care-fr.json",
+   "ra": 4078,
+   "cold": 844,
+   "prior": 466,
+   "aurgus": 383
+  },
+  {
+   "doc": "product-care-sv.json",
+   "ra": 4048,
+   "cold": 869,
+   "prior": 490,
+   "aurgus": 390
+  },
+  {
+   "doc": "product-comparison-de.json",
+   "ra": 4060,
+   "cold": 637,
+   "prior": 340,
+   "aurgus": 257
+  },
+  {
+   "doc": "product-comparison-en.json",
+   "ra": 4067,
+   "cold": 633,
+   "prior": 318,
+   "aurgus": 226
+  },
+  {
+   "doc": "product-comparison-es.json",
+   "ra": 4069,
+   "cold": 624,
+   "prior": 362,
+   "aurgus": 253
+  },
+  {
+   "doc": "product-comparison-fr.json",
+   "ra": 4045,
+   "cold": 619,
+   "prior": 346,
+   "aurgus": 259
+  },
+  {
+   "doc": "product-comparison-sv.json",
+   "ra": 4115,
+   "cold": 584,
+   "prior": 358,
+   "aurgus": 267
+  },
+  {
+   "doc": "product-compliance-de.json",
+   "ra": 4149,
+   "cold": 839,
+   "prior": 453,
+   "aurgus": 378
+  },
+  {
+   "doc": "product-compliance-en.json",
+   "ra": 4035,
+   "cold": 861,
+   "prior": 441,
+   "aurgus": 356
+  },
+  {
+   "doc": "product-compliance-es.json",
+   "ra": 4027,
+   "cold": 872,
+   "prior": 515,
+   "aurgus": 389
+  },
+  {
+   "doc": "product-compliance-fr.json",
+   "ra": 4169,
+   "cold": 788,
+   "prior": 478,
+   "aurgus": 393
+  },
+  {
+   "doc": "product-compliance-sv.json",
+   "ra": 4005,
+   "cold": 854,
+   "prior": 484,
+   "aurgus": 391
+  },
+  {
+   "doc": "product-description-de.json",
+   "ra": 4025,
+   "cold": 891,
+   "prior": 448,
+   "aurgus": 367
+  },
+  {
+   "doc": "product-description-en.json",
+   "ra": 4112,
+   "cold": 791,
+   "prior": 439,
+   "aurgus": 359
+  },
+  {
+   "doc": "product-description-es.json",
+   "ra": 4081,
+   "cold": 850,
+   "prior": 518,
+   "aurgus": 392
+  },
+  {
+   "doc": "product-description-fr.json",
+   "ra": 4181,
+   "cold": 803,
+   "prior": 482,
+   "aurgus": 395
+  },
+  {
+   "doc": "product-description-sv.json",
+   "ra": 4138,
+   "cold": 840,
+   "prior": 513,
+   "aurgus": 411
+  },
+  {
+   "doc": "product-pricing-de.json",
+   "ra": 4007,
+   "cold": 642,
+   "prior": 330,
+   "aurgus": 245
+  },
+  {
+   "doc": "product-pricing-en.json",
+   "ra": 4019,
+   "cold": 611,
+   "prior": 266,
+   "aurgus": 156
+  },
+  {
+   "doc": "product-pricing-es.json",
+   "ra": 4026,
+   "cold": 615,
+   "prior": 321,
+   "aurgus": 214
+  },
+  {
+   "doc": "product-pricing-fr.json",
+   "ra": 4033,
+   "cold": 601,
+   "prior": 337,
+   "aurgus": 251
+  },
+  {
+   "doc": "product-pricing-sv.json",
+   "ra": 4028,
+   "cold": 637,
+   "prior": 355,
+   "aurgus": 265
+  },
+  {
+   "doc": "product-specs-de.json",
+   "ra": 4061,
+   "cold": 652,
+   "prior": 338,
+   "aurgus": 250
+  },
+  {
+   "doc": "product-specs-en.json",
+   "ra": 4017,
+   "cold": 618,
+   "prior": 289,
+   "aurgus": 187
+  },
+  {
+   "doc": "product-specs-es.json",
+   "ra": 4032,
+   "cold": 606,
+   "prior": 359,
+   "aurgus": 247
+  },
+  {
+   "doc": "product-specs-fr.json",
+   "ra": 4131,
+   "cold": 580,
+   "prior": 349,
+   "aurgus": 264
+  },
+  {
+   "doc": "product-specs-sv.json",
+   "ra": 4094,
+   "cold": 618,
+   "prior": 357,
+   "aurgus": 264
+  },
+  {
+   "doc": "product-variants-de.json",
+   "ra": 4113,
+   "cold": 624,
+   "prior": 330,
+   "aurgus": 252
+  },
+  {
+   "doc": "product-variants-en.json",
+   "ra": 4029,
+   "cold": 615,
+   "prior": 312,
+   "aurgus": 219
+  },
+  {
+   "doc": "product-variants-es.json",
+   "ra": 4038,
+   "cold": 634,
+   "prior": 372,
+   "aurgus": 258
+  },
+  {
+   "doc": "product-variants-fr.json",
+   "ra": 4055,
+   "cold": 605,
+   "prior": 342,
+   "aurgus": 257
+  },
+  {
+   "doc": "product-variants-sv.json",
+   "ra": 4118,
+   "cold": 624,
+   "prior": 366,
+   "aurgus": 280
+  },
+  {
+   "doc": "program-church-de.json",
+   "ra": 4254,
+   "cold": 872,
+   "prior": 416,
+   "aurgus": 338
+  },
+  {
+   "doc": "program-church-en.json",
+   "ra": 4354,
+   "cold": 803,
+   "prior": 395,
+   "aurgus": 308
+  },
+  {
+   "doc": "program-church-es.json",
+   "ra": 4157,
+   "cold": 804,
+   "prior": 468,
+   "aurgus": 359
+  },
+  {
+   "doc": "program-church-fr.json",
+   "ra": 4023,
+   "cold": 846,
+   "prior": 395,
+   "aurgus": 305
+  },
+  {
+   "doc": "program-church-sv.json",
+   "ra": 4060,
+   "cold": 860,
+   "prior": 411,
+   "aurgus": 328
+  },
+  {
+   "doc": "program-conference-de.json",
+   "ra": 4124,
+   "cold": 851,
+   "prior": 408,
+   "aurgus": 327
+  },
+  {
+   "doc": "program-conference-en.json",
+   "ra": 4074,
+   "cold": 814,
+   "prior": 371,
+   "aurgus": 280
+  },
+  {
+   "doc": "program-conference-es.json",
+   "ra": 4250,
+   "cold": 821,
+   "prior": 482,
+   "aurgus": 379
+  },
+  {
+   "doc": "program-conference-fr.json",
+   "ra": 4029,
+   "cold": 795,
+   "prior": 269,
+   "aurgus": 153
+  },
+  {
+   "doc": "program-conference-sv.json",
+   "ra": 4030,
+   "cold": 843,
+   "prior": 396,
+   "aurgus": 308
+  },
+  {
+   "doc": "program-exhibition-de.json",
+   "ra": 4051,
+   "cold": 894,
+   "prior": 406,
+   "aurgus": 322
+  },
+  {
+   "doc": "program-exhibition-en.json",
+   "ra": 4203,
+   "cold": 745,
+   "prior": 355,
+   "aurgus": 278
+  },
+  {
+   "doc": "program-exhibition-es.json",
+   "ra": 4051,
+   "cold": 868,
+   "prior": 478,
+   "aurgus": 373
+  },
+  {
+   "doc": "program-exhibition-fr.json",
+   "ra": 4124,
+   "cold": 794,
+   "prior": 396,
+   "aurgus": 301
+  },
+  {
+   "doc": "program-exhibition-sv.json",
+   "ra": 4167,
+   "cold": 837,
+   "prior": 428,
+   "aurgus": 340
+  },
+  {
+   "doc": "program-festival-de.json",
+   "ra": 4238,
+   "cold": 867,
+   "prior": 430,
+   "aurgus": 345
+  },
+  {
+   "doc": "program-festival-en.json",
+   "ra": 4177,
+   "cold": 824,
+   "prior": 412,
+   "aurgus": 323
+  },
+  {
+   "doc": "program-festival-es.json",
+   "ra": 4269,
+   "cold": 812,
+   "prior": 469,
+   "aurgus": 367
+  },
+  {
+   "doc": "program-festival-fr.json",
+   "ra": 4297,
+   "cold": 853,
+   "prior": 447,
+   "aurgus": 346
+  },
+  {
+   "doc": "program-festival-sv.json",
+   "ra": 4042,
+   "cold": 831,
+   "prior": 395,
+   "aurgus": 310
+  },
+  {
+   "doc": "program-school-de.json",
+   "ra": 4154,
+   "cold": 800,
+   "prior": 378,
+   "aurgus": 296
+  },
+  {
+   "doc": "program-school-en.json",
+   "ra": 4027,
+   "cold": 811,
+   "prior": 298,
+   "aurgus": 185
+  },
+  {
+   "doc": "program-school-es.json",
+   "ra": 4098,
+   "cold": 773,
+   "prior": 449,
+   "aurgus": 341
+  },
+  {
+   "doc": "program-school-fr.json",
+   "ra": 4132,
+   "cold": 765,
+   "prior": 383,
+   "aurgus": 287
+  },
+  {
+   "doc": "program-school-sv.json",
+   "ra": 4051,
+   "cold": 838,
+   "prior": 398,
+   "aurgus": 322
+  },
+  {
+   "doc": "program-sports-de.json",
+   "ra": 4201,
+   "cold": 872,
+   "prior": 418,
+   "aurgus": 337
+  },
+  {
+   "doc": "program-sports-en.json",
+   "ra": 4333,
+   "cold": 842,
+   "prior": 424,
+   "aurgus": 336
+  },
+  {
+   "doc": "program-sports-es.json",
+   "ra": 4128,
+   "cold": 799,
+   "prior": 473,
+   "aurgus": 366
+  },
+  {
+   "doc": "program-sports-fr.json",
+   "ra": 4204,
+   "cold": 814,
+   "prior": 409,
+   "aurgus": 314
+  },
+  {
+   "doc": "program-sports-sv.json",
+   "ra": 4140,
+   "cold": 804,
+   "prior": 406,
+   "aurgus": 328
+  },
+  {
+   "doc": "program-theatre-de.json",
+   "ra": 4115,
+   "cold": 842,
+   "prior": 407,
+   "aurgus": 328
+  },
+  {
+   "doc": "program-theatre-en.json",
+   "ra": 4218,
+   "cold": 807,
+   "prior": 390,
+   "aurgus": 306
+  },
+  {
+   "doc": "program-theatre-es.json",
+   "ra": 4087,
+   "cold": 867,
+   "prior": 496,
+   "aurgus": 379
+  },
+  {
+   "doc": "program-theatre-fr.json",
+   "ra": 4063,
+   "cold": 893,
+   "prior": 433,
+   "aurgus": 330
+  },
+  {
+   "doc": "program-theatre-sv.json",
+   "ra": 4100,
+   "cold": 805,
+   "prior": 407,
+   "aurgus": 325
+  },
+  {
+   "doc": "program-workshop-de.json",
+   "ra": 4184,
+   "cold": 786,
+   "prior": 373,
+   "aurgus": 294
+  },
+  {
+   "doc": "program-workshop-en.json",
+   "ra": 4037,
+   "cold": 850,
+   "prior": 391,
+   "aurgus": 308
+  },
+  {
+   "doc": "program-workshop-es.json",
+   "ra": 4092,
+   "cold": 883,
+   "prior": 498,
+   "aurgus": 385
+  },
+  {
+   "doc": "program-workshop-fr.json",
+   "ra": 4188,
+   "cold": 808,
+   "prior": 413,
+   "aurgus": 320
+  },
+  {
+   "doc": "program-workshop-sv.json",
+   "ra": 4109,
+   "cold": 789,
+   "prior": 403,
+   "aurgus": 312
+  },
+  {
+   "doc": "receipt-donation-de.json",
+   "ra": 4038,
+   "cold": 528,
+   "prior": 360,
+   "aurgus": 267
+  },
+  {
+   "doc": "receipt-donation-en.json",
+   "ra": 4032,
+   "cold": 502,
+   "prior": 346,
+   "aurgus": 259
+  },
+  {
+   "doc": "receipt-donation-es.json",
+   "ra": 4097,
+   "cold": 503,
+   "prior": 340,
+   "aurgus": 246
+  },
+  {
+   "doc": "receipt-donation-fr.json",
+   "ra": 4043,
+   "cold": 521,
+   "prior": 363,
+   "aurgus": 269
+  },
+  {
+   "doc": "receipt-donation-sv.json",
+   "ra": 4151,
+   "cold": 496,
+   "prior": 344,
+   "aurgus": 250
+  },
+  {
+   "doc": "receipt-fuel-de.json",
+   "ra": 4044,
+   "cold": 511,
+   "prior": 353,
+   "aurgus": 259
+  },
+  {
+   "doc": "receipt-fuel-en.json",
+   "ra": 4027,
+   "cold": 501,
+   "prior": 347,
+   "aurgus": 258
+  },
+  {
+   "doc": "receipt-fuel-es.json",
+   "ra": 4071,
+   "cold": 522,
+   "prior": 344,
+   "aurgus": 246
+  },
+  {
+   "doc": "receipt-fuel-fr.json",
+   "ra": 4075,
+   "cold": 521,
+   "prior": 363,
+   "aurgus": 268
+  },
+  {
+   "doc": "receipt-fuel-sv.json",
+   "ra": 4009,
+   "cold": 513,
+   "prior": 343,
+   "aurgus": 243
+  },
+  {
+   "doc": "receipt-online-de.json",
+   "ra": 4065,
+   "cold": 525,
+   "prior": 356,
+   "aurgus": 262
+  },
+  {
+   "doc": "receipt-online-en.json",
+   "ra": 4077,
+   "cold": 513,
+   "prior": 351,
+   "aurgus": 250
+  },
+  {
+   "doc": "receipt-online-es.json",
+   "ra": 4089,
+   "cold": 517,
+   "prior": 333,
+   "aurgus": 234
+  },
+  {
+   "doc": "receipt-online-fr.json",
+   "ra": 4089,
+   "cold": 529,
+   "prior": 358,
+   "aurgus": 261
+  },
+  {
+   "doc": "receipt-online-sv.json",
+   "ra": 4002,
+   "cold": 507,
+   "prior": 318,
+   "aurgus": 191
+  },
+  {
+   "doc": "receipt-parking-de.json",
+   "ra": 4042,
+   "cold": 523,
+   "prior": 358,
+   "aurgus": 261
+  },
+  {
+   "doc": "receipt-parking-en.json",
+   "ra": 4048,
+   "cold": 504,
+   "prior": 347,
+   "aurgus": 251
+  },
+  {
+   "doc": "receipt-parking-es.json",
+   "ra": 4001,
+   "cold": 507,
+   "prior": 323,
+   "aurgus": 213
+  },
+  {
+   "doc": "receipt-parking-fr.json",
+   "ra": 4070,
+   "cold": 512,
+   "prior": 360,
+   "aurgus": 266
+  },
+  {
+   "doc": "receipt-parking-sv.json",
+   "ra": 4033,
+   "cold": 514,
+   "prior": 338,
+   "aurgus": 242
+  },
+  {
+   "doc": "receipt-pharmacy-de.json",
+   "ra": 4054,
+   "cold": 521,
+   "prior": 359,
+   "aurgus": 266
+  },
+  {
+   "doc": "receipt-pharmacy-en.json",
+   "ra": 4040,
+   "cold": 511,
+   "prior": 353,
+   "aurgus": 260
+  },
+  {
+   "doc": "receipt-pharmacy-es.json",
+   "ra": 4058,
+   "cold": 518,
+   "prior": 344,
+   "aurgus": 244
+  },
+  {
+   "doc": "receipt-pharmacy-fr.json",
+   "ra": 4047,
+   "cold": 524,
+   "prior": 361,
+   "aurgus": 270
+  },
+  {
+   "doc": "receipt-pharmacy-sv.json",
+   "ra": 4020,
+   "cold": 520,
+   "prior": 342,
+   "aurgus": 242
+  },
+  {
+   "doc": "receipt-refund-de.json",
+   "ra": 4023,
+   "cold": 529,
+   "prior": 364,
+   "aurgus": 270
+  },
+  {
+   "doc": "receipt-refund-en.json",
+   "ra": 4023,
+   "cold": 496,
+   "prior": 345,
+   "aurgus": 255
+  },
+  {
+   "doc": "receipt-refund-es.json",
+   "ra": 4064,
+   "cold": 515,
+   "prior": 338,
+   "aurgus": 238
+  },
+  {
+   "doc": "receipt-refund-fr.json",
+   "ra": 4057,
+   "cold": 520,
+   "prior": 359,
+   "aurgus": 266
+  },
+  {
+   "doc": "receipt-refund-sv.json",
+   "ra": 4017,
+   "cold": 516,
+   "prior": 343,
+   "aurgus": 240
+  },
+  {
+   "doc": "receipt-restaurant-de.json",
+   "ra": 4049,
+   "cold": 522,
+   "prior": 361,
+   "aurgus": 267
+  },
+  {
+   "doc": "receipt-restaurant-en.json",
+   "ra": 4034,
+   "cold": 499,
+   "prior": 343,
+   "aurgus": 253
+  },
+  {
+   "doc": "receipt-restaurant-es.json",
+   "ra": 4065,
+   "cold": 526,
+   "prior": 337,
+   "aurgus": 240
+  },
+  {
+   "doc": "receipt-restaurant-fr.json",
+   "ra": 4041,
+   "cold": 521,
+   "prior": 366,
+   "aurgus": 271
+  },
+  {
+   "doc": "receipt-restaurant-sv.json",
+   "ra": 4018,
+   "cold": 524,
+   "prior": 344,
+   "aurgus": 243
+  },
+  {
+   "doc": "receipt-retail-de.json",
+   "ra": 4026,
+   "cold": 527,
+   "prior": 361,
+   "aurgus": 266
+  },
+  {
+   "doc": "receipt-retail-en.json",
+   "ra": 4063,
+   "cold": 513,
+   "prior": 347,
+   "aurgus": 258
+  },
+  {
+   "doc": "receipt-retail-es.json",
+   "ra": 4043,
+   "cold": 517,
+   "prior": 348,
+   "aurgus": 249
+  },
+  {
+   "doc": "receipt-retail-fr.json",
+   "ra": 4055,
+   "cold": 526,
+   "prior": 367,
+   "aurgus": 272
+  },
+  {
+   "doc": "receipt-retail-sv.json",
+   "ra": 4032,
+   "cold": 517,
+   "prior": 344,
+   "aurgus": 250
+  },
+  {
+   "doc": "recipe-baking-de.json",
+   "ra": 4067,
+   "cold": 855,
+   "prior": 441,
+   "aurgus": 346
+  },
+  {
+   "doc": "recipe-baking-en.json",
+   "ra": 4093,
+   "cold": 832,
+   "prior": 450,
+   "aurgus": 357
+  },
+  {
+   "doc": "recipe-baking-es.json",
+   "ra": 4084,
+   "cold": 829,
+   "prior": 536,
+   "aurgus": 407
+  },
+  {
+   "doc": "recipe-baking-fr.json",
+   "ra": 4142,
+   "cold": 758,
+   "prior": 469,
+   "aurgus": 375
+  },
+  {
+   "doc": "recipe-baking-sv.json",
+   "ra": 4140,
+   "cold": 772,
+   "prior": 471,
+   "aurgus": 353
+  },
+  {
+   "doc": "recipe-bulk-de.json",
+   "ra": 4099,
+   "cold": 785,
+   "prior": 448,
+   "aurgus": 347
+  },
+  {
+   "doc": "recipe-bulk-en.json",
+   "ra": 4007,
+   "cold": 835,
+   "prior": 447,
+   "aurgus": 356
+  },
+  {
+   "doc": "recipe-bulk-es.json",
+   "ra": 4007,
+   "cold": 825,
+   "prior": 504,
+   "aurgus": 384
+  },
+  {
+   "doc": "recipe-bulk-fr.json",
+   "ra": 4188,
+   "cold": 759,
+   "prior": 472,
+   "aurgus": 380
+  },
+  {
+   "doc": "recipe-bulk-sv.json",
+   "ra": 4121,
+   "cold": 763,
+   "prior": 477,
+   "aurgus": 349
+  },
+  {
+   "doc": "recipe-dessert-de.json",
+   "ra": 4152,
+   "cold": 813,
+   "prior": 444,
+   "aurgus": 349
+  },
+  {
+   "doc": "recipe-dessert-en.json",
+   "ra": 4144,
+   "cold": 760,
+   "prior": 449,
+   "aurgus": 355
+  },
+  {
+   "doc": "recipe-dessert-es.json",
+   "ra": 4240,
+   "cold": 770,
+   "prior": 530,
+   "aurgus": 404
+  },
+  {
+   "doc": "recipe-dessert-fr.json",
+   "ra": 4161,
+   "cold": 765,
+   "prior": 475,
+   "aurgus": 388
+  },
+  {
+   "doc": "recipe-dessert-sv.json",
+   "ra": 4054,
+   "cold": 807,
+   "prior": 261,
+   "aurgus": 141
+  },
+  {
+   "doc": "recipe-drink-de.json",
+   "ra": 4174,
+   "cold": 809,
+   "prior": 452,
+   "aurgus": 354
+  },
+  {
+   "doc": "recipe-drink-en.json",
+   "ra": 4196,
+   "cold": 742,
+   "prior": 447,
+   "aurgus": 352
+  },
+  {
+   "doc": "recipe-drink-es.json",
+   "ra": 4112,
+   "cold": 794,
+   "prior": 540,
+   "aurgus": 414
+  },
+  {
+   "doc": "recipe-drink-fr.json",
+   "ra": 4055,
+   "cold": 830,
+   "prior": 476,
+   "aurgus": 385
+  },
+  {
+   "doc": "recipe-drink-sv.json",
+   "ra": 4188,
+   "cold": 765,
+   "prior": 470,
+   "aurgus": 352
+  },
+  {
+   "doc": "recipe-glutenfree-de.json",
+   "ra": 4103,
+   "cold": 814,
+   "prior": 459,
+   "aurgus": 359
+  },
+  {
+   "doc": "recipe-glutenfree-en.json",
+   "ra": 4167,
+   "cold": 767,
+   "prior": 457,
+   "aurgus": 362
+  },
+  {
+   "doc": "recipe-glutenfree-es.json",
+   "ra": 4127,
+   "cold": 794,
+   "prior": 549,
+   "aurgus": 420
+  },
+  {
+   "doc": "recipe-glutenfree-fr.json",
+   "ra": 4081,
+   "cold": 819,
+   "prior": 479,
+   "aurgus": 385
+  },
+  {
+   "doc": "recipe-glutenfree-sv.json",
+   "ra": 4112,
+   "cold": 786,
+   "prior": 490,
+   "aurgus": 367
+  },
+  {
+   "doc": "recipe-main-de.json",
+   "ra": 4063,
+   "cold": 847,
+   "prior": 447,
+   "aurgus": 346
+  },
+  {
+   "doc": "recipe-main-en.json",
+   "ra": 4177,
+   "cold": 764,
+   "prior": 454,
+   "aurgus": 363
+  },
+  {
+   "doc": "recipe-main-es.json",
+   "ra": 4089,
+   "cold": 797,
+   "prior": 496,
+   "aurgus": 379
+  },
+  {
+   "doc": "recipe-main-fr.json",
+   "ra": 4187,
+   "cold": 754,
+   "prior": 465,
+   "aurgus": 375
+  },
+  {
+   "doc": "recipe-main-sv.json",
+   "ra": 4089,
+   "cold": 852,
+   "prior": 484,
+   "aurgus": 364
+  },
+  {
+   "doc": "recipe-preserving-de.json",
+   "ra": 4048,
+   "cold": 852,
+   "prior": 442,
+   "aurgus": 345
+  },
+  {
+   "doc": "recipe-preserving-en.json",
+   "ra": 4034,
+   "cold": 818,
+   "prior": 300,
+   "aurgus": 176
+  },
+  {
+   "doc": "recipe-preserving-es.json",
+   "ra": 4072,
+   "cold": 838,
+   "prior": 525,
+   "aurgus": 405
+  },
+  {
+   "doc": "recipe-preserving-fr.json",
+   "ra": 4150,
+   "cold": 771,
+   "prior": 476,
+   "aurgus": 387
+  },
+  {
+   "doc": "recipe-preserving-sv.json",
+   "ra": 4009,
+   "cold": 845,
+   "prior": 472,
+   "aurgus": 357
+  },
+  {
+   "doc": "recipe-vegan-de.json",
+   "ra": 4084,
+   "cold": 857,
+   "prior": 439,
+   "aurgus": 338
+  },
+  {
+   "doc": "recipe-vegan-en.json",
+   "ra": 4037,
+   "cold": 829,
+   "prior": 447,
+   "aurgus": 350
+  },
+  {
+   "doc": "recipe-vegan-es.json",
+   "ra": 4110,
+   "cold": 778,
+   "prior": 528,
+   "aurgus": 405
+  },
+  {
+   "doc": "recipe-vegan-fr.json",
+   "ra": 4046,
+   "cold": 824,
+   "prior": 466,
+   "aurgus": 380
+  },
+  {
+   "doc": "recipe-vegan-sv.json",
+   "ra": 4243,
+   "cold": 797,
+   "prior": 490,
+   "aurgus": 370
+  },
+  {
+   "doc": "report-annual-de.json",
+   "ra": 4080,
+   "cold": 877,
+   "prior": 435,
+   "aurgus": 364
+  },
+  {
+   "doc": "report-annual-en.json",
+   "ra": 4140,
+   "cold": 787,
+   "prior": 453,
+   "aurgus": 385
+  },
+  {
+   "doc": "report-annual-es.json",
+   "ra": 4345,
+   "cold": 830,
+   "prior": 568,
+   "aurgus": 447
+  },
+  {
+   "doc": "report-annual-fr.json",
+   "ra": 4074,
+   "cold": 842,
+   "prior": 459,
+   "aurgus": 363
+  },
+  {
+   "doc": "report-annual-sv.json",
+   "ra": 4101,
+   "cold": 827,
+   "prior": 515,
+   "aurgus": 430
+  },
+  {
+   "doc": "report-audit-de.json",
+   "ra": 4380,
+   "cold": 848,
+   "prior": 469,
+   "aurgus": 401
+  },
+  {
+   "doc": "report-audit-en.json",
+   "ra": 4102,
+   "cold": 801,
+   "prior": 460,
+   "aurgus": 396
+  },
+  {
+   "doc": "report-audit-es.json",
+   "ra": 4331,
+   "cold": 825,
+   "prior": 567,
+   "aurgus": 449
+  },
+  {
+   "doc": "report-audit-fr.json",
+   "ra": 4029,
+   "cold": 837,
+   "prior": 264,
+   "aurgus": 160
+  },
+  {
+   "doc": "report-audit-sv.json",
+   "ra": 4357,
+   "cold": 833,
+   "prior": 508,
+   "aurgus": 417
+  },
+  {
+   "doc": "report-environmental-de.json",
+   "ra": 4191,
+   "cold": 826,
+   "prior": 439,
+   "aurgus": 370
+  },
+  {
+   "doc": "report-environmental-en.json",
+   "ra": 4348,
+   "cold": 831,
+   "prior": 465,
+   "aurgus": 403
+  },
+  {
+   "doc": "report-environmental-es.json",
+   "ra": 4209,
+   "cold": 813,
+   "prior": 540,
+   "aurgus": 422
+  },
+  {
+   "doc": "report-environmental-fr.json",
+   "ra": 4088,
+   "cold": 825,
+   "prior": 210,
+   "aurgus": 125
+  },
+  {
+   "doc": "report-environmental-sv.json",
+   "ra": 4104,
+   "cold": 823,
+   "prior": 504,
+   "aurgus": 423
+  },
+  {
+   "doc": "report-financial-de.json",
+   "ra": 4219,
+   "cold": 833,
+   "prior": 458,
+   "aurgus": 391
+  },
+  {
+   "doc": "report-financial-en.json",
+   "ra": 4104,
+   "cold": 787,
+   "prior": 442,
+   "aurgus": 377
+  },
+  {
+   "doc": "report-financial-es.json",
+   "ra": 4160,
+   "cold": 810,
+   "prior": 557,
+   "aurgus": 437
+  },
+  {
+   "doc": "report-financial-fr.json",
+   "ra": 4017,
+   "cold": 863,
+   "prior": 469,
+   "aurgus": 366
+  },
+  {
+   "doc": "report-financial-sv.json",
+   "ra": 4100,
+   "cold": 821,
+   "prior": 501,
+   "aurgus": 418
+  },
+  {
+   "doc": "report-incident-de.json",
+   "ra": 4286,
+   "cold": 847,
+   "prior": 467,
+   "aurgus": 399
+  },
+  {
+   "doc": "report-incident-en.json",
+   "ra": 4287,
+   "cold": 824,
+   "prior": 468,
+   "aurgus": 411
+  },
+  {
+   "doc": "report-incident-es.json",
+   "ra": 4326,
+   "cold": 819,
+   "prior": 556,
+   "aurgus": 442
+  },
+  {
+   "doc": "report-incident-fr.json",
+   "ra": 4432,
+   "cold": 821,
+   "prior": 475,
+   "aurgus": 382
+  },
+  {
+   "doc": "report-incident-sv.json",
+   "ra": 4385,
+   "cold": 833,
+   "prior": 522,
+   "aurgus": 433
+  },
+  {
+   "doc": "report-inspection-de.json",
+   "ra": 4185,
+   "cold": 858,
+   "prior": 484,
+   "aurgus": 415
+  },
+  {
+   "doc": "report-inspection-en.json",
+   "ra": 4087,
+   "cold": 863,
+   "prior": 460,
+   "aurgus": 396
+  },
+  {
+   "doc": "report-inspection-es.json",
+   "ra": 4336,
+   "cold": 806,
+   "prior": 551,
+   "aurgus": 428
+  },
+  {
+   "doc": "report-inspection-fr.json",
+   "ra": 4064,
+   "cold": 830,
+   "prior": 440,
+   "aurgus": 339
+  },
+  {
+   "doc": "report-inspection-sv.json",
+   "ra": 4008,
+   "cold": 875,
+   "prior": 476,
+   "aurgus": 396
+  },
+  {
+   "doc": "report-progress-de.json",
+   "ra": 4268,
+   "cold": 841,
+   "prior": 458,
+   "aurgus": 390
+  },
+  {
+   "doc": "report-progress-en.json",
+   "ra": 4398,
+   "cold": 810,
+   "prior": 471,
+   "aurgus": 412
+  },
+  {
+   "doc": "report-progress-es.json",
+   "ra": 4034,
+   "cold": 862,
+   "prior": 538,
+   "aurgus": 417
+  },
+  {
+   "doc": "report-progress-fr.json",
+   "ra": 4395,
+   "cold": 804,
+   "prior": 467,
+   "aurgus": 360
+  },
+  {
+   "doc": "report-progress-sv.json",
+   "ra": 4246,
+   "cold": 815,
+   "prior": 502,
+   "aurgus": 413
+  },
+  {
+   "doc": "report-research-de.json",
+   "ra": 4168,
+   "cold": 806,
+   "prior": 429,
+   "aurgus": 363
+  },
+  {
+   "doc": "report-research-en.json",
+   "ra": 4159,
+   "cold": 802,
+   "prior": 461,
+   "aurgus": 402
+  },
+  {
+   "doc": "report-research-es.json",
+   "ra": 4142,
+   "cold": 785,
+   "prior": 523,
+   "aurgus": 404
+  },
+  {
+   "doc": "report-research-fr.json",
+   "ra": 4494,
+   "cold": 834,
+   "prior": 497,
+   "aurgus": 390
+  },
+  {
+   "doc": "report-research-sv.json",
+   "ra": 4214,
+   "cold": 800,
+   "prior": 499,
+   "aurgus": 403
+  },
+  {
+   "doc": "route-boating-de.json",
+   "ra": 4070,
+   "cold": 570,
+   "prior": 385,
+   "aurgus": 274
+  },
+  {
+   "doc": "route-boating-en.json",
+   "ra": 4058,
+   "cold": 582,
+   "prior": 405,
+   "aurgus": 292
+  },
+  {
+   "doc": "route-boating-es.json",
+   "ra": 4065,
+   "cold": 570,
+   "prior": 419,
+   "aurgus": 314
+  },
+  {
+   "doc": "route-boating-fr.json",
+   "ra": 4032,
+   "cold": 576,
+   "prior": 404,
+   "aurgus": 301
+  },
+  {
+   "doc": "route-boating-sv.json",
+   "ra": 4101,
+   "cold": 524,
+   "prior": 399,
+   "aurgus": 293
+  },
+  {
+   "doc": "route-cycling-de.json",
+   "ra": 4116,
+   "cold": 520,
+   "prior": 385,
+   "aurgus": 275
+  },
+  {
+   "doc": "route-cycling-en.json",
+   "ra": 4040,
+   "cold": 502,
+   "prior": 375,
+   "aurgus": 268
+  },
+  {
+   "doc": "route-cycling-es.json",
+   "ra": 4102,
+   "cold": 540,
+   "prior": 418,
+   "aurgus": 314
+  },
+  {
+   "doc": "route-cycling-fr.json",
+   "ra": 4101,
+   "cold": 515,
+   "prior": 401,
+   "aurgus": 292
+  },
+  {
+   "doc": "route-cycling-sv.json",
+   "ra": 4021,
+   "cold": 568,
+   "prior": 403,
+   "aurgus": 299
+  },
+  {
+   "doc": "route-delivery-de.json",
+   "ra": 4038,
+   "cold": 627,
+   "prior": 392,
+   "aurgus": 279
+  },
+  {
+   "doc": "route-delivery-en.json",
+   "ra": 4070,
+   "cold": 512,
+   "prior": 365,
+   "aurgus": 261
+  },
+  {
+   "doc": "route-delivery-es.json",
+   "ra": 4038,
+   "cold": 595,
+   "prior": 436,
+   "aurgus": 327
+  },
+  {
+   "doc": "route-delivery-fr.json",
+   "ra": 4105,
+   "cold": 565,
+   "prior": 422,
+   "aurgus": 312
+  },
+  {
+   "doc": "route-delivery-sv.json",
+   "ra": 4026,
+   "cold": 570,
+   "prior": 397,
+   "aurgus": 291
+  },
+  {
+   "doc": "route-driving-de.json",
+   "ra": 4061,
+   "cold": 528,
+   "prior": 376,
+   "aurgus": 267
+  },
+  {
+   "doc": "route-driving-en.json",
+   "ra": 4065,
+   "cold": 532,
+   "prior": 378,
+   "aurgus": 274
+  },
+  {
+   "doc": "route-driving-es.json",
+   "ra": 4042,
+   "cold": 582,
+   "prior": 427,
+   "aurgus": 317
+  },
+  {
+   "doc": "route-driving-fr.json",
+   "ra": 4122,
+   "cold": 514,
+   "prior": 399,
+   "aurgus": 296
+  },
+  {
+   "doc": "route-driving-sv.json",
+   "ra": 4083,
+   "cold": 535,
+   "prior": 394,
+   "aurgus": 290
+  },
+  {
+   "doc": "route-hiking-de.json",
+   "ra": 4076,
+   "cold": 506,
+   "prior": 363,
+   "aurgus": 254
+  },
+  {
+   "doc": "route-hiking-en.json",
+   "ra": 4038,
+   "cold": 504,
+   "prior": 316,
+   "aurgus": 175
+  },
+  {
+   "doc": "route-hiking-es.json",
+   "ra": 4077,
+   "cold": 611,
+   "prior": 436,
+   "aurgus": 321
+  },
+  {
+   "doc": "route-hiking-fr.json",
+   "ra": 4143,
+   "cold": 568,
+   "prior": 422,
+   "aurgus": 311
+  },
+  {
+   "doc": "route-hiking-sv.json",
+   "ra": 4073,
+   "cold": 522,
+   "prior": 381,
+   "aurgus": 278
+  },
+  {
+   "doc": "route-patrol-de.json",
+   "ra": 4139,
+   "cold": 540,
+   "prior": 387,
+   "aurgus": 280
+  },
+  {
+   "doc": "route-patrol-en.json",
+   "ra": 4028,
+   "cold": 569,
+   "prior": 391,
+   "aurgus": 281
+  },
+  {
+   "doc": "route-patrol-es.json",
+   "ra": 4123,
+   "cold": 472,
+   "prior": 391,
+   "aurgus": 288
+  },
+  {
+   "doc": "route-patrol-fr.json",
+   "ra": 4095,
+   "cold": 591,
+   "prior": 419,
+   "aurgus": 310
+  },
+  {
+   "doc": "route-patrol-sv.json",
+   "ra": 4086,
+   "cold": 518,
+   "prior": 387,
+   "aurgus": 286
+  },
+  {
+   "doc": "route-ski-de.json",
+   "ra": 4113,
+   "cold": 542,
+   "prior": 385,
+   "aurgus": 276
+  },
+  {
+   "doc": "route-ski-en.json",
+   "ra": 4126,
+   "cold": 526,
+   "prior": 381,
+   "aurgus": 277
+  },
+  {
+   "doc": "route-ski-es.json",
+   "ra": 4145,
+   "cold": 613,
+   "prior": 458,
+   "aurgus": 349
+  },
+  {
+   "doc": "route-ski-fr.json",
+   "ra": 4005,
+   "cold": 541,
+   "prior": 391,
+   "aurgus": 291
+  },
+  {
+   "doc": "route-ski-sv.json",
+   "ra": 4123,
+   "cold": 533,
+   "prior": 414,
+   "aurgus": 306
+  },
+  {
+   "doc": "route-survey-de.json",
+   "ra": 4024,
+   "cold": 487,
+   "prior": 326,
+   "aurgus": 205
+  },
+  {
+   "doc": "route-survey-en.json",
+   "ra": 4120,
+   "cold": 517,
+   "prior": 377,
+   "aurgus": 268
+  },
+  {
+   "doc": "route-survey-es.json",
+   "ra": 4134,
+   "cold": 550,
+   "prior": 414,
+   "aurgus": 310
+  },
+  {
+   "doc": "route-survey-fr.json",
+   "ra": 4156,
+   "cold": 510,
+   "prior": 398,
+   "aurgus": 296
+  },
+  {
+   "doc": "route-survey-sv.json",
+   "ra": 4102,
+   "cold": 576,
+   "prior": 415,
+   "aurgus": 308
+  },
+  {
+   "doc": "schedule-broadcast-de.json",
+   "ra": 4123,
+   "cold": 470,
+   "prior": 307,
+   "aurgus": 232
+  },
+  {
+   "doc": "schedule-broadcast-en.json",
+   "ra": 4116,
+   "cold": 456,
+   "prior": 271,
+   "aurgus": 202
+  },
+  {
+   "doc": "schedule-broadcast-es.json",
+   "ra": 4145,
+   "cold": 482,
+   "prior": 316,
+   "aurgus": 243
+  },
+  {
+   "doc": "schedule-broadcast-fr.json",
+   "ra": 4084,
+   "cold": 495,
+   "prior": 272,
+   "aurgus": 192
+  },
+  {
+   "doc": "schedule-broadcast-sv.json",
+   "ra": 4066,
+   "cold": 464,
+   "prior": 252,
+   "aurgus": 174
+  },
+  {
+   "doc": "schedule-class-de.json",
+   "ra": 4147,
+   "cold": 462,
+   "prior": 299,
+   "aurgus": 227
+  },
+  {
+   "doc": "schedule-class-en.json",
+   "ra": 4078,
+   "cold": 470,
+   "prior": 263,
+   "aurgus": 196
+  },
+  {
+   "doc": "schedule-class-es.json",
+   "ra": 4016,
+   "cold": 488,
+   "prior": 300,
+   "aurgus": 229
+  },
+  {
+   "doc": "schedule-class-fr.json",
+   "ra": 4134,
+   "cold": 464,
+   "prior": 261,
+   "aurgus": 183
+  },
+  {
+   "doc": "schedule-class-sv.json",
+   "ra": 4115,
+   "cold": 456,
+   "prior": 252,
+   "aurgus": 175
+  },
+  {
+   "doc": "schedule-delivery-de.json",
+   "ra": 4141,
+   "cold": 461,
+   "prior": 300,
+   "aurgus": 226
+  },
+  {
+   "doc": "schedule-delivery-en.json",
+   "ra": 4085,
+   "cold": 457,
+   "prior": 254,
+   "aurgus": 188
+  },
+  {
+   "doc": "schedule-delivery-es.json",
+   "ra": 4126,
+   "cold": 469,
+   "prior": 309,
+   "aurgus": 235
+  },
+  {
+   "doc": "schedule-delivery-fr.json",
+   "ra": 4089,
+   "cold": 477,
+   "prior": 257,
+   "aurgus": 179
+  },
+  {
+   "doc": "schedule-delivery-sv.json",
+   "ra": 4083,
+   "cold": 492,
+   "prior": 253,
+   "aurgus": 177
+  },
+  {
+   "doc": "schedule-maintenance-de.json",
+   "ra": 4006,
+   "cold": 488,
+   "prior": 302,
+   "aurgus": 231
+  },
+  {
+   "doc": "schedule-maintenance-en.json",
+   "ra": 4063,
+   "cold": 475,
+   "prior": 266,
+   "aurgus": 195
+  },
+  {
+   "doc": "schedule-maintenance-es.json",
+   "ra": 4155,
+   "cold": 477,
+   "prior": 319,
+   "aurgus": 241
+  },
+  {
+   "doc": "schedule-maintenance-fr.json",
+   "ra": 4093,
+   "cold": 496,
+   "prior": 272,
+   "aurgus": 191
+  },
+  {
+   "doc": "schedule-maintenance-sv.json",
+   "ra": 4095,
+   "cold": 477,
+   "prior": 255,
+   "aurgus": 180
+  },
+  {
+   "doc": "schedule-opening-de.json",
+   "ra": 4078,
+   "cold": 475,
+   "prior": 293,
+   "aurgus": 220
+  },
+  {
+   "doc": "schedule-opening-en.json",
+   "ra": 4103,
+   "cold": 448,
+   "prior": 263,
+   "aurgus": 196
+  },
+  {
+   "doc": "schedule-opening-es.json",
+   "ra": 4077,
+   "cold": 471,
+   "prior": 297,
+   "aurgus": 222
+  },
+  {
+   "doc": "schedule-opening-fr.json",
+   "ra": 4101,
+   "cold": 471,
+   "prior": 265,
+   "aurgus": 185
+  },
+  {
+   "doc": "schedule-opening-sv.json",
+   "ra": 4085,
+   "cold": 468,
+   "prior": 253,
+   "aurgus": 174
+  },
+  {
+   "doc": "schedule-shift-de.json",
+   "ra": 4076,
+   "cold": 482,
+   "prior": 297,
+   "aurgus": 226
+  },
+  {
+   "doc": "schedule-shift-en.json",
+   "ra": 4061,
+   "cold": 462,
+   "prior": 259,
+   "aurgus": 190
+  },
+  {
+   "doc": "schedule-shift-es.json",
+   "ra": 4110,
+   "cold": 451,
+   "prior": 293,
+   "aurgus": 221
+  },
+  {
+   "doc": "schedule-shift-fr.json",
+   "ra": 4002,
+   "cold": 451,
+   "prior": 239,
+   "aurgus": 165
+  },
+  {
+   "doc": "schedule-shift-sv.json",
+   "ra": 4120,
+   "cold": 458,
+   "prior": 251,
+   "aurgus": 176
+  },
+  {
+   "doc": "schedule-timetable-de.json",
+   "ra": 4045,
+   "cold": 461,
+   "prior": 285,
+   "aurgus": 215
+  },
+  {
+   "doc": "schedule-timetable-en.json",
+   "ra": 4075,
+   "cold": 465,
+   "prior": 260,
+   "aurgus": 191
+  },
+  {
+   "doc": "schedule-timetable-es.json",
+   "ra": 4043,
+   "cold": 508,
+   "prior": 310,
+   "aurgus": 233
+  },
+  {
+   "doc": "schedule-timetable-fr.json",
+   "ra": 4113,
+   "cold": 489,
+   "prior": 277,
+   "aurgus": 194
+  },
+  {
+   "doc": "schedule-timetable-sv.json",
+   "ra": 4042,
+   "cold": 467,
+   "prior": 230,
+   "aurgus": 149
+  },
+  {
+   "doc": "schedule-tournament-de.json",
+   "ra": 4088,
+   "cold": 476,
+   "prior": 299,
+   "aurgus": 221
+  },
+  {
+   "doc": "schedule-tournament-en.json",
+   "ra": 4083,
+   "cold": 466,
+   "prior": 265,
+   "aurgus": 194
+  },
+  {
+   "doc": "schedule-tournament-es.json",
+   "ra": 4002,
+   "cold": 487,
+   "prior": 306,
+   "aurgus": 233
+  },
+  {
+   "doc": "schedule-tournament-fr.json",
+   "ra": 4057,
+   "cold": 475,
+   "prior": 262,
+   "aurgus": 185
+  },
+  {
+   "doc": "schedule-tournament-sv.json",
+   "ra": 4116,
+   "cold": 460,
+   "prior": 261,
+   "aurgus": 177
+  },
+  {
+   "doc": "shipping-cold-de.json",
+   "ra": 4023,
+   "cold": 631,
+   "prior": 363,
+   "aurgus": 260
+  },
+  {
+   "doc": "shipping-cold-en.json",
+   "ra": 4072,
+   "cold": 638,
+   "prior": 297,
+   "aurgus": 192
+  },
+  {
+   "doc": "shipping-cold-es.json",
+   "ra": 4109,
+   "cold": 651,
+   "prior": 391,
+   "aurgus": 280
+  },
+  {
+   "doc": "shipping-cold-fr.json",
+   "ra": 4105,
+   "cold": 641,
+   "prior": 378,
+   "aurgus": 277
+  },
+  {
+   "doc": "shipping-cold-sv.json",
+   "ra": 4242,
+   "cold": 599,
+   "prior": 344,
+   "aurgus": 241
+  },
+  {
+   "doc": "shipping-customs-de.json",
+   "ra": 4254,
+   "cold": 629,
+   "prior": 369,
+   "aurgus": 267
+  },
+  {
+   "doc": "shipping-customs-en.json",
+   "ra": 4035,
+   "cold": 605,
+   "prior": 296,
+   "aurgus": 192
+  },
+  {
+   "doc": "shipping-customs-es.json",
+   "ra": 4115,
+   "cold": 640,
+   "prior": 386,
+   "aurgus": 284
+  },
+  {
+   "doc": "shipping-customs-fr.json",
+   "ra": 4080,
+   "cold": 675,
+   "prior": 369,
+   "aurgus": 266
+  },
+  {
+   "doc": "shipping-customs-sv.json",
+   "ra": 4225,
+   "cold": 592,
+   "prior": 334,
+   "aurgus": 233
+  },
+  {
+   "doc": "shipping-dangerous-de.json",
+   "ra": 4024,
+   "cold": 672,
+   "prior": 411,
+   "aurgus": 303
+  },
+  {
+   "doc": "shipping-dangerous-en.json",
+   "ra": 4095,
+   "cold": 649,
+   "prior": 336,
+   "aurgus": 220
+  },
+  {
+   "doc": "shipping-dangerous-es.json",
+   "ra": 4175,
+   "cold": 665,
+   "prior": 428,
+   "aurgus": 301
+  },
+  {
+   "doc": "shipping-dangerous-fr.json",
+   "ra": 4087,
+   "cold": 684,
+   "prior": 406,
+   "aurgus": 294
+  },
+  {
+   "doc": "shipping-dangerous-sv.json",
+   "ra": 4256,
+   "cold": 626,
+   "prior": 386,
+   "aurgus": 275
+  },
+  {
+   "doc": "shipping-pallet-de.json",
+   "ra": 4017,
+   "cold": 636,
+   "prior": 362,
+   "aurgus": 264
+  },
+  {
+   "doc": "shipping-pallet-en.json",
+   "ra": 4029,
+   "cold": 618,
+   "prior": 297,
+   "aurgus": 188
+  },
+  {
+   "doc": "shipping-pallet-es.json",
+   "ra": 4150,
+   "cold": 644,
+   "prior": 374,
+   "aurgus": 275
+  },
+  {
+   "doc": "shipping-pallet-fr.json",
+   "ra": 4059,
+   "cold": 661,
+   "prior": 368,
+   "aurgus": 269
+  },
+  {
+   "doc": "shipping-pallet-sv.json",
+   "ra": 4248,
+   "cold": 605,
+   "prior": 337,
+   "aurgus": 239
+  },
+  {
+   "doc": "shipping-pickup-de.json",
+   "ra": 4256,
+   "cold": 647,
+   "prior": 393,
+   "aurgus": 289
+  },
+  {
+   "doc": "shipping-pickup-en.json",
+   "ra": 4036,
+   "cold": 619,
+   "prior": 297,
+   "aurgus": 192
+  },
+  {
+   "doc": "shipping-pickup-es.json",
+   "ra": 4099,
+   "cold": 640,
+   "prior": 382,
+   "aurgus": 270
+  },
+  {
+   "doc": "shipping-pickup-fr.json",
+   "ra": 4076,
+   "cold": 665,
+   "prior": 378,
+   "aurgus": 271
+  },
+  {
+   "doc": "shipping-pickup-sv.json",
+   "ra": 4251,
+   "cold": 611,
+   "prior": 346,
+   "aurgus": 240
+  },
+  {
+   "doc": "shipping-returns-de.json",
+   "ra": 4022,
+   "cold": 633,
+   "prior": 355,
+   "aurgus": 261
+  },
+  {
+   "doc": "shipping-returns-en.json",
+   "ra": 4010,
+   "cold": 604,
+   "prior": 264,
+   "aurgus": 139
+  },
+  {
+   "doc": "shipping-returns-es.json",
+   "ra": 4190,
+   "cold": 656,
+   "prior": 384,
+   "aurgus": 278
+  },
+  {
+   "doc": "shipping-returns-fr.json",
+   "ra": 4064,
+   "cold": 638,
+   "prior": 350,
+   "aurgus": 253
+  },
+  {
+   "doc": "shipping-returns-sv.json",
+   "ra": 4215,
+   "cold": 602,
+   "prior": 341,
+   "aurgus": 243
+  },
+  {
+   "doc": "shipping-tracking-de.json",
+   "ra": 4021,
+   "cold": 656,
+   "prior": 369,
+   "aurgus": 270
+  },
+  {
+   "doc": "shipping-tracking-en.json",
+   "ra": 4001,
+   "cold": 609,
+   "prior": 282,
+   "aurgus": 165
+  },
+  {
+   "doc": "shipping-tracking-es.json",
+   "ra": 4116,
+   "cold": 641,
+   "prior": 370,
+   "aurgus": 263
+  },
+  {
+   "doc": "shipping-tracking-fr.json",
+   "ra": 4053,
+   "cold": 657,
+   "prior": 372,
+   "aurgus": 271
+  },
+  {
+   "doc": "shipping-tracking-sv.json",
+   "ra": 4232,
+   "cold": 594,
+   "prior": 340,
+   "aurgus": 242
+  },
+  {
+   "doc": "shipping-waybill-de.json",
+   "ra": 4031,
+   "cold": 650,
+   "prior": 371,
+   "aurgus": 267
+  },
+  {
+   "doc": "shipping-waybill-en.json",
+   "ra": 4020,
+   "cold": 631,
+   "prior": 298,
+   "aurgus": 191
+  },
+  {
+   "doc": "shipping-waybill-es.json",
+   "ra": 4090,
+   "cold": 672,
+   "prior": 378,
+   "aurgus": 274
+  },
+  {
+   "doc": "shipping-waybill-fr.json",
+   "ra": 4106,
+   "cold": 633,
+   "prior": 373,
+   "aurgus": 267
+  },
+  {
+   "doc": "shipping-waybill-sv.json",
+   "ra": 4213,
+   "cold": 597,
+   "prior": 339,
+   "aurgus": 239
+  },
+  {
+   "doc": "telemetry-airquality-de.json",
+   "ra": 4068,
+   "cold": 375,
+   "prior": 275,
+   "aurgus": 212
+  },
+  {
+   "doc": "telemetry-airquality-en.json",
+   "ra": 4066,
+   "cold": 373,
+   "prior": 268,
+   "aurgus": 207
+  },
+  {
+   "doc": "telemetry-airquality-es.json",
+   "ra": 4007,
+   "cold": 380,
+   "prior": 269,
+   "aurgus": 209
+  },
+  {
+   "doc": "telemetry-airquality-fr.json",
+   "ra": 4065,
+   "cold": 373,
+   "prior": 268,
+   "aurgus": 209
+  },
+  {
+   "doc": "telemetry-airquality-sv.json",
+   "ra": 4004,
+   "cold": 371,
+   "prior": 250,
+   "aurgus": 151
+  },
+  {
+   "doc": "telemetry-battery-de.json",
+   "ra": 4063,
+   "cold": 374,
+   "prior": 276,
+   "aurgus": 217
+  },
+  {
+   "doc": "telemetry-battery-en.json",
+   "ra": 4050,
+   "cold": 363,
+   "prior": 273,
+   "aurgus": 208
+  },
+  {
+   "doc": "telemetry-battery-es.json",
+   "ra": 4060,
+   "cold": 369,
+   "prior": 274,
+   "aurgus": 216
+  },
+  {
+   "doc": "telemetry-battery-fr.json",
+   "ra": 4056,
+   "cold": 368,
+   "prior": 273,
+   "aurgus": 214
+  },
+  {
+   "doc": "telemetry-battery-sv.json",
+   "ra": 4057,
+   "cold": 371,
+   "prior": 275,
+   "aurgus": 213
+  },
+  {
+   "doc": "telemetry-energy-de.json",
+   "ra": 4050,
+   "cold": 367,
+   "prior": 277,
+   "aurgus": 216
+  },
+  {
+   "doc": "telemetry-energy-en.json",
+   "ra": 4063,
+   "cold": 370,
+   "prior": 277,
+   "aurgus": 213
+  },
+  {
+   "doc": "telemetry-energy-es.json",
+   "ra": 4057,
+   "cold": 371,
+   "prior": 277,
+   "aurgus": 217
+  },
+  {
+   "doc": "telemetry-energy-fr.json",
+   "ra": 4057,
+   "cold": 371,
+   "prior": 279,
+   "aurgus": 218
+  },
+  {
+   "doc": "telemetry-energy-sv.json",
+   "ra": 4058,
+   "cold": 375,
+   "prior": 281,
+   "aurgus": 218
+  },
+  {
+   "doc": "telemetry-flow-de.json",
+   "ra": 4057,
+   "cold": 369,
+   "prior": 278,
+   "aurgus": 218
+  },
+  {
+   "doc": "telemetry-flow-en.json",
+   "ra": 4055,
+   "cold": 372,
+   "prior": 275,
+   "aurgus": 216
+  },
+  {
+   "doc": "telemetry-flow-es.json",
+   "ra": 4060,
+   "cold": 372,
+   "prior": 275,
+   "aurgus": 216
+  },
+  {
+   "doc": "telemetry-flow-fr.json",
+   "ra": 4052,
+   "cold": 361,
+   "prior": 270,
+   "aurgus": 214
+  },
+  {
+   "doc": "telemetry-flow-sv.json",
+   "ra": 4053,
+   "cold": 367,
+   "prior": 273,
+   "aurgus": 210
+  },
+  {
+   "doc": "telemetry-gps-de.json",
+   "ra": 4054,
+   "cold": 370,
+   "prior": 277,
+   "aurgus": 216
+  },
+  {
+   "doc": "telemetry-gps-en.json",
+   "ra": 4042,
+   "cold": 364,
+   "prior": 271,
+   "aurgus": 209
+  },
+  {
+   "doc": "telemetry-gps-es.json",
+   "ra": 4058,
+   "cold": 364,
+   "prior": 275,
+   "aurgus": 213
+  },
+  {
+   "doc": "telemetry-gps-fr.json",
+   "ra": 4053,
+   "cold": 365,
+   "prior": 272,
+   "aurgus": 214
+  },
+  {
+   "doc": "telemetry-gps-sv.json",
+   "ra": 4059,
+   "cold": 368,
+   "prior": 275,
+   "aurgus": 216
+  },
+  {
+   "doc": "telemetry-vibration-de.json",
+   "ra": 4007,
+   "cold": 374,
+   "prior": 273,
+   "aurgus": 213
+  },
+  {
+   "doc": "telemetry-vibration-en.json",
+   "ra": 4060,
+   "cold": 377,
+   "prior": 275,
+   "aurgus": 213
+  },
+  {
+   "doc": "telemetry-vibration-es.json",
+   "ra": 4006,
+   "cold": 373,
+   "prior": 271,
+   "aurgus": 207
+  },
+  {
+   "doc": "telemetry-vibration-fr.json",
+   "ra": 4003,
+   "cold": 378,
+   "prior": 261,
+   "aurgus": 170
+  },
+  {
+   "doc": "telemetry-vibration-sv.json",
+   "ra": 4001,
+   "cold": 371,
+   "prior": 266,
+   "aurgus": 194
+  },
+  {
+   "doc": "telemetry-water-de.json",
+   "ra": 4056,
+   "cold": 374,
+   "prior": 280,
+   "aurgus": 219
+  },
+  {
+   "doc": "telemetry-water-en.json",
+   "ra": 4069,
+   "cold": 375,
+   "prior": 278,
+   "aurgus": 218
+  },
+  {
+   "doc": "telemetry-water-es.json",
+   "ra": 4058,
+   "cold": 374,
+   "prior": 278,
+   "aurgus": 215
+  },
+  {
+   "doc": "telemetry-water-fr.json",
+   "ra": 4042,
+   "cold": 360,
+   "prior": 268,
+   "aurgus": 208
+  },
+  {
+   "doc": "telemetry-water-sv.json",
+   "ra": 4053,
+   "cold": 366,
+   "prior": 274,
+   "aurgus": 212
+  },
+  {
+   "doc": "telemetry-weather-de.json",
+   "ra": 4063,
+   "cold": 375,
+   "prior": 283,
+   "aurgus": 217
+  },
+  {
+   "doc": "telemetry-weather-en.json",
+   "ra": 4053,
+   "cold": 370,
+   "prior": 275,
+   "aurgus": 212
+  },
+  {
+   "doc": "telemetry-weather-es.json",
+   "ra": 4042,
+   "cold": 369,
+   "prior": 273,
+   "aurgus": 213
+  },
+  {
+   "doc": "telemetry-weather-fr.json",
+   "ra": 4065,
+   "cold": 368,
+   "prior": 272,
+   "aurgus": 211
+  },
+  {
+   "doc": "telemetry-weather-sv.json",
+   "ra": 4061,
+   "cold": 366,
+   "prior": 275,
+   "aurgus": 210
+  },
+  {
+   "doc": "ticket-bus-de.json",
+   "ra": 4005,
+   "cold": 611,
+   "prior": 371,
+   "aurgus": 263
+  },
+  {
+   "doc": "ticket-bus-en.json",
+   "ra": 4186,
+   "cold": 559,
+   "prior": 368,
+   "aurgus": 258
+  },
+  {
+   "doc": "ticket-bus-es.json",
+   "ra": 4007,
+   "cold": 615,
+   "prior": 369,
+   "aurgus": 258
+  },
+  {
+   "doc": "ticket-bus-fr.json",
+   "ra": 4207,
+   "cold": 592,
+   "prior": 361,
+   "aurgus": 248
+  },
+  {
+   "doc": "ticket-bus-sv.json",
+   "ra": 4218,
+   "cold": 585,
+   "prior": 361,
+   "aurgus": 250
+  },
+  {
+   "doc": "ticket-cinema-de.json",
+   "ra": 4012,
+   "cold": 599,
+   "prior": 374,
+   "aurgus": 261
+  },
+  {
+   "doc": "ticket-cinema-en.json",
+   "ra": 4187,
+   "cold": 550,
+   "prior": 364,
+   "aurgus": 257
+  },
+  {
+   "doc": "ticket-cinema-es.json",
+   "ra": 4228,
+   "cold": 594,
+   "prior": 380,
+   "aurgus": 266
+  },
+  {
+   "doc": "ticket-cinema-fr.json",
+   "ra": 4025,
+   "cold": 610,
+   "prior": 352,
+   "aurgus": 246
+  },
+  {
+   "doc": "ticket-cinema-sv.json",
+   "ra": 4021,
+   "cold": 613,
+   "prior": 358,
+   "aurgus": 241
+  },
+  {
+   "doc": "ticket-concert-de.json",
+   "ra": 4227,
+   "cold": 592,
+   "prior": 381,
+   "aurgus": 266
+  },
+  {
+   "doc": "ticket-concert-en.json",
+   "ra": 4217,
+   "cold": 563,
+   "prior": 370,
+   "aurgus": 256
+  },
+  {
+   "doc": "ticket-concert-es.json",
+   "ra": 4191,
+   "cold": 584,
+   "prior": 379,
+   "aurgus": 262
+  },
+  {
+   "doc": "ticket-concert-fr.json",
+   "ra": 4209,
+   "cold": 594,
+   "prior": 364,
+   "aurgus": 244
+  },
+  {
+   "doc": "ticket-concert-sv.json",
+   "ra": 4010,
+   "cold": 601,
+   "prior": 347,
+   "aurgus": 233
+  },
+  {
+   "doc": "ticket-conference-de.json",
+   "ra": 4211,
+   "cold": 596,
+   "prior": 383,
+   "aurgus": 271
+  },
+  {
+   "doc": "ticket-conference-en.json",
+   "ra": 4200,
+   "cold": 559,
+   "prior": 371,
+   "aurgus": 259
+  },
+  {
+   "doc": "ticket-conference-es.json",
+   "ra": 4224,
+   "cold": 595,
+   "prior": 376,
+   "aurgus": 261
+  },
+  {
+   "doc": "ticket-conference-fr.json",
+   "ra": 4218,
+   "cold": 591,
+   "prior": 365,
+   "aurgus": 247
+  },
+  {
+   "doc": "ticket-conference-sv.json",
+   "ra": 4229,
+   "cold": 595,
+   "prior": 360,
+   "aurgus": 243
+  },
+  {
+   "doc": "ticket-ferry-de.json",
+   "ra": 4229,
+   "cold": 587,
+   "prior": 382,
+   "aurgus": 268
+  },
+  {
+   "doc": "ticket-ferry-en.json",
+   "ra": 4192,
+   "cold": 547,
+   "prior": 362,
+   "aurgus": 250
+  },
+  {
+   "doc": "ticket-ferry-es.json",
+   "ra": 4209,
+   "cold": 595,
+   "prior": 373,
+   "aurgus": 258
+  },
+  {
+   "doc": "ticket-ferry-fr.json",
+   "ra": 4002,
+   "cold": 607,
+   "prior": 318,
+   "aurgus": 188
+  },
+  {
+   "doc": "ticket-ferry-sv.json",
+   "ra": 4011,
+   "cold": 601,
+   "prior": 347,
+   "aurgus": 235
+  },
+  {
+   "doc": "ticket-museum-de.json",
+   "ra": 4230,
+   "cold": 594,
+   "prior": 386,
+   "aurgus": 269
+  },
+  {
+   "doc": "ticket-museum-en.json",
+   "ra": 4217,
+   "cold": 557,
+   "prior": 372,
+   "aurgus": 261
+  },
+  {
+   "doc": "ticket-museum-es.json",
+   "ra": 4209,
+   "cold": 609,
+   "prior": 388,
+   "aurgus": 270
+  },
+  {
+   "doc": "ticket-museum-fr.json",
+   "ra": 4203,
+   "cold": 581,
+   "prior": 359,
+   "aurgus": 245
+  },
+  {
+   "doc": "ticket-museum-sv.json",
+   "ra": 4214,
+   "cold": 592,
+   "prior": 366,
+   "aurgus": 248
+  },
+  {
+   "doc": "ticket-season-de.json",
+   "ra": 4005,
+   "cold": 611,
+   "prior": 376,
+   "aurgus": 260
+  },
+  {
+   "doc": "ticket-season-en.json",
+   "ra": 4189,
+   "cold": 555,
+   "prior": 363,
+   "aurgus": 248
+  },
+  {
+   "doc": "ticket-season-es.json",
+   "ra": 4211,
+   "cold": 600,
+   "prior": 381,
+   "aurgus": 267
+  },
+  {
+   "doc": "ticket-season-fr.json",
+   "ra": 4204,
+   "cold": 589,
+   "prior": 361,
+   "aurgus": 247
+  },
+  {
+   "doc": "ticket-season-sv.json",
+   "ra": 4214,
+   "cold": 598,
+   "prior": 362,
+   "aurgus": 249
+  },
+  {
+   "doc": "ticket-train-de.json",
+   "ra": 4009,
+   "cold": 606,
+   "prior": 364,
+   "aurgus": 252
+  },
+  {
+   "doc": "ticket-train-en.json",
+   "ra": 4196,
+   "cold": 553,
+   "prior": 362,
+   "aurgus": 253
+  },
+  {
+   "doc": "ticket-train-es.json",
+   "ra": 4221,
+   "cold": 592,
+   "prior": 375,
+   "aurgus": 258
+  },
+  {
+   "doc": "ticket-train-fr.json",
+   "ra": 4212,
+   "cold": 596,
+   "prior": 358,
+   "aurgus": 239
+  },
+  {
+   "doc": "ticket-train-sv.json",
+   "ra": 4003,
+   "cold": 606,
+   "prior": 297,
+   "aurgus": 156
+  },
+  {
+   "doc": "warranty-claim-de.json",
+   "ra": 4226,
+   "cold": 894,
+   "prior": 499,
+   "aurgus": 417
+  },
+  {
+   "doc": "warranty-claim-en.json",
+   "ra": 4204,
+   "cold": 852,
+   "prior": 502,
+   "aurgus": 435
+  },
+  {
+   "doc": "warranty-claim-es.json",
+   "ra": 4204,
+   "cold": 841,
+   "prior": 569,
+   "aurgus": 474
+  },
+  {
+   "doc": "warranty-claim-fr.json",
+   "ra": 4317,
+   "cold": 844,
+   "prior": 521,
+   "aurgus": 449
+  },
+  {
+   "doc": "warranty-claim-sv.json",
+   "ra": 4082,
+   "cold": 907,
+   "prior": 524,
+   "aurgus": 437
+  },
+  {
+   "doc": "warranty-commercial-de.json",
+   "ra": 4046,
+   "cold": 946,
+   "prior": 485,
+   "aurgus": 403
+  },
+  {
+   "doc": "warranty-commercial-en.json",
+   "ra": 4003,
+   "cold": 897,
+   "prior": 200,
+   "aurgus": 123
+  },
+  {
+   "doc": "warranty-commercial-es.json",
+   "ra": 4013,
+   "cold": 907,
+   "prior": 561,
+   "aurgus": 466
+  },
+  {
+   "doc": "warranty-commercial-fr.json",
+   "ra": 4093,
+   "cold": 899,
+   "prior": 504,
+   "aurgus": 429
+  },
+  {
+   "doc": "warranty-commercial-sv.json",
+   "ra": 4059,
+   "cold": 925,
+   "prior": 523,
+   "aurgus": 441
+  },
+  {
+   "doc": "warranty-consumer-de.json",
+   "ra": 4141,
+   "cold": 864,
+   "prior": 467,
+   "aurgus": 390
+  },
+  {
+   "doc": "warranty-consumer-en.json",
+   "ra": 4284,
+   "cold": 869,
+   "prior": 509,
+   "aurgus": 441
+  },
+  {
+   "doc": "warranty-consumer-es.json",
+   "ra": 4117,
+   "cold": 821,
+   "prior": 566,
+   "aurgus": 477
+  },
+  {
+   "doc": "warranty-consumer-fr.json",
+   "ra": 4334,
+   "cold": 854,
+   "prior": 528,
+   "aurgus": 456
+  },
+  {
+   "doc": "warranty-consumer-sv.json",
+   "ra": 4043,
+   "cold": 907,
+   "prior": 518,
+   "aurgus": 435
+  },
+  {
+   "doc": "warranty-exclusions-de.json",
+   "ra": 4207,
+   "cold": 900,
+   "prior": 500,
+   "aurgus": 419
+  },
+  {
+   "doc": "warranty-exclusions-en.json",
+   "ra": 4072,
+   "cold": 913,
+   "prior": 490,
+   "aurgus": 417
+  },
+  {
+   "doc": "warranty-exclusions-es.json",
+   "ra": 4155,
+   "cold": 835,
+   "prior": 574,
+   "aurgus": 474
+  },
+  {
+   "doc": "warranty-exclusions-fr.json",
+   "ra": 4222,
+   "cold": 843,
+   "prior": 512,
+   "aurgus": 439
+  },
+  {
+   "doc": "warranty-exclusions-sv.json",
+   "ra": 4023,
+   "cold": 948,
+   "prior": 537,
+   "aurgus": 446
+  },
+  {
+   "doc": "warranty-extended-de.json",
+   "ra": 4227,
+   "cold": 890,
+   "prior": 502,
+   "aurgus": 419
+  },
+  {
+   "doc": "warranty-extended-en.json",
+   "ra": 4159,
+   "cold": 851,
+   "prior": 493,
+   "aurgus": 424
+  },
+  {
+   "doc": "warranty-extended-es.json",
+   "ra": 4085,
+   "cold": 914,
+   "prior": 584,
+   "aurgus": 479
+  },
+  {
+   "doc": "warranty-extended-fr.json",
+   "ra": 4063,
+   "cold": 890,
+   "prior": 499,
+   "aurgus": 424
+  },
+  {
+   "doc": "warranty-extended-sv.json",
+   "ra": 4137,
+   "cold": 867,
+   "prior": 540,
+   "aurgus": 451
+  },
+  {
+   "doc": "warranty-labour-de.json",
+   "ra": 4141,
+   "cold": 867,
+   "prior": 473,
+   "aurgus": 394
+  },
+  {
+   "doc": "warranty-labour-en.json",
+   "ra": 4054,
+   "cold": 921,
+   "prior": 181,
+   "aurgus": 100
+  },
+  {
+   "doc": "warranty-labour-es.json",
+   "ra": 4159,
+   "cold": 824,
+   "prior": 562,
+   "aurgus": 470
+  },
+  {
+   "doc": "warranty-labour-fr.json",
+   "ra": 4078,
+   "cold": 901,
+   "prior": 509,
+   "aurgus": 435
+  },
+  {
+   "doc": "warranty-labour-sv.json",
+   "ra": 4045,
+   "cold": 933,
+   "prior": 532,
+   "aurgus": 446
+  },
+  {
+   "doc": "warranty-parts-de.json",
+   "ra": 4103,
+   "cold": 887,
+   "prior": 494,
+   "aurgus": 418
+  },
+  {
+   "doc": "warranty-parts-en.json",
+   "ra": 4074,
+   "cold": 920,
+   "prior": 484,
+   "aurgus": 415
+  },
+  {
+   "doc": "warranty-parts-es.json",
+   "ra": 4162,
+   "cold": 843,
+   "prior": 579,
+   "aurgus": 481
+  },
+  {
+   "doc": "warranty-parts-fr.json",
+   "ra": 4219,
+   "cold": 843,
+   "prior": 521,
+   "aurgus": 448
+  },
+  {
+   "doc": "warranty-parts-sv.json",
+   "ra": 4101,
+   "cold": 837,
+   "prior": 530,
+   "aurgus": 440
+  },
+  {
+   "doc": "warranty-transfer-de.json",
+   "ra": 4270,
+   "cold": 906,
+   "prior": 509,
+   "aurgus": 432
+  },
+  {
+   "doc": "warranty-transfer-en.json",
+   "ra": 4256,
+   "cold": 857,
+   "prior": 494,
+   "aurgus": 426
+  },
+  {
+   "doc": "warranty-transfer-es.json",
+   "ra": 4002,
+   "cold": 907,
+   "prior": 567,
+   "aurgus": 470
+  },
+  {
+   "doc": "warranty-transfer-fr.json",
+   "ra": 4239,
+   "cold": 837,
+   "prior": 505,
+   "aurgus": 430
+  },
+  {
+   "doc": "warranty-transfer-sv.json",
+   "ra": 4225,
+   "cold": 869,
+   "prior": 544,
+   "aurgus": 458
+  }
+ ]
+}

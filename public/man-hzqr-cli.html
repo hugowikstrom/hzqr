@@ -20,41 +20,41 @@ u { text-decoration: none; font-style: italic }
 <b>SYNOPSIS</b>
        <b>hzqr-cli</b> <b>bundle</b> [<b>-d</b> <u>DIR</u>]
        <b>hzqr-cli</b> <b>fetch</b> <b>-i</b> <u>PROFILE-ID</u> [<b>-b</b> <u>BASE-URL</u>] [<b>-d</b> <u>DIR</u>]
-       <b>hzqr-cli</b> <b>decode</b> [<b>-c</b> <u>PROFILE.json</u>] [<b>-p</b> <u>PAYLOAD</u>] [<b>--offline</b>] [<b>--code</b> <u>PASS‐</u>
-       <u>WORD</u>] [<b>--server</b> <u>URL</u>] [<b>--key-record</b> <u>FILE</u>]
+       <b>hzqr-cli</b> <b>decode</b> [<b>-c</b> <u>PROFILE.json</u>] [<b>-p</b>  <u>PAYLOAD</u>  |  <b>--payload-file</b>  <u>FILE</u>]
+       [<b>--offline</b>] [<b>--code</b> <u>PASSWORD</u>] [<b>--server</b> <u>URL</u>] [<b>--key-record</b> <u>FILE</u>]
        <b>hzqr-cli</b> <b>encode</b> <b>-i</b> <u>PROFILE-ID</u> &lt; <u>data.json</u>
        <b>hzqr-cli</b> <b>encode</b> <b>-c</b> <u>PROFILE.json</u> [<b>--offline</b>] &lt; <u>data.json</u>
-       <b>hzqr-cli</b> <b>encode</b> <b>--packed</b> [<b>-k</b> <b>B</b>|<b>Z</b>] &lt; <u>data.json</u>
+       <b>hzqr-cli</b> <b>encode</b> <b>--packed</b> [<b>-k</b> <b>B</b>|<b>Z</b>|<b>D</b>|<b>A</b>] [<b>--binary</b>] &lt; <u>data.json</u>
        ... <u>encode</u> ...  <b>--suite</b> <b>F</b> <b>--code</b> <u>PASSWORD</u>
 
 <b>DESCRIPTION</b>
        <b>hzqr-cli</b> is the compiled implementation of hZqr. It reads and writes the
-       same payloads as the server and as <a href="/man-hzqr.html"><b>hzqr</b>(1)</a>, starts in  about  nine  mil‐
+       same  payloads  as  the server and as <a href="/man-hzqr.html"><b>hzqr</b>(1)</a>, starts in about nine mil‐
        liseconds, and needs no Python. It is built from <u>cpp/</u> with <b>make</b>.
 
-       A  payload  is read from <b>-p</b> or, without it, from standard input; a docu‐
-       ment to encode is always read from standard input. The  result  goes  to
-       standard  output  and nothing else does, so the tool composes with <b>qren‐</b>
+       A payload is read from <b>-p</b> or, without it, from standard input;  a  docu‐
+       ment  to  encode  is always read from standard input. The result goes to
+       standard output and nothing else does, so the tool composes  with  <b>qren‐</b>
        <b>code</b>(1) and <b>zbarimg</b>(1).
 
    <b>Encrypted</b> <b>codes</b>
-       <b>decode</b> reads every encrypted form: the  fetch-free  <u>HZ1:F</u>,  which  needs
+       <b>decode</b>  reads  every  encrypted  form: the fetch-free <u>HZ1:F</u>, which needs
        only the password, and the key-record form <u>HZ1:E</u>, which needs the record
        from the issuing server as well.  <b>encode</b> writes the fetch-free form with
        <b>--suite</b> <b>F</b>.  Key-record codes are issued by the server and cannot be made
        here.
 
-       A  key-record code may arrive without its <u>HZ1:E</u> label: the server leaves
-       the label out when those six characters  would  push  the  code  into  a
-       larger  QR  version. Such a code is six characters of key id followed by
+       A key-record code may arrive without its <u>HZ1:E</u> label: the server  leaves
+       the  label  out  when  those  six  characters would push the code into a
+       larger QR version. Such a code is six characters of key id  followed  by
        the body, and nothing in it says what it is. It is therefore tried last,
        after every interpretation that needs no network, and recognised by ask‐
        ing the key server whether that key exists.
 
    <b>Where</b> <b>the</b> <b>password</b> <b>comes</b> <b>from</b>
-       In this order: <b>--code</b>, where <b>-</b> reads one line from standard  input;  the
-       environment   variable  <b>HZQR_CODE</b>;  the  per-profile  store  in  <u>~/.con‐</u>
-       <u>fig/hzqr/codes.json</u>, which is the same file <a href="/man-hzqr.html"><b>hzqr</b>(1)</a> keeps. The  password
+       In  this  order: <b>--code</b>, where <b>-</b> reads one line from standard input; the
+       environment  variable  <b>HZQR_CODE</b>;  the  per-profile  store  in   <u>~/.con‐</u>
+       <u>fig/hzqr/codes.json</u>,  which is the same file <a href="/man-hzqr.html"><b>hzqr</b>(1)</a> keeps. The password
        is normalised (Unicode NFKC, surrounding whitespace removed) before use,
        exactly as the server does it, so a password typed with a different key‐
        board layout or a trailing newline still opens the code.
@@ -69,7 +69,31 @@ u { text-decoration: none; font-style: italic }
        <b>-p</b> <u>PAYLOAD</u>
               The payload to decode, instead of standard input.
 
-       <b>-k</b> <b>B</b>|<b>Z</b> Codec for <b>--packed</b>: brotli (default) or zstd.
+       <b>--payload-file</b> <u>FILE</u>
+              Read the payload from <u>FILE</u>: a text payload, or a binary frame  as
+              scanned out of a QR code in byte mode.  The two are told apart by
+              the  first  byte, which is 0x80 or more only in a frame. Standard
+              input takes either as well.
+
+       <b>-k</b> <b>B</b>|<b>Z</b>|<b>D</b>|<b>A</b>
+              The codec:  brotli  (default),  zstd,  DaVinci  or  Aurgus.  With
+              <b>--packed</b>  it is the codec of the payload; with a profile, <b>B</b>, <b>Z</b> or
+              <b>D</b> overrides the codec the profile names, and the  payload  header
+              carries  the  letter  actually  used.  <b>D</b> and <b>A</b> are context-mixing
+              codecs whose letter pins the exact model: DaVinci  model  set  2,
+              raw  mode, level 1, primed with the profile dictionary when there
+              is one; Aurgus model set 1, whose prior is built  into  the  pro‐
+              gram.   <b>A</b> therefore takes no profile - the prior is what replaces
+              a profile&#x27;s schema and dictionary - and is refused with  one.  An
+              Aurgus  document  is  1  to  8192 bytes; a longer one is refused,
+              never silently packed with another codec.
+
+       <b>--binary</b>
+              With <b>encode</b> <b>--packed</b>: write the binary frame instead of the  text
+              payload. A frame is one marker byte and then the codec&#x27;s bytes as
+              they are, with no Base45, for a QR code in byte mode; it is writ‐
+              ten  raw,  with no newline. Only <b>--packed</b> payloads have one, with
+              or without <b>--suite</b> <b>F</b>.
 
        <b>-d</b> <u>DIR</u> Where profiles are installed or fetched to.
 
@@ -77,35 +101,44 @@ u { text-decoration: none; font-style: italic }
               Where to fetch a profile from.
 
        <b>--offline</b>
-              Make  no network request. A code that needs the key server is re‐
+              Make no network request. A code that needs the key server is  re‐
               fused with a message saying so.
 
        <b>--code</b> <u>PASSWORD</u>
               The password for an encrypted code.
 
        <b>--server</b> <u>URL</u>
-              The     key     server     for     <u>HZ1:E</u>     codes.      Default:
+              The      key     server     for     <u>HZ1:E</u>     codes.     Default:
               https://hzqr.nattviken.com
 
        <b>--key-record</b> <u>FILE</u>
-              Read  the  key  record  from a file instead of fetching it, which
+              Read the key record from a file instead  of  fetching  it,  which
               lets a key-record code be opened with <b>--offline</b>.
 
        <b>--suite</b> <b>F</b>
               Encrypt what is being encoded, fetch-free.
 
 <b>EXIT</b> <b>STATUS</b>
-       <b>0</b> on success. Non-zero on any refusal, with one line on  standard  error
+       <b>0</b>  on  success. Non-zero on any refusal, with one line on standard error
        naming the reason.
 
 <b>FILES</b>
        <u>~/.config/hzqr/codes.json</u>
-              Passwords  per  profile,  shared  with <a href="/man-hzqr.html"><b>hzqr</b>(1)</a>.  Honours <b>XDG_CON‐</b>
+              Passwords per profile, shared  with  <a href="/man-hzqr.html"><b>hzqr</b>(1)</a>.   Honours  <b>XDG_CON‐</b>
               <b>FIG_HOME</b>.
 
 <b>ENVIRONMENT</b>
        <b>HZQR_CODE</b>
               The password, when <b>--code</b> is not given.
+
+       <b>AURGUS_CACHE</b>
+              Where    the    primed    Aurgus   model   is   kept;   otherwise
+              <u>$XDG</u><b>_</b><u>CACHE</u><b>_</b><u>HOME/aurgus</u>, otherwise <u>~/.cache/aurgus</u>.  The first use
+              of codec <b>A</b> runs the built-in prior through the model, which takes
+              about twelve seconds, and writes the result there (about 52  MB);
+              after that the codec starts in a twentieth of a second. It is the
+              same  file the <b>aurgus</b> program uses. The directory is created only
+              when codec <b>A</b> is first used.
 
 <b>EXAMPLES</b>
        Pack a document and make a QR image of it:
@@ -115,6 +148,12 @@ u { text-decoration: none; font-style: italic }
        Encrypt with a password that never appears in the process list:
 
               HZQR_CODE=$(pass show hzqr) hzqr-cli encode --packed --suite F &lt; data.json
+
+       A code in byte mode, with no Base45, and back:
+
+              hzqr-cli encode --packed -k A --binary &lt; data.json &gt; frame.bin
+              qrencode -8 -r frame.bin -o code.png
+              hzqr-cli decode --payload-file frame.bin
 
        Read a code from a photograph:
 
@@ -131,14 +170,24 @@ u { text-decoration: none; font-style: italic }
        tected  by the result not being a valid document, and reported as &quot;wrong
        password, or the code was damaged&quot;.
 
-       <b>Collecting</b> <b>a</b> <b>one-time</b> <b>pad</b> <b>spends</b> <b>it.</b>  For a suite  P  code  the  pad  is
+       <b>Codecs</b> <b>D</b> <b>and</b> <b>A</b> <b>cannot</b> <b>tell</b> <b>a</b> <b>damaged</b> <b>stream</b> <b>from</b> <b>a</b>  <b>good</b>  <b>one.</b>   Neither
+       stream  carries a checksum, and a context mixer turns any bits into text
+       its model finds likely. Unencrypted, a damaged <b>D</b> or <b>A</b> code therefore de‐
+       codes to wrong text rather than to an error; the  QR  code&#x27;s  own  error
+       correction  is  what stands in front of that. Encrypted, the format adds
+       two bytes after the stream — a CRC-16 of the document — because  without
+       them  a  wrong password was accepted for 18 of 180 tries with <b>A</b> and 1 of
+       180 with <b>D</b>.  With them, as with brotli and zstd, about one  wrong  pass‐
+       word in 65,000 gets past.
+
+       <b>Collecting</b>  <b>a</b>  <b>one-time</b>  <b>pad</b>  <b>spends</b>  <b>it.</b>  For a suite P code the pad is
        fetched before the password can be checked, so a mistyped password after
-       that  loses  the  document.  The server&#x27;s own decoder does not have this
+       that loses the document. The server&#x27;s own decoder  does  not  have  this
        weakness; use it for one-time codes when it matters.
 
-       <b>A</b> <b>bare</b> <b>code</b> <b>sends</b> <b>six</b> <b>characters</b> <b>to</b> <b>the</b> <b>key</b> <b>server.</b>  That is how  it  is
-       recognised.  For a real code they are the key id; for a string that only
-       resembles one they are the first six characters of someone&#x27;s  text.  Use
+       <b>A</b>  <b>bare</b>  <b>code</b> <b>sends</b> <b>six</b> <b>characters</b> <b>to</b> <b>the</b> <b>key</b> <b>server.</b>  That is how it is
+       recognised. For a real code they are the key id; for a string that  only
+       resembles  one  they are the first six characters of someone&#x27;s text. Use
        <b>--offline</b> when that is not acceptable.
 
 <b>SEE</b> <b>ALSO</b>

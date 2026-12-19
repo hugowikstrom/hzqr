@@ -8,12 +8,24 @@
 #include <brotli/shared_dictionary.h>
 #include <zstd.h>
 
+#include "../codecs/aurgus/aurgus.h"
+#include "../codecs/davinci/hzqr_dv.h"
+
 #include <cmath>
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
 #include <ctime>
+#include <mutex>
 #include <set>
 #include <stdexcept>
+
+#if AURGUS_MODELSET != 1
+#error "codec letter A means Aurgus model set 1; this source is another one"
+#endif
+#if HZQR_DV_MODELSET != 2
+#error "codec letter D means DaVinci model set 2; this source is another one"
+#endif
 
 namespace hzqr {
 
@@ -178,15 +190,195 @@ bytes zstd_decompress(const bytes& in, const bytes* dict) {
   return out;
 }
 
+// ---------------------------------------------------------------- DaVinci
+// Both context-mixing libraries build their lookup tables on first use and
+// keep them in statics, so their calls are serialised. A phone decodes one
+// code at a time anyway.
+static std::mutex cm_lock;
+
+static bytes take(uint8_t* p, size_t n) {
+  bytes out(p, p + n);
+  free(p);
+  return out;
+}
+
+static bytes davinci_compress(const bytes& in, const bytes* dict) {
+  std::lock_guard<std::mutex> hold(cm_lock);
+  uint8_t* out = nullptr;
+  size_t on = 0;
+  const bool d = dict && !dict->empty();
+  if (hzqr_dv_pack(in.data(), in.size(), d ? dict->data() : nullptr,
+                   d ? dict->size() : 0, &out, &on))
+    die("davinci: out of memory");
+  return take(out, on);
+}
+
+// A raw stream is a length and the coded bytes: no magic, no checksum. The
+// length is whatever was scanned, so the caller's limit is what bounds it.
+static bytes davinci_decompress(const bytes& in, const bytes* dict) {
+  std::lock_guard<std::mutex> hold(cm_lock);
+  uint8_t* out = nullptr;
+  size_t on = 0;
+  const char* err = nullptr;
+  const bool d = dict && !dict->empty();
+  if (hzqr_dv_unpack(in.data(), in.size(), d ? dict->data() : nullptr,
+                     d ? dict->size() : 0, DAVINCI_MAX_OUTPUT, &out, &on, &err))
+    die(std::string("davinci: ") + (err ? err : "cannot decode the stream"));
+  return take(out, on);
+}
+
+// ----------------------------------------------------------------- Aurgus
+static std::string aurgus_cache;
+
+void set_aurgus_cache(const std::string& dir) {
+  std::lock_guard<std::mutex> hold(cm_lock);
+  aurgus_cache = dir;
+}
+
+// The name au_open() gives its state file; aurgus.c is where it is decided.
+bool aurgus_cache_ready() {
+  std::lock_guard<std::mutex> hold(cm_lock);
+  if (aurgus_cache.empty()) return false;
+  size_t n = 0;
+  const uint8_t* prior = au_builtin_prior(&n);
+  if (!prior) return false;
+  char name[64];
+  snprintf(name, sizeof name, "/aurgus-%d-%016llx.state", AURGUS_MODELSET,
+           (unsigned long long)au_prior_id(prior, n));
+  FILE* f = fopen((aurgus_cache + name).c_str(), "rb");
+  if (!f) return false;
+  fclose(f);
+  return true;
+}
+
+// A model is consumed by one document: open, code once, free.
+static AuModel* aurgus_open() {
+  AuModel* m = au_open(nullptr, 0, aurgus_cache.empty() ? nullptr : aurgus_cache.c_str());
+  if (!m) die("aurgus: cannot prepare the model (out of memory?)");
+  return m;
+}
+
+static bytes aurgus_compress(const bytes& in) {
+  if (in.empty() || in.size() > AURGUS_MAX_INPUT)
+    die("codec A (Aurgus) packs a document of 1 to " + std::to_string(AURGUS_MAX_INPUT) +
+        " bytes, and this one is " + std::to_string(in.size()) +
+        " bytes; it is refused rather than packed with another codec");
+  std::lock_guard<std::mutex> hold(cm_lock);
+  AuModel* m = aurgus_open();
+  uint8_t* out = nullptr;
+  size_t on = 0;
+  const int rc = au_encode(m, AU_AUTO, in.data(), in.size(), &out, &on);
+  au_free(m);
+  if (rc) die("aurgus: encoding failed (code " + std::to_string(rc) + ")");
+  return take(out, on);
+}
+
+static bytes aurgus_decompress(const bytes& in) {
+  // Two header bytes carry the format and the length; less is not a stream.
+  if (in.size() < 2 || (in[0] & 0x80))
+    die("aurgus: not an Aurgus stream");
+  std::lock_guard<std::mutex> hold(cm_lock);
+  AuModel* m = aurgus_open();
+  uint8_t* out = nullptr;
+  size_t on = 0;
+  const int rc = au_decode(m, in.data(), in.size(), &out, &on);
+  au_free(m);
+  if (rc) die(rc == 3 ? "aurgus: out of memory" : "aurgus: truncated or damaged stream");
+  return take(out, on);
+}
+
+static const char* const A_WITH_DICT =
+    "codec A (Aurgus) takes no dictionary: its prior is built in, and that "
+    "prior is what replaces a profile's schema and dictionary";
+
 bytes compress_with(char codec, const bytes& in, const bytes* dict) {
   if (codec == 'B') return brotli_compress(in, dict);
   if (codec == 'Z') return zstd_compress(in, dict);
+  if (codec == 'D') return davinci_compress(in, dict);
+  if (codec == 'A') {
+    if (dict) die(A_WITH_DICT);
+    return aurgus_compress(in);
+  }
   throw std::runtime_error(std::string("unknown codec: ") + codec);
 }
 bytes decompress_with(char codec, const bytes& in, const bytes* dict) {
   if (codec == 'B') return brotli_decompress(in, dict);
   if (codec == 'Z') return zstd_decompress(in, dict);
+  if (codec == 'D') return davinci_decompress(in, dict);
+  if (codec == 'A') {
+    if (dict) die(A_WITH_DICT);
+    return aurgus_decompress(in);
+  }
   throw std::runtime_error(std::string("unknown codec: ") + codec);
+}
+
+// ----------------------------------------------------------- binary frame
+// codecs/FORMAT.md. The low digit of a packed marker is the model set, where
+// the codec has one.
+namespace {
+struct Marker { uint8_t packed, sealed; char codec; };
+const Marker MARKERS[] = {
+  {0xA1, 0xFA, 'A'}, {0xB1, 0xFB, 'B'}, {0xC1, 0xFC, 'Z'}, {0xD2, 0xFD, 'D'},
+};
+const size_t SALT_LEN = 6;
+bool salt_char(char c) { return (c >= 'A' && c <= 'Z') || (c >= '2' && c <= '9'); }
+}  // namespace
+
+bytes payload_to_binary(const std::string& given) {
+  // Line breaks are not payload, here as in decode; a space is.
+  std::string text;
+  for (char c : given) if (c != '\n' && c != '\r' && c != '\t') text += c;
+  if (text.rfind("HZ1:", 0) != 0 || text.size() < 6)
+    die("only HZ1:P and fetch-free HZ1:F payloads have a binary frame");
+  const char type = text[4], codec = text[5];
+  const Marker* mk = nullptr;
+  for (const Marker& m : MARKERS) if (m.codec == codec) mk = &m;
+  if (type == 'P') {
+    if (!mk || text.size() < 8 || text[6] != ':')
+      die("not a packed payload: no binary frame");
+    bytes out{mk->packed};
+    const bytes body = base45_decode(text.substr(7));
+    out.insert(out.end(), body.begin(), body.end());
+    return out;
+  }
+  if (type == 'F') {
+    // HZ1:F<K><SALT>:  and nothing else. The profile form has a dot where
+    // this one has its colon, and has no binary frame.
+    const size_t colon = 6 + SALT_LEN;
+    if (!mk || text.size() < colon + 2 || text[colon] != ':')
+      die("only the fetch-free form without a profile, HZ1:F<K><SALT>:, has a "
+          "binary frame");
+    for (size_t i = 6; i < colon; i++)
+      if (!salt_char(text[i])) die("not a fetch-free payload: bad salt");
+    bytes out{mk->sealed};
+    out.insert(out.end(), text.begin() + 6, text.begin() + colon);
+    const bytes body = base45_decode(text.substr(colon + 1));
+    out.insert(out.end(), body.begin(), body.end());
+    return out;
+  }
+  die("profile and key-record payloads have no binary frame");
+}
+
+std::string payload_from_binary(const bytes& frame) {
+  if (frame.empty()) die("binary frame: empty");
+  for (const Marker& m : MARKERS) {
+    if (frame[0] == m.packed) {
+      if (frame.size() < 2) die("binary frame: no body after the marker");
+      return std::string("HZ1:P") + m.codec + ":" +
+             base45_encode(bytes(frame.begin() + 1, frame.end()));
+    }
+    if (frame[0] == m.sealed) {
+      if (frame.size() < 1 + SALT_LEN) die("binary frame: truncated salt");
+      const std::string salt(frame.begin() + 1, frame.begin() + 1 + SALT_LEN);
+      for (char c : salt) if (!salt_char(c)) die("binary frame: bad salt");
+      if (frame.size() < 2 + SALT_LEN) die("binary frame: no body after the salt");
+      return std::string("HZ1:F") + m.codec + salt + ":" +
+             base45_encode(bytes(frame.begin() + 1 + SALT_LEN, frame.end()));
+    }
+  }
+  char hex[8];
+  snprintf(hex, sizeof hex, "0x%02X", frame[0]);
+  die(std::string("binary frame: unknown marker ") + hex);
 }
 
 // ----------------------------------------------------------- schema engine

@@ -73,6 +73,10 @@
         <select id="lage">
           <option value="plain" selected data-i18n="enc.plain"></option>
           <option value="link" data-i18n="enc.fragment"></option>
+          <!-- The same packed code as a byte-mode symbol: the codec's bytes
+               behind one marker byte, no Base45. Smaller, but only a scanner
+               that hands over bytes can read it - this site's and the app's. -->
+          <option value="binary" data-i18n="enc.binary"></option>
         </select>
       </label>
     </div>

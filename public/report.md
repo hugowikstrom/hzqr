@@ -981,12 +981,104 @@ patient records.
 
 ---
 
+## A third codec, and what a dictionary is actually worth, 11 December
+
+E24 measures [DaVinci](https://github.com/hugowikstrom/davinci), a
+context-mixing codec, as a third codec letter `D`, on 29 `testdata/`
+documents against all 82 catalogue dictionaries. Dictionary selection is left
+to brotli: for each document the dictionary used is the one brotli does best
+with, which is the incumbent's own best case.
+
+The interesting result is not the headline but the pair of columns behind it.
+
+| set | docs | brotli | DaVinci | brotli + dict | DaVinci + dict | |
+|---|---|---|---|---|---|---|
+| `catalogue` | 11 | 6 367 | 6 574 | 6 069 | 5 321 | **−12.3 %** |
+| `holdout` | 15 | 7 392 | 7 853 | 6 814 | 5 958 | **−12.6 %** |
+| `wild` | 3 | 30 358 | 26 042 | 30 284 | 25 975 | **−14.2 %** |
+
+- **Cold, DaVinci is worse than brotli** on short documents, +3.3 % and
+  +6.2 %. A context-mixing model has learned almost nothing at 700 bytes.
+- **The dictionary is worth −21.8 % to it and −6.4 % to brotli**, three and a
+  half times as much. Every codec hZqr has measured until now uses a
+  dictionary as an LZ prefix — match *sources*. DaVinci has no LZ layer, so
+  its dictionary runs the whole model over the dictionary bytes without
+  coding them, warming every context table, both match indices, the word
+  model and all five mixers. That is the difference the two columns measure,
+  and it is why this is the one domain where it matters most: a CM codec pays
+  its whole cost at the start of a stream, and a QR payload is almost all
+  start.
+- **19 of 26 short documents land on a strictly smaller QR version.**
+  `product-specs-de` goes from version 12 to 9.
+- **Two get bigger**, and are named rather than averaged away:
+  `contract-nda-en` 21 → 23 and `shipping-customs-en` 10 → 11. Both have
+  dictionaries holding near-duplicate text, which an LZ match copies for
+  almost nothing. Free choice among all 82 dictionaries fixes neither.
+- **The level does nothing** at these sizes: levels 1–9 are byte-identical,
+  because the tables are capped by the input. So the letter can pin a model
+  set without also pinning a level.
+- **The cost is the dictionary, not the payload**: ~130 ms each way, of which
+  the payload is ~5 ms. Fine per code, too slow inside automatic profile
+  selection — score the shortlist with brotli, pack the winner with D.
+
+`D` is in no catalogue profile. When this was measured it was also reachable
+only from the Python tool; since E27 the server, the C++ tool and the Android
+app build the same DaVinci source (`codecs/davinci/`), and the web pages read
+`D` through the server. The letter pins **model set 2** and every
+implementation asks the build and refuses a mismatch, because a context-mixing stream
+is decodable only by the exact model stack that produced it and a printed code
+has to decode forever — the discipline the dictionaries are already under.
+
+Found on the way, in DaVinci rather than here: a framed stream that declared
+its length unknown and a block of 4 GiB ran until it was killed. Fixed there.
+
+## A coder with the dictionary built in (E26, E27)
+
+Aurgus is a context-mixing coder for one document of at most 8 kB: a
+JSON/XML/line parser supplies context without rewriting a byte, and 518 kB of
+general prior is compiled in. It takes no profile and no schema. E27 crosses
+it with the other three codecs, on 15 held-out documents of hZqr's kind and
+on 275 system files nothing here was built for:
+
+| bytes | holdout (16 053) | system files (465 100) |
+|---|---:|---:|
+| zstd -19 | 8 383 | 167 145 |
+| brotli -q 11 | 7 392 | 139 401 |
+| brotli + best catalogue profile | 6 814 | 135 190 |
+| DaVinci + the same profile | 5 958 | 125 050 |
+| brotli + Aurgus's prior as a dictionary | 5 958 | 140 132 |
+| DaVinci + Aurgus's prior | 4 711 | 127 822 |
+| **Aurgus** (codec `A`) | **3 869** | **109 183** |
+
+- **Smallest on 15 of 15 and 262 of 275**, and 4.4 QR versions lower at the
+  mean on the holdout than the best text code the catalogue gives.
+- **Most of it is the prior.** One general prior beats the per-type profile
+  for every codec on hZqr's documents. On foreign files it stops helping
+  brotli and still gives both context mixers 18 %.
+- **The structure transform makes Aurgus 47 % larger** (3 869 → 5 699).
+- **Cost:** 76 ms and 52 MB per code after an 11-second one-off per machine;
+  brotli takes 5 ms. DaVinci with the same prior takes 3.4 s per code.
+- **A context mixer accepts wrong passwords**: 18 of 180 with A before a
+  two-byte check was added for A and D under encryption.
+
+The parser without the prior, in a general coder, is **Argus** (E28): 6.5 %
+under DaVinci on 125 structured files it never saw, exactly DaVinci's bytes
+on binary data, 1.4 to 1.5 times its time. It is in hz and hzvideo, not in
+hZqr, which never sees a document that large.
+
+A QR code can also carry the bytes directly (`--binary`, one marker byte and
+no Base45): 0.2 to 0.4 versions at the mean, readable only by a scanner that
+hands over bytes.
+
+---
+
 ## Where things live
 
 | | |
 |---|---|
 | [`paper/hzqr-paper.md`](/paper) | the argued version, with threats to validity |
-| [`research/`](https://github.com/hugowikstrom/hzqr/blob/master/research/) | E01–E23, each stating what it does *not* show |
+| [`research/`](https://github.com/hugowikstrom/hzqr/blob/master/research/) | E01–E28, each stating what it does *not* show |
+| [`codecs/`](https://github.com/hugowikstrom/hzqr/tree/master/codecs) | DaVinci and Aurgus in source, and [`FORMAT.md`](https://github.com/hugowikstrom/hzqr/blob/master/codecs/FORMAT.md): the letters, the binary frame, the check under encryption |
 | [`catalog/`](https://github.com/hugowikstrom/hzqr/blob/master/catalog/) | 81 dictionaries, 2.53 MB, and how they were chosen |
 | [`catalog/v2/`](https://github.com/hugowikstrom/hzqr/blob/master/catalog/v2/) | the same dictionaries, content-addressed, 51 profiles |
 | [`python/structure.py`](https://github.com/hugowikstrom/hzqr/blob/master/python/structure.py) | the transform registry and its conformance oracle |

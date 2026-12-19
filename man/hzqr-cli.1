@@ -18,7 +18,9 @@ hzqr-cli \- the C++ hZqr tool: pack, unpack, encrypt and decrypt QR payloads
 .RB [ \-c
 .IR PROFILE.json ]
 .RB [ \-p
-.IR PAYLOAD ]
+.IR PAYLOAD " |"
+.B \-\-payload\-file
+.IR FILE ]
 .RB [ \-\-offline ]
 .RB [ \-\-code
 .IR PASSWORD ]
@@ -40,7 +42,8 @@ hzqr-cli \- the C++ hZqr tool: pack, unpack, encrypt and decrypt QR payloads
 .br
 .B hzqr-cli encode \-\-packed
 .RB [ \-k
-.BR B | Z ]
+.BR B | Z | D | A ]
+.RB [ \-\-binary ]
 <
 .I data.json
 .br
@@ -110,10 +113,42 @@ Use a profile configuration file fetched earlier.
 .BI \-p " PAYLOAD"
 The payload to decode, instead of standard input.
 .TP
-.BR \-k " " B | Z
-Codec for
-.BR \-\-packed :
-brotli (default) or zstd.
+.BI \-\-payload\-file " FILE"
+Read the payload from
+.IR FILE :
+a text payload, or a binary frame as scanned out of a QR code in byte mode.
+The two are told apart by the first byte, which is 0x80 or more only in a
+frame. Standard input takes either as well.
+.TP
+.BR \-k " " B | Z | D | A
+The codec: brotli (default), zstd, DaVinci or Aurgus. With
+.B \-\-packed
+it is the codec of the payload; with a profile,
+.BR B ", " Z
+or
+.B D
+overrides the codec the profile names, and the payload header carries the
+letter actually used.
+.B D
+and
+.B A
+are context-mixing codecs whose letter pins the exact model: DaVinci model
+set 2, raw mode, level 1, primed with the profile dictionary when there is
+one; Aurgus model set 1, whose prior is built into the program.
+.B A
+therefore takes no profile \- the prior is what replaces a profile's schema
+and dictionary \- and is refused with one. An Aurgus document is 1 to 8192
+bytes; a longer one is refused, never silently packed with another codec.
+.TP
+.B \-\-binary
+With
+.BR "encode \-\-packed" :
+write the binary frame instead of the text payload. A frame is one marker
+byte and then the codec's bytes as they are, with no Base45, for a QR code in
+byte mode; it is written raw, with no newline. Only
+.B \-\-packed
+payloads have one, with or without
+.BR "\-\-suite F" .
 .TP
 .BI \-d " DIR"
 Where profiles are installed or fetched to.
@@ -157,6 +192,21 @@ Honours
 The password, when
 .B \-\-code
 is not given.
+.TP
+.B AURGUS_CACHE
+Where the primed Aurgus model is kept; otherwise
+.IR $XDG_CACHE_HOME/aurgus ,
+otherwise
+.IR ~/.cache/aurgus .
+The first use of codec
+.B A
+runs the built-in prior through the model, which takes about twelve seconds,
+and writes the result there (about 52 MB); after that the codec starts in a
+twentieth of a second. It is the same file the
+.B aurgus
+program uses. The directory is created only when codec
+.B A
+is first used.
 .SH EXAMPLES
 Pack a document and make a QR image of it:
 .PP
@@ -171,6 +221,16 @@ Encrypt with a password that never appears in the process list:
 .RS
 .nf
 HZQR_CODE=$(pass show hzqr) hzqr-cli encode --packed --suite F < data.json
+.fi
+.RE
+.PP
+A code in byte mode, with no Base45, and back:
+.PP
+.RS
+.nf
+hzqr-cli encode --packed -k A --binary < data.json > frame.bin
+qrencode -8 -r frame.bin -o code.png
+hzqr-cli decode --payload-file frame.bin
 .fi
 .RE
 .PP
@@ -191,6 +251,22 @@ symbol and is worth encrypting.
 The cipher adds no authentication tag, because a tag is growth. A wrong
 password is detected by the result not being a valid document, and reported as
 "wrong password, or the code was damaged".
+.PP
+.B Codecs D and A cannot tell a damaged stream from a good one.
+Neither stream carries a checksum, and a context mixer turns any bits into
+text its model finds likely. Unencrypted, a damaged
+.B D
+or
+.B A
+code therefore decodes to wrong text rather than to an error; the QR code's
+own error correction is what stands in front of that. Encrypted, the format
+adds two bytes after the stream \(em a CRC\-16 of the document \(em because
+without them a wrong password was accepted for 18 of 180 tries with
+.B A
+and 1 of 180 with
+.BR D .
+With them, as with brotli and zstd, about one wrong password in 65,000 gets
+past.
 .PP
 .B Collecting a one\-time pad spends it.
 For a suite P code the pad is fetched before the password can be checked, so a

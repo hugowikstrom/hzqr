@@ -2,7 +2,7 @@
 // option for real (no estimates — the payload is built and qrencode is asked),
 // and rank them.
 
-import { compress } from "./codec.mjs";
+import { compress, PACKED_CODECS, CODEC_NAMES, AURGUS_MAX, haveCodec, payloadToBinary } from "./codec.mjs";
 import { base45Encode } from "./base45.mjs";
 import { listProfiles, readProfile, transform, LINK_BASE } from "./profiles.mjs";
 import { shortlist } from "./catalog.mjs";
@@ -106,10 +106,16 @@ export async function measureOptions(obj, originalText, tryEcc) {
 
   await lagg("standard", "Standard (text as-is)", JSON.stringify(obj));
 
-  for (const k of ["B", "Z"]) {
+  for (const k of PACKED_CODECS) {
+    if (!haveCodec(k) || (k === "A" && (minified.length < 1 || minified.length > AURGUS_MAX))) continue;
     const compressed = await compress(minified, k);
-    await lagg("packed", `Packed — ${k === "B" ? "brotli" : "zstd"}`,
-               `HZ1:P${k}:${base45Encode(compressed)}`, { codec: k, zstdByte: compressed.length });
+    const payload = `HZ1:P${k}:${base45Encode(compressed)}`;
+    // The same code as a byte-mode symbol: one marker byte and no Base45.
+    const frame = payloadToBinary(payload);
+    const [bL, bM] = await Promise.all([tryEcc(frame, "L"), tryEcc(frame, "M")]);
+    await lagg("packed", `Packed — ${CODEC_NAMES[k]}`, payload,
+               { codec: k, zstdByte: compressed.length,
+                 binaryBytes: frame.length, binaryVersionL: bL, binaryVersionM: bM });
   }
 
   // Every one of the user's own profiles is tried (there are few). Of the
@@ -172,10 +178,16 @@ async function measureTextOptions(text, tryEcc) {
   // usually both the smallest option and the one any scanner can read.
   await lagg("standard", "Standard (text as-is)", text);
 
-  for (const k of ["B", "Z"]) {
+  for (const k of PACKED_CODECS) {
+    if (!haveCodec(k) || (k === "A" && (raw.length < 1 || raw.length > AURGUS_MAX))) continue;
     const compressed = await compress(raw, k);
-    await lagg("packed", `Packed — ${k === "B" ? "brotli" : "zstd"}`,
-               `HZ1:P${k}:${base45Encode(compressed)}`, { codec: k, zstdByte: compressed.length });
+    const payload = `HZ1:P${k}:${base45Encode(compressed)}`;
+    // The same code as a byte-mode symbol: one marker byte and no Base45.
+    const frame = payloadToBinary(payload);
+    const [bL, bM] = await Promise.all([tryEcc(frame, "L"), tryEcc(frame, "M")]);
+    await lagg("packed", `Packed — ${CODEC_NAMES[k]}`, payload,
+               { codec: k, zstdByte: compressed.length,
+                 binaryBytes: frame.length, binaryVersionL: bL, binaryVersionM: bM });
   }
 
   await lagg("link", "Link (data served by the server)", LINK_BASE + "XXXXXXXX");
